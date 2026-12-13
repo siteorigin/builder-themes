@@ -164,13 +164,10 @@ const introduce = (id: string) => {
   return { ...who, portrait: sampleImage(portrait), link: entryLink(id) };
 };
 
-/** One of a speaker's sessions, as their page lists it. */
-const talk = (day: number, time: string, title: string, room: string) => ({ when: `${longDay(day)}, ${time} CET`, title, room });
-
 /** A sample entry with a fixed ID, which the kit's entry type leaves out but the Builder's entry.create takes. */
 const entry = (entryId: string, fields: Record<string, unknown>): KitCollection['entries'][number] => ({ entryId, ...fields }) as unknown as KitCollection['entries'][number];
 
-const session = (fields: {
+type Session = {
   title: string;
   day: number;
   time: string;
@@ -180,7 +177,104 @@ const session = (fields: {
   speakers: string[];
   excerpt: string;
   body: string[];
-}): KitCollection['entries'][number] => ({
+};
+
+/** The two collections start with the same session details. Each badge links back to the relevant programme entries. */
+const PROGRAMME: Session[] = [
+  {
+    title: 'Opening keynote: building places people share',
+    day: DAY1,
+    time: '09:30',
+    track: 'community-practice',
+    duration: '45 minutes',
+    room: 'Main hall',
+    speakers: [IMANI],
+    excerpt: 'What makes a shared building feel like it belongs to the people who use it, and what keeps it that way.',
+    body: [
+      'The forum opens with a talk on the everyday decisions that decide who a shared building is for: who holds the keys, who sets the prices, who is asked what they need.',
+      'Expect examples from a hall run by volunteers, and time for questions at the end.'
+    ]
+  },
+  {
+    title: 'Running a neighbourhood forum people come back to',
+    day: DAY1,
+    time: '11:15',
+    track: 'community-practice',
+    duration: '60 minutes',
+    room: 'Lecture room',
+    speakers: [TOMAS, PRIYA],
+    excerpt: 'A conversation about agendas, accessibility and follow-up that make a forum worth a second visit.',
+    body: [
+      'Tomas and Priya compare notes on how a monthly forum stays useful: how an agenda is set, how people who cannot attend still shape it, and what is done after the meeting.',
+      'Bring a forum of your own to think through. The second half of the hour is a working discussion.'
+    ]
+  },
+  {
+    title: 'Designing a public room that works for everyone',
+    day: DAY1,
+    time: '14:00',
+    track: 'shared-spaces',
+    duration: '60 minutes',
+    room: 'Main hall',
+    speakers: [ELENA],
+    excerpt: 'Light, seating, sound and layout choices that make one room work for many different groups.',
+    body: [
+      'A room that hosts a toddler group at ten and a planning meeting at seven has to work for both. Elena walks through the choices that matter most: light, sound, seating and storage.',
+      'There is a short exercise on a plan of your own room.'
+    ]
+  },
+  {
+    title: 'Keeping a community venue accessible and affordable',
+    day: DAY2,
+    time: '09:45',
+    track: 'shared-spaces',
+    duration: '60 minutes',
+    room: 'Lecture room',
+    speakers: [PRIYA],
+    excerpt: 'Practical access changes that cost little, and how to set prices people can afford.',
+    body: [
+      'Priya shares practical access changes that cost little and are often missed, and a way of setting hire prices that keeps the building open to small groups.',
+      'The session ends with questions about your own venue.'
+    ]
+  },
+  {
+    title: 'Volunteers, staff and the work in between',
+    day: DAY2,
+    time: '11:30',
+    track: 'community-practice',
+    duration: '60 minutes',
+    room: 'Main hall',
+    speakers: [TOMAS],
+    excerpt: 'Sharing the work fairly between volunteers and paid staff, and what to write down so it lasts.',
+    body: [
+      'Where does a volunteer’s job end and a staff member’s begin? Tomas describes how one neighbourhood organisation draws the line, what it writes down, and what it revisits each year.',
+      'Time is set aside for you to compare how your own group does it.'
+    ]
+  },
+  {
+    title: 'Local partnerships for shared spaces',
+    day: DAY2,
+    time: '14:15',
+    track: 'shared-spaces',
+    duration: '75 minutes',
+    room: 'Lecture room',
+    speakers: [ELENA],
+    excerpt: 'How to build partnerships with local organisations that help fund and fill a shared space.',
+    body: [
+      'Elena explains how a cooperative builds partnerships that bring in both funding and regular users, and what both sides expect from each other.',
+      'It is the last session of the programme; the forum closes when it ends, at 15:30.'
+    ]
+  }
+];
+
+const talksFor = (speaker: string) =>
+  PROGRAMME.filter(({ speakers }) => speakers.includes(speaker)).map(({ day, time, title, room }) => ({
+    when: `${longDay(day)}, ${time} CET`,
+    title,
+    room
+  }));
+
+const session = (fields: Session): KitCollection['entries'][number] => ({
   title: fields.title,
   publishedAt: demoDate(fields.day),
   draft: false,
@@ -467,7 +561,8 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
               fields: {
                 when: { type: 'string', label: 'When', default: '' },
                 title: { type: 'string', label: 'Session', default: '' },
-                room: { type: 'string', label: 'Room', default: '' }
+                room: { type: 'string', label: 'Room', default: '' },
+                link: { type: 'link', label: 'Session page', default: { type: 'none', target: '' } }
               },
               default: []
             }
@@ -488,7 +583,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Manages a volunteer-run community hall and writes about keeping it open to everyone.',
             featuredImage: sampleRef('conference-speaker-imani'),
-            values: { role: 'Hall manager', organisation: 'Harbour Lane Community Trust', talks: [talk(DAY1, '09:30', 'Opening keynote: building places people share', 'Main hall')] },
+            values: { role: 'Hall manager', organisation: 'Harbour Lane Community Trust', talks: talksFor(IMANI) },
             body: [
               'Imani manages a volunteer-run community hall and has spent years working out how a shared building stays open, useful and affordable.',
               'She opens the forum with a talk on what makes a place feel like it belongs to the people who use it.'
@@ -500,7 +595,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Coordinates a neighbourhood forum and the volunteers who keep it going.',
             featuredImage: sampleRef('conference-speaker-tomas'),
-            values: { role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum', talks: [talk(DAY1, '11:15', 'Running a neighbourhood forum people come back to', 'Lecture room'), talk(DAY2, '11:30', 'Volunteers, staff and the work in between', 'Main hall')] },
+            values: { role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum', talks: talksFor(TOMAS) },
             body: [
               'Tomas coordinates a neighbourhood forum that meets every month, and the small team of volunteers behind it.',
               'He leads two sessions: one on running a forum people return to, and one on how volunteers and paid staff share the work.'
@@ -512,7 +607,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Leads access and inclusion at a busy community centre.',
             featuredImage: sampleRef('conference-speaker-priya'),
-            values: { role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre', talks: [talk(DAY1, '11:15', 'Running a neighbourhood forum people come back to', 'Lecture room'), talk(DAY2, '09:45', 'Keeping a community venue accessible and affordable', 'Lecture room')] },
+            values: { role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre', talks: talksFor(PRIYA) },
             body: [
               'Priya leads access and inclusion at a community centre that hosts classes, meetings and events every day of the week.',
               'She speaks in two sessions: a conversation with Tomas on running a forum, and her own on keeping a venue accessible and affordable.'
@@ -524,7 +619,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Manages shared rooms and the partnerships that fund them.',
             featuredImage: sampleRef('conference-speaker-elena'),
-            values: { role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative', talks: [talk(DAY1, '14:00', 'Designing a public room that works for everyone', 'Main hall'), talk(DAY2, '14:15', 'Local partnerships for shared spaces', 'Lecture room')] },
+            values: { role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative', talks: talksFor(ELENA) },
             body: [
               'Elena manages a cooperative’s shared rooms and the local partnerships that help pay for them.',
               'She leads a session on designing a public room that works for everyone, and another on building partnerships around shared spaces.'
@@ -580,92 +675,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         entryLayout: 'conference-session',
         archiveLayout: 'conference-programme',
         inMenu: true,
-        entries: [
-          session({
-            title: 'Opening keynote: building places people share',
-            day: DAY1,
-            time: '09:30',
-            track: 'community-practice',
-            duration: '45 minutes',
-            room: 'Main hall',
-            speakers: [IMANI],
-            excerpt: 'What makes a shared building feel like it belongs to the people who use it, and what keeps it that way.',
-            body: [
-              'The forum opens with a talk on the everyday decisions that decide who a shared building is for: who holds the keys, who sets the prices, who is asked what they need.',
-              'Expect examples from a hall run by volunteers, and time for questions at the end.'
-            ]
-          }),
-          session({
-            title: 'Running a neighbourhood forum people come back to',
-            day: DAY1,
-            time: '11:15',
-            track: 'community-practice',
-            duration: '60 minutes',
-            room: 'Lecture room',
-            speakers: [TOMAS, PRIYA],
-            excerpt: 'A conversation about agendas, accessibility and follow-up that make a forum worth a second visit.',
-            body: [
-              'Tomas and Priya compare notes on how a monthly forum stays useful: how an agenda is set, how people who cannot attend still shape it, and what is done after the meeting.',
-              'Bring a forum of your own to think through. The second half of the hour is a working discussion.'
-            ]
-          }),
-          session({
-            title: 'Designing a public room that works for everyone',
-            day: DAY1,
-            time: '14:00',
-            track: 'shared-spaces',
-            duration: '60 minutes',
-            room: 'Main hall',
-            speakers: [ELENA],
-            excerpt: 'Light, seating, sound and layout choices that make one room work for many different groups.',
-            body: [
-              'A room that hosts a toddler group at ten and a planning meeting at seven has to work for both. Elena walks through the choices that matter most: light, sound, seating and storage.',
-              'There is a short exercise on a plan of your own room.'
-            ]
-          }),
-          session({
-            title: 'Keeping a community venue accessible and affordable',
-            day: DAY2,
-            time: '09:45',
-            track: 'shared-spaces',
-            duration: '60 minutes',
-            room: 'Lecture room',
-            speakers: [PRIYA],
-            excerpt: 'Practical access changes that cost little, and how to set prices people can afford.',
-            body: [
-              'Priya shares practical access changes that cost little and are often missed, and a way of setting hire prices that keeps the building open to small groups.',
-              'The session ends with questions about your own venue.'
-            ]
-          }),
-          session({
-            title: 'Volunteers, staff and the work in between',
-            day: DAY2,
-            time: '11:30',
-            track: 'community-practice',
-            duration: '60 minutes',
-            room: 'Main hall',
-            speakers: [TOMAS],
-            excerpt: 'Sharing the work fairly between volunteers and paid staff, and what to write down so it lasts.',
-            body: [
-              'Where does a volunteer’s job end and a staff member’s begin? Tomas describes how one neighbourhood organisation draws the line, what it writes down, and what it revisits each year.',
-              'Time is set aside for you to compare how your own group does it.'
-            ]
-          }),
-          session({
-            title: 'Local partnerships for shared spaces',
-            day: DAY2,
-            time: '14:15',
-            track: 'shared-spaces',
-            duration: '75 minutes',
-            room: 'Lecture room',
-            speakers: [ELENA],
-            excerpt: 'How to build partnerships with local organisations that help fund and fill a shared space.',
-            body: [
-              'Elena explains how a cooperative builds partnerships that bring in both funding and regular users, and what both sides expect from each other.',
-              'It is the last session of the programme; the forum closes when it ends, at 15:30.'
-            ]
-          })
-        ]
+        entries: PROGRAMME.map(session)
       }
     ]
   },

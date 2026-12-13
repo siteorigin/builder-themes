@@ -16,13 +16,21 @@
 					"id": "item-1",
 					"when": "Thursday 18 March, 14:00 CET",
 					"title": "Designing a public room that works for everyone",
-					"room": "Main hall"
+					"room": "Main hall",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme/designing-a-public-room"
+					}
 				},
 				{
 					"id": "item-2",
 					"when": "Friday 19 March, 14:15 CET",
 					"title": "Local partnerships for shared spaces",
-					"room": "Lecture room"
+					"room": "Lecture room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme/local-partnerships"
+					}
 				}
 			]
 		}
@@ -166,6 +174,320 @@
 					"paddingInline": "24px"
 				}
 			}
+		}
+	},
+	"compact-profile": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"backLabel": "All speakers",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/speakers"
+			},
+			"organisation": "Eastside Commons Cooperative",
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "Elena Voss"
+			},
+			"talks": [
+				{
+					"id": "item-1",
+					"when": "Thursday 18 March, 14:00 CET",
+					"title": "Designing a public room that works for everyone",
+					"room": "Main hall",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme/designing-a-public-room"
+					}
+				}
+			],
+			"showLanyard": false
+		}
+	},
+	"rtl-speaker": {
+		"lang": "ar",
+		"variants": {
+			"tone": "brand"
+		},
+		"props": {
+			"heading": "إيلينا فوس",
+			"role": "مديرة الشراكات",
+			"organisation": "جمعية الحي",
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "إيلينا فوس"
+			},
+			"label": "متحدثة",
+			"talksLabel": "جلسات المؤتمر",
+			"talks": [
+				{
+					"id": "s1",
+					"title": "تصميم قاعة للجميع",
+					"when": "الخميس، الساعة الثانية ظهراً",
+					"room": "القاعة الكبرى",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme"
+					}
+				}
+			],
+			"backLabel": "كل المتحدثين",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.org/speakers"
+			}
+		}
+	},
+	"maximum": {
+		"variants": {
+			"tone": "page"
+		},
+		"props": {
+			"backLabel": "All speakers",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/speakers"
+			},
+			"organisation": "Eastside Commons Cooperative",
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "Elena Voss"
+			},
+			"talks": [
+				{
+					"id": "session-0",
+					"title": "Opening the forum",
+					"room": "Main hall",
+					"when": "Thursday 18 March",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme"
+					}
+				},
+				{
+					"id": "session-1",
+					"title": "Designing a public room that works for everyone",
+					"room": "Lecture room",
+					"when": "Thursday 18 March",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "session-2",
+					"title": "A community centre for the next generation",
+					"room": "Main hall",
+					"when": "Thursday 18 March",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme"
+					}
+				},
+				{
+					"id": "session-3",
+					"title": "Finding space for a library",
+					"room": "Lecture room",
+					"when": "Friday 19 March",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "session-4",
+					"title": "Who looks after a shared kitchen?",
+					"room": "Main hall",
+					"when": "Friday 19 March",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme"
+					}
+				},
+				{
+					"id": "session-5",
+					"title": "Local partnerships for shared spaces",
+					"room": "Lecture room",
+					"when": "Friday 19 March",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"sessions-only": {
+		"props": {
+			"heading": "",
+			"role": "",
+			"organisation": "",
+			"label": "",
+			"talks": [
+				{
+					"id": "empty",
+					"title": "",
+					"when": "Skipped"
+				},
+				{
+					"id": "item-2",
+					"when": "Friday 19 March, 14:15 CET",
+					"title": "Local partnerships for shared spaces",
+					"room": "Lecture room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme/local-partnerships"
+					}
+				}
+			]
+		}
+	},
+	"portrait-only": {
+		"props": {
+			"heading": "",
+			"role": "",
+			"organisation": "",
+			"label": "",
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "Elena Voss"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"role": "",
+			"label": "",
+			"organisation": "",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"talks": [],
+			"backLabel": "Back",
+			"backLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"connected-programme": {
+		"props": {
+			"backLabel": "All speakers",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/speakers"
+			},
+			"organisation": "Eastside Commons Cooperative",
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "Elena Voss"
+			},
+			"talks": [
+				{
+					"id": "item-1",
+					"when": "Thursday 18 March, 14:00 CET",
+					"title": "Designing a public room that works for everyone",
+					"room": "Main hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Friday 19 March, 14:15 CET",
+					"title": "Local partnerships for shared spaces",
+					"room": "Lecture room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"programme": [
+				{
+					"id": "item-1",
+					"title": "Designing a public room that works for everyone",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme/designing-a-public-room"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Local partnerships for shared spaces",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme/local-partnerships"
+					}
+				}
+			]
+		}
+	},
+	"duplicate-titles": {
+		"props": {
+			"backLabel": "All speakers",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/speakers"
+			},
+			"organisation": "Eastside Commons Cooperative",
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "Elena Voss"
+			},
+			"talks": [
+				{
+					"id": "item-1",
+					"when": "Thursday 18 March, 14:00 CET",
+					"title": "Designing a public room that works for everyone",
+					"room": "Main hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Friday 19 March, 14:15 CET",
+					"title": "Local partnerships for shared spaces",
+					"room": "Lecture room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"programme": [
+				{
+					"id": "item-1",
+					"title": "Designing a public room that works for everyone",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme/designing-a-public-room"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Local partnerships for shared spaces",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme/local-partnerships"
+					}
+				},
+				{
+					"id": "repeat",
+					"title": "Designing a public room that works for everyone",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/other"
+					}
+				}
+			]
 		}
 	}
 }

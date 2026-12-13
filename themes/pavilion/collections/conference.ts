@@ -211,6 +211,14 @@ const SPEAKER_LAYOUT = collectionLayout(
       portrait: { $entry: 'featuredImage' },
       talks: { $entry: 'field.talks' }
     });
+    // The speaker entries are created before the sessions exist. Resolve the session links from the live programme.
+    (b.nodes[band] as unknown as { listSources: unknown }).listSources = {
+      programme: {
+        query: { collectionId: 'sessions', sort: [{ field: 'field.start', direction: 'asc' }] },
+        fields: { title: 'title', link: 'entryLink' },
+        empty: ''
+      }
+    };
     const content = reading(b, [
       b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead') } }),
       // The sessions collection is made after this one (it refers to the speakers), so its ID is named here, not its kit key.

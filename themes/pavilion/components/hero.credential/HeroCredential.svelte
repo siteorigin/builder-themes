@@ -16,9 +16,12 @@
 		role = 'Facilities and partnerships manager',
 		organisation = '',
 		portrait = null,
+		showLanyard = true,
 		talksLabel = 'Hear them at',
 		talks,
+		programme,
 		label = 'Speaker',
+		variant_tone = 'inverse',
 		so_text,
 		so_editing,
 		so_oi = undefined,
@@ -32,45 +35,65 @@
 	} = $props();
 
 	const long = $derived(String(heading ?? '').length > 18 || /\S{12,}/.test(String(heading ?? '')));
-	const sessions = $derived((talks ?? []).filter((talk) => has(talk?.title)).length);
+	const sessions = $derived((talks ?? []).filter((talk) => has(talk?.title) || so_editing).length);
+	/** A title only earns a link when it identifies one session. The speaker can also give a direct link. */
+	function sessionLink(talk) {
+		if (has(talk.link)) return talk.link;
+		const matches = (programme ?? []).filter((session) => session.title?.trim() === talk.title?.trim());
+		return matches.length === 1 ? matches[0].link : null;
+	}
 	const talkHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 1) + 1, 6)}` : headingLevel);
-	const shown = $derived(has(heading) || !!portrait?.src || sessions > 0 || !!so_editing);
+	const identity = $derived(has(heading) || has(role) || has(organisation));
+	const shown = $derived(identity || !!portrait?.src || sessions > 0 || !!so_editing);
 </script>
 
 {#if shown}
 <section
-	class={['credential', 'so-section', so_o?.root, className]}
+	class={['hero', 'credential', 'so-section', `credential--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<!-- The rail the lanyard hangs from, with the way back on it. -->
 	{#if has(backLabel) && has(backLink)}
 		<div class="credential__rail"><SoLink data-so-text={so_text?.('backLabel')} link={backLink} appearance="plain" class={['credential__back', so_o?.back]}>{backLabel}</SoLink></div>
 	{/if}
-	<div class={['credential__inner', so_o?.container]}>
+	<div class={['credential__inner', !showLanyard && 'credential__inner--compact', so_o?.container]}>
 		<!-- The lanyard: two straps that meet at the clip over the card's slot. -->
-		<div class={['credential__lanyard', so_o?.lanyard]}><svg class="credential__straps" viewBox="0 0 320 150" aria-hidden="true">
-			<path class="credential__strap credential__strap--under" d="M236-20h44L178 118h-34Z" />
-			<path class="credential__strap" d="M40-20h44l92 138h-34Z" />
-			<path class="credential__clip" d="M142 112h36v14h-9v24h-18v-24h-9Z" />
-		</svg></div>
+		{#if showLanyard}
+			<div class={['credential__lanyard', so_o?.lanyard]}><svg class="credential__straps" viewBox="0 0 320 150" aria-hidden="true">
+				<path class="credential__strap credential__strap--under" d="M236-20h44L178 118h-34Z" />
+				<path class="credential__strap" d="M40-20h44l92 138h-34Z" />
+				<path class="credential__clip" d="M142 112h36v14h-9v24h-18v-24h-9Z" />
+			</svg></div>
+		{/if}
 		<div class={['credential__card', so_o?.card]}>
-			<span class="credential__slot" aria-hidden="true"></span>
-			<div class={['credential__person', portrait?.src && 'credential__person--pictured', so_o?.person]}>
-				{#if portrait?.src}<div class="credential__picture"><SoImage image={portrait} eager={so_eager} sizes="(min-width: 768px) 260px, 130px" frame={so_px?.portrait} class={['credential__portrait', so_o?.portrait]} /></div>{/if}
-				<div class="credential__who">
-					{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['credential__name', long && 'credential__name--long', so_o?.heading]}>{heading}</svelte:element>{/if}
-					{#if has(role)}<p data-so-text={so_text?.('role')} class={['credential__role', so_o?.role]}>{role}</p>{/if}
-					{#if has(organisation)}<p data-so-text={so_text?.('organisation')} class={['credential__organisation', so_o?.organisation]}>{organisation}</p>{/if}
+			{#if showLanyard}<span class="credential__slot" aria-hidden="true"></span>{/if}
+			{#if identity || portrait?.src || so_editing}
+				<div class={['credential__person', portrait?.src && identity && 'credential__person--pictured', so_o?.person]}>
+					{#if portrait?.src}<div class="credential__picture"><SoImage image={portrait} eager={so_eager} sizes="(min-width: 768px) 260px, 130px" frame={so_px?.portrait} class={['credential__portrait', so_o?.portrait]} /></div>{/if}
+					{#if identity}
+						<div class="credential__who">
+							{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['credential__name', long && 'credential__name--long', so_o?.heading]}>{heading}</svelte:element>{/if}
+							{#if has(role)}<p data-so-text={so_text?.('role')} class={['credential__role', so_o?.role]}>{role}</p>{/if}
+							{#if has(organisation)}<p data-so-text={so_text?.('organisation')} class={['credential__organisation', so_o?.organisation]}>{organisation}</p>{/if}
+						</div>
+					{/if}
 				</div>
-			</div>
+			{/if}
 			{#if sessions}
 				<div class={['credential__sessions', so_o?.sessions]}>
 					{#if has(talksLabel)}<svelte:element this={talkHeading} data-so-text={so_text?.('talksLabel')} class={['credential__label', so_o?.talksLabel]}>{talksLabel}</svelte:element>{/if}
 					<ul role="list" class={['credential__list', so_o?.talkList]}>
 						{#each talks as talk (talk.id)}
-							{#if has(talk.title)}
+							{#if has(talk.title) || so_editing}
+								{@const page = sessionLink(talk)}
 								<li class={['credential__talk', so_o?.talk, so_oi?.[talk.id]?.talk]}>
-									<p data-so-text={so_text?.('talks.title', talk.id)} class={['credential__title', so_o?.talkTitle, so_oi?.[talk.id]?.talkTitle]}>{talk.title}</p>
+									<p class={['credential__title', so_o?.talkTitle, so_oi?.[talk.id]?.talkTitle]}>
+										{#if has(talk.title) && has(page)}
+											<SoLink link={page} appearance="plain" class="credential__session" data-so-text={so_text?.('talks.title', talk.id)}>{talk.title}</SoLink>
+										{:else}
+											<span data-so-text={so_text?.('talks.title', talk.id)}>{talk.title}</span>
+										{/if}
+									</p>
 									{#if has(talk.when)}<p data-so-text={so_text?.('talks.when', talk.id)} class={['credential__when', so_o?.talkWhen, so_oi?.[talk.id]?.talkWhen]}>{talk.when}</p>{/if}
 									{#if has(talk.room)}<p data-so-text={so_text?.('talks.room', talk.id)} class={['credential__when', so_o?.talkWhen, so_oi?.[talk.id]?.talkWhen]}>{talk.room}</p>{/if}
 								</li>
@@ -88,11 +111,24 @@
 <style>
 	.credential {
 		align-content: center;
+		overflow-wrap: anywhere;
 		overflow: clip;
 		padding-block-end: var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.credential:where(.credential--tone-brand) {
+		background: var(--so-color-brand);
+	}
+	.credential:where(.credential--tone-page) {
+		background: var(--so-color-background);
+	}
+	.credential:where(.credential--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.credential__inner--compact {
+		padding-block-start: var(--so-space-xl);
 	}
 	.credential__inner {
 		display: flex;
@@ -104,11 +140,16 @@
 	.credential__rail {
 		margin-inline: calc(-1 * var(--so-container-gutter));
 		padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	:where(.credential--tone-inverse) .credential__rail {
 		background: color-mix(in srgb, var(--so-color-inverse) 62%, black);
 	}
 	:where(.credential__rail) :global(.credential__back) {
 		display: inline-flex;
 		align-items: center;
+		min-width: min(100%, 44px);
 		min-height: 44px;
 		max-width: 100%;
 		color: inherit;
@@ -161,7 +202,7 @@
 		width: 100%;
 		max-width: 50rem;
 		margin-inline: auto;
-		grid-template-rows: auto 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		overflow: hidden;
 		border-radius: var(--so-radius-board, var(--so-radius-lg));
 		background: var(--so-color-surface);
@@ -177,6 +218,7 @@
 	}
 	.credential__person {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
 		align-items: center;
 		padding: var(--so-space-lg) var(--so-space-md);
@@ -184,6 +226,7 @@
 	:where(.credential__person) :global(.credential__portrait) {
 		display: block;
 		width: 10rem;
+		max-width: 100%;
 		height: auto;
 		aspect-ratio: 1;
 		border-radius: var(--so-radius-md);
@@ -203,7 +246,7 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		color: var(--so-color-brand);
 	}
 	.credential__name:where(.credential__name--long) {
@@ -218,10 +261,15 @@
 	}
 	.credential__sessions {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
 		padding: var(--so-space-lg) var(--so-space-md);
 		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+	:where(.credential--tone-brand) .credential__sessions {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 	.credential__label {
 		font-size: var(--so-text-small-size);
@@ -230,6 +278,7 @@
 	}
 	.credential__list {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		margin: 0;
 		padding: 0;
@@ -237,6 +286,7 @@
 	}
 	.credential__talk {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		gap: var(--so-space-2xs);
 		min-width: 0;
@@ -247,6 +297,25 @@
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		text-wrap: balance;
+	}
+	:where(.credential__title) :global(.credential__session) {
+		display: inline-flex;
+		align-items: center;
+		min-width: min(100%, 44px);
+		min-height: 44px;
+		max-width: 100%;
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 0.06em;
+		text-underline-offset: 0.18em;
+	}
+	:where(.credential__title) :global(.credential__session:where(:focus-visible)) {
+		outline-color: currentColor;
+	}
+	@media (hover: hover) {
+		:where(.credential__title) :global(.credential__session:where(:hover)) {
+			text-decoration-thickness: 0.12em;
+		}
 	}
 	.credential__when {
 		font-variant-numeric: tabular-nums;
@@ -270,7 +339,7 @@
 			padding: var(--so-space-lg) var(--so-space-xl) var(--so-space-xl);
 		}
 		.credential__person:where(.credential__person--pictured) {
-			grid-template-columns: auto minmax(0, 1fr);
+			grid-template-columns: fit-content(44%) minmax(0, 1fr);
 			gap: var(--so-space-xl);
 		}
 		:where(.credential__person) :global(.credential__portrait) {
@@ -280,7 +349,7 @@
 			padding: var(--so-space-lg) var(--so-space-xl);
 		}
 		.credential__list {
-			grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 			gap: var(--so-space-lg) var(--so-space-xl);
 		}
 		.credential__foot {
