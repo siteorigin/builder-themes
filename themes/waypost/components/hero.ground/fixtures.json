@@ -155,7 +155,7 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"var:copyShare": 6
+					"var:copyShare": 5
 				}
 			}
 		}

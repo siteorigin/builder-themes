@@ -159,10 +159,27 @@ export const STONEWATER_KIT: SiteKit = siteKit(
     variation: 'slate',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // Nobody can visit a home that isn't built, so the page opens on the next best thing: its plan at full size underfoot.
+        // One picture: the building as it will stand, and one home out of it laid into its corner at a size to be read.
+        b.place('hero.inset', {
+          heading: 'Limestone homes by the water',
+          headingLevel: 'h1',
+          lead: 'Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.',
+          primaryLabel: 'See the homes',
+          primaryLink: pageLink('homes'),
+          secondaryLabel: 'Request the brochure',
+          secondaryLink: pageLink('book'),
+          image: sampleImage('sr-close'),
+          caption: RENDER,
+          drawing: sampleImage('sr-home-d'),
+          drawingName: 'Roof Four',
+          drawingText: '117 m²',
+          drawingLinkLabel: 'See the plan',
+          drawingLink: entryLink(ID.roofFour)
+        }),
+        // Nobody can visit a home that isn't built, so here is the next best thing: its plan at full size underfoot.
         b.place('hero.ground', {
           heading: 'Lie down where your bed will be',
-          headingLevel: 'h1',
+          headingLevel: 'h2',
           lead: 'The homes are still going up, so we chalk each plan on the promenade at full size. This one is Roof Four.',
           primaryLabel: 'Walk round a home',
           primaryLink: pageLink('book'),
@@ -171,12 +188,12 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           note: 'Thursday to Sunday, 10am to 4pm, if it is dry.',
           image: sampleImage('sr-chalk')
         }),
-        // Then all four, a choice away from each other and all at one scale, with the building itself at the foot.
+        // Then all four, a choice away from each other and all at one scale.
         b.place('hero.plans', {
           eyebrow: '',
-          heading: 'Limestone homes by the water',
+          heading: 'Four homes, drawn to one scale',
           headingLevel: 'h2',
-          lead: 'Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.',
+          lead: 'Choose one to see its plan. The larger the drawing, the larger the home.',
           homes: [
             { id: 'h1', name: 'Quay One', size: '54 m²', plan: sampleImage('sr-home-a'), width: 9.5, text: 'One bedroom and a balcony.', link: entryLink(ID.quayOne), linkLabel: 'See Quay One' },
             { id: 'h2', name: 'Quay Two', size: '76 m²', plan: sampleImage('sr-home-b'), width: 10.5, text: 'Two bedrooms and a balcony.', link: entryLink(ID.quayTwo), linkLabel: 'See Quay Two' },
@@ -184,13 +201,13 @@ export const STONEWATER_KIT: SiteKit = siteKit(
             { id: 'h4', name: 'Roof Four', size: '117 m²', plan: sampleImage('sr-home-d'), width: 13, text: 'Three bedrooms and a roof terrace.', link: entryLink(ID.roofFour), linkLabel: 'See Roof Four' }
           ],
           firstHome: 2,
-          primaryLabel: 'See the homes',
+          primaryLabel: '',
           primaryLink: pageLink('homes'),
-          secondaryLabel: 'Request the brochure',
+          secondaryLabel: '',
           secondaryLink: pageLink('book'),
           note: '',
-          image: sampleImage('sr-hero'),
-          caption: RENDER
+          image: { assetId: null, alt: '' },
+          caption: ''
         }),
         listFrom(
           b,

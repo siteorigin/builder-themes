@@ -6,6 +6,7 @@
 	 * never part of that scroll. With no drawing the rooms are a plain list.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -39,6 +40,26 @@
 	let house = $state(0);
 	/** Only a house wider than the window is scrolled, and then the keyboard can scroll it too. */
 	const walked = $derived(house > across + 1);
+	let walk = $state(null);
+	let along = $state(0);
+	const left = $derived(walked && along < house - across - 8);
+	/** The near wall of each room, and the first room whose wall is still to come as the house goes by. */
+	const walls = $derived.by(() => {
+		const share = (room) => Math.min(100, Math.max(5, Number(room.width) || 25));
+		const sum = named.reduce((total, room) => total + share(room), 0);
+		let wall = 0;
+		return named.map((room) => {
+			const start = (wall / sum) * house;
+			wall += share(room);
+			return start;
+		});
+	});
+	const next = $derived(left ? walls.findIndex((wall) => wall > along + 8) : -1);
+	const onward = () => {
+		// The button goes once the last room is in view, so the keyboard is handed on to the house.
+		if (next === walls.length - 1) walk?.focus({ preventScroll: true });
+		walk?.scrollTo({ left: walls[next], behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+	};
 </script>
 
 {#if has(heading) || copied || housed}
@@ -50,23 +71,28 @@
 				</div>
 			{/if}
 			{#if housed}
-				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-				<div class={['cutaway__walk', has(image) && 'cutaway__walk--drawn']} bind:clientWidth={across} role={walked ? 'region' : undefined} aria-label={walked && has(heading) ? heading : undefined} tabindex={walked ? 0 : undefined}>
-					<div class="cutaway__house" bind:clientWidth={house}>
-						{#if has(image)}<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 100vw, 250vw" class={['cutaway__picture', so_o?.picture]} />{/if}
-						{#if named.length}
-							<ul class={['cutaway__rooms', so_o?.rooms]} role="list" style:--cutaway-columns={columns}>
-								{#each rooms ?? [] as room (room.id)}
-									{#if named.includes(room)}
-										<li class={['cutaway__room', so_o?.room, so_oi?.[room.id]?.room]}>
-											<p class={['cutaway__name', so_o?.roomName]} data-so-text={so_text?.('rooms.name', room.id)}>{room.name}</p>
-											{#if has(room.text)}<p class={['cutaway__text', so_o?.roomText]} data-so-text={so_text?.('rooms.text', room.id)}>{room.text}</p>{/if}
-										</li>
-									{/if}
-								{/each}
-							</ul>
-						{/if}
+				<div class={['cutaway__frame', has(image) && 'cutaway__frame--drawn']}>
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+					<div class={['cutaway__walk', has(image) && 'cutaway__walk--drawn']} bind:this={walk} bind:clientWidth={across} onscroll={() => (along = walk?.scrollLeft ?? 0)} role={walked ? 'region' : undefined} aria-label={walked && has(heading) ? heading : undefined} tabindex={walked ? 0 : undefined}>
+						<div class="cutaway__house" bind:clientWidth={house}>
+							{#if has(image)}<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 100vw, 250vw" class={['cutaway__picture', so_o?.picture]} />{/if}
+							{#if named.length}
+								<ul class={['cutaway__rooms', so_o?.rooms]} role="list" style:--cutaway-columns={columns}>
+									{#each rooms ?? [] as room (room.id)}
+										{#if named.includes(room)}
+											<li class={['cutaway__room', so_o?.room, so_oi?.[room.id]?.room]}>
+												<p class={['cutaway__name', so_o?.roomName]} data-so-text={so_text?.('rooms.name', room.id)}>{room.name}</p>
+												{#if has(room.text)}<p class={['cutaway__text', so_o?.roomText]} data-so-text={so_text?.('rooms.text', room.id)}>{room.text}</p>{/if}
+											</li>
+										{/if}
+									{/each}
+								</ul>
+							{/if}
+						</div>
 					</div>
+					{#if next > 0}
+						<SoLink appearance="plain" so_control class="cutaway__next" onclick={onward}>{named[next].name}<SoIcon name="arrow-right" /></SoLink>
+					{/if}
 				</div>
 			{/if}
 			{#if copied}
@@ -197,6 +223,26 @@
 	.cutaway__room:where(.cutaway__walk--drawn *) {
 		padding-inline: var(--so-space-sm) var(--so-space-sm);
 	}
+	.cutaway__frame {
+		position: relative;
+		min-inline-size: 0;
+	}
+	/* The next room by name at the window's edge, so nobody takes the first room for the whole house. */
+	:where(.cutaway__frame) :global(.cutaway__next) {
+		position: absolute;
+		inset-block-start: 22vw;
+		inset-inline-end: calc(-1 * var(--so-container-gutter));
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-block-size: 48px;
+		padding-inline: var(--so-space-md) var(--so-space-sm);
+		background: var(--so-surface-ink);
+		color: var(--so-surface-ink-text);
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		font-weight: var(--so-text-button-weight);
+	}
 	/* On a phone the house is a little over two windows wide: the first room, then a slice of the next with its whole name
 	   under it, whose words keep to a narrow column so they are read in the slice too. */
 	@media (max-width: 767.98px) {
@@ -232,7 +278,7 @@
 			grid-template-columns: minmax(0, calc((100% - var(--cutaway-gap)) * var(--cutaway-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--cutaway-gap);
 		}
-		.cutaway__walk:where(.cutaway__inner--both > *) {
+		.cutaway__frame:where(.cutaway__inner--both > *) {
 			grid-column: 1 / -1;
 			grid-row: 2;
 		}

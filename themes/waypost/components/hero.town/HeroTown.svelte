@@ -4,7 +4,7 @@
 	 * and is laid on the page's light ground so that only the town is seen: the title stands in its sky. Each home is a
 	 * plate on a thin post whose foot is a point of the picture (percentages of its width and height), and is a link to
 	 * that home. A home that is not in the picture (a village over the hill) is named in a line at the foot instead. On a
-	 * phone the title comes first and the plates show the price alone.
+	 * phone the title comes first and each plate has a row of its own in the sky, on a longer post.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -39,6 +39,13 @@
 	const worded = $derived(has(heading) || has(lead) || primaryShown || secondaryShown);
 	/** Words too long for the sky stand above the picture at every width, as they do on a phone. */
 	const inSky = $derived(pictured && worded && String(heading ?? '').length <= 46 && String(lead ?? '').length <= 80);
+	/**
+	 * On a phone the plates would cover each other, so each has a row of its own: the highest home in the top row, and a
+	 * post from there down to its roof. The picture is 135 of the window's width there, from its right, and 2.2 to 1.
+	 */
+	const percent = (value, other) => parseFloat(at(value, other));
+	const rows = $derived([...standing].sort((a, b) => percent(a.down, 50) - percent(b.down, 50)).map((home) => home.id));
+	const headroom = $derived(`max(0px, ${standing.map((home) => `${(rows.indexOf(home.id) + 1) * 3.5 + 1.25}rem - ${(percent(home.down, 50) * 0.6136).toFixed(2)}vw`).join(', ') || '0px'})`);
 	const at = (value, other) => `${Math.min(100, Math.max(0, Number.isFinite(Number(value)) ? Number(value) : other))}%`;
 </script>
 
@@ -69,13 +76,19 @@
 				</div>
 			{/if}
 			{#if pictured}
-				<div class="town__view">
+				<div class="town__view" style:--town-headroom={headroom}>
 					<SoImage {image} eager={so_eager} sizes="100vw" class={['town__picture', so_o?.picture]} />
 					{#if standing.length}
 						<ul class="town__homes" role="list">
 							{#each homes ?? [] as home (home.id)}
 								{#if standing.includes(home)}
-									<li class={['town__home', so_o?.home, so_oi?.[home.id]?.home]} style:--town-x={at(home.across, 50)} style:--town-y={at(home.down, 50)}>
+									<li
+										class={['town__home', percent(home.across, 50) < 50 && 'town__home--start', so_o?.home, so_oi?.[home.id]?.home]}
+										style:--town-x={at(home.across, 50)}
+										style:--town-y={at(home.down, 50)}
+										style:--town-row={rows.indexOf(home.id)}
+										style:--town-below={(100 - percent(home.down, 50)).toFixed(2)}
+									>
 										<div class={['town__plate', so_o?.plate]}>{@render plate(home)}</div>
 									</li>
 								{/if}
@@ -272,18 +285,32 @@
 			margin-inline-start: -35%;
 			margin-block-start: var(--so-space-md);
 		}
+		.town__view {
+			padding-block-start: var(--town-headroom);
+		}
+		:where(.town__view) :global(.town__picture) {
+			aspect-ratio: 2.2;
+			object-fit: cover;
+			object-position: 50% 100%;
+		}
+		/* From its row down to its roof; the plate flies from the post into the sky, or away from the window's edge. */
+		.town__home {
+			inset-block: calc(var(--town-row) * 3.5rem) calc(var(--town-below) * 0.6136vw);
+			grid-template-rows: auto minmax(0, 1fr);
+			justify-items: end;
+			translate: -100% 0;
+		}
+		.town__home:where(.town__home--start) {
+			justify-items: start;
+			translate: none;
+		}
+		.town__home::after {
+			block-size: auto;
+		}
 		.town__plate {
-			max-inline-size: 8rem;
-		}
-		/* Plates with names would cover each other, so a priced home shows its price and keeps its name for a screen reader. */
-		:where(.town__plate:has(> .town__price)) :global(.town__name) {
-			position: absolute;
-			inset: 0;
-			overflow: clip;
-			color: transparent;
-		}
-		:where(.town__plate) :global(.town__name:where([href])::after) {
-			inset: -8px;
+			max-inline-size: none;
+			z-index: 1;
+			white-space: nowrap;
 		}
 	}
 	@media (min-width: 768px) {

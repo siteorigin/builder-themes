@@ -12,7 +12,7 @@ const LICENSE = 'CC0-1.0';
 const picture = (id: string, file: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${file}`, import.meta.url)), name, alt, license: LICENSE });
 
 export const WAYPOST_MEDIA: PackMediaSource[] = [
-  picture('alder-chair', 'alder-chair.jpg', 'A chair made level', 'An old wooden chair on a sloping floor, made level with small stacks of books under two of its legs'),
+  picture('alder-slope', 'alder-slope.jpg', 'A bedroom on a slope', 'A bedroom whose old floorboards slope down to the right: one foot of the brass bed stands on a block, two legs of a chair on piles of books, and an orange has rolled to the bottom'),
   picture('alder-sheets', 'alder-sheets.jpg', 'Washing day', 'White sheets blowing on a long line behind the house, with a pair of boots below one sheet and two hands pegging it at the top'),
   picture('alder-hero', 'alder-hero.jpg', 'Alder House exterior', 'A long gabled stone country house across a lawn at dusk, its windows lit, with hydrangeas along the front'),
   picture('alder-garden', 'alder-garden.jpg', 'Walled garden', 'The walled garden at Alder House with clipped hedges, a gravel path and the house behind'),
@@ -103,6 +103,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('hh-p6-1', 'hh-p6-1.jpg', 'Orchard House exterior', 'A contemporary single-storey house with a green roof and a lawn'),
   picture('hh-p6-2', 'hh-p6-2.jpg', 'Orchard House living space', 'A light open-plan kitchen and living space with a view to an orchard'),
   picture('hh-p6-3', 'hh-p6-3.jpg', 'Orchard House bedroom', 'A bedroom with sliding doors to a gravel terrace'),
+  picture('sr-close', 'sr-close.jpg', 'The tallest building at dusk', 'Two of the limestone buildings close up from the water at dusk, with lit rooms and deep balconies above the quay'),
   picture('sr-chalk', 'sr-chalk.jpg', 'Roof Four, chalked full size', 'The plan of Roof Four chalked at full size on dark paving, seen from above: one person lies on the chalk bed in the first bedroom and another leans on the chalk kitchen island with a mug'),
   picture('sr-hero', 'sr-hero.jpg', 'Stonewater Residences rendering', 'Illustrative rendering of Stonewater Residences: four limestone buildings with steep gables above a timber promenade, reflected in the water'),
   picture('sr-promenade', 'sr-promenade.jpg', 'The promenade and the old harbour', 'A stone and timber promenade beside calm harbour water, with moored boats and the old town’s slate roofs and church tower across it'),

@@ -186,7 +186,7 @@
 					"label": "Words width",
 					"description": "How many of twelve columns the words take beside what is in the picture, on desktop.",
 					"min": 4,
-					"max": 6,
+					"max": 5,
 					"step": 1,
 					"default": 5,
 					"presets": [

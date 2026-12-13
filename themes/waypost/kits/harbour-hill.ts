@@ -202,7 +202,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           image: sampleImage('hh-town'),
           homes: [
             { id: 'r1', name: 'Quay Cottage', price: '£395,000', link: entryLink(ID.quayCottage), across: 40.4, down: 61, away: false },
-            { id: 'r5', name: 'Harbour Apartment', price: 'Under offer', link: entryLink(ID.harbourApartment), across: 62, down: 57, away: false },
+            { id: 'r5', name: 'Harbour Apartment', price: 'Under offer', link: entryLink(ID.harbourApartment), across: 64, down: 57, away: false },
             { id: 'r2', name: 'Hillside Villa', price: '£925,000', link: entryLink(ID.hillsideVilla), across: 74, down: 37, away: false },
             { id: 'r4', name: 'Orchard House', price: '£780,000', link: entryLink(ID.orchardHouse), across: 87, down: 24.5, away: false },
             { id: 'r3', name: 'Mill House', price: '£1,150,000', link: entryLink(ID.millHouse), across: 50, down: 50, away: true }

@@ -140,7 +140,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           heading: 'The floors slope a little',
           headingLevel: 'h1',
           lead: 'Alder House was a river-keeper’s home before it was a hotel. Fourteen rooms, a walled garden, and breakfast at a long oak table.',
-          image: sampleImage('alder-chair'),
+          image: sampleImage('alder-slope'),
           // The header's own action asks for dates on every screen, so the opening leads to what there is to choose.
           primaryLabel: 'See the rooms',
           primaryLink: pageLink('rooms'),
@@ -148,7 +148,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           secondaryLink: { type: 'none', target: '' },
           note: '',
           facts: []
-        }, { variant: { layout: 'inside' } }),
+        }, { variant: { layout: 'inside' }, overrides: { image: { base: { objectPosition: '80% 50%' } } } }),
         listFrom(
           b,
           b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'From a small double in the old gatehouse to a two-room suite under the beams. Rates shown are illustrative.', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { tone: 'muted' } }),
