@@ -18,6 +18,12 @@ export const EPISODES = {
   first: 'en_octavofirst'
 } as const;
 
+export const GUESTS = {
+  ada: 'en_octavoadarenner',
+  joaquim: 'en_octavojoaquim',
+  suri: 'en_octavosuri'
+} as const;
+
 export const PODCAST_COLLECTIONS: KitCollection[] = [
   {
     key: 'episodes',
@@ -149,7 +155,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
     entryLayout: 'guest',
     inMenu: true,
     entries: [
-      {
+      entry(GUESTS.ada, {
         title: 'Ada Renner',
         publishedAt: '2026-10-22',
         draft: false,
@@ -157,8 +163,8 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('guest-ada'),
         values: { role: 'keeps one paper notebook' },
         body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> The date, and a sentence about why I started it. Not a plan, just a sentence.')
-      },
-      {
+      }),
+      entry(GUESTS.joaquim, {
         title: 'Joaquim Bell',
         publishedAt: '2026-10-08',
         draft: false,
@@ -166,8 +172,8 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('guest-joaquim'),
         values: { role: 'keeps a box of index cards' },
         body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> There isn’t one. A card has no first page, so there is nothing to be nervous about.')
-      },
-      {
+      }),
+      entry(GUESTS.suri, {
         title: 'Suri Hale',
         publishedAt: '2026-09-24',
         draft: false,
@@ -175,7 +181,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('guest-suri'),
         values: { role: 'keeps ten years of old notes' },
         body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> Nothing, for about a week. Then something I am sure I will not need.')
-      }
+      })
     ]
   }
 ];

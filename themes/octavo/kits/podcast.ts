@@ -12,7 +12,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { EPISODES, GREEN_COVER_EPISODE, PODCAST_COLLECTIONS } from './podcast-data';
+import { EPISODES, GREEN_COVER_EPISODE, GUESTS, PODCAST_COLLECTIONS } from './podcast-data';
 import { entryLink } from './entry';
 import { colophon, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
@@ -73,9 +73,9 @@ export const PODCAST_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: '',
           items: [
-            { id: 'a1', quote: 'The date, and a sentence about why I started it. Not a plan, just a sentence.', name: 'Ada Renner', role: 'One paper notebook', source: '', portrait: sampleImage('guest-ada', 'Portrait of Ada Renner'), featured: false },
-            { id: 'a2', quote: 'There isn’t one. A card has no first page, so there is nothing to be nervous about.', name: 'Joaquim Bell', role: 'A box of index cards', source: '', portrait: sampleImage('guest-joaquim', 'Portrait of Joaquim Bell'), featured: false },
-            { id: 'a3', quote: 'Nothing, for about a week. Then something I am sure I will not need.', name: 'Suri Hale', role: 'Ten years of old notes', source: '', portrait: sampleImage('guest-suri', 'Portrait of Suri Hale'), featured: false }
+            { id: 'a1', quote: 'The date, and a sentence about why I started it. Not a plan, just a sentence.', name: 'Ada Renner', role: 'One paper notebook', source: 'Meet Ada', sourceLink: entryLink(GUESTS.ada), portrait: sampleImage('guest-ada', 'Portrait of Ada Renner'), featured: false },
+            { id: 'a2', quote: 'There isn’t one. A card has no first page, so there is nothing to be nervous about.', name: 'Joaquim Bell', role: 'A box of index cards', source: 'Meet Joaquim', sourceLink: entryLink(GUESTS.joaquim), portrait: sampleImage('guest-joaquim', 'Portrait of Joaquim Bell'), featured: false },
+            { id: 'a3', quote: 'Nothing, for about a week. Then something I am sure I will not need.', name: 'Suri Hale', role: 'Ten years of old notes', source: 'Meet Suri', sourceLink: entryLink(GUESTS.suri), portrait: sampleImage('guest-suri', 'Portrait of Suri Hale'), featured: false }
           ]
         }, { variant: { layout: 'answers', tone: 'default' } }),
         b.place('content.media', {
