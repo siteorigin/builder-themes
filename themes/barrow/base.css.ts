@@ -621,7 +621,7 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
    is part of the decision. */
 /* The button grows from 9rem, so beside the quantity it shares a row in any column a phone's width or wider, and
    still drops under it where the column is narrower or its label long. */
-.shop-buy__button.shop-buy__button.shop-buy__button { min-width: 0; min-height: 48px; flex-basis: 9rem; overflow-wrap: anywhere; }
+.shop-buy__button.shop-buy__button.shop-buy__button { min-width: 0; min-height: 48px; flex-basis: var(--buy-button-basis, 9rem); overflow-wrap: anywhere; }
 .shop-buy__quantity.shop-buy__quantity.shop-buy__quantity { border-radius: var(--so-radius-sm); border-color: var(--so-surface-ink-secondary-edge, var(--so-color-muted)); }
 .shop-buy__quantity.shop-buy__quantity.shop-buy__quantity button { font-size: var(--so-text-h3-size); }
 .shop-buy__quantity input { font-variant-numeric: tabular-nums; }
@@ -637,7 +637,7 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
    the strip runs down its start edge at every width, so on a phone the pictures cost one frame's height and the options
    follow them on the first screen; below it, it is a row. The current picture's ring is drawn outside the thumbnail, on
    the page's ground, so it shows whatever the photograph's colours. */
-.shop-gallery__image.shop-gallery__image.shop-gallery__image { background: var(--so-color-picture-mat); border-radius: var(--so-radius-picture); }
+.shop-gallery__image.shop-gallery__image.shop-gallery__image { background: var(--gallery-mat, var(--so-color-picture-mat)); object-fit: var(--gallery-fit, cover); border-radius: var(--so-radius-picture); }
 .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside { flex-direction: row-reverse; align-items: start; }
 .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__frame { flex: 1; }
 /* The strip is never taller than the picture: it takes no height of its own (contain: size), stretches to the frame's,

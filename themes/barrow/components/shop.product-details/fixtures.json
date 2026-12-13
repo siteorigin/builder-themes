@@ -3,7 +3,7 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to my bag"
 		}
 	},
 	"dropdowns-and-no-extras": {
@@ -63,7 +63,7 @@
 				{
 					"component": "shop.purchase",
 					"props": {
-						"buttonLabel": "A button label"
+						"buttonLabel": "Add to cart"
 					}
 				}
 			]
@@ -986,6 +986,127 @@
 					"maxWidth": "260px"
 				}
 			}
+		}
+	},
+	"separate-choices": {
+		"props": {
+			"showDescription": false
+		},
+		"variants": {
+			"layout": "split",
+			"content": "blocks",
+			"tone": "muted"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"variants": {
+						"thumbnails": "beside",
+						"frame": "whole"
+					},
+					"props": {
+						"mat": {
+							"token": "color.surface-alt"
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"unit": "per pair"
+					},
+					"variants": {
+						"size": "large"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"props": {
+						"guideLabel": "Compare the measurements",
+						"guideLink": {
+							"type": "url",
+							"target": "https://example.com/measure"
+						}
+					},
+					"variants": {
+						"presentation": "swatches",
+						"layout": "row"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add the selected size and colour to my bag"
+					},
+					"variants": {
+						"layout": "stacked"
+					},
+					"slots": {
+						"after": [
+							{
+								"kind": "text",
+								"tag": "p",
+								"text": "See delivery options for your address at checkout."
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"own-blocks-rtl": {
+		"lang": "ar",
+		"props": {
+			"showDescription": false,
+			"notes": []
+		},
+		"variants": {
+			"layout": "split",
+			"content": "blocks",
+			"tone": "inverse"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"variants": {
+						"frame": "square",
+						"thumbnails": "below"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"unit": "للقطعة الواحدة"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"props": {
+						"guideLabel": "اعرف مقاسك",
+						"guideLink": {
+							"type": "url",
+							"target": "https://example.com/size"
+						}
+					},
+					"variants": {
+						"presentation": "dropdowns",
+						"layout": "row"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"quantityLabel": "عدد القطع",
+						"buttonLabel": "أضف إلى السلة"
+					}
+				}
+			]
 		}
 	}
 }
