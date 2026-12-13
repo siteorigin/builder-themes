@@ -67,7 +67,8 @@ export function runPaths(root: string, theme: string) {
     pool: join(dir, 'pool.json'),
     synthesis: join(dir, 'synthesis.json'),
     previews: join(dir, 'previews.json'),
-    approvedPool: join(dir, 'packets', 'pool-approved.json'),
+    // Kept with the state, so clearing the evidence can't lose the pool Gate A1 approved.
+    approvedPool: join(stateDir(root), theme, 'pool-approved.json'),
   };
 }
 
@@ -233,15 +234,9 @@ export function dirtyPaths(root: string): string[] {
  */
 export function committedPathsSince(root: string, since: string): string[] {
   const names = (args: string[]) => git(root, args).split(/[\0\n]/).filter(Boolean);
-  // The base branches on the run branch's own remote (origin unless it tracks another): a commit one of them has came
-  // from the base, not from the run. A fork's or a topic's ref doesn't count.
-  let remote = 'origin';
-  try {
-    remote = git(root, ['config', `branch.${branchOf(root)}.remote`]).trim() || 'origin';
-  } catch {
-    // No upstream configured.
-  }
-  const bases = names(['for-each-ref', '--format=%(refname)', `refs/remotes/${remote}`]).filter((r) => /^refs\/remotes\/[^/]+\/(develop|main|master|HEAD)$/.test(r));
+  // The base branches on origin: a commit one of them has came from the base, not from the run. A fork's, a topic's or
+  // any other remote's ref doesn't count, wherever the run branch is pushed.
+  const bases = names(['for-each-ref', '--format=%(refname)', 'refs/remotes/origin']).filter((r) => /^refs\/remotes\/origin\/(develop|main|master|HEAD)$/.test(r));
   const paths = names(['log', '--first-parent', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`]);
   for (const merge of names(['log', '--first-parent', '--merges', '--format=%H', `${since}..HEAD`])) {
     paths.push(...names(['diff-tree', '--cc', '--no-commit-id', '--name-only', '-z', '-r', merge]));
@@ -589,6 +584,18 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
  * Why the recorded packet no longer describes what the author would see: HEAD, the tree or any evidence moved since it
  * was built. Checked before the question is asked, when its answer arrives, and when `next` consumes it. No network.
  */
+/** What the author reads is the packet recorded: the file's bytes hash to its digest. */
+export function packetFileProblems(root: string, theme: string, p: PacketRecord): string[] {
+  const file = join(runPaths(root, theme).packets, `${p.gate}-r${p.round}-${p.inputs.slice(0, 12)}.md`);
+  let bytes: Buffer;
+  try {
+    bytes = readFileSync(file);
+  } catch {
+    return [`${file} is missing: build the packet again`];
+  }
+  return sha256(bytes) === p.digest ? [] : [`${file} is not the packet recorded: build it again`];
+}
+
 export function packetStale(root: string, state: RunState): string[] {
   const gate = STEPS[state.step].gate;
   const p = state.packet;
@@ -600,9 +607,7 @@ export function packetStale(root: string, state: RunState): string[] {
   if (!state.audit || state.audit.report !== p.audit || state.audit.inputs !== p.inputs || state.audit.verdict !== 'pass') {
     out.push('the process audit changed after the packet was built');
   }
-  // What the author reads is the packet recorded.
-  const file = join(runPaths(root, state.theme).packets, `${p.gate}-r${p.round}-${p.inputs.slice(0, 12)}.md`);
-  if (sha256(readIf(file) ?? '') !== p.digest) out.push(`${file} is not the packet recorded: build it again`);
+  out.push(...packetFileProblems(root, state.theme, p));
   if (now.head !== p.head) out.push(`HEAD moved from ${p.head.slice(0, 7)} to ${now.head.slice(0, 7)} after the packet was built`);
   else if (now.digest !== p.inputs) out.push('the packet inputs changed after it was built');
   const dirty = dirtyPaths(root);

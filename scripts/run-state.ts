@@ -17,7 +17,7 @@
  * Runs under plain `node` (erasable TypeScript), like the hook.
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, appendFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import {
   ADOPTABLE,
   AFTER_GATE,
@@ -52,6 +52,7 @@ import {
   headOf,
   isAncestor,
   loadState,
+  packetFileProblems,
   packetInputs,
   positionProblems,
   renderedChanges,
@@ -366,8 +367,8 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
     if (latest !== r) refuse('A newer answer to this packet arrived while checking; run next again.');
     // The pool approved is the pool the packet showed: read once, and the inputs recomputed around it, under the lock.
     const pool = gate === 'A1' ? readFileSync(poolFile) : undefined;
-    if (packetInputs(root, s, gate).digest !== p.inputs || (pool && !pool.equals(readFileSync(poolFile)))) {
-      refuse('The packet\'s inputs changed while checking; build the packet again.');
+    if (packetInputs(root, s, gate).digest !== p.inputs || (pool && !pool.equals(readFileSync(poolFile))) || packetFileProblems(root, theme, p).length) {
+      refuse('The packet\'s inputs or file changed while checking; build the packet again.');
     }
     r.consumed = true;
     let to: Step;
@@ -382,7 +383,7 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
       };
       // The approved pool is kept, so a later edit to pool.json can always be undone.
       if (pool) {
-        mkdirSync(runPaths(root, theme).packets, { recursive: true });
+        mkdirSync(dirname(runPaths(root, theme).approvedPool), { recursive: true });
         writeFileSync(runPaths(root, theme).approvedPool, pool);
       }
       s.outstanding = s.outstanding.filter((g) => g !== gate);

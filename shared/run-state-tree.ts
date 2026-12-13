@@ -9,7 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
 export const REVISION_FILE = 'showcase-revision.json';
 
@@ -53,6 +53,16 @@ export function themeTreeDigest(root: string, theme: string): string {
   return hash.digest('hex');
 }
 
+/** The Builder submodule's checked-out commit: `none` without a checkout, `unreadable` when Git can't say. */
+export function builderHead(root: string): string {
+  if (!existsSync(join(root, 'builder', '.git'))) return 'none';
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: join(root, 'builder'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_DIR: undefined, GIT_WORK_TREE: undefined } }).trim();
+  } catch {
+    return 'unreadable';
+  }
+}
+
 /** The files outside the theme that draw a showcase or kit preview of it: `shared/` and the showcase scripts. */
 function rendererFiles(root: string): string[] {
   const files: string[] = [];
@@ -74,14 +84,7 @@ function rendererFiles(root: string): string[] {
  */
 export function rendererDigest(root: string, mix: string[] = []): string {
   const hash = createHash('sha256');
-  let builder = 'none';
-  if (existsSync(join(root, 'builder', '.git'))) {
-    try {
-      builder = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: join(root, 'builder'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_DIR: undefined, GIT_WORK_TREE: undefined } }).trim();
-    } catch {
-      builder = 'unreadable';
-    }
-  }
+  const builder = builderHead(root);
   hash.update(`builder ${builder}\0`);
   for (const f of rendererFiles(root)) {
     hash.update(f);
@@ -103,13 +106,6 @@ export function rendererNewestChange(root: string, mix: string[] = []): number {
   let newest = 0;
   for (const f of rendererFiles(root)) newest = Math.max(newest, statSync(join(root, f)).mtimeMs);
   for (const theme of mixed(mix)) if (existsSync(join(root, 'themes', theme))) newest = Math.max(newest, newestChange(root, theme));
-  // The Builder's checked-out commit: its HEAD file moves when the submodule is updated.
-  try {
-    const head = execFileSync('git', ['rev-parse', '--git-path', 'HEAD'], { cwd: join(root, 'builder'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_DIR: undefined, GIT_WORK_TREE: undefined } }).trim();
-    newest = Math.max(newest, statSync(resolve(root, 'builder', head)).mtimeMs);
-  } catch {
-    // No Builder checkout.
-  }
   return newest;
 }
 

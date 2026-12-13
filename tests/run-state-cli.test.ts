@@ -8,7 +8,7 @@
 import { execFileSync, spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { rendererDigest, themeTreeDigest } from '../shared/run-state-tree';
 import { GATE_OPTIONS, type RunState } from '../shared/run-state';
@@ -228,6 +228,7 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash('rm -rf .'))).toBe(true);
     expect(denied(bash('mv /tmp/active .git/new-theme/'))).toBe(true);
     expect(denied(bash('rm -rf /tmp/run-state-scratch'))).toBe(false);
+    expect(denied(bash('rm -rf dist build-output'))).toBe(false);
     expect(denied(bash('mkdir -p .tmp/scratch'))).toBe(false);
     // Moving what holds the run away is refused wherever it goes.
     expect(denied(bash('mv scripts/run-state-hook.ts /tmp/'))).toBe(true);
@@ -317,6 +318,14 @@ describe('a new-theme run, held to its steps', () => {
     const md = readFileSync(r.out.match(/Packet: (\S+)/)![1], 'utf8');
     expect(md.split('\n## ')[1]).toMatch(/^Changes since the last approval/);
     expect(md).toMatch(/The reference pool/);
+    // What the author reads is the packet recorded: an edited or missing file is refused until it is built again.
+    const file = r.out.match(/Packet: (\S+)/)![1];
+    writeFileSync(file, md.replace('The reference pool', 'The pool'));
+    expect(cli('check-packet', T).out).toMatch(/is not the packet recorded/);
+    rmSync(file);
+    expect(cli('check-packet', T).out).toMatch(/is missing/);
+    writeFileSync(file, md);
+    expect(cli('check-packet', T).code).toBe(0);
   });
 
   it('withdraws a passing packet when a later audit of it fails', () => {
@@ -559,6 +568,25 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
   });
 
+  it('refuses git and shell commands that would bring in other run-state code or carry the state off', () => {
+    const branch = sh('git', ['rev-parse', '--abbrev-ref', 'HEAD']).trim();
+    sh('git', ['checkout', '-q', '-b', 'old-tooling']);
+    write('shared/run-state-tree.ts', `${readFileSync(join(dir, 'shared/run-state-tree.ts'), 'utf8')}\n// an older revision\n`);
+    commit('older tooling');
+    sh('git', ['checkout', '-q', branch]);
+    expect(denied(bash("git restore --source=old-tooling -- 'shared/*.ts'"))).toBe(true);
+    expect(denied(bash("git -C scripts restore --source=old-tooling -- ':(top)shared/run-state-tree.ts'"))).toBe(true);
+    expect(denied(bash('git reset --hard old-tooling'))).toBe(true);
+    expect(denied(bash('git checkout old-tooling'))).toBe(true);
+    expect(denied(bash('git switch old-tooling'))).toBe(true);
+    expect(denied(bash('git checkout -b another'))).toBe(false);
+    expect(denied(bash(`git restore --source=old-tooling -- themes/${T}/BRIEF.md`))).toBe(false);
+    expect(denied(bash('rsync -a --remove-source-files .git/new-theme/ /tmp/run-state-backup/'))).toBe(true);
+    expect(denied(bash('cd .git && rm -rf new-*'))).toBe(true);
+    expect(denied(bash('rm -f scripts/*.mjs'))).toBe(true);
+    sh('git', ['branch', '-q', '-D', 'old-tooling']);
+  });
+
   it('counts a merged topic’s edits as the step’s own, and a merge of the base for its resolutions alone', () => {
     const start = sh('git', ['rev-parse', 'HEAD']).trim();
     const branch = sh('git', ['rev-parse', '--abbrev-ref', 'HEAD']).trim();
@@ -586,5 +614,40 @@ describe('a new-theme run, held to its steps', () => {
     sh('git', ['update-ref', '-d', 'refs/remotes/origin/topic']);
     sh('git', ['update-ref', '-d', 'refs/remotes/origin/feature/main']);
     sh('git', ['reset', '-q', '--hard', start]);
+  });
+
+  it('keeps a linked worktree’s run in its own Git directory, guarded from any checkout', () => {
+    const main = mkdtempSync(join(tmpdir(), 'run-state-main-'));
+    const linked = `${main}-linked`;
+    const git = (cwd: string, args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' });
+    git(main, ['init', '-q']);
+    git(main, ['config', 'user.email', 'run@example.com']);
+    git(main, ['config', 'user.name', 'Run']);
+    for (const f of FILES) {
+      mkdirSync(join(main, dirname(f)), { recursive: true });
+      copyFileSync(join(process.cwd(), f), join(main, f));
+    }
+    mkdirSync(join(main, 'themes', T), { recursive: true });
+    writeFileSync(join(main, 'themes', T, 'BRIEF.md'), '# Quill\n');
+    writeFileSync(join(main, '.gitignore'), '.tmp/\n');
+    git(main, ['add', '-A']);
+    git(main, ['commit', '-q', '-m', 'init']);
+    git(main, ['worktree', 'add', '-q', '-b', 'run', linked]);
+    const started = spawnSync('node', ['scripts/run-state.ts', 'start', T], { cwd: linked, encoding: 'utf8' });
+    expect(started.status, started.stdout + started.stderr).toBe(0);
+    const admin = join(main, '.git', 'worktrees', basename(linked));
+    expect(readFileSync(join(admin, 'new-theme', 'active'), 'utf8').trim()).toBe(T);
+    const write = (cwd: string) =>
+      spawnSync('node', [join(linked, 'scripts/run-state-hook.mjs')], {
+        cwd,
+        encoding: 'utf8',
+        input: JSON.stringify({ hook_event_name: 'PreToolUse', session_id: 'S', tool_name: 'Write', cwd, tool_input: { file_path: join(admin, 'new-theme', T, 'state.json') } }),
+        env: { ...process.env, CLAUDE_PROJECT_DIR: cwd },
+      }).stdout;
+    // From the linked checkout, and from the primary one, which holds no run of its own.
+    expect(write(linked)).toMatch(/"deny"/);
+    expect(write(main)).toMatch(/"deny"/);
+    rmSync(linked, { recursive: true, force: true });
+    rmSync(main, { recursive: true, force: true });
   });
 });

@@ -10,7 +10,7 @@
 // in settings does the same if this process can't start at all.
 
 import { readFileSync, statSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 
 let input = {};
 try {
@@ -36,13 +36,29 @@ function gitDir(dir) {
 function find(from) {
   let dir = resolve(from);
   for (;;) {
-    const git = gitDir(dir);
+    // A checkout, or a Git directory itself (`.git`, or a linked worktree's `.git/worktrees/<name>`, whose `gitdir`
+    // file names the worktree's `.git`): a path inside one belongs to that checkout's run.
+    let git = gitDir(dir);
+    let root = dir;
+    if (!git && basename(dir) === '.git') {
+      git = dir;
+      root = dirname(dir);
+    } else if (!git) {
+      try {
+        const pointer = readFileSync(join(dir, 'gitdir'), 'utf8').trim();
+        readFileSync(join(dir, 'commondir'));
+        git = dir;
+        root = dirname(resolve(dir, pointer));
+      } catch {
+        // Not a worktree's Git directory.
+      }
+    }
     if (git) {
       try {
-        return { root: dir, active: readFileSync(join(git, 'new-theme', 'active'), 'utf8').trim() || '(empty marker)' };
+        return { root, active: readFileSync(join(git, 'new-theme', 'active'), 'utf8').trim() || '(empty marker)' };
       } catch (e) {
         // Only a marker that isn't there means no run here; one that can't be read is a run the guards can't see.
-        if (e?.code !== 'ENOENT' && e?.code !== 'ENOTDIR') return { root: dir, active: '(unreadable marker)' };
+        if (e?.code !== 'ENOENT' && e?.code !== 'ENOTDIR') return { root, active: '(unreadable marker)' };
       }
     }
     const up = dirname(dir);
