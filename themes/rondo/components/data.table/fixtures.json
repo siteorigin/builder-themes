@@ -131,7 +131,7 @@
               ],
               "col_fee": [
                 {
-                  "text": "0,000"
+                  "text": "$4,000"
                 }
               ]
             }
@@ -156,7 +156,7 @@
               ],
               "col_fee": [
                 {
-                  "text": "0,000"
+                  "text": "$9,500"
                 }
               ]
             }
@@ -181,7 +181,7 @@
               ],
               "col_fee": [
                 {
-                  "text": "0,000"
+                  "text": "$1,200"
                 }
               ]
             }
@@ -206,7 +206,7 @@
               ],
               "col_fee": [
                 {
-                  "text": "0,000"
+                  "text": "$650"
                 }
               ]
             }
@@ -325,7 +325,7 @@
               ],
               "col_fee": [
                 {
-                  "text": "0,000"
+                  "text": "$4,000"
                 }
               ]
             }
@@ -350,7 +350,7 @@
               ],
               "col_fee": [
                 {
-                  "text": "0,000"
+                  "text": "$9,500"
                 }
               ]
             }
@@ -375,7 +375,7 @@
               ],
               "col_fee": [
                 {
-                  "text": "0,000"
+                  "text": "$1,200"
                 }
               ]
             }
@@ -400,7 +400,7 @@
               ],
               "col_fee": [
                 {
-                  "text": "0,000"
+                  "text": "$650"
                 }
               ]
             }
@@ -410,6 +410,698 @@
     },
     "variants": {
       "narrow": "stack"
+    }
+  },
+  "grouped": {
+    "props": {
+      "caption": "Sample rates",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          { "id": "col_0", "label": "Service" },
+          { "id": "col_1", "label": "Format" },
+          { "id": "col_2", "label": "Duration" },
+          { "id": "col_3", "label": "From", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "groupColumnId": "col_0",
+            "cells": { "col_0": [ { "text": "Planning and strategy" } ], "col_1": [], "col_2": [], "col_3": [] }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_0": [ { "text": "Workshop" } ],
+              "col_1": [ { "text": "In person" } ],
+              "col_2": [ { "text": "3 hours" } ],
+              "col_3": [ { "text": "$600" } ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_0": [ { "text": "Type review" } ],
+              "col_1": [ { "text": "On screen", "strong": true } ],
+              "col_2": [ { "text": "60 minutes" } ],
+              "col_3": [ { "text": "$290" } ]
+            }
+          },
+          {
+            "id": "row_4",
+            "groupColumnId": "col_0",
+            "cells": { "col_0": [ { "text": "Design and production" } ], "col_1": [], "col_2": [], "col_3": [] }
+          },
+          {
+            "id": "row_5",
+            "cells": {
+              "col_0": [ { "text": "Signage" } ],
+              "col_1": [ { "text": "On site" } ],
+              "col_2": [ { "text": "1–2 days" } ],
+              "col_3": [ { "text": "$1,650" } ]
+            }
+          },
+          {
+            "id": "row_6",
+            "cells": {
+              "col_0": [ { "text": "Web templates" } ],
+              "col_1": [ { "text": "In the studio" } ],
+              "col_2": [ { "text": "1 week" } ],
+              "col_3": [ { "text": "$4,200" } ]
+            }
+          },
+          {
+            "id": "row_7",
+            "cells": {
+              "col_0": [ { "text": "One-off design session" } ],
+              "col_1": [ { "text": "Check dates", "link": { "type": "url", "target": "https://example.com/calendar" } } ],
+              "col_2": [ { "text": "90 minutes" } ],
+              "col_3": [ { "text": "$400" } ]
+            }
+          }
+        ]
+      },
+      "striped": true
+    },
+    "variants": { "narrow": "default", "density": "default", "tone": "default" }
+  },
+  "grouped-stack": {
+    "props": {
+      "caption": "Workshop prices",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          { "id": "col_0", "label": "Service" },
+          { "id": "col_1", "label": "Format" },
+          { "id": "col_2", "label": "Duration" },
+          { "id": "col_3", "label": "From", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "groupColumnId": "col_0",
+            "cells": { "col_0": [ { "text": "Planning and strategy" } ], "col_1": [], "col_2": [], "col_3": [] }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_0": [ { "text": "Workshop" } ],
+              "col_1": [ { "text": "In person" } ],
+              "col_2": [ { "text": "3 hours" } ],
+              "col_3": [ { "text": "$600" } ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_0": [ { "text": "Type review" } ],
+              "col_1": [ { "text": "On screen", "strong": true } ],
+              "col_2": [ { "text": "60 minutes" } ],
+              "col_3": [ { "text": "$290" } ]
+            }
+          },
+          {
+            "id": "row_4",
+            "groupColumnId": "col_0",
+            "cells": { "col_0": [ { "text": "Design and production" } ], "col_1": [], "col_2": [], "col_3": [] }
+          },
+          {
+            "id": "row_5",
+            "cells": {
+              "col_0": [ { "text": "Signage" } ],
+              "col_1": [ { "text": "On site" } ],
+              "col_2": [ { "text": "1–2 days" } ],
+              "col_3": [ { "text": "$1,650" } ]
+            }
+          },
+          {
+            "id": "row_6",
+            "cells": {
+              "col_0": [ { "text": "Web templates" } ],
+              "col_1": [ { "text": "In the studio" } ],
+              "col_2": [ { "text": "1 week" } ],
+              "col_3": [ { "text": "$4,200" } ]
+            }
+          },
+          {
+            "id": "row_7",
+            "cells": {
+              "col_0": [ { "text": "One-off design session" } ],
+              "col_1": [ { "text": "Check dates", "link": { "type": "url", "target": "https://example.com/calendar" } } ],
+              "col_2": [ { "text": "90 minutes" } ],
+              "col_3": [ { "text": "$400" } ]
+            }
+          }
+        ]
+      },
+      "striped": true
+    },
+    "variants": { "density": "compact", "narrow": "stack", "tone": "inverse" }
+  },
+  "twelve": {
+    "props": {
+      "caption": "Open places by day",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          { "id": "col_0", "label": "Department" },
+          { "id": "col_1", "label": "Mon 10:00" },
+          { "id": "col_2", "label": "Mon 14:00" },
+          { "id": "col_3", "label": "Tue 10:00" },
+          { "id": "col_4", "label": "Tue 14:00" },
+          { "id": "col_5", "label": "Wed 10:00" },
+          { "id": "col_6", "label": "Wed 14:00" },
+          { "id": "col_7", "label": "Thu 10:00" },
+          { "id": "col_8", "label": "Thu 14:00" },
+          { "id": "col_9", "label": "Fri 10:00" },
+          { "id": "col_10", "label": "Fri 14:00" },
+          { "id": "col_11", "label": "Weekend \"drop-ins\"", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "groupColumnId": "col_0",
+            "cells": {
+              "col_0": [ { "text": "Morning and afternoon places" } ],
+              "col_1": [],
+              "col_2": [],
+              "col_3": [],
+              "col_4": [],
+              "col_5": [],
+              "col_6": [],
+              "col_7": [],
+              "col_8": [],
+              "col_9": [],
+              "col_10": [],
+              "col_11": []
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_0": [ { "text": "Photo studio" } ],
+              "col_1": [ { "text": "7" } ],
+              "col_2": [ { "text": "6" } ],
+              "col_3": [ { "text": "5" } ],
+              "col_4": [ { "text": "4" } ],
+              "col_5": [ { "text": "3" } ],
+              "col_6": [ { "text": "2" } ],
+              "col_7": [ { "text": "7" } ],
+              "col_8": [ { "text": "6" } ],
+              "col_9": [ { "text": "5" } ],
+              "col_10": [ { "text": "4" } ],
+              "col_11": [ { "text": "By request" } ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_0": [ { "text": "Letterpress" } ],
+              "col_1": [ { "text": "6" } ],
+              "col_2": [ { "text": "5" } ],
+              "col_3": [ { "text": "4" } ],
+              "col_4": [ { "text": "3" } ],
+              "col_5": [ { "text": "2" } ],
+              "col_6": [ { "text": "1" } ],
+              "col_7": [ { "text": "6" } ],
+              "col_8": [ { "text": "5" } ],
+              "col_9": [ { "text": "4" } ],
+              "col_10": [ { "text": "3" } ],
+              "col_11": [ { "text": "By request" } ]
+            }
+          },
+          {
+            "id": "row_4",
+            "cells": {
+              "col_0": [ { "text": "Proofing room" } ],
+              "col_1": [ { "text": "5" } ],
+              "col_2": [ { "text": "4" } ],
+              "col_3": [ { "text": "3" } ],
+              "col_4": [ { "text": "2" } ],
+              "col_5": [ { "text": "1" } ],
+              "col_6": [ { "text": "0" } ],
+              "col_7": [ { "text": "5" } ],
+              "col_8": [ { "text": "4" } ],
+              "col_9": [ { "text": "3" } ],
+              "col_10": [ { "text": "2" } ],
+              "col_11": [ { "text": "By request" } ]
+            }
+          }
+        ]
+      }
+    },
+    "variants": { "narrow": "stack", "tone": "muted" }
+  },
+  "twelve-scroll": {
+    "props": {
+      "caption": "Open places",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          { "id": "col_0", "label": "Department" },
+          { "id": "col_1", "label": "Mon 10:00" },
+          { "id": "col_2", "label": "Mon 14:00" },
+          { "id": "col_3", "label": "Tue 10:00" },
+          { "id": "col_4", "label": "Tue 14:00" },
+          { "id": "col_5", "label": "Wed 10:00" },
+          { "id": "col_6", "label": "Wed 14:00" },
+          { "id": "col_7", "label": "Thu 10:00" },
+          { "id": "col_8", "label": "Thu 14:00" },
+          { "id": "col_9", "label": "Fri 10:00" },
+          { "id": "col_10", "label": "Fri 14:00" },
+          { "id": "col_11", "label": "Weekend \"drop-ins\"", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "groupColumnId": "col_0",
+            "cells": {
+              "col_0": [ { "text": "Morning and afternoon places" } ],
+              "col_1": [],
+              "col_2": [],
+              "col_3": [],
+              "col_4": [],
+              "col_5": [],
+              "col_6": [],
+              "col_7": [],
+              "col_8": [],
+              "col_9": [],
+              "col_10": [],
+              "col_11": []
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_0": [ { "text": "Photo studio" } ],
+              "col_1": [ { "text": "7" } ],
+              "col_2": [ { "text": "6" } ],
+              "col_3": [ { "text": "5" } ],
+              "col_4": [ { "text": "4" } ],
+              "col_5": [ { "text": "3" } ],
+              "col_6": [ { "text": "2" } ],
+              "col_7": [ { "text": "7" } ],
+              "col_8": [ { "text": "6" } ],
+              "col_9": [ { "text": "5" } ],
+              "col_10": [ { "text": "4" } ],
+              "col_11": [ { "text": "By request" } ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_0": [ { "text": "Letterpress" } ],
+              "col_1": [ { "text": "6" } ],
+              "col_2": [ { "text": "5" } ],
+              "col_3": [ { "text": "4" } ],
+              "col_4": [ { "text": "3" } ],
+              "col_5": [ { "text": "2" } ],
+              "col_6": [ { "text": "1" } ],
+              "col_7": [ { "text": "6" } ],
+              "col_8": [ { "text": "5" } ],
+              "col_9": [ { "text": "4" } ],
+              "col_10": [ { "text": "3" } ],
+              "col_11": [ { "text": "By request" } ]
+            }
+          },
+          {
+            "id": "row_4",
+            "cells": {
+              "col_0": [ { "text": "Proofing room" } ],
+              "col_1": [ { "text": "5" } ],
+              "col_2": [ { "text": "4" } ],
+              "col_3": [ { "text": "3" } ],
+              "col_4": [ { "text": "2" } ],
+              "col_5": [ { "text": "1" } ],
+              "col_6": [ { "text": "0" } ],
+              "col_7": [ { "text": "5" } ],
+              "col_8": [ { "text": "4" } ],
+              "col_9": [ { "text": "3" } ],
+              "col_10": [ { "text": "2" } ],
+              "col_11": [ { "text": "By request" } ]
+            }
+          }
+        ]
+      }
+    },
+    "variants": { "narrow": "default", "density": "compact" }
+  },
+  "long-one": {
+    "props": {
+      "caption": "Type classes",
+      "table": {
+        "columns": [
+          { "id": "col_0", "label": "The name of a long workshop series" },
+          { "id": "col_1", "label": "Dates and times (local time)" },
+          { "id": "col_2", "label": "What you’ll leave with" },
+          { "id": "col_3", "label": "Price", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_0": [ { "text": "SupercalifragilisticexpialidociousTypesettingOnALetterpress" } ],
+              "col_1": [ { "text": "08:30–12:45" } ],
+              "col_2": [ { "text": "A proof of your type and a full set of test impressions to take away." } ],
+              "col_3": [ { "text": "R5,000.00" } ]
+            }
+          }
+        ]
+      },
+      "rowHeaders": true
+    },
+    "variants": { "narrow": "stack" }
+  },
+  "sixty": {
+    "props": {
+      "caption": "Studio timetable",
+      "striped": true,
+      "table": {
+        "columns": [ { "id": "col_0", "label": "Session" }, { "id": "col_1", "label": "Time" }, { "id": "col_2", "label": "Availability", "align": "end" } ],
+        "rows": [
+          { "id": "row_1", "cells": { "col_0": [ { "text": "Session 1" } ], "col_1": [ { "text": "08:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_2",
+            "cells": { "col_0": [ { "text": "Session 2" } ], "col_1": [ { "text": "09:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          {
+            "id": "row_3",
+            "cells": { "col_0": [ { "text": "Session 3" } ], "col_1": [ { "text": "10:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          {
+            "id": "row_4",
+            "cells": { "col_0": [ { "text": "Session 4" } ], "col_1": [ { "text": "11:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          {
+            "id": "row_5",
+            "cells": { "col_0": [ { "text": "Session 5" } ], "col_1": [ { "text": "12:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          { "id": "row_6", "cells": { "col_0": [ { "text": "Session 6" } ], "col_1": [ { "text": "13:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_7",
+            "cells": { "col_0": [ { "text": "Session 7" } ], "col_1": [ { "text": "14:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          {
+            "id": "row_8",
+            "cells": { "col_0": [ { "text": "Session 8" } ], "col_1": [ { "text": "15:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          {
+            "id": "row_9",
+            "cells": { "col_0": [ { "text": "Session 9" } ], "col_1": [ { "text": "16:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          {
+            "id": "row_10",
+            "cells": { "col_0": [ { "text": "Session 10" } ], "col_1": [ { "text": "17:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          { "id": "row_11", "cells": { "col_0": [ { "text": "Session 11" } ], "col_1": [ { "text": "08:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_12",
+            "cells": { "col_0": [ { "text": "Session 12" } ], "col_1": [ { "text": "09:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          {
+            "id": "row_13",
+            "cells": { "col_0": [ { "text": "Session 13" } ], "col_1": [ { "text": "10:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          {
+            "id": "row_14",
+            "cells": { "col_0": [ { "text": "Session 14" } ], "col_1": [ { "text": "11:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          {
+            "id": "row_15",
+            "cells": { "col_0": [ { "text": "Session 15" } ], "col_1": [ { "text": "12:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          { "id": "row_16", "cells": { "col_0": [ { "text": "Session 16" } ], "col_1": [ { "text": "13:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_17",
+            "cells": { "col_0": [ { "text": "Session 17" } ], "col_1": [ { "text": "14:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          {
+            "id": "row_18",
+            "cells": { "col_0": [ { "text": "Session 18" } ], "col_1": [ { "text": "15:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          {
+            "id": "row_19",
+            "cells": { "col_0": [ { "text": "Session 19" } ], "col_1": [ { "text": "16:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          {
+            "id": "row_20",
+            "cells": { "col_0": [ { "text": "Session 20" } ], "col_1": [ { "text": "17:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          { "id": "row_21", "cells": { "col_0": [ { "text": "Session 21" } ], "col_1": [ { "text": "08:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_22",
+            "cells": { "col_0": [ { "text": "Session 22" } ], "col_1": [ { "text": "09:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          {
+            "id": "row_23",
+            "cells": { "col_0": [ { "text": "Session 23" } ], "col_1": [ { "text": "10:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          {
+            "id": "row_24",
+            "cells": { "col_0": [ { "text": "Session 24" } ], "col_1": [ { "text": "11:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          {
+            "id": "row_25",
+            "cells": { "col_0": [ { "text": "Session 25" } ], "col_1": [ { "text": "12:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          { "id": "row_26", "cells": { "col_0": [ { "text": "Session 26" } ], "col_1": [ { "text": "13:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_27",
+            "cells": { "col_0": [ { "text": "Session 27" } ], "col_1": [ { "text": "14:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          {
+            "id": "row_28",
+            "cells": { "col_0": [ { "text": "Session 28" } ], "col_1": [ { "text": "15:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          {
+            "id": "row_29",
+            "cells": { "col_0": [ { "text": "Session 29" } ], "col_1": [ { "text": "16:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          {
+            "id": "row_30",
+            "cells": { "col_0": [ { "text": "Session 30" } ], "col_1": [ { "text": "17:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          { "id": "row_31", "cells": { "col_0": [ { "text": "Session 31" } ], "col_1": [ { "text": "08:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_32",
+            "cells": { "col_0": [ { "text": "Session 32" } ], "col_1": [ { "text": "09:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          {
+            "id": "row_33",
+            "cells": { "col_0": [ { "text": "Session 33" } ], "col_1": [ { "text": "10:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          {
+            "id": "row_34",
+            "cells": { "col_0": [ { "text": "Session 34" } ], "col_1": [ { "text": "11:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          {
+            "id": "row_35",
+            "cells": { "col_0": [ { "text": "Session 35" } ], "col_1": [ { "text": "12:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          { "id": "row_36", "cells": { "col_0": [ { "text": "Session 36" } ], "col_1": [ { "text": "13:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_37",
+            "cells": { "col_0": [ { "text": "Session 37" } ], "col_1": [ { "text": "14:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          {
+            "id": "row_38",
+            "cells": { "col_0": [ { "text": "Session 38" } ], "col_1": [ { "text": "15:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          {
+            "id": "row_39",
+            "cells": { "col_0": [ { "text": "Session 39" } ], "col_1": [ { "text": "16:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          {
+            "id": "row_40",
+            "cells": { "col_0": [ { "text": "Session 40" } ], "col_1": [ { "text": "17:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          { "id": "row_41", "cells": { "col_0": [ { "text": "Session 41" } ], "col_1": [ { "text": "08:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_42",
+            "cells": { "col_0": [ { "text": "Session 42" } ], "col_1": [ { "text": "09:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          {
+            "id": "row_43",
+            "cells": { "col_0": [ { "text": "Session 43" } ], "col_1": [ { "text": "10:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          {
+            "id": "row_44",
+            "cells": { "col_0": [ { "text": "Session 44" } ], "col_1": [ { "text": "11:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          {
+            "id": "row_45",
+            "cells": { "col_0": [ { "text": "Session 45" } ], "col_1": [ { "text": "12:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          { "id": "row_46", "cells": { "col_0": [ { "text": "Session 46" } ], "col_1": [ { "text": "13:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_47",
+            "cells": { "col_0": [ { "text": "Session 47" } ], "col_1": [ { "text": "14:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          {
+            "id": "row_48",
+            "cells": { "col_0": [ { "text": "Session 48" } ], "col_1": [ { "text": "15:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          {
+            "id": "row_49",
+            "cells": { "col_0": [ { "text": "Session 49" } ], "col_1": [ { "text": "16:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          {
+            "id": "row_50",
+            "cells": { "col_0": [ { "text": "Session 50" } ], "col_1": [ { "text": "17:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          { "id": "row_51", "cells": { "col_0": [ { "text": "Session 51" } ], "col_1": [ { "text": "08:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_52",
+            "cells": { "col_0": [ { "text": "Session 52" } ], "col_1": [ { "text": "09:30" } ], "col_2": [ { "text": "4 places" } ] }
+          },
+          {
+            "id": "row_53",
+            "cells": { "col_0": [ { "text": "Session 53" } ], "col_1": [ { "text": "10:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          {
+            "id": "row_54",
+            "cells": { "col_0": [ { "text": "Session 54" } ], "col_1": [ { "text": "11:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          {
+            "id": "row_55",
+            "cells": { "col_0": [ { "text": "Session 55" } ], "col_1": [ { "text": "12:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          { "id": "row_56", "cells": { "col_0": [ { "text": "Session 56" } ], "col_1": [ { "text": "13:30" } ], "col_2": [ { "text": "Full" } ] } },
+          {
+            "id": "row_57",
+            "cells": { "col_0": [ { "text": "Session 57" } ], "col_1": [ { "text": "14:30" } ], "col_2": [ { "text": "1 places" } ] }
+          },
+          {
+            "id": "row_58",
+            "cells": { "col_0": [ { "text": "Session 58" } ], "col_1": [ { "text": "15:30" } ], "col_2": [ { "text": "2 places" } ] }
+          },
+          {
+            "id": "row_59",
+            "cells": { "col_0": [ { "text": "Session 59" } ], "col_1": [ { "text": "16:30" } ], "col_2": [ { "text": "3 places" } ] }
+          },
+          {
+            "id": "row_60",
+            "cells": { "col_0": [ { "text": "Session 60" } ], "col_1": [ { "text": "17:30" } ], "col_2": [ { "text": "4 places" } ] }
+          }
+        ]
+      }
+    },
+    "variants": { "density": "compact" }
+  },
+  "arabic-stack": {
+    "lang": "ar",
+    "props": {
+      "caption": "مواعيد الورش",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          { "id": "col_day", "label": "اليوم" },
+          { "id": "col_workshop", "label": "الورشة" },
+          { "id": "col_teacher", "label": "المرشد" },
+          { "id": "col_time", "label": "الوقت", "align": "end" },
+          { "id": "col_price", "label": "السعر", "align": "end" },
+          { "id": "col_phone", "label": "الهاتف", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_day": [ { "text": "الاثنين" } ],
+              "col_workshop": [ { "text": "ورشة الهوية" } ],
+              "col_teacher": [ { "text": "سارة" } ],
+              "col_time": [ { "text": "10:00" } ],
+              "col_price": [ { "text": "$45" } ],
+              "col_phone": [ { "text": "+961 1 555 0142" } ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_day": [ { "text": "الأربعاء" } ],
+              "col_workshop": [ { "text": "ورشة الخط" } ],
+              "col_teacher": [ { "text": "رامي" } ],
+              "col_time": [ { "text": "18:30" } ],
+              "col_price": [ { "text": "$40" } ],
+              "col_phone": [ { "text": "+961 1 555 0199" } ]
+            }
+          }
+        ]
+      },
+      "eyebrow": "",
+      "heading": "برنامج الورش",
+      "lead": ""
+    },
+    "variants": { "narrow": "stack", "tone": "inverse" }
+  },
+  "no-rows": {
+    "props": {
+      "heading": "",
+      "eyebrow": " ",
+      "lead": "",
+      "caption": "",
+      "table": { "columns": [ { "id": "col_0", "label": "Date", "align": "end" } ], "rows": [] }
+    }
+  },
+  "one": {
+    "props": {
+      "caption": "Next session",
+      "table": {
+        "columns": [ { "id": "col_0", "label": "Starting time", "align": "end" } ],
+        "rows": [ { "id": "row_1", "cells": { "col_0": [ { "text": "14:00" } ] } } ]
+      }
+    },
+    "variants": { "narrow": "stack" }
+  },
+  "arabic": {
+    "lang": "ar",
+    "props": {
+      "caption": "مواعيد الورش",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          { "id": "col_day", "label": "اليوم" },
+          { "id": "col_workshop", "label": "الورشة" },
+          { "id": "col_teacher", "label": "المرشد" },
+          { "id": "col_time", "label": "الوقت", "align": "end" },
+          { "id": "col_price", "label": "السعر", "align": "end" },
+          { "id": "col_phone", "label": "الهاتف", "align": "end" }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_day": [ { "text": "الاثنين" } ],
+              "col_workshop": [ { "text": "ورشة الهوية" } ],
+              "col_teacher": [ { "text": "سارة" } ],
+              "col_time": [ { "text": "10:00" } ],
+              "col_price": [ { "text": "$45" } ],
+              "col_phone": [ { "text": "+961 1 555 0142" } ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_day": [ { "text": "الأربعاء" } ],
+              "col_workshop": [ { "text": "ورشة الخط" } ],
+              "col_teacher": [ { "text": "رامي" } ],
+              "col_time": [ { "text": "18:30" } ],
+              "col_price": [ { "text": "$40" } ],
+              "col_phone": [ { "text": "+961 1 555 0199" } ]
+            }
+          }
+        ]
+      },
+      "eyebrow": "",
+      "heading": "برنامج الورش",
+      "lead": ""
+    },
+    "variants": { "tone": "muted", "density": "compact" }
+  },
+  "title-only": {
+    "props": {
+      "heading": "New workshops coming soon",
+      "lead": "Join the mailing list for the next set of dates.",
+      "table": { "columns": [ { "id": "col_0", "label": "Date", "align": "end" } ], "rows": [] }
     }
   }
 }

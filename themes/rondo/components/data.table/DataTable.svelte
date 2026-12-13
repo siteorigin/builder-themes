@@ -12,6 +12,7 @@
 	 * caption, else the heading. Or, with "One row under another", a phone reads each row as a short group: its first
 	 * cell as the title and every other cell under its column's name. Printed, every column is on the sheet.
 	 */
+	import { has } from '../runtime/util.js';
 	import SoTable from '../runtime/Table.svelte';
 
 	let {
@@ -22,6 +23,9 @@
 		caption = 'Sample timetable',
 		table,
 		rowHeaders = false,
+		striped = false,
+		so_editing,
+		variant_density = 'default',
 		variant_tone = 'default',
 		variant_narrow = 'default',
 		so_text,
@@ -34,34 +38,46 @@
 
 	const text = (v) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
 	/**
-	 * Each column's name, for the cells to carry once the rows are stacked on a phone and the header row is out of sight:
+	 * Each column's name, for the cells to carry once the rows are stacked and the header row is out of sight:
 	 * the runtime Table draws the cells, so the names reach them as custom properties its styles write out before each.
 	 */
 	const labels = $derived(
 		variant_narrow === 'stack' ? (Array.isArray(table?.columns) ? table.columns : []).map((c, i) => `--table-label-${i + 1}: ${JSON.stringify(text(c?.label))}`).join('; ') : undefined
 	);
-	const headingText = $derived(text(heading).trim());
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const populated = $derived(so_editing === true || (table?.rows?.length > 0 && table?.columns?.length > 0));
 </script>
 
-<section style={labels} class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, `so-table--narrow-${variant_narrow}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section
+	hidden={!hasIntro && !populated}
+	style={labels}
+	class={[
+		'so-table',
+		'so-section',
+		`so-table--tone-${variant_tone}`,
+		`so-table--narrow-${variant_narrow}`,
+		variant_density === 'compact' && 'so-table--compact',
+		striped && 'so-table--striped',
+		so_o?.root,
+		className
+	]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
 	<div class={['so-table__inner', so_o?.container]}>
-		{#if eyebrow || headingText || lead}
+		{#if hasIntro}
 			<div class={['so-table__intro', so_o?.intro]}>
-				{#if eyebrow}<p data-so-text={so_text?.('eyebrow')} class="so-table__eyebrow">{eyebrow}</p>{/if}
-				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
-				{#if headingText}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h2>
-					{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="so-table__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if lead}<p data-so-text={so_text?.('lead')} class={['so-table__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<SoTable {table} {caption} label={headingText} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+		{#if populated}
+			<SoTable {table} {caption} {rowHeaders} label={heading}
+				tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead}
+				groupHeadClass={so_o?.groupHead} cellClass={so_o?.cell} />
+		{/if}
 	</div>
 </section>
 
@@ -118,7 +134,7 @@
 	.so-table__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -135,7 +151,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.so-table__lead {
 		max-width: 34rem;
@@ -149,9 +165,16 @@
 	}
 	:where(.so-table--tone-inverse) .so-table__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.8;
+
 	}
 
+	.so-table:where([hidden]) {
+		display: none;
+	}
+	.so-table:where(.so-table--compact) {
+		--so-table-cell-padding-block: var(--so-space-xs);
+		--so-table-cell-padding-inline: var(--so-space-sm);
+	}
 
 	/* The table under a heavy rule: column headings over a hairline, hairline rows, the first column in display type
 	   and every figure on tabular numerals. These rules outweigh the runtime Table's own scoped ones. */
@@ -162,7 +185,7 @@
 	}
 	/* design-lint-allow selector-weight: outweighs the runtime's cell */
 	.so-table__inner :global(.so-table__cell) {
-		padding-block: var(--so-space-md);
+		padding-block: var(--so-table-cell-padding-block, var(--so-space-md));
 	}
 	/* design-lint-allow selector-weight: outweighs the runtime's column heading */
 	.so-table__inner :global(.so-table__column-head) {
@@ -191,11 +214,26 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: inherit;
 	}
+	/* Group headings use the label face on one square patch of accent. The runtime
+	   keeps the text in view over the columns as they scroll under it. */
+	.so-table :global(th:where([scope='rowgroup']) > span) {
+		padding: var(--so-space-xs) var(--so-space-sm);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		background: var(--so-color-accent);
+		color: var(--so-color-inverse);
+	}
+	.so-table:where(.so-table--striped) :global(tbody tr:where(:nth-child(even of :has(td)))) {
+		background: color-mix(in srgb, currentColor 6%, transparent);
+	}
+
 	/* One row under another, on a phone: the header row leaves the page but not the reading order, and each cell after the
 	   first says its column's name above it. */
-	@media (max-width: 767.98px) {
+	@media screen and (max-width: 767.98px) {
 		:where(.so-table--narrow-stack) .so-table__inner :global(:is(table, tbody, tr, caption, td, tbody th)) {
 			display: block;
 			width: auto;
@@ -204,7 +242,7 @@
 			text-align: start;
 			/* A stacked cell has the whole line: its words go down whole, and only one longer than the line breaks. */
 			hyphens: manual;
-			overflow-wrap: break-word;
+			overflow-wrap: anywhere;
 		}
 		:where(.so-table--narrow-stack) .so-table__inner :global(thead) {
 			display: block;
@@ -218,7 +256,7 @@
 			contain: strict;
 		}
 		:where(.so-table--narrow-stack) .so-table__inner :global(tbody tr) {
-			padding-block: var(--so-space-md);
+			padding-block: var(--so-table-cell-padding-block, var(--so-space-md));
 			border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 		}
 		/* design-lint-allow selector-weight: outweighs the runtime's cell */
@@ -239,14 +277,15 @@
 			content: none;
 		}
 		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell:not(:first-child))::before) {
-			content: var(--table-label);
+			content: var(--table-label, '');
+			content: var(--table-label, '') / '';
 			display: block;
 			font-family: var(--so-text-eyebrow-family);
 			font-size: var(--so-text-small-size);
 			line-height: var(--so-text-small-line-height);
 			font-weight: var(--so-text-eyebrow-weight);
 			letter-spacing: var(--so-text-eyebrow-tracking);
-			opacity: 0.75;
+			unicode-bidi: isolate;
 		}
 		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(2)) {
 			--table-label: var(--table-label-2, '');
@@ -268,6 +307,18 @@
 		}
 		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(8)) {
 			--table-label: var(--table-label-8, '');
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(9)) {
+			--table-label: var(--table-label-9, '');
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(10)) {
+			--table-label: var(--table-label-10, '');
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(11)) {
+			--table-label: var(--table-label-11, '');
+		}
+		:where(.so-table--narrow-stack) :global(:where(tbody .so-table__cell):nth-child(12)) {
+			--table-label: var(--table-label-12, '');
 		}
 	}
 	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and

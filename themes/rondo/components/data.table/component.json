@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"description": "A ruled timetable, price list or comparison. Use group headings between sets of rows, tint alternate rows and choose scrolling or a labelled stack on narrow screens.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -164,6 +164,12 @@
 			"type": "boolean",
 			"label": "Use the first column as row headings",
 			"default": false
+		},
+		"striped": {
+			"type": "boolean",
+			"label": "Tint alternate rows",
+			"default": false,
+			"group": "Layout"
 		}
 	},
 	"parts": {
@@ -216,6 +222,10 @@
 			"nodeId": "columnHead",
 			"label": "Column heading",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -224,6 +234,10 @@
 			"nodeId": "rowHead",
 			"label": "Row heading",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -232,8 +246,31 @@
 			"nodeId": "cell",
 			"label": "Cell",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
+			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
 			]
 		}
 	},
@@ -266,6 +303,23 @@
 					"label": "One row under another"
 				}
 			}
+		},
+		"density": {
+			"label": "Density",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
 		}
-	}
+	},
+	"copyFields": [
+		"eyebrow",
+		"lead"
+	]
 }

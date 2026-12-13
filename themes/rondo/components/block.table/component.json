@@ -2,7 +2,7 @@
 	"componentId": "block.table",
 	"contractVersion": 1,
 	"name": "Table",
-	"description": "A table with named columns and an optional caption, such as a price list, a timetable or a comparison, with no heading or section of its own. Every cell keeps its column header, and a wide table scrolls sideways on a phone. A block: it goes inside a column, a grid cell or a component’s slot, or into a design that supplies the heading and spacing around it.",
+	"description": "A table for a column or content slot. Keep row headings in view as values scroll, or stack cells with their column names when space is tight.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -113,6 +113,12 @@
 			"type": "boolean",
 			"label": "Use the first column as row headings",
 			"default": false
+		},
+		"striped": {
+			"type": "boolean",
+			"label": "Tint alternate rows",
+			"default": false,
+			"group": "Layout"
 		}
 	},
 	"parts": {
@@ -175,6 +181,15 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
 		}
 	},
 	"variantAxes": {
@@ -188,6 +203,19 @@
 				},
 				"compact": {
 					"label": "Compact"
+				}
+			}
+		},
+		"narrow": {
+			"label": "In a narrow column",
+			"prop": "variant_narrow",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Scrolls sideways"
+				},
+				"stack": {
+					"label": "One row under another"
 				}
 			}
 		}
