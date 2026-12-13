@@ -59,6 +59,9 @@
 		].filter(Boolean)
 	);
 	const actions = $derived(plans.some(hasAction));
+	// Use the same scale across the row, including when one amount has another group of digits.
+	const measure = (price) => String(price ?? '').split(/[ \n]+/).reduce((n, word) => Math.max(n, Array.from(word).length), 1);
+	const priceMeasure = $derived(Math.max(1, ...plans.map(plan => measure(plan.price))));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** The recommended plan's column, set on the dark ground (white on a dark section, through so-surface). */
 	const flat = (plan) => plan.key === variant_highlight;
@@ -86,7 +89,7 @@
 			{#if has(plans) || has(note)}
 				<div class={['compare__body', so_o?.body]}>
 					{#if has(plans)}
-						<table class="compare__table" aria-labelledby={has(heading) ? headingId : undefined}>
+						<table class="compare__table" style:--compare-amount={priceMeasure} aria-labelledby={has(heading) ? headingId : undefined}>
 							<thead>
 								<tr class={['compare__plans', so_o?.plans]}>
 									<td class="compare__corner"></td>
@@ -306,7 +309,7 @@
 	.compare__price {
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
+		font-size: clamp(var(--so-text-body-size), 160cqi / var(--compare-amount), var(--so-text-h2-size));
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
@@ -487,6 +490,8 @@
 			vertical-align: top;
 		}
 		.compare__plan {
+			/* Keep the figures level when the recommendation adds an extra line above one of them. */
+			vertical-align: bottom;
 			padding-block: var(--so-space-lg) var(--so-space-md);
 			padding-inline: var(--so-space-md);
 			border-block-start: 1px solid currentColor;
@@ -603,17 +608,9 @@
 			font-size: var(--so-text-lead-size);
 		}
 	}
-	@container plan (max-width: 10rem) {
-		.compare__price {
-			font-size: var(--so-text-h3-size);
-		}
-	}
 	@container plan (max-width: 7rem) {
 		.compare__plan-name {
 			font-size: var(--so-text-body-size);
-		}
-		.compare__price {
-			font-size: var(--so-text-lead-size);
 		}
 	}
 </style>

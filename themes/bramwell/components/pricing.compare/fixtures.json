@@ -1451,5 +1451,121 @@
 			],
 			"note": "يمكنك طلب عرض مكتوب."
 		}
+	},
+	"grouped-digits": {
+		"props": {
+			"planFour": {
+				"name": "Group",
+				"price": "€108,900",
+				"period": "per year",
+				"actionLabel": "Discuss a group",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@northline.example"
+				}
+			},
+			"features": [
+				{
+					"id": "a",
+					"feature": "Written findings",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "b",
+					"feature": "Monthly check-in call",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "c",
+					"feature": "Planning session",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "d",
+					"feature": "Time with a partner",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Two sessions",
+					"two": "text",
+					"twoNote": "Each quarter",
+					"three": "text",
+					"threeNote": "Weekly",
+					"four": "text",
+					"fourNote": "Embedded"
+				},
+				{
+					"id": "e",
+					"feature": "Several entities",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				}
+			],
+			"planOne": {
+				"name": "Business review",
+				"price": "€1,850",
+				"period": "fixed fee",
+				"actionLabel": "Discuss a review",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@northline.example"
+				}
+			},
+			"planTwo": {
+				"name": "Quarterly advisory",
+				"price": "€20,500",
+				"period": "per quarter",
+				"actionLabel": "Discuss advisory",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@northline.example"
+				}
+			},
+			"planThree": {
+				"name": "Partner",
+				"price": "€94,600",
+				"period": "per quarter",
+				"actionLabel": "Discuss Partner",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@northline.example"
+				}
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"highlight": "four",
+			"layout": "wide"
+		}
 	}
 }
