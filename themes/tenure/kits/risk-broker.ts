@@ -13,6 +13,7 @@
  *                                                           shareholder protection, an invitation from Luis
  *   /claims/                   When you claim               static page: every job in a claim and whose it is, the
  *                                                           documents, questions, the notice that the insurer decides
+ *   /glossary/                 Policy words                static page: a searchable index of terms with examples
  *   /broker-or-insurer/        Broker or insurer?           static page: the difference, side by side, how we are paid
  *   /people/                   People directory             collection `people` (structured), archive layout
  *   /people/<slug>/            Profile (3 entries)          collection `people`, entry layout
@@ -33,7 +34,7 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import { clientDocument } from '../layouts/index';
-import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, PRIVACY_LINE } from './shared';
+import { personId as entryIdFor, personLink as entryLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, PRIVACY_LINE } from './shared';
 
 const PHONE = '+44 20 7946 0587';
 const EMAIL = 'cover@fairwater.example';
@@ -66,7 +67,7 @@ const WORK: Record<string, [string, LinkValue]> = {
 function person(o: { name: string; slug: string; date: string; principal?: boolean; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[] ; registered?: boolean }) {
   const first = o.name.split(' ')[0];
   return {
-    entryId: personId(o.slug),
+    entryId: entryIdFor(o.slug),
     title: o.name,
     slug: o.slug,
     draft: false,
@@ -116,9 +117,9 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
     id: 'risk-broker',
     name: 'Insurance broker',
     description:
-      'For an insurance broker arranging life, income protection, critical illness and business cover. Opens on a year of pay that stops, with the cover that bridges the gap, then the number to call for a claim. With each kind of cover drawn month by month, who does what in a claim, broker profiles and a review form.',
+      'For an insurance broker arranging life, income protection, critical illness and business cover. Opens on a year of pay that stops, with the cover that bridges the gap, then the number to call for a claim. With each kind of cover drawn month by month, a searchable glossary, who does what in a claim, broker profiles and a review form.',
     siteTypes: ['business'],
-    tags: ['insurance broker', 'life insurance', 'income protection', 'critical illness', 'business protection', 'key person insurance', 'mortgage protection', 'claims', 'insurance'],
+    tags: ['insurance broker', 'life insurance', 'income protection', 'critical illness', 'business protection', 'key person insurance', 'mortgage protection', 'glossary', 'claims', 'insurance'],
     variation: 'spruce',
     siteDescription: '{siteName} is an independent insurance broker arranging life, income and business protection for families and owner-managed businesses.',
     pages: [
@@ -164,10 +165,10 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           lead: 'Most people buy cover once and forget it. The right cover changes as life does.',
           advisedByLabel: 'Talk to',
           items: [
-            { title: 'Starting a family', description: 'If one income stopped, would the household manage? Life cover and income protection, sized to the years the children depend on you.', advisers: 'Joanna Wright', advisersLink: personLink('joanna-wright'), linkLabel: '', link: null },
-            { title: 'Buying a home', description: 'Cover that would clear or keep paying the mortgage, written so the money goes where it is needed quickly.', advisers: 'Joanna Wright', advisersLink: personLink('joanna-wright'), linkLabel: '', link: null },
-            { title: 'Running a business', description: 'What happens to the business if a key person or an owner dies or is seriously ill.', advisers: 'Luis Ortega', advisersLink: personLink('luis-ortega'), linkLabel: 'Business protection', link: pageLink('business-protection') },
-            { title: 'Later life', description: 'Looking again at old policies: what is still needed, what can stop, and how cover fits your will.', advisers: 'Kwame Mensah', advisersLink: personLink('kwame-mensah'), linkLabel: '', link: null }
+            { title: 'Starting a family', description: 'If one income stopped, would the household manage? Life cover and income protection, sized to the years the children depend on you.', advisers: 'Joanna Wright', advisersLink: entryLink('joanna-wright'), linkLabel: '', link: null },
+            { title: 'Buying a home', description: 'Cover that would clear or keep paying the mortgage, written so the money goes where it is needed quickly.', advisers: 'Joanna Wright', advisersLink: entryLink('joanna-wright'), linkLabel: '', link: null },
+            { title: 'Running a business', description: 'What happens to the business if a key person or an owner dies or is seriously ill.', advisers: 'Luis Ortega', advisersLink: entryLink('luis-ortega'), linkLabel: 'Business protection', link: pageLink('business-protection') },
+            { title: 'Later life', description: 'Looking again at old policies: what is still needed, what can stop, and how cover fits your will.', advisers: 'Kwame Mensah', advisersLink: entryLink('kwame-mensah'), linkLabel: '', link: null }
           ]
         }, { variant: { tone: 'muted' }, anchor: 'stages' });
         // The claim is what a broker is for, so it is the first thing under the hero: one call, and the page that explains it.
@@ -224,8 +225,8 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             lead: 'We will read them with you, tell you what they cover and what they do not, and only then suggest anything new. The review carries no charge.',
             primaryLabel: ACTION,
             primaryLink: REVIEW,
-            secondaryLabel: '',
-            secondaryLink: null,
+            secondaryLabel: 'Policy words',
+            secondaryLink: pageLink('glossary'),
             contacts: CONTACTS
           },
           { variant: { tone: 'inverse' } }
@@ -382,9 +383,73 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             muted
           ),
           b.place('layout.section', {}, { variant: { spacing: 'none', width: 'full' }, name: 'By the telephone', slots: { content: [b.image('telephone', sampleImage('rainy-window'), { name: 'Photograph', styles: { base: { width: '100%', aspectRatio: '21/8', objectFit: 'cover', objectPosition: '50% 70%' }, phone: { aspectRatio: '5/4' } } })] } }),
-          b.place('cta.banner', { ...review('Need to make a claim?', 'Call your broker, or the office if you are not sure who that is. You do not need any papers to hand to begin.'), primaryLabel: `Call ${PHONE}`, primaryLink: tel }, closing)
+          b.place('cta.banner', { ...review('Need to make a claim?', 'Call your broker, or the office if you are not sure who that is. You do not need any papers to hand to begin.'), primaryLabel: `Call ${PHONE}`, primaryLink: tel, secondaryLabel: 'Policy words', secondaryLink: pageLink('glossary') }, closing)
         ];
       }),
+
+      kitPage({
+        key: 'glossary', title: 'Policy words', route: '/glossary/',
+        description: 'A guide to the terms in the examples from {siteName}, from the broker who arranges the cover to the wait before a payment.'
+      }, (b) => [
+        b.place('content.glossary', {
+          eyebrow: 'Reading your cover',
+          heading: 'Policy words',
+          headingLevel: 'h1',
+          lead: 'A guide to the examples on this site. Find a word from your papers, then ask us how it applies to your policy.',
+          searchLabel: 'Find a word or phrase',
+          indexLabel: 'First letter of a policy word',
+          allLabel: 'All',
+          countLabel: 'Showing {count} of {total}',
+          emptyLabel: 'No match for “{query}”. Try a shorter phrase or ask us to look it up.',
+          items: [
+            {
+              term: 'Broker', meaning: 'The person who compares the options with you and helps you arrange cover.',
+              example: 'In our example, Joanna checks the wording of two policies with Sam.',
+              linkLabel: 'Meet our brokers', link: collectionLink('people')
+            },
+            {
+              term: 'Claim', meaning: 'A request for the insurer to make a payment under the policy.',
+              example: 'We can help you put the request together. The insurer makes the decision.',
+              linkLabel: 'Who does what in a claim', link: pageLink('claims')
+            },
+            {
+              term: 'Commission', meaning: 'The payment we receive from an insurer for arranging a policy. We show you the amount in writing.',
+              linkLabel: 'How we are paid', link: pageLink('broker-or-insurer')
+            },
+            {
+              term: 'Definition', meaning: 'The precise meaning of a word in the policy. Two policies can use the same word and define it differently.',
+              example: 'For critical illness cover, ask to see the definition of the condition itself.',
+              linkLabel: 'The example of critical illness cover', link: entryLink('critical-illness-cover')
+            },
+            {
+              term: 'Exclusion', meaning: 'Something the policy says it will not cover. Ask us to point out any exclusions that apply to you.'
+            },
+            {
+              term: 'Insurer', meaning: 'The company providing the cover. Its name is on your policy.',
+              linkLabel: 'The difference between a broker and an insurer', link: pageLink('broker-or-insurer')
+            },
+            {
+              term: 'Lump sum', meaning: 'One payment, as distinct from a series of smaller payments.',
+              example: 'In our example of life cover, the family compares a single payment with a monthly income.',
+              linkLabel: 'Compare the two payments', link: entryLink('life-cover')
+            },
+            {
+              term: 'Schedule', meaning: 'The part of the paperwork that lists the details of your particular cover.',
+              example: 'When you call, the policy number on your schedule can help us find the file.'
+            },
+            {
+              term: 'Waiting period', meaning: 'The gap in our income protection example between Sam stopping work and the cover starting to pay.',
+              example: 'Sam stops in March. In one version of the example the payments start in April, in the other in June.',
+              linkLabel: 'Compare the two waiting periods', link: entryLink('income-protection')
+            }
+          ],
+          note: 'The wording in your own policy is the place to check what it covers. Keep the schedule with it so we can read them together.'
+        }),
+        b.place('cta.banner', {
+          ...review('A word we have missed?', 'Call us with the page in front of you. If you write, leave out policy numbers, medical details and copies of your documents.'),
+          primaryLabel: `Call ${PHONE}`, primaryLink: tel, secondaryLabel: 'Ask a broker', secondaryLink: REVIEW
+        }, closing)
+      ]),
 
       kitPage({ key: 'broker-or-insurer', title: 'Broker or insurer?', route: '/broker-or-insurer/', description: 'The difference between buying cover through a broker and going straight to an insurer, and how {siteName} is paid.' }, (b) => {
         const paid = b.place('block.disclosure', {
@@ -444,7 +509,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               ]
             }
           ),
-          b.place('cta.banner', review('See what your cover really does', 'Bring the policies you have. We will read them with you before suggesting anything.'), closing)
+          b.place('cta.banner', { ...review('See what your cover really does', 'Bring the policies you have. We will read them with you before suggesting anything.'), secondaryLabel: 'Policy words', secondaryLink: pageLink('glossary') }, closing)
         ];
       }),
 
@@ -550,6 +615,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         entries: [
           {
             title: 'Life cover',
+            entryId: entryIdFor('life-cover'),
             slug: 'life-cover',
             draft: false,
             publishedAt: '2026-09-01',
@@ -577,18 +643,19 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
                 { title: 'As a single sum', text: 'Paid to the family once the claim is agreed, to clear the mortgage or to keep.', from: 7, to: 0, single: true },
                 { title: 'As an income', text: 'A smaller amount every month from July, until the nineteen years are up.', from: 7, to: 0, single: false }
               ],
-              facts: [row('Pays', 'A lump sum, or an income for the family'), row('Usually written', 'In trust, so it is paid quickly'), row('Review', 'When you move, marry or have a child')]
+              facts: [row('Pays', 'A lump sum, or an income for the family'), row('Ask about', 'Who receives the payment'), row('Review', 'When you move, marry or have a child')]
             },
             body: [
-              'Life cover pays out if you die while the policy is in force. It is usually the simplest and least expensive protection a family can have.',
+              'Our example starts with a family who want to know how they would pay the mortgage if one parent died. We compare two ways of paying a claim.',
               '## How much, and for how long',
-              'Enough to clear what you owe and replace your income for the years the family would need it. We work it out with you.',
-              '## Written in trust',
-              'Most policies should be written in trust, so the money reaches the right people quickly and outside your estate. We arrange it as part of the policy.'
+              'Which bills would still arrive each month? How long would your family need help with them? We can set those dates and amounts beside the cover you already have.',
+              '## Who receives the payment?',
+              'Ask us to show you who would receive the money under each arrangement. If you are considering a trust, we can prepare the questions for your solicitor.'
             ].join('\n\n')
           },
           {
             title: 'Income protection',
+            entryId: entryIdFor('income-protection'),
             slug: 'income-protection',
             draft: false,
             publishedAt: '2026-09-02',
@@ -601,7 +668,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-joanna-wright'),
               inviteLabel: 'Write to Joanna',
               inviteLink: { type: 'email', target: 'joanna@fairwater.example' },
-              adviserLink: personLink('joanna-wright'),
+              adviserLink: entryLink('joanna-wright'),
               inTheYear: 'Part of Sam’s pay every month, after a three-month wait, until work starts again.',
               from: 6,
               to: 10,
@@ -629,6 +696,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           },
           {
             title: 'Critical illness cover',
+            entryId: entryIdFor('critical-illness-cover'),
             slug: 'critical-illness-cover',
             draft: false,
             publishedAt: '2026-09-03',
@@ -641,7 +709,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-kwame-mensah'),
               inviteLabel: 'Write to Kwame',
               inviteLink: { type: 'email', target: 'kwame@fairwater.example' },
-              adviserLink: personLink('kwame-mensah'),
+              adviserLink: entryLink('kwame-mensah'),
               inTheYear: 'A single sum, if the illness is one the policy names and it meets the definition.',
               from: 5,
               to: 0,
@@ -676,6 +744,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
       header(b, {
         links: [
           { label: 'Cover', link: collectionLink('cover') },
+          { label: 'Policy words', link: pageLink('glossary'), sub: true },
           { label: 'Business protection', link: pageLink('business-protection') },
           { label: 'When you claim', link: pageLink('claims') },
           { label: 'Broker or insurer?', link: pageLink('broker-or-insurer') },
@@ -693,7 +762,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         tagline: 'An independent insurance broker for families and owner-managed businesses.',
         disclosure: `${EXAMPLE_NOTICE} The information on this site is general information, not personal advice.`,
         columns: [
-          ['Cover', [{ label: 'Kinds of cover', link: collectionLink('cover') }, { label: 'Business protection', link: pageLink('business-protection') }, { label: 'When you claim', link: pageLink('claims') }]],
+          ['Cover', [{ label: 'Kinds of cover', link: collectionLink('cover') }, { label: 'Policy words', link: pageLink('glossary') }, { label: 'Business protection', link: pageLink('business-protection') }, { label: 'When you claim', link: pageLink('claims') }]],
           ['The firm', [{ label: 'Broker or insurer?', link: pageLink('broker-or-insurer') }, { label: 'People', link: collectionLink('people') }, { label: 'Contact', link: pageLink('contact') }]]
         ],
         phone: PHONE,
