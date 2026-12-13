@@ -290,6 +290,7 @@
 		min-block-size: 2.75rem;
 	}
 	.unit__parent {
+		min-inline-size: 44px;
 		color: var(--so-color-muted);
 		text-underline-offset: 0.2em;
 		text-decoration-thickness: 1px;

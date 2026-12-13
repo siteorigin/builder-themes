@@ -27,7 +27,9 @@
 		homesStand = 'picture',
 		awayLabel = '',
 		note = '',
+		variant_tone = 'muted',
 		so_text,
+		so_editing,
 		so_oi,
 		so_eager = false,
 		so_o = undefined,
@@ -39,35 +41,49 @@
 	const pictured = $derived(has(image));
 	/** A home stands on the picture once both its distances are set. */
 	const placed = (home) => !home.away && Number(home.across) > 0 && Number(home.down) > 0;
-	const standing = $derived(pictured && homesStand !== 'row' ? named.filter(placed) : []);
+	const aspect = $derived(image?.width > 0 && image?.height > 0 ? image.width / image.height : 2.2);
+	// A portrait or a square has no horizontal room for the posts. Leave the names in the key.
+	const standing = $derived(pictured && aspect >= 1.5 && homesStand !== 'row' ? named.filter(placed) : []);
 	const away = $derived(named.filter((home) => !standing.includes(home)));
 	const plain = $derived(!standing.length);
-	const primaryShown = $derived(has(primaryLabel) && has(primaryLink));
-	const secondaryShown = $derived(has(secondaryLabel) && has(secondaryLink));
+	const primaryShown = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondaryShown = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
 	const worded = $derived(has(heading) || has(lead) || primaryShown || secondaryShown);
-	/** Words too long for the sky stand above the picture at every width, as they do on a phone. */
-	const inSky = $derived(!plain && worded && String(heading ?? '').length <= 46 && String(lead ?? '').length <= 80);
-	/**
-	 * On a phone the plates would cover each other, so each has a row of its own: the highest home in the top row, and a
-	 * post from there down to its roof. The picture is 135 of the window's width there, from its right, and 2.2 to 1.
-	 */
-	const percent = (value, other) => parseFloat(at(value, other));
-	const rows = $derived([...standing].sort((a, b) => percent(a.down, 50) - percent(b.down, 50)).map((home) => home.id));
-	const headroom = $derived(`max(0px, ${standing.map((home) => `${(rows.indexOf(home.id) + 1) * 3.5 + 1.25}rem - ${(percent(home.down, 50) * 0.6136).toFixed(2)}vw`).join(', ') || '0px'})`);
-	const at = (value, other) => `${Math.min(100, Math.max(0, Number.isFinite(Number(value)) ? Number(value) : other))}%`;
+	const percent = (n) => Math.min(100, Math.max(0, Number(n) || 0));
+	// Leave the water out of a narrow window only if every post will still be in view.
+	const zoom = $derived(!plain && standing.every((home) => percent(home.across) > 32));
+	// The narrow layout gives each plate its own line. Keep it even on a wide screen
+	// for crowded or outlying pins, and for names or prices that need more room.
+	const spaced = $derived(aspect <= 2.5 && standing.every((home, i) => {
+		const x = percent(home.across);
+		const y = percent(home.down);
+		return x >= 9 && x <= 91 && y >= 22 && home.name.length <= 20 && (home.price?.length ?? 0) <= 14
+			&& standing.slice(0, i).every((other) =>
+				Math.abs(x - percent(other.across)) >= 13 || Math.abs(y - percent(other.down)) >= 20
+			);
+	}));
+	const inSky = $derived(!plain && spaced && worded && String(heading ?? '').length <= 46 && String(lead ?? '').length <= 80
+		&& (!primaryShown || primaryLabel.length <= 28) && (!secondaryShown || secondaryLabel.length <= 28)
+		&& standing.every((home) => percent(home.across) > 65 || percent(home.down) >= 50));
+
+	// Work down from the highest roof. Leave at least one post's length below each
+	// plate, even if its own row or a row above it grows to hold a wrapped name.
+	const rows = $derived([...standing].sort((a, b) => percent(a.down) - percent(b.down)));
+	const below = (home) => (100 - percent(home.down)) / 100;
+	const reserve = $derived(rows.map((home, index) =>
+		`var(--town-height) * ${below(home)} - ${rows.length - index - 1} * (44px + var(--so-space-xs))`
+	).join(', '));
 </script>
 
 {#snippet plate(home)}
-	{#if has(home.link)}
-		<SoLink link={home.link} appearance="plain" class="town__name" data-so-text={so_text?.('homes.name', home.id)}>{home.name}</SoLink>
-	{:else}
-		<span class="town__name" data-so-text={so_text?.('homes.name', home.id)}>{home.name}</span>
-	{/if}
-	{#if has(home.price)}<span class={['town__price', so_o?.price]} data-so-text={so_text?.('homes.price', home.id)}>{home.price}</span>{/if}
+	<SoLink link={home.link} card="div" class="town__listing">
+		<span class="town__name" dir="auto" data-so-text={so_text?.('homes.name', home.id)}>{home.name}</span>
+		{#if has(home.price)}<span class={['town__price', so_o?.price]} dir="auto" data-so-text={so_text?.('homes.price', home.id)}>{home.price}</span>{/if}
+	</SoLink>
 {/snippet}
 
-{#if worded || pictured || named.length}
-	<section class={['town', 'so-section', inSky && 'town--sky', plain && 'town--plain', so_o?.root, className]} id={so_id}>
+{#if worded || pictured || named.length || so_editing}
+	<section class={['town', 'so-section', `town--tone-${variant_tone}`, inSky && 'town--sky', plain && 'town--plain', so_o?.root, className]} id={so_id}>
 		<div class={['town__inner', so_o?.container]}>
 			{#if worded}
 				<div class={['town__words', has(heading) && (has(lead) || primaryShown || secondaryShown) && 'town__words--both', so_o?.words]}>
@@ -84,18 +100,21 @@
 				</div>
 			{/if}
 			{#if pictured}
-				<div class="town__view" style:--town-headroom={headroom}>
-					<SoImage {image} eager={so_eager} sizes="100vw" class={['town__picture', so_o?.picture]} />
+				<div
+					class={['town__view', zoom && 'town__view--zoom', spaced && !plain && 'town__view--spaced']}
+					style:--town-ratio={aspect}
+				>
+					<SoImage {image} eager={so_eager} sizes={zoom ? '(max-width: 767px) 135vw, 100vw' : '100vw'} class={['town__picture', so_o?.picture]} />
 					{#if standing.length}
-						<ul class="town__homes" role="list">
+						<ul class="town__homes" role="list" style:--town-count={rows.length} style:--town-reserve={`max(${reserve})`}>
 							{#each homes ?? [] as home (home.id)}
 								{#if standing.includes(home)}
 									<li
-										class={['town__home', percent(home.across, 50) < 50 && 'town__home--start', so_o?.home, so_oi?.[home.id]?.home]}
-										style:--town-x={at(home.across, 50)}
-										style:--town-y={at(home.down, 50)}
-										style:--town-row={rows.indexOf(home.id)}
-										style:--town-below={(100 - percent(home.down, 50)).toFixed(2)}
+										class={['town__home', percent(home.across) < (zoom ? 61 : 50) && 'town__home--start', so_o?.home, so_oi?.[home.id]?.home]}
+										style:--town-x={`${percent(home.across)}%`}
+										style:--town-y={`${percent(home.down)}%`}
+										style:--town-row={rows.indexOf(home)}
+										style:--town-below={below(home)}
 									>
 										<div class={['town__plate', so_o?.plate]}>{@render plate(home)}</div>
 									</li>
@@ -122,15 +141,33 @@
 			</div>
 		{/if}
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
 	.town {
 		padding-block: var(--so-space-lg) 0;
-		background: var(--so-color-surface-alt);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	.town:where(.town--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	/* The drawing multiplies against a light ground, even on a dark site. An ordinary photograph keeps the page colours. */
+	.town:where(:not(.town--plain)) {
+		--so-surface-ink: var(--so-color-sky-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-sky-action-text, var(--so-color-on-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 86%, var(--so-color-sky-text, var(--so-color-text)));
+		background: var(--so-color-sky, var(--so-color-surface-alt));
+		color: var(--so-color-sky-text, var(--so-color-text));
+	}
+	.town:where(.town--tone-default:not(.town--plain)) {
+		background: var(--so-color-sky-light, var(--so-color-background));
+	}
 	.town__inner {
+		container-type: inline-size;
+		margin-inline: auto;
 		--town-split: 6;
 		overflow-x: clip;
 		display: grid;
@@ -153,7 +190,7 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.town__lead {
 		max-inline-size: 24em;
@@ -170,74 +207,98 @@
 		align-items: center;
 		gap: var(--so-space-xs) var(--so-space-lg);
 	}
-	/* The picture is the same way round in every language, so its points are counted from its left. */
+	/* Coordinates on a picture are physical. Keep counting from the left in every language. */
 	.town__view {
+		--town-zoom: 1;
+		--town-height: calc(100cqi * var(--town-zoom) / var(--town-ratio));
 		position: relative;
-		min-inline-size: 0;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		direction: ltr;
 	}
-	/* White on the ground is the ground: only the town is left of the picture. */
 	:where(.town__view) :global(.town__picture) {
+		grid-area: 1 / 1;
+		place-self: end;
 		display: block;
-		inline-size: 100%;
+		inline-size: calc(100% * var(--town-zoom));
+		max-inline-size: none;
 		block-size: auto;
 		mix-blend-mode: multiply;
 	}
 	.town__homes {
+		grid-area: 1 / 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		reading-flow: grid-rows;
+		grid-template-rows: repeat(var(--town-count), max-content) minmax(calc(var(--town-reserve) + var(--so-space-xs)), 1fr);
+		row-gap: var(--so-space-xs);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	/* The foot of the post is the point of the picture. */
 	.town__home {
-		position: absolute;
-		inset-block-start: var(--town-y);
-		inset-inline-start: var(--town-x);
+		--town-point: calc(100% - (100% - var(--town-x)) * var(--town-zoom));
+		position: relative;
+		grid-column: 1;
+		grid-row: calc(var(--town-row) + 1) / -1;
 		display: grid;
-		justify-items: center;
-		translate: -50% -100%;
+		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
+		padding-inline-end: max(0px, calc(100% - var(--town-point) - var(--so-space-xs)));
+		pointer-events: none;
 	}
+	.town__home:where(.town__home--start) {
+		padding-inline: max(0px, calc(var(--town-point) - var(--so-space-xs))) 0;
+	}
+	/* Each home spans from its own row to the waterline. Only the plate takes clicks.
+	   The post joins its inner corner to a point measured up from the waterline. */
 	.town__home::after {
 		content: '';
+		position: absolute;
+		inset-inline-start: clamp(0px, var(--town-point) - 1px, 100% - 2px);
+		inset-block: var(--so-space-xs) calc(var(--town-below) * var(--town-height));
 		inline-size: 2px;
-		block-size: var(--so-space-md);
-		background: var(--so-color-brand);
-	}
-	.town__home:where(:focus-within) {
-		z-index: 1;
+		background: var(--so-surface-ink);
+		pointer-events: none;
 	}
 	.town__plate {
 		position: relative;
-		display: grid;
-		padding: var(--so-space-2xs) var(--so-space-xs);
-		background: var(--so-color-brand);
-		color: var(--so-color-on-brand);
-		inline-size: max-content;
-		max-inline-size: 11rem;
+		z-index: 1;
+		grid-row: 1;
+		pointer-events: auto;
+		inline-size: fit-content;
+		max-inline-size: min(100%, 24rem);
+		margin-inline-start: auto;
+		background: var(--so-surface-ink);
+		color: var(--so-surface-ink-text);
 	}
-	:where(.town) :global(.town__name) {
+	.town__plate:where(.town__home--start *) {
+		margin-inline: 0 auto;
+	}
+	:where(.town) :global(.town__listing) {
+		display: grid;
+		align-content: center;
+		min-inline-size: 44px;
+		min-block-size: 44px;
+	}
+	:where(.town__plate) :global(.town__listing) {
+		padding: var(--so-space-xs);
+	}
+	.town__name {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-button-weight);
 	}
-	:where(.town__plate, .town__other) :global(.town__name:where([href])::after) {
-		content: '';
-		position: absolute;
-		inset: 0;
-	}
-	:where(.town__plate, .town__other) :global(.town__name:where([href]:focus-visible)) {
-		outline: none;
-	}
-	:where(.town__plate, .town__other) :global(.town__name:where([href]:focus-visible)::after) {
+	:where(.town) :global(.town__listing:where(:focus-visible)) {
 		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	:where(.town__plate) :global(.town__listing:where(:focus-visible)) {
 		outline-offset: -4px;
 	}
 	@media (hover: hover) {
-		.town__home:where(:hover) {
-			z-index: 1;
-		}
-		:where(.town__plate, .town__other) :global(.town__name:where([href]:hover)) {
+		:where(:global(.town__listing[href]:hover)) .town__name {
 			text-decoration: underline;
 			text-decoration-thickness: 1px;
 			text-underline-offset: 0.16em;
@@ -253,7 +314,7 @@
 	.town__foot {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
+		align-items: center;
 		gap: var(--so-space-sm) var(--so-space-xl);
 		padding-block: var(--so-space-md);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
@@ -273,13 +334,11 @@
 		padding: 0;
 		list-style: none;
 	}
-	.town__other {
-		position: relative;
+	:where(.town__other) :global(.town__listing) {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
 		column-gap: var(--so-space-sm);
-		min-block-size: 1.75rem;
 	}
 	.town__note {
 		font-family: var(--so-text-small-family);
@@ -302,63 +361,28 @@
 		inline-size: 100%;
 	}
 	.town__other:where(.town--plain *) {
+		min-inline-size: 0;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+	}
+	:where(.town--plain .town__other) :global(.town__listing) {
 		justify-content: space-between;
 		padding-block: var(--so-space-sm);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 32%, transparent);
 	}
 	.town__other:where(.town--plain :first-child) {
 		border-block-start: 0;
 	}
-	/* On a phone the picture is larger than the window and keeps its right: the town, without its empty water. */
-	@media (max-width: 767.98px) {
-		.town__view:where(.town:not(.town--plain) *) {
-			inline-size: 135%;
-			margin-inline-start: -35%;
-			margin-block-start: var(--so-space-md);
-		}
-		.town__view:where(.town:not(.town--plain) *) {
-			padding-block-start: var(--town-headroom);
-		}
-		:where(.town:not(.town--plain) .town__view) :global(.town__picture) {
-			aspect-ratio: 2.2;
-			object-fit: cover;
-			object-position: 50% 100%;
-		}
-		/* From its row down to its roof; the plate flies from the post into the sky, or away from the window's edge. */
-		.town__home {
-			inset-block: calc(var(--town-row) * 3.5rem) calc(var(--town-below) * 0.6136vw);
-			grid-template-rows: auto minmax(0, 1fr);
-			justify-items: end;
-			translate: -100% 0;
-		}
-		.town__home:where(.town__home--start) {
-			justify-items: start;
-			translate: none;
-		}
-		.town__home::after {
-			block-size: auto;
-		}
-		.town__plate {
-			max-inline-size: none;
-			z-index: 1;
-			white-space: nowrap;
+	@container (max-width: 47.99rem) {
+		.town__view:where(.town__view--zoom) {
+			--town-zoom: 1.35;
 		}
 	}
 	@media (min-width: 768px) {
 		.town__note {
 			margin-inline-start: auto;
 		}
-		.town__price {
+		.town__price:where(.town__other *) {
 			font-size: var(--so-text-h3-size);
 		}
-		.town__plate {
-			padding: var(--so-space-xs) var(--so-space-sm);
-		}
-		.town__home::after {
-			block-size: var(--so-space-lg);
-		}
-	}
-	@media (min-width: 768px) {
 		:where(.town--plain .town__view) :global(.town__picture) {
 			aspect-ratio: 5 / 2;
 		}
@@ -366,17 +390,18 @@
 			grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
 			row-gap: var(--so-space-md);
 		}
-		.town__other:where(.town--plain *) {
+		:where(.town--plain .town__other) :global(.town__listing) {
 			display: grid;
 			justify-content: stretch;
 			align-content: start;
 			padding-block: 0;
 			padding-inline: var(--so-space-md) var(--so-space-xs);
+		}
+		.town__other:where(.town--plain *) {
 			border-block-start: 0;
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 32%, transparent);
 		}
 	}
-	/* From a desktop the title stands in the picture's own sky. */
 	@media (min-width: 1024px) {
 		/* Above a photograph the title and the action share the row, so the homes still come on the first screen. */
 		.town__words:where(.town--plain .town__words--both) {
@@ -390,30 +415,60 @@
 		:is(.town__lead, .town__actions):where(.town--plain .town__words--both > *) {
 			grid-column: 2;
 		}
-		.town:where(.town--sky) {
+	}
+	/* Where the labels fit side by side, centre each one directly over its roof. */
+	@container (min-width: 68rem) {
+		.town__homes:where(.town__view--spaced *) {
+			display: block;
+		}
+		.town__view:where(.town__view--spaced) {
+			margin-block-start: var(--so-space-lg);
+		}
+		.town__home:where(.town__view--spaced *) {
+			position: absolute;
+			inset-block-start: var(--town-y);
+			inset-inline-start: var(--town-x);
+			grid-area: auto;
+			grid-template: none;
+			justify-items: center;
+			padding: 0;
+			translate: -50% -100%;
+		}
+		.town__home:where(.town__view--spaced *)::after {
+			position: static;
+			block-size: var(--so-space-lg);
+		}
+		.town__plate:where(.town__view--spaced *) {
+			margin-inline: 0;
+			inline-size: max-content;
+			max-inline-size: min(11rem, 12.5cqi);
+		}
+		.town__price:where(.town__view--spaced *) {
+			font-size: min(var(--so-text-h3-size), 2cqi);
+		}
+	}
+	/* A mirrored title would stand over the roofs, so RTL keeps the words above. */
+	@media (min-width: 68rem) {
+		.town:where(.town--sky:dir(ltr)) {
 			padding-block-start: 0;
 		}
-		.town__inner:where(.town--sky *) {
-			grid-template-rows: minmax(0, 1fr);
-		}
-		.town__words:where(.town--sky *) {
+	}
+	@container (min-width: 68rem) {
+		.town__words:where(.town--sky:dir(ltr) *) {
 			z-index: 1;
 			grid-area: 1 / 1;
-			justify-self: start;
+			place-self: start;
 			inline-size: calc(100% * var(--town-split) / 12);
 			padding-block-start: var(--so-space-xl);
 			padding-inline: max(var(--so-container-gutter), calc((100cqw - var(--so-container-content)) / 2)) 0;
+			margin-block-end: calc(23cqi + var(--so-space-xl));
 		}
-		.town__inner:where(.town--sky *) {
-			container-type: inline-size;
-		}
-		/* A little sky above the picture's own, for the title and the highest plate. */
-		.town__view:where(.town--sky *) {
+		.town__view:where(.town--sky:dir(ltr) *) {
 			grid-area: 1 / 1;
 			align-self: end;
 			margin-block-start: 7cqi;
 		}
-		.town__heading:where(.town--sky .town__words > *) {
+		.town__heading:where(.town--sky:dir(ltr) .town__words > *) {
 			font-size: min(var(--so-text-display-size), 5.4cqi);
 		}
 	}

@@ -61,6 +61,13 @@ export const WAYPOST_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'panel-button', use: 'Title panel button text', fg: 'color.panel-action-text', bg: 'color.panel-action', state: 'rest', group: 'button', fixable: false },
   { id: 'panel-button-hover', use: 'Title panel button text on hover', fg: 'color.panel-action-text', bg: { mix: ['color.panel-action', 86, 'color.panel-text'] }, state: 'hover', group: 'button', fixable: false },
   { id: 'panel-focus', use: 'Keyboard focus outline on the title panel', fg: 'color.panel-action', bg: 'color.panel', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  // The town drawing keeps light paper on dark sites. The action colour doubles as the focus ring.
+  ...['sky', 'sky-light'].flatMap((paper): ContrastPair[] => [
+    { id: `${paper}-text`, use: `Text on ${paper === 'sky' ? 'soft' : 'light'} illustration paper`, fg: 'color.sky-text', bg: `color.${paper}`, state: 'rest', group: 'text', fixable: false },
+    { id: `${paper}-links`, use: `Links and focus on ${paper === 'sky' ? 'soft' : 'light'} illustration paper`, fg: 'color.sky-action', bg: `color.${paper}`, state: 'rest', group: 'brand-text', fixable: false }
+  ]),
+  { id: 'sky-button', use: 'Town buttons and price plates', fg: 'color.sky-action-text', bg: 'color.sky-action', state: 'rest', group: 'button', fixable: false },
+  { id: 'sky-button-hover', use: 'Town buttons on hover', fg: 'color.sky-action-text', bg: { mix: ['color.sky-action', 86, 'color.sky-text'] }, state: 'hover', group: 'button', fixable: false },
   // On these two grounds the lead, supporting text and links all use the ground's own ink.
   { id: 'intro-text', use: 'Titles, summaries and links on the page introduction', fg: 'color.intro-text', bg: 'color.intro', state: 'rest', group: 'text', fixable: false },
   { id: 'intro-focus', use: 'Keyboard focus on the page introduction', fg: 'color.intro-text', bg: 'color.intro', state: 'rest', group: 'focus', fixable: false, min: 3 },
