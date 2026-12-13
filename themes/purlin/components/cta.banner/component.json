@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "A full-width board with a quote button and an optional phone link. Place them beside the copy, below it or in the centre.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Send the job and where it is. We will look at it and quote it.",
+			"default": "Tell us what’s wrong and which street you’re on. A photo can help us plan the visit.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -75,7 +75,8 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show this button on the page."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -90,7 +91,7 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"description": "A quieter second action, shown as a text link with an arrow.",
+			"description": "A large text link with an arrow. Try a phone number or another way to get in touch.",
 			"group": "Actions"
 		},
 		"secondaryLink": {
@@ -159,7 +160,7 @@
 							"label": {
 								"$prop": "primaryLabel"
 							},
-							"appearance": "light",
+							"appearance": "primary",
 							"when": {
 								"$prop": "primaryLabel"
 							}
@@ -313,6 +314,22 @@
 				},
 				"start": {
 					"label": "Buttons under the text"
+				},
+				"centered": {
+					"label": "Centred"
+				}
+			}
+		},
+		"spacing": {
+			"label": "Spacing",
+			"prop": "variant_spacing",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
 				}
 			}
 		}

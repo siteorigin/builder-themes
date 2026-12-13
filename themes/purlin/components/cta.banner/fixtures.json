@@ -20,5 +20,181 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"quote-and-call": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		}
+	},
+	"below-dark": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "start"
+		}
+	},
+	"centred-highlight": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "accent",
+			"layout": "centered"
+		}
+	},
+	"short-toolbar": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"spacing": "compact",
+			"tone": "muted"
+		}
+	},
+	"phone-only": {
+		"props": {
+			"eyebrow": "Office hours",
+			"heading": "Monday to Friday",
+			"lead": "Call between 7:30 and 17:00 to ask about a repair.",
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"spacing": "compact"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"primaryLabel": "Request a visit",
+			"secondaryLabel": "Contact the office",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"secondary-unlinked": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "accent"
+		}
+	},
+	"long-actions": {
+		"props": {
+			"primaryLabel": "Tell us where to find the property and which repairs you would like us to quote for",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Ask the team about jobs at more than one address",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/several-jobs"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"eyebrow": "اطلب عرض سعر",
+			"heading": "ما الذي يحتاج إلى إصلاح؟",
+			"lead": "أخبرنا عن المشكلة وأرسل عنوان المنزل وصورة إذا كانت لديك.",
+			"primaryLabel": "اطلب زيارة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"lang": "ar"
+	},
+	"column": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "520px"
+				}
+			}
+		}
 	}
 }
