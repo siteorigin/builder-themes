@@ -9,6 +9,7 @@
 	 */
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
+	import { readMap } from '../runtime/map.js';
 
 	let {
 		eyebrow = '',
@@ -20,8 +21,12 @@
 		latitude = '',
 		longitude = '',
 		title = '',
+		inset = false,
+		align = 'center',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -29,31 +34,38 @@
 		class: className = ''
 	} = $props();
 
-	/** Until the place is set the section shows in the editor only: a heading over nothing is no use to a visitor. */
-	const shown = $derived(Boolean(has(address) || (has(latitude) && has(longitude)) || so_text));
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// Follow the map's own test. Keep a place to finish the settings in Edit.
+	const shown = $derived(Boolean(so_editing || so_text || readMap({ provider, address, latitude, longitude })));
 </script>
 
 {#if shown}
-	<section class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<section
+		class={[
+			'map-section', 'so-section',
+			`map-section--tone-${variant_tone}`,
+			`map-section--layout-${variant_layout}`,
+			`map-section--align-${align}`,
+			inset && 'map-section--inset',
+			so_o?.root,
+			className
+		]}
+		id={so_id}
+		data-appear={so_appear}
+		data-appear-stagger={so_stagger}
+	>
 		<div class={['map-section__inner', so_o?.container]}>
-			{#if hasIntro}
+			{#if has(eyebrow) || has(heading) || has(lead)}
 				<div class={['map-section__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 					{#if has(heading)}
-						{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</h1>
-						{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</h3>
-						{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</h4>
-						{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</h5>
-						{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</h6>
-						{:else}<h2 data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</h2>
-						{/if}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
-			<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
+			<div class={['map-section__media', so_o?.media]}>
+				<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__object', so_o?.frame]} />
+			</div>
 		</div>
 	</section>
 {/if}
@@ -78,19 +90,29 @@
 	}
 
 	.map-section__inner {
-		display: flex;
-		flex-direction: column;
+		--map-split: 4;
+		container: map-wrap / inline-size;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
-		min-width: 0;
+		width: 100%;
 		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	:where(.map-section--layout-reading) .map-section__inner {
+		max-width: var(--so-container-reading);
+	}
+	:where(.map-section--layout-centered) .map-section__intro {
+		align-items: center;
+		text-align: center;
 		margin-inline: auto;
 	}
 
 	.map-section__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-md);
-		max-width: 760px;
+		gap: var(--so-space-xs);
+		max-width: var(--so-container-reading);
 	}
 	.map-section__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -110,14 +132,61 @@
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.map-section__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
 	}
 	.map-section__lead {
+		max-width: 32em;
+		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--so-color-muted);
 	}
 	:where(.map-section--tone-inverse) .map-section__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
+	}
+
+	.map-section__media {
+		min-width: 0;
+	}
+	:where(.map-section--inset) .map-section__media {
+		padding: min(var(--so-space-lg), 5%);
+		border-radius: var(--so-radius-lg);
+		background: color-mix(in srgb, currentColor 6%, transparent);
+	}
+	:where(.map-section__media) :global(.map-section__object) {
+		margin-inline: auto;
+	}
+
+	/* Keep the introduction first on phones and when a column or enlarged
+	   text leaves too little room for the two sides. */
+	@media (min-width: 1024px) {
+		:where(.map-section--layout-split) .map-section__inner:where(:has(> .map-section__intro)) {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--map-split) / 12) minmax(0, 1fr);
+		}
+		:where(.map-section--layout-media-first) .map-section__inner:where(:has(> .map-section__intro)) {
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-2xl)) * var(--map-split) / 12);
+		}
+		:where(.map-section--layout-media-first) .map-section__media {
+			order: -1;
+		}
+		:where(.map-section--align-center) .map-section__intro {
+			align-self: center;
+		}
+		:where(.map-section--align-end) .map-section__intro {
+			align-self: end;
+		}
+	}
+	@container map-wrap (width < 56rem) {
+		.map-section__intro,
+		.map-section__media {
+			grid-column: 1 / -1;
+			order: 0;
+		}
 	}
 </style>

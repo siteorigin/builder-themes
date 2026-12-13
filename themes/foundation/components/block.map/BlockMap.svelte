@@ -17,6 +17,8 @@
 		longitude = '',
 		title = '',
 		caption = '',
+		captionAlign = 'start',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -30,8 +32,21 @@
 	const empty = $derived(!readMap({ provider, address, latitude, longitude }));
 </script>
 
-<figure class={['so-map-block', `so-map-block--tone-${variant_tone}`, empty && `so-map-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
+<figure
+	class={[
+		'so-map-block',
+		`so-map-block--tone-${variant_tone}`,
+		`so-map-block--layout-${variant_layout}`,
+		`so-map-block--align-${captionAlign}`,
+		empty && `so-map-block--empty`,
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
+	<MapFrame {provider} {address} {latitude} {longitude} {title} class={['so-map-block__object', so_o?.frame]} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['so-map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
@@ -60,8 +75,36 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	:where(.so-map-block) :global(.so-map-block__object) {
+		margin-inline: auto;
+	}
+	.so-map-block:where(.so-map-block--layout-beside:has(> .so-map-block__caption)) {
+		flex-flow: row wrap;
+		gap: var(--so-space-lg);
+	}
+	:where(.so-map-block--layout-beside:has(> .so-map-block__caption)) :global(.so-map-block__object) {
+		flex: 3 1 min(100%, 24rem);
+	}
+	:where(.so-map-block--layout-beside) .so-map-block__caption {
+		flex: 1 1 min(100%, 12rem);
+		min-width: 0;
+	}
+	:where(.so-map-block--layout-above) .so-map-block__caption {
+		order: -1;
+	}
+	:where(.so-map-block--align-center) .so-map-block__caption {
+		text-align: center;
+		margin-inline: auto;
+	}
+	:where(.so-map-block--align-end) .so-map-block__caption {
+		text-align: end;
+		margin-inline-start: auto;
+	}
 	.so-map-block__caption {
+		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
 		line-height: var(--so-text-small-line-height);
 		color: inherit;
 		opacity: 0.78;

@@ -1,0 +1,331 @@
+{
+  "empty": {
+    "props": { "heading": "", "eyebrow": "", "lead": "" }
+  },
+  "empty-with-text": {
+    "props": {
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "connected": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    }
+  },
+  "with-title": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "",
+      "eyebrow": "",
+      "lead": ""
+    }
+  },
+  "no-title": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-copy": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "A hands-on session about the things to check before you order furniture, from the width of the open door to the height of the windowsill and the space a chair takes up when you pull it out.",
+      "heading": "From a room on paper to a place where you can settle into a chair and read for hours",
+      "eyebrow": "Visit us",
+      "lead": "Bring the width and depth of the room and a quick sketch of the doors and windows. A photo of the corner where you read is useful too. It helps us see where the light falls and how much of the floor it reaches."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "unbroken": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    }
+  },
+  "inverse": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "address": "شارع الحدائق، أمام المكتبة",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "مدخل الاستوديو",
+      "heading": "نرحب بزيارتكم",
+      "eyebrow": "الاستوديو",
+      "lead": "يمكنكم الدخول من الباب الأخضر بجانب المكتبة."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "narrow": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    },
+    "variants": { "tone": "muted" },
+    "overrides": { "container": { "base": { "maxWidth": "18rem" } } }
+  },
+  "narrow-frame": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    },
+    "overrides": { "frame": { "base": { "maxWidth": "20rem" } } }
+  },
+  "google-address": {
+    "props": {
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane.",
+      "provider": "google",
+      "address": "12 Harbor Lane, Millbrook"
+    }
+  },
+  "google-pin": {
+    "props": {
+      "address": "",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane.",
+      "provider": "google"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "pin-only": {
+    "props": {
+      "address": "",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    }
+  },
+  "address-only": {
+    "props": {
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane.",
+      "address": "12 Harbor Lane, Millbrook"
+    }
+  },
+  "missing-longitude": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    }
+  },
+  "incomplete": {
+    "props": {
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane.",
+      "provider": "google",
+      "longitude": "-2.59"
+    }
+  },
+  "invalid-coordinates": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "95",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    }
+  },
+  "long-address": {
+    "props": {
+      "address": "The ground floor of the old stone storehouse on the north side of the harbour, at the junction of Mill Street and Pine Lane, Millbrook, behind the small bookshop with a green door",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    }
+  },
+  "coordinates": {
+    "props": {
+      "address": "",
+      "latitude": "0",
+      "longitude": "0",
+      "title": "",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    }
+  },
+  "reading": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    },
+    "variants": { "layout": "reading" }
+  },
+  "centered": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane.",
+      "inset": true
+    },
+    "variants": { "layout": "centered", "tone": "muted" }
+  },
+  "split": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane."
+    },
+    "variants": { "layout": "split" }
+  },
+  "media-first": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane.",
+      "align": "start",
+      "inset": true
+    },
+    "variants": { "layout": "media-first", "tone": "inverse" }
+  },
+  "media-only": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "",
+      "eyebrow": "",
+      "lead": ""
+    },
+    "variants": { "layout": "media-first" }
+  },
+  "intro-least": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane.",
+      "align": "end"
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "container": { "base": { "var:introShare": 3 } } }
+  },
+  "intro-most": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "A hands-on session about the things to check before you order furniture, from the width of the open door to the height of the windowsill and the space a chair takes up when you pull it out.",
+      "heading": "From a room on paper to a place where you can settle into a chair and read for hours",
+      "eyebrow": "Visit us",
+      "lead": "Bring the width and depth of the room and a quick sketch of the doors and windows. A photo of the corner where you read is useful too. It helps us see where the light falls and how much of the floor it reaches."
+    },
+    "variants": { "layout": "media-first" },
+    "overrides": { "container": { "base": { "var:introShare": 6 } } }
+  },
+  "rtl-split": {
+    "lang": "ar",
+    "props": {
+      "address": "شارع الحدائق، أمام المكتبة",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "مدخل الاستوديو",
+      "heading": "نرحب بزيارتكم",
+      "eyebrow": "الاستوديو",
+      "lead": "يمكنكم الدخول من الباب الأخضر بجانب المكتبة."
+    },
+    "variants": { "layout": "media-first" }
+  },
+  "tight": {
+    "props": {
+      "address": "12 Harbor Lane, Millbrook",
+      "latitude": "51.455",
+      "longitude": "-2.595",
+      "title": "Studio entrance",
+      "heading": "Find the studio",
+      "eyebrow": "Visit us",
+      "lead": "Come in through the green door opposite the bookshop. The level entrance is round the corner on Birch Lane.",
+      "inset": true
+    },
+    "variants": { "layout": "split" },
+    "overrides": { "container": { "base": { "maxWidth": "20rem" } } }
+  }
+}
