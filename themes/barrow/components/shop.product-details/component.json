@@ -2,7 +2,7 @@
 	"componentId": "shop.product-details",
 	"contractVersion": 1,
 	"name": "Product details",
-	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns. Four layouts open on the product’s big fact: order on top for clothes, measured for furniture, label for anything sold by its ingredients, counter for anything sold by its taste.",
+	"description": "A Shopify product with pictures, price, choices and a way to buy. Lead with a garment’s fit, a measurement, ingredients or tasting notes. Use the built-in controls or supply your own blocks.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -62,7 +62,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Shop"
+					"default": "Shop",
+					"maxLength": 180
 				},
 				"link": {
 					"type": "link",

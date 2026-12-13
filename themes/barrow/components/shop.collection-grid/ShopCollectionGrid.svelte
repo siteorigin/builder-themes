@@ -19,6 +19,8 @@
 		lead = '',
 		collections = [],
 		count = 6,
+		showPictures = true,
+		showDescriptions = true,
 		emptyMessage = '',
 		loadingMessage = '',
 		errorMessage = '',
@@ -40,10 +42,10 @@
 	// One row for up to four routes; five or six make two rows of three, more make rows of four.
 	const columns = $derived(collections_.length <= 4 ? collections_.length : collections_.length <= 6 ? 3 : 4);
 	// When any route says what is in it, every name starts level with the top of its picture, so names in a row line up.
-	const described = $derived(collections_.some((item) => typeof item.description === 'string' && item.description.trim()));
+	const described = $derived(showDescriptions && collections_.some((item) => typeof item.description === 'string' && item.description.trim()));
 	// When some routes have a picture, one without keeps their measure with a quiet square holding its initial.
 	const pictureSizes = $derived(variant_layout === 'board' ? '(min-width: 1024px) 104px, 80px' : '64px');
-	const pictured = $derived(collections_.some((item) => picture(item.image, pictureSizes)));
+	const pictured = $derived(showPictures && collections_.some((item) => picture(item.image, pictureSizes)));
 	// The collection this page shows: the storefront's /collections/[handle] template names it in its parameters, a
 	// collection's own page in its address. A product's handle (/products/[handle]) names no collection.
 	const here = $derived(/\/collections\/\[handle\]/.test(page.route?.id ?? '') ? page.params?.handle : /\/collections\/([^/[\]]+)\/?$/.exec(page.route?.id ?? '')?.[1]);
@@ -75,12 +77,12 @@
 			<nav aria-labelledby={has(heading) ? `${uid}-heading` : undefined} aria-label={has(heading) ? undefined : has(navLabel) ? navLabel : 'Shop categories'}>
 				<ul role="list" class={['collection-grid__grid', `collection-grid__grid--columns-${columns}`, described && 'collection-grid__grid--described', so_o?.grid]}>
 					{#each collections_ as item, i (item.id)}
-						{@const image = picture(item.image, pictureSizes)}
-						{@const about = typeof item.description === 'string' ? item.description.trim() : ''}
+						{@const image = showPictures && picture(item.image, pictureSizes)}
+						{@const about = showDescriptions && typeof item.description === 'string' ? item.description.trim() : ''}
 						<li class={['collection-grid__card', !image && !pictured && 'collection-grid__card--plain', so_o?.card]}>
 							{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else if pictured}<span class={['collection-grid__image', 'collection-grid__initial', so_o?.cardImage]} aria-hidden="true">{Array.from(item.title.trim())[0]?.toUpperCase()}</span>{/if}
 							<div class={['collection-grid__text', so_o?.cardCopy]}>
-								<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)} aria-describedby={about ? `${uid}-${i}` : undefined}><span class="collection-grid__name">{item.title}</span><span class="collection-grid__arrow" aria-hidden="true"></span></a>
+								<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)} aria-current={item.handle === here ? 'page' : undefined} aria-describedby={about ? `${uid}-${i}` : undefined}><span class="collection-grid__name">{item.title}</span><span class="collection-grid__arrow" aria-hidden="true"></span></a>
 								{#if about}<p class={['collection-grid__about', so_o?.cardDescription]} id={`${uid}-${i}`}>{about}</p>{/if}
 							</div>
 						</li>
@@ -135,7 +137,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: 47.5rem;
 	}
 	.collection-grid__heading {
 		font-family: var(--so-text-h2-family);
@@ -153,7 +155,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
-		max-width: 560px;
+		max-width: 35rem;
 	}
 	:where(.collection-grid--tone-inverse) .collection-grid__lead {
 		color: var(--so-color-on-inverse);
@@ -188,6 +190,7 @@
 		display: block;
 		flex: none;
 		width: 64px;
+		max-width: 32%;
 		height: auto;
 		aspect-ratio: 1;
 		object-fit: cover;
@@ -256,6 +259,11 @@
 		content: '';
 		position: absolute;
 		inset: 0;
+	}
+	:where(.collection-grid__title[aria-current='page']) .collection-grid__name {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.18em;
 	}
 	.collection-grid__arrow {
 		flex: none;
@@ -482,7 +490,7 @@
 		line-height: var(--so-text-body-line-height);
 	}
 	@media (min-width: 1024px) {
-		.collection-grid__text:where(.collection-grid--layout-board *) {
+		.collection-grid__text:where(.collection-grid--layout-board *):where(:has(.collection-grid__about)) {
 			display: grid;
 			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
 			align-items: center;
@@ -497,12 +505,12 @@
 			display: inline-block;
 			transition: translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
 		}
-		.collection-grid__name:where(.collection-grid--layout-board .collection-grid__card:hover *) {
-			translate: 12px 0;
+		.collection-grid__name:where(.collection-grid--layout-board .collection-grid__card:hover *):where(:not([aria-current] *)) {
+			translate: var(--so-space-sm) 0;
 			text-decoration: none;
 		}
-		.collection-grid__name:where(.collection-grid--layout-board .collection-grid__card:hover *):where(:dir(rtl)) {
-			translate: -12px 0;
+		.collection-grid__name:where(.collection-grid--layout-board .collection-grid__card:hover *):where(:dir(rtl)):where(:not([aria-current] *)) {
+			translate: calc(-1 * var(--so-space-sm)) 0;
 		}
 	}
 
@@ -523,6 +531,8 @@
 	/* Each item holds its link alone; laid out as a row so the card gap control has a layout to space. */
 	.collection-grid__link-item {
 		display: flex;
+		min-width: 0;
+		max-width: 100%;
 	}
 	.collection-grid__link {
 		display: inline-flex;

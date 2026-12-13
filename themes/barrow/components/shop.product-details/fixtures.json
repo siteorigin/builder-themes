@@ -1203,5 +1203,61 @@
 			"layout": "label",
 			"tone": "default"
 		}
+	},
+	"full-trail": {
+		"props": {
+			"trail": [
+				{
+					"id": "shop",
+					"label": "All clothing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "shirts",
+					"label": "Work shirts and overshirts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shirts"
+					}
+				},
+				{
+					"id": "layers",
+					"label": "Cotton outer layers and light jackets with patch pockets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/layers"
+					}
+				}
+			],
+			"awayTitle": "Cotton twill overshirt",
+			"emptyMessage": "Ordering is currently unavailable."
+		},
+		"variants": {
+			"layout": "order",
+			"tone": "muted"
+		}
+	},
+	"single-step": {
+		"props": {
+			"trail": [
+				{
+					"id": "shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				}
+			],
+			"awayTitle": "Heavy cotton jersey",
+			"emptyMessage": "Ordering is currently unavailable."
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse"
+		}
 	}
 }
