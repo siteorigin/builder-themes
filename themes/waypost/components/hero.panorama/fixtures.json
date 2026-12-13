@@ -324,7 +324,7 @@
 				},
 				"variants": {
 					"layout": "overlap",
-					"tone": "default"
+					"tone": "panel"
 				}
 			}
 		]
@@ -1018,7 +1018,7 @@
 				},
 				"variants": {
 					"layout": "overlap",
-					"tone": "default"
+					"tone": "panel"
 				}
 			}
 		]
@@ -2845,5 +2845,73 @@
 				}
 			}
 		}
+	},
+	"joined-with-actions": {
+		"props": {
+			"eyebrow": "First floor, valley side",
+			"heading": "Valley Room",
+			"lead": "A calm double on the valley side, with a window seat over the alders and the river beyond.",
+			"primaryLabel": "View the rooms",
+			"secondaryLabel": "",
+			"note": "",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			},
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Rooms",
+					"value": "Four"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-overlap",
+			"tone": "muted"
+		},
+		"after": [
+			{
+				"component": "facts.band",
+				"props": {
+					"label": "At a glance",
+					"note": "",
+					"items": [
+						{
+							"id": "i1",
+							"label": "Sleeps",
+							"value": "2 adults",
+							"icon": ""
+						},
+						{
+							"id": "i2",
+							"label": "Bed",
+							"value": "King, 180 cm",
+							"icon": ""
+						},
+						{
+							"id": "i3",
+							"label": "Size",
+							"value": "28 m²",
+							"icon": ""
+						},
+						{
+							"id": "i4",
+							"label": "Outlook",
+							"value": "River valley",
+							"icon": ""
+						}
+					]
+				},
+				"variants": {
+					"layout": "overlap",
+					"tone": "muted"
+				}
+			}
+		]
 	}
 }

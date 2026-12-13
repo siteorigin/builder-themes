@@ -43,7 +43,7 @@ export const WAYPOST_LAYOUTS: PageLayout[] = [
   // Home pages.
   pageLayout({ id: 'home-place', name: 'Home: place', description: 'A panorama of the place with its facts, the rooms or homes, the story beside a picture, and a way to ask.', category: 'home', tags: ['home', 'hotel', 'rental', 'place', 'panorama'] }, (b) => [
     b.place('hero.panorama', { image: HOUSE, primaryLabel: 'Make an enquiry', primaryLink: pageLink('contact') }),
-    b.place('facts.band', {}, { variant: { layout: 'overlap' } }),
+    b.place('facts.band', {}, { variant: { layout: 'overlap', tone: 'panel' } }),
     b.place('listing.cards', { items: ROOMS }),
     b.place('content.media', { eyebrow: 'The house', heading: 'Breakfast late, and a garden to walk in', image: GARDEN, actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } }),
     b.place('booking.panel', { ...REACH, primaryLabel: 'Make an enquiry', primaryLink: pageLink('contact') })

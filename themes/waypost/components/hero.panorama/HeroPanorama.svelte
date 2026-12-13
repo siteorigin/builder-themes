@@ -745,6 +745,10 @@
 	.hero:where(.hero--layout-panel-overlap.hero--working) {
 		padding-block-end: var(--so-space-xl);
 	}
+	/* Only the panorama knows how much space follows its panel. Release it when the facts continue it. */
+	.hero:where(.hero--layout-panel-overlap:has(+ :global(.facts--layout-overlap))) {
+		padding-block-end: 0;
+	}
 
 	.hero__title:where(.hero--layout-panel-overlap *) {
 		margin-block-start: calc(-1 * var(--hero-overlap));
