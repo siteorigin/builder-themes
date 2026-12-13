@@ -159,12 +159,23 @@ export const STONEWATER_KIT: SiteKit = siteKit(
     variation: 'slate',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The largest home leads, cut out and drawn from above: the page says it sells homes before it says where. Its three
-        // neighbours are a choice away, all at one scale, and the building itself stands at the foot (first, on a phone).
+        // Nobody can visit a home that isn't built, so the page opens on the next best thing: its plan at full size underfoot.
+        b.place('hero.ground', {
+          heading: 'Lie down where your bed will be',
+          headingLevel: 'h1',
+          lead: 'The homes are still going up, so we chalk each plan on the promenade at full size. This one is Roof Four.',
+          primaryLabel: 'Walk round a home',
+          primaryLink: pageLink('book'),
+          secondaryLabel: 'See the homes',
+          secondaryLink: pageLink('homes'),
+          note: 'Thursday to Sunday, 10am to 4pm, if it is dry.',
+          image: sampleImage('sr-chalk')
+        }),
+        // Then all four, a choice away from each other and all at one scale, with the building itself at the foot.
         b.place('hero.plans', {
           eyebrow: '',
           heading: 'Limestone homes by the water',
-          headingLevel: 'h1',
+          headingLevel: 'h2',
           lead: 'Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.',
           homes: [
             { id: 'h1', name: 'Quay One', size: '54 m²', plan: sampleImage('sr-home-a'), width: 9.5, text: 'One bedroom and a balcony.', link: entryLink(ID.quayOne), linkLabel: 'See Quay One' },
@@ -172,7 +183,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
             { id: 'h3', name: 'Terrace Three', size: '104 m²', plan: sampleImage('sr-home-c'), width: 15.3, text: 'Three bedrooms on two floors, and a garden terrace.', link: entryLink(ID.terraceThree), linkLabel: 'See Terrace Three' },
             { id: 'h4', name: 'Roof Four', size: '117 m²', plan: sampleImage('sr-home-d'), width: 13, text: 'Three bedrooms and a roof terrace.', link: entryLink(ID.roofFour), linkLabel: 'See Roof Four' }
           ],
-          firstHome: 4,
+          firstHome: 2,
           primaryLabel: 'See the homes',
           primaryLink: pageLink('homes'),
           secondaryLabel: 'Request the brochure',

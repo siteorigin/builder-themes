@@ -66,7 +66,8 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   stepping over a tall picture), `index` (the routes as a full-height key column), `homes` (an agent's window: the title
   beside the picture over a row of large homes, each linked, with its price), `sheet` (a ledger of facts beside the picture over a title block, as on a
   drawing sheet), `sequence` (two pictures) and `map` (a drawn map seen whole, its routes numbered in a key beside it); each has its own phone composition. `trip.route` can draw a tour as
-  its own map, with the stops numbered on both the map and the list. `hero.town` is a whole town
+  its own map, with the stops numbered on both the map and the list. `hero.ground` stands its
+  title on the same dark ground as its picture, with no edge between them. `hero.town` is a whole town
   cut out on the page with a price standing on each home for sale. `hero.centered` is a start-aligned
   type-led opening; `hero.split` hangs copy from a rule beside a picture that runs to the page edge;
   `hero.screenshot` is a ruled introduction over a hairline plate.

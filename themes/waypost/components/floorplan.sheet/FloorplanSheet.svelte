@@ -321,12 +321,12 @@
 		padding-block-start: var(--so-space-2xl);
 		background-color: white;
 	}
-	/* Never cropped: the plan keeps its own ratio, as wide as the sheet allows; only a very tall one is held back. */
+	/* Never cropped: the plan keeps its own ratio, as wide as the sheet allows; a tall one is held to what a window shows at once. */
 	:where(.floorplan__plate) :global(.floorplan__image) {
 		display: block;
 		width: 100%;
 		height: auto;
-		max-height: 60rem;
+		max-height: clamp(30rem, 85vh, 60rem);
 		object-fit: contain;
 	}
 

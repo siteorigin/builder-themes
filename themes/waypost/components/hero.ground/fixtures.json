@@ -1,0 +1,191 @@
+{
+	"chalk": {
+		"props": {
+			"heading": "Lie down where your bed will be",
+			"lead": "The homes are still going up, so we chalk each plan on the promenade at full size. This one is Roof Four.",
+			"primaryLabel": "Walk round a home",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Thursday to Sunday, 10am to 4pm, if it is dry.",
+			"image": {
+				"assetId": "@media:sr-chalk",
+				"alt": "A floor plan chalked on paving"
+			}
+		}
+	},
+	"no-picture": {
+		"props": {
+			"heading": "Lie down where your bed will be",
+			"lead": "The homes are still going up, so we chalk each plan on the promenade at full size. This one is Roof Four.",
+			"primaryLabel": "Walk round a home",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Thursday to Sunday, 10am to 4pm, if it is dry.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"picture-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "",
+			"image": {
+				"assetId": "@media:sr-chalk",
+				"alt": "A floor plan chalked on paving"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Walk through every room of your new home before any of its walls are built",
+			"lead": "We chalk each plan on the promenade at full size, with the beds, the bath and the kitchen, so you can see what fits and where the sun comes in.",
+			"primaryLabel": "Walk round a home",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Thursday to Sunday, 10am to 4pm, if it is dry.",
+			"image": {
+				"assetId": "@media:sr-chalk",
+				"alt": "A floor plan chalked on paving"
+			}
+		}
+	},
+	"one-button": {
+		"props": {
+			"heading": "Lie down where your bed will be",
+			"lead": "The homes are still going up, so we chalk each plan on the promenade at full size. This one is Roof Four.",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "",
+			"image": {
+				"assetId": "@media:sr-chalk",
+				"alt": "A floor plan chalked on paving"
+			}
+		}
+	},
+	"copy-share-min": {
+		"props": {
+			"heading": "Lie down where your bed will be",
+			"lead": "The homes are still going up, so we chalk each plan on the promenade at full size. This one is Roof Four.",
+			"primaryLabel": "Walk round a home",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Thursday to Sunday, 10am to 4pm, if it is dry.",
+			"image": {
+				"assetId": "@media:sr-chalk",
+				"alt": "A floor plan chalked on paving"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"copy-share-max": {
+		"props": {
+			"heading": "Lie down where your bed will be",
+			"lead": "The homes are still going up, so we chalk each plan on the promenade at full size. This one is Roof Four.",
+			"primaryLabel": "Walk round a home",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Thursday to Sunday, 10am to 4pm, if it is dry.",
+			"image": {
+				"assetId": "@media:sr-chalk",
+				"alt": "A floor plan chalked on paving"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 6
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"heading": "Lie down where your bed will be",
+			"lead": "The homes are still going up, so we chalk each plan on the promenade at full size. This one is Roof Four.",
+			"primaryLabel": "Walk round a home",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Thursday to Sunday, 10am to 4pm, if it is dry.",
+			"image": {
+				"assetId": "@media:sr-chalk",
+				"alt": "A floor plan chalked on paving"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	}
+}

@@ -75,7 +75,10 @@ const PROPERTIES = [
       facts: [['Type', 'Detached house'], ['Bedrooms', '4'], ['Bathrooms', '2 and a WC'], ['Floor area', '188 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p2-1', ['hh-p2-2', 'One long kitchen, with the garden past its doors'], ['hh-p2-3', 'The bay window in the principal bedroom']],
       body: ['Hillside Villa stands in a mature garden at the top of the hill, with a gravel drive and space for two cars. The ground floor is built around a long kitchen and dining room that opens through garden doors.', 'The principal bedroom has a bay window over the hill gardens. The floorplan below shows every room on both floors.'],
-      extra: { action: 'Request a viewing', plans: pictures([['hh-plan-p2', 'Hillside Villa, all floors', 'Ground floor: the hall leads to the kitchen and diner, the sitting room, a study, a utility room and a WC. First floor: the main bedroom with its en-suite, three more bedrooms, the bathroom and a linen store off the landing.']]) }
+      extra: { action: 'Request a viewing', plans: pictures([
+          ['hh-plan-p2-g', 'Ground floor', 'The hall leads to the kitchen and diner, the sitting room, a study, a utility room and a WC.'],
+          ['hh-plan-p2-f', 'First floor', 'The main bedroom with its en-suite, three more bedrooms, the bathroom and a linen store off the landing.']
+        ]) }
     },
     1
   ),
@@ -201,7 +204,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 'r1', name: 'Quay Cottage', price: '£395,000', link: entryLink(ID.quayCottage), across: 40.4, down: 61, away: false },
             { id: 'r5', name: 'Harbour Apartment', price: 'Under offer', link: entryLink(ID.harbourApartment), across: 62, down: 57, away: false },
             { id: 'r2', name: 'Hillside Villa', price: '£925,000', link: entryLink(ID.hillsideVilla), across: 74, down: 37, away: false },
-            { id: 'r4', name: 'Orchard House', price: '£780,000', link: entryLink(ID.orchardHouse), across: 87, down: 18.5, away: false },
+            { id: 'r4', name: 'Orchard House', price: '£780,000', link: entryLink(ID.orchardHouse), across: 87, down: 24.5, away: false },
             { id: 'r3', name: 'Mill House', price: '£1,150,000', link: entryLink(ID.millHouse), across: 50, down: 50, away: true }
           ],
           awayLabel: 'And inland, in the village:',
@@ -273,7 +276,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'wording' }, overrides: { container: { base: { 'var:pictureShare': 8 } } } }),
         // The person who visits, and the sale from that visit on.
         b.place('content.media', {
-          eyebrow: '', heading: 'Callum comes to see it first', headingLevel: 'h2',
+          eyebrow: '', heading: 'Callum measures it, if the cat allows', headingLevel: 'h2',
           body: ['Callum Ashdown values the homes we sell. The first conversation costs nothing.'],
           points: [
             { text: 'We talk', detail: 'Tell us about your home and what you hope to do. There is no cost to ask.' },
@@ -281,12 +284,15 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { text: 'We write it up', detail: 'We photograph the home, draw the floorplan and agree the wording with you.' },
             { text: 'We stay until it completes', detail: 'We show the home, pass on offers and stay with the sale to the end.' }
           ],
-          image: sampleImage('hh-agent-2'), caption: '', actionLabel: '', actionLink: NONE, linkLabel: '', link: NONE
-        }, { variant: { tone: 'inverse', layout: 'portrait' }, overrides: { container: { base: { 'var:pictureShare': 4 } } } }),
+          image: sampleImage('hh-tape'), caption: '', actionLabel: '', actionLink: NONE, linkLabel: '', link: NONE
+        }, { variant: { tone: 'inverse', layout: 'portrait' }, overrides: { container: { base: { 'var:pictureShare': 6 } }, media: { base: { aspectRatio: '3 / 2' } } } }),
         // What he measures: one house's plan, as a buyer sees it.
         b.place('floorplan.sheet', {
           eyebrow: '', heading: 'Hillside Villa, as he measured it', headingLevel: 'h2', lead: 'Buyers see the plan beside the photographs.',
-          items: [{ id: 'p1', label: 'Hillside Villa', image: sampleImage('hh-plan-p2'), caption: 'Both floors. Not to scale.', downloadLink: NONE, downloadLabel: '' }],
+          items: [
+            { id: 'p1', label: 'Ground floor', image: sampleImage('hh-plan-p2-g'), caption: 'Not to scale.', downloadLink: NONE, downloadLabel: '' },
+            { id: 'p2', label: 'First floor', image: sampleImage('hh-plan-p2-f'), caption: 'Not to scale.', downloadLink: NONE, downloadLabel: '' }
+          ],
           note: '', downloadLabel: ''
         }),
         b.place(
@@ -321,6 +327,12 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', line: 'In the village, ask Callum.', bio: 'Callum also visits new sellers, wherever they are, to value their homes. He measures and draws the floorplans for the homes we sell.', link: NONE }
           ]
         }, { variant: { layout: 'ask' } }),
+        // What a day of viewings needs, which says more about the two of them than a paragraph would.
+        b.place('content.media', {
+          eyebrow: '', heading: 'What Imogen brings to a viewing', headingLevel: 'h2',
+          body: ['The keys, a torch for the loft and a doorstop. Wool socks, for homes where shoes come off. And biscuits, because there is usually a dog.'],
+          points: [], image: sampleImage('hh-bag'), caption: '', actionLabel: '', actionLink: NONE, linkLabel: '', link: NONE
+        }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:pictureShare': 7 } } } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Talk to Imogen or Callum', lead: 'Ring or write to the office and the agent for your part of town replies, usually the same working day.', primaryLabel: 'Request a viewing', primaryLink: pageLink('book'), secondaryLabel: 'How selling works', secondaryLink: pageLink('sell'), details: [{ id: 'd1', label: 'The office', value: '4 Quay Street, The Harbour' }, { id: 'd2', label: 'Office hours', value: 'Monday to Friday 9am\u00a0to\u00a05:30pm, Saturday 9am\u00a0to\u00a01pm' }], phone: '+44 1632 960482', email: 'office@harbourandhill.example', note: 'A request is not an offer or an instruction to sell.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'book', title: 'Contact', route: '/contact/', description: 'Request a viewing or talk to {siteName} about selling.' }, (b) => [

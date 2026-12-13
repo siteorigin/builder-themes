@@ -75,6 +75,8 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('ot-guide-1', 'ot-guide-1.jpg', 'Portrait of Maren Holt', 'An outdoor guide in a green fleece, smiling slightly, with hills behind'),
   picture('ot-guide-2', 'ot-guide-2.jpg', 'Portrait of Idris Vane', 'An outdoor guide in a navy jacket, standing on a coast path'),
   picture('ot-meeting', 'ot-meeting.jpg', 'Meeting point', 'A wooden bench beside a stone wall where a coast path begins'),
+  picture('hh-tape', 'hh-tape.jpg', 'Measuring up', 'An estate agent kneeling in a family hallway with a tape measure, looking at a ginger cat that has sat down on the tape'),
+  picture('hh-bag', 'hh-bag.jpg', 'What comes to a viewing', 'An open leather bag and what was in it, laid out on a table: six sets of keys, a torch, a tape measure, wool socks, dog biscuits, mints, a doorstop, a pencil and an umbrella'),
   picture('hh-town', 'hh-town.jpg', 'The town from the water', 'A harbour town seen from the water, climbing from a stone quay and fishing boats to large houses among trees on the hill'),
   picture('hh-office', 'hh-office.jpg', 'The office on Quay Street', 'A stone office by the harbour with six homes in its window, and an agent with a mug of tea and a bunch of keys leaning in the blue doorway'),
   picture('hh-hero', 'hh-hero.jpg', 'Street to the harbour', 'A cobbled street of white and stone cottages with painted doors, running down to fishing boats in a harbour'),
@@ -101,6 +103,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('hh-p6-1', 'hh-p6-1.jpg', 'Orchard House exterior', 'A contemporary single-storey house with a green roof and a lawn'),
   picture('hh-p6-2', 'hh-p6-2.jpg', 'Orchard House living space', 'A light open-plan kitchen and living space with a view to an orchard'),
   picture('hh-p6-3', 'hh-p6-3.jpg', 'Orchard House bedroom', 'A bedroom with sliding doors to a gravel terrace'),
+  picture('sr-chalk', 'sr-chalk.jpg', 'Roof Four, chalked full size', 'The plan of Roof Four chalked at full size on dark paving, seen from above: one person lies on the chalk bed in the first bedroom and another leans on the chalk kitchen island with a mug'),
   picture('sr-hero', 'sr-hero.jpg', 'Stonewater Residences rendering', 'Illustrative rendering of Stonewater Residences: four limestone buildings with steep gables above a timber promenade, reflected in the water'),
   picture('sr-promenade', 'sr-promenade.jpg', 'The promenade and the old harbour', 'A stone and timber promenade beside calm harbour water, with moored boats and the old town’s slate roofs and church tower across it'),
   picture('sr-garden', 'sr-garden.jpg', 'The garden and the promenade (illustrative)', 'Illustrative rendering of the courtyard garden looking out between two gabled buildings to the promenade, where people walk and cycle past, and the old harbour across the water'),
@@ -123,6 +126,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('sr-home-b', 'sr-home-b.png', 'Quay Two drawn from above', 'Quay Two from above, with two bedrooms, the bathroom and the kitchen drawn in cream and a timber balcony on the living room side'),
   picture('sr-home-c', 'sr-home-c.png', 'Terrace Three drawn from above', 'The two floors of Terrace Three from above, side by side, with a timber garden terrace off the kitchen and dining room'),
   picture('sr-home-d', 'sr-home-d.png', 'Roof Four drawn from above', 'Roof Four from above, its three bedrooms in a row, the bathroom, and a wide living and kitchen space that opens onto a timber roof terrace'),
-  picture('hh-plan-p2', 'hh-plan-p2.png', 'Hillside Villa floorplan', 'Floorplan of Hillside Villa, not to scale. Ground floor: the hall leads to the kitchen and diner, the sitting room, a study, a utility room and a WC. First floor: the main bedroom with a bay window and an en-suite, three more bedrooms, the bathroom and a linen store off the landing.'),
+  picture('hh-plan-p2-g', 'hh-plan-p2-g.png', 'Hillside Villa, ground floor', 'Floorplan of the ground floor of Hillside Villa, not to scale: the hall leads to the kitchen and diner, the sitting room, a study, a utility room and a WC'),
+  picture('hh-plan-p2-f', 'hh-plan-p2-f.png', 'Hillside Villa, first floor', 'Floorplan of the first floor of Hillside Villa, not to scale: the main bedroom with a bay window and an en-suite, three more bedrooms, the bathroom and a linen store off the landing'),
   picture('sr-masterplan', 'sr-masterplan.png', 'Stonewater masterplan', 'Illustrative masterplan, not to scale: Blocks A and B face the water either side of a courtyard garden that opens onto the waterside promenade; Block C runs along the access road behind, with the residents’ cycle store and parking at its east end')
 ];
