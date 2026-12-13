@@ -1,0 +1,31 @@
+{
+	"compact": {
+		"props": {
+			"stages": [
+				{ "title": "First stage", "first": "First task", "second": "Second task", "outcome": "First result", "id": "stage-1" },
+				{ "title": "Next stage", "first": "Another task", "second": "A further task", "outcome": "Next result", "id": "stage-2" }
+			],
+			"outcomeStyle": "line"
+		},
+		"variants": { "layout": "compact", "tone": "muted" }
+	},
+	"stacked": {
+		"props": {
+			"stages": [
+				{ "title": "First stage", "first": "First task", "second": "Second task", "outcome": "First result", "id": "stage-1" },
+				{ "title": "Next stage", "first": "Another task", "second": "A further task", "outcome": "Next result", "id": "stage-2" }
+			],
+			"outcomeStyle": "plain",
+			"numbered": true
+		},
+		"variants": { "layout": "stacked", "tone": "inverse" }
+	},
+	"one": {
+		"props": {
+			"stages": [ { "title": "First stage", "first": "First task", "second": "Second task", "outcome": "First result", "id": "stage-1" } ]
+		}
+	},
+	"empty": {
+		"props": { "stages": [], "eyebrow": "", "heading": "", "lead": "" }
+	}
+}

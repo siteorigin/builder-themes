@@ -1,7 +1,6 @@
 /**
- * Four page layouts that are drawn, rather than stacked from ready sections: what a thing costs, what people ask, what
- * a policy says and who does what. Each stands on type and colour alone, as a page added to a site has no pictures yet,
- * and each takes more or fewer rows: duplicate one, or delete it.
+ * Pages made to work before a site has pictures. The repeating parts are editable lists where one choice
+ * governs the page. The cut-out shapes and illustrations are individual elements.
  */
 import { tok } from '@catalogue/dsl';
 import { pageLink } from '@catalogue/content-dsl';
@@ -128,38 +127,18 @@ const STAGES = [
   { name: 'The work', you: 'Come and look whenever you like. Decide the few things only you can.', us: 'We run the trades, and write every Friday with what was done.', end: 'Your keys back' }
 ];
 
-/** How we work: your part on one ground and ours on the other, meeting in a band at the end of every stage. */
+/* The same two people carry through the stages. Each band is their shared result. */
 export function processPage(b: ContentBuilder): string[] {
-  const halves = { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '0px' } as const;
-  const left = { paddingInlineEnd: tok('space.2xl') };
-  const right = { paddingInlineStart: tok('space.2xl') };
-  const columns = 'linear-gradient(90deg, var(--so-color-background) 50%, var(--so-color-surface-alt) 50%)';
-  const words = { textStyle: tok('text.lead') };
-  const small = { fontSize: '1.0625rem', lineHeight: '1.5' };
   return [
-    b.el('who', 'section', { name: 'Who does what', styles: { base: { background: columns, color: tok('color.text') } } }, [
-      b.el('who-heads', 'div', { name: 'Title and sides', styles: { base: { ...ACROSS, ...halves, rowGap: tok('space.3xl'), paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.md') }, phone: { gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', rowGap: tok('space.xl'), paddingBlockStart: tok('space.2xl') } } }, [
-        b.text('who-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), columnSpan: 'full' } } }),
-        b.text('who-you', 'p', 'You', { name: 'Your side', styles: { base: { textStyle: tok('text.display'), fontSize: 'clamp(3rem, 1rem + 8vw, 7.5rem)', lineHeight: '1' } } }),
-        b.text('who-us', 'p', 'Us', { name: 'Our side', styles: { base: { textStyle: tok('text.display'), ...right, fontSize: 'clamp(3rem, 1rem + 8vw, 7.5rem)', lineHeight: '1' }, phone: { paddingInlineStart: tok('space.md') } } })
-      ]),
-      ...STAGES.flatMap((s, n) => {
-        const id = `stage-${n + 1}`;
-        return [
-          b.el(id, 'div', { name: s.name, styles: { base: { ...ACROSS, ...halves, rowGap: tok('space.md'), paddingBlock: tok('space.2xl') }, phone: { gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', paddingBlock: tok('space.xl') } } }, [
-            b.text(`${id}-name`, 'h2', s.name, { name: 'Stage', styles: { base: { textStyle: tok('text.h2'), columnSpan: 'full' } } }),
-            b.text(`${id}-you`, 'p', s.you, { name: 'Your part', styles: { base: { ...words, ...left }, phone: { ...small, paddingInlineEnd: tok('space.sm') } } }),
-            b.text(`${id}-us`, 'p', s.us, { name: 'Our part', styles: { base: { ...words, ...right }, phone: { ...small, paddingInlineStart: tok('space.md') } } })
-          ]),
-          b.el(`${id}-band`, 'div', { name: 'Where we meet', styles: { base: { background: tok('color.brand'), color: tok('color.on-brand'), paddingBlock: tok('space.md') } } }, [
-            b.text(`${id}-end`, 'p', s.end, { name: 'What you have', styles: { base: { ...ACROSS, textStyle: tok('text.h2'), textAlign: 'center', customCss: 'text-wrap: balance' }, phone: { fontSize: '1.5rem', lineHeight: '1.25' } } })
-          ])
-        ];
-      }),
-      b.el('who-start', 'div', { name: 'Start', styles: { base: { ...ACROSS, ...halves, paddingBlock: tok('space.3xl') }, phone: { gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', paddingBlock: tok('space.2xl') } } }, [
-        b.link('who-button', pageLink('contact'), 'Book the first call', 'primary', { name: 'Button', styles: { base: { customCss: 'justify-self: start' }, phone: { marginInlineEnd: '0.75rem', customCss: 'text-wrap: balance' } } })
-      ])
-    ])
+    b.place('content.roles', {
+      heading: '{pageTitle}',
+      headingLevel: 'h1',
+      firstLabel: 'You',
+      secondLabel: 'Us',
+      stages: STAGES.map(({ name, you, us, end }) => ({ title: name, first: you, second: us, outcome: end })),
+      actionLabel: 'Book the first call',
+      actionLink: pageLink('contact')
+    })
   ];
 }
 
