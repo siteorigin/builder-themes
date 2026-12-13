@@ -217,7 +217,7 @@
 			"fields": [
 				{
 					"id": "field-1",
-					"label": "A label long enough to wrap onto a second line beside a short field",
+					"label": "Your name",
 					"name": "name",
 					"type": "text",
 					"required": true,
@@ -381,148 +381,25 @@
 					"required": true,
 					"placeholder": ""
 				}
-			]
-		}
-	},
-	"clinic-choices": {
-		"props": {
-			"eyebrow": "Northfield Physiotherapy",
-			"heading": "Ask for an appointment",
-			"lead": "Tell us what is troubling you and when suits you. A physiotherapist reads every request and replies the same working day.",
-			"endpoint": "https://formspree.io/f/example",
-			"fields": [
+			],
+			"privacyNotice": [
 				{
-					"label": "Full name",
-					"name": "name",
-					"type": "text",
-					"required": true,
-					"placeholder": ""
-				},
-				{
-					"label": "Email",
-					"name": "email",
-					"type": "email",
-					"required": true,
-					"placeholder": ""
-				},
-				{
-					"label": "Phone",
-					"name": "phone",
-					"type": "tel",
-					"required": false,
-					"placeholder": ""
-				},
-				{
-					"label": "Which clinic is easiest for you?",
-					"name": "clinic",
-					"type": "choice",
-					"required": true,
-					"placeholder": "",
-					"options": [
+					"type": "p",
+					"spans": [
 						{
-							"id": "c1",
-							"label": "Mill Lane, next to the library",
-							"value": "Mill Lane"
-						},
-						{
-							"id": "c2",
-							"label": "Station Road, with step-free parking",
-							"value": "Station Road"
-						},
-						{
-							"id": "c3",
-							"label": "Either is fine",
-							"value": "Either"
+							"text": "نستخدم هذه المعلومات للرد على رسالتك."
 						}
 					]
-				},
-				{
-					"label": "What would you like help with?",
-					"name": "message",
-					"type": "textarea",
-					"required": true,
-					"placeholder": ""
-				},
-				{
-					"label": "I am happy to be called back on the number above",
-					"name": "callback",
-					"type": "checkbox",
-					"required": false,
-					"placeholder": ""
 				}
 			],
-			"submitLabel": "Request an appointment"
-		},
-		"variants": {
-			"tone": "muted"
-		}
-	},
-	"bakery-inverse": {
-		"props": {
-			"eyebrow": "Mill Lane Bakery",
-			"heading": "Order a celebration cake",
-			"lead": "Give us a week's notice and we will bake it the morning you collect it.",
-			"endpoint": "https://formspree.io/f/example",
-			"fields": [
-				{
-					"label": "Name",
-					"name": "name",
-					"type": "text",
-					"required": true,
-					"placeholder": ""
-				},
-				{
-					"label": "Email",
-					"name": "email",
-					"type": "email",
-					"required": true,
-					"placeholder": ""
-				},
-				{
-					"label": "Size",
-					"name": "size",
-					"type": "choice",
-					"required": true,
-					"placeholder": "",
-					"options": [
-						{
-							"id": "s1",
-							"label": "Six inches, serves 8",
-							"value": "6in"
-						},
-						{
-							"id": "s2",
-							"label": "Eight inches, serves 14",
-							"value": "8in"
-						}
-					]
-				},
-				{
-					"label": "Message on the cake, and any allergies",
-					"name": "message",
-					"type": "textarea",
-					"required": false,
-					"placeholder": "Happy birthday, Ada! No nuts, please."
-				},
-				{
-					"label": "Box it with candles",
-					"name": "candles",
-					"type": "checkbox",
-					"required": false,
-					"placeholder": ""
-				}
-			],
-			"submitLabel": "Send the order"
-		},
-		"variants": {
-			"tone": "inverse"
+			"submitLabel": "إرسال الرسالة"
 		}
 	},
 	"booking-limits": {
 		"props": {
-			"eyebrow": "Hillside Dog Walking",
-			"heading": "Book a walk",
-			"lead": "Pick a day and tell us how many dogs are coming. We confirm every booking by text.",
+			"eyebrow": "Studio hours",
+			"heading": "Book a visit",
+			"lead": "Choose a weekday and the size of your group. We’ll call to confirm the time.",
 			"endpoint": "https://formspree.io/f/example",
 			"fields": [
 				{
@@ -551,22 +428,22 @@
 					"hint": "Weekdays only."
 				},
 				{
-					"label": "Number of dogs",
-					"name": "dogs",
+					"label": "Number of visitors",
+					"name": "visitors",
 					"type": "number",
 					"required": true,
 					"placeholder": "",
 					"minNumber": "1",
 					"maxNumber": "4",
-					"hint": "Up to four dogs on one walk."
+					"hint": "Up to four people at a time."
 				},
 				{
-					"label": "Walk length",
+					"label": "Length of visit",
 					"name": "length",
 					"type": "choice",
 					"required": true,
 					"placeholder": "",
-					"hint": "Longer walks go to the hills.",
+					"hint": "Allow an hour to look through the archive.",
 					"options": [
 						{
 							"id": "w1",
@@ -589,15 +466,25 @@
 					"hint": "Allergies, leads, the gate code."
 				},
 				{
-					"label": "My dogs are used to walking with others",
-					"name": "social",
+					"label": "I would like to look through the archive",
+					"name": "archive",
 					"type": "checkbox",
 					"required": false,
 					"placeholder": "",
 					"hint": "If not, we walk them on their own."
 				}
 			],
-			"submitLabel": "Book the walk"
+			"submitLabel": "Request a visit",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your number to confirm your appointment."
+						}
+					]
+				}
+			]
 		}
 	},
 	"cjk": {
@@ -637,7 +524,17 @@
 					"placeholder": ""
 				}
 			],
-			"submitLabel": "送信する"
+			"submitLabel": "送信",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ご入力いただいた情報は、ご相談への返信にのみ使用します。"
+						}
+					]
+				}
+			]
 		}
 	},
 	"long-copy": {
@@ -1001,7 +898,7 @@
 		"overrides": {
 			"form": {
 				"base": {
-					"rowGap": "56px"
+					"var:fieldSpacing": 2
 				}
 			},
 			"body": {
@@ -1158,6 +1055,1236 @@
 		},
 		"variants": {
 			"layout": "site"
+		}
+	},
+	"full-list": {
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		},
+		"props": {
+			"eyebrow": "Open studio",
+			"heading": "Arrange a visit",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "text",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "tel",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "Include the country code if you’re outside the UK."
+				},
+				{
+					"id": "item-4",
+					"label": "Website",
+					"name": "url",
+					"type": "url",
+					"required": false,
+					"placeholder": "https://"
+				},
+				{
+					"label": "Preferred date",
+					"name": "date",
+					"type": "date",
+					"required": true,
+					"placeholder": "",
+					"minDate": "today",
+					"maxDate": "2027-12-31",
+					"hint": "Weekdays only.",
+					"id": "item-5"
+				},
+				{
+					"label": "Number in your party, including anyone coming to the viewing for the first time",
+					"name": "number",
+					"type": "number",
+					"required": true,
+					"placeholder": "",
+					"minNumber": "1",
+					"maxNumber": "4",
+					"hint": "Up to four visitors at a time.",
+					"id": "item-6"
+				},
+				{
+					"id": "item-7",
+					"label": "Which part of the studio?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "i0",
+							"label": "Print room",
+							"value": "Print room"
+						},
+						{
+							"id": "i1",
+							"label": "Frame workshop",
+							"value": "Frame workshop"
+						},
+						{
+							"id": "i2",
+							"label": "Both rooms",
+							"value": "Both rooms"
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"label": "Which processes interest you?",
+					"name": "checkboxes",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "i0",
+							"label": "Screenprinting",
+							"value": "Screenprinting"
+						},
+						{
+							"id": "i1",
+							"label": "Etching",
+							"value": "Etching"
+						},
+						{
+							"id": "i2",
+							"label": "Lithography",
+							"value": "Lithography"
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"label": "Preferred time",
+					"name": "select",
+					"type": "select",
+					"required": false,
+					"placeholder": "Pick one",
+					"options": [
+						{
+							"id": "i0",
+							"label": "Morning",
+							"value": "Morning"
+						},
+						{
+							"id": "i1",
+							"label": "Afternoon",
+							"value": "Afternoon"
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"label": "An outline of your project",
+					"name": "file",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,.docx",
+					"hint": "PDF or Word file."
+				},
+				{
+					"id": "item-11",
+					"label": "Message",
+					"name": "textarea",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "A placeholder in the long text field"
+				},
+				{
+					"id": "item-12",
+					"label": "Page",
+					"name": "hidden",
+					"type": "hidden",
+					"value": ""
+				}
+			],
+			"endpoint": "https://forms.example.com/f/visits",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We will use your details to arrange your visit."
+						}
+					]
+				}
+			],
+			"submitLabel": "Ask for a date"
+		}
+	},
+	"one-field": {
+		"variants": {
+			"layout": "single",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "New work",
+			"heading": "For the next open studio",
+			"lead": "Leave an address for your invitation.",
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Your email address",
+					"name": "email",
+					"required": true,
+					"placeholder": "you@example.com",
+					"hint": "A personal or studio address is fine."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/visits",
+			"submitLabel": "Send an invitation",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll send you one invitation by email."
+						}
+					]
+				}
+			],
+			"buttonWidth": "full"
+		}
+	},
+	"single": {
+		"variants": {
+			"layout": "single"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/visits",
+			"successMessage": "Your note has arrived. I’ll reply within two days.",
+			"errorMessage": "I couldn’t receive your note. Please try once more."
+		}
+	},
+	"netlify": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"provider": "netlify",
+			"formName": "studio-evenings",
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Your email address",
+					"name": "email",
+					"required": true,
+					"placeholder": "you@example.com",
+					"hint": "A personal or studio address is fine."
+				},
+				{
+					"id": "field-2",
+					"label": "Any number of choices",
+					"name": "multiple-choice",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				}
+			],
+			"buttonWidth": "full",
+			"submitLabel": "Save my place"
+		}
+	},
+	"web3forms": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"provider": "web3forms",
+			"accessKey": "sample",
+			"formName": "studio-editions",
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Your email address",
+					"name": "email",
+					"required": true,
+					"placeholder": "you@example.com",
+					"hint": "A personal or studio address is fine."
+				},
+				{
+					"id": "field-2",
+					"label": "Any number of choices",
+					"name": "multiple-choice",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				}
+			]
+		}
+	},
+	"redirect": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/visits",
+			"redirect": {
+				"type": "url",
+				"target": "https://example.org/thanks"
+			}
+		}
+	},
+	"site-endpoint": {
+		"props": {
+			"endpoint": "/api/messages",
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Your email address",
+					"name": "email",
+					"required": true,
+					"placeholder": "you@example.com",
+					"hint": "A personal or studio address is fine."
+				},
+				{
+					"id": "field-7",
+					"label": "Page",
+					"name": "source",
+					"type": "hidden",
+					"value": ""
+				}
+			],
+			"privacyNotice": [],
+			"buttonWidth": "auto"
+		}
+	},
+	"fallback-labels": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/visits",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "",
+					"name": "text",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "item-3",
+					"label": "",
+					"name": "tel",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "Include the country code if you’re outside the UK."
+				},
+				{
+					"id": "item-4",
+					"label": "",
+					"name": "url",
+					"type": "url",
+					"required": false,
+					"placeholder": "https://"
+				},
+				{
+					"label": "",
+					"name": "date",
+					"type": "date",
+					"required": true,
+					"placeholder": "",
+					"minDate": "today",
+					"maxDate": "2027-12-31",
+					"hint": "Weekdays only.",
+					"id": "item-5"
+				},
+				{
+					"label": "",
+					"name": "number",
+					"type": "number",
+					"required": true,
+					"placeholder": "",
+					"minNumber": "1",
+					"maxNumber": "4",
+					"hint": "Up to four visitors at a time.",
+					"id": "item-6"
+				},
+				{
+					"id": "item-7",
+					"label": "",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"label": "",
+					"name": "checkboxes",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"label": "",
+					"name": "select",
+					"type": "select",
+					"required": false,
+					"placeholder": "Pick one",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"label": "",
+					"name": "file",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,.docx",
+					"hint": "PDF or Word, up to 5 MB"
+				},
+				{
+					"id": "item-11",
+					"label": "",
+					"name": "textarea",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "A placeholder in the long text field"
+				}
+			]
+		}
+	},
+	"missing-wording": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/visits",
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Your email address",
+					"name": "email",
+					"required": true,
+					"placeholder": "you@example.com",
+					"hint": "A personal or studio address is fine."
+				},
+				{
+					"id": "field-6",
+					"label": "",
+					"name": "required-checkbox",
+					"type": "checkbox",
+					"required": true
+				}
+			]
+		}
+	},
+	"hidden-only": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/visits",
+			"fields": [
+				{
+					"id": "field-7",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"fields": [],
+			"privacyNotice": []
+		}
+	},
+	"before-connecting": {
+		"variants": {
+			"layout": "single",
+			"tone": "muted"
+		},
+		"props": {
+			"offlineNote": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "For a list of the current editions, "
+						},
+						{
+							"text": "write to the studio",
+							"link": {
+								"type": "email",
+								"target": "prints@example.com"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-notice": {
+		"props": {
+			"privacyNotice": [],
+			"submitLabel": "Send my request for details about the next series of studio visits",
+			"endpoint": "https://forms.example.com/f/visits"
+		}
+	},
+	"full-wall": {
+		"variants": {
+			"layout": "wall",
+			"tone": "inverse"
+		},
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment",
+			"endpoint": "https://forms.example.com/f/visits",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "text",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "tel",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "Include the country code if you’re outside the UK."
+				},
+				{
+					"id": "item-4",
+					"label": "Website",
+					"name": "url",
+					"type": "url",
+					"required": false,
+					"placeholder": "https://"
+				},
+				{
+					"label": "Preferred date",
+					"name": "date",
+					"type": "date",
+					"required": true,
+					"placeholder": "",
+					"minDate": "today",
+					"maxDate": "2027-12-31",
+					"hint": "Weekdays only.",
+					"id": "item-5"
+				},
+				{
+					"label": "Number in your party, including anyone coming to the viewing for the first time",
+					"name": "number",
+					"type": "number",
+					"required": true,
+					"placeholder": "",
+					"minNumber": "1",
+					"maxNumber": "4",
+					"hint": "Up to four visitors at a time.",
+					"id": "item-6"
+				},
+				{
+					"id": "item-7",
+					"label": "Which part of the studio?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "i0",
+							"label": "Print room",
+							"value": "Print room"
+						},
+						{
+							"id": "i1",
+							"label": "Frame workshop",
+							"value": "Frame workshop"
+						},
+						{
+							"id": "i2",
+							"label": "Both rooms",
+							"value": "Both rooms"
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"label": "Which processes interest you?",
+					"name": "checkboxes",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "i0",
+							"label": "Screenprinting",
+							"value": "Screenprinting"
+						},
+						{
+							"id": "i1",
+							"label": "Etching",
+							"value": "Etching"
+						},
+						{
+							"id": "i2",
+							"label": "Lithography",
+							"value": "Lithography"
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"label": "Preferred time",
+					"name": "select",
+					"type": "select",
+					"required": false,
+					"placeholder": "Pick one",
+					"options": [
+						{
+							"id": "i0",
+							"label": "Morning",
+							"value": "Morning"
+						},
+						{
+							"id": "i1",
+							"label": "Afternoon",
+							"value": "Afternoon"
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"label": "An outline of your project",
+					"name": "file",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,.docx",
+					"hint": "PDF or Word file."
+				},
+				{
+					"id": "item-11",
+					"label": "Message",
+					"name": "textarea",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "A placeholder in the long text field"
+				},
+				{
+					"id": "item-12",
+					"label": "Page",
+					"name": "hidden",
+					"type": "hidden",
+					"value": ""
+				}
+			]
+		}
+	},
+	"whole-picture": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "picture"
+		},
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "By appointment",
+			"pictureFit": "contain",
+			"endpoint": "https://forms.example.com/f/visits"
+		}
+	},
+	"short-sheet": {
+		"variants": {
+			"layout": "wall",
+			"tone": "muted"
+		},
+		"props": {
+			"directNote": "Or write directly",
+			"directLabel": "hello@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"image": {
+				"assetId": "@media:ph-window",
+				"alt": "A chair and a camera on a tripod beside a tall studio window"
+			},
+			"captionTitle": "The studio",
+			"caption": "In the studio on the first Wednesday of each month. Sittings are held there all year round.",
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/visits",
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Your email address",
+					"name": "email",
+					"required": true,
+					"placeholder": "you@example.com",
+					"hint": "A personal or studio address is fine."
+				}
+			],
+			"privacyNotice": []
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sheetShare": 5
+				}
+			}
+		}
+	},
+	"pegged-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "site",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "أرسل رسالة",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "الاسم",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "الرسالة",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"image": {
+				"assetId": "@media:ar-ground",
+				"alt": ""
+			},
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم هذه المعلومات للرد على رسالتك."
+						}
+					]
+				}
+			],
+			"submitLabel": "إرسال الرسالة"
+		}
+	},
+	"two-columns": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "Who will be in the photograph, and where shall we meet?",
+			"lead": "A longer passage that runs to three or four sentences, to show how the form holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "A placeholder long enough to run past the end of the field"
+				},
+				{
+					"id": "field-2",
+					"label": "The email address a reply should go to, written in full",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-3",
+					"label": "A question whose choices each run to a full sentence",
+					"name": "question",
+					"type": "choice",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "A first choice that runs long enough to wrap onto a second line on a phone",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "A second, shorter choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "field-4",
+					"label": "A file, with a hint under the chooser that runs longer than most",
+					"name": "file",
+					"type": "file",
+					"required": false,
+					"hint": "A hint on the kinds and sizes of file the form takes, long enough to wrap onto a second line"
+				},
+				{
+					"id": "field-5",
+					"label": "A long text field with a label that wraps onto a second line on a phone",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-6",
+					"label": "A checkbox whose label is a whole sentence, long enough to wrap onto a second line beside its box",
+					"name": "consent",
+					"type": "checkbox",
+					"required": true
+				}
+			],
+			"submitLabel": "A send button with a much longer label",
+			"buttonWidth": "full"
+		}
+	},
+	"no-rail": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/visits"
+		}
+	},
+	"no-heading": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "Enquiries go directly to the studio.",
+			"directNote": "Or email",
+			"directLabel": "visits@example.com",
+			"directLink": {
+				"type": "email",
+				"target": "visits@example.com"
+			},
+			"endpoint": "https://forms.example.com/f/visits"
+		}
+	},
+	"three-answers": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"endpoint": "/api/enquiry",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"lead": "",
+			"buttonWidth": "fit"
+		}
+	},
+	"studio-choices": {
+		"props": {
+			"eyebrow": "Portraits",
+			"heading": "Ask for a sitting",
+			"lead": "Tell us which studio you can get to and who will be in the picture.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "Full name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"label": "Which studio is easiest for you?",
+					"name": "studio",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "c1",
+							"label": "Mill Lane, next to the library",
+							"value": "Mill Lane"
+						},
+						{
+							"id": "c2",
+							"label": "Station Road, with step-free parking",
+							"value": "Station Road"
+						},
+						{
+							"id": "c3",
+							"label": "Either is fine",
+							"value": "Either"
+						}
+					]
+				},
+				{
+					"label": "What would you like help with?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "I am happy to be called back on the number above",
+					"name": "callback",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Enquire about a sitting"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"prints-inverse": {
+		"props": {
+			"eyebrow": "Prints",
+			"heading": "Ask for a print",
+			"lead": "Tell us which picture you would like and the size of the space.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Size",
+					"name": "size",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "s1",
+							"label": "30 × 40 cm",
+							"value": "30x40"
+						},
+						{
+							"id": "s2",
+							"label": "40 × 50 cm",
+							"value": "40x50"
+						}
+					]
+				},
+				{
+					"label": "Picture and space",
+					"name": "picture",
+					"type": "textarea",
+					"required": false,
+					"placeholder": "The harbour study, for a long narrow hallway."
+				},
+				{
+					"label": "Include the cost of framing",
+					"name": "frame",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Ask for a price"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"compact": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"heading": "Enquire about a project",
+			"endpoint": "/api/contact"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"var:fieldSpacing": 0
+				}
+			}
+		}
+	},
+	"paired-with-hints": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"eyebrow": "Open studio",
+			"heading": "Arrange a visit",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "text",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "tel",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "Include the country code if you’re outside the UK."
+				},
+				{
+					"id": "item-4",
+					"label": "Website",
+					"name": "url",
+					"type": "url",
+					"required": false,
+					"placeholder": "https://"
+				},
+				{
+					"label": "Preferred date",
+					"name": "date",
+					"type": "date",
+					"required": true,
+					"placeholder": "",
+					"minDate": "today",
+					"maxDate": "2027-12-31",
+					"hint": "Weekdays only.",
+					"id": "item-5"
+				},
+				{
+					"label": "Number in your party, including anyone coming to the viewing for the first time",
+					"name": "number",
+					"type": "number",
+					"required": true,
+					"placeholder": "",
+					"minNumber": "1",
+					"maxNumber": "4",
+					"hint": "Up to four visitors at a time.",
+					"id": "item-6"
+				}
+			],
+			"endpoint": "https://forms.example.com/f/visits",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We will use your details to arrange your visit."
+						}
+					]
+				}
+			],
+			"submitLabel": "Ask for a date"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"var:fieldSpacing": 2
+				}
+			}
 		}
 	}
 }
