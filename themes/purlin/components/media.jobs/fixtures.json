@@ -1,0 +1,1232 @@
+{
+	"portfolio": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "three",
+					"title": "A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				},
+				{
+					"id": "four",
+					"title": "A low wall for the bank",
+					"group": "Stonework",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "See the wall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-4"
+					}
+				}
+			],
+			"lead": "A closer look at four gardens around Meadowvale.",
+			"actionLabel": "Ask about your garden",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/design"
+			}
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"paired": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "three",
+					"title": "A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				},
+				{
+					"id": "four",
+					"title": "A low wall for the bank",
+					"group": "Stonework",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "See the wall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				}
+			],
+			"heading": "",
+			"eyebrow": "",
+			"numbered": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"shape": "wide"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:photoShare": 8
+				}
+			}
+		}
+	},
+	"job-sheets": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "three",
+					"title": "A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				}
+			],
+			"showFilters": false
+		},
+		"variants": {
+			"layout": "rows",
+			"shape": "square"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:photoShare": 4
+				}
+			}
+		}
+	},
+	"three": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "three",
+					"title": "A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				}
+			],
+			"enlarge": false,
+			"numbered": false
+		},
+		"variants": {
+			"layout": "compact",
+			"shape": "portrait",
+			"tone": "muted"
+		}
+	},
+	"mixed": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"title": "A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				},
+				{
+					"id": "four",
+					"title": "A low wall for the bank",
+					"group": "Stonework",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "See the wall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "inverse"
+		}
+	},
+	"whole": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:oakline-plan-extension",
+						"alt": "Plan for a rear extension"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "three",
+					"title": "A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				},
+				{
+					"id": "four",
+					"title": "A low wall for the bank",
+					"group": "Stonework",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "See the wall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-4"
+					}
+				}
+			],
+			"showWhole": true
+		},
+		"variants": {
+			"shape": "square",
+			"layout": "lead",
+			"tone": "inverse"
+		}
+	},
+	"missing": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"title": "Hand-built paths",
+					"group": "",
+					"place": "",
+					"description": "",
+					"scope": "",
+					"image": {
+						"assetId": null,
+						"alt": "A gap"
+					},
+					"linkLabel": "Dead action",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "",
+					"group": "",
+					"place": "",
+					"description": "",
+					"scope": "",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "",
+					"group": "",
+					"place": "Southfield",
+					"description": "",
+					"scope": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"title": "",
+					"group": "Design",
+					"place": "Alder Bank",
+					"description": "New paving laid beside the lawn.",
+					"scope": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "e",
+					"title": "",
+					"group": "",
+					"place": "",
+					"description": "",
+					"scope": "",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "",
+						"decorative": true
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f",
+					"title": "",
+					"group": "",
+					"place": "",
+					"description": "",
+					"scope": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "See all"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"no-links": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "A seat in the sun",
+					"group": "Gardens",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"title": "Colour along the hedge",
+					"group": "Gardens",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"title": "A new edge for the lawn",
+					"group": "Gardens",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "four",
+					"title": "A low wall for the bank",
+					"group": "Gardens",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "job-0",
+					"title": "Garden 1 · A seat in the sun",
+					"group": "Borders",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "job-1",
+					"title": "Garden 2 · Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "job-2",
+					"title": "Garden 3 · A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				},
+				{
+					"id": "job-3",
+					"title": "Garden 4 · A low wall for the bank",
+					"group": "Borders",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "See the wall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-4"
+					}
+				},
+				{
+					"id": "job-4",
+					"title": "Garden 5 · A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "job-5",
+					"title": "Garden 6 · Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "job-6",
+					"title": "Garden 7 · A new edge for the lawn",
+					"group": "Borders",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				},
+				{
+					"id": "job-7",
+					"title": "Garden 8 · A low wall for the bank",
+					"group": "Stonework",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "See the wall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-4"
+					}
+				},
+				{
+					"id": "job-8",
+					"title": "Garden 9 · A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "job-9",
+					"title": "Garden 10 · Colour along the hedge",
+					"group": "Borders",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "job-10",
+					"title": "Garden 11 · A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				},
+				{
+					"id": "job-11",
+					"title": "Garden 12 · A low wall for the bank",
+					"group": "Stonework",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "See the wall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-4"
+					}
+				},
+				{
+					"id": "job-12",
+					"title": "Garden 13 · A seat in the sun",
+					"group": "Borders",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "job-13",
+					"title": "Garden 14 · Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "job-14",
+					"title": "Garden 15 · A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				},
+				{
+					"id": "job-15",
+					"title": "Garden 16 · A low wall for the bank",
+					"group": "Borders",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "See the wall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-4"
+					}
+				},
+				{
+					"id": "job-16",
+					"title": "Garden 17 · A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "job-17",
+					"title": "Garden 18 · Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Jobs on the roads between Meadowvale and the villages near the river",
+			"items": [
+				{
+					"id": "one",
+					"title": "A narrow path round the back of the house and through the garden to a new place to sit",
+					"group": "PathsThatFollowTheRiverWithoutAnyStepsAlongTheWay",
+					"place": "TheSquareBehindTheWindingTowpathAndGatesInSouthfield",
+					"description": "The sandstone from the original courtyard now follows the wall to the back of the garden. The surface is level with the door all the way along, and wide enough for two people.",
+					"scope": "Reclaimed sandstone from the courtyard, with a new edge and drainage along the length of the wall",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See how the path leads through the garden and along the stream",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "three",
+					"title": "A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				},
+				{
+					"id": "four",
+					"title": "A low wall for the bank",
+					"group": "Stonework",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "See the wall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "حول الحدائق",
+			"eyebrow": "أمثلة لأعمالنا",
+			"items": [
+				{
+					"id": "a",
+					"title": "مقعد في الشمس",
+					"group": "رصف",
+					"place": "الحي الجنوبي",
+					"description": "مقعد خشبي وسط الأزهار",
+					"scope": "حجر رملي",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "مقعد على الرصيف"
+					},
+					"linkLabel": "عرض المشروع",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "b",
+					"title": "الأزهار",
+					"group": "زراعة",
+					"place": "الحي الشمالي",
+					"description": "ألوان مبهجة",
+					"scope": "",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "أزهار بنفسجية"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "سياج حجري",
+					"group": "رصف",
+					"place": "الحي الغربي",
+					"description": "جدار قليل الارتفاع",
+					"scope": "حجر",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "جدار حجري"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "lead"
+		}
+	},
+	"five": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": "@media:fieldline-patio",
+						"alt": "A timber bench on pale stone paving beside the grass"
+					},
+					"linkLabel": "See the patio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": "@media:fieldline-planting",
+						"alt": "Pink flowers and purple alliums among tall grasses"
+					},
+					"linkLabel": "See the border",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-2"
+					}
+				},
+				{
+					"id": "three",
+					"title": "A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": "@media:fieldline-lawn",
+						"alt": "A young tree set into a striped lawn"
+					},
+					"linkLabel": "See the lawn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-3"
+					}
+				},
+				{
+					"id": "four",
+					"title": "A low wall for the bank",
+					"group": "Stonework",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": "@media:fieldline-wall",
+						"alt": "A low stone wall below flowering shrubs"
+					},
+					"linkLabel": "See the wall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/project-4"
+					}
+				},
+				{
+					"id": "five",
+					"title": "A narrow path",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "Hedge cut back to let two people pass.",
+					"scope": "Hedge trimming",
+					"image": {
+						"assetId": "@media:fieldline-maintenance",
+						"alt": "Tools beside a hedge on a path"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	}
+}

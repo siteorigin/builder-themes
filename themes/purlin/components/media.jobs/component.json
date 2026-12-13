@@ -1,0 +1,698 @@
+{
+	"componentId": "media.jobs",
+	"contractVersion": 1,
+	"name": "Job gallery",
+	"description": "Show finished work by type and place. Each job can open a larger picture and link to its own page. Without pictures the jobs become a ruled list.",
+	"category": "media",
+	"tags": [
+		"portfolio",
+		"projects",
+		"jobs",
+		"recent work",
+		"photo gallery",
+		"case studies",
+		"filter by trade",
+		"examples",
+		"services",
+		"locations"
+	],
+	"icon": "images",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Example work",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 82
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Around the gardens",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"group": "Text",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Jobs",
+			"itemLabel": "Job",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Job title",
+					"default": "New job",
+					"maxLength": 140,
+					"sampleDefault": true
+				},
+				"group": {
+					"type": "string",
+					"label": "Kind of work",
+					"default": "",
+					"maxLength": 64,
+					"description": "Use the same wording to group jobs under one filter."
+				},
+				"place": {
+					"type": "string",
+					"label": "Area",
+					"default": "",
+					"maxLength": 86
+				},
+				"image": {
+					"type": "image",
+					"label": "Job picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"description": {
+					"type": "string",
+					"label": "What changed",
+					"default": "",
+					"maxLength": 520,
+					"multiline": true
+				},
+				"scope": {
+					"type": "string",
+					"label": "Materials or scope",
+					"default": "",
+					"maxLength": 140
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 80
+				},
+				"link": {
+					"type": "link",
+					"label": "Job link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "one",
+					"title": "A seat in the sun",
+					"group": "Stonework",
+					"place": "Meadowvale",
+					"description": "A level spot for a bench outside the kitchen, with a path straight to the door.",
+					"scope": "Sandstone and gravel",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"title": "Colour along the hedge",
+					"group": "Planting",
+					"place": "Southfield",
+					"description": "A belt of tall grasses at the back leaves room for flowers next to the lawn.",
+					"scope": "Perennials and grasses",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"title": "A new edge for the lawn",
+					"group": "Planting",
+					"place": "Alder Bank",
+					"description": "The grass runs right up to the new border. A circle of mulch leaves room for the young tree.",
+					"scope": "Turf and a tree",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "four",
+					"title": "A low wall for the bank",
+					"group": "Stonework",
+					"place": "Corbin Heath",
+					"description": "The low wall holds back the bank where soil used to slip down onto the grass.",
+					"scope": "Stone and planting",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sampleDefault": true,
+			"max": 18,
+			"titleField": "title",
+			"min": 0
+		},
+		"showFilters": {
+			"type": "boolean",
+			"label": "Filter by kind of work",
+			"default": true,
+			"group": "Job list",
+			"description": "Filters appear when you name at least two kinds of work."
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number the jobs",
+			"default": true,
+			"group": "Job list"
+		},
+		"enlarge": {
+			"type": "boolean",
+			"label": "Open full-size pictures",
+			"default": true,
+			"group": "Pictures"
+		},
+		"showWhole": {
+			"type": "boolean",
+			"label": "Fit whole pictures",
+			"default": false,
+			"group": "Pictures"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action",
+			"maxLength": 86,
+			"description": "Add the link as well to show the button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.image",
+		"items.title",
+		"items.place",
+		"items.description",
+		"items.scope",
+		"items.linkLabel",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "jobs",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "job",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"tag": "div",
+													"id": "details",
+													"children": [
+														{
+															"kind": "text",
+															"id": "group",
+															"tag": "span",
+															"text": {
+																"$item": "group"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "place",
+															"tag": "span",
+															"text": {
+																"$item": "place"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "scope",
+															"tag": "p",
+															"text": {
+																"$item": "scope"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "link",
+															"label": {
+																"$item": "linkLabel"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"when": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text"
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"filters": {
+			"nodeId": "filters",
+			"label": "Filter buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Job list",
+			"styleControls": [
+				"columnGap",
+				"rowGap"
+			],
+			"variables": {
+				"photoShare": {
+					"css": "--jobs-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "Twelfths of the width in a full-width job sheet.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Small picture"
+						},
+						{
+							"value": 5,
+							"label": "More detail"
+						},
+						{
+							"value": 6,
+							"label": "Halves"
+						},
+						{
+							"value": 7,
+							"label": "Larger picture"
+						},
+						{
+							"value": 8,
+							"label": "Showpiece"
+						}
+					]
+				}
+			}
+		},
+		"job": {
+			"nodeId": "job",
+			"label": "Job",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"radius",
+				"gap"
+			],
+			"list": "items"
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Job picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Kind of work",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Area",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Job title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"scope": {
+			"nodeId": "scope",
+			"label": "Materials or scope",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Job link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"grid": {
+					"label": "Pairs"
+				},
+				"lead": {
+					"label": "Feature the first job"
+				},
+				"rows": {
+					"label": "Full-width job sheets"
+				},
+				"compact": {
+					"label": "Up to three across"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape (3 to 2)"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait (4 to 5)"
+				},
+				"wide": {
+					"label": "Wide (16 to 9)"
+				}
+			}
+		}
+	}
+}
