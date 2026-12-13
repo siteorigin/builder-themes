@@ -485,6 +485,940 @@
 	},
 	"max-items": {
 		"props": {
+			"eyebrow": "Around Alder House",
+			"heading": "Choose by what you like",
+			"lead": "",
+			"items": [
+				{
+					"id": "page-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/1"
+					},
+					"title": "Walk 1",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/2"
+					},
+					"title": "Walk 2",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "page-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/3"
+					},
+					"title": "Walk 3",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "page-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/4"
+					},
+					"title": "Walk 4",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/5"
+					},
+					"title": "Walk 5",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/6"
+					},
+					"title": "Walk 6",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "page-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/7"
+					},
+					"title": "Walk 7",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "page-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/8"
+					},
+					"title": "Walk 8",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/9"
+					},
+					"title": "Walk 9",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/10"
+					},
+					"title": "Walk 10",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "page-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/11"
+					},
+					"title": "Walk 11",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "page-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/12"
+					},
+					"title": "Walk 12",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/13"
+					},
+					"title": "Walk 13",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/14"
+					},
+					"title": "Walk 14",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "page-14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/15"
+					},
+					"title": "Walk 15",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "page-15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/16"
+					},
+					"title": "Walk 16",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/17"
+					},
+					"title": "Walk 17",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/18"
+					},
+					"title": "Walk 18",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "page-18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/19"
+					},
+					"title": "Walk 19",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "page-19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/20"
+					},
+					"title": "Walk 20",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/21"
+					},
+					"title": "Walk 21",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "page-21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/22"
+					},
+					"title": "Walk 22",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "page-22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/23"
+					},
+					"title": "Walk 23",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "page-23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide/24"
+					},
+					"title": "Walk 24",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "حول بيت الدردار",
+			"heading": "أماكن تقصدها من الباب الأمامي",
+			"lead": "أدلة قصيرة للمسارات والأسواق وورش العمل.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "مسار النهر",
+					"description": "نزهة مستوية على ضفة الماء حتى الجسر الحجري.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "النهر"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "سوق القرية",
+					"description": "خبز وجبن وقهوة صباح السبت.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "السوق"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "ورشة الفخار",
+					"description": "جلسات قصيرة للمبتدئين.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Around Alder House",
+			"heading": "Choose by what you like",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "The river path",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Aldermoor market",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Pottery workshop",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Valley ridge",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				}
+			]
+		},
+		"overrides": {
+			"main": {
+				"base": {
+					"rowGap": "54px"
+				}
+			},
+			"cardTitle": {
+				"base": {
+					"paddingBlock": "24px",
+					"minHeight": "84px"
+				}
+			}
+		}
+	},
+	"pictures-off": {
+		"props": {
+			"eyebrow": "Around Alder House",
+			"heading": "Choose by what you like",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "The river path",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Aldermoor market",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Pottery workshop",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Valley ridge",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				}
+			],
+			"showPictures": false,
+			"showCategory": true
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"unfiltered": {
+		"props": {
+			"eyebrow": "Around Alder House",
+			"heading": "Choose by what you like",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "The river path",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Aldermoor market",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Pottery workshop",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Valley ridge",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				}
+			],
+			"filterByCategory": false,
+			"showDescriptions": false,
+			"showCategory": true
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "inverse"
+		}
+	},
+	"plans": {
+		"props": {
+			"heading": "Compare plans",
+			"lead": "Illustrative plans shown in full.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "Quay One",
+					"description": "",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Plan of Quay One"
+					},
+					"group": "First floor"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Quay Two",
+					"description": "",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two"
+					},
+					"group": "First floor"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Terrace Three",
+					"description": "",
+					"image": {
+						"assetId": "@media:sr-plan-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"group": "Top floor"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Roof Four",
+					"description": "",
+					"image": {
+						"assetId": "@media:sr-plan-d",
+						"alt": "Plan of Roof Four"
+					},
+					"group": "Top floor"
+				}
+			],
+			"fitPictures": true,
+			"showCategory": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"missing-link": {
+		"props": {
+			"eyebrow": "Around Alder House",
+			"heading": "Choose by what you like",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "The river path",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": " ",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Pottery workshop",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				}
+			]
+		}
+	},
+	"long-categories": {
+		"props": {
+			"eyebrow": "Around Alder House",
+			"heading": "Choose by what you like",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "The river path",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "FieldNotesFromTheMillOnTheRiverByTheVillageMarket"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Aldermoor market",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Places to eat"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Pottery workshop",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Places to eat"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Valley ridge",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Places to eat"
+				}
+			],
+			"showCategory": true
+		}
+	},
+	"blank": {
+		"props": {
+			"items": [],
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"no-rows": {
+		"props": {
+			"items": [],
+			"heading": "A guide to the valley"
+		}
+	},
+	"narrow": {
+		"props": {
+			"eyebrow": "Around Alder House",
+			"heading": "Choose by what you like",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "The river path",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Aldermoor market",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Pottery workshop",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Valley ridge",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "420px"
+				}
+			}
+		}
+	},
+	"two-pages": {
+		"props": {
+			"eyebrow": "Around Alder House",
+			"heading": "Choose by what you like",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "The river path",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Aldermoor market",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				}
+			]
+		}
+	},
+	"twelve": {
+		"props": {
 			"eyebrow": "",
 			"heading": "Twelve guides",
 			"lead": "",
@@ -658,144 +1592,6 @@
 					"group": ""
 				}
 			]
-		}
-	},
-	"rtl": {
-		"lang": "ar",
-		"props": {
-			"eyebrow": "حول بيت الدردار",
-			"heading": "أماكن تقصدها من الباب الأمامي",
-			"lead": "أدلة قصيرة للمسارات والأسواق وورش العمل.",
-			"items": [
-				{
-					"id": "item-1",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/area/1"
-					},
-					"title": "مسار النهر",
-					"description": "نزهة مستوية على ضفة الماء حتى الجسر الحجري.",
-					"image": {
-						"assetId": "@media:alder-exp-river",
-						"alt": "النهر"
-					},
-					"group": ""
-				},
-				{
-					"id": "item-2",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/area/2"
-					},
-					"title": "سوق القرية",
-					"description": "خبز وجبن وقهوة صباح السبت.",
-					"image": {
-						"assetId": "@media:alder-exp-market",
-						"alt": "السوق"
-					},
-					"group": ""
-				},
-				{
-					"id": "item-3",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/area/3"
-					},
-					"title": "ورشة الفخار",
-					"description": "جلسات قصيرة للمبتدئين.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": ""
-				}
-			]
-		}
-	},
-	"empty": {
-		"props": {
-			"eyebrow": "",
-			"heading": "",
-			"lead": "",
-			"items": []
-		}
-	},
-	"all-handles": {
-		"props": {
-			"eyebrow": "Around Alder House",
-			"heading": "Choose by what you like",
-			"lead": "",
-			"items": [
-				{
-					"id": "item-1",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/area/1"
-					},
-					"title": "The river path",
-					"description": "A flat walk beside the water.",
-					"image": {
-						"assetId": "@media:alder-exp-river",
-						"alt": "River"
-					},
-					"group": "Walks"
-				},
-				{
-					"id": "item-2",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/area/2"
-					},
-					"title": "Aldermoor market",
-					"description": "Saturday mornings in the square.",
-					"image": {
-						"assetId": "@media:alder-exp-market",
-						"alt": "Market"
-					},
-					"group": "Food"
-				},
-				{
-					"id": "item-3",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/area/3"
-					},
-					"title": "Pottery workshop",
-					"description": "Beginners welcome.",
-					"image": {
-						"assetId": "@media:alder-exp-pottery",
-						"alt": "Pottery"
-					},
-					"group": "Making"
-				},
-				{
-					"id": "item-4",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/area/4"
-					},
-					"title": "Valley ridge",
-					"description": "A steady climb for the view.",
-					"image": {
-						"assetId": "@media:alder-valley-2",
-						"alt": "Window"
-					},
-					"group": "Walks"
-				}
-			]
-		},
-		"overrides": {
-			"main": {
-				"base": {
-					"rowGap": "54px"
-				}
-			},
-			"cardTitle": {
-				"base": {
-					"paddingBlock": "24px",
-					"minHeight": "84px"
-				}
-			}
 		}
 	}
 }
