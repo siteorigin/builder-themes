@@ -17,7 +17,9 @@
 		lead = '',
 		actionLabel = '',
 		actionLink = null,
+		showFacts = true,
 		facts,
+		variant_tone = 'brand',
 		so_text,
 		so_editing,
 		so_oi = undefined,
@@ -35,17 +37,17 @@
 	/** A long word sets the whole heading smaller, so it keeps in its half. */
 	const long = $derived(/\S{12,}/.test(`${heading ?? ''} ${headingEnd ?? ''}`) || `${heading ?? ''}${headingEnd ?? ''}`.length > 48);
 	const pictured = $derived(!!image?.src);
-	const rows = $derived((Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.value)));
+	const rows = $derived((showFacts && Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.value) || so_editing));
 	const start = $derived(has(lead) || action);
 	const shown = $derived(has(eyebrow) || titled || pictured || start || rows.length > 0 || !!so_editing);
 </script>
 
 {#if shown}
 <section
-	class={['handover', 'so-section', so_o?.root, className]}
+	class={['hero', 'handover', 'so-section', `handover--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['handover__inner', pictured && 'handover__inner--pictured', so_o?.container]}>
+	<div class={['handover__inner', so_o?.container]}>
 		{#if titled || has(eyebrow)}
 			<div class="handover__top">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['handover__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -58,18 +60,22 @@
 			</div>
 		{/if}
 		{#if pictured}
-			<div class={['handover__figure', so_o?.figure]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1240px, 100vw" frame={so_px?.media} class={['handover__picture', so_o?.media]} />
+			<div class="handover__bridge">
+				<div class={['handover__figure', so_o?.figure]}>
+					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1240px, 100vw" frame={so_px?.media} class={['handover__picture', so_o?.media]} />
+				</div>
 			</div>
 		{/if}
 		{#if start || rows.length}
 			<div class="handover__foot">
-				<div class={['handover__start', so_o?.startColumn]}>
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['handover__lead', so_o?.lead]}>{lead}</p>{/if}
-					{#if action}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="light" class={['handover__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
-				</div>
-				<div class={['handover__end', so_o?.endColumn]}>
-					{#if rows.length}
+				{#if start}
+					<div class={['handover__start', so_o?.startColumn]}>
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['handover__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if action}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="light" class={['handover__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
+					</div>
+				{/if}
+				{#if rows.length}
+					<div class={['handover__end', so_o?.endColumn]}>
 						<ul role="list" class={['handover__facts', so_o?.facts]}>
 							{#each facts as fact (fact.id)}
 								{#if rows.includes(fact)}
@@ -80,8 +86,8 @@
 								{/if}
 							{/each}
 						</ul>
-					{/if}
-				</div>
+					</div>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -90,12 +96,25 @@
 
 <style>
 	.handover {
+		--handover-first: var(--so-color-brand);
+		--handover-first-ink: var(--so-color-on-brand);
+		--handover-second: var(--so-color-accent);
+		--handover-second-ink: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		align-content: center;
+		overflow-wrap: anywhere;
 		overflow: clip;
 		padding-block: var(--so-space-xl) 0;
 		padding-inline: var(--so-container-gutter);
-		background: var(--so-color-brand);
-		color: var(--so-color-on-brand);
+		background: var(--handover-first);
+		color: var(--handover-first-ink);
+	}
+	.handover:where(.handover--tone-inverse) {
+		--handover-first: var(--so-color-inverse);
+		--handover-first-ink: var(--so-color-on-inverse);
+	}
+	.handover:where(.handover--tone-muted) {
+		--handover-second: var(--so-color-surface-alt);
+		--handover-second-ink: var(--so-color-text);
 	}
 	/* --handover-join-share: how many of twelve columns lie on the first ground. */
 	.handover__inner {
@@ -125,13 +144,27 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
+	}
+	.handover__heading:where(:dir(rtl)) {
+		line-height: 1.24;
+	}
+	.handover__bridge {
+		min-width: 0;
+		position: relative;
+	}
+	.handover__bridge:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-lg);
+	}
+	.handover__bridge:where(:last-child),
+	.handover__top:where(:last-child) {
+		padding-block-end: var(--so-space-xl);
 	}
 	.handover__figure {
 		position: relative;
 		z-index: 1;
+		width: 100%;
 		aspect-ratio: 4 / 3;
-		margin-block-start: var(--so-space-lg);
 		overflow: hidden;
 		border-radius: var(--so-radius-board, var(--so-radius-lg));
 	}
@@ -144,18 +177,19 @@
 	.handover__foot {
 		position: relative;
 		padding-block: var(--so-space-lg) var(--so-space-xl);
-		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+		color: var(--handover-second-ink);
 	}
 	/* The second ground, out to the page's edges. Behind a picture it rises to the middle of it. */
+	.handover__bridge::before,
 	.handover__foot::before {
 		content: '';
 		position: absolute;
 		inset-block: 0;
 		inset-inline: -100vw;
-		background: var(--so-color-accent);
+		background: var(--handover-second);
 	}
-	.handover__foot:where(.handover__inner--pictured *)::before {
-		inset-block-start: -37.5cqi;
+	.handover__bridge::before {
+		inset-block-start: 50%;
 	}
 	.handover__start,
 	.handover__end {
@@ -166,20 +200,21 @@
 		gap: var(--so-space-md);
 		min-width: 0;
 	}
-	.handover__end:where(:not(:empty)) {
+	.handover__end:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-lg);
 	}
-	.handover__top:where(:not(:last-child, .handover__inner--pictured > *)) {
+	.handover__top:where(:has(+ .handover__foot)) {
 		padding-block-end: var(--so-space-lg);
 	}
 	.handover__lead {
-		max-width: 30em;
+		max-width: min(100%, 30em);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		text-wrap: pretty;
 	}
 	.handover__facts {
+		max-width: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--so-space-md) var(--so-space-xl);
@@ -203,15 +238,22 @@
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	:where(.handover__start) :global(.handover__action:where(:focus-visible)) {
-		outline-color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+		outline-color: var(--handover-second-ink);
 	}
 
+	@media (max-width: 767px) {
+		:where(.handover__start) :global(.handover__action) {
+			--so-btn-bg: var(--so-color-brand);
+			--so-btn-fg: var(--so-color-on-brand);
+			--so-btn-bg-hover: var(--so-color-brand-strong);
+		}
+	}
 	@media (min-width: 768px) {
 		.handover {
-			background: var(--so-color-accent);
+			background: var(--handover-second);
 		}
 		/* The first ground runs from the page's edge to the join, the section's full height. */
 		.handover__inner::before {
@@ -219,7 +261,7 @@
 			position: absolute;
 			inset-block: -100vh;
 			inset-inline: -100vw calc(100% * (12 - var(--handover-join-share)) / 12);
-			background: var(--so-color-brand);
+			background: var(--handover-first);
 		}
 		.handover__inner,
 		.handover__heading {
@@ -227,8 +269,14 @@
 			grid-template-columns: calc(100% * var(--handover-join-share) / 12) minmax(0, 1fr);
 		}
 		.handover__top,
-		.handover__figure {
+		.handover__bridge {
 			grid-column: 1 / -1;
+		}
+		.handover__eyebrow {
+			max-width: calc(100% * var(--handover-join-share) / 12 - var(--so-space-lg));
+		}
+		.handover__top:where(:has(+ .handover__foot)) {
+			padding-block-end: 0;
 		}
 		/* The two sides stand on the same columns as the grounds behind them. */
 		.handover__foot {
@@ -249,32 +297,32 @@
 			grid-column: 2;
 			min-width: 0;
 			padding-inline-start: var(--so-space-lg);
-			color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+			color: var(--handover-second-ink);
 		}
 		.handover__figure {
 			aspect-ratio: 5 / 2;
 			min-height: 18rem;
-			width: 100%;
 		}
-		.handover__foot:where(.handover *)::before {
+		.handover__bridge::before,
+		.handover__foot::before {
 			content: none;
 		}
 		.handover__start {
 			grid-column: 1;
 			padding-block: var(--so-space-lg) var(--so-space-xl);
 			padding-inline-end: var(--so-space-lg);
-			color: var(--so-color-on-brand);
+			color: var(--handover-first-ink);
 		}
 		:where(.handover__start) :global(.handover__action:where(:focus-visible)) {
-			outline-color: var(--so-color-on-brand);
+			outline-color: var(--handover-first-ink);
 		}
 		.handover__end {
 			grid-column: 2;
 			padding-block: var(--so-space-lg) var(--so-space-xl);
 			padding-inline-start: var(--so-space-lg);
-			color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+			color: var(--handover-second-ink);
 		}
-		.handover__end:where(:not(:empty)) {
+		.handover__end:where(:not(:first-child)) {
 			margin-block-start: 0;
 		}
 	}
