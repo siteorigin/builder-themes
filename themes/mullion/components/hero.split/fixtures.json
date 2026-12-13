@@ -287,7 +287,10 @@
 				"assetId": "@media:in-landing-2",
 				"alt": "A red rail"
 			},
-			"detailCaption": "The rail."
+			"detailCaption": "The rail.",
+			"eyebrow": "Casa Vidal, 2025",
+			"heading": "The blue landing",
+			"lead": "Two views of the same turn of the stairs, from the door and the room above."
 		}
 	},
 	"pair-narrow-first": {
@@ -341,7 +344,10 @@
 				"alt": "Wading birds"
 			},
 			"caption": "Gouache and linocut on paper",
-			"captionTitle": "Wading Birds"
+			"captionTitle": "Wading Birds",
+			"eyebrow": "On paper",
+			"heading": "The low water mark",
+			"lead": "A set of prints made from sketches of the estuary as the tide goes out."
 		},
 		"variants": {
 			"layout": "wall",
@@ -412,6 +418,225 @@
 					"paddingInline": "24px"
 				}
 			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"heading": "A room to work in",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "See the room",
+			"primaryLink": {
+				"type": "none"
+			},
+			"secondaryLabel": "Visit the studio",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"caption": ""
+		}
+	},
+	"unlinked-alone": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "See the room",
+			"primaryLink": {
+				"type": "none"
+			},
+			"secondaryLabel": "Visit the studio",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"caption": ""
+		}
+	},
+	"second-alone": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "A room to work in",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "Other rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"muted-picture": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A brick terrace seen from the garden, with a glazed courtyard room added to the back"
+			},
+			"caption": "Courtyard House, the north coast. The glazed room from the garden, 2024."
+		}
+	},
+	"linked-caption": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A brick terrace seen from the garden, with a glazed courtyard room added to the back"
+			},
+			"caption": "Softwood, glass, zinc and reclaimed brick.",
+			"captionTitle": "Offcuts from the north wall of the old printing works at Newcastle upon Tyne",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.org/work"
+			}
+		}
+	},
+	"to-the-edge": {
+		"variants": {
+			"layout": "media-start",
+			"width": "full"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A brick terrace seen from the garden, with a glazed courtyard room added to the back"
+			},
+			"caption": "Courtyard House, the north coast. The glazed room from the garden, 2024."
+		}
+	},
+	"long-cover": {
+		"variants": {
+			"layout": "cover",
+			"width": "full",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-2",
+				"alt": "A courtyard room with a lime-plastered wall and a tree"
+			},
+			"eyebrow": "Repairs and additions to a listed house, East Sussex, 2021–2025",
+			"heading": "A courtyard for a family of gardeners, behind the old coach house on the edge of Lewes",
+			"lead": "The boundary wall had started to move. Rebuilding it gave us a chance to move the door, lower the sill and bring the garden into view from the kitchen. A seat in the wall catches the last of the sun.",
+			"caption": "The sheltered court, looking west from the door. We lifted the original stone paving, marked every slab and laid it again around the roots of the pear tree.",
+			"primaryLabel": "View the whole project and its drawings",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"secondaryLabel": "Ask about a similar commission",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"pair-after-switch": {
+		"variants": {
+			"layout": "wall",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A blue landing"
+			},
+			"caption": "The landing.",
+			"detail": {
+				"assetId": "@media:in-landing-2",
+				"alt": "A red rail"
+			},
+			"detailCaption": "The rail."
+		}
+	},
+	"rtl-pair": {
+		"lang": "ar",
+		"variants": {
+			"layout": "media-start"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-long-2",
+				"alt": "غرفة معيشة طويلة بسقف خشبي"
+			},
+			"eyebrow": "مشروع حديث",
+			"heading": "بيت الزاوية، منزل عائلي يفتح على حديقته",
+			"lead": "مبنى من الطوب مع غرفة حديقة من الخشب في الجنوب.",
+			"caption": "بيت الزاوية، لندن، ٢٠٢٤. غرفة الحديقة من العشب.",
+			"primaryLabel": "عرض المشروع",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"detail": {
+				"assetId": "@media:ar-court-rain",
+				"alt": "شجرة صغيرة في فناء تحت المطر"
+			},
+			"detailCaption": "من المطبخ في يوم ممطر."
+		}
+	},
+	"no-main-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "The landing.",
+			"detail": {
+				"assetId": "@media:in-landing-2",
+				"alt": "A red rail"
+			},
+			"detailCaption": "The rail."
+		}
+	},
+	"detail-caption-alone": {
+		"variants": {
+			"width": "full",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A blue landing"
+			},
+			"caption": "",
+			"detail": {
+				"assetId": "@media:in-landing-2",
+				"alt": "A red rail"
+			},
+			"detailCaption": "The rail.",
+			"eyebrow": "Casa Vidal, 2025",
+			"heading": "The blue landing",
+			"lead": "Two views of the same turn of the stairs, from the door and the room above.",
+			"captionTitle": ""
+		}
+	},
+	"pair-unlabelled": {
+		"variants": {
+			"layout": "media-start",
+			"width": "full"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A blue landing"
+			},
+			"caption": "",
+			"detail": {
+				"assetId": "@media:in-landing-2",
+				"alt": "A red rail"
+			},
+			"detailCaption": "",
+			"eyebrow": "Casa Vidal, 2025",
+			"heading": "EstudioindustrialdelMediterráneo",
+			"lead": "",
+			"captionTitle": ""
 		}
 	}
 }

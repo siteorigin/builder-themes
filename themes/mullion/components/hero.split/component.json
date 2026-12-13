@@ -91,7 +91,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "The button appears when it has both a label and a destination."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -106,7 +107,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "The button appears when it has both a label and a destination."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -146,7 +148,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "Project title, place, year.",
+			"default": "Corner House, garden elevation.",
 			"description": "Shown under the picture: what it shows, where and when.",
 			"group": "Media",
 			"sampleDefault": true,
@@ -160,14 +162,46 @@
 				"alt": ""
 			},
 			"description": "Optional. A closer view or a companion picture, hung smaller beside the first. Shown only with Picture last or Picture first.",
-			"group": "Media"
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-start"
+					}
+				}
+			]
 		},
 		"detailCaption": {
 			"type": "string",
 			"label": "Second caption",
 			"default": "",
 			"description": "Shown under the second picture, with Picture last or Picture first.",
-			"group": "Media"
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-start"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -182,6 +216,78 @@
 		"detail",
 		"detailCaption"
 	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		},
+		"captionTitle": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"plate",
+					"label",
+					"captionTitle"
+				]
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"plate",
+					"label",
+					"caption"
+				]
+			]
+		},
+		"detailCaption": {
+			"variant": {
+				"layout": [
+					"default",
+					"media-start"
+				]
+			},
+			"has": [
+				"detail",
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"plate",
+					"detailCaption"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -266,59 +372,73 @@
 						},
 						{
 							"kind": "element",
-							"id": "figure",
-							"tag": "figure",
+							"id": "plate",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "label",
-									"tag": "figcaption",
+									"id": "md-print",
+									"tag": "figure",
 									"children": [
 										{
-											"kind": "link",
-											"id": "captionTitle",
-											"link": {
-												"$prop": "captionLink"
-											},
-											"label": {
-												"$prop": "captionTitle"
-											},
-											"appearance": "plain",
-											"when": {
-												"$prop": "captionTitle"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "caption",
-											"tag": "span",
-											"text": {
-												"$prop": "caption"
-											},
-											"when": {
-												"$prop": "caption"
-											}
+											"kind": "element",
+											"id": "label",
+											"tag": "figcaption",
+											"children": [
+												{
+													"kind": "link",
+													"id": "captionTitle",
+													"link": {
+														"$prop": "captionLink"
+													},
+													"label": {
+														"$prop": "captionTitle"
+													},
+													"appearance": "plain",
+													"when": {
+														"$prop": "captionTitle"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "caption",
+													"tag": "span",
+													"text": {
+														"$prop": "caption"
+													},
+													"when": {
+														"$prop": "caption"
+													}
+												}
+											]
 										}
 									]
 								},
 								{
 									"kind": "element",
-									"id": "detailFigure",
-									"tag": "div",
-									"children": []
-								},
-								{
-									"kind": "text",
-									"id": "detailCaption",
-									"tag": "p",
-									"text": {
-										"$prop": "detailCaption"
-									},
+									"id": "md-detail",
+									"tag": "figure",
+									"children": [
+										{
+											"kind": "text",
+											"id": "detailCaption",
+											"tag": "figcaption",
+											"text": {
+												"$prop": "detailCaption"
+											},
+											"when": {
+												"$prop": "detailCaption"
+											}
+										}
+									],
 									"when": {
-										"$prop": "detailCaption"
+										"$prop": "detail"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				}
@@ -348,7 +468,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture from tablet up. The picture takes the rest.",
+					"description": "How many of twelve columns the copy takes beside the picture on a wide screen. The picture takes the rest.",
 					"min": 3,
 					"max": 8,
 					"step": 1,
@@ -372,7 +492,7 @@
 					"css": "--hero-cover-panel",
 					"kind": "number",
 					"label": "Cover panel width",
-					"description": "How wide the words cut into the picture are, in rem, in the Cut into the picture layout from tablet up.",
+					"description": "Width of the text panel in rem for Cut into the picture. The panel leaves at least a third of the page for the photograph.",
 					"min": 18,
 					"max": 34,
 					"step": 1,
