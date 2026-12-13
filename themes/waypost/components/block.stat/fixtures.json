@@ -16,7 +16,81 @@
 	"empty": {
 		"props": {
 			"label": "",
+			"value": "",
+			"unit": "",
 			"footnote": ""
+		}
+	},
+	"on-muted": {
+		"props": {
+			"label": "Walk from the station",
+			"value": "1.6",
+			"unit": "km",
+			"footnote": "Via the riverside path and the footbridge."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"label": "Walk from the station",
+			"value": "1.6",
+			"unit": "km",
+			"footnote": "Via the riverside path and the footbridge."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"on-plain": {
+		"props": {
+			"label": "Walk from the station",
+			"value": "1.6",
+			"unit": "km",
+			"footnote": "Via the riverside path and the footbridge."
+		},
+		"variants": {
+			"tone": "plain"
+		}
+	},
+	"compact": {
+		"props": {
+			"label": "Internal area",
+			"value": "74.5–82.0",
+			"unit": "m²",
+			"footnote": "Excluding the terrace."
+		},
+		"variants": {
+			"size": "compact",
+			"tone": "inverse"
+		}
+	},
+	"missing-value": {
+		"props": {
+			"value": "",
+			"unit": "m²"
+		}
+	},
+	"value-only": {
+		"props": {
+			"label": "",
+			"value": "17",
+			"unit": "steps",
+			"footnote": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"label": "المسافة من المحطة",
+			"value": "١٫٦",
+			"unit": "كم",
+			"footnote": "عبر جسر المشاة."
+		},
+		"variants": {
+			"size": "compact",
+			"tone": "plain"
 		}
 	}
 }

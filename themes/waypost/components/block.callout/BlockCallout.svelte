@@ -1,10 +1,4 @@
 <script>
-	/**
-	 * Callout box, plain: an icon, an optional eyebrow, a heading, a sentence or two and an optional button, set apart
-	 * as one note. Its tone is a modifier class for the theme to design, and it has nothing around it for the column,
-	 * slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -14,12 +8,15 @@
 		eyebrow = '',
 		heading = 'Arriving after eight?',
 		headingLevel = 'h3',
-		text = 'Tell us when you ask for your dates and we will leave the porch light on and your key inside.',
+		text = 'Tell us when you expect to arrive so we can arrange a late key handover.',
 		actionLabel = '',
 		actionLink = null,
+		customLine = false,
+		lineColour = 'var(--so-color-brand)',
+		variant_layout = 'stack',
 		variant_tone = 'default',
 		so_text,
-		so_editing,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -35,11 +32,15 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading) || has(text) || actionShown}
+{#if has(heading) || has(text) || actionShown || so_editing}
+	<div
+		class={['callout', variant_layout === 'beside' && has(icon) && 'callout--beside', `callout--tone-${variant_tone}`, so_o?.root, className]}
+		style:--callout-line={customLine ? lineColour : undefined}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		{#if has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
 		<div class={['callout__content', so_o?.content]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['callout__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}
 				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
@@ -48,12 +49,12 @@
 				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
 			{/if}
 		</div>
-	{/if}
-</div>
+	</div>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
-	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
-
 	.callout {
 		display: flex;
 		flex-direction: column;
@@ -61,8 +62,9 @@
 		gap: var(--so-space-sm);
 		width: 100%;
 		min-width: 0;
-		padding: var(--so-space-lg);
-		border-inline-start: 3px solid var(--so-color-brand);
+		overflow-wrap: anywhere;
+		padding: var(--so-space-lg) min(8%, var(--so-space-lg));
+		border-inline-start: 3px solid var(--callout-line, var(--so-color-brand));
 		border-radius: var(--so-radius-sm);
 		color: var(--so-color-text);
 	}
@@ -74,11 +76,19 @@
 		background: var(--so-color-surface-alt);
 	}
 	.callout:where(.callout--tone-inverse) {
-		border-inline-start-color: var(--so-color-accent);
+		border-inline-start-color: var(--callout-line, var(--so-color-accent));
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	:global(.callout__icon) {
+	.callout:where(.callout--beside) {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+	:where(.callout--beside) .callout__content {
+		flex: 1 1 13rem;
+	}
+	:where(.callout) :global(.callout__icon) {
+		flex: none;
 		width: 1.5rem;
 		height: 1.5rem;
 		color: var(--so-color-brand);
@@ -118,7 +128,7 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
-	.callout__action {
+	:where(.callout__content) :global(.callout__action) {
 		margin-block-start: var(--so-space-2xs);
 	}
 </style>

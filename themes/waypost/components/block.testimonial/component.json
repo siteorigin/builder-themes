@@ -2,7 +2,7 @@
 	"componentId": "block.testimonial",
 	"contractVersion": 1,
 	"name": "Testimonial card",
-	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A quotation with a guest’s name, a portrait or initials and space for a source and disclosure. Add a guest’s own words with their permission.",
 	"category": "social-proof",
 	"tags": [
 		"testimonial",
@@ -18,20 +18,20 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
-			"default": "A short quote from a client, in their own words.",
+			"default": "A guest’s words about their stay.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Client name",
+			"default": "Guest name",
 			"sampleDefault": true
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "What they had done",
+			"default": "Room and month of stay",
 			"sampleDefault": true
 		},
 		"portrait": {
@@ -45,15 +45,17 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "CN",
-			"description": "Shown in place of the portrait when there is none.",
-			"sampleDefault": true
+			"default": "GN",
+			"description": "Shown in a square when there is no portrait. Use two or three letters.",
+			"sampleDefault": true,
+			"maxLength": 6
 		},
 		"sourceLabel": {
 			"type": "string",
 			"label": "Source link label",
 			"default": "",
-			"description": "Where the quote first appeared, such as a review or a case study."
+			"description": "Where the quote first appeared, such as a review or a case study.",
+			"maxLength": 80
 		},
 		"sourceLink": {
 			"type": "link",
@@ -66,7 +68,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample quote, not a client’s own words.",
+			"default": "Sample quotation.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -146,7 +148,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "quote"
+			}
 		}
 	},
 	"parts": {
@@ -197,12 +202,41 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing",
-				"aspectRatio"
+				"aspectRatio",
+				"objectPosition"
 			]
 		},
 		"source": {
 			"nodeId": "source",
-			"label": "Source link"
+			"label": "Source link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -232,9 +266,38 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"plain": {
+					"label": "On the surrounding background"
 				}
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"clippedPictures": [
+		"portrait"
+	],
+	"shownWhen": {
+		"sourceLabel": {
+			"has": [
+				"sourceLink",
+				"quote"
+			]
+		},
+		"name": {
+			"has": [
+				"quote"
+			]
+		},
+		"role": {
+			"has": [
+				"quote"
+			]
+		},
+		"disclosure": {
+			"has": [
+				"quote"
+			]
+		}
+	}
 }

@@ -19,12 +19,104 @@
 	},
 	"empty": {
 		"props": {
-			"text": ""
+			"heading": "",
+			"text": "",
+			"eyebrow": "",
+			"actionLabel": ""
 		}
 	},
 	"unfinished-action": {
 		"props": {
 			"actionLabel": "Ask about dates"
+		}
+	},
+	"on-muted": {
+		"props": {
+			"eyebrow": "Keys",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"actionLabel": "Send your arrival time"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"eyebrow": "Keys",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"actionLabel": "Send your arrival time"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"beside": {
+		"props": {
+			"eyebrow": "Keys",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"actionLabel": "Send your arrival time",
+			"customLine": true,
+			"lineColour": {
+				"token": "color.accent"
+			}
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		}
+	},
+	"brand-rule": {
+		"props": {
+			"eyebrow": "Keys",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"actionLabel": "Send your arrival time",
+			"customLine": true,
+			"lineColour": {
+				"token": "color.brand"
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "مواعيد الوصول",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"actionLabel": "أرسل موعد وصولك",
+			"heading": "هل تصل بعد الساعة الثامنة؟",
+			"text": "أخبرنا بموعد وصولك لنرتب تسليم المفتاح."
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		}
+	},
+	"long-words": {
+		"props": {
+			"eyebrow": "Keys",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"actionLabel": "ArrangeAnEveningHandoverAtTheHouse",
+			"heading": "TravellingHereOnTheLastTrainOfTheDay"
+		},
+		"variants": {
+			"layout": "beside"
 		}
 	}
 }

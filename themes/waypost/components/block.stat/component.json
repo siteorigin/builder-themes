@@ -2,7 +2,7 @@
 	"componentId": "block.stat",
 	"contractVersion": 1,
 	"name": "Stat card",
-	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One measured figure with a unit, a label and an optional source or note. Use the compact size for measurements in a narrow column.",
 	"category": "social-proof",
 	"tags": [
 		"stat",
@@ -21,12 +21,14 @@
 			"type": "string",
 			"label": "Value",
 			"default": "14",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 80
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": ""
+			"default": "",
+			"maxLength": 44
 		},
 		"label": {
 			"type": "string",
@@ -136,7 +138,10 @@
 						"$prop": "footnote"
 					}
 				}
-			]
+			],
+			"when": {
+				"$prop": "value"
+			}
 		}
 	},
 	"parts": {
@@ -217,9 +222,42 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"plain": {
+					"label": "On the surrounding background"
+				}
+			}
+		},
+		"size": {
+			"label": "Size",
+			"prop": "variant_size",
+			"default": "display",
+			"options": {
+				"display": {
+					"label": "Display figure"
+				},
+				"compact": {
+					"label": "Compact"
 				}
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"unit": {
+			"has": [
+				"value"
+			]
+		},
+		"footnote": {
+			"has": [
+				"value"
+			]
+		},
+		"label": {
+			"has": [
+				"value"
+			]
+		}
+	}
 }
