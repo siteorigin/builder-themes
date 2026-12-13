@@ -21,7 +21,8 @@
 					"details": "A sentence or two about the second item.",
 					"place": ""
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {

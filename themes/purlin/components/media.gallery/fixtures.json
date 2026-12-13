@@ -109,7 +109,8 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"settle-in": {

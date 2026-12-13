@@ -100,7 +100,8 @@
 					},
 					"featured": false
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {

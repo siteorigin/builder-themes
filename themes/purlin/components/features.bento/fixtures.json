@@ -127,7 +127,8 @@
 			"featuredLink": {
 				"type": "url",
 				"target": "https://example.com/link"
-			}
+			},
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {

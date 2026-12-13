@@ -61,7 +61,7 @@
 					"label": "Heading 5"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Each route's title sits one level under it, or at this level when the heading is left empty. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose Heading 1 only for the page title. Each route sits one level below this heading. With no heading, the routes start at the selected level, at least Heading 2.",
 			"group": "Text"
 		},
 		"lead": {

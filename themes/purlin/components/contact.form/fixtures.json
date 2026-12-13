@@ -3773,5 +3773,34 @@
 			"frame": "open",
 			"tone": "brand"
 		}
+	},
+	"plain-title": {
+		"props": {
+			"heading": "Request a plumbing visit",
+			"headingLevel": "h1",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"frame": "open"
+		}
+	},
+	"sheet-title": {
+		"props": {
+			"heading": "Tell us about a job for your kitchen, bathroom or utility room",
+			"headingLevel": "h1",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"frame": "sheet",
+			"tone": "muted"
+		}
 	}
 }

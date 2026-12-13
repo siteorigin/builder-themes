@@ -1027,6 +1027,14 @@
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
+	.so-form__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.so-form__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--so-form-muted); text-wrap: pretty; }
 	.so-form__body { display: flex; flex-direction: column; min-width: 0; max-width: 40rem; }
 
@@ -1229,7 +1237,7 @@
 		box-shadow: var(--so-shadow-sm);
 	}
 	:where(.so-form--frame-sheet) .so-form__intro { max-width: none; gap: var(--so-space-xs); padding-block-end: var(--so-space-md); border-block-end: 1px solid var(--so-form-rule); }
-	:where(.so-form--frame-sheet) .so-form__heading {
+	:where(.so-form--frame-sheet) .so-form__heading:where(:not(h1)) {
 		font-size: calc(var(--so-text-h3-size) * 1.2);
 		line-height: var(--so-text-h3-line-height);
 	}

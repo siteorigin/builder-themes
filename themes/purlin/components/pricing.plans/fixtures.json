@@ -250,7 +250,8 @@
 						"target": "hello@example.com"
 					}
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {

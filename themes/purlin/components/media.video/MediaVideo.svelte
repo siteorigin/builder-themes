@@ -103,6 +103,14 @@
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
+	.video__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.video__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--video-quiet); text-wrap: pretty; }
 
 	/* The runtime draws the player in its own 16:9 frame; here it only sits in the section, in a reading-friendly width. */

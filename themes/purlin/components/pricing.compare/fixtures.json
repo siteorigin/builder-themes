@@ -124,7 +124,8 @@
 					"three": "text",
 					"threeNote": "On request"
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"two-plans": {

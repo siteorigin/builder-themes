@@ -60,7 +60,8 @@
 					"label": "Eighth figure",
 					"context": "When or how it was measured"
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {

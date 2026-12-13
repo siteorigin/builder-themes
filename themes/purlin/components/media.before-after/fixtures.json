@@ -157,7 +157,8 @@
 			"actionLink": {
 				"type": "url",
 				"target": "https://example.com/schedule"
-			}
+			},
+			"headingLevel": "h1"
 		}
 	},
 	"rtl": {

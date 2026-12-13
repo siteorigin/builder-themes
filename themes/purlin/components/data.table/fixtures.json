@@ -259,7 +259,8 @@
 						}
 					}
 				]
-			}
+			},
+			"headingLevel": "h1"
 		}
 	},
 	"row-headings": {

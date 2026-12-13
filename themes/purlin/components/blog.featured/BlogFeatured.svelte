@@ -138,6 +138,14 @@
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
+	.featured-post__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.featured-post__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--featured-post-quiet); text-wrap: pretty; }
 
 	/* The entry as one ruled feature: a 3:2 picture and the words, between two hairlines. */

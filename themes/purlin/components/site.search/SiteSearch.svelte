@@ -316,6 +316,14 @@
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
+	.site-search__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.site-search__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--site-search-quiet); text-wrap: pretty; }
 
 	.site-search__unavailable { padding: var(--so-space-sm) var(--so-space-md); border: 1px solid var(--site-search-rule); border-inline-start: 4px solid var(--so-color-accent); border-radius: var(--so-radius-sm); }

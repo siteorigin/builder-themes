@@ -186,7 +186,8 @@
 			"totalLabel": "Illustrative subtotal for the whole garden including waste removal",
 			"quantityLabel": "Number of bags you would like taken away",
 			"extraLabel": "Add to the garden visit",
-			"resetLabel": "Remove all the optional items and begin a fresh estimate"
+			"resetLabel": "Remove all the optional items and begin a fresh estimate",
+			"headingLevel": "h1"
 		},
 		"overrides": {
 			"body": {

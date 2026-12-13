@@ -70,7 +70,8 @@
 					"description": "A sentence or two about the eighth item.",
 					"tags": "Online, 45 min"
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"without-categories": {

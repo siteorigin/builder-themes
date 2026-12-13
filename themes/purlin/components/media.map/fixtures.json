@@ -7,7 +7,8 @@
 			"address": "1 Example Street, A Much Longer Town Name, Example County, AB1 2CD",
 			"latitude": "0",
 			"longitude": "0",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"headingLevel": "h1"
 		}
 	},
 	"google-maps": {

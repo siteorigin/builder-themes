@@ -82,7 +82,8 @@
 					"id": "item-6",
 					"text": "Sixth point worth checking off"
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {

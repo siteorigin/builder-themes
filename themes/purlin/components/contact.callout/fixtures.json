@@ -153,7 +153,8 @@
 			"heading": "Need a plumber to visit your block of flats or commercial property?",
 			"handsetAccent": {
 				"token": "color.brand"
-			}
+			},
+			"headingLevel": "h1"
 		},
 		"overrides": {
 			"container": {

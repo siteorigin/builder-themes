@@ -45,7 +45,8 @@
 					"title": "Sixth step",
 					"description": "A sentence or two about the sixth step."
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {

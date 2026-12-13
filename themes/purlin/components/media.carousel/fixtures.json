@@ -101,7 +101,8 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {
