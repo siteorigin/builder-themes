@@ -506,6 +506,13 @@ ${ALL_PANELS()}
 ${SAME_TONE} { padding-block-start: var(--so-space-join, 0); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 /* An archive's heading on its own, over the Index layout's rows, stands on their start edge. */
 .so-archive .so-archive__inner > .so-archive__header:only-child { inline-size: 100%; max-inline-size: calc(52rem + var(--so-space-xl)); margin-inline: auto; }
+/* Over pictures that run the width of the page (the Index with pictures), the heading starts on the page's own edge and
+   stands nearer to them, and a picture opens its entry as the headline does. */
+.so-archive:has(+ section > div > article > :is(.so-img, div:first-child > .so-section)) { padding-block-end: var(--so-space-xl); }
+.so-archive:has(+ section > div > article > :is(.so-img, div:first-child > .so-section)) .so-archive__inner > .so-archive__header:only-child { max-inline-size: none; }
+.so-archive + section article:has(> .so-img) { position: relative; }
+@media (min-width: 48rem) { .so-archive + section article:only-child:has(> .so-img) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } }
+.so-archive + section article:has(> .so-img) .so-plain-link::after { content: ''; position: absolute; inset: 0; }
 /* One entry alone under a term is that page's lead: its headline at a section heading's size, its standfirst a step up. */
 .so-archive + section article:only-child .so-plain-link { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
 .so-archive + section article:only-child div > div + p { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); }

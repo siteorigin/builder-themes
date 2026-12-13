@@ -469,10 +469,11 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             publishedAt: '2026-08-26',
             draft: false,
             authors: [{ credit: 'Ruth Kimani' }],
+            featuredImage: sampleRef('ferry-minutes'),
             excerpt: 'The ferry is the fastest way across the harbor and the most expensive. Who pays the fare, who takes the long way round, and what a single fare would change.',
             values: { question: 'Who pays for the ferry, and who takes the bus?', figure: '11', figureUnit: 'minutes', figureMeaning: 'To cross the harbor by ferry. The bus takes forty', checkedBy: 'Sam Adeyemi', source: 'A hundred east side commuters, followed for one week.' },
             body: [
-              'For people on the east side of the harbor the ferry takes eleven minutes to reach the city center. The bus takes forty, and costs a third as much.',
+              'For people on the east side of the harbor the ferry takes eleven minutes to reach the city center. The bus takes forty, and costs a third as much. At a dot a minute, the bus has twenty-nine still to go when the ferry lands.',
               'We followed a hundred commuters for a week to see which they chose, and why.',
               '## What we found',
               markdownTable(['Way across', 'Time', 'Fare'], [['Ferry', '11 minutes', '$4.50'], ['Bus', '40 minutes', '$1.50']]),

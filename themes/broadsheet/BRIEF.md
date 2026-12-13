@@ -74,7 +74,7 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   on the Review kit's Home (D60), its Letters page (the stamp on the postcard readers write on), the
   end of every essay and, with the two before
   it, its Subscribe page (the shelf the next issue joins), and the three covers alone in the gallery's first review case, the one the showcase
-  shows (D62), and the Newsletter kit's four sun prints: plants, leaves and a trowel as ivory silhouettes on navy, and the Institute kit's one drawing: the N9 night bus over the report it is about, 69 percent of its window lit. Where
+  shows (D62), and the Newsletter kit's four sun prints: plants, leaves and a trowel as ivory silhouettes on navy, and the Institute kit's two drawings, each over the report it is about: the N9 night bus with 69 percent of its window lit, and the harbor with both ways across at one dot a minute, eleven by ferry and forty by bus. Where
   a picture is "printed" (`block.signup`, `hero.split`) it takes the look's own dark ground and ink, so a print has no
   edge on a dark band and follows every look; in a list it stays a square of blue paper. Every other component reads complete with its picture empty. On the published site an optional picture left empty closes and its headline and standfirst reflow;
   in the editor it shows as a quiet grey-paper frame with a caption-style label, so the author has something to fill.
@@ -251,8 +251,8 @@ terminal, drawn to scale on the brand color, the dearest rent in the one solid r
   Contact a correction to finish as a sentence, then its desks.
 
 The Review's search page has the issue's index by subject under the field, and the Newsletter's lists its letters by their
-weather; the Review's Essays are a contents page by page number, the Newsletter's Archive an
-exhibition of its sun prints, and the Institute's Reports a list of what they found, each figure over the report it comes from. The Review's Home is the
+weather; the Review's Essays are a contents page by page number, the Newsletter's Archive one
+sheet of its sun prints, edge to edge across the page, a week without one a plain sheet of the same blue with its headline on it, and the Institute's Reports a list of what they found, each figure over the report it comes from. The Review's Home is the
 current issue's cover opened out: its red, its bridge and the lead essay as the cover line. Each site's footer closes on
 a sentence of its own: the Review's four months, the Newsletter's "Until Friday," and signature, the Institute's "Free to reuse with credit." Until a sign-up form is connected, it offers an email address that works.
 

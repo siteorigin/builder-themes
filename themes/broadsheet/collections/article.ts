@@ -329,31 +329,46 @@ function archiveRows(b: ContentBuilder, row: string): string[] {
   return ['loop', 'none'];
 }
 
-/** The letters as an exhibition: each print large beside its letter, and a letter sent without one across the width. */
+/** The letters as one sheet of prints: the pictures edge to edge across the page, each over its letter. A week without
+ *  one keeps its place as a sheet of the same dark with the headline on it. */
 export const PRINTS_LAYOUT = collectionLayout(
   {
     id: 'prints',
     name: 'Index with pictures',
-    description: 'The entries as an exhibition: each entry’s picture, large and square, opposite its headline, standfirst and date. An entry without a picture takes the whole width. For a publication by one writer: no byline.',
-    tags: ['newsletter', 'archive', 'index', 'pictures', 'list'],
+    description: 'The entries’ pictures edge to edge across the whole page, three to a row, each over its headline, standfirst and date. An entry without a picture keeps its place as a dark sheet with its headline on it. For a publication by one writer: no byline.',
+    tags: ['newsletter', 'archive', 'index', 'pictures', 'grid'],
     target: 'archive',
     kind: 'editorial'
   },
   (b) => {
-    const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0', maxWidth: '45rem', customCss: 'flex: 1 1 0' }, phone: { customCss: 'flex: none' } } }, [
-      b.el('headline', 'div', { name: 'Headline', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } } }, [
-        b.link('title', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: HEADLINE_LINK } })
-      ]),
-      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty' } } }),
+    const headline = (id: string, styles: StyleProps) => b.el(id, 'div', { name: 'Headline', styles: { base: styles } }, [
+      b.link(`${id}-link`, { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: HEADLINE_LINK } })
+    ]);
+    const print = b.image('print', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover' }, phone: { aspectRatio: '4/3' } } });
+    // The sheet with no print on it: the dark tone's own ground, so beside the prints the row stays one sheet.
+    const sheet = b.el('sheet', 'div', { name: 'Sheet without a picture', unless: { $item: 'featuredImage' } }, [
+      b.place('layout.section', {}, {
+        variant: { tone: 'inverse', spacing: 'none' },
+        overrides: {
+          root: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.xl'), aspectRatio: '1/1', customCss: 'display: grid; align-content: end' }, phone: { aspectRatio: '4/3' } }
+        },
+        slots: { content: [headline('sheet-headline', { textStyle: tok('text.h2'), customCss: 'text-wrap: balance; overflow-wrap: anywhere' })] }
+      })
+    ]);
+    const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.lg') }, phone: { paddingBlockStart: tok('space.md') } } }, [
+      b.el('headline-place', 'div', { name: 'Headline', when: { $item: 'featuredImage' } }, [headline('headline', { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' })]),
+      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.body'), customCss: 'text-wrap: pretty' } } }),
       b.el('filed', 'div', { name: 'Date and season', styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: '0' } } }, [
         b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: SMALL }),
         b.text('categories', 'p', { $item: 'categories' }, { name: 'Department', when: { $item: 'categories' }, styles: SMALL })
       ])
     ]);
-    const print = b.image('print', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { width: '17.5rem', aspectRatio: '1/1', objectFit: 'cover', customCss: 'flex: none' }, tablet: { width: '14rem' }, phone: { width: '9.5rem', customCss: 'flex: none; order: -1' } } });
-    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'row', align: 'center', justify: 'space-between', gap: tok('space.2xl') }, phone: { layout: 'stack', align: 'start', gap: tok('space.md') } } }, [words, print]);
-    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, maxWidth: 'calc(52rem + var(--so-space-xl))', gap: tok('space.3xl') }, phone: { gap: tok('space.2xl') } } }, archiveRows(b, row));
-    return [b.el('index', 'section', { name: 'Index', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [column])];
+    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { minWidth: '0' } } }, [print, sheet, words]);
+    const [rows, none] = archiveRows(b, row);
+    const grid = b.el('index-sheet', 'div', { name: 'Prints', styles: { base: { layout: 'grid', columns: 3, columnGap: '0', rowGap: tok('space.3xl') }, tablet: { layout: 'grid', columns: 2 }, phone: { layout: 'grid', columns: 1, rowGap: tok('space.2xl') } } }, [rows]);
+    // The words for an archive with nothing in it keep the page's margins, which the prints run past.
+    const nothing = b.el('index-nothing', 'div', { name: 'When there are no entries', styles: { base: PAGE } }, [none]);
+    return [b.el('index', 'section', { name: 'Index', styles: { base: { paddingBlockEnd: tok('space.section') } } }, [grid, nothing])];
   }
 );
 

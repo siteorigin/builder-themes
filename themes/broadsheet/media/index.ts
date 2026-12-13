@@ -37,5 +37,8 @@ export const BROADSHEET_MEDIA: PackMediaSource[] = [
   picture('print-tools', 'Sun print: the pocket', 'A sun print of a worn trowel, string, a snapped plant label and a sprig of rosemary, ivory on navy'),
   // The Institute's night bus: 69 percent of the glass is lit, the share of the N9's riders going to or from work. Its
   // ground is Late edition's, so on that look it has no edge.
-  { ...picture('night-bus', 'The N9 night bus', 'A line drawing of the N9 night bus from the side, with 69 percent of its long window lit'), src: fileURLToPath(new URL('./night-bus.png', import.meta.url)) }
+  { ...picture('night-bus', 'The N9 night bus', 'A line drawing of the N9 night bus from the side, with 69 percent of its long window lit'), src: fileURLToPath(new URL('./night-bus.png', import.meta.url)) },
+  // The Institute's ferry: both ways across the harbor at one dot a minute, eleven by ferry and forty by bus, as the ferry
+  // lands. The same ground.
+  { ...picture('ferry-minutes', 'The ferry and the bus', 'A drawing of a harbor with two routes marked at one dot a minute: eleven dots straight across by ferry, forty round the shore by bus. The ferry has landed and the bus has passed eleven of its dots'), src: fileURLToPath(new URL('./ferry-minutes.png', import.meta.url)) }
 ];
