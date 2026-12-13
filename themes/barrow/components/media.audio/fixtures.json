@@ -55,10 +55,9 @@
 	},
 	"recording": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A title for the recording",
-			"artist": "Who made it",
+			"heading": "Sound library",
+			"lead": "A short clip for the sample pad.",
+			"title": "Dinosaur roar",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -67,7 +66,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A sentence or two of what is said in the recording."
+							"text": "A short, low roar."
 						}
 					]
 				}
@@ -77,14 +76,171 @@
 	},
 	"no-recording": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "",
-			"artist": "",
-			"audio": {
-				"url": ""
+			"heading": "Listen",
+			"lead": "No recording selected."
+		}
+	},
+	"sleeve": {
+		"props": {
+			"heading": "Care at home",
+			"lead": "A needle, matching thread and the spare button from the side seam are all you need.",
+			"title": "Sew a button back on",
+			"artist": "At the cutting table · 03",
+			"cover": {
+				"assetId": "@media:alder-mend",
+				"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
 			},
-			"transcript": []
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Start on the inside of the shirt. Pass the needle through one hole and down through the next, leaving a little room for the buttonhole band. Wind the thread around the stem and tie it off on the inside."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"audio": {
+				"url": "https://example.com/repair.mp3"
+			}
+		},
+		"variants": {
+			"art": "sleeve",
+			"tone": "muted",
+			"layout": "beside"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:coverSize": 10
+				}
+			}
+		}
+	},
+	"wide-cover": {
+		"props": {
+			"heading": "Care at home",
+			"lead": "A needle, matching thread and the spare button from the side seam are all you need.",
+			"title": "Sew a button back on",
+			"artist": "",
+			"cover": {
+				"assetId": "@media:alder-mend",
+				"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Start on the inside of the shirt. Pass the needle through one hole and down through the next, leaving a little room for the buttonhole band. Wind the thread around the stem and tie it off on the inside."
+						}
+					]
+				}
+			],
+			"openTranscript": false,
+			"transcriptLabel": "Read the instructions"
+		},
+		"variants": {
+			"art": "wide",
+			"tone": "default",
+			"layout": "stack"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ورشة العمل",
+			"heading": "في ورشة الخشب",
+			"lead": "صوت المسحاج على خشب البلوط",
+			"cover": {
+				"assetId": "@media:form-story",
+				"alt": "أدوات النجارة على منضدة خشبية"
+			},
+			"title": "صوت المسحاج على خشب البلوط",
+			"artist": "من داخل الورشة",
+			"audio": {
+				"url": "https://example.com/wood.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "صوت المسحاج وهو يمر على سطح لوح من خشب البلوط."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"transcriptLabel": "اقرأ وصف التسجيل الصوتي"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			},
+			"card": {
+				"base": {
+					"var:coverSize": 4
+				}
+			}
+		}
+	},
+	"player-only": {
+		"props": {
+			"heading": "",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "  "
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"text-only": {
+		"props": {
+			"heading": "",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Start on the inside of the shirt. Pass the needle through one hole and down through the next, leaving a little room for the buttonhole band. Wind the thread around the stem and tie it off on the inside."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Readthefulltranscriptincludingallofthesewinginstructions",
+			"openTranscript": true
+		}
+	},
+	"empty": {
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": " "
+						}
+					]
+				}
+			],
+			"title": "   "
 		}
 	}
 }
