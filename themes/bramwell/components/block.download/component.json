@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "A ruled list of documents to download, each a row with a format tag, name, short description and size, and an arrow when a file stands behind it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A document list or library in columns. Link whole rows, display file types and sizes, and choose whether to list documents that are available by request.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Heading",
 			"default": "Before we meet",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,25 +66,29 @@
 					"label": "Name",
 					"default": "Document name",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 220
 				},
 				"format": {
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "Shown in the file’s tag, such as PDF, DOCX or ZIP. A few letters fit."
+					"description": "A short file type, such as PDF, DOCX or ZIP. Leave this blank to omit the tag.",
+					"maxLength": 18
 				},
 				"size": {
 					"type": "string",
 					"label": "Size",
 					"default": "",
-					"description": "As it should read, such as 240 KB or 2.4 MB."
+					"description": "As it should read, such as 240 KB or 2.4 MB.",
+					"maxLength": 42
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 480
 				},
 				"file": {
 					"type": "link",
@@ -92,7 +97,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Choose a document from the library, so it downloads under its own file name."
+					"description": "Choose a document or link to the page where it can be read. The entire row is clickable."
 				}
 			},
 			"default": [
@@ -100,7 +105,7 @@
 					"id": "item-1",
 					"title": "Engagement terms",
 					"format": "PDF",
-					"size": "210 KB",
+					"size": "",
 					"description": "What we do, what it costs and how either side can end it.",
 					"file": {
 						"type": "none",
@@ -109,10 +114,10 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Information request",
+					"title": "Records checklist",
 					"format": "DOCX",
-					"size": "58 KB",
-					"description": "The documents it helps to have to hand before our first working session.",
+					"size": "",
+					"description": "What to have at hand for our first working session.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -122,8 +127,8 @@
 					"id": "item-3",
 					"title": "How we handle your records",
 					"format": "PDF",
-					"size": "96 KB",
-					"description": "",
+					"size": "",
+					"description": "Who can see your records and how to request a copy.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -134,6 +139,42 @@
 			"titleField": "title",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"linkedOnly": {
+			"type": "boolean",
+			"label": "Publish only linked documents",
+			"group": "Display",
+			"default": false,
+			"description": "Unlinked documents stay in the editor until you attach a file or add a destination."
+		},
+		"unlinkedNote": {
+			"type": "string",
+			"label": "Note for unlinked documents",
+			"default": "Available on request",
+			"maxLength": 125,
+			"sampleDefault": true,
+			"group": "Display",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "linkedOnly",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showFormat": {
+			"type": "boolean",
+			"label": "Show file types",
+			"default": true,
+			"group": "Display"
+		},
+		"showSize": {
+			"type": "boolean",
+			"label": "Show sizes",
+			"default": true,
+			"group": "Display"
 		}
 	},
 	"copyFields": [
@@ -290,11 +331,49 @@
 				"transitionEasing",
 				"width",
 				"height"
-			]
+			],
+			"list": "files"
 		},
 		"title": {
 			"nodeId": "title",
 			"label": "File name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Document",
+			"styleControls": [
+				"background",
+				"border"
+			],
+			"list": "files"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "Size",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Unlinked note",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -311,10 +390,23 @@
 					"label": "Card"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Muted"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Inverse"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rows",
+			"options": {
+				"rows": {
+					"label": "Ruled rows"
+				},
+				"columns": {
+					"label": "Columns"
 				}
 			}
 		}
@@ -384,5 +476,217 @@
 				"tone": "muted"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"files.format": {
+			"has": [
+				"showFormat"
+			]
+		},
+		"files.size": {
+			"has": [
+				"showSize"
+			]
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"download"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "h3",
+				"classes": [
+					"download__heading"
+				],
+				"part": "heading",
+				"rules": {
+					"base": {
+						"textStyle": "text.body"
+					}
+				},
+				"text": {
+					"prop": "heading",
+					"tagProp": "headingLevel"
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"download__notice"
+				],
+				"part": "notice",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "unlinkedNote"
+				}
+			},
+			{
+				"tag": "ul",
+				"classes": [
+					"download__list"
+				],
+				"part": "list",
+				"children": [
+					{
+						"tag": "li",
+						"classes": [
+							"download__item"
+						],
+						"part": "item",
+						"children": [
+							{
+								"tag": "a",
+								"classes": [
+									"download__row"
+								],
+								"part": "row",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"download__tile"
+										],
+										"part": "tile",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"field": "format"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"download__text"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"download__title"
+												],
+												"part": "title",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "title"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"download__description"
+												],
+												"part": "description",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.82
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"download__notice"
+												],
+												"part": "notice",
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												},
+												"text": {
+													"prop": "unlinkedNote"
+												}
+											}
+										]
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"download__size"
+										],
+										"part": "size",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.82
+											}
+										},
+										"text": {
+											"field": "size"
+										}
+									}
+								]
+							}
+						],
+						"each": "files"
+					}
+				]
+			}
+		]
+	}
 }
