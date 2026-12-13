@@ -211,15 +211,16 @@ const SPOKEN = 'letter-spacing: -0.03em; text-wrap: pretty';
 /** The article's title, then something its reader could say to a solicitor just as it is, then the first thing to know. */
 function somethingToSay(b: B): string[] {
   return [
-    b.el('header', 'header', { name: 'Opening', styles: { base: { ...INTRO_GROUND, paddingBlock: tok('space.md'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.2xl') } } }, [
-      b.el('header-column', 'div', { name: 'Title and words to say', styles: { base: column({ gap: tok('space.lg') }), desktop: { gap: tok('space.2xl') } } }, [
+    b.el('header', 'header', { name: 'Opening', styles: { base: INTRO_GROUND, desktop: { customCss: 'display: grid; grid-template-columns: auto minmax(0, 1fr)' } } }, [
+      b.image('object', entryField('object'), { name: 'What it looks like', when: entryField('object'), styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover', customCss: 'display: block' }, desktop: { width: '48vw', objectPosition: '70% 50%', customCss: 'display: block; min-height: 100%; max-height: 56rem' } } }),
+      b.el('header-column', 'div', { name: 'Title and words to say', styles: { base: { layout: 'stack', gap: tok('space.lg'), minWidth: '0', paddingBlock: tok('space.md'), paddingInline: tok('container.gutter') }, desktop: { justify: 'between', paddingBlock: tok('space.xl'), customCss: 'padding-inline: clamp(2rem, 4vw, 5rem) max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))' } } }, [
         b.el('header-name', 'div', { name: 'Title', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, [
           wayBack(b, 'insights', 'All insights'),
           b.text('title', 'h1', { $entry: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), maxWidth: '24em', customCss: 'text-wrap: balance' } })
         ]),
-        b.el('say', 'div', { name: 'Words to say', when: entryField('sayThis'), styles: { base: { layout: 'stack', gap: tok('space.xs') }, desktop: { customCss: 'margin-inline-start: 25%' } } }, [
+        b.el('say', 'div', { name: 'Words to say', when: entryField('sayThis'), styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
           b.text('say-lead', 'p', entryField('sayLead'), { name: 'Before the words', when: entryField('sayLead'), styles: { textStyle: tok('text.lead') } }),
-          b.text('say-words', 'p', entryField('sayThis'), { name: 'The words', styles: { textStyle: tok('text.h1'), fontWeight: '400', maxWidth: '17em', customCss: `font-size: clamp(2rem, 4.6vw, 4.25rem); line-height: 1.1; ${SPOKEN}` } })
+          b.text('say-words', 'p', entryField('sayThis'), { name: 'The words', styles: { textStyle: tok('text.h1'), fontWeight: '400', maxWidth: '17em', customCss: `font-size: clamp(1.875rem, 3.3vw, 3.75rem); line-height: 1.1; ${SPOKEN}` } })
         ])
       ])
     ])
@@ -474,7 +475,7 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   entryLayout({
     id: 'law-firm-insight-entry',
     name: 'Law firm: insight',
-    description: 'An article that opens on something its reader could say to a solicitor just as it is, in words as large as a heading, then the text as one column to read and a second thing to say when they ring; more insights and a closing band to contact the firm.',
+    description: 'An article that opens on its picture beside something its reader could say to a solicitor just as it is, in words as large as a heading, then the text as one column to read and a second thing to say when they ring; more insights and a closing band to contact the firm.',
     tags: ['article', 'insight', 'resource', 'blog', 'professional services'],
     kind: 'editorial',
     kicker: 'Insight',
