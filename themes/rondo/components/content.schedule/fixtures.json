@@ -697,5 +697,267 @@
         }
       ]
     }
-  }
+  },
+  "weekend": {
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "day": "Saturday 14 June",
+          "time": "10:00",
+          "title": "Doors open",
+          "details": "Coffee in the front room, and this year's identity boards laid out to browse.",
+          "place": "Front room"
+        },
+        {
+          "id": "item-2",
+          "day": "Saturday 14 June",
+          "time": "10:30–11:15",
+          "title": "Naming without the thesaurus",
+          "details": "A short talk on finding a name that is easy to say, spell and register, with questions after.",
+          "place": "Studio",
+          "speaker": "Ari Khoza",
+          "link": { "type": "url", "target": "https://example.com/sessions/1" }
+        },
+        {
+          "id": "item-3",
+          "day": "Saturday 14 June",
+          "time": "11:30–13:00",
+          "title": "Ask a designer",
+          "details": "Bring a logo, a website or a sketch. Fifteen minutes each, first come, first served.",
+          "place": "Studio",
+          "speaker": "Luiza van Dyk",
+          "link": { "type": "url", "target": "https://example.com/sessions/2" }
+        },
+        {
+          "id": "item-4",
+          "day": "Saturday 14 June",
+          "time": "14:00–15:30",
+          "title": "Type and paper library",
+          "details": "Handle the specimens and stocks behind our recent printed work and take swatches home.",
+          "place": "Library"
+        },
+        { "id": "item-5", "day": "Saturday 14 June", "time": "16:00", "title": "Doors close", "details": "", "place": "" },
+        {
+          "id": "item-6",
+          "day": "Sunday 15 June",
+          "time": "11:00–11:45",
+          "title": "Planning a website",
+          "details": "How a site project runs from the first workshop to launch, and where its budget goes.",
+          "place": "Studio",
+          "speaker": "Manu Lim",
+          "link": { "type": "url", "target": "https://example.com/sessions/5" }
+        },
+        {
+          "id": "item-7",
+          "day": "Sunday 15 June",
+          "time": "12:00–13:30",
+          "title": "Ask a designer",
+          "details": "Fifteen-minute reviews, as on Saturday.",
+          "place": "Studio"
+        },
+        {
+          "id": "item-8",
+          "day": "Sunday 15 June",
+          "time": "14:00–15:00",
+          "title": "Walk-through of a finished project",
+          "details": "A guided look at a finished identity and site, with the client's permission. Sign up at the front desk on the day.",
+          "place": "Meet at the front room"
+        }
+      ],
+      "pinDays": true,
+      "actionLabel": "Reserve a seat",
+      "actionLink": { "type": "url", "target": "https://example.com/booking" }
+    },
+    "variants": { "tone": "default", "layout": "default" }
+  },
+  "programme": {
+    "variants": { "tone": "inverse", "layout": "programme" },
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "day": "Saturday 14 June",
+          "time": "10:00",
+          "title": "Doors open",
+          "details": "Coffee in the front room, and this year's identity boards laid out to browse.",
+          "place": "Front room"
+        },
+        {
+          "id": "item-2",
+          "day": "Saturday 14 June",
+          "time": "10:30–11:15",
+          "title": "Naming without the thesaurus",
+          "details": "A short talk on finding a name that is easy to say, spell and register, with questions after.",
+          "place": "Studio",
+          "speaker": "Ari Khoza",
+          "link": { "type": "url", "target": "https://example.com/sessions/1" }
+        },
+        {
+          "id": "item-3",
+          "day": "Saturday 14 June",
+          "time": "11:30–13:00",
+          "title": "Ask a designer",
+          "details": "Bring a logo, a website or a sketch. Fifteen minutes each, first come, first served.",
+          "place": "Studio",
+          "speaker": "Luiza van Dyk",
+          "link": { "type": "url", "target": "https://example.com/sessions/2" }
+        },
+        {
+          "id": "item-4",
+          "day": "Saturday 14 June",
+          "time": "14:00–15:30",
+          "title": "Type and paper library",
+          "details": "Handle the specimens and stocks behind our recent printed work and take swatches home.",
+          "place": "Library"
+        },
+        { "id": "item-5", "day": "Saturday 14 June", "time": "16:00", "title": "Doors close", "details": "", "place": "" },
+        {
+          "id": "item-6",
+          "day": "Sunday 15 June",
+          "time": "11:00–11:45",
+          "title": "Planning a website",
+          "details": "How a site project runs from the first workshop to launch, and where its budget goes.",
+          "place": "Studio",
+          "speaker": "Manu Lim",
+          "link": { "type": "url", "target": "https://example.com/sessions/5" }
+        },
+        {
+          "id": "item-7",
+          "day": "Sunday 15 June",
+          "time": "12:00–13:30",
+          "title": "Ask a designer",
+          "details": "Fifteen-minute reviews, as on Saturday.",
+          "place": "Studio"
+        },
+        {
+          "id": "item-8",
+          "day": "Sunday 15 June",
+          "time": "14:00–15:00",
+          "title": "Walk-through of a finished project",
+          "details": "A guided look at a finished identity and site, with the client's permission. Sign up at the front desk on the day.",
+          "place": "Meet at the front room"
+        }
+      ],
+      "heading": "Open studios",
+      "eyebrow": "Programme"
+    }
+  },
+  "compact": {
+    "variants": { "tone": "muted", "layout": "compact" },
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "day": "Saturday 14 June",
+          "time": "10:00",
+          "title": "Doors open",
+          "details": "Coffee in the front room, and this year's identity boards laid out to browse.",
+          "place": "Front room"
+        },
+        {
+          "id": "item-2",
+          "day": "Saturday 14 June",
+          "time": "10:30–11:15",
+          "title": "Naming without the thesaurus",
+          "details": "A short talk on finding a name that is easy to say, spell and register, with questions after.",
+          "place": "Studio",
+          "speaker": "Ari Khoza",
+          "link": { "type": "url", "target": "https://example.com/sessions/1" }
+        },
+        {
+          "id": "item-3",
+          "day": "Saturday 14 June",
+          "time": "11:30–13:00",
+          "title": "Ask a designer",
+          "details": "Bring a logo, a website or a sketch. Fifteen minutes each, first come, first served.",
+          "place": "Studio",
+          "speaker": "Luiza van Dyk",
+          "link": { "type": "url", "target": "https://example.com/sessions/2" }
+        },
+        {
+          "id": "item-4",
+          "day": "Saturday 14 June",
+          "time": "14:00–15:30",
+          "title": "Type and paper library",
+          "details": "Handle the specimens and stocks behind our recent printed work and take swatches home.",
+          "place": "Library"
+        },
+        { "id": "item-5", "day": "Saturday 14 June", "time": "16:00", "title": "Doors close", "details": "", "place": "" },
+        {
+          "id": "item-6",
+          "day": "Sunday 15 June",
+          "time": "11:00–11:45",
+          "title": "Planning a website",
+          "details": "How a site project runs from the first workshop to launch, and where its budget goes.",
+          "place": "Studio",
+          "speaker": "Manu Lim",
+          "link": { "type": "url", "target": "https://example.com/sessions/5" }
+        },
+        {
+          "id": "item-7",
+          "day": "Sunday 15 June",
+          "time": "12:00–13:30",
+          "title": "Ask a designer",
+          "details": "Fifteen-minute reviews, as on Saturday.",
+          "place": "Studio"
+        },
+        {
+          "id": "item-8",
+          "day": "Sunday 15 June",
+          "time": "14:00–15:00",
+          "title": "Walk-through of a finished project",
+          "details": "A guided look at a finished identity and site, with the client's permission. Sign up at the front desk on the day.",
+          "place": "Meet at the front room"
+        }
+      ],
+      "pinDays": true,
+      "lead": ""
+    }
+  },
+  "untimed": {
+    "variants": { "layout": "programme" },
+    "props": {
+      "eyebrow": "",
+      "heading": "Two short talks",
+      "lead": "",
+      "items": [
+        {
+          "day": "Saturday",
+          "title": "An identity for the street",
+          "speaker": "Miranda Louw",
+          "place": "Studio 5",
+          "time": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "day": "Saturday",
+          "title": "Print in four colours",
+          "speaker": "Theo Haas",
+          "time": "",
+          "link": { "type": "url", "target": "https://example.com/work" }
+        }
+      ]
+    }
+  },
+  "rtl-programme": {
+    "lang": "ar",
+    "variants": { "layout": "programme", "tone": "muted" },
+    "props": {
+      "eyebrow": "البرنامج",
+      "heading": "لقاءات الاستوديو",
+      "lead": "",
+      "items": [
+        {
+          "day": "السبت",
+          "title": "مقدمة في التصميم",
+          "speaker": "ليلى حسن",
+          "time": "١٠:٣٠–١١:١٥",
+          "link": { "type": "url", "target": "https://example.com/work" }
+        },
+        { "day": "السبت", "title": "أسئلة ونقاش", "place": "القاعة الكبرى", "time": "11:30–12:30" }
+      ]
+    }
+  },
+  "cleared": { "props": { "eyebrow": "", "heading": "", "lead": "", "items": [], "actionLabel": "Reserve", "actionLink": { "type": "none", "target": "" } } }
 }

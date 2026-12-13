@@ -13,7 +13,10 @@
 		heading = 'The day, hour by hour',
 		headingLevel = 'h2',
 		lead = 'A weekend of short talks, portfolio browsing and free fifteen-minute reviews with a designer. Come for an hour or stay all day.',
-		items,
+		items = [],
+		pinDays = false,
+		variant_layout = 'default',
+		so_editing = false,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -25,6 +28,7 @@
 		class: className = ''
 	} = $props();
 
+	const action = $derived(has(actionLabel) && (so_editing === true || has(actionLink)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/**
 	 * Each day's heading sits one level below the section's (Heading 6 at most); with no heading shown, they take the
@@ -32,7 +36,7 @@
 	 */
 	const dayHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
 	/** A value's words, a number a collection's field gives among them. */
-	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
+	const words = (value) => (value != null && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/**
 	 * The items in the author's order, in runs of the same day ("Saturday" and " saturday" are one, spelt as the run's
 	 * first item has it), each run under its day's heading. A day that comes back after another starts a run of its own,
@@ -42,7 +46,7 @@
 	const days = $derived.by(() => {
 		const runs = [];
 		for (const item of Array.isArray(items) ? items : []) {
-			if (!has(words(item?.time)) && !has(words(item?.title)) && !has(words(item?.details)) && !has(words(item?.place))) continue;
+			if (!has(words(item?.time)) && !has(words(item?.title)) && !has(words(item?.details)) && !has(words(item?.place)) && !has(words(item?.speaker))) continue;
 			const label = words(item.day);
 			const last = runs.at(-1);
 			if (last && last.key === label.toLowerCase()) last.items.push(item);
@@ -53,7 +57,8 @@
 </script>
 
 <section
-	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, so_o?.root, className]}
+	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, `schedule--layout-${variant_layout}`, pinDays && 'schedule--pinned', so_o?.root, className]}
+	hidden={!hasIntro && !days.length && !action && so_editing !== true}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['schedule__inner', so_o?.container]}>
@@ -67,22 +72,31 @@
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
-			<div class={['schedule__body', so_o?.days]}>
+			<div hidden={!days.length && !action} class={['schedule__body', so_o?.days]}>
 				{#each days as day (day.id)}
 					<div class="schedule__day">
 						{#if has(day.label)}
 							<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
 						{/if}
 						<!-- Each item's time comes first in it, so a screen reader reads the time, then the title it belongs to. -->
-						<ol class="schedule__items" role="list">
+						<ol class={['schedule__items', !day.items.some((item) => has(words(item.time))) && 'schedule__items--untimed']} role="list">
 							{#each day.items as item (item.id)}
 								<li class={['schedule__item', so_o?.item]}>
 									<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
-									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
+									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi dir={/^\p{Nd}/u.test(words(item.time)) ? 'ltr' : 'auto'} data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
 									<div class="schedule__text">
-										{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
+										{#if has(words(item.title))}
+											<p class={['schedule__title', so_o?.title]}>
+												<SoLink appearance="plain" link={item.link} class="schedule__link">
+													<span data-so-text={so_text?.('items.title', item.id)} class="schedule__name">{item.title}</span>
+												</SoLink>
+											</p>
+										{/if}
+										{#if has(words(item.speaker))}
+											<p data-so-text={so_text?.('items.speaker', item.id)} class={['schedule__speaker', so_o?.speaker]}>{item.speaker}</p>
+										{/if}
 										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}
-										{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}
+										{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class={['schedule__place', so_o?.place]}>{item.place}</p>{/if}
 									</div>
 								</li>
 							{/each}
@@ -133,7 +147,6 @@
 	.schedule__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -166,7 +179,6 @@
 	}
 	:where(.schedule--tone-inverse) .schedule__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	/* From desktop the statement runs across nine columns and the standfirst steps in from the far edge. */
@@ -224,7 +236,7 @@
 	}
 	.schedule__item {
 		display: grid;
-		grid-template-columns: minmax(0, 5.25rem) minmax(0, 1fr);
+		grid-template-columns: minmax(0, min(33%, 6rem)) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		min-width: 0;
 		padding-block: var(--so-space-md);
@@ -234,7 +246,7 @@
 		border-block-end: 0;
 	}
 	.schedule__time {
-		padding-block-start: 0.35em;
+		padding-block-start: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -261,6 +273,31 @@
 		text-transform: var(--so-text-h3-transform, none);
 		overflow-wrap: anywhere;
 	}
+	:where(.schedule__title) :global(a:where(.schedule__link)) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		color: inherit;
+	}
+	:where(:global(a.schedule__link)) .schedule__name {
+		text-decoration: underline;
+		text-decoration-thickness: 0.055em;
+		text-underline-offset: 0.14em;
+	}
+	@media (hover: hover) {
+		:where(:global(a.schedule__link:hover)) .schedule__name {
+			text-decoration-thickness: 0.11em;
+		}
+	}
+	:where(:global(a.schedule__link:focus-visible)) .schedule__name {
+		text-decoration-thickness: 0.11em;
+	}
+	.schedule__speaker {
+		font-weight: var(--so-text-h3-weight);
+		overflow-wrap: anywhere;
+	}
 	.schedule__details {
 		max-width: 34em;
 		color: var(--so-color-muted);
@@ -278,7 +315,6 @@
 	:where(.schedule--tone-inverse) .schedule__details,
 	:where(.schedule--tone-inverse) .schedule__place {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	:where(.schedule__body) :global(.schedule__action) {
@@ -310,6 +346,60 @@
 		}
 		.schedule__items:where(:only-child) {
 			grid-column: 1 / -1;
+		}
+	}
+
+	.schedule__text:where(.schedule__items--untimed *) {
+		grid-column: 1 / -1;
+	}
+	/* In a compact programme each day still starts at a heavy rule. Times and places stay legible. */
+	:where(.schedule--layout-compact) .schedule__item {
+		padding-block: var(--so-space-sm);
+	}
+	:where(.schedule--layout-compact) .schedule__title {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	:where(.schedule--layout-compact) .schedule__time {
+		padding-block-start: 0;
+	}
+	/* Let a long workshop name run across the sheet, then break the event into rows below it. */
+	:where(.schedule--layout-programme) .schedule__day-heading {
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+		margin-block-end: var(--so-space-lg);
+	}
+	:where(.schedule--layout-programme) .schedule__time {
+		color: var(--so-color-brand);
+	}
+	:where(.schedule--layout-programme.schedule--tone-inverse) .schedule__time {
+		color: var(--so-color-accent);
+	}
+	@media screen and (min-width: 1024px) {
+		:where(.schedule--pinned:not(.schedule--layout-programme)) .schedule__day-heading {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+		:where(.schedule--layout-programme) .schedule__day-heading,
+		:where(.schedule--layout-programme) .schedule__items {
+			grid-column: 1 / -1;
+		}
+		:where(.schedule--layout-programme) .schedule__item {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		}
+		:where(.schedule--layout-programme) .schedule__time {
+			font-size: var(--so-text-h3-size);
+		}
+	}
+	.schedule:where([hidden]),
+	.schedule__body:where([hidden]) {
+		display: none;
+	}
+	@media (max-width: 479.98px) {
+		:where(.schedule__body) :global(.schedule__action) {
+			width: 100%;
 		}
 	}
 

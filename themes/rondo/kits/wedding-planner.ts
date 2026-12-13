@@ -322,14 +322,15 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         }, { overrides: { stepImage: { base: { objectPosition: '72% 50%' } } } }),
         b.place('content.schedule', {
           eyebrow: 'The planning calendar',
+          pinDays: true,
           heading: 'When things usually happen',
-          lead: 'Counted back from the wedding. A shorter lead time compresses it; it does not remove any of it.',
+          lead: 'Count back from the wedding. If you’re starting closer to the date, we’ll combine some of the meetings.',
           items: [
             { day: 'Before the day', time: '12 months', title: 'Date and place', details: 'Settle the season, the venue or the shortlist, and the rough guest count.', place: '' },
             { day: 'Before the day', time: '9 months', title: 'Core suppliers', details: 'Catering, photography and music, booked from compared quotes.', place: '' },
             { day: 'Before the day', time: '6 months', title: 'Design direction', details: 'Tables, paper and flowers agreed, and the invitations commissioned.', place: '' },
             { day: 'Before the day', time: '3 months', title: 'Invitations and logistics', details: 'Invitations out, accommodation and transport settled, the timeline drafted.', place: '' },
-            { day: 'Before the day', time: '1 month', title: 'Final numbers', details: 'Guest numbers, dietary needs and seating confirmed; every supplier confirmed.', place: '' },
+            { day: 'Before the day', time: '1 month', title: 'Final numbers', details: 'Check the guest count, dietary needs and seating, then confirm the details with each supplier.', place: '' },
             { day: 'The day', time: 'Morning', title: 'Set-up', details: 'Elodie on site with the run sheet, meeting each supplier as they arrive.', place: '' },
             { day: 'The day', time: 'Afternoon', title: 'Ceremony', details: 'Guests seated, readers and musicians cued, and the room turned round for the meal while drinks are served.', place: '' },
             { day: 'The day', time: 'Evening', title: 'Supper and the evening', details: 'Courses, speeches and music kept to the run sheet, and each supplier signed off as they leave.', place: '' },
