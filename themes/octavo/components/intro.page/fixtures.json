@@ -37,6 +37,7 @@
 		}
 	},
 	"right-to-left": {
+		"lang": "ar",
 		"props": {
 			"eyebrow": "مقال",
 			"heading": "ما الذي علمته محطة الحافلات للمدينة وما الذي علمته المدينة لها خلال شتاء طويل ممطر",
@@ -83,6 +84,114 @@
 		},
 		"variants": {
 			"tone": "cover-2"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "cover"
+		}
+	},
+	"deck-only": {
+		"props": {
+			"heading": ""
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"title-alone-beside": {
+		"props": {
+			"heading": "The street at six",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		}
+	},
+	"beside-wide-deck": {
+		"props": {
+			"eyebrow": "At the library",
+			"heading": "Saturday workshops",
+			"lead": "Bring a book that needs a new spine or a loose page sewn back in. We supply the thread, paper and tools."
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "cover-3"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"beside-wide-title": {
+		"props": {
+			"eyebrow": "",
+			"heading": "What the bus shelter taught the town and what the town taught the bus shelter in return, over one long wet winter",
+			"lead": "A deck of two sentences, to show how the header holds more text than its default gives. It stays at a reading measure and never stretches the width of the page.",
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"beside-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مقال",
+			"heading": "ما الذي علمته محطة الحافلات للمدينة وما الذي علمته المدينة لها خلال شتاء طويل ممطر",
+			"lead": "مقدمة قصيرة تشرح موضوع الصفحة وسبب استحقاقها للقراءة، وتبقى ضمن عرض مريح للقراءة.",
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "cover-2"
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "まちの記録",
+			"heading": "バス停のベンチから見えるもの",
+			"lead": "雨の日に屋根の下で待つ人たちをひと冬じゅう見て、気づいたことを書きました。"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "cover"
+		}
+	},
+	"narrow-placement": {
+		"props": {
+			"eyebrow": "Topic",
+			"heading": "Streets",
+			"lead": "Crossings, kerbs, benches and the slow redesign of the places we walk through."
+		},
+		"variants": {
+			"layout": "beside"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"maxWidth": "420px",
+					"gap": "24px"
+				}
+			}
 		}
 	}
 }
