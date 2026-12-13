@@ -227,12 +227,12 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         }, {
           variant: { tone: 'default', layout: 'stage', height: 'story' },
           overrides: {
-            container: { base: { minHeight: '34rem' }, desktop: { align: 'start', minHeight: 'clamp(36rem, 50vw, 58rem)' }, phone: { minHeight: 'auto' } },
+            container: { base: { minHeight: '34rem' }, desktop: { align: 'start', minHeight: 'clamp(38rem, 62vw, 74rem)' }, phone: { minHeight: 'auto' } },
             content: { base: { paddingBlock: tok('space.2xl'), maxWidth: '26rem' }, phone: { paddingBlock: tok('space.md') } },
             heading: ON_PALE,
             lead: ON_PALE,
             figure: { base: { 'var:stageInset': 0, 'var:stageFade': 0 }, phone: { aspectRatio: '3/2' } },
-            media: { base: { objectPosition: '60% 50%' } }
+            media: { base: { objectPosition: '60% 25%' } }
           }
         }),
         b.place('shop.product-grid', { heading: 'From the workshop', lead: '', linkLabel: 'All ten pieces', link: SHOP_LINK, source: 'manual', pageSize: 8, showBadge: true }, { variant: { layout: 'default', tone: 'muted' } }),
