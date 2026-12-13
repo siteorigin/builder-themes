@@ -1153,5 +1153,184 @@
 		"variants": {
 			"layout": "invitation"
 		}
+	},
+	"studio-visit": {
+		"variants": { "tone": "muted", "layout": "panel" },
+		"props": {
+			"endpoint": "https://formspree.io/f/example",
+			"heading": "Open studio",
+			"lead": "Spend an hour setting type by hand and take home a poster.",
+			"fields": [
+				{ "type": "email", "label": "Email", "required": true, "hint": "Where should we send your ticket?" },
+				{ "type": "number", "label": "Seats", "required": true, "minNumber": "1", "maxNumber": "4", "hint": "Up to four per visit." },
+				{ "type": "date", "label": "Date", "minDate": "today", "maxDate": "2099-12-31" },
+				{
+					"type": "checkboxes",
+					"label": "What would you like to try?",
+					"required": true,
+					"options": [ { "id": "opt-1", "label": "Setting type" }, { "id": "opt-2", "label": "Printing a poster" } ],
+					"hint": "Materials are included."
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{ "text": "We use your details to arrange your visit. " },
+						{ "text": "How we use your information", "link": { "type": "url", "target": "https://example.com/privacy/" } }
+					]
+				}
+			],
+			"submitLabel": "Request a place"
+		}
+	},
+	"all-fields": {
+		"variants": { "tone": "default", "layout": "sheet" },
+		"props": {
+			"endpoint": "https://formspree.io/f/example",
+			"heading": "Open studio",
+			"lead": "Spend an hour setting type by hand and take home a poster.",
+			"fields": [
+				{ "type": "text", "label": "Name", "required": true },
+				{ "type": "email", "label": "Email", "required": true, "hint": "Where should we send your ticket?" },
+				{ "type": "tel", "label": "Phone" },
+				{ "type": "url", "label": "Portfolio", "hint": "Start with https://" },
+				{ "type": "number", "label": "Seats", "required": true, "minNumber": "1", "maxNumber": "4", "hint": "Up to four per visit." },
+				{ "type": "date", "label": "Date", "minDate": "today", "maxDate": "2099-12-31" },
+				{ "type": "time", "label": "Time" },
+				{
+					"type": "select",
+					"label": "Event",
+					"required": true,
+					"options": [ { "id": "opt-1", "label": "The press room" }, { "id": "opt-2", "label": "Type archive" } ]
+				},
+				{
+					"type": "checkboxes",
+					"label": "What would you like to try?",
+					"required": true,
+					"options": [ { "id": "opt-1", "label": "Setting type" }, { "id": "opt-2", "label": "Printing a poster" } ],
+					"hint": "Materials are included."
+				},
+				{ "type": "file", "label": "Reference", "accept": ".pdf,.png", "hint": "A PDF or PNG file." },
+				{ "type": "textarea", "label": "Access needs" },
+				{ "type": "checkbox", "label": "Email me if the date of this event changes.", "hint": "This covers this visit only." }
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{ "text": "We use your details to arrange your visit. " },
+						{ "text": "How we use your information", "link": { "type": "url", "target": "https://example.com/privacy/" } }
+					]
+				}
+			],
+			"submitLabel": "Request a place",
+			"details": []
+		}
+	},
+	"print-room": {
+		"variants": { "layout": "direct-first", "tone": "inverse" },
+		"props": {
+			"endpoint": "https://formspree.io/f/example",
+			"heading": "Open studio",
+			"lead": "Spend an hour setting type by hand and take home a poster.",
+			"fields": [
+				{ "type": "email", "label": "Email", "required": true, "hint": "Where should we send your ticket?" },
+				{ "type": "textarea", "label": "Question" }
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{ "text": "We use your details to arrange your visit. " },
+						{ "text": "How we use your information", "link": { "type": "url", "target": "https://example.com/privacy/" } }
+					]
+				}
+			],
+			"submitLabel": "Send my question",
+			"details": [
+				{
+					"label": "Email",
+					"value": "reservations@thestudios.example.com",
+					"link": { "type": "email", "target": "reservations@thestudios.example.com" }
+				},
+				{ "label": "Phone", "value": "+44 20 7946 0322", "link": { "type": "tel", "target": "+442079460322" } },
+				{ "label": "Bookings", "value": "Thursdays and Fridays" },
+				{ "label": "Access", "value": "Level entrance on the canal side" }
+			]
+		}
+	},
+	"no-labels": {
+		"variants": { "layout": "default" },
+		"props": {
+			"endpoint": "https://formspree.io/f/example",
+			"heading": "",
+			"eyebrow": "  ",
+			"lead": " ",
+			"details": [],
+			"fields": [
+				{ "type": "email", "label": "  ", "name": "email", "required": true },
+				{ "type": "text", "label": "", "name": "full-name" },
+				{
+					"type": "choice",
+					"label": "",
+					"name": "arrival",
+					"options": [ { "id": "opt-1", "label": "Morning" }, { "id": "opt-2", "label": "Afternoon" } ]
+				}
+			],
+			"submitLabel": "  "
+		}
+	},
+	"no-consent-wording": {
+		"variants": { "layout": "marks" },
+		"props": {
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{ "type": "email", "label": "Email", "required": true, "hint": "Where should we send your ticket?" },
+				{ "type": "checkbox", "label": "", "required": true }
+			]
+		}
+	},
+	"limits-reversed": {
+		"variants": { "layout": "brief" },
+		"props": {
+			"endpoint": "https://formspree.io/f/example",
+			"heading": "Plan your visit",
+			"image": null,
+			"fields": [
+				{ "type": "date", "label": "Preferred date", "minDate": "2035-04-21", "maxDate": "2035-04-18" },
+				{ "type": "number", "label": "Party size", "minNumber": "12", "maxNumber": "8" },
+				{ "type": "number", "label": "Posters to print", "minNumber": "three", "maxNumber": "12" }
+			],
+			"details": []
+		}
+	},
+	"long-button": {
+		"variants": { "layout": "ticket" },
+		"props": {
+			"endpoint": "https://formspree.io/f/example",
+			"heading": "Meet us at the print room",
+			"lead": "Spend an hour setting type by hand and take home a poster.",
+			"fields": [ { "type": "email", "label": "Email", "required": true, "hint": "Where should we send your ticket?" } ],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{ "text": "We use your details to arrange your visit. " },
+						{ "text": "How we use your information", "link": { "type": "url", "target": "https://example.com/privacy/" } }
+					]
+				}
+			],
+			"submitLabel": "Send my request to the team and let me know about the next available workshop date"
+		}
+	},
+	"consent-hint": {
+		"props": {
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{ "type": "email", "name": "email", "label": "Email", "required": true },
+				{ "type": "checkbox", "name": "invite", "label": "", "hint": "Email me about the next open studio." }
+			]
+		}
 	}
 }
