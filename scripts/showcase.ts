@@ -40,7 +40,7 @@ import { renderSiteIcons } from '@builder/main/project/image-variants';
 import { THEMES } from '../themes/index';
 import { releaseOf } from '../shared/release';
 import { sampleSiteName } from '../shared/sample-name';
-import { REVISION_FILE, themeTreeDigest, type ShowcaseStamp } from '../shared/run-state-tree';
+import { REVISION_FILE, newestChange, themeTreeDigest, type ShowcaseStamp } from '../shared/run-state-tree';
 import { firstFixture, openingFixture, showcasePages, showcaseState } from './showcase-state';
 
 const root = process.cwd();
@@ -90,8 +90,9 @@ if (args.includes('--watch')) {
 }
 
 async function generate(): Promise<void> {
-// The revision this run renders, read before any theme module loads: if the tree moves while it generates, the stamp
-// says so and a gate packet refuses the preview until the next regeneration.
+// The revision this run renders. The theme's modules loaded when this process started (each --watch regeneration is a
+// process of its own), so a file changed since then, or a tree that moves while it generates, makes the stamp say so,
+// and a gate packet refuses the preview until the next regeneration.
 const treeBefore = themeTreeDigest(root, THEME);
 const templateDir = join(root, 'studio', 'templates', 'sveltekit-brochure', 'files');
 
@@ -150,7 +151,7 @@ const stamp: ShowcaseStamp = {
   theme: THEME,
   starter: STARTER ?? null,
   variation: VARIATION ?? null,
-  tree: treeAfter === treeBefore ? treeAfter : 'changed while generating',
+  tree: treeAfter === treeBefore && newestChange(root, THEME) < performance.timeOrigin ? treeAfter : 'changed while generating',
   kits: (releases.find((r) => r.pack.id === THEME)!.pack.siteKits ?? []).map((k) => k.id),
 };
 put(join(out, 'static', REVISION_FILE), JSON.stringify(stamp) + '\n');

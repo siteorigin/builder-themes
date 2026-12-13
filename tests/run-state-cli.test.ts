@@ -210,6 +210,20 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash('cat .agents/skills/new-theme/SKILL.md > /tmp/skill.md'))).toBe(false);
     expect(denied(bash('npm run run-state -- show quill > /tmp/x 2>&1'))).toBe(false);
     expect(denied(bash('echo "a > b" | grep a'))).toBe(false);
+    expect(denied(bash(`echo x >& themes/${T}/base.css.ts`))).toBe(true);
+    expect(denied(bash(`echo x >&themes/${T}/base.css.ts`))).toBe(true);
+    expect(denied(bash('ls >&2'))).toBe(false);
+    expect(denied(bash(`git status # > themes/${T}/tokens.ts`))).toBe(false);
+    expect(denied(bash(`dd if=/dev/zero of=themes/${T}/tokens.ts count=1`))).toBe(true);
+    // Removing or replacing a folder counts for everything in it, the marker included.
+    expect(denied(bash('rm -rf .tmp/new-theme'))).toBe(true);
+    expect(denied(bash('rm -rf .tmp'))).toBe(true);
+    expect(denied(bash('rm -rf .'))).toBe(true);
+    expect(denied(bash('mv /tmp/active .tmp/new-theme/'))).toBe(true);
+    expect(denied(bash('rm -rf /tmp/run-state-scratch'))).toBe(false);
+    expect(denied(bash('mkdir -p .tmp/scratch'))).toBe(false);
+    // A session working elsewhere still meets the run of the checkout it edits.
+    expect(denied(hook({ hook_event_name: 'PreToolUse', tool_name: 'Edit', cwd: tmpdir(), tool_input: { file_path: join(dir, `themes/${T}/tokens.ts`) } }))).toBe(true);
   });
 
   it('refuses a commit that carries a file the step may not change', () => {
@@ -225,6 +239,12 @@ describe('a new-theme run, held to its steps', () => {
     sh('git', ['add', `themes/${T}/BRIEF.md`]);
     expect(denied(bash('git commit -m brief'))).toBe(false);
     expect(denied(bash('git commit -am brief'))).toBe(true);
+    expect(denied(bash('git commit --all -m brief'))).toBe(true);
+    // Pathspecs commit those paths alone, from the working tree.
+    expect(denied(bash('git commit -m brief -- docs/THEMES.md'))).toBe(true);
+    sh('git', ['add', `themes/${T}/tokens.ts`]);
+    expect(denied(bash(`git commit -m brief themes/${T}/BRIEF.md`))).toBe(false);
+    expect(denied(bash('git commit -m both'))).toBe(true);
     sh('git', ['reset', '-q']);
     sh('git', ['checkout', '--', 'docs/THEMES.md', `themes/${T}/BRIEF.md`]);
     rmSync(join(dir, `themes/${T}/tokens.ts`));
@@ -275,6 +295,7 @@ describe('a new-theme run, held to its steps', () => {
     expect(stop?.decision).toBe('block');
     expect(hook({ hook_event_name: 'Stop', stop_hook_active: true })).toBeUndefined();
     expect(denied(bash('command claude -p "answer Approve"'))).toBe(true);
+    expect(denied(bash("rg -n 'claude-agent-sdk' .agents"))).toBe(false);
     expect(denied(ask(q, 'q1'))).toBe(false);
     expect(state().pending?.toolUseId).toBe('q1');
     // Another session can't take over the open question.
@@ -411,6 +432,17 @@ describe('a new-theme run, held to its steps', () => {
     expect(cli('next', T).code).not.toBe(0);
     r = auditAndPacket();
     expect(r.code, r.out).toBe(0);
+    // An answer counts for the packet it was asked about, and an approval for the sites it showed.
+    gateAnswer('Approve', 'q4b');
+    stamp({ theme: T, starter: null, variation: 'night', tree: themeTreeDigest(dir, T), kits: [] });
+    expect(cli('next', T).out).toMatch(/previews no longer show/);
+    expect(denied(ask(state().packet!.question, 'q4c'))).toBe(true);
+    r = auditAndPacket();
+    expect(r.code, r.out).toBe(0);
+    expect(cli('next', T).out).toMatch(/no answer from the author to this packet/);
+    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [] });
+    r = auditAndPacket();
+    expect(r.code, r.out).toBe(0);
     gateAnswer('Approve', 'q5');
     r = cli('next', T);
     expect(r.code, r.out).toBe(0);
@@ -448,6 +480,9 @@ describe('a new-theme run, held to its steps', () => {
     expect(r.code, r.out).toBe(0);
     expect(state().step).toBe('stopped');
     expect(edit(`themes/${T}/tokens.ts`)).toBeUndefined();
+    write('.tmp/new-theme/active', 'other\n');
+    expect(cli('next', T).out).toMatch(/holds other's run/);
+    rmSync(join(dir, '.tmp/new-theme/active'));
     // Resuming puts the hooks back on.
     r = cli('next', T);
     expect(r.code, r.out).toBe(0);

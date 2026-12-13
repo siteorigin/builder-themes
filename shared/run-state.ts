@@ -54,6 +54,8 @@ export interface Receipt {
   gate: Gate;
   round: number;
   inputs: string;
+  /** The digest of the packet the question was asked about: an answer counts for that packet alone. */
+  packet: string;
   answer: Answer;
   /** What the dialog returned: the label, or the text the author typed (kept as Change notes). */
   text: string;
@@ -69,6 +71,7 @@ export interface Pending {
   gate: Gate;
   round: number;
   inputs: string;
+  packet: string;
   question: string;
   sessionId: string;
   promptId?: string;

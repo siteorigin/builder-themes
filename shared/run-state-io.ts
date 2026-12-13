@@ -69,20 +69,22 @@ export function loadState(root: string, theme: string): RunState | undefined {
 
 const sleep = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-/** No holder keeps the lock this long (packets and previews are built outside it), so an older one is abandoned. */
-const LOCK_STALE_MS = 60_000;
+/**
+ * A lock whose owner has died is abandoned at once. One whose owner still runs is abandoned only after this long: a
+ * holder only reads and writes the state (packets and previews are built outside the lock), so it never takes minutes.
+ */
+const LOCK_STALE_MS = 5 * 60_000;
 
-function lockAbandoned(lock: string): boolean {
+function lockOwner(lock: string): string | undefined {
   try {
-    const [pid, at] = readFileSync(join(lock, 'owner'), 'utf8').split(' ').map(Number);
-    if (Date.now() - at > LOCK_STALE_MS) return true;
-    try {
-      process.kill(pid, 0);
-      return false;
-    } catch (e) {
-      return (e as NodeJS.ErrnoException).code === 'ESRCH';
-    }
+    return readFileSync(join(lock, 'owner'), 'utf8');
   } catch {
+    return undefined;
+  }
+}
+
+function abandoned(lock: string, owner: string | undefined): boolean {
+  if (owner === undefined) {
     // A lock is published whole (below), so one without an owner is not this protocol's: treat it by age.
     try {
       return Date.now() - statSync(lock).mtimeMs > LOCK_STALE_MS;
@@ -90,34 +92,45 @@ function lockAbandoned(lock: string): boolean {
       return false;
     }
   }
+  const [pid, at] = owner.split(' ').map(Number);
+  try {
+    process.kill(pid, 0);
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ESRCH') return true;
+  }
+  return Date.now() - at > LOCK_STALE_MS;
 }
 
 /**
  * Runs `fn` holding the checkout's run-state lock. The lock is a directory published whole by renaming a prepared one
- * (with its owner's pid and time inside) into place, so it is never seen without an owner; an abandoned one is reclaimed
- * by renaming it aside, which only one contender can do, before trying again.
+ * (its owner's pid, time and a random token inside) into place, so it is never seen without an owner. An abandoned one
+ * is reclaimed by renaming it aside and checking it was the one judged abandoned: a lock someone took in between is put
+ * back. A holder removes the lock only while it is still its own.
  */
 export function withLock<T>(root: string, fn: () => T): T {
   const base = join(root, RUN_DIR);
   const lock = join(base, '.lock');
   mkdirSync(base, { recursive: true });
   const deadline = Date.now() + 10_000;
-  const mine = join(base, `.lock-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  const token = `${process.pid} ${Date.now()} ${Math.random().toString(36).slice(2)}`;
+  const mine = join(base, `.lock-${process.pid}-${Math.random().toString(36).slice(2)}`);
   for (;;) {
     mkdirSync(mine, { recursive: true });
-    writeFileSync(join(mine, 'owner'), `${process.pid} ${Date.now()}`);
+    writeFileSync(join(mine, 'owner'), token);
     try {
       renameSync(mine, lock);
       break;
     } catch {
       rmSync(mine, { recursive: true, force: true });
-      if (lockAbandoned(lock)) {
-        const aside = `${lock}-abandoned-${process.pid}-${Date.now()}`;
+      const seen = lockOwner(lock);
+      if (abandoned(lock, seen)) {
+        const aside = `${lock}-abandoned-${process.pid}-${Math.random().toString(36).slice(2)}`;
         try {
           renameSync(lock, aside);
-          rmSync(aside, { recursive: true, force: true });
+          if (lockOwner(aside) === seen) rmSync(aside, { recursive: true, force: true });
+          else renameSync(aside, lock);
         } catch {
-          // Another contender reclaimed it first.
+          // Another contender reclaimed it first, or took the lock again.
         }
       } else if (Date.now() > deadline) throw new Error(`The run-state lock ${lock} is held; try again.`);
       else sleep(50);
@@ -126,7 +139,7 @@ export function withLock<T>(root: string, fn: () => T): T {
   try {
     return fn();
   } finally {
-    rmSync(lock, { recursive: true, force: true });
+    if (lockOwner(lock) === token) rmSync(lock, { recursive: true, force: true });
   }
 }
 
@@ -191,22 +204,20 @@ export function dirtyPaths(root: string): string[] {
   return paths;
 }
 
-/** Paths the branch's own commits changed since a commit: first parent only, merges of the base left out. */
+/**
+ * Paths the branch changed since a commit, along its first-parent line: each commit against its first parent, so a
+ * merge counts for everything it brought in (a topic's edits, a resolution), and a change made then undone still counts.
+ */
 export function committedPathsSince(root: string, since: string): string[] {
-  const out = git(root, ['log', '--first-parent', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`]);
-  const paths = out.split(/[\0\n]/).filter(Boolean);
-  // A merge's own changes: what its result has that none of its parents had (a conflict resolved, an edit made in it).
-  for (const merge of git(root, ['log', '--first-parent', '--merges', '--format=%H', `${since}..HEAD`]).split('\n').filter(Boolean)) {
-    paths.push(...git(root, ['diff-tree', '--cc', '--no-commit-id', '--name-only', '-r', merge]).split('\n').filter(Boolean));
-  }
-  return [...new Set(paths)];
+  const out = git(root, ['log', '--first-parent', '--diff-merges=first-parent', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`]);
+  return [...new Set(out.split(/[\0\n]/).filter(Boolean))];
 }
 
 /** Paths under the theme that it renders from, changed between two commits (its records, BRIEF.md, REVIEW.md and READMEs, aside). */
 export function renderedChanges(root: string, theme: string, from: string, to = 'HEAD'): string[] {
   const prefix = `themes/${theme}/`;
-  return git(root, ['diff', '--name-only', from, to, '--', `themes/${theme}`])
-    .split('\n')
+  return git(root, ['diff', '--name-only', '-z', '--no-renames', from, to, '--', `themes/${theme}`])
+    .split('\0')
     .filter((p) => p.startsWith(prefix) && !isRecord(p.slice(prefix.length)));
 }
 
@@ -215,7 +226,9 @@ export function positionProblems(root: string, state: RunState): string[] {
   const out: string[] = [];
   const branch = branchOf(root);
   if (branch !== state.branch) out.push(`the run is on ${state.branch}, not ${branch}`);
-  if (!isAncestor(root, state.stepCommit, 'HEAD')) out.push(`HEAD does not descend from ${state.stepCommit.slice(0, 7)}, where ${state.step} began`);
+  // On the first-parent line, so the step's own commits are the ones the range checks walk.
+  const line = git(root, ['rev-list', '--first-parent', 'HEAD']).split('\n');
+  if (!line.includes(state.stepCommit)) out.push(`HEAD does not descend from ${state.stepCommit.slice(0, 7)}, where ${state.step} began, along its first parents`);
   return out;
 }
 
@@ -414,18 +427,22 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
   const base = state.approvals[gate]?.commit ?? state.startCommit;
   const changedFiles = git(root, ['diff', '--name-status', base, 'HEAD', '--', t]).trim();
   const dec = changedDecisions(readAt(root, base, `${t}/REVIEW.md`), review);
-  if (gate !== 'A1') {
-    // Every token whose value changed since Gate A2 was approved has a Decisions row, changed in the same range, that
-    // names it: a value is settled in the usage map first, then applied.
-    const a2 = state.approvals.A2?.commit ?? state.startCommit;
-    const tokens = changedTokens(readAt(root, a2, `${t}/tokens.ts`), readIf(join(root, t, 'tokens.ts')) ?? '');
-    if (tokens.length) {
-      const before = decisions(readAt(root, a2, `${t}/REVIEW.md`));
-      const touched = [...decisions(review).values()].filter((d) => before.get(d.id)?.row !== d.row).map((d) => d.row);
-      const unexplained = tokens.filter((id) => !touched.some((row) => row.includes(id)));
-      if (unexplained.length) {
-        failures.push(`tokens.ts changed ${unexplained.join(', ')} since Gate A2 with no Decisions row changed that names ${unexplained.length > 1 ? 'them' : 'it'}: a value is settled in the usage map first`);
-      }
+  const a2 = state.approvals.A2?.commit;
+  if (gate !== 'A1' && a2) {
+    // Once Gate A2 has approved the foundations, every token whose value changes has a Decisions row, changed in the
+    // same range, that names it: a value is settled in the usage map first, then applied. Before then the foundations
+    // are still being set, and A2 itself shows them.
+    const was = readAt(root, a2, `${t}/tokens.ts`);
+    const now = readIf(join(root, t, 'tokens.ts')) ?? '';
+    const before = decisions(readAt(root, a2, `${t}/REVIEW.md`));
+    const touched = [...decisions(review).values()].filter((d) => before.get(d.id)?.row !== d.row).map((d) => d.row);
+    const tokens = changedTokens(was, now);
+    const unexplained = tokens.filter((id) => !touched.some((row) => row.includes(id)));
+    if (unexplained.length) {
+      failures.push(`tokens.ts changed ${unexplained.join(', ')} since Gate A2 with no Decisions row changed that names ${unexplained.length > 1 ? 'them' : 'it'}: a value is settled in the usage map first`);
+    } else if (!tokens.length && was !== now && !touched.length) {
+      // A change no token entry shows (a shared value or helper above them) still needs the usage map to move.
+      failures.push('tokens.ts changed since Gate A2 with no Decisions row changed: a value is settled in the usage map first');
     }
   }
 

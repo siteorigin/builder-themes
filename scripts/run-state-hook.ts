@@ -16,7 +16,7 @@
  * these guard against a run drifting off its step, not against one that sets out to forge an answer. The Bash checks
  * read the command, not what it does; `run-state next` and the packet check every commit of the step from Git.
  */
-import { existsSync, realpathSync } from 'node:fs';
+import { existsSync, realpathSync, statSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import * as rs from '../shared/run-state.ts';
 import * as io from '../shared/run-state-io.ts';
@@ -110,7 +110,7 @@ export async function run(input: HookInput, root: string, theme: string): Promis
           held = `session ${p.sessionId}`;
           return;
         }
-        if (s.packet?.inputs !== state.packet!.inputs) {
+        if (s.packet?.inputs !== state.packet!.inputs || s.packet?.digest !== state.packet!.digest) {
           held = 'a rebuilt packet';
           return;
         }
@@ -118,6 +118,7 @@ export async function run(input: HookInput, root: string, theme: string): Promis
           gate,
           round: s.round,
           inputs: s.packet!.inputs,
+          packet: s.packet!.digest,
           question: s.packet!.question,
           sessionId: input.session_id ?? '',
           promptId: input.prompt_id,
@@ -138,13 +139,13 @@ export async function run(input: HookInput, root: string, theme: string): Promis
     const fromResponse = (input.tool_response?.answers as Record<string, unknown> | undefined)?.[p.question];
     const disagree = fromInput !== undefined && fromResponse !== undefined && fromInput !== fromResponse;
     const read = disagree ? undefined : rs.readAnswer(fromResponse ?? fromInput);
-    const current = io.packetStale(root, state).length === 0 && state.packet?.inputs === p.inputs;
+    const current = io.packetStale(root, state).length === 0 && state.packet?.inputs === p.inputs && state.packet?.digest === p.packet;
     let recorded = false;
     io.updateState(root, theme, (s) => {
       if (s.pending?.toolUseId !== p.toolUseId || s.pending.sessionId !== p.sessionId) return;
       s.pending = undefined;
       if (!read || s.receipts.some((r) => r.toolUseId === p.toolUseId && r.sessionId === p.sessionId)) return;
-      s.receipts.push({ gate: p.gate, round: p.round, inputs: p.inputs, answer: read.answer, text: read.text, sessionId: p.sessionId, toolUseId: p.toolUseId, at: new Date().toISOString(), current, consumed: false });
+      s.receipts.push({ gate: p.gate, round: p.round, inputs: p.inputs, packet: p.packet, answer: read.answer, text: read.text, sessionId: p.sessionId, toolUseId: p.toolUseId, at: new Date().toISOString(), current, consumed: false });
       recorded = true;
     });
     if (disagree) context('PostToolUse', 'new-theme run: the answer arrived in two different forms, so nothing was recorded. Ask the gate question again.');
@@ -245,6 +246,7 @@ export function segments(command: string): Segment[] {
         quote = c;
         quoted = true;
       } else if (c === '\\' && i + 1 < line.length) word += line[++i];
+      else if (c === '#' && !word && !quoted) break;
       else if (c === ' ' || c === '\t') pushWord();
       else if (c === ';' || c === '|' || (c === '&' && line[i + 1] === '&')) {
         pushSegment();
@@ -256,10 +258,14 @@ export function segments(command: string): Segment[] {
         if (c === '&') i++;
         while (line[i + 1] === '>' || line[i + 1] === '|') i++;
         if (line[i + 1] === '&') {
-          // `2>&1`: a duplication, not a file.
+          // `2>&1` and `>&-` duplicate or close a descriptor; `>&file` writes both streams to a file.
+          let j = i + 2;
+          while (/[\d-]/.test(line[j] ?? '')) j++;
+          if (j > i + 2 && (j >= line.length || /[\s;|&<>)]/.test(line[j]))) {
+            i = j - 1;
+            continue;
+          }
           i++;
-          while (/[\d-]/.test(line[i + 1] ?? '')) i++;
-          continue;
         }
         want = 'redirect';
       } else if (c === '<') {
@@ -309,7 +315,52 @@ function drives(name: string, args: string[], command: string): boolean {
   if (name === 'tmux') return args.some((a) => a === 'send-keys' || a === 'send' || a === 'paste-buffer');
   if (name === 'screen') return args.includes('stuff');
   if (name === 'npx' || name === 'bunx' || name === 'pnpx') return /claude/.test(args.find((a) => !a.startsWith('-')) ?? '');
-  return /claude-agent-sdk|claude-code\/cli/.test(command);
+  return false;
+}
+
+/** Options of `git commit` that take a value, and the short ones that take the rest of their argument. */
+const COMMIT_VALUES = new Set(['-m', '-F', '-C', '-c', '-t', '--message', '--file', '--author', '--date', '--template', '--reuse-message', '--reedit-message', '--fixup', '--squash', '--cleanup', '--trailer', '--pathspec-from-file']);
+const COMMIT_SHORT_VALUES = 'mFCct';
+
+/** What a `git commit` would carry: the index (and with -a every tracked change), or with pathspecs those paths. */
+function commitFiles(root: string, rest: string[]): string[] {
+  const paths: string[] = [];
+  let all = false;
+  let include = false;
+  let literal = false;
+  for (let k = 0; k < rest.length; k++) {
+    const a = rest[k];
+    if (literal) paths.push(a);
+    else if (a === '--') literal = true;
+    else if (COMMIT_VALUES.has(a)) k++;
+    else if (a.startsWith('--')) {
+      if (a === '--all') all = true;
+      if (a === '--include') include = true;
+    } else if (a.startsWith('-') && a.length > 1) {
+      for (let c = 1; c < a.length; c++) {
+        if (a[c] === 'a') all = true;
+        if (a[c] === 'i') include = true;
+        if (COMMIT_SHORT_VALUES.includes(a[c])) {
+          if (c === a.length - 1) k++;
+          break;
+        }
+      }
+    } else paths.push(a);
+  }
+  const list = (args: string[]) => io.git(root, args).split('\0').filter(Boolean);
+  const files = new Set<string>();
+  if (!paths.length || include) for (const f of list(['diff', '--cached', '--name-only', '--no-renames', '-z'])) files.add(f);
+  if (all) for (const f of list(['diff', '--name-only', '--no-renames', '-z'])) files.add(f);
+  if (paths.length) for (const f of list(['diff', 'HEAD', '--name-only', '--no-renames', '-z', '--', ...paths])) files.add(f);
+  return [...files];
+}
+
+function topLevel(dir: string): string | undefined {
+  try {
+    return realpathSync.native(io.git(dir, ['rev-parse', '--show-toplevel']).trim());
+  } catch {
+    return undefined;
+  }
 }
 
 export function bashProblem(
@@ -320,12 +371,46 @@ export function bashProblem(
   may: (rel: string) => { ok: boolean; reason?: string },
 ): string | undefined {
   let dir = cwd;
+  const realRoot = realpathSync.native(root);
+  // Files outside Git that hold the run: removing the folder around one removes it.
+  const anchors = ['.tmp/new-theme/active', `.tmp/new-theme/${state.theme}/state.json`, `.tmp/new-theme/${state.theme}/pool.json`];
+  const expand = (target: string) => resolve(dir, target.replace(/^~(?=\/|$)/, process.env.HOME ?? '~'));
   const check = (target: string, what: string): string | undefined => {
     if (!target || target.startsWith('/dev/')) return undefined;
-    const rel = repoRelative(root, dir, target.replace(/^~(?=\/)/, process.env.HOME ?? '~'));
+    const rel = repoRelative(root, dir, expand(target));
     if (rel === undefined) return undefined;
     const r = may(rel);
     return r.ok ? undefined : `${what} ${r.reason}`;
+  };
+  /** A path that may be a folder: everything in it counts, and a folder holding the checkout is refused outright. */
+  const checkTree = (target: string, what: string): string | undefined => {
+    if (!target || target.startsWith('/dev/')) return undefined;
+    const abs = expand(target);
+    let real: string;
+    try {
+      real = realpathSync.native(abs);
+    } catch {
+      return check(target, what);
+    }
+    if (realRoot === real || realRoot.startsWith(real.endsWith(sep) ? real : real + sep)) return `${what} the whole checkout, which holds the run`;
+    if (!statSync(real).isDirectory()) return check(target, what);
+    const rel = repoRelative(root, dir, abs);
+    if (rel === undefined) return undefined;
+    const inside = [...anchors.filter((a) => a.startsWith(`${rel}/`)), ...io.git(root, ['ls-files', '-z', '--', rel]).split('\0').filter(Boolean)];
+    for (const f of inside) {
+      const r = may(f);
+      if (!r.ok) return `${what} ${r.reason}`;
+    }
+    return undefined;
+  };
+  /** Where a copy or move lands: inside the destination when it is a folder. */
+  const landing = (sources: string[], dest: string): string[] => {
+    try {
+      if (statSync(expand(dest)).isDirectory()) return sources.map((src) => join(dest, basename(src.replace(/\/+$/, ''))));
+    } catch {
+      // Not there yet: it is the file written.
+    }
+    return [dest];
   };
   let staged = false;
   for (const seg of segments(command)) {
@@ -337,50 +422,52 @@ export function bashProblem(
     if (!cmd) continue;
     const name = basename(cmd);
     if (name === 'cd' || name === 'pushd') {
-      dir = resolve(dir, (args[0] ?? process.env.HOME ?? dir).replace(/^~(?=\/|$)/, process.env.HOME ?? '~'));
+      dir = expand(args[0] ?? process.env.HOME ?? dir);
       continue;
     }
     if (rs.STEPS[state.step].gate && drives(name, args, command)) {
       return 'at a gate nothing drives a terminal or starts another Claude session: only the author answers the gate question';
     }
     const paths = args.filter((a) => !a.startsWith('-'));
-    let targets: string[] = [];
-    let what = `${name} would change`;
-    if (WRITERS.has(name)) targets = paths;
-    else if (MOVERS.has(name)) targets = name === 'mv' ? paths : paths.slice(-1);
-    else if (name === 'dd') targets = args.filter((a) => a.startsWith('of=')).map((a) => a.slice(3));
+    const problems: (string | undefined)[] = [];
+    if (name === 'rm' || name === 'rmdir' || name === 'unlink' || name === 'chmod') for (const a of paths) problems.push(checkTree(a, `${name} would change`));
+    else if (WRITERS.has(name)) for (const a of paths) problems.push(check(a, `${name} would change`));
+    else if (MOVERS.has(name) && paths.length >= 2) {
+      const sources = paths.slice(0, -1);
+      const dest = paths.at(-1)!;
+      if (name === 'mv') for (const a of sources) problems.push(checkTree(a, 'mv would change'));
+      for (const a of landing(sources, dest)) problems.push(check(a, `${name} would change`));
+    } else if (name === 'dd') for (const a of args.filter((x) => x.startsWith('of='))) problems.push(check(a.slice(3), 'dd would change'));
     else if ((name === 'sed' || name === 'perl') && args.some((a) => /^-[a-zA-Z]*i/.test(a) || a.startsWith('--in-place'))) {
-      targets = paths.filter((a) => existsSync(resolve(dir, a)));
-      what = `${name} -i would change`;
+      for (const a of paths.filter((x) => existsSync(expand(x)))) problems.push(check(a, `${name} -i would change`));
     } else if (INTERPRETERS.test(name) && args.some((a) => ['-c', '-e', '--eval'].includes(a) || /^-[a-zA-Z]*[ce]$/.test(a))) {
       const code = args.join(' ');
-      if (WRITE_CALLS.test(code)) targets = [...code.matchAll(/['"`]([^'"`\s]*[/.][^'"`\s]*)['"`]/g)].map((m) => m[1]);
-      what = 'the inline script would change';
+      if (WRITE_CALLS.test(code)) for (const m of code.matchAll(/['"`]([^'"`\s]*[/.][^'"`\s]*)['"`]/g)) problems.push(checkTree(m[1], 'the inline script would change'));
     } else if (name === 'git') {
       let i = 0;
-      while (i < args.length && args[i].startsWith('-')) i += ['-C', '-c', '--git-dir', '--work-tree'].includes(args[i]) ? 2 : 1;
+      let gitDir = dir;
+      while (i < args.length && args[i].startsWith('-')) {
+        if (args[i] === '-C') gitDir = expand(args[i + 1] ?? '.');
+        i += ['-C', '-c', '--git-dir', '--work-tree'].includes(args[i]) ? 2 : 1;
+      }
       const sub = args[i];
       const rest = args.slice(i + 1);
+      // Only this checkout's own repository: the Builder submodule or another clone keeps its own history.
+      if (topLevel(gitDir) !== realRoot) continue;
       if (sub === 'add' || sub === 'rm' || sub === 'mv') staged = true;
       if (sub === 'rm' || sub === 'mv' || sub === 'restore' || (sub === 'checkout' && rest.includes('--'))) {
-        targets = rest.filter((x) => !x.startsWith('-'));
-        what = `git ${sub} would change`;
+        for (const a of rest.filter((x) => !x.startsWith('-'))) problems.push(checkTree(a, `git ${sub} would change`));
       }
       if (sub === 'commit') {
         if (staged) return 'stage and commit in separate calls, so the commit check sees what the commit will carry';
-        const all = rest.some((a) => a === '--all' || /^-[a-zA-Z]*a/.test(a));
-        const files = new Set(io.git(root, ['diff', '--cached', '--name-only', '--no-renames', '-z']).split('\0').filter(Boolean));
-        if (all) for (const f of io.git(root, ['diff', '--name-only', '--no-renames', '-z']).split('\0').filter(Boolean)) files.add(f);
-        for (const rel of files) {
+        for (const rel of commitFiles(root, rest)) {
           const r = may(rel);
           if (!r.ok) return `the commit would include ${r.reason}`;
         }
       }
     }
-    for (const t of targets) {
-      const p = check(t, what);
-      if (p) return p;
-    }
+    const found = problems.find(Boolean);
+    if (found) return found;
   }
   return undefined;
 }

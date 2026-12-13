@@ -7,7 +7,7 @@
  * Node built-ins only, so a hook can load it under plain `node`.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const REVISION_FILE = 'showcase-revision.json';
@@ -46,4 +46,17 @@ export function themeTreeDigest(root: string, theme: string): string {
     hash.update('\0');
   }
   return hash.digest('hex');
+}
+
+/**
+ * When a file the theme renders from last changed (milliseconds since the epoch). A generator that started after this
+ * read the tree it digests; one that started before may have loaded an older module, whatever the digest says now.
+ */
+export function newestChange(root: string, theme: string): number {
+  const dir = join(root, 'themes', theme);
+  const files: string[] = [];
+  walk(dir, '', files);
+  let newest = statSync(dir).mtimeMs;
+  for (const f of files) newest = Math.max(newest, statSync(join(dir, f)).mtimeMs);
+  return newest;
 }

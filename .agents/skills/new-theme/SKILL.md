@@ -95,9 +95,10 @@ At a gate:
    the design loop's score, the round's findings and candidates, the process audit, and the question.
    A1 shows the brief and the reference pool instead of previews and a score. The packet fails on a
    preview missing or serving another revision, a score older than a change to the theme, a missing or
-   failed process audit, and a value left open in the usage map or the brief. It also fails when
-   `tokens.ts` changed with no Decisions row changed, or a synthesis measured a site outside the pool
-   approved at A1.
+   failed process audit, and a value left open in the usage map or the brief. Once A2 has approved the
+   foundations, it also fails on a token whose value changed with no Decisions row, changed since then,
+   naming that token. It fails on a synthesis that measured a site outside the pool approved at A1. An
+   answer counts only for the packet it was asked about.
 3. Run the [process audit](references/codex.md#process-audit-each-gate) on the inputs digest the
    packet prints, record it, and build the packet again. A process failure blocks the gate like any
    other.

@@ -271,12 +271,11 @@ function exitProblems(state: RunState, to: Step): string[] {
       const applied = entered ? renderedChanges(root, state.theme, entered) : [];
       const needed = scaffolded(state.theme) && (applied.length > 0 || (gate !== undefined && gate !== 'A1'));
       if (needed) {
+        // A score stands for the rendering it reviewed: fresh while nothing the theme renders from has changed since.
         const s = state.score;
-        const reached = state.history.filter((h) => h.to === 'rescore').at(-1)?.commit;
         if (!s) out.push('no score recorded: npm run run-state -- score <id> <value> --commit <sha> --surface foundations|theme');
         else if (!commitExists(root, s.commit) || !isAncestor(root, s.commit, 'HEAD')) out.push(`the score's commit ${s.commit.slice(0, 7)} is not in this branch`);
         else if (renderedChanges(root, state.theme, s.commit).length) out.push(`the theme changed after the score's commit ${s.commit.slice(0, 7)}: re-score it`);
-        else if (applied.length && reached && !isAncestor(root, reached, s.commit)) out.push(`the score predates the applied round (${reached.slice(0, 7)}): re-score it`);
       }
       break;
     }
@@ -285,17 +284,17 @@ function exitProblems(state: RunState, to: Step): string[] {
   return out;
 }
 
-function next(args: string[]): void {
+async function next(args: string[]): Promise<void> {
   const theme = themeArg(args);
   const want = args[1] as Step | undefined;
   if (want && !STEP_IDS.includes(want)) refuse(`${want} is not a step.`);
   const before = must(theme);
   if (before.step === 'stopped') {
-    const active = activeTheme(root);
-    if (active && active !== theme) refuse(`This checkout holds ${active}'s run.`);
+    const moved = positionProblems(root, before);
+    if (moved.length) refuse([`${theme} stopped where the checkout no longer stands:`, ...moved.map((p) => `- ${p}`)]);
   } else requireActive(theme);
   const gate = STEPS[before.step].gate;
-  if (gate) return nextFromGate(theme, gate, want);
+  if (gate) return await nextFromGate(theme, gate, want);
   let to: Step;
   if (before.step === 'done') refuse('The run is done.');
   if (before.step === 'stopped') to = before.stoppedAt ?? 'gate-A1';
@@ -328,6 +327,8 @@ function next(args: string[]): void {
     // The whole result reviewed and re-scored goes to Gate B.
     if (s.step === 'review' && to === 'rescore' && !s.outstanding.includes('B')) s.outstanding = GATES.filter((g) => g === 'B' || s.outstanding.includes(g));
     if (s.step === 'stopped') {
+      const active = activeTheme(root);
+      if (active && active !== theme) refuse(`This checkout holds ${active}'s run.`);
       s.stoppedAt = undefined;
       writeFileSync(activeFile(root), theme + '\n');
     }
@@ -341,17 +342,29 @@ function next(args: string[]): void {
   show([state.theme]);
 }
 
-function nextFromGate(theme: string, gate: Gate, want: Step | undefined): void {
+async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): Promise<void> {
   const before = must(theme);
   const stale = packetStale(root, before);
   if (stale.length) refuse([`Gate ${gate} has no current packet:`, ...stale.map((p) => `- ${p}`)]);
-  const receipt = [...before.receipts].reverse().find((r) => r.gate === gate && r.round === before.round && r.inputs === before.packet!.inputs && !r.consumed);
-  if (!receipt) refuse(`Gate ${gate} has no answer from the author to act on. Ask: "${before.packet!.question}" with Approve, Change, Stop here.`);
+  const p = before.packet!;
+  const receipt = [...before.receipts].reverse().find((r) => r.gate === gate && r.round === before.round && r.inputs === p.inputs && r.packet === p.digest && !r.consumed);
+  if (!receipt) refuse(`Gate ${gate} has no answer from the author to this packet to act on. Ask: "${p.question}" with Approve, Change, Stop here.`);
   if (!receipt.current) refuse('The answer came after the packet changed; build the packet again and ask again.');
+  if (receipt.answer === 'Approve') {
+    // What was approved is still what the previews serve.
+    const previews = await checkPreviews(root, before, gate, packetInputs(root, before, gate), p.previews);
+    if (previews.failures.length) refuse([`The previews no longer show what Gate ${gate}'s packet showed:`, ...previews.failures.map((f) => `- ${f}`)]);
+  }
+  const poolFile = runPaths(root, theme).pool;
   const state = updateState(root, theme, (s) => {
     const r = s.receipts.find((x) => x.toolUseId === receipt.toolUseId && x.sessionId === receipt.sessionId);
-    const same = s.packet && s.packet.digest === before.packet!.digest && s.packet.inputs === before.packet!.inputs && s.audit?.report === before.audit?.report;
+    const same = s.packet && s.packet.digest === p.digest && s.packet.inputs === p.inputs && s.audit?.report === before.audit?.report;
     if (!r || r.consumed || s.step !== before.step || s.round !== before.round || !same) refuse('The state changed while checking; run next again.');
+    // The pool approved is the pool the packet showed: read once, and the inputs recomputed around it, under the lock.
+    const pool = gate === 'A1' ? readFileSync(poolFile) : undefined;
+    if (packetInputs(root, s, gate).digest !== p.inputs || (pool && !pool.equals(readFileSync(poolFile)))) {
+      refuse('The packet\'s inputs changed while checking; build the packet again.');
+    }
     r.consumed = true;
     let to: Step;
     if (r.answer === 'Approve') {
@@ -361,12 +374,12 @@ function nextFromGate(theme: string, gate: Gate, want: Step | undefined): void {
         provenance: 'dialog',
         inputs: s.packet!.inputs,
         receipt: r.toolUseId,
-        pool: gate === 'A1' ? sha256(readFileSync(runPaths(root, theme).pool)) : s.approvals.A1?.pool,
+        pool: pool ? sha256(pool) : s.approvals.A1?.pool,
       };
       // The approved pool is kept, so a later edit to pool.json can always be undone.
-      if (gate === 'A1') {
+      if (pool) {
         mkdirSync(runPaths(root, theme).packets, { recursive: true });
-        writeFileSync(runPaths(root, theme).approvedPool, readFileSync(runPaths(root, theme).pool));
+        writeFileSync(runPaths(root, theme).approvedPool, pool);
       }
       s.outstanding = s.outstanding.filter((g) => g !== gate);
       to = afterGate(s, gate);
@@ -453,13 +466,14 @@ async function packet(args: string[]): Promise<void> {
   requireActive(theme);
   if (!STEPS[state.step].gate) refuse(`${theme} is at ${state.step}; a packet is built at a gate.`);
   const built = await buildPacket(root, state);
-  writePacket(built);
   updateState(root, theme, (s) => {
     const same = s.step === state.step && s.round === state.round && JSON.stringify(s.score) === JSON.stringify(state.score) && JSON.stringify(s.audit) === JSON.stringify(state.audit);
     if (!same) refuse('The state changed while building; build again.');
     // A question already asked about this very packet stays open; one about another packet can't be answered for this.
-    if (!s.pending || s.pending.inputs !== built.record.inputs || s.packet?.digest !== built.record.digest) s.pending = undefined;
+    if (!s.pending || s.pending.inputs !== built.record.inputs || s.pending.packet !== built.record.digest) s.pending = undefined;
     s.packet = built.record;
+    // Written under the lock, once this build is known to be the one recorded.
+    writePacket(built);
   });
   console.log(`Packet: ${built.file}`);
   if (built.record.ok) console.log(`Passes. Ask exactly: "${built.record.question}" with the options Approve, Change, Stop here.`);
@@ -487,7 +501,7 @@ function stop(args: string[]): void {
   if (state.step !== 'stopped' && state.step !== 'done') {
     refuse(`Only the author stops a run, by answering Stop here at a gate. To release this checkout by hand, the author deletes ${activeFile(root)}.`);
   }
-  release(theme);
+  withLock(root, () => release(theme));
   console.log(`Released ${theme}'s run; its state stays in ${runPaths(root, theme).state}.`);
 }
 

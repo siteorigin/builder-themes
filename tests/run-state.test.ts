@@ -258,6 +258,7 @@ describe('the gate question and its answer', () => {
     expect(readAnswer('Stop here')).toEqual({ answer: 'Stop here', text: 'Stop here' });
     expect(readAnswer('Approve, but thinner')).toEqual({ answer: 'Change', text: 'Approve, but thinner' });
     expect(readAnswer(' Approve ')).toEqual({ answer: 'Change', text: ' Approve ' });
+    expect(readAnswer('Stop here ')).toEqual({ answer: 'Change', text: 'Stop here ' });
     expect(readAnswer('   ')).toBeUndefined();
     expect(readAnswer('Tighten the masthead rule')?.answer).toBe('Change');
     expect(readAnswer('')).toBeUndefined();
