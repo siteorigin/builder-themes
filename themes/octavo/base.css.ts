@@ -156,13 +156,14 @@ a { color: inherit; }
    way it runs, so "+1 555 0134" reads left to right while an Arabic "Call us" still reads right to left. */
 a:is([href^='tel:' i], [href^='mailto:' i]) { unicode-bidi: plaintext; }
 address, cite { font-style: normal; }
-/* Jump links land 1rem below the sticky site header instead of under it. The header publishes the height it
-   occupies (0 when it does not stick); before it has, the default assumes one 72px row. */
-[id] { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
+/* Jump links and pinned columns clear the sticky masthead. Until it measures its own height, allow
+   for one row on pages with a sticky header. Other pages need no reservation. */
+:where(:root:has(.so-header--sticky)) { --so-header-offset: 4.5rem; }
+[id] { scroll-margin-top: calc(var(--so-header-offset, 0px) + 1rem); }
 /* So does whatever takes focus, even when it is already on screen behind the header. The header's own controls are
    left out, so moving through them never moves the page (which is why this is a margin on the target: scroll
    padding on the page would move it for them too), and so is a dialog's content, which the header never covers. */
-:where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
+:where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 0px) + 1rem); }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
 :focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; border-radius: 1px; }
@@ -1083,7 +1084,7 @@ main:has(> .so-not-found) { display: flex; flex-direction: column; }
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
-${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 0px) + 2rem); }
 `;
 
 /** Octavo's base stylesheet: reset, document defaults and shared primitive styles. */
