@@ -127,7 +127,7 @@
 					</ul>
 				</nav>
 			{/if}
-			{#if filtered}<div class="product-grid__filters">{@render slot_filters()}</div>{/if}
+			{#if filtered}<div class="product-grid__filters">{@render slot_filters?.()}</div>{/if}
 			<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} retryLabel={has(retryLabel) ? retryLabel : ''} />
 			{#if grid.products.length}
 				<ul bind:this={shelf} class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
