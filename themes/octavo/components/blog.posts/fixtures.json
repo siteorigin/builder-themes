@@ -519,5 +519,297 @@
 		"variants": {
 			"layout": "board"
 		}
+	},
+	"one-story": {
+		"props": {
+			"count": 1,
+			"eyebrow": "",
+			"heading": "",
+			"leadLabel": "The new issue",
+			"headingLevel": "h1",
+			"actionLabel": "Earlier issues",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/issues"
+			}
+		},
+		"variants": {
+			"layout": "lead",
+			"cover": "third"
+		}
+	},
+	"full-archive": {
+		"props": {
+			"count": 24,
+			"lead": "All stories, newest first.",
+			"eyebrow": "Archive",
+			"heading": "The back issues",
+			"fullExcerpts": true
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"feed-long-heading": {
+		"props": {
+			"count": 4,
+			"heading": "An atlas of things that make a house feel like home, by the people who live there",
+			"eyebrow": "Dispatches",
+			"lead": "The places we leave a key and the things we reach for before we put the kettle on.",
+			"railLabel": "Elsewhere in our illustrated survey of the houses we live in",
+			"leadLabel": "On the cover of our special issue for autumn",
+			"actionLabel": "Read every letter and dispatch from the neighbourhood",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			},
+			"fullExcerpts": true
+		},
+		"variants": {
+			"layout": "lead",
+			"cover": "second",
+			"side": "end"
+		}
+	},
+	"feed-no-pictures": {
+		"props": {
+			"count": 5,
+			"heading": "",
+			"eyebrow": "",
+			"showImage": false,
+			"showDate": false,
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "lead",
+			"tone": "inverse",
+			"cover": "third"
+		}
+	},
+	"feed-text-feature": {
+		"props": {
+			"count": 4,
+			"eyebrow": "",
+			"heading": "",
+			"showImage": false,
+			"leadLabel": "Featured",
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "feature",
+			"rail": "under",
+			"tone": "muted"
+		}
+	},
+	"feed-compact": {
+		"props": {
+			"count": 3,
+			"showImage": false,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false,
+			"showExcerpt": false,
+			"showReadMore": false,
+			"actionLabel": "All posts",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"grid-numbered": {
+		"props": {
+			"count": 4,
+			"columns": "2",
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "grid",
+			"numbers": "title",
+			"thumbnail": "square"
+		}
+	},
+	"board-five": {
+		"props": {
+			"count": 5,
+			"heading": "Through the city",
+			"eyebrow": "",
+			"showReadMore": true,
+			"readMoreLabel": "Open the story"
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "inverse",
+			"numbers": "title"
+		}
+	},
+	"board-headlines": {
+		"props": {
+			"count": 4,
+			"showImage": false,
+			"showAuthor": false,
+			"showDate": false,
+			"showExcerpt": false
+		},
+		"variants": {
+			"layout": "board"
+		}
+	},
+	"lead-numbered": {
+		"props": {
+			"count": 5,
+			"showWaveform": false,
+			"showReadMore": true,
+			"leadLabel": "Notes from the road",
+			"fullExcerpts": true
+		},
+		"variants": {
+			"layout": "lead",
+			"numbers": "title",
+			"cover": "none"
+		}
+	},
+	"feature-long-labels": {
+		"props": {
+			"count": 3,
+			"railLabel": "MoreFromTheReadingRoomAndItsGuests",
+			"leadLabel": "TheEditorsRecommendationsThisMonth",
+			"fullExcerpts": true,
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "feature",
+			"numbers": "title",
+			"side": "end"
+		}
+	},
+	"empty-hidden": {
+		"props": {
+			"hideWhenEmpty": true,
+			"skip": 24
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"railLabel": "",
+			"leadLabel": "",
+			"collection": "",
+			"category": "",
+			"tag": "",
+			"emptyText": "",
+			"readMoreLabel": "",
+			"actionLabel": "",
+			"skip": 24
+		}
+	},
+	"rtl-index": {
+		"lang": "ar",
+		"props": {
+			"count": 5,
+			"eyebrow": "أرشيف",
+			"heading": "من دفتر المدينة",
+			"lead": "حكايات عن الشوارع والبيوت القديمة",
+			"actionLabel": "كل الحكايات",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"variants": {
+			"layout": "ledger",
+			"numbers": "title",
+			"tone": "inverse"
+		}
+	},
+	"rtl-cover": {
+		"lang": "ar",
+		"props": {
+			"count": 5,
+			"eyebrow": "",
+			"heading": "",
+			"leadLabel": "العدد الجديد",
+			"railLabel": "قصص أخرى",
+			"showReadMore": true,
+			"readMoreLabel": "تابع القراءة"
+		},
+		"variants": {
+			"layout": "lead",
+			"cover": "second",
+			"side": "end"
+		}
+	},
+	"ledger-titles": {
+		"props": {
+			"heading": "All the stories",
+			"showAuthor": false,
+			"showDate": false,
+			"showCategories": false,
+			"count": 4
+		},
+		"variants": {
+			"layout": "ledger"
+		}
+	},
+	"grid-jackets": {
+		"props": {
+			"count": 3,
+			"columns": "3",
+			"heading": "Contributors",
+			"showAuthor": false,
+			"showCategories": false,
+			"showDate": false,
+			"showWholeImages": true
+		},
+		"variants": {
+			"layout": "grid",
+			"thumbnail": "portrait"
+		}
+	},
+	"grid-jackets-full": {
+		"props": {
+			"count": 3,
+			"columns": "3",
+			"fullExcerpts": true,
+			"showWholeImages": true
+		},
+		"variants": {
+			"layout": "grid",
+			"thumbnail": "portrait",
+			"tone": "inverse"
+		}
+	},
+	"series-no-dates": {
+		"props": {
+			"showAuthor": false,
+			"showDate": false,
+			"showExcerpt": false
+		},
+		"variants": {
+			"layout": "ledger",
+			"numbers": "title"
+		}
+	},
+	"rtl-numbers": {
+		"lang": "ar",
+		"props": {
+			"count": 6,
+			"heading": "أعداد سابقة",
+			"eyebrow": "",
+			"showDate": false,
+			"showAuthor": false,
+			"showWholeImages": true
+		},
+		"variants": {
+			"layout": "rows",
+			"numbers": "title",
+			"thumbnail": "square"
+		}
 	}
 }
