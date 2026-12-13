@@ -39,8 +39,7 @@ import {
   signupBand,
   shelf,
   shopFooter,
-  shopHeader,
-  table
+  shopHeader
 } from './shared';
 import type { ProductLook } from './shared';
 

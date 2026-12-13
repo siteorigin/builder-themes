@@ -5,7 +5,7 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
-import { careNotes } from '../defaults';
+import { brewSheet, careNotes, sizeChart } from '../defaults';
 
 const muted = { variant: { tone: 'muted' } };
 
@@ -85,13 +85,13 @@ export const BARROW_PATTERNS: Pattern[] = [
       b.place('block.feature', { headingLevel: 'h2', image: sampleImage('alder-back'), icon: 'package', title: 'Send it back', badge: 'Orders', description: 'Keep the packaging and have your order number to hand.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') }, { variant: { shape: 'wide' } })
     ] } })
   ]),
-  pattern({ id: 'size-and-care-guide', name: 'Size and care guide', description: 'A size table, then care by material.', category: 'content', tags: ['size', 'fit', 'care', 'materials'] }, (b) => [
-    b.place('data.table', { eyebrow: '', heading: 'Sizes' }),
+  pattern({ id: 'size-and-care-guide', name: 'Size and care guide', description: 'A size chart in centimetres and inches, then care by material.', category: 'content', tags: ['size', 'fit', 'care', 'materials'] }, (b) => [
+    b.place('data.table', sizeChart(), { variant: { layout: 'run' } }),
     b.place('features.grid', careNotes(), { variant: { cards: 'pictures', tone: 'muted' } })
   ]),
   pattern({ id: 'steps-and-comparison', name: 'Steps and comparison', description: 'The steps of a routine or a recipe, then a table comparing the products or methods.', category: 'content', tags: ['guide', 'routine', 'steps', 'compare', 'preparation'] }, (b) => [
     b.place('content.steps', {}, muted),
-    b.place('data.table', { eyebrow: '', heading: 'At a glance' })
+    b.place('data.table', brewSheet())
   ]),
   pattern({ id: 'guides-strip', name: 'Guides', description: 'The latest guides from an editorial collection in a grid.', category: 'content', tags: ['guides', 'articles', 'journal', 'blog'] }, (b) => [b.place('blog.posts', { heading: 'Guides', count: 3 }, { variant: { layout: 'grid' } })]),
   pattern({ id: 'questions-and-contact', name: 'Questions and a way to ask more', description: 'The questions people ask, then a banner to write to you.', category: 'content', tags: ['faq', 'questions', 'contact'] }, (b) => [

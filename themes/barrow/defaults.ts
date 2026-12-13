@@ -28,3 +28,41 @@ export const careNotes = () => ({
     { image: sampleImage('alder-leather'), icon: 'sun', title: 'Leather', description: 'Wipe the belt with a soft cloth. If it gets wet, leave it to dry away from direct heat.' }
   ]
 });
+
+/** A table prop from plain rows: the first column heads each row. */
+export function table(columns: string[], rows: string[][], alignEnd: number[] = []) {
+  const ids = columns.map((_, i) => `col_${i + 1}`);
+  return {
+    columns: columns.map((label, i) => ({ id: ids[i], label, ...(alignEnd.includes(i) ? { align: 'end' } : {}) })),
+    rows: rows.map((cells, r) => ({ id: `row_${r + 1}`, cells: Object.fromEntries(cells.map((c, i) => [ids[i], [{ text: c }]])) }))
+  };
+}
+
+/** The size chart in Insert, the size page and Alder Thread all measure the garment laid flat. */
+export const sizeChart = () => ({
+  eyebrow: '',
+  heading: 'Find your size',
+  lead: 'Overshirts and shirts, measured flat across the garment.',
+  caption: 'Chest, length and sleeve by size',
+  units: 'cm',
+  rowHeaders: true,
+  table: table(['Size', 'XS', 'S', 'M', 'L', 'XL'], [
+    ['Chest', '56', '58', '61', '64', '67'],
+    ['Length', '70', '71', '73', '75', '77'],
+    ['Sleeve', '60', '61', '62', '63', '64']
+  ])
+});
+
+/** Give the recipe guide a scale to read beside the steps. */
+export const brewSheet = () => ({
+  eyebrow: 'Filter coffee',
+  heading: 'One part coffee to sixteen parts water',
+  lead: 'Weigh the water before brewing. Some stays in the grounds.',
+  caption: 'Coffee and water by weight',
+  rowHeaders: true,
+  table: table(['Servings', 'Ground coffee', 'Water'], [
+    ['One', '15 g', '240 g'],
+    ['Two', '30 g', '480 g'],
+    ['Four', '60 g', '960 g']
+  ], [1, 2])
+});

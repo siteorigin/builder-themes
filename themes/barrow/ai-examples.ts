@@ -4,6 +4,7 @@
  * options it suits. They are for shops of every kind, with no invented proof: no ratings, no counts, no urgency, and
  * no price, stock level or delivery time, which belong to the store.
  */
+import { sizeChart } from './defaults';
 import type { AiExample } from '@catalogue/pack';
 
 const NO_IMAGE = { assetId: null, alt: '' };
@@ -86,8 +87,9 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'size-table',
     componentId: 'data.table',
     keywords: ['size', 'size chart', 'fit', 'measurements', 'table', 'compare', 'dimensions'],
-    description: 'A size or comparison table with row headings',
-    props: { eyebrow: '', heading: 'Sizes', lead: 'Measurements in centimetres, taken flat.', caption: 'Chest and length by size', rowHeaders: true }
+    description: 'A shirt size chart with row headings and a switch to read centimetres in inches',
+    variants: { layout: 'run' },
+    props: sizeChart()
   },
   {
     id: 'steps-routine',

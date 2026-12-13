@@ -20,9 +20,9 @@ import {
   shelf,
   shopFooter,
   shopHeader,
-  signupBand,
-  table
+  signupBand
 } from './shared';
+import { table } from '../defaults';
 
 const contact = 'listen@relaysound.example';
 const connections = pageLink('connections');

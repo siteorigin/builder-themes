@@ -38,9 +38,9 @@ import {
   signupBand,
   shelf,
   shopFooter,
-  shopHeader,
-  table
+  shopHeader
 } from './shared';
+import { table } from '../defaults';
 import type { ProductLook } from './shared';
 
 const img = (id: string, alt: string) => ({ assetId: sampleRef(id), alt });

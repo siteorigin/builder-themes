@@ -267,15 +267,6 @@ export function signupBand(b: ContentBuilder, what: { heading: string; lead: str
   });
 }
 
-/** A table prop from plain rows: the first column heads each row. */
-export function table(columns: string[], rows: string[][], alignEnd: number[] = []) {
-  const ids = columns.map((_, i) => `col_${i + 1}`);
-  return {
-    columns: columns.map((label, i) => ({ id: ids[i], label, ...(alignEnd.includes(i) ? { align: 'end' } : {}) })),
-    rows: rows.map((cells, r) => ({ id: `row_${r + 1}`, cells: Object.fromEntries(cells.map((c, i) => [ids[i], [{ text: c }]])) }))
-  };
-}
-
 /** One category page of a kit, at the storefront's own address for the collection, opened the shop's own way. */
 export function collectionKitPage(handle: string, title: string, description: string, body: (b: ContentBuilder) => string[]): KitPage {
   return kitPage({ key: `collection-${handle}`, title, route: `/collections/${handle}/`, description, inMenu: false }, body);

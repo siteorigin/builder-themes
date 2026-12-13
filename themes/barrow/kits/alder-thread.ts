@@ -39,9 +39,9 @@ import {
   shelf,
   shopFooter,
   searchKitPage,
-  shopHeader,
-  table
+  shopHeader
 } from './shared';
+import { sizeChart } from '../defaults';
 import type { ProductLook } from './shared';
 
 const img = (id: string, alt: string) => ({ assetId: sampleRef(id), alt });
@@ -252,15 +252,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'size-and-care', title: 'Size and care', route: '/size-and-care/', description: 'Sizing and care for {siteName} clothes.' }, (b) => [
         // The chart is the page: the sizes stand across it as its largest type, each with its own measurements under it.
-        b.place('data.table', {
-          eyebrow: '',
-          heading: 'Size and care',
-          headingLevel: 'h1',
-          lead: 'Overshirts and shirts, in centimetres, measured flat across the garment.',
-          caption: 'Chest, length and sleeve by size, in centimetres',
-          table: table(['Size', 'XS', 'S', 'M', 'L', 'XL'], [['Chest', '56', '58', '61', '64', '67'], ['Length', '70', '71', '73', '75', '77'], ['Sleeve', '60', '61', '62', '63', '64']]),
-          rowHeaders: true
-        }, { variant: { layout: 'run' } }),
+        b.place('data.table', { ...sizeChart(), heading: 'Size and care', headingLevel: 'h1' }, { variant: { layout: 'run' } }),
         // How the first row is taken, on the overshirt itself.
         b.place('intro.page', { eyebrow: '', heading: 'Measure one you already like', headingLevel: 'h2', lead: 'Button it, lay it flat and pull the tape straight across under the arms. Between sizes, take the larger for layering.', image: sampleImage('alder-measure', 'Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat') }, { variant: { layout: 'panorama' }, overrides: { figure: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: '50% 42%' } } } }),
         // Care, by the cloth in your hands: each up close, edge to edge.

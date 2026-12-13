@@ -10,7 +10,7 @@
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { careNotes, defaultItems } from '../defaults';
+import { brewSheet, careNotes, sizeChart, defaultItems } from '../defaults';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, campaign);
@@ -142,7 +142,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', { eyebrow: 'Order help', heading: 'Still have a question?', lead: 'If you’ve already ordered, include the order number in your message.', primaryLabel: 'Ask the shop', primaryLink: pageLink('contact') }, { variant: { layout: 'line', width: 'full' } })
   ]),
   pageLayout({ id: 'size-and-care', name: 'Size and care', description: 'A size or specification table, care by material, and the fit questions people ask.', category: 'other', tags: ['size', 'fit', 'care', 'materials', 'dimensions'] }, (b) => [
-    b.place('intro.page', { eyebrow: '', heading: 'Size and care', lead: '' }, { variant: { layout: 'rail', tone: 'default' }, slots: { beside: [b.place('data.table', { eyebrow: '', heading: 'Sizes' })] } }),
+    b.place('intro.page', { eyebrow: '', heading: 'Size and care', lead: '' }, { variant: { layout: 'rail', tone: 'default' }, slots: { beside: [b.place('data.table', sizeChart(), { variant: { layout: 'run' } })] } }),
     b.place('features.grid', careNotes(), { variant: { cards: 'pictures', tone: 'muted' } }),
     b.place('faq.list', {
       heading: 'Fit questions',
@@ -155,7 +155,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'guide', name: 'Guide', description: 'A how-to page: the title beside a picture, the steps and a comparison table, ending with the products it uses.', category: 'other', tags: ['guide', 'how to', 'steps', 'routine', 'brewing'] }, (b) => [
     b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', image: sampleImage('ember-pull') }, { variant: { layout: 'media-start' } }),
     b.place('content.steps', {}, muted),
-    b.place('data.table', { eyebrow: '', heading: 'At a glance' }),
+    b.place('data.table', brewSheet()),
     b.place('shop.product-grid', { heading: 'What you need', pageSize: 4 }, muted)
   ]),
   pageLayout({ id: 'guides', name: 'Guides', description: 'An introduction, then the latest guides from the site’s editorial collection in a grid.', category: 'blog', tags: ['guides', 'journal', 'articles', 'stories', 'blog'] }, (b) => [
