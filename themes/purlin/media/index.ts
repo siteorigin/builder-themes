@@ -20,6 +20,7 @@ export const PURLIN_MEDIA: PackMediaSource[] = [
   photo('harbour-heater', 'Hot water cylinder', 'A modern white hot water cylinder with insulated copper pipes in a clean cupboard'),
   photo('harbour-kitchen', 'Kitchen sink', 'A kitchen sink with a mixer tap beneath a window, a small plant on the sill, timber worktop'),
   photo('circuit-hero', 'Circuit hero', 'An electrician with a head torch tightening a terminal in an open consumer unit with an orange screwdriver'),
+  photo('circuit-hands', 'Fitting a socket', 'An electrician\'s hands screwing a white double socket onto a brick wall with the plaster off, two clipped cables running down to it'),
   photo('circuit-downlight', 'Fitting a downlight', 'An electrician on a low stepladder fitting a round downlight into the ceiling of a half-finished kitchen at dusk'),
   photo('circuit-panel', 'Distribution board', 'A new consumer unit on a cupboard wall, its cover open, the cables entering from the top and dressed in tidy rows to labelled breakers'),
   photo('circuit-lighting', 'Lighting', 'Warm recessed ceiling downlights in a plain kitchen at dusk, clean installation'),

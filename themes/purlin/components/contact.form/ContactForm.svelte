@@ -483,14 +483,15 @@
 
 <!-- A breaker for a choice: its lever goes up when the choice is made. -->
 {#snippet breaker()}
-	<svg class="so-form__breaker" aria-hidden="true" viewBox="0 0 72 176">
-		<use href={'#' + uid + '-breaker'} />
-		<path class="so-form__breaker-light" d="M19 124H61V129H19Z" />
+	<!-- A rocker between its two screws: the raised half is the pale one. -->
+	<svg class="so-form__breaker" aria-hidden="true" viewBox="0 0 168 96">
+		<path fill="var(--breaker-edge)" d="M18 48A8 8 0 1 1 2 48A8 8 0 1 1 18 48ZM166 48A8 8 0 1 1 150 48A8 8 0 1 1 166 48Z" />
+		<path stroke="var(--breaker-ink)" stroke-width="2.500" d="M5 52 15 44M153 44 163 52" />
+		<path fill="var(--breaker-ink)" d="M56 0H112Q118 0 118 6V90Q118 96 112 96H56Q50 96 50 90V6Q50 0 56 0Z" />
 		<g class="so-form__lever">
-			<path fill="var(--breaker-lever)" d="M21 84H59V118H21Z" />
-			<path fill="var(--breaker-lever-back)" d="M21 84H59V92H21Z" />
-			<path fill="var(--breaker-lever-front)" d="M18 109H62V118H18Z" />
-			<path stroke="var(--breaker-lever-back)" stroke-width="2.500" d="M27 97H53M27 103H53" />
+			<path fill="var(--breaker-low)" d="M56 3H112Q115 3 115 6V50H53V6Q53 3 56 3Z" />
+			<path fill="var(--breaker-high)" d="M53 46H115V90Q115 93 112 93H56Q53 93 53 90Z" />
+			<path fill="var(--breaker-edge)" d="M53 86H115V90Q115 93 112 93H56Q53 93 53 90Z" />
 		</g>
 	</svg>
 {/snippet}
@@ -775,22 +776,6 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--frame-${variant_frame}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if variant_frame === 'board'}
-		<!-- One moulded breaker: its terminals' screws top and bottom, the raised face with I and O, and the slot its lever moves in. -->
-		<svg class="so-form__breaker-parts" aria-hidden="true" width="0" height="0">
-			<symbol id={uid + '-breaker'} viewBox="0 0 72 176">
-				<path fill="var(--breaker-body)" d="M3 0H69Q72 0 72 3V173Q72 176 69 176H3Q0 176 0 173V3Q0 0 3 0Z" />
-				<path fill="var(--breaker-edge)" d="M67 0H69Q72 0 72 3V173Q72 176 69 176H67ZM0 141H72V145H0Z" />
-				<path fill="var(--breaker-slot)" d="M25 7H47Q50 7 50 10V28Q50 31 47 31H25Q22 31 22 28V10Q22 7 25 7ZM25 150H47Q50 150 50 153V168Q50 171 47 171H25Q22 171 22 168V153Q22 150 25 150Z" />
-				<path fill="var(--breaker-screw)" d="M45 19A9 9 0 1 1 27 19A9 9 0 1 1 45 19ZM45 160A9 9 0 1 1 27 160A9 9 0 1 1 45 160Z" />
-				<path stroke="var(--breaker-slot)" stroke-width="3" d="M30 13.500 42 24.500M42 13.500 30 24.500M30 154.500 42 165.500M42 154.500 30 165.500" />
-				<path fill="var(--breaker-face)" d="M0 38H72V135H0Z" />
-				<path fill="var(--breaker-edge)" d="M0 135H72V141H0ZM67 41H72V135H67Z" />
-				<path fill="none" stroke="var(--breaker-slot)" stroke-width="2.500" d="M9 56V66M9 106A5 5 0 1 0 9 116A5 5 0 1 0 9 106Z" />
-				<path fill="var(--breaker-slot)" d="M22 46H58Q61 46 61 49V117Q61 120 58 120H22Q19 120 19 117V49Q19 46 22 46Z" />
-			</symbol>
-		</svg>
-	{/if}
 	<div class={['so-form__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 		<div class={['so-form__intro', so_o?.intro]}>
@@ -1364,70 +1349,44 @@
 	:where(.so-form--frame-ticket .so-form__form) > .so-form__field--long { grid-column: 1 / -1; grid-row: auto; }
 
 	/*
-	 * The distribution board: a breaker to each kind of job, side by side under one cover. They are all down until one is
-	 * put up, and that one's lamp and name are lit. Any other single choice is a smaller board.
+	 * The switches (frame board): a wall switch to each kind of job, its name printed on the plate. They are all off until
+	 * one is pressed, and that plate lights up. Any other single choice is a smaller pair of the same.
 	 */
 	:where(.so-form--frame-board, .so-form--frame-valves) { --so-form-ground: var(--so-color-sign, var(--so-color-brand)); --so-form-lit: var(--so-color-sign-action, var(--so-color-accent)); }
 	:where(:is(.so-form--frame-board, .so-form--frame-valves).so-form--tone-default) { --so-form-ground: var(--so-color-background); --so-form-lit: var(--so-color-brand); }
 	:where(:is(.so-form--frame-board, .so-form--frame-valves).so-form--tone-muted) { --so-form-ground: var(--so-color-surface-alt); --so-form-lit: var(--so-color-brand); }
 	:where(:is(.so-form--frame-board, .so-form--frame-valves).so-form--tone-inverse) { --so-form-ground: var(--so-color-inverse); --so-form-lit: var(--so-color-accent); }
 	.so-form:where(.so-form--frame-board, .so-form--frame-valves) { overflow-x: clip; padding-block: clamp(var(--so-space-lg), 4cqi, var(--so-space-2xl)); }
-	.so-form__breaker-parts { position: absolute; }
 	.so-form__choices:where(.so-form--frame-board *) { display: grid; }
 	.so-form__choices:where(.so-form--frame-board [role='radiogroup']) {
-		/* Always a pale board with dark slots, whatever the ground: the dark sections' two colours, and the accent for the levers. */
+		/* Always pale plates, whatever the ground: the dark sections' two colours, and the accent for the one that is on. */
 		--breaker-ink: var(--so-color-inverse);
-		--breaker-face: color-mix(in srgb, var(--so-color-on-inverse) 60%, white);
-		--breaker-body: color-mix(in srgb, var(--breaker-ink) 13%, var(--breaker-face));
-		--breaker-edge: color-mix(in srgb, var(--breaker-ink) 32%, var(--breaker-face));
-		--breaker-screw: color-mix(in srgb, var(--breaker-ink) 46%, var(--breaker-face));
-		--breaker-slot: color-mix(in srgb, var(--breaker-ink) 90%, var(--breaker-face));
-		--breaker-lever: var(--so-color-accent);
-		--breaker-lever-back: color-mix(in srgb, var(--breaker-lever) 66%, var(--breaker-ink));
-		--breaker-lever-front: color-mix(in srgb, var(--breaker-lever) 52%, var(--breaker-face));
-		--breaker-cover: color-mix(in srgb, var(--breaker-ink) 7%, var(--breaker-face));
-		--breaker-height: calc(6.5rem * var(--form-object-scale) / 100);
+		--breaker-plate: color-mix(in srgb, var(--so-color-on-inverse) 60%, white);
+		--breaker-edge: color-mix(in srgb, var(--breaker-ink) 26%, var(--breaker-plate));
+		--breaker-low: color-mix(in srgb, var(--breaker-ink) 12%, var(--breaker-plate));
+		--breaker-high: var(--breaker-plate);
+		--breaker-height: calc(4rem * var(--form-object-scale) / 100);
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		align-self: start;
 		gap: var(--so-space-sm);
-		padding: var(--so-space-sm) var(--so-space-sm) calc(var(--so-space-sm) + 0.5rem);
-		border-radius: 0.5rem;
-		background: var(--breaker-cover);
-		box-shadow: inset 0 0 0 2px var(--breaker-face), inset 0 -0.5rem 0 var(--breaker-edge), 0 0 0 1px var(--breaker-edge);
-		color: var(--breaker-ink);
 	}
-	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__label { margin: 0; color: inherit; font-size: var(--so-text-h3-size); }
-	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > :is(.so-form__hint, .so-form__error, .so-form__label) { grid-column: 1 / -1; color: inherit; }
-	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) .so-form__required { color: inherit; }
-	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__option { align-items: center; gap: var(--so-space-xs); min-height: var(--breaker-height); padding: 0; color: inherit; font-weight: var(--so-text-h3-weight); line-height: 1.25; }
-	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) .so-form__option-text { color: inherit; font-size: clamp(0.9 * var(--so-text-body-size), 4cqi, 1.1 * var(--so-text-body-size)); line-height: 1.25; text-wrap: balance; }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__label { margin: 0; font-size: var(--so-text-h3-size); }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > :is(.so-form__hint, .so-form__error, .so-form__label) { grid-column: 1 / -1; }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__option { flex-direction: column; align-items: center; justify-content: center; gap: var(--so-space-sm); padding: var(--so-space-md) var(--so-space-xs) var(--so-space-sm); border-radius: 0.5rem; background: var(--breaker-plate); box-shadow: inset 0 -0.25rem 0 var(--breaker-edge), 0 0 0 1px var(--breaker-edge); color: var(--breaker-ink); line-height: 1.2; text-align: center; transition: background-color var(--so-motion-fast, 150ms); }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__option:where(:has(:checked)) { --breaker-plate: var(--so-color-accent); --breaker-high: white; }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) .so-form__option-text { display: grid; place-items: center; min-height: 2.4em; color: inherit; font-family: var(--so-text-h3-family); font-size: clamp(0.9 * var(--so-text-body-size), 4.4cqi, 1.1 * var(--so-text-body-size)); font-weight: var(--so-text-h3-weight); line-height: 1.2; text-wrap: balance; }
 	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) .so-form__box { display: none; }
-	.so-form__breaker { order: -1; flex: none; box-sizing: content-box; height: var(--breaker-height); width: calc(var(--breaker-height) * 72 / 176); border-block: 0.35rem solid var(--breaker-slot); background: var(--breaker-slot); }
-	.so-form__breaker-light { fill: var(--breaker-screw); }
-	.so-form__lever { transform-origin: 50% 47.2%; }
+	.so-form__breaker { order: -1; flex: none; height: var(--breaker-height); width: auto; }
+	.so-form__lever { transform-origin: 50% 50%; }
 	:where(.so-form__toggle:checked ~ .so-form__breaker) .so-form__lever { transform: scaleY(-1); }
-	:where(.so-form__toggle:checked ~ .so-form__breaker) .so-form__breaker-light { fill: var(--breaker-lever); }
-	:where(.so-form--frame-board .so-form__choices[role='radiogroup'] .so-form__toggle:checked) ~ .so-form__option-text { text-decoration: underline; text-decoration-color: var(--breaker-lever); text-decoration-thickness: 0.3em; text-underline-offset: 0.15em; text-decoration-skip-ink: none; }
-	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__option:where(:has(:focus-visible)) { outline: 3px solid var(--breaker-ink); outline-offset: 3px; }
-	.so-form__choices:where(.so-form--frame-board [role='radiogroup'][aria-invalid='true']) { outline: 3px solid var(--so-form-error); outline-offset: 3px; }
-	@media (hover: hover) { :where(.so-form__option:hover > .so-form__breaker) .so-form__breaker-light { fill: var(--breaker-lever); } }
-	/* On the narrowest phones one to a line, so no name is broken. */
-	@container (max-width: 21rem) { .so-form__choices:where(.so-form--frame-board [role='radiogroup']) { --breaker-height: calc(5rem * var(--form-object-scale) / 100); grid-template-columns: minmax(0, 1fr); } }
+	:where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__option:where(:has(:focus-visible)) { outline: 3px solid var(--so-form-lit); outline-offset: 3px; }
+	.so-form__choices:where(.so-form--frame-board [role='radiogroup'][aria-invalid='true']) { outline: 3px solid var(--so-form-error); outline-offset: 6px; }
+	@media (hover: hover) { :where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__option:where(:hover:not(:has(:checked))) { --breaker-plate: color-mix(in srgb, var(--so-color-accent) 22%, white); } }
 	@container (min-width: 46rem) {
-		.so-form__field--main:where(.so-form--frame-board [role='radiogroup']) { --breaker-height: calc(9rem * var(--form-object-scale) / 100); --breaker-blanks: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; padding-inline: var(--so-space-md); }
-		/* From here the names are printed under the breakers, and blank modules fill each way. */
-		:where(.so-form--frame-board .so-form__field--main) > .so-form__option { display: block; padding-block-start: calc(var(--breaker-height) + 1rem + var(--so-space-xs)); padding-inline-end: var(--so-space-xs); }
-		:where(.so-form--frame-board .so-form__field--main) .so-form__breaker { position: absolute; inset-block-start: 0.5rem; inset-inline-start: 0; border: 0; pointer-events: none; }
-		:where(.so-form--frame-board .so-form__field--main) > .so-form__option::before, :where(.so-form--frame-board .so-form__field--main) > .so-form__option::after { content: ''; position: absolute; inset-inline: 0; pointer-events: none; }
-		:where(.so-form--frame-board .so-form__field--main) > .so-form__option::before { inset-block-start: 0; height: calc(var(--breaker-height) + 1rem); background: var(--breaker-slot); }
-		:where(.so-form--frame-board .so-form__field--main) > .so-form__option::after { inset-block-start: 0.5rem; inset-inline-start: calc(var(--breaker-height) * 72 / 176 + 2px); height: var(--breaker-height); background: repeating-linear-gradient(to right, var(--breaker-body) 0 calc(100% / var(--breaker-blanks) - 5px), var(--breaker-edge) 0 calc(100% / var(--breaker-blanks) - 2px), var(--breaker-slot) 0 calc(100% / var(--breaker-blanks))); }
+		.so-form__field--main:where(.so-form--frame-board [role='radiogroup']) { --breaker-height: calc(6rem * var(--form-object-scale) / 100); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		:where(.so-form--frame-board .so-form__field--main) .so-form__option-text { font-size: clamp(1.1 * var(--so-text-body-size), 1.9cqi, 1.1 * var(--so-text-h3-size)); }
 	}
-	@container (min-width: 64rem) {
-		.so-form__field--main:where(.so-form--frame-board [role='radiogroup']) { --breaker-height: calc(11rem * var(--form-object-scale) / 100); --breaker-blanks: 1; grid-template-columns: repeat(min(var(--so-form-count), 8), minmax(0, 1fr)); }
-		.so-form__field--main:where(.so-form--frame-board [role='radiogroup']):where(:has(> :nth-child(9 of .so-form__option))) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-		:where(.so-form--frame-board .so-form__field--main) .so-form__option-text { font-size: clamp(0.8 * var(--so-text-body-size), 1.22cqi, 1.1 * var(--so-text-body-size)); }
-	}
-	@media (forced-colors: active) { .so-form__breaker { forced-color-adjust: none; } .so-form__choices:where(.so-form--frame-board [role='radiogroup']) { border: 1px solid CanvasText; } }
+	@media (forced-colors: active) { .so-form__breaker { forced-color-adjust: none; } :where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__option { border: 1px solid CanvasText; } :where(.so-form--frame-board .so-form__choices[role='radiogroup']) > .so-form__option:where(:has(:checked)) { border: 4px solid Highlight; } }
 
 	/*
 	 * A run of pipe with a valve to each kind of job. The pipe is full up to the valves; opening one turns its handle in

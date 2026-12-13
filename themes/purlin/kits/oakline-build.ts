@@ -40,21 +40,21 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: extensions, loft conversions and renovations in Oakline, Stonebridge, Westmere and Kingsford.', inMenu: false }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Builders in Oakline Valley',
-          heading: 'Building and renovating homes in Oakline Valley',
-          lead: 'Extensions, lofts, kitchens and bathrooms, planned with you and built by the people who quoted them.',
+          eyebrow: '',
+          heading: 'From drawing to front door',
+          lead: 'Extensions, lofts, kitchens and bathrooms in Oakline Valley, planned with you and built by the people who quoted them.',
           primaryLabel: 'Discuss a project',
           primaryLink: page('contact'),
-          secondaryLabel: 'See our projects',
-          secondaryLink: page('projects'),
-          image: sampleImage('oakline-hero'),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('oakline-stages'),
           services: [
             { label: 'Extensions', note: '', link: entryLink('en_obextension') },
             { label: 'Lofts', note: '', link: entryLink('en_obloft') },
             { label: 'Kitchens', note: '', link: entryLink('en_obkitchen') },
             { label: 'Bathrooms', note: '', link: entryLink('en_obbathroom') }
           ]
-        }, { variant: { layout: 'stacked' } }),
+        }, { variant: { layout: 'stacked' }, overrides: { container: { base: { 'var:headlineScale': 92 } }, figure: { base: { aspectRatio: '2.9 / 1' }, phone: { aspectRatio: '1.5 / 1' } }, media: { phone: { objectPosition: '19% 50%' } } } }),
         b.place('media.gallery', {
           eyebrow: 'Example project · Westmere',
           heading: 'A kitchen renovation',
@@ -111,24 +111,12 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Extensions, loft conversions, kitchens, bathrooms and refurbishments built by {siteName}.' }, (b) => [
-        // One house from its drawing to its front door, the stages named under it.
-        b.place('intro.page', {
-          eyebrow: 'What we build and renovate',
-          heading: 'From drawing to front door',
-          lead: 'Five kinds of work, each planned around the house you have.',
-          image: sampleImage('oakline-stages'),
-          choices: [
-            { label: 'Drawn', note: 'Planned around your house', link: NO_LINK },
-            { label: 'Framed', note: 'Footings, walls and roof timbers', link: NO_LINK },
-            { label: 'Closed in', note: 'Roof, windows and weatherproofing', link: NO_LINK },
-            { label: 'Finished', note: 'Inside and out', link: NO_LINK }
-          ]
-        }, { variant: { layout: 'across' }, overrides: { image: { phone: { objectPosition: '20% 50%' } } } }),
         // The same section through the house five times, the part each kind of work changes filled in.
         b.place('features.bento', {
           eyebrow: '',
           heading: 'Five kinds of building work',
-          lead: '',
+          headingLevel: 'h1',
+          lead: 'Each planned around the house you have.',
           featured: { title: 'House extensions', description: 'A kitchen that opens to the garden, a bigger living room or a ground-floor bedroom. We build the shell, the roof and the finish.', image: sampleImage('oakline-plan-extension'), linkLabel: '', link: NO_LINK },
           items: [
             { title: 'Loft conversions', description: 'A roof space turned into a bedroom or office, with new stairs, insulation and a rooflight.', image: sampleImage('oakline-plan-loft'), linkLabel: '', link: NO_LINK },

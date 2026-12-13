@@ -246,29 +246,27 @@
 	}
 	/*
 	 * The wall unit: the list is the indoor unit of an air conditioner, as wide as the page, and each item is printed on
-	 * one of its louvres, the name at the start and the line beside it. Air leaves it at the foot. The unit is always
+	 * its smooth front, the name at the start and the line beside it. Air leaves the slot at its foot. The unit is always
 	 * pale with a dark outlet, from the dark sections' two colours, so it reads on every ground.
 	 */
 	.features__grid:where(.features--layout-unit *, .features--layout-unit :has(> .features__card:only-child)) {
 		--unit-ink: var(--so-color-inverse);
 		--unit-paper: color-mix(in srgb, var(--so-color-on-inverse) 60%, white);
-		--unit-shade: color-mix(in srgb, var(--unit-ink) 12%, var(--unit-paper));
-		--unit-edge: color-mix(in srgb, var(--unit-ink) 30%, var(--unit-paper));
-		--unit-casing: clamp(3.5rem, 8cqi, 7rem);
-		--unit-side: clamp(0.75rem, 2.2cqi, 1.75rem);
+		--unit-edge: color-mix(in srgb, var(--unit-ink) 18%, var(--unit-paper));
+		--unit-side: clamp(1.125rem, 3.4cqi, 2.75rem);
+		--unit-slot: clamp(1rem, 2.2cqi, 1.75rem);
 		position: relative;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: 0.625rem;
-		padding-block: calc(var(--unit-casing) + 0.625rem) calc(var(--unit-side) + 0.875rem);
-		padding-inline: calc(var(--unit-side) + 0.625rem);
+		row-gap: 0;
+		padding-block: var(--so-space-sm) calc(2 * var(--unit-slot) + var(--so-space-sm));
+		padding-inline: var(--unit-side);
 		border-radius: clamp(0.75rem, 1.6cqi, 1.25rem) clamp(0.75rem, 1.6cqi, 1.25rem) clamp(1.25rem, 3.4cqi, 2.75rem) clamp(1.25rem, 3.4cqi, 2.75rem);
-		background: linear-gradient(white, var(--unit-paper) 1.5rem calc(var(--unit-casing) - 1rem), var(--unit-shade) var(--unit-casing) 80%, var(--unit-edge));
-		box-shadow: 0 0 0 1px var(--unit-edge), 0 1.25rem 2rem -0.75rem color-mix(in srgb, var(--unit-ink) 45%, transparent);
+		background: var(--unit-paper);
 		color: var(--unit-ink);
 	}
-	/* The outlet behind the louvres, and over it the seam of the front panel with its lamp. */
-	:where(.features--layout-unit) .features__grid::before { content: ''; position: absolute; inset-block: var(--unit-casing) calc(var(--unit-side) + 0.25rem); inset-inline: var(--unit-side); border-radius: 0.375rem 0.375rem clamp(0.75rem, 2cqi, 1.5rem) clamp(0.75rem, 2cqi, 1.5rem); background: var(--unit-ink); }
-	:where(.features--layout-unit) .features__grid::after { content: ''; position: absolute; inset-block-start: calc(var(--unit-casing) - 1.375rem); inset-inline: 0; height: 0.375rem; background: linear-gradient(var(--so-color-accent) 0 0) no-repeat calc(100% - var(--unit-side)) 0 / 2.25rem 100%, linear-gradient(var(--unit-edge) 0 0) no-repeat 0 50% / calc(100% - 2 * var(--unit-side) - 2.25rem) 1px; }
+	/* The outlet along the foot, and the lamp over its end. */
+	:where(.features--layout-unit) .features__grid::before { content: ''; position: absolute; inset-block-end: var(--unit-slot); inset-inline: var(--unit-side); height: var(--unit-slot); border-radius: calc(var(--unit-slot) / 2); background: var(--unit-ink); }
+	:where(.features--layout-unit) .features__grid::after { content: ''; position: absolute; inset-block-end: calc(1.5 * var(--unit-slot) - 0.1875rem); inset-inline-end: calc(var(--unit-side) + var(--unit-slot) / 2); width: 2.25rem; height: 0.375rem; background: var(--so-color-accent); }
 	.features__card:where(.features--layout-unit *, .features--layout-unit :not(:has(:global(.features__image))), .features--layout-unit :last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) {
 		z-index: 1;
 		display: grid;
@@ -276,14 +274,14 @@
 		align-items: center;
 		justify-items: start;
 		gap: var(--so-space-2xs) var(--so-space-lg);
-		padding-block: var(--so-space-sm) calc(var(--so-space-sm) + 0.25rem);
-		padding-inline: clamp(0.75rem, 2cqi, 1.5rem);
+		padding-block: var(--so-space-sm);
+		padding-inline: 0;
 		border: 0;
-		border-radius: 0.25rem;
-		background: linear-gradient(white, var(--unit-paper) 20% 60%, var(--unit-shade));
-		box-shadow: inset 0 -0.25rem 0 var(--unit-edge);
+		border-block-end: 1px solid var(--unit-edge);
+		border-radius: 0;
+		background: none;
 	}
-	.features__card:where(.features--layout-unit :last-child) { border-end-start-radius: clamp(0.5rem, 1.5cqi, 1.125rem); border-end-end-radius: clamp(0.5rem, 1.5cqi, 1.125rem); }
+	.features__card:where(.features--layout-unit :last-child) { border-block-end: 0; }
 	:where(.features--layout-unit .features__card) > :global(:is(.features__icon, .features__image, picture)) { display: none; }
 	:where(.features--layout-unit .features__card) > :is(.features__title, .features__text) { grid-column: auto; color: inherit; }
 	:where(.features--layout-unit .features__card) > :global(.features__link) { grid-column: auto; margin: 0; padding-block: var(--so-space-2xs); color: inherit; }
@@ -299,7 +297,7 @@
 		/* The heading takes the start and the line beside it the end, so the unit hangs high on the page. */
 		.features__intro:where(.features--layout-unit *) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; column-gap: var(--so-space-xl); max-width: none; }
 		:where(.features--layout-unit .features__intro) > .features__eyebrow { grid-column: 1 / -1; }
-		.features__title:where(.features--layout-unit *) { font-size: calc(1.15 * var(--so-text-h3-size)); }
+		.features__title:where(.features--layout-unit *) { font-size: calc(1.3 * var(--so-text-h3-size)); }
 	}
 	.features__heading:where(.features--layout-unit h1) { font-family: var(--so-text-h1-family); font-size: var(--so-text-h1-size); font-weight: var(--so-text-h1-weight); line-height: var(--so-text-h1-line-height); letter-spacing: var(--so-text-h1-tracking); text-transform: var(--so-text-h1-transform, none); }
 	@media (forced-colors: active) { .features__grid:where(.features--layout-unit *), .features__card:where(.features--layout-unit *) { border: 1px solid CanvasText; } }

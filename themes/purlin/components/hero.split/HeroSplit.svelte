@@ -204,6 +204,8 @@
 		--hero-portrait-scale: 100;
 		--hero-pipe-scale: 100;
 		--hero-band: 36;
+		--hero-cable: 100;
+		--hero-headline: 100;
 		/* From the content's edge to the screen's: the page gutter, and whatever is left over on a wide screen. */
 		--hero-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
 		display: grid;
@@ -378,6 +380,7 @@
 		.hero__figure:where(.hero__figure--sized) { align-self: center; }
 		/* Across the whole sign the headline keeps the lines it has on a laptop, however wide the screen. */
 		.hero__heading:where(.hero--layout-stacked *, .hero--layout-photo-first *) { font-size: min(var(--so-text-display-size), 7.6 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); }
+		.hero__heading:where(.hero--layout-stacked *) { font-size: calc(var(--hero-headline) / 100 * min(var(--so-text-display-size), 7.6 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)))); }
 		/* Under a photograph the headline has the line beside it, so it stays a size that keeps the services in the first screen. */
 		.hero__heading:where(.hero--layout-photo-first *) { font-size: min(var(--so-text-display-size), 6 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); }
 		/* Beside a photograph the headline has part of the width: a look with very large type steps down to the copy's own
@@ -1047,7 +1050,7 @@
 		position: absolute;
 		inset-block: 0 -2px;
 		inset-inline-start: calc(1cqi * (12.1 * var(--hero-zoom) - var(--hero-pan)));
-		width: calc(1cqi * var(--hero-zoom));
+		width: calc(0.01cqi * var(--hero-cable) * var(--hero-zoom));
 		translate: -50% 0;
 		background: linear-gradient(90deg, color-mix(in srgb, var(--cable) 62%, black), var(--cable) 30%, color-mix(in srgb, var(--cable) 80%, white) 55%, color-mix(in srgb, var(--cable) 62%, black));
 	}
@@ -1072,9 +1075,50 @@
 		.hero__content:where(.hero--layout-survey *) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-xl); align-items: end; }
 		:where(.hero--layout-survey .hero__content) > .hero__eyebrow, :where(.hero--layout-survey .hero__content) > .hero__heading { grid-column: 1 / -1; }
 		.hero__services:where(.hero--layout-wall *, .hero--layout-survey *) { grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); }
-		.hero__service:where(.hero--layout-wall *, .hero--layout-survey *) { align-items: start; padding-block: var(--so-space-md); }
+		.hero__service:where(.hero--layout-wall *, .hero--layout-survey *) { align-items: start; min-height: 0; padding-block: var(--so-space-md); }
 		.hero__service-copy:where(.hero--layout-wall *, .hero--layout-survey *) { align-items: start; }
 		.hero__service-copy:where(.hero--layout-wall *, .hero--layout-survey *)::before { margin-block-start: 0.4em; }
+	}
+
+	/*
+	 * On a phone the lift comes closer: the front half of the car, with a numbered dot on each part and the key to them
+	 * under it, at a size a thumb can use. The places are fractions of the picture: --hero-x across it, --hero-y down it.
+	 */
+	@media (max-width: 599.98px) {
+		.hero__container:where(.hero--layout-lift .hero__container:has(> .hero__figure)) { --hero-near: 170cqi; --hero-near-height: 69cqi; }
+		.hero__content:where(.hero--layout-lift :has(~ .hero__figure)) { padding-block-end: var(--so-space-md); }
+		.hero__figure:where(.hero--layout-lift *) { aspect-ratio: auto; height: var(--hero-near-height); margin-block-end: 0; overflow: hidden; direction: ltr; }
+		:where(.hero--layout-lift .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset-block: calc(-0.18 * var(--hero-near) / 1.5) auto; inset-inline: -3cqi auto; width: var(--hero-near); max-width: none; }
+		.hero__services:where(.hero--layout-lift .hero__figure ~ *) { grid-area: 3 / 1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; column-gap: var(--so-space-md); margin-inline: calc(-1 * var(--hero-edge)); padding-inline: var(--hero-edge); padding-block: 0 var(--so-space-md); counter-reset: hero-key; background: var(--hero-ground); }
+		:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service { grid-area: auto; align-self: stretch; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--so-space-xs); min-height: 3rem; padding-block: var(--so-space-2xs); padding-inline: 0; border-block-start: 1px solid color-mix(in srgb, currentColor 34%, transparent); counter-increment: hero-key; position: static; }
+		:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(n))::before, :where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(n))::after {
+			content: counter(hero-key);
+			content: counter(hero-key) / '';
+			position: static;
+			box-sizing: border-box;
+			display: grid;
+			place-items: center;
+			width: 1.75rem;
+			height: 1.75rem;
+			margin: 0;
+			border: 2px solid currentColor;
+			border-radius: 50%;
+			background: none;
+			box-shadow: none;
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-small-size);
+			font-weight: var(--so-text-h3-weight);
+			line-height: 1;
+		}
+		:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(n))::after { position: absolute; inset-block: calc((var(--hero-y) - 0.18) * var(--hero-near) / 1.5 - var(--hero-near-height)) auto; inset-inline: calc(var(--hero-x) * var(--hero-near) - 3cqi) auto; translate: -50% -50%; background: var(--hero-ground); box-shadow: 0 0 0 2px var(--hero-ground); }
+		.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(1)) { --hero-x: 0.15; --hero-y: 0.415; }
+		.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(2)) { --hero-x: 0.194; --hero-y: 0.637; }
+		.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(3)) { --hero-x: 0.139; --hero-y: 0.715; }
+		.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(4)) { --hero-x: 0.39; --hero-y: 0.345; }
+		.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(5)) { --hero-x: 0.204; --hero-y: 0.49; }
+		.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(6)) { --hero-x: 0.05; --hero-y: 0.467; }
+		.hero__service-copy:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(n) *) { margin: 0; padding: 0; background: none; }
+		:where(.hero--layout-lift .hero__figure ~ .hero__services) :global(.hero__service-name) { font-size: calc(1.08 * var(--so-text-body-size)); }
 	}
 
 	@media (forced-colors: active) { .hero__eyebrow::before, .hero__service-copy::before { background: Highlight; } }

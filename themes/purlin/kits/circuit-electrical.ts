@@ -69,23 +69,23 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
     siteDescription: '{siteName}: electrical work for homes and businesses in Fernhill, Ashgrove, Riverside and Marlow.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Electrical work for homes and businesses in Fernhill, Ashgrove, Riverside and Marlow.' }, (b) => [
-        // The open fuse board is the way in: one switch for each common job, and the main switch asks for the quote.
+        // The job at arm's length: the cables come down the page to the socket being fitted.
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Electricians for Fernhill homes and shops',
-          lead: 'Something has stopped working, or you want something wired in. Find it on the board.',
+          lead: 'Something has stopped working, or you want something wired in.',
           primaryLabel: 'Request a quote',
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('circuit-hero'),
+          image: sampleImage('circuit-hands'),
           services: [
             { label: 'Fault finding', note: 'Trips, flickers, dead sockets', link: pageLink('contact') },
             { label: 'Consumer units', note: 'Replaced, tested, labelled', link: entryLink('en_ceunit') },
             { label: 'Garden lighting', note: 'Paths, walls and patios', link: entryLink('en_cegarden') },
             { label: 'Shops and offices', note: 'Power, data and lighting', link: pageLink('commercial') }
           ]
-        }, { variant: { layout: 'breakers' }, overrides: { media: { base: { objectPosition: '50% 38%' } } } }),
+        }, { variant: { layout: 'wall' }, overrides: { container: { base: { 'var:bandHeight': 40, 'var:cableScale': 215 } } } }),
         b.place('blog.posts', { eyebrow: '', heading: 'Switched on lately', lead: '', collection: PROJECTS, count: 3, showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the project' }),
         // The chart inside the lid: each kind of circuit, what it feeds and when to ask about it.
         b.place('data.table', {
@@ -224,7 +224,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           intro: {
             eyebrow: '',
             heading: 'Which switch is it?',
-            lead: 'Put one up, then say what you want done or what has stopped working. We come and look, then price the circuits, the fittings and the testing in writing.'
+            lead: 'Press one, then say what you want done or what has stopped working. We come and look, then price the circuits, the fittings and the testing in writing.'
           },
           call: {
             heading: 'Rather call?',

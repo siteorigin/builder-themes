@@ -519,6 +519,26 @@
 					"max": 44,
 					"step": 1,
 					"default": 36
+				},
+				"cableScale": {
+					"css": "--hero-cable",
+					"kind": "number",
+					"label": "Cable width",
+					"description": "How thick the two cables are drawn, in percent, so they match the ones in the photo. Only the cables layout has them.",
+					"min": 80,
+					"max": 260,
+					"step": 5,
+					"default": 100
+				},
+				"headlineScale": {
+					"css": "--hero-headline",
+					"kind": "number",
+					"label": "Headline size",
+					"description": "How large the headline is set over the photo, in percent, so a short one fits on one line. Only the layout with the photo under the copy has it, from the width of a laptop.",
+					"min": 60,
+					"max": 110,
+					"step": 2,
+					"default": 100
 				}
 			}
 		},
