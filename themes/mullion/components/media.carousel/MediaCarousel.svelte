@@ -230,13 +230,22 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		color: inherit;
 	}
+	/* The arrow is a box of its own, so the hover underline stays on the words. It counts no width, so it
+	   keeps to the last word's line, and draws in the room the caption keeps at its end. */
+	:where(:global(a.carousel__card)) .carousel__caption:where(:not(.so-visually-hidden)) {
+		padding-inline-end: 1.25em;
+	}
 	:where(:global(a.carousel__card)) .carousel__caption:where(:not(.so-visually-hidden))::after {
-		content: ' →';
-		content: ' →' / '';
+		content: '→';
+		content: '→' / '';
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: 0.25em;
 	}
 	:where(:global(a.carousel__card)) .carousel__caption:where(:not(.so-visually-hidden):dir(rtl))::after {
-		content: ' ←';
-		content: ' ←' / '';
+		content: '←';
+		content: '←' / '';
 	}
 	:where(.carousel__slide) :global(a.carousel__card) {
 		min-height: 44px;

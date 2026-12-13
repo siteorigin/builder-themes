@@ -325,16 +325,26 @@
 		text-underline-offset: 0.18em;
 	}
 	/* The title closes on an arrow at rest, as a person's name and a service do, so it reads as the way in before any
-	   hover; joined to the last word, it never wraps alone. */
+	   hover. The arrow is a box of its own, so the hover underline stays on the words; it counts no width, so it keeps to
+	   the last word's line and never wraps alone, and draws in the room the title keeps at its end. */
+	:where(.posts__body) :global(.posts__title) {
+		padding-inline-end: 1em;
+	}
 	:where(.posts__body) :global(.posts__title::after) {
-		content: '\00a0\2192' / '';
+		content: '\2192' / '';
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: 0.25em;
 		color: var(--posts-mark);
 		font-family: var(--so-font-body);
 		font-size: 0.8em;
-		text-decoration: none;
 	}
 	:where(.posts__body:dir(rtl)) :global(.posts__title::after) {
-		content: '\00a0\2190' / '';
+		content: '\2190' / '';
+	}
+	:where(.posts__body:has(.posts__more)) :global(.posts__title) {
+		padding-inline-end: 0;
 	}
 	:where(.posts__body:has(.posts__more)) :global(.posts__title::after) {
 		content: none;

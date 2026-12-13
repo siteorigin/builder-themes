@@ -260,23 +260,28 @@
 		font-variant-numeric: tabular-nums;
 	}
 	:where(.profile__value) :global(.profile__link) {
-		display: flex;
+		display: block;
 		width: fit-content;
 		max-width: 100%;
 		min-width: min(44px, 100%);
 		min-height: 44px;
 		padding-block: max(0px, (44px - 1lh) / 2);
+		padding-inline-end: calc(var(--so-space-xs) + 1em);
 		margin-block: min(0px, (1lh - 44px) / 2);
-		align-items: baseline;
-		gap: var(--so-space-xs);
 		color: inherit;
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 	}
+	/* The arrow is a box of its own, so the underline stays on the words. It counts no width, so it
+	   keeps to the last word's line, and draws in the room the link keeps at its end. */
 	:where(.profile__value) :global(.profile__link)::after {
 		content: '→';
 		content: '→' / '';
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: var(--so-space-xs);
 	}
 	:where(.profile__value:dir(rtl)) :global(.profile__link)::after {
 		content: '←';

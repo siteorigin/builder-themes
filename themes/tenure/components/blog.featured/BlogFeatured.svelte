@@ -259,14 +259,23 @@
 		position: absolute;
 		inset: 0;
 	}
+	/* The arrow is a box of its own, so the hover underline stays on the words. It counts no width, so it keeps to the
+	   last word's line, and draws in the room the title keeps at its end. */
+	:where(.featured-post__body) :global(.featured-post__title) {
+		padding-inline-end: 1em;
+	}
 	:where(.featured-post__body) :global(.featured-post__title::after) {
-		content: '\00a0\2192' / '';
+		content: '\2192' / '';
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: 0.25em;
 		color: var(--featured-mark);
 		font-family: var(--so-text-small-family);
 		font-size: 0.75em;
 	}
 	:where(.featured-post__body:dir(rtl)) :global(.featured-post__title::after) {
-		content: '\00a0\2190' / '';
+		content: '\2190' / '';
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		:where(.featured-post__body) :global(.featured-post__title) {

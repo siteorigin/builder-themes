@@ -162,11 +162,18 @@
 	.download__size {
 		grid-area: size;
 	}
-	/* A document to download: an arrow after its size (or its format) at the end edge. */
+	/* A document to download: an arrow after its title, a box of its own so the hover underline stays on the words. It
+	   counts no width, so it keeps to the last word's line, and draws in the room the title keeps at its end. */
+	:where(:global(a.download__row)) .download__title {
+		padding-inline-end: calc(var(--so-space-xs) + var(--so-text-body-size));
+	}
 	:where(:global(a.download__row)) .download__title::after {
 		content: '\2193';
 		content: '\2193' / '';
-		margin-inline-start: var(--so-space-xs);
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: var(--so-space-xs);
 		color: var(--download-mark);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);

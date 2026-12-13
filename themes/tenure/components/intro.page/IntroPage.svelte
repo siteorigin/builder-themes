@@ -404,10 +404,7 @@
 		min-height: 2.75rem;
 		margin-block: calc(-1 * var(--intro-inset));
 		padding-block: var(--intro-inset);
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: var(--so-space-md);
+		display: block;
 		color: inherit;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -423,10 +420,14 @@
 		position: absolute;
 		inset: 0;
 	}
+	/* Floated to the row's end, out of the words' flow, so no underline reaches it; its line as tall as the title's,
+	   so it sits on the first line's baseline. */
 	:where(.intro__route) :global(a.intro__route-link::after) {
 		content: '\2192';
 		content: '\2192' / '';
-		flex: none;
+		float: inline-end;
+		margin-inline-start: var(--so-space-md);
+		line-height: 1lh;
 		color: var(--intro-mark);
 		font-family: var(--so-font-body);
 		font-size: 0.8em;

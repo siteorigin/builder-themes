@@ -161,13 +161,22 @@
 		position: absolute;
 		inset: 0;
 	}
+	/* The arrow is a box of its own, so the hover underline stays on the words. It counts no width, so it
+	   keeps to the last word's line, and draws in the room the name keeps at its end. */
+	:where(.work--layout-row) :global(.work__name:where(a)) {
+		padding-inline-end: 1.25em;
+	}
 	:where(.work--layout-row) :global(.work__name:where(a))::after {
-		content: ' →';
-		content: ' →' / '';
+		content: '→';
+		content: '→' / '';
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: 0.25em;
 	}
 	:where(.work--layout-row) :global(.work__name:where(a:dir(rtl)))::after {
-		content: ' ←';
-		content: ' ←' / '';
+		content: '←';
+		content: '←' / '';
 	}
 	:where(.work) :global(.work__name:where(a:focus-visible)) {
 		outline: 2px solid var(--so-color-focus);

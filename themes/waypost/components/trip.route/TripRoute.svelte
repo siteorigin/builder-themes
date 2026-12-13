@@ -432,16 +432,24 @@
 		text-wrap: pretty;
 	}
 	:where(.route__intro) :global(.route__jump) {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--so-space-xs);
+		display: inline-block;
+		align-content: center;
 		min-block-size: 44px;
+		padding-inline-end: calc(var(--so-space-xs) + 1em);
 		color: inherit;
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-button-weight);
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
 		outline-color: currentColor;
+	}
+	/* The arrow is a box of its own, so the underline stays on the words. It counts no width, so it keeps to the last
+	   word's line, and draws in the room the link keeps at its end. */
+	:where(.route__intro) :global(.route__jump > span) {
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: var(--so-space-xs);
 	}
 	@media (hover: hover) {
 		:where(.route__intro) :global(.route__jump:where(:hover)) {

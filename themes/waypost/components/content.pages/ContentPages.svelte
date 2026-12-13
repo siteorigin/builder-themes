@@ -300,10 +300,7 @@
 		color: var(--pages-accent);
 	}
 	:where(.page-list__card) :global(.page-list__title) {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: var(--so-space-xs);
+		display: block;
 		min-height: 44px;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -319,10 +316,14 @@
 		inset: 0;
 		z-index: 1;
 	}
+	/* Floated to the row's end, out of the words' flow, so the hover underline stays on the words; its line as tall as
+	   the title's, so it sits on the first line's baseline. */
 	:where(.page-list__card) :global(.page-list__title)::after {
 		content: '→';
 		content: '→' / '';
-		flex: none;
+		float: inline-end;
+		margin-inline-start: var(--so-space-xs);
+		line-height: 1lh;
 		font-family: var(--so-text-body-family);
 		font-size: 0.8em;
 		color: var(--pages-accent);

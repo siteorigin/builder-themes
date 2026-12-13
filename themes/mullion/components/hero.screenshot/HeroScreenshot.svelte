@@ -251,19 +251,24 @@
 	:where(.hero--tone-inverse .hero__caption) :global(.hero__work) {
 		color: var(--so-color-on-inverse);
 	}
-	/* The arrow stays with the work's name even if the name wraps. */
+	/* The arrow stays with the work's name even if the name wraps: a box of its own after the last word,
+	   so the hover underline stays on the words. It counts no width, and draws in the room the link keeps
+	   at its end. */
 	:where(.hero__caption) :global(.hero__work:where(a)) {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--so-space-xs);
+		display: inline-block;
+		align-content: center;
 		min-width: min(100%, 44px);
 		min-height: 44px;
 		max-width: 100%;
+		padding-inline-end: calc(var(--so-space-xs) + 1em);
 	}
 	:where(.hero__caption) :global(.hero__work:where(a))::after {
 		content: '→';
 		content: '→' / '';
-		flex: none;
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: var(--so-space-xs);
 	}
 	:where(.hero__caption) :global(.hero__work:where(a:dir(rtl)))::after {
 		content: '←';

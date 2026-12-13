@@ -434,7 +434,10 @@
 	}
 	/* A linked place carries an arrow at rest, in its own ink, so it reads as a way on without a resting underline. */
 	:where(.areas__name) :global(.areas__name-link) { color: inherit; text-decoration: none; text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
-	.areas__go::after { content: '→'; content: '→' / ''; margin-inline-start: var(--so-space-xs); font-weight: var(--so-text-h3-weight); }
+	/* The arrow is a box of its own, so the hover underline stays on the words. It counts no width, so it keeps to the last
+	   word's line however the name balances, and draws in the room the link keeps at its end. */
+	:where(.areas__name) :global(.areas__name-link:where(:has(.areas__go))) { padding-inline-end: calc(var(--so-space-xs) + 1em); }
+	.areas__go::after { content: '→'; content: '→' / ''; display: inline-block; contain: inline-size; white-space: nowrap; text-indent: var(--so-space-xs); font-weight: var(--so-text-h3-weight); }
 	.areas__go:where(:dir(rtl))::after { content: '←'; content: '←' / ''; }
 	:where(.areas__name) :global(.areas__name-link)::after { content: ''; position: absolute; inset: 0; }
 	@media (hover: hover) {

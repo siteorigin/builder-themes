@@ -681,12 +681,21 @@
 			position: static;
 		}
 	}
-	/* A cell that opens a page says so at rest, at the end of its title. */
+	/* A cell that opens a page says so at rest, at the end of its title. The arrow is a box of its
+	   own, so no underline reaches it. It counts no width, so it keeps to the last word's line, and
+	   draws in the room the title keeps at its end. */
+	:where(.features__card--linked) :global(.features__link--title:where(:has(.features__go))) {
+		padding-inline-end: calc(0.3em + 1em);
+	}
 	.features__go::after {
-		content: '\00a0→';
+		content: '→';
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: 0.3em;
 		font-weight: var(--so-text-body-weight);
 	}
 	.features__go:where(:dir(rtl))::after {
-		content: '\00a0←';
+		content: '←';
 	}
 </style>

@@ -201,14 +201,22 @@
 		list-style: none;
 	}
 	:where(.menu__index) :global(.menu__jump) {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--so-space-xs);
+		display: inline-block;
+		align-content: center;
 		min-block-size: 44px;
+		padding-inline-end: calc(var(--so-space-xs) + 1em);
 		color: var(--menu-accent);
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
 		font-weight: var(--so-text-button-weight);
+	}
+	/* The arrow is a box of its own, so the hover underline stays on the words. It counts no width, so it keeps to the
+	   last word's line, and draws in the room the link keeps at its end. */
+	:where(.menu__index) :global(.menu__jump > span) {
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: var(--so-space-xs);
 	}
 	@media (hover: hover) {
 		:where(.menu__index) :global(.menu__jump:where(:hover)) {

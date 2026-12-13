@@ -427,18 +427,16 @@
 	}
 	/* A route's cell is its link: the link's box is stretched over it, its arrow after the words, its ring drawn inside. */
 	:where(.hero__fact--route) :global(.hero__fact-link) {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
+		display: block;
 		/* The actual link also reaches 44px, even when an owner reduces the cell padding. */
 		padding-block: max(0px, (44px - 1lh) / 2);
 		margin-block: min(0px, (1lh - 44px) / 2);
 		min-width: min(44px, 100%);
 		min-height: 44px;
 	}
+	/* Floated to the cell's end, out of the words' flow, so the hover underline stays on the words. */
 	:where(.hero__fact--route) :global(.hero__fact-link)::before {
-		order: 1;
-		flex: none;
+		float: inline-end;
 	}
 	:where(.hero__fact--route) :global(.hero__fact-link)::after {
 		content: '';

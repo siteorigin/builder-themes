@@ -189,11 +189,9 @@
 	}
 	:where(.page-list__frame) :global(.page-list__image) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 	:where(.page-list__card) :global(a.page-list__title) {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
+		display: block;
+		align-content: center;
 		padding-block: var(--so-space-2xs);
-		gap: var(--so-space-sm);
 		min-height: 44px;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -208,10 +206,12 @@
 	}
 	/* The title's link covers the whole row. */
 	:where(.page-list__card) :global(a.page-list__title)::before { content: ''; position: absolute; inset: 0; z-index: 1; }
+	/* Floated to the row's end, out of the words' flow, so the hover underline stays on the words. */
 	:where(.page-list__card) :global(a.page-list__title)::after {
 		content: '\2192';
 		content: '\2192' / '';
-		flex: none;
+		float: inline-end;
+		margin-inline-start: var(--so-space-sm);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(:dir(rtl) .page-list__card) :global(a.page-list__title)::after { transform: scaleX(-1); }

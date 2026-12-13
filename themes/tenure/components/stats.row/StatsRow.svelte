@@ -327,8 +327,7 @@
 		letter-spacing: var(--so-text-small-tracking);
 	}
 
-	/* A linked figure has one link, the line naming where it leads, and its target covers the whole figure. The arrow
-	   is joined to the last word, so it never wraps onto a line alone. */
+	/* A linked figure has one link, the line naming where it leads, and its target covers the whole figure. */
 	:where(.stats__figure) :global(.stats__link) {
 		--stats-inset: max(0px, (2.75rem - 1lh) / 2);
 		display: inline-block;
@@ -346,12 +345,21 @@
 		position: absolute;
 		inset: 0;
 	}
+	/* The arrow is a box of its own, so the hover underline stays on the words. It counts no width, so it keeps to the
+	   last word's line, and draws in the room the link keeps at its end. */
+	:where(.stats__figure) :global(.stats__link) {
+		padding-inline-end: 1.25em;
+	}
 	:where(.stats__figure) :global(.stats__link::after) {
-		content: '\00a0\2192' / '';
+		content: '\2192' / '';
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: 0.25em;
 		color: var(--stats-action);
 	}
 	:where(.stats__figure:dir(rtl)) :global(.stats__link::after) {
-		content: '\00a0\2190' / '';
+		content: '\2190' / '';
 	}
 	/* Focus rings the whole figure, the target it stands for, rather than the few words of its link. The focus is the
 	   runtime link's, which carries no scoping class, so :has() looks for it unscoped. */

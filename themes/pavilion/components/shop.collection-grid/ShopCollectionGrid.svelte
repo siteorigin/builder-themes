@@ -234,7 +234,9 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
+	/* A box of its own inside the title's flex item, so the hover underline stays on the words. */
 	.collection-grid__arrow::before {
+		display: inline-block;
 		content: '→';
 	}
 	.collection-grid__arrow:where(:dir(rtl))::before {

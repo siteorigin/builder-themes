@@ -258,6 +258,7 @@
 		width: fit-content;
 		max-width: 100%;
 		min-width: min(44px, 100%);
+		padding-inline-end: calc(var(--so-space-xs) + 1em);
 		padding-block: max(0px, (44px - 1lh) / 2);
 		margin-block: min(0px, (1lh - 44px) / 2);
 		color: inherit;
@@ -275,9 +276,15 @@
 		outline: 2px solid currentColor;
 		outline-offset: -2px;
 	}
+	/* The arrow is a box of its own, so no underline reaches it. It counts
+	   no width, so it keeps to the last word's line, and draws in the room
+	   the link keeps at its end. */
 	.feature__go::after {
 		content: '→';
-		margin-inline-start: var(--so-space-xs);
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: var(--so-space-xs);
 	}
 	.feature__go:where(:dir(rtl))::after,
 	:global(:where(html[dir="rtl"])) .feature__go::after {
