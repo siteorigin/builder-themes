@@ -1,20 +1,21 @@
 <script>
 	/**
-	 * Broadsheet's article: running text on the reading measure, container.reading taken whole (REVIEW.md D4). The
-	 * kicker and headline stand centred over the article's column; in the other layout they take a wide column of their
-	 * own beside it from desktop (REVIEW.md D37). Under a headline the first paragraph
-	 * opens with a drop cap; text without one continues an article and opens plainly, unless its first letter is set. A quote block in the text
-	 * is an extract that stays in the article's column: the body's type, stepped in space.lg from its start edge, with a
-	 * body line of room above and below; nothing moves into the margin (D15).
+	 * The article keeps its reading measure. A heading can sit beside it or above it (D37).
+	 * Dates are the writer’s words, which lets a place, season or edition stand in for a day.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
 		eyebrow = 'Editor’s letter',
 		heading = 'On the work of repair',
 		headingLevel = 'h2',
+		byline = '',
+		bylineLink = null,
+		dateline = '',
 		body = [],
+		signature = '',
 		variant_tone = 'default',
 		variant_layout = 'stacked',
 		variant_initial = 'default',
@@ -25,22 +26,56 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const opening = $derived(has(eyebrow) || has(heading) || has(byline) || has(dateline));
+	const copy = $derived(has(body) || has(signature));
+
+	// An initial belongs to the opening paragraph. Leave joined scripts, words set as
+	// links and single-word salutations intact, even in a mixed-language edition.
+	const initial = $derived.by(() => {
+		if (variant_initial === 'plain' || (variant_initial === 'default' && !opening)) return false;
+		const start = body?.[0];
+		if (start?.type !== 'p' || !start.spans?.length) return false;
+		const first = start.spans.find((span) => has(span.text));
+		if (!first || first.link) return false;
+		const paragraph = start.spans.map((span) => span.text).join('').trim();
+		if (paragraph.length < 16 || !/\s/u.test(paragraph)) return false;
+		return /^[\p{P}\s]*[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}]/u.test(paragraph);
+	});
 </script>
 
 <section
-	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, `text--initial-${variant_initial}`, (has(eyebrow) || has(heading)) && 'text--opening', (variant_initial === 'large' || (variant_initial === 'default' && (has(eyebrow) || has(heading)))) && 'text--initial', so_o?.root, className]}
+	class={[
+		'text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, `text--initial-${variant_initial}`,
+		opening && copy && 'text--paired', initial && 'text--initial', so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['text__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading)}
-			<div class="text__head">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-			</div>
-		{/if}
-		{#if has(body)}<div class="text__column"><SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} /></div>{/if}
+	<div class={['text__measure', so_o?.measure]}>
+		<div class={['text__inner', so_o?.container]}>
+			{#if has(eyebrow) || has(heading) || has(byline) || has(dateline)}
+				<div class="text__head">
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(byline) || has(dateline)}
+						<p class="text__meta">
+							{#if has(byline)}
+								<SoLink data-so-text={so_text?.('byline')} link={bylineLink} appearance="link" class={['text__byline', so_o?.byline]}>{byline}</SoLink>
+							{/if}
+							{#if has(dateline)}<span data-so-text={so_text?.('dateline')} class={['text__date', so_o?.dateline]}>{dateline}</span>{/if}
+						</p>
+					{/if}
+				</div>
+			{/if}
+			{#if has(body) || has(signature)}
+				<div class="text__column">
+					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />{/if}
+					{#if has(signature)}<p data-so-text={so_text?.('signature')} class={['text__signature', so_o?.signature]}>{signature}</p>{/if}
+				</div>
+			{/if}
+		</div>
 	</div>
 </section>
 
@@ -51,6 +86,7 @@
 	 */
 	.text {
 		align-content: center;
+		overflow-wrap: anywhere;
 		--text-measure: var(--so-container-reading);
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
@@ -67,18 +103,25 @@
 
 	/* The heading and the text. The heading's width is how many of twelve parts it takes beside the text, from desktop
 	   up: at its default the text has the article's measure whole, and each step gives a twelfth to one or the other. */
+	.text__measure {
+		container: article / inline-size;
+		width: 100%;
+		margin-inline: auto;
+	}
 	.text__inner {
 		--text-split: 4;
 	}
 
 	/* The opening to the text is the item tier, space.2xl, at every width. */
 	.text__head {
-		max-width: var(--so-container-reading);
+		max-width: var(--text-measure);
+		min-inline-size: 0;
+	}
+	.text__head:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-2xl);
 	}
-	/* The dateline `space.lg` over the headline, so it reads at a glance and is not stuck to it (REVIEW.md D19). */
+	/* The kicker stands space.lg above the headline (D19). */
 	.text__eyebrow {
-		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -90,11 +133,12 @@
 	:where(.text--tone-inverse) .text__eyebrow {
 		color: var(--so-color-accent);
 	}
-	/* A label with no headline under it is the piece's byline (an article's author, the lead essay's "By …"): it takes
-	   its headline's ink, the ground's primary ink, which it inherits, so the name reads with the headline above it
-	   rather than as a kicker (REVIEW.md D7). */
+	/* A lone label belongs to the headline above and takes its ink (D7). */
 	.text__eyebrow:where(:only-child) {
 		color: inherit;
+	}
+	.text__eyebrow:where(:has(+ .text__heading)) {
+		margin-block-end: var(--so-space-lg);
 	}
 	.text__heading {
 		font-family: var(--so-text-h2-family);
@@ -115,8 +159,61 @@
 		text-transform: var(--so-text-h1-transform, none);
 	}
 
+	/* As on the front page, the writer in the headline ink, the date quieter (D7). */
+	.text__meta {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs) var(--so-space-md);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.text__meta:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.text__meta) :global(.text__byline) {
+		min-inline-size: 0;
+		color: inherit;
+	}
+	:where(.text__meta) :global(a.text__byline) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		min-inline-size: min(44px, 100%);
+	}
+	.text__date {
+		min-inline-size: 0;
+		color: var(--so-color-muted);
+	}
+	:where(.text--tone-inverse) .text__date {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	.text__column {
+		min-inline-size: 0;
+	}
+	.text__signature {
+		max-inline-size: var(--text-measure);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		font-style: italic;
+		text-wrap: pretty;
+	}
+	.text__signature:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-lg);
+	}
+
 	/* The running text: the reading face at text size, on the measure. */
 	:where(.text) :global(.text__body) {
+		container: prose / inline-size;
 		max-width: var(--text-measure);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -139,7 +236,7 @@
 		margin-block-start: 0.04em;
 		margin-inline-end: 0.08em;
 		font-family: var(--so-text-display-family);
-		font-size: 5.6em;
+		font-size: var(--text-drop, 5.6em);
 		line-height: 0.74;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -152,31 +249,37 @@
 			margin-inline-end: var(--so-space-2xs);
 			font-size: inherit;
 			line-height: inherit;
-			initial-letter: 3;
+			initial-letter: var(--text-depth, 3);
 		}
 	}
-	/* On a phone's narrow column the letter sinks two lines, so it never takes a third of the measure. */
-	@media (max-width: 599.98px) {
+	/* In a narrow reading column two lines are enough. Judge that column
+	   itself, including the author’s width and the reader’s type size. */
+	:where(.text--initial-small.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
+		--text-depth: 2;
+		--text-drop: 3.3em;
+	}
+	@container prose (width < 25em) {
 		:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
-			font-size: 3.3em;
-		}
-		@supports (initial-letter: 2) {
-			:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
-				font-size: inherit;
-				initial-letter: 2;
-			}
+			--text-depth: 2;
+			--text-drop: 3.3em;
 		}
 	}
-	/* Japanese, Chinese and Korean have no first letter to drop. */
-	:where(.text--initial) :global(.text__body:where(:lang(ja), :lang(zh), :lang(ko)) > p:where(:first-child)::first-letter) {
-		float: none;
-		margin: 0;
-		font: inherit;
-		initial-letter: normal;
-	}
-
-	:where(.text--initial-large) :global(.text__body > p:where(:first-child)::first-letter) {
+	:where(.text--initial-large.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
 		color: var(--so-color-brand);
+	}
+	:where(.text--tone-inverse.text--initial-large.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
+		color: var(--so-color-accent);
+	}
+	@container prose (width < 12em) {
+		:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
+			float: none;
+			margin: 0;
+			font: inherit;
+			letter-spacing: inherit;
+			text-transform: inherit;
+			color: inherit;
+			initial-letter: normal;
+		}
 	}
 
 	/* An extract: in the column, the body's own type, stepped in space.lg from the start edge with no rule or italic of
@@ -188,54 +291,61 @@
 		font-style: normal;
 	}
 
-	/* From tablet the article's column stands on the masthead's axis, its opening centred over it and its lines
-	 * start-aligned. */
+	/* A byline on its own takes the text’s start edge. */
 	@media (min-width: 768px) {
-		.text__head {
-			margin-inline: auto;
-			text-align: center;
-		}
-		.text__heading {
-			margin-inline: auto;
-		}
-		/* A byline alone belongs to the text under it, so it takes the text's start edge. */
-		.text__head:where(:not(:has(> .text__heading))) {
-			text-align: start;
-		}
+		.text__head,
+		.text__signature,
 		:where(.text) :global(.text__body) {
 			margin-inline: auto;
 		}
+		.text__head:where(:has(> .text__heading):not(.text--layout-aligned *)) {
+			text-align: center;
+		}
+		.text__meta:where(.text__head:has(> .text__heading) > *):where(:not(.text--layout-aligned *)) {
+			justify-content: center;
+		}
+		.text__heading:where(:not(.text--layout-aligned *)) {
+			margin-inline: auto;
+		}
 	}
-	/* Heading beside text, from desktop: the opening takes all the room beside the article's column, at least 20rem,
-	 * on its own start edge, so a headline keeps its lines. Text with no opening stays on the axis. */
-	@media (min-width: 1024px) {
-		.text__inner:where(.text--layout-default.text--opening > *) {
+	/* The desktop side heading needs 20rem even at its narrowest. Stack when
+	   the reading column would be squeezed by a narrow placement or large type. */
+	@container article (min-width: 58rem) {
+		.text__inner:where(.text--layout-default.text--paired > * > *) {
 			display: grid;
 			grid-template-columns: minmax(20rem, 1fr) minmax(0, calc(var(--text-measure) + (4 - var(--text-split)) * 100% / 12));
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
 		/* The column rule between the headline and its text, a seventh of the gutter nearer the headline (REVIEW.md D44). */
-		.text__column:where(.text--layout-default.text--opening *) {
+		.text__column:where(.text--layout-default.text--paired *) {
 			position: relative;
 		}
 		/* Beside its heading the text fills the column the heading's width leaves it. */
-		:where(.text--layout-default.text--opening) :global(.text__body) {
+		:where(.text--layout-default.text--paired) :global(.text__body) {
 			max-width: none;
+			margin-inline: 0;
 		}
-		.text__column:where(.text--layout-default.text--opening *)::before {
+		:where(.text--layout-default.text--paired) .text__signature {
+			max-inline-size: none;
+			margin-inline: 0;
+		}
+		:where(.text--layout-default.text--paired) .text__meta {
+			justify-content: start;
+		}
+		.text__column:where(.text--layout-default.text--paired *)::before {
 			content: '';
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: calc(var(--so-space-2xl) / -2 - var(--so-space-2xl) / 7);
 			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
-		:where(.text--layout-default) .text__head {
+		:where(.text--layout-default.text--paired) .text__head {
 			max-width: none;
 			margin: 0;
 			text-align: start;
 		}
-		:where(.text--layout-default) .text__heading {
+		:where(.text--layout-default.text--paired) .text__heading {
 			margin-inline: 0;
 		}
 	}

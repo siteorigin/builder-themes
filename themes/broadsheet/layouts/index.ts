@@ -307,6 +307,8 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
     // The essay opens on its words, so the page stands up before its pictures are in.
     b.place('content.text', {
       ...title,
+      byline: 'Words and photographs by Kit Vale',
+      dateline: 'The night shift, east span',
       body: [
         'The bridge closes at midnight, and the crew is on it ten minutes later. They work under two lamps on a trailer, in gloves thin enough to hold a rivet, and they talk less as the night goes on.',
         'The deck comes up in sections, each the size of a dining table. Under it the old beams are sound in most places and not in four of them, and those four are what the eleven nights are for.',

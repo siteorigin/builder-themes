@@ -41,5 +41,271 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"quote": "",
+			"source": "",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"stray-credit": {
+		"props": {
+			"quote": "",
+			"source": "Ruth Ainsley, What the river keeps",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"linked": {
+		"props": {
+			"quote": "The bank does not care who paid for it. It only knows whether somebody came back after the last flood.",
+			"source": "Ruth Ainsley, What the river keeps",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"pasted": {
+		"props": {
+			"quote": "“A single ticket to the end of the line, please.”",
+			"source": "Mari Lane, The last bus",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/last-bus"
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inner-quote": {
+		"props": {
+			"quote": "‘You’re late,’ she said, and poured me a cup of tea.",
+			"source": "Mira Kent, A letter home",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"marks": "always"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"unmarked": {
+		"props": {
+			"quote": "The bank does not care who paid for it. It only knows whether somebody came back after the last flood.",
+			"source": "Ruth Ainsley, What the river keeps",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"marks": "none"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"source-alone": {
+		"props": {
+			"quote": "Soon.",
+			"source": "R.",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/writer"
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"quote": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"source": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-credit": {
+		"props": {
+			"quote": "The bank does not care who paid for it. It only knows whether somebody came back after the last flood.",
+			"source": "Notes on the east bank by Ruth Ainsley, from a talk given at the city library on the first Sunday after the water fell, printed by permission of the author",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"narrow": {
+		"props": {
+			"quote": "The bank does not care who paid for it. It only knows whether somebody came back after the last flood.",
+			"source": "Ruth Ainsley, What the river keeps",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			}
+		}
+	},
+	"display-type": {
+		"props": {
+			"quote": "The sun came up.",
+			"source": "N.K.",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"quote": {
+				"base": {
+					"textStyle": {
+						"token": "text.h1"
+					}
+				}
+			}
+		}
+	},
+	"arabic": {
+		"props": {
+			"quote": "تصل العبارة قبل غروب الشمس بساعة حين تكون الأضواء قد بدأت تظهر على الضفة الأخرى.",
+			"source": "سارة علي، من دفتر المدينة",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"hebrew": {
+		"props": {
+			"quote": "מן הגשר אפשר לראות את כל העיר.",
+			"source": "מכתב מהגשר",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"lang": "he"
+	},
+	"french": {
+		"props": {
+			"quote": "« Le dernier train vient de partir. »",
+			"source": "Claire, Courrier de la nuit",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"lang": "fr"
+	},
+	"german": {
+		"props": {
+			"quote": "„Die letzte Fähre ist schon weg.“",
+			"source": "Hanna, Am Fluss",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "de"
+	},
+	"chinese": {
+		"props": {
+			"quote": "从老桥上看，河水刚好漫过了树根。",
+			"source": "深夜的最后一班车",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"lang": "zh"
+	},
+	"quoted-japanese": {
+		"props": {
+			"quote": "「川の水が引いたら、またここに来ます。」",
+			"source": "川のほとりで",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"marks": "auto"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ja"
+	},
+	"apostrophe": {
+		"props": {
+			"quote": "’Twas the night before we set out.",
+			"source": "A night on the river"
+		}
 	}
 }

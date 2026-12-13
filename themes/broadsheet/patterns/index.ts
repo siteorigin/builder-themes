@@ -22,8 +22,10 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
     b.place('hero.split'),
     // The opening of the same piece: the byline over the text, a drop cap on the first paragraph.
     b.place('content.text', {
-      eyebrow: 'By Ruth Ainsley',
+      eyebrow: '',
       heading: '',
+      byline: 'By Ruth Ainsley',
+      dateline: 'October, North Bank',
       body: [
         'The river is lowest in October, and that is when the volunteers come down to the bank with their boots and a trailer of cut willow. They work from the water side, standing in the shallows, driving stakes in a line a foot apart and weaving the green rods between them.',
         'The willow is cut the same week it goes in. Left more than a few days, it will not take root.',
@@ -34,15 +36,24 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
 
   // The article.
   pattern({ id: 'article-with-pull-quote', name: 'Article with a pull quote', description: 'The text with a drop cap, a line from it lifted out in italic in the same column, then the text continuing.', category: 'content', tags: ['article', 'essay', 'pull quote', 'long read', 'text'] }, (b) => [
-    b.place('content.text', { eyebrow: '' }),
-    b.place('content.pullquote'),
-    // Text without a kicker or headline continues the article and opens plainly.
+    b.place('content.text', {
+      eyebrow: '',
+      heading: 'What the river keeps',
+      byline: 'By Ruth Ainsley',
+      dateline: 'Winter 2026',
+      body: [
+        'The river is lowest in October. Below the old pumping station, Alan and the others are driving stakes into the mud a foot apart, and weaving the green rods between them like the side of a basket.',
+        'The council pays for the willow and the insurance. The tools, the lifts from the station and the mornings are all given. I asked Alan what would happen to the bank if the council stopped paying.'
+      ]
+    }),
+    b.place('content.pullquote', { source: 'Alan, a retired surveyor' }),
+    // The next paragraph continues the same article, so it starts without another initial.
     b.place('content.text', {
       eyebrow: '',
       heading: '',
       body: [
-        'Nobody keeps a record of who turned up. The work happens on weekday mornings, in the weeks when the river is low enough to stand in, and the people who do it are mostly gone by the time anyone else is up.',
-        'What they leave behind is a bank that holds through the winter, and a list of names in a notebook that one of them keeps in a plastic bag in her coat.'
+        'Alan keeps a notebook in a plastic bag in his coat. Down one side of the page he writes how much of the bank the volunteers repaired. Down the other he writes how much the river took.',
+        'In February the river took forty yards in a night. The next entry in the book is the time of the tide on Saturday.'
       ]
     })
   ]),
