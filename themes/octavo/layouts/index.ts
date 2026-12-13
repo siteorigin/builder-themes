@@ -45,7 +45,7 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a ruled list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
 
   // Pages a publication adds.
-  pageLayout({ id: 'home-publication', name: 'Home: publication', description: 'A topics strip, the latest stories in a lead group, a topic section, the contributors and a subscription.', category: 'home', tags: ['home', 'magazine', 'blog', 'news', 'publication'] }, (b) => [
+  pageLayout({ id: 'home-publication', name: 'Home: publication', description: 'A topics strip, the latest stories in a lead group, more stories in rows, the contributors and a subscription.', category: 'home', tags: ['home', 'magazine', 'blog', 'news', 'publication'] }, (b) => [
     b.place('nav.topics'),
     // The lead story's headline is the page's Heading 1; the second list starts after the six the lead group shows.
     b.place('blog.posts', { heading: '', eyebrow: '', headingLevel: 'h1' }, { variant: { layout: 'lead' } }),
@@ -64,7 +64,7 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
     signupSection(b, { endpoint: '', accessKey: '' }),
     b.place('faq.list', { eyebrow: '', heading: 'Before you subscribe' }, muted)
   ]),
-  pageLayout({ id: 'book', name: 'Book', description: 'An introduction, a book with its facts and retailers, an excerpt and a call to get in touch.', category: 'portfolio', tags: ['book', 'author', 'novel', 'publication'] }, (b) => [
+  pageLayout({ id: 'book', name: 'Book', description: 'A book with its facts and retailers as the page’s opening, an excerpt and a call to get in touch.', category: 'portfolio', tags: ['book', 'author', 'novel', 'publication'] }, (b) => [
     b.place('book.feature', { headingLevel: 'h1' }),
     b.place('content.text', { eyebrow: 'An excerpt' }, muted),
     b.place('cta.banner', { primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' })

@@ -26,7 +26,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'paper',
     name: 'Paper',
-    description: 'Light: salmon paper, cream reading panels and one deep burgundy, with titles and headings in Source Serif 4, Libre Franklin for labels and facts, and wide, open columns. Made for an author and their books.',
+    description: 'Light: salmon paper, cream reading panels and one deep burgundy, with titles and large headings in Source Serif 4, Libre Franklin for labels and facts, and wide, open columns. Made for an author and their books.',
     tags: ['warm', 'salmon', 'burgundy', 'literary', 'books'],
     tokens: {
       'font.display': LIBRE_FRANKLIN.stack,
