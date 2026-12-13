@@ -100,7 +100,7 @@
 			{#if hasDetails}
 				<div class={['cta__details', carded && 'so-surface', so_o?.details, variant_layout === 'phone' && so_o?.phoneDetails]}>
 					{#if shownFacts.length}
-						<ul class={['cta__facts', so_o?.facts]}>
+						<ul role="list" class={['cta__facts', so_o?.facts]}>
 							{#each facts ?? [] as fact (fact.id)}
 								{#if shownFacts.includes(fact)}
 									<li class={['cta__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
@@ -116,7 +116,7 @@
 						<p class={['cta__alt', so_o?.alt]}>
 							{#if has(altNote)}<span data-so-text={so_text?.('altNote')} class="cta__alt-note">{altNote}</span>{/if}
 							<SoLink data-so-text={so_text?.('altLabel')} link={altLink} appearance="plain" class="cta__alt-link">
-								<SoIcon name={altIcon} class="cta__alt-icon" />
+								<SoIcon name={altIcon} class={['cta__alt-icon', altIcon === 'arrow-right' && 'cta__alt-icon--arrow']} />
 								<!-- Isolated, so a number reads in its own order on a right-to-left page. -->
 								<bdi>{@render address(altLabel, altLink)}</bdi>
 							</SoLink>
@@ -164,6 +164,7 @@
 	}
 	:where(.cta--tone-muted) .cta__panel {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	:where(.cta--tone-brand) .cta__panel {
 		background: var(--so-color-brand);
@@ -208,6 +209,7 @@
 	}
 	.cta__heading {
 		max-width: 20em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -216,12 +218,16 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.cta__lead {
-		max-width: 30em;
+		max-width: 27em;
+		text-wrap: pretty;
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		color: var(--so-color-muted);
+	}
+	.cta__lead:where(:dir(rtl)) {
+		max-width: 22em;
 	}
 	:where(.cta--tone-opening) .cta__lead {
 		color: var(--so-color-on-opening-muted, var(--so-color-muted));
@@ -270,6 +276,8 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.cta__fact {
+		min-width: 0;
+		overflow-wrap: anywhere;
 		display: flex;
 		align-items: flex-start;
 		gap: var(--so-space-sm);
@@ -455,17 +463,17 @@
 			column-gap: var(--so-space-xl);
 		}
 	}
-	/* Their grounds: the tone is the whole band's, and quiet keeps the page's own. */
-	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-opening) {
+	/* With no panel the tone paints the band behind the whole invitation. */
+	.cta:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-opening) {
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 	}
-	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-muted) {
+	.cta:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
-	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-brand) {
+	.cta:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-brand) {
 		background: var(--so-color-brand);
 	}
-	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-inverse) {
+	.cta:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-inverse) {
 		background: var(--so-color-inverse);
 	}
 
@@ -473,18 +481,21 @@
 	.cta__main:where(.cta--layout-quiet .cta__main) {
 		gap: var(--so-space-md);
 	}
-	:is(.cta__eyebrow, .cta__lead):where(.cta--layout-quiet *) {
+	:is(.cta__eyebrow, .cta__lead):where(.cta--layout-quiet:is(.cta--tone-default, .cta--tone-muted) *) {
 		color: var(--so-color-muted);
 	}
 	:where(.cta--layout-quiet .cta__actions) :global(.cta__action) {
-		display: inline;
-		width: auto;
-		min-height: 0;
+		--so-btn-bg-hover: transparent;
+		display: inline-flex;
+		align-self: start;
+		min-width: 44px;
+		width: fit-content;
+		min-height: 44px;
 		padding: 0;
 		border: 0;
 		background: none;
 		box-shadow: none;
-		color: var(--so-color-brand);
+		color: var(--so-surface-ink, var(--so-color-brand));
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: 1.4;
@@ -513,10 +524,10 @@
 		letter-spacing: 0;
 	}
 	.cta__lead:where(.cta--layout-strip *) {
-		max-width: 44em;
 		margin-block-start: var(--so-space-2xs);
 	}
 	:where(.cta--layout-strip .cta__actions) :global(.cta__action) {
+		--so-btn-bg-hover: transparent;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -538,7 +549,7 @@
 		white-space: normal;
 	}
 	:where(.cta--layout-strip.cta--tone-inverse .cta__actions) :global(.cta__action) {
-		color: var(--so-color-opening, var(--so-color-accent));
+		color: var(--so-color-inverse-highlight, var(--so-color-on-inverse));
 	}
 	:where(.cta--layout-strip .cta__actions) :global(.cta__action)::after {
 		content: '';
@@ -558,6 +569,13 @@
 		:where(.cta--layout-strip .cta__actions) :global(.cta__action:where(:hover))::after {
 			translate: 0.12em 0;
 		}
+		:where(.cta--layout-strip .cta__actions) :global(.cta__action:where(:hover:dir(rtl)))::after {
+			translate: -0.12em 0;
+		}
+	}
+
+	:where(.cta__alt) :global(.cta__alt-icon--arrow:where(:dir(rtl))) {
+		scale: -1 1;
 	}
 
 	/* Phone: the number is the invitation, as large as a shopfront's; the form is the way in for those who would rather write. */
@@ -608,6 +626,9 @@
 		.cta__main:where(.cta--layout-phone .cta__main) {
 			grid-column: 2;
 		}
+		.cta__main:where(.cta--layout-phone.cta--plain .cta__main) {
+			grid-column: 1 / -1;
+		}
 	}
 
 	/* Question: asked at the top of the page's voice, the answer one press away. */
@@ -618,7 +639,7 @@
 		line-height: 1;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		text-wrap: balance;
 	}
 	.cta__main:where(.cta--layout-question .cta__main) {

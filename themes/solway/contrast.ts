@@ -58,6 +58,7 @@ export const SOLWAY_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-quiet', use: 'Quiet text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text', opacity: 0.8 },
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
+  { id: 'dark-invitation', use: 'Appointment link on a dark band', fg: 'color.inverse-highlight', bg: 'color.inverse', state: 'rest', group: 'dark-invitation', fixable: false },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   // The brightest rib under the words on the yoga mat combines an 8% wash and a 4% highlight.
   { id: 'mat-text', use: 'Steps on the yoga mat', fg: 'color.on-brand', bg: { mix: ['color.on-brand', 12, 'color.brand'] }, state: 'rest', group: 'text', fixable: false },
