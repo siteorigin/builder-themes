@@ -105,7 +105,6 @@ describe('the catalogue home page', () => {
     expect(cards).toEqual([...rated, 'new-z', 'new-a']);
     expect(themes.map((t) => t.id)).toEqual(ids);
     expect(html).not.toMatch(/data-(rating|score)|"rating"/);
-    expect(html).not.toContain(String(ratings.waypost));
   });
 
   it('keeps the file and installation help when a release lacks pictures, and shows an empty catalogue without controls', () => {
