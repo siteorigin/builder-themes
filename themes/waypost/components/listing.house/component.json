@@ -2,7 +2,7 @@
 	"componentId": "listing.house",
 	"contractVersion": 1,
 	"name": "House detail",
-	"description": "A house for sale as a walk through it: its name and price on one line, the outside with the facts and the viewing request, the first room as wide as the window, then the quieter rooms inset with the account and the features beside the first.",
+	"description": "Pair the name and price with an outside photograph, facts and a viewing request. Walk through the rooms in order, from a wide first view to a quieter inset, or put all the photographs below the description.",
 	"category": "content",
 	"tags": [
 		"property",
@@ -86,7 +86,20 @@
 			"default": [],
 			"max": 24,
 			"titleField": "caption",
-			"description": "The rooms in the order a visitor walks them. The first fills the window, the second stands inset beside the description, and the rest follow in pairs."
+			"description": "In the walk, the first room fills the window, the second sits beside the description and the rest follow in a gallery."
+		},
+		"openPhotos": {
+			"type": "boolean",
+			"label": "Open photographs in a viewer",
+			"default": true,
+			"group": "Photographs"
+		},
+		"fitPhotos": {
+			"type": "boolean",
+			"label": "Show whole photographs",
+			"default": false,
+			"description": "Keep the full picture in view, including the edges of tall photographs.",
+			"group": "Photographs"
 		},
 		"facts": {
 			"type": "list",
@@ -161,8 +174,9 @@
 		},
 		"actionLabel": {
 			"type": "string",
-			"label": "Button label",
-			"default": ""
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
 		},
 		"actionLink": {
 			"type": "link",
@@ -173,10 +187,27 @@
 			},
 			"group": "Actions"
 		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Second button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 80
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Second button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
 		"note": {
 			"type": "string",
-			"label": "Note below the button",
-			"default": ""
+			"label": "Note below the buttons",
+			"default": "",
+			"group": "Actions"
 		},
 		"image": {
 			"type": "image",
@@ -233,6 +264,7 @@
 		"price",
 		"priceNote",
 		"actionLabel",
+		"secondaryLabel",
 		"note",
 		"image",
 		"body",
@@ -380,6 +412,20 @@
 							"appearance": "primary",
 							"when": {
 								"$prop": "actionLabel"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "secondaryAction",
+							"link": {
+								"$prop": "secondaryLink"
+							},
+							"label": {
+								"$prop": "secondaryLabel"
+							},
+							"appearance": "secondary",
+							"when": {
+								"$prop": "secondaryLabel"
 							}
 						},
 						{
@@ -544,12 +590,16 @@
 					"default": 8,
 					"presets": [
 						{
-							"value": 7,
-							"label": "Wide photograph"
+							"value": 6,
+							"label": "Equal"
 						},
 						{
 							"value": 8,
-							"label": "Widest photograph"
+							"label": "Two thirds"
+						},
+						{
+							"value": 9,
+							"label": "Three quarters"
 						}
 					]
 				}
@@ -566,7 +616,11 @@
 			"nodeId": "image",
 			"label": "Outside photograph",
 			"styleControls": [
-				"aspectRatio"
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"summary": {
@@ -612,7 +666,20 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"radius"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Second button",
 			"styleControls": [
 				"textStyle",
 				"background",
@@ -635,8 +702,13 @@
 			"nodeId": "photo",
 			"label": "Room photograph",
 			"styleControls": [
-				"aspectRatio"
-			]
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "images"
 		},
 		"caption": {
 			"nodeId": "caption",
@@ -644,7 +716,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "images"
 		},
 		"details": {
 			"nodeId": "details",
@@ -698,7 +771,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"description": {
 			"nodeId": "description",
@@ -706,7 +780,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"gallery": {
 			"nodeId": "gallery",
@@ -803,5 +878,91 @@
 			"of": 12,
 			"sizing": "space"
 		}
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "walk",
+			"options": {
+				"walk": {
+					"label": "Walk through the rooms"
+				},
+				"gallery": {
+					"label": "Gallery below the description"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"facts.label": {
+			"has": [
+				"facts.value"
+			]
+		},
+		"facts.value": {
+			"has": [
+				"facts.label"
+			]
+		},
+		"priceNote": {
+			"has": [
+				"price"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"note": [
+			{
+				"has": [
+					"actionLink",
+					"actionLabel"
+				]
+			},
+			{
+				"has": [
+					"secondaryLink",
+					"secondaryLabel"
+				]
+			}
+		],
+		"images.caption": {
+			"has": [
+				"images.image"
+			]
+		},
+		"items.description": {
+			"has": [
+				"items.title"
+			]
+		}
+	},
+	"clippedPictures": [
+		"image",
+		"photo"
 	]
 }

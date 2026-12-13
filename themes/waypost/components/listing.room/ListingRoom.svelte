@@ -18,11 +18,18 @@
 		priceNote = '',
 		actionLabel = '',
 		actionLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
 		note = '',
 		image = { src: null, alt: '' },
 		body = [],
 		items = [],
+		variant_layout = 'detail',
+		openPhotos = true,
+		fitPhotos = false,
+		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_eager = false,
 		so_o = undefined,
 		so_oi = undefined,
@@ -33,12 +40,20 @@
 	const uid = $props.id();
 	// A kit without sample media can still have gallery rows. Only actual pictures claim space.
 	const pictures = $derived((images ?? []).filter((item) => has(item.image)));
+	// Lead with the bedroom on request. A missing bedroom falls back to the first available detail.
+	const bedroomFirst = $derived(variant_layout === 'bedroom' && has(image));
+	const start = $derived(bedroomFirst || !pictures.length ? 0 : 1);
 	const factList = $derived((facts ?? []).filter((fact) => has(fact.label) && has(fact.value)));
-	const action = $derived(has(actionLabel) && has(actionLink));
+	const primary = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const action = $derived(primary || secondary);
 	const offer = $derived(has(status) || has(price) || action);
 	const summary = $derived(has(lead) || factList.length || offer);
 	const groupOf = (item) => item.group?.trim() || '';
 	const groups = $derived([...new Set((items ?? []).filter((item) => has(item.title)).map(groupOf))]);
+	const account = $derived(has(body) || groups.length > 0);
+	const inset = $derived(account && pictures.length > start);
+	const galleryStart = $derived(inset ? start + 1 : start);
 	const groupHeading = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
 	const long = $derived((heading ?? '').length > 24);
 
@@ -53,24 +68,34 @@
 	});
 </script>
 
-{#snippet picture(item, first)}
-	<SoAction mode="image" image={item.image} group={[uid, 'photos']}>
-		<figure class="room__figure">
-			<SoImage
-				image={item.image}
-				eager={first && so_eager}
-				sizes={first ? '(min-width: 900px) 65vw, 140vw' : 'auto, 100vw'}
-				class={['room__photo', so_o?.photo]}
-			/>
-			{#if has(item.caption)}
-				<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['room__caption', so_o?.caption]}>{item.caption}</figcaption>
-			{/if}
-		</figure>
+{#snippet photographs(from, to, sizes)}
+	{#each images ?? [] as item (item.id)}
+		{@const place = pictures.indexOf(item)}
+		{#if place >= from && place < to}
+			<SoAction mode={openPhotos ? 'image' : 'none'} image={item.image} group={[uid, 'photos']}>
+				<figure class="room__figure">
+					<div class="room__frame">
+						<SoImage image={item.image} eager={place === 0 && !bedroomFirst && so_eager} {sizes} class={['room__photo', so_o?.photo, so_oi?.[item.id]?.photo]} />
+					</div>
+					{#if has(item.caption)}
+						<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['room__caption', so_o?.caption, so_oi?.[item.id]?.caption]}>{item.caption}</figcaption>
+					{/if}
+				</figure>
+			</SoAction>
+		{/if}
+	{/each}
+{/snippet}
+
+{#snippet bedroom(sizes)}
+	<SoAction mode={openPhotos ? 'image' : 'none'} {image} group={[uid, 'photos']}>
+		<div class="room__frame">
+			<SoImage {image} eager={(bedroomFirst || !pictures.length) && so_eager} {sizes} class={['room__bedroom', so_o?.image]} />
+		</div>
 	</SoAction>
 {/snippet}
 
-{#if has(heading) || has(location) || pictures.length || summary || has(image) || has(body) || groups.length}
-	<section class={['room', 'so-section', 'room--tone-default', so_o?.root, className]} id={so_id}>
+{#if has(heading) || has(location) || pictures.length || summary || has(image) || has(body) || groups.length || so_editing}
+	<section class={['room', 'so-section', `room--tone-${variant_tone}`, fitPhotos && 'room--fit', so_o?.root, className]} id={so_id}>
 		{#if has(heading) || has(location)}
 			<div class={['room__title', so_o?.title]}>
 				{#if has(heading)}
@@ -80,10 +105,16 @@
 			</div>
 		{/if}
 
-		{#if pictures.length || summary}
+		{#if bedroomFirst || pictures.length || summary}
 			<div class={['room__opening', so_o?.opening]}>
-				{#if pictures.length}
-					<div class={['room__view', so_o?.view]}>{@render picture(pictures[0], true)}</div>
+				{#if bedroomFirst || pictures.length}
+					<div class={['room__view', so_o?.view]}>
+						{#if bedroomFirst}
+							{@render bedroom('(min-width: 900px) 65vw, 100vw')}
+						{:else}
+							{@render photographs(0, 1, '(min-width: 900px) 65vw, 140vw')}
+						{/if}
+					</div>
 				{/if}
 				{#if summary}
 					<div class={['room__summary', so_o?.summary]}>
@@ -112,7 +143,14 @@
 									</p>
 								{/if}
 								{#if action}
-									<SoLink link={actionLink} appearance="primary" class={['room__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+									<div class="room__actions">
+										{#if primary}
+											<SoLink link={actionLink} appearance="primary" class={['room__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+										{/if}
+										{#if secondary}
+											<SoLink link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['room__action', so_o?.secondaryAction]} data-so-text={so_text?.('secondaryLabel')}>{secondaryLabel}</SoLink>
+										{/if}
+									</div>
 									{#if has(note)}<p class={['room__note', so_o?.note]} data-so-text={so_text?.('note')}>{note}</p>{/if}
 								{/if}
 							</div>
@@ -122,52 +160,52 @@
 			</div>
 		{/if}
 
-		{#if has(image)}
-			<div class={['room__panorama', so_o?.panorama]}>
-				<SoAction mode="image" {image} group={[uid, 'photos']}>
-					<SoImage {image} eager={!pictures.length && so_eager} sizes="100vw" class={['room__bedroom', so_o?.image]} />
-				</SoAction>
+		{#if has(image) && !bedroomFirst}
+			<div class={['room__panorama', so_o?.panorama]}>{@render bedroom('100vw')}</div>
+		{/if}
+
+		{#if account}
+			<div class={['room__details', so_o?.details]}>
+				<div class={['room__copy', so_o?.copy]}>
+					{#if has(body)}<div class="room__body-cell"><SoRichText value={body} class={['room__body', so_o?.body]} data-so-text={so_text?.('body')} /></div>{/if}
+					{#if groups.length}
+						<div class={['room__groups', so_o?.groups]}>
+							{#each groups as name (name)}
+								<div>
+									{#if name}<svelte:element this={groupHeading} class={['room__group', so_o?.group]}>{name}</svelte:element>{/if}
+									<ul class={['room__list', so_o?.list]} role="list">
+										{#each items as item (item.id)}
+											{#if has(item.title) && groupOf(item) === name}
+												<li>
+													<p class={['room__item', so_o?.itemTitle, so_oi?.[item.id]?.itemTitle]} data-so-text={so_text?.('items.title', item.id)}>{item.title}</p>
+													{#if has(item.description)}
+														<p class={['room__description', so_o?.description, so_oi?.[item.id]?.description]} data-so-text={so_text?.('items.description', item.id)}>{item.description}</p>
+													{/if}
+												</li>
+											{/if}
+										{/each}
+									</ul>
+								</div>
+							{/each}
+						</div>
+					{/if}
+				</div>
+				{#if inset}
+					<div class={['room__gallery', so_o?.gallery]}>
+						{@render photographs(start, galleryStart, '(min-width: 900px) 55vw, 100vw')}
+					</div>
+				{/if}
 			</div>
 		{/if}
 
-		{#if has(body) || groups.length || pictures.length > 1}
-			<div class={['room__details', so_o?.details]}>
-				{#if has(body) || groups.length}
-					<div class={['room__copy', so_o?.copy]}>
-						{#if has(body)}<div class="room__body-cell"><SoRichText value={body} class={['room__body', so_o?.body]} data-so-text={so_text?.('body')} /></div>{/if}
-						{#if groups.length}
-							<div class={['room__groups', so_o?.groups]}>
-								{#each groups as name (name)}
-									<div>
-										{#if name}<svelte:element this={groupHeading} class={['room__group', so_o?.group]}>{name}</svelte:element>{/if}
-										<ul class={['room__list', so_o?.list]} role="list">
-											{#each items as item (item.id)}
-												{#if has(item.title) && groupOf(item) === name}
-													<li>
-														<p class={['room__item', so_o?.itemTitle]} data-so-text={so_text?.('items.title', item.id)}>{item.title}</p>
-														{#if has(item.description)}
-															<p class={['room__description', so_o?.description]} data-so-text={so_text?.('items.description', item.id)}>{item.description}</p>
-														{/if}
-													</li>
-												{/if}
-											{/each}
-										</ul>
-									</div>
-								{/each}
-							</div>
-						{/if}
-					</div>
-				{/if}
-				{#if pictures.length > 1}
-					<div class={['room__gallery', so_o?.gallery]}>
-						{#each pictures.slice(1) as item (item.id)}
-							{@render picture(item, false)}
-						{/each}
-					</div>
-				{/if}
+		{#if galleryStart < pictures.length}
+			<div class={['room__gallery', 'room__gallery--more', so_o?.gallery]}>
+				{@render photographs(galleryStart, pictures.length, 'auto, 100vw')}
 			</div>
 		{/if}
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
@@ -180,8 +218,17 @@
 		color: var(--so-color-text);
 		overflow-wrap: anywhere;
 	}
+	.room:where(.room--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.room:where(.room--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--room-muted: var(--so-color-on-inverse);
+	}
 	.room__title,
 	.room__opening,
+	.room__gallery:where(.room__gallery--more),
 	.room__details {
 		inline-size: calc(100% - 2 * var(--so-container-gutter));
 		max-inline-size: var(--so-container-content);
@@ -189,8 +236,9 @@
 	}
 	.room__title {
 		display: flex;
+		flex-wrap: wrap;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-lg);
 	}
 	.room__heading {
@@ -210,9 +258,10 @@
 		font-weight: var(--so-text-lead-weight);
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
-		color: var(--so-color-muted);
+		color: var(--room-muted, var(--so-color-muted));
 	}
 	.room__opening {
+		container-type: inline-size;
 		--room-split: 7;
 		display: flex;
 		flex-direction: column;
@@ -237,7 +286,10 @@
 	.room__facts {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--so-space-sm) var(--so-space-lg);
+		gap: var(--so-space-xs) var(--so-space-lg);
+	}
+	.room__facts > :where(:last-child:nth-child(odd)) {
+		grid-column: 1 / -1;
 	}
 	.room__label,
 	.room__basis,
@@ -249,7 +301,7 @@
 		font-weight: var(--so-text-small-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--so-color-muted);
+		color: var(--room-muted, var(--so-color-muted));
 	}
 	.room__value,
 	.room__item,
@@ -263,25 +315,26 @@
 	}
 	.room__offer {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		justify-items: start;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 	}
 	.room__status:where(:not(.room__status--stage))::before {
 		content: '';
 		display: inline-block;
 		inline-size: 0.65em;
 		block-size: 0.65em;
-		margin-inline-end: var(--so-space-sm);
+		margin-inline-end: var(--so-space-xs);
 		border: 1px solid currentColor;
 	}
 	.room__status:where(.room__status--open)::before { background: currentColor; }
 	.room__status:where(.room__status--pending)::before { background: linear-gradient(currentColor 50%, transparent 50%); }
-	.room__status:where(.room__status--closed) { color: var(--so-color-muted); }
+	.room__status:where(.room__status--closed) { color: var(--room-muted, var(--so-color-muted)); }
 	.room__rate {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0 var(--so-space-sm);
+		gap: 0 var(--so-space-xs);
 	}
 	.room__price,
 	.room__group {
@@ -295,26 +348,28 @@
 		min-block-size: calc(var(--so-space-xl) + var(--so-space-lg));
 		padding-inline: var(--so-space-xl);
 	}
-	.room__view {
+	.room__view,
+	.room__offer {
 		min-inline-size: 0;
 	}
 	.room__figure {
 		margin: 0;
 	}
 	:where(.room__figure) :global(.room__photo),
-	:where(.room__panorama) :global(.room__bedroom) {
+	:where(.room) :global(.room__bedroom) {
 		display: block;
 		inline-size: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 	}
-	:where(.room__view) :global(.room__photo) {
+	:where(.room__view:not(:only-child)) :global(.room__photo) {
 		aspect-ratio: 1;
 	}
 	.room__caption {
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-xs);
 	}
 	.room__panorama,
+	.room__gallery:where(.room__gallery--more),
 	.room__details {
 		--room-detail-width: 60;
 		margin-block-start: var(--so-space-2xl);
@@ -342,12 +397,12 @@
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 	}
 	.room__group {
-		margin-block-end: var(--so-space-sm);
+		margin-block-end: var(--so-space-xs);
 	}
 	.room__list {
 		margin: 0;
 		padding: 0;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		list-style: none;
 	}
 	.room__gallery {
@@ -362,7 +417,7 @@
 			font-size: var(--so-text-display-size);
 		}
 		.room__title {
-			gap: var(--so-space-2xs);
+			gap: var(--so-space-xs);
 			margin-block-end: var(--so-space-md);
 		}
 		.room__opening {
@@ -375,14 +430,11 @@
 			max-inline-size: 30ch;
 			font-size: var(--so-text-h3-size);
 		}
-		.room__offer {
-			gap: var(--so-space-xs);
-		}
 		.room__facts {
 			order: 1;
 			margin-block-start: var(--so-space-md);
 		}
-		:where(.room__view) :global(.room__photo) {
+		:where(.room__view:not(:only-child)) :global(.room__photo) {
 			aspect-ratio: 4 / 3;
 		}
 	}
@@ -391,10 +443,10 @@
 			flex-direction: row;
 			align-items: baseline;
 			justify-content: space-between;
-			gap: var(--so-space-lg);
+			gap: var(--so-space-xs) var(--so-space-lg);
 			margin-block-end: var(--so-space-xl);
 		}
-		.room__location {
+		.room__location:where(:not(:only-child, .room__heading--long + *)) {
 			flex: none;
 			max-inline-size: 30%;
 			text-align: end;
@@ -403,16 +455,21 @@
 		:where(.room__panorama) :global(.room__bedroom) {
 			aspect-ratio: 2.35 / 1;
 		}
+		:where(.room__gallery--more > :only-child) :global(.room__photo) {
+			aspect-ratio: 2 / 1;
+		}
 		.room__gallery {
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 		}
 	}
 	@media (min-width: 600px) and (max-width: 899.98px) {
-		:where(.room__view) :global(.room__photo) {
+		:where(.room__view:not(:only-child)) :global(.room__photo) {
 			aspect-ratio: 3 / 2;
 		}
-		.room__summary:where(:has(.room__facts + .room__offer)) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		@container (min-width: 33rem) {
+			.room__summary:where(:has(.room__facts + .room__offer)) {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
 		}
 		.room__lead-cell {
 			grid-column: 1 / -1;
@@ -432,6 +489,7 @@
 		}
 		.room__view { flex: var(--room-split) 1 0; }
 		.room__summary {
+			min-inline-size: min(16rem, 44%);
 			flex: calc(12 - var(--room-split)) 1 0;
 		}
 		/* With no detail photograph the lead takes its place beside the practical information. */
@@ -445,6 +503,7 @@
 			font-size: var(--so-text-h1-size);
 		}
 		.room__panorama,
+		.room__gallery:where(.room__gallery--more),
 		.room__details {
 			margin-block-start: var(--so-space-3xl);
 		}
@@ -459,7 +518,7 @@
 		.room__copy:where(:only-child:has(> :nth-child(2))) {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 		}
-		:where(.room__gallery:not(:only-child)) :global(.room__photo) {
+		:where(.room__details) :global(.room__photo) {
 			aspect-ratio: 4 / 5;
 		}
 	}
@@ -470,8 +529,31 @@
 		.room__summary {
 			gap: var(--so-space-2xl);
 		}
-		:where(.room__view) :global(.room__photo) {
+		:where(.room__view:not(:only-child)) :global(.room__photo) {
 			aspect-ratio: 5 / 4;
 		}
+	}
+	.room__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs);
+		max-inline-size: 100%;
+	}
+	.room__frame {
+		overflow: clip;
+	}
+	:where(.room--fit) :global(.room__photo),
+	:where(.room--fit) :global(.room__bedroom) {
+		aspect-ratio: auto;
+		max-block-size: 60rem;
+		object-fit: contain;
+	}
+	.room__title:where(:last-child) {
+		margin-block-end: 0;
+	}
+	.room__panorama:where(:first-child),
+	.room__details:where(:first-child) {
+		margin-block-start: 0;
 	}
 </style>

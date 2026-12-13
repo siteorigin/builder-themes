@@ -1112,5 +1112,1169 @@
 			"status": "Available",
 			"statusKind": "stage"
 		}
+	},
+	"page-and-gallery": {
+		"props": {
+			"heading": "Mill House",
+			"location": "Village, converted mill",
+			"status": "Available",
+			"price": "Guide price £1,150,000",
+			"priceNote": "Illustrative price",
+			"lead": "The mill stands beside the stream, across a short bridge.",
+			"actionLabel": "Request a viewing",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "A request is not an offer.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Type",
+					"value": "Converted mill"
+				},
+				{
+					"id": "f1",
+					"label": "Bedrooms",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bathrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Floor area",
+					"value": "240 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Tenure",
+					"value": "Freehold"
+				}
+			],
+			"image": {
+				"assetId": "@media:hh-p4-1",
+				"alt": "A converted stone mill with large arched windows beside a stream"
+			},
+			"images": [
+				{
+					"id": "miss",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Two floors high, with the books on the gallery"
+				},
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "Two floors high, with the books on the gallery"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "The stream again, from a bedroom"
+				},
+				{
+					"id": "portrait",
+					"caption": "A view of the garden",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Stone walls, clipped hedges and the house beyond"
+					}
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The mill keeps its arched windows and its beams. The living space rises through two floors."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "",
+					"title": "Arched windows and beams",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i2",
+					"group": "",
+					"title": "Stone fireplace",
+					"description": ""
+				},
+				{
+					"id": "i3",
+					"group": "",
+					"title": "Bedrooms that look onto the stream",
+					"description": ""
+				}
+			],
+			"openPhotos": false,
+			"fitPhotos": true,
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"layout": "gallery"
+		}
+	},
+	"muted": {
+		"props": {
+			"heading": "Mill House",
+			"location": "Village, converted mill",
+			"status": "Under offer",
+			"price": "Guide price £1,150,000",
+			"priceNote": "Illustrative price",
+			"lead": "The mill stands beside the stream, across a short bridge.",
+			"actionLabel": "Request a viewing",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "A request is not an offer.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Type",
+					"value": "Converted mill"
+				},
+				{
+					"id": "f1",
+					"label": "Bedrooms",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bathrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Floor area",
+					"value": "240 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Tenure",
+					"value": "Freehold"
+				}
+			],
+			"image": {
+				"assetId": "@media:hh-p4-1",
+				"alt": "A converted stone mill with large arched windows beside a stream"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "Two floors high, with the books on the gallery"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "The stream again, from a bedroom"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The mill keeps its arched windows and its beams. The living space rises through two floors."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "",
+					"title": "Arched windows and beams",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i2",
+					"group": "",
+					"title": "Stone fireplace",
+					"description": ""
+				},
+				{
+					"id": "i3",
+					"group": "",
+					"title": "Bedrooms that look onto the stream",
+					"description": ""
+				}
+			],
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {
+			"heading": "Mill House",
+			"location": "Village, converted mill",
+			"status": "Fully booked",
+			"price": "Guide price £1,150,000",
+			"priceNote": "Illustrative price",
+			"lead": "The mill stands beside the stream, across a short bridge.",
+			"actionLabel": "Request a viewing",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "A request is not an offer.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Type",
+					"value": "Converted mill"
+				},
+				{
+					"id": "f1",
+					"label": "Bedrooms",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bathrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Floor area",
+					"value": "240 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Tenure",
+					"value": "Freehold"
+				}
+			],
+			"image": {
+				"assetId": "@media:hh-p4-1",
+				"alt": "A converted stone mill with large arched windows beside a stream"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "Two floors high, with the books on the gallery"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "The stream again, from a bedroom"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The mill keeps its arched windows and its beams. The living space rises through two floors."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "",
+					"title": "Arched windows and beams",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i2",
+					"group": "",
+					"title": "Stone fireplace",
+					"description": ""
+				},
+				{
+					"id": "i3",
+					"group": "",
+					"title": "Bedrooms that look onto the stream",
+					"description": ""
+				}
+			],
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "Request a viewing",
+			"note": "By appointment",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Directions"
+		}
+	},
+	"secondary-only": {
+		"props": {
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Type",
+					"value": "Converted mill"
+				}
+			],
+			"price": "",
+			"priceNote": "From",
+			"actionLabel": "Call",
+			"note": "By appointment",
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"items": [
+				{
+					"id": "i1",
+					"group": "",
+					"title": "Arched windows and beams",
+					"description": "Kept from the mill"
+				}
+			]
+		}
+	},
+	"price-only": {
+		"props": {
+			"heading": "",
+			"location": "",
+			"lead": "",
+			"price": "£275,000",
+			"priceNote": "Guide price",
+			"status": "Available"
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "TheWindowOverTheOrchardAndKitchenGarden",
+			"location": "Village, converted mill",
+			"status": "Available",
+			"price": "£1,475,500–£1,950,000",
+			"priceNote": "Illustrative price",
+			"lead": "The mill stands beside the stream, across a short bridge.",
+			"actionLabel": "RequestAViewingOnASundayOrBankHoliday",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "Please allow a day for us to reply.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Setting",
+					"value": "WatersideAtTheWatermillByTheRiverside"
+				},
+				{
+					"id": "f2",
+					"label": "Nearest railway station",
+					"value": "Chester-le-Street"
+				},
+				{
+					"id": "f3",
+					"label": "Access at the entrance",
+					"value": "Six steps from the car park up to the front door"
+				}
+			],
+			"image": {
+				"assetId": "@media:hh-p4-1",
+				"alt": "A converted stone mill with large arched windows beside a stream"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "Two floors high, with the books on the gallery"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "The stream again, from a bedroom"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The mill keeps its arched windows and its beams. The living space rises through two floors."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "",
+					"title": "Arched windows and beams",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i2",
+					"group": "",
+					"title": "Stone fireplace",
+					"description": ""
+				},
+				{
+					"id": "i3",
+					"group": "",
+					"title": "Bedrooms that look onto the stream",
+					"description": ""
+				}
+			],
+			"secondaryLabel": "Directions to the house and car park",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		}
+	},
+	"full-list": {
+		"props": {
+			"heading": "Mill House",
+			"location": "Village, converted mill",
+			"status": "Available",
+			"price": "Guide price £1,150,000",
+			"priceNote": "Illustrative price",
+			"lead": "The mill stands beside the stream, across a short bridge.",
+			"actionLabel": "Request a viewing",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "A request is not an offer.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Type",
+					"value": "Converted mill"
+				},
+				{
+					"id": "f1",
+					"label": "Bedrooms",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bathrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Floor area",
+					"value": "240 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Tenure",
+					"value": "Freehold"
+				},
+				{
+					"id": "f-a",
+					"label": "Floor",
+					"value": "First"
+				}
+			],
+			"image": {
+				"assetId": "@media:hh-p4-1",
+				"alt": "A converted stone mill with large arched windows beside a stream"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 1"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 2"
+				},
+				{
+					"id": "p3",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 3"
+				},
+				{
+					"id": "p4",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 4"
+				},
+				{
+					"id": "p5",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 5"
+				},
+				{
+					"id": "p6",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 6"
+				},
+				{
+					"id": "p7",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 7"
+				},
+				{
+					"id": "p8",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 8"
+				},
+				{
+					"id": "p9",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 9"
+				},
+				{
+					"id": "p10",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 10"
+				},
+				{
+					"id": "p11",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 11"
+				},
+				{
+					"id": "p12",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 12"
+				},
+				{
+					"id": "p13",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 13"
+				},
+				{
+					"id": "p14",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 14"
+				},
+				{
+					"id": "p15",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 15"
+				},
+				{
+					"id": "p16",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 16"
+				},
+				{
+					"id": "p17",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 17"
+				},
+				{
+					"id": "p18",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 18"
+				},
+				{
+					"id": "p19",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 19"
+				},
+				{
+					"id": "p20",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 20"
+				},
+				{
+					"id": "p21",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 21"
+				},
+				{
+					"id": "p22",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 22"
+				},
+				{
+					"id": "p23",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "View 23"
+				},
+				{
+					"id": "p24",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "View 24"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The mill keeps its arched windows and its beams. The living space rises through two floors."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "Bedrooms",
+					"title": "Detail 1",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i2",
+					"group": "Bedrooms",
+					"title": "Detail 2",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i3",
+					"group": "Bedrooms",
+					"title": "Detail 3",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i4",
+					"group": "Bedrooms",
+					"title": "Detail 4",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i5",
+					"group": "Bedrooms",
+					"title": "Detail 5",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i6",
+					"group": "Bedrooms",
+					"title": "Detail 6",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i7",
+					"group": "Bathrooms",
+					"title": "Detail 7",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i8",
+					"group": "Bathrooms",
+					"title": "Detail 8",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i9",
+					"group": "Bathrooms",
+					"title": "Detail 9",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i10",
+					"group": "Bathrooms",
+					"title": "Detail 10",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i11",
+					"group": "Bathrooms",
+					"title": "Detail 11",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i12",
+					"group": "Bathrooms",
+					"title": "Detail 12",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i13",
+					"group": "Outside",
+					"title": "Detail 13",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i14",
+					"group": "Outside",
+					"title": "Detail 14",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i15",
+					"group": "Outside",
+					"title": "Detail 15",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i16",
+					"group": "Outside",
+					"title": "Detail 16",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i17",
+					"group": "Outside",
+					"title": "Detail 17",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i18",
+					"group": "Outside",
+					"title": "Detail 18",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i19",
+					"group": "In the kitchen",
+					"title": "Detail 19",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i20",
+					"group": "In the kitchen",
+					"title": "Detail 20",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i21",
+					"group": "In the kitchen",
+					"title": "Detail 21",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i22",
+					"group": "In the kitchen",
+					"title": "Detail 22",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i23",
+					"group": "In the kitchen",
+					"title": "Detail 23",
+					"description": "Kept from the mill"
+				},
+				{
+					"id": "i24",
+					"group": "In the kitchen",
+					"title": "Detail 24",
+					"description": "Kept from the mill"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"location": "",
+			"lead": "",
+			"images": [],
+			"facts": [],
+			"status": "",
+			"price": "",
+			"priceNote": "",
+			"actionLabel": "",
+			"secondaryLabel": "",
+			"note": "",
+			"items": []
+		}
+	},
+	"viewShare-min": {
+		"props": {
+			"image": {
+				"assetId": "@media:hh-p4-1",
+				"alt": "A converted stone mill with large arched windows beside a stream"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "Two floors high, with the books on the gallery"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "The stream again, from a bedroom"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The mill keeps its arched windows and its beams. The living space rises through two floors."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Type",
+					"value": "Converted mill"
+				},
+				{
+					"id": "f1",
+					"label": "Bedrooms",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bathrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Floor area",
+					"value": "240 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Tenure",
+					"value": "Freehold"
+				}
+			]
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:viewShare": 6
+				}
+			}
+		}
+	},
+	"viewShare-max": {
+		"props": {
+			"image": {
+				"assetId": "@media:hh-p4-1",
+				"alt": "A converted stone mill with large arched windows beside a stream"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "Two floors high, with the books on the gallery"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "The stream again, from a bedroom"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The mill keeps its arched windows and its beams. The living space rises through two floors."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Type",
+					"value": "Converted mill"
+				},
+				{
+					"id": "f1",
+					"label": "Bedrooms",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bathrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Floor area",
+					"value": "240 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Tenure",
+					"value": "Freehold"
+				}
+			]
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:viewShare": 9
+				}
+			}
+		}
+	},
+	"photoInset-min": {
+		"props": {
+			"image": {
+				"assetId": "@media:hh-p4-1",
+				"alt": "A converted stone mill with large arched windows beside a stream"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "Two floors high, with the books on the gallery"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "The stream again, from a bedroom"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The mill keeps its arched windows and its beams. The living space rises through two floors."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Type",
+					"value": "Converted mill"
+				},
+				{
+					"id": "f1",
+					"label": "Bedrooms",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bathrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Floor area",
+					"value": "240 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Tenure",
+					"value": "Freehold"
+				}
+			]
+		},
+		"overrides": {
+			"secondView": {
+				"base": {
+					"var:photoInset": 0
+				}
+			}
+		}
+	},
+	"photoInset-max": {
+		"props": {
+			"image": {
+				"assetId": "@media:hh-p4-1",
+				"alt": "A converted stone mill with large arched windows beside a stream"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:hh-p4-2",
+						"alt": "A double-height living space with beams and a stone fireplace"
+					},
+					"caption": "Two floors high, with the books on the gallery"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:hh-p4-3",
+						"alt": "A bedroom with whitewashed brick walls and a view of the stream"
+					},
+					"caption": "The stream again, from a bedroom"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The mill keeps its arched windows and its beams. The living space rises through two floors."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Type",
+					"value": "Converted mill"
+				},
+				{
+					"id": "f1",
+					"label": "Bedrooms",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bathrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Floor area",
+					"value": "240 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Tenure",
+					"value": "Freehold"
+				}
+			]
+		},
+		"overrides": {
+			"secondView": {
+				"base": {
+					"var:photoInset": 25
+				}
+			}
+		}
 	}
 }

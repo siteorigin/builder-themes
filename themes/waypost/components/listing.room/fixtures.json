@@ -483,5 +483,1169 @@
 			"status": "Available",
 			"statusKind": "stage"
 		}
+	},
+	"page-and-gallery": {
+		"props": {
+			"price": "From £165 a night",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Nothing is booked until you confirm.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "miss",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				},
+				{
+					"id": "portrait",
+					"caption": "A view of the garden",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Stone walls, clipped hedges and the house beyond"
+					}
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			],
+			"status": "Available",
+			"openPhotos": false,
+			"fitPhotos": true,
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"layout": "bedroom"
+		}
+	},
+	"muted": {
+		"props": {
+			"price": "From £165 a night",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Nothing is booked until you confirm.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			],
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"status": "Under offer"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {
+			"price": "From £165 a night",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Nothing is booked until you confirm.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			],
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"status": "Fully booked"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "Request a viewing",
+			"note": "By appointment",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Directions"
+		}
+	},
+	"secondary-only": {
+		"props": {
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				}
+			],
+			"price": "",
+			"priceNote": "From",
+			"actionLabel": "Call",
+			"note": "By appointment",
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				}
+			]
+		}
+	},
+	"price-only": {
+		"props": {
+			"heading": "",
+			"location": "",
+			"lead": "",
+			"price": "£275,000",
+			"priceNote": "Guide price",
+			"status": "Available"
+		}
+	},
+	"long-words": {
+		"props": {
+			"price": "£1,475,500–£1,950,000",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "RequestAViewingOnASundayOrBankHoliday",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Please allow a day for us to reply.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Setting",
+					"value": "WatersideAtTheWatermillByTheRiverside"
+				},
+				{
+					"id": "f2",
+					"label": "Nearest railway station",
+					"value": "Chester-le-Street"
+				},
+				{
+					"id": "f3",
+					"label": "Access at the entrance",
+					"value": "Six steps from the car park up to the front door"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			],
+			"heading": "TheWindowOverTheOrchardAndKitchenGarden",
+			"secondaryLabel": "Directions to the house and car park",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		}
+	},
+	"full-list": {
+		"props": {
+			"price": "From £165 a night",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Nothing is booked until you confirm.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				},
+				{
+					"id": "f-a",
+					"label": "Floor",
+					"value": "First"
+				},
+				{
+					"id": "f-b",
+					"label": "Steps",
+					"value": "12"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 1"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 2"
+				},
+				{
+					"id": "p3",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 3"
+				},
+				{
+					"id": "p4",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 4"
+				},
+				{
+					"id": "p5",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 5"
+				},
+				{
+					"id": "p6",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 6"
+				},
+				{
+					"id": "p7",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 7"
+				},
+				{
+					"id": "p8",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 8"
+				},
+				{
+					"id": "p9",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 9"
+				},
+				{
+					"id": "p10",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 10"
+				},
+				{
+					"id": "p11",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 11"
+				},
+				{
+					"id": "p12",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 12"
+				},
+				{
+					"id": "p13",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 13"
+				},
+				{
+					"id": "p14",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 14"
+				},
+				{
+					"id": "p15",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 15"
+				},
+				{
+					"id": "p16",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 16"
+				},
+				{
+					"id": "p17",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 17"
+				},
+				{
+					"id": "p18",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 18"
+				},
+				{
+					"id": "p19",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 19"
+				},
+				{
+					"id": "p20",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 20"
+				},
+				{
+					"id": "p21",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 21"
+				},
+				{
+					"id": "p22",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 22"
+				},
+				{
+					"id": "p23",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": "View 23"
+				},
+				{
+					"id": "p24",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "View 24"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "Bedrooms",
+					"title": "Detail 1",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Bedrooms",
+					"title": "Detail 2",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i3",
+					"group": "Bedrooms",
+					"title": "Detail 3",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i4",
+					"group": "Bedrooms",
+					"title": "Detail 4",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i5",
+					"group": "Bedrooms",
+					"title": "Detail 5",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i6",
+					"group": "Bedrooms",
+					"title": "Detail 6",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i7",
+					"group": "Bathrooms",
+					"title": "Detail 7",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i8",
+					"group": "Bathrooms",
+					"title": "Detail 8",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i9",
+					"group": "Bathrooms",
+					"title": "Detail 9",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i10",
+					"group": "Bathrooms",
+					"title": "Detail 10",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i11",
+					"group": "Bathrooms",
+					"title": "Detail 11",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i12",
+					"group": "Bathrooms",
+					"title": "Detail 12",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i13",
+					"group": "Outside",
+					"title": "Detail 13",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i14",
+					"group": "Outside",
+					"title": "Detail 14",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i15",
+					"group": "Outside",
+					"title": "Detail 15",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i16",
+					"group": "Outside",
+					"title": "Detail 16",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i17",
+					"group": "Outside",
+					"title": "Detail 17",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i18",
+					"group": "Outside",
+					"title": "Detail 18",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i19",
+					"group": "In the kitchen",
+					"title": "Detail 19",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i20",
+					"group": "In the kitchen",
+					"title": "Detail 20",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i21",
+					"group": "In the kitchen",
+					"title": "Detail 21",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i22",
+					"group": "In the kitchen",
+					"title": "Detail 22",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i23",
+					"group": "In the kitchen",
+					"title": "Detail 23",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i24",
+					"group": "In the kitchen",
+					"title": "Detail 24",
+					"description": "Linen from a local mill"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"location": "",
+			"lead": "",
+			"images": [],
+			"facts": [],
+			"status": "",
+			"price": "",
+			"priceNote": "",
+			"actionLabel": "",
+			"secondaryLabel": "",
+			"note": "",
+			"items": []
+		}
+	},
+	"rtl": {
+		"props": {
+			"price": "١٦٥ جنيهًا",
+			"priceNote": "لكل ليلة",
+			"actionLabel": "استفسر عن التوافر",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "سنرد على رسالتك لتأكيد المواعيد.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "عدد النزلاء",
+					"value": "شخصان"
+				},
+				{
+					"id": "f2",
+					"label": "السرير",
+					"value": "مزدوج"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			],
+			"heading": "غرفة الوادي",
+			"location": "الطابق الأول",
+			"lead": "من مقعد النافذة تطلّ على النهر من بين الأشجار.",
+			"status": "متاح",
+			"statusKind": "open"
+		}
+	},
+	"viewShare-min": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			]
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:viewShare": 6
+				}
+			}
+		}
+	},
+	"viewShare-max": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			]
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:viewShare": 8
+				}
+			}
+		}
+	},
+	"detailCopyWidth-min": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			]
+		},
+		"overrides": {
+			"details": {
+				"base": {
+					"var:detailCopyWidth": 45
+				}
+			}
+		}
+	},
+	"detailCopyWidth-max": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			]
+		},
+		"overrides": {
+			"details": {
+				"base": {
+					"var:detailCopyWidth": 70
+				}
+			}
+		}
 	}
 }
