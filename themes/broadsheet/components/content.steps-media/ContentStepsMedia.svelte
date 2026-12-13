@@ -98,7 +98,7 @@
 >
 	<div class={['tour__layout', so_o?.layout]} style:--tour-rows={Math.max(1, rows.length)}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class="tour__intro">
+			<div class={['tour__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['tour__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tour__heading', so_o?.heading]}>{heading}</svelte:element>

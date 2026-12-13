@@ -452,6 +452,10 @@
 				"color"
 			],
 			"list": "steps"
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction"
 		}
 	},
 	"handles": [
@@ -461,7 +465,7 @@
 			"part": "layout",
 			"variable": "stepsShare",
 			"between": [
-				"step",
+				"intro",
 				"stage"
 			],
 			"of": 12,
