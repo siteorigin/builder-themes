@@ -213,7 +213,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Arrange a consultation',
           heading: 'What has to stay?',
-          lead: 'Start with one room, and the thing in it you would never part with.',
+          lead: 'Start with one room, and the thing in it you would never part with. We reply within three working days with a time to visit.',
           primaryLabel: '',
           primaryLink: NO_LINK,
           secondaryLabel: '',
@@ -222,27 +222,28 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           captionTitle: '',
           captionLink: NO_LINK,
           caption: ''
-        }, { variant: { layout: 'cover' }, overrides: { figure: { base: { objectPosition: '50% 100%' }, tablet: { objectPosition: '16% 100%' }, phone: { aspectRatio: '1/1', objectPosition: '24% 50%' } } } }),
+        }, { variant: { layout: 'cover' }, overrides: { root: { phone: { paddingBlockEnd: '0px' } }, figure: { base: { objectPosition: '50% 100%' }, tablet: { objectPosition: '16% 100%' }, phone: { aspectRatio: '1/1', objectPosition: '24% 50%' } } } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Tell us about the room',
-          lead: 'We reply within three working days with a time to visit, and bring the samples to your table.',
+          lead: '',
           directNote: 'Or write directly',
           directLabel: 'hello@stillform.example',
           directLink: { type: 'email', target: 'hello@stillform.example' },
           endpoint: '',
           accessKey: '',
+          // The page's question is the form's first.
           fields: [
-            { id: 'f-room', label: 'Which room, and in which town?', name: 'room', type: 'text', required: true, placeholder: '' },
-            { id: 'f-service', label: 'Which service interests you?', name: 'service', type: 'select', required: true, options: choices('Full interior design\nSingle-room design\nConsultation and sourcing\nNot sure yet'), placeholder: '' },
             { id: 'f-stay', label: 'What has to stay?', name: 'stays', type: 'textarea', required: true, placeholder: '', hint: 'A chair, a floor, a colour, the piano.' },
             { id: 'f-go', label: 'What can go?', name: 'goes', type: 'textarea', required: false, placeholder: '', hint: 'And a rough budget, if you have one.' },
+            { id: 'f-room', label: 'Which room, and in which town?', name: 'room', type: 'text', required: true, placeholder: '' },
+            { id: 'f-service', label: 'Which service interests you?', name: 'service', type: 'select', required: true, options: choices('Full interior design\nSingle-room design\nConsultation and sourcing\nNot sure yet'), placeholder: '' },
             { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
             { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
             { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('Within three months\nIn three to twelve months\nMore than a year away\nJust exploring'), placeholder: '' }
           ],
           submitLabel: 'Send enquiry'
-        }, { variant: { layout: 'columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h2') } } } })
+        }, { variant: { layout: 'columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') }, phone: { paddingBlockStart: tok('space.lg') } }, heading: { base: { textStyle: tok('text.h2') }, phone: { hidden: true } } } })
       ])
     ],
     collections: [

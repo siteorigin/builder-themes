@@ -122,7 +122,20 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'How we work',
           body: ['Fieldline is a two-person practice. We take on a few projects at a time so each is designed, not processed.', 'We prefer materials that age well: brick, timber, lime and zinc. We prefer plans that make daily life easier before they make a good picture.', 'The projects on this site are concept studies. We use them to test ideas openly, and we label them as unbuilt wherever they appear.'].join('\n\n')
-        })
+        }, { overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } } } }),
+        // A few houses at a time, drawn: one being carried, the next two waiting. The page ends on its ground line.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('ar-carry', 'Two people walk along carrying a small house between them on poles, two more houses waiting behind'),
+          frameTitle: '',
+          captionTitle: '',
+          captionLink: NO_LINK,
+          caption: ''
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') } }, frame: { base: { aspectRatio: 'auto' }, phone: { aspectRatio: '5/3' } }, media: { base: { objectPosition: '50% 100%' }, phone: { objectPosition: '86% 100%' } } } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'What Fieldline Architecture can do for a house, an extension or a village hall.' }, (b) => [
         // One question the practice settled, drawn: the roof reaches as far as it must to keep the rain off the benches.
@@ -167,12 +180,12 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           lead: '',
           primaryLabel: '',
           secondaryLabel: '',
-          image: sampleImage('ar-long-2', 'A long room with a timber ceiling and a wall of glass facing a meadow'),
+          image: sampleImage('ar-small-model', 'One tiny black card model of a porch, a paper figure under it, alone on a huge empty table beside a ruler'),
           frameTitle: '',
-          captionTitle: 'Meadow House',
+          captionTitle: 'A porch',
           captionLink: NO_LINK,
-          caption: 'Unbuilt study, 2026'
-        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') } } } }),
+          caption: 'The smallest model on the table'
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') } }, frame: { phone: { aspectRatio: '1/1' } }, media: { phone: { objectPosition: '74% 50%' } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions',

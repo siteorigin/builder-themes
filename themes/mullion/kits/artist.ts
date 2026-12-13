@@ -212,7 +212,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           heading: 'Surface and process',
           lead: '',
           images: [
-            { id: 'g-1', image: sampleImage('ac-weather-2', 'Wind moving through tall grass, in sage and cream'), caption: 'Wind in the Grass, cut in three blocks.', action: 'image' },
+            { id: 'g-1', image: sampleImage('ac-jar', 'A glass jar of brush rinse water settled into bands of pale grey, night blue, sage and ochre, like a shoreline'), caption: 'A week of rinse water. It settled like this by itself.', action: 'image' },
             { id: 'g-2', image: sampleImage('ac-studio', 'A printmaker’s desk with carved lino blocks, a brayer, an ink slab, brushes and gouache pots'), caption: 'Blocks, ink and gouache on the worktable.', action: 'image' }
           ]
         }, { variant: { tone: 'muted', layout: 'sequence' } })
@@ -249,7 +249,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             { id: 'f-message', label: 'Tell me what you have in mind', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'For a work, its title. For a commission, the subject, the size, where it will hang and any date it is needed by.' }
           ],
           submitLabel: 'Send message'
-        }, { variant: { layout: 'default' }, overrides: { heading: { base: { textStyle: tok('text.h1') } } } })
+        }, { variant: { layout: 'default' }, overrides: { root: { phone: { paddingBlockStart: tok('space.xl') } }, heading: { base: { textStyle: tok('text.h1') } } } })
       ])
     ],
     collections: [
