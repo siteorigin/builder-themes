@@ -513,7 +513,7 @@
 					"css": "--product-counter-gallery",
 					"kind": "number",
 					"label": "Poster picture width",
-					"description": "Counter: how many of twelve columns the picture takes beside the tasting notes, from tablet up; the notes take the rest.",
+					"description": "Counter: how many of twelve columns the picture takes beside the tasting notes; the notes take the rest, and on a phone never less than half the page.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -930,7 +930,7 @@
 				"counterFact"
 			],
 			"of": 12,
-			"sizing": "space"
+			"sizing": "tracks"
 		}
 	],
 	"slots": {

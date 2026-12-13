@@ -184,6 +184,30 @@
 							"label": "Wide copy"
 						}
 					]
+				},
+				"wallTabletCopyShare": {
+					"css": "--hero-wall-tablet-split",
+					"kind": "number",
+					"label": "Tablet copy width",
+					"description": "Product wall: how many of twelve columns the copy takes beside the picture on a tablet; the picture takes the rest.",
+					"min": 4,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide picture"
+						},
+						{
+							"value": 5,
+							"label": "Equal"
+						},
+						{
+							"value": 6,
+							"label": "Wide copy"
+						}
+					]
 				}
 			}
 		},
@@ -374,6 +398,11 @@
 			"nodeId": "companionColumn",
 			"label": "Beside the copy",
 			"styleControls": []
+		},
+		"wallPicture": {
+			"nodeId": "wallPicture",
+			"label": "Picture side (Product wall)",
+			"styleControls": []
 		}
 	},
 	"slots": {
@@ -395,6 +424,18 @@
 			"between": [
 				"content",
 				"companionColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and picture on a tablet",
+			"part": "container",
+			"variable": "wallTabletCopyShare",
+			"between": [
+				"content",
+				"wallPicture"
 			],
 			"of": 12,
 			"sizing": "tracks"

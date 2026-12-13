@@ -407,5 +407,69 @@
 				}
 			}
 		}
+	},
+	"wall-tablet-least": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "wall",
+			"height": "screen"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:wallTabletCopyShare": 4
+				}
+			}
+		}
+	},
+	"wall-tablet-most": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:ember-hero",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "wall",
+			"height": "screen"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:wallTabletCopyShare": 6
+				}
+			}
+		}
 	}
 }

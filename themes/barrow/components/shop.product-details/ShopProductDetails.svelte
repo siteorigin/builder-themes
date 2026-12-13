@@ -1178,25 +1178,31 @@
 	}
 
 	/* Counter: the tasting notes over the page, the bag beside them, and the order on a dark counter below. */
+	/* Twelve columns, of which the picture takes the owner's share from the far side. On a phone they are drawn so that
+	   three to six of them give it 30, 40, 45 and 50 hundredths of the page: the notes always keep half. */
 	.product-details__floor:where(.product-details--layout-counter *) {
-		grid-template-columns: minmax(0, 1fr);
+		--counter-line: calc(13 - var(--product-counter-gallery));
+		grid-template-columns: repeat(6, minmax(0, 25fr)) repeat(2, minmax(0, 15fr)) repeat(4, minmax(0, 30fr));
 	}
 	:where(.product-details--layout-counter .product-details__floor) > .product-details__head {
+		grid-column: 1 / -1;
+		grid-row: 1;
 		padding-block: var(--so-space-md);
 		padding-inline: var(--stage-gutter);
 	}
+	/* The picture and the notes stand on the floor's own columns. */
 	.product-details__face:where(.product-details--layout-counter *) {
-		display: grid;
-		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-		align-items: end;
+		display: contents;
 	}
 	:where(.product-details--layout-counter .product-details__face) > .product-details__column--gallery {
-		grid-column: 2;
-		grid-row: 1;
+		grid-column: var(--counter-line) / -1;
+		grid-row: 2;
+		align-self: end;
 	}
 	.product-details__fact:where(.product-details--layout-counter *) {
-		grid-column: 1;
-		grid-row: 1;
+		grid-column: 1 / var(--counter-line);
+		grid-row: 2;
+		align-self: end;
 		padding-block-end: var(--so-space-md);
 		padding-inline: var(--stage-gutter) var(--so-space-sm);
 	}
@@ -1215,6 +1221,7 @@
 		font-weight: var(--so-text-h3-weight);
 	}
 	:where(.product-details--layout-counter .product-details__floor) > .product-details__order {
+		grid-column: 1 / -1;
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
@@ -1238,27 +1245,18 @@
 		}
 		/* The name and the notes hang at the start; the picture runs the height of the poster, to the page's edge. */
 		.product-details__floor:where(.product-details--layout-counter *) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, calc(100% * var(--product-counter-gallery) / 12));
-		}
-		.product-details__face:where(.product-details--layout-counter *) {
-			display: contents;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		:where(.product-details--layout-counter .product-details__floor) > .product-details__head {
-			grid-column: 1;
-			grid-row: 1;
+			grid-column: 1 / var(--counter-line);
 			padding-block: var(--so-space-lg) var(--so-space-xl);
 		}
 		.product-details__fact:where(.product-details--layout-counter *) {
-			grid-row: 2;
-			align-self: end;
 			padding-block-end: var(--so-space-lg);
 		}
-		.product-details__column--gallery:where(.product-details--layout-counter *) {
-			grid-column: 2;
+		:where(.product-details--layout-counter .product-details__face) > .product-details__column--gallery {
 			grid-row: 1 / span 2;
-		}
-		:where(.product-details--layout-counter .product-details__floor) > .product-details__order {
-			grid-column: 1 / -1;
+			align-self: stretch;
 		}
 	}
 

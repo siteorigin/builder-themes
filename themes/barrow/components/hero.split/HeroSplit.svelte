@@ -85,7 +85,7 @@
 			</div>
 		{/if}
 		{#if slot_products}<div class={['hero__products', shelfBeside && so_o?.companionColumn, so_o?.products]}>{@render slot_products()}</div>{/if}
-		<figure class={['hero__figure', !shelfBeside && so_o?.companionColumn, so_o?.figure]}>
+		<figure class={['hero__figure', shelfBeside ? so_o?.wallPicture : so_o?.companionColumn, so_o?.figure]}>
 			<!-- The browser picks the picture's size from how wide it shows: the whole width stacked and on stage, else its
 			     share of it. Written out plain, so the page's head can ask for the same picture first. -->
 			<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
@@ -118,6 +118,7 @@
 	   how many of twelve columns the copy takes beside the picture from desktop up: the owner drags it between the two. */
 	.hero__inner {
 		--hero-split: 5;
+		--hero-wall-tablet-split: 5;
 		--hero-edge: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
 		position: relative;
 		display: flex;
@@ -527,10 +528,12 @@
 	/* A whole first screen with products keeps its halves on a tablet: the copy over the products, the picture beside both. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.hero__inner:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen *):where(:has(.hero__products > :global(*))) {
-			/* Twelve columns for the owner's split, drawn so that five and six of them are both half the screen. */
-			--hero-line: calc(var(--hero-split) + 1);
+			/* Six columns the owner's split falls on, the two in the middle narrower: five and six twelfths are both half the
+			   screen, and each column has a width, so the divider has lines to stand on. */
+			--hero-take: round(6 * var(--hero-split) / 12, 1);
+			--hero-line: calc(var(--hero-take) + 1);
 			display: grid;
-			grid-template-columns: repeat(5, minmax(0, 6fr)) 0 repeat(6, minmax(0, 5fr));
+			grid-template-columns: repeat(2, minmax(0, 2fr)) repeat(2, minmax(0, 1fr)) repeat(2, minmax(0, 2fr));
 			grid-template-rows: minmax(0, 1fr) auto;
 			align-items: center;
 			gap: 0;
@@ -555,8 +558,7 @@
 		}
 		/* Picture first: the halves change places. */
 		.hero__inner:where(.hero--layout-media-start.hero--height-screen *):where(:has(.hero__products > :global(*))) {
-			--hero-line: calc(13 - var(--hero-split));
-			grid-template-columns: repeat(6, minmax(0, 5fr)) 0 repeat(5, minmax(0, 6fr));
+			--hero-line: calc(7 - var(--hero-take));
 		}
 		.hero__figure:where(.hero--layout-media-start.hero--height-screen .hero__inner:has(.hero__products > :global(*)) *) {
 			grid-column: 1 / var(--hero-line);
@@ -569,9 +571,14 @@
 		/* The wall on a tablet: the copy and the picture share a row, the shelf runs the full width under both. */
 		.hero__inner:where(.hero--layout-wall *):where(:has(.hero__content):has(.hero__products > :global(*))) {
 			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			/* Twelve columns for the owner's split, drawn so that the five the copy starts with are half the screen. */
+			--hero-line: calc(var(--hero-wall-tablet-split) + 1);
+			grid-template-columns: repeat(5, minmax(0, 7fr)) repeat(7, minmax(0, 5fr));
 			grid-template-rows: minmax(21rem, auto) auto;
 			gap: 0;
+		}
+		.hero__content:where(.hero--layout-wall .hero__inner:has(.hero__products > :global(*)) *) {
+			grid-column: 1 / var(--hero-line);
 		}
 		.hero__content:where(.hero--layout-wall *) {
 			align-self: center;
@@ -579,6 +586,7 @@
 			padding-inline: var(--hero-edge) var(--so-space-lg);
 		}
 		.hero__figure:where(.hero--layout-wall .hero__inner:has(.hero__content):has(.hero__products > :global(*)) *) {
+			grid-column: var(--hero-line) / -1;
 			align-self: stretch;
 			aspect-ratio: auto;
 			height: 100%;

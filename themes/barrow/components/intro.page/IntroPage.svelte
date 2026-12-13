@@ -605,7 +605,8 @@
 			grid-template-columns: repeat(var(--intro-span), minmax(min-content, 1fr)) repeat(var(--intro-rest), minmax(0, 1fr));
 			align-content: stretch;
 			align-items: start;
-			column-gap: var(--so-space-2xl);
+			/* A site grid of more than twelve columns shares the same room between them, so the gaps never outgrow the page. */
+			column-gap: calc(var(--so-space-2xl) * min(1, 11 / (var(--intro-columns) - 1)));
 		}
 		:where(.intro--layout-rail) .intro__heading {
 			overflow-wrap: break-word;
