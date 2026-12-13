@@ -44,16 +44,16 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a small digital marketing agency: search and content, paid media, email and lifecycle, and the reporting that ties them together.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and on one page a month.' }, (b) => [
-        // 1. The same pear on a phone, a shelter and a bus, shown whole, and the agency's own advertisement beside them.
-        b.place('hero.split', {
+        // 1. The same pear on a phone, a poster and a bus, standing on the agency's lime over the whole first screen.
+        b.place('hero.cutout', {
           eyebrow: '',
           heading: 'Marketing your finance team can follow',
           lead: 'Search, paid media and email. One page a month that says what each of them earned.',
           primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
-          image: sampleImage('gm-placements')
-        }, { variant: { tone: 'brand', layout: 'advert' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { base: { objectPosition: '50% 45%' } } } }),
+          image: sampleImage('gm-pears')
+        }, { variant: { tone: 'brand' }, overrides: { media: { base: { objectPosition: '0% 0%' }, phone: { objectPosition: '45% 0%' } } } }),
         // 2. The four channels, stepping down the page in colour.
         b.place('features.grid', {
           eyebrow: 'Services',

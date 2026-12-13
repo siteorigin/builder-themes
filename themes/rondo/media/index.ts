@@ -11,6 +11,8 @@ import type { PackMediaSource } from '@catalogue/pack';
 const LICENSE = 'CC0-1.0';
 
 const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
+/** A picture with a see-through ground. */
+const cutout = (id: string, name: string, alt: string): PackMediaSource => ({ ...photo(id, name, alt), src: fileURLToPath(new URL(`./${id}.webp`, import.meta.url)) });
 
 export const RONDO_MEDIA: PackMediaSource[] = [
   photo('fs-wall', 'Name: Studio wall', 'Posters and abstract type specimens in violet, lime and black pinned to a studio wall'),
@@ -30,7 +32,7 @@ export const RONDO_MEDIA: PackMediaSource[] = [
   photo('fs-person-1', 'Portrait: Maya Lindqvist', 'Portrait of Maya Lindqvist, creative director'),
   photo('fs-person-2', 'Portrait: Tomas Adeyemi', 'Portrait of Tomas Adeyemi, strategy lead'),
   photo('gm-campaign', 'Street campaign', 'A poster of huge cobalt and lime shapes on a concrete wall, with a hand holding the matching leaflet'),
-  photo('gm-placements', 'Campaign in the street', 'A lime pear on cobalt blue, on a bus shelter poster, the side of a passing bus and a phone held up beside them'),
+  cutout('gm-pears', 'One pear, three places', 'One green pear on cobalt blue, on a phone held up in a hand, a tall poster case and the side of a bus'),
   photo('gm-workshop', 'Discovery workshop', 'Three people’s hands moving cobalt and lime cards into a row beside printed bar charts'),
   photo('gm-case-fieldstone', 'Fieldstone Garden Centre cover', 'A cobalt poster of one huge lime leaf on the side of a white delivery van, three potted seedlings in front'),
   photo('gm-case-ledgerlamp', 'Ledger & Lamp cover', 'Four oxblood booklets, each with one large cream shape, in a row in a shop window'),
@@ -40,7 +42,7 @@ export const RONDO_MEDIA: PackMediaSource[] = [
   photo('gm-person-1', 'Portrait: Priya Raman', 'Portrait of Priya Raman, channel lead'),
   photo('gm-person-2', 'Portrait: Daniel Okafor', 'Portrait of Daniel Okafor, founder and strategist'),
   photo('gm-person-3', 'Portrait: Sasha Brenner', 'Portrait of Sasha Brenner, analyst'),
-  photo('ar-editorial', 'Book and jacket', 'A large book open at a cobalt spread over a jacket of bold vermilion and cobalt shapes'),
+  photo('ar-sheet', 'Cut-paper print', 'A print of a huge cobalt hand, cut from paper, holding one black leaf between finger and thumb'),
   photo('ar-portrait', 'Portrait: Alex Rowan', 'Portrait of Alex Rowan, a designer with short wavy dark hair, holding up a large print of one vermilion circle'),
   photo('ar-letter', 'Letter paper', 'A blank letter with a vermilion half circle at its head, an envelope lined in cobalt, a sealed vermilion one and a fountain pen'),
   photo('ar-desk', 'Desk', 'A book with a vermilion cover on a cutting mat with a steel ruler, a scalpel and cobalt and vermilion prints'),

@@ -1,0 +1,203 @@
+{
+	"one-button": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Print with a hand in it",
+			"lead": "Covers, posters and packaging, drawn, cut and set by one person.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:ar-sheet",
+				"alt": "A large print of cut-paper shapes"
+			}
+		}
+	},
+	"brand": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Print with a hand in it",
+			"lead": "Covers, posters and packaging, drawn, cut and set by one person.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:ar-sheet",
+				"alt": "A large print of cut-paper shapes"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"dark": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Print with a hand in it",
+			"lead": "Covers, posters and packaging, drawn, cut and set by one person.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:ar-sheet",
+				"alt": "A large print of cut-paper shapes"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-text": {
+		"props": {
+			"eyebrow": "Surveyors and repairers",
+			"heading": "Accommodation, conservation and responsibility: rooms, records and repairs for the whole of one old building by the water",
+			"lead": "Covers, posters and packaging, drawn, cut and set by one person. Covers, posters and packaging, drawn, cut and set by one person.",
+			"primaryLabel": "Ask about the whole building at once",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:ar-sheet",
+				"alt": "A large print of cut-paper shapes"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Print with a hand in it",
+			"lead": "Covers, posters and packaging, drawn, cut and set by one person.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"narrow-copy": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Print with a hand in it",
+			"lead": "Covers, posters and packaging, drawn, cut and set by one person.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:ar-sheet",
+				"alt": "A large print of cut-paper shapes"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 6
+				}
+			}
+		}
+	},
+	"wide-copy": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Print with a hand in it",
+			"lead": "Covers, posters and packaging, drawn, cut and set by one person.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:ar-sheet",
+				"alt": "A large print of cut-paper shapes"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "",
+			"heading": "هوية وتغليف وموقع يبدو كل منها من عائلة واحدة",
+			"lead": "نصمم هوية العلامة الصغيرة كاملة، من أول رسم للشعار إلى آخر صفحة في الموقع.",
+			"primaryLabel": "ابدأ مشروعًا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "شاهد الأعمال",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:ar-sheet",
+				"alt": "A large print of cut-paper shapes"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"lang": "ar"
+	}
+}

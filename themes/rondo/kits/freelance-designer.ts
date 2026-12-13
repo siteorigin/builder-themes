@@ -46,22 +46,17 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is an independent designer working on identity, editorial and product design for independent publishers, food and drink brands and community projects.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: identity, editorial and product design for independent publishers, food and drink brands and community projects.' }, (b) => [
-        // The text carries the page: the heading, the lead and both actions stay whole when the portrait is removed.
-        b.place(
-          'hero.split',
-          {
-            eyebrow: '{siteName}, independent designer',
-            heading: 'Books, brands and screens, by one designer.',
-            lead: 'I work with small publishers, food and drink brands and community projects, from the first sketch to the files your printer or developer needs.',
-            primaryLabel: 'Discuss a project',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: 'See selected work',
-            secondaryLink: collectionLink('projects'),
-            image: sampleImage('ar-editorial')
-          },
-          // One finished design stands the hero's whole height beside the statement; the person follows further down.
-          { variant: { layout: 'column' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }
-        ),
+        // One print fills the first screen, its edge folded over to the statement: the hand is the designer's own.
+        b.place('hero.fold', {
+          eyebrow: '',
+          heading: 'Books, brands and screens, by one designer.',
+          lead: 'I do the drawing, the setting and the files your printer or developer needs.',
+          primaryLabel: 'Discuss a project',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: 'See selected work',
+          secondaryLink: collectionLink('projects'),
+          image: sampleImage('ar-sheet')
+        }),
         b.place('blog.posts', {
           eyebrow: 'Selected work',
           heading: 'Three projects, with the thinking left in',

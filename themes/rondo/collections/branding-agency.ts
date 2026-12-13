@@ -350,8 +350,14 @@ function serviceSheet(b: ContentBuilder): string {
         b.image('row-cover-image', { $item: 'featuredImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '1 / 1', objectFit: 'cover' } })
       ])
     ]),
-    b.el('row-sample', 'div', { name: 'Example: words', when: { $item: 'field.sampleHeading' }, styles: { base: { marginBlockStart: 'auto', containerType: 'inline-size', paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, phone: { paddingInline: tok('space.md') } } }, [
-      b.text('row-sample-line', 'p', { $item: 'field.sampleHeading' }, { name: 'Example: line', styles: { base: { textStyle: tok('text.h1'), fontSize: 'min(var(--so-text-h1-size), 12.4cqi)', overflowWrap: 'break-word' } } })
+    // Words with no picture take its place: they stand on the field's colour, which runs down into the quarter circle.
+    b.el('row-words-only', 'div', { name: 'Example: words alone', when: { $item: 'field.sampleHeading' }, unless: { $item: 'field.sampleImage' }, styles: { base: { layout: 'stack', justify: 'end', minHeight: '16rem', containerType: 'inline-size', background: tok('color.field'), color: tok('color.on-field'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: 'flex: 1 1 auto' }, phone: { paddingInline: tok('space.md') } } }, [
+      b.text('row-words-line', 'p', { $item: 'field.sampleHeading' }, { name: 'Example: line', styles: { base: { textStyle: tok('text.h1'), fontSize: 'min(var(--so-text-h1-size), 12.4cqi)', overflowWrap: 'break-word' } } })
+    ]),
+    b.el('row-sample-under', 'div', { name: 'Under the picture', when: { $item: 'field.sampleImage' } }, [
+      b.el('row-sample', 'div', { name: 'Example: words', when: { $item: 'field.sampleHeading' }, styles: { base: { containerType: 'inline-size', paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, phone: { paddingInline: tok('space.md') } } }, [
+        b.text('row-sample-line', 'p', { $item: 'field.sampleHeading' }, { name: 'Example: line', styles: { base: { textStyle: tok('text.h1'), fontSize: 'min(var(--so-text-h1-size), 12.4cqi)', overflowWrap: 'break-word' } } })
+      ])
     ]),
     b.el('row-foot', 'div', { name: 'Foot', styles: { base: { layout: 'row', justify: 'space-between', align: 'end', gap: tok('space.md') } } }, [
       b.el('row-quarter', 'span', { name: 'Quarter circle', styles: { base: { width: '8rem', height: '8rem', flexShrink: 0, background: tok('color.field'), customCss: 'border-radius: 0 100% 0 0; transition: scale 280ms cubic-bezier(0.2, 0, 0, 1); transform-origin: 0 100%' }, phone: { width: '6rem', height: '6rem' }, 'base:groupHover': { scale: '1.15' } } }, []),
