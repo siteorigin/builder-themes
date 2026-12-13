@@ -2,7 +2,7 @@
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
 	"name": "Pricing",
-	"description": "Simple static pricing plans with features and a call to action, the recommended plan lifted. There is no checkout.",
+	"description": "Compare up to six packages in numbered columns or open each one on a picture. A badge can lift a single recommendation above the rules.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -82,31 +82,36 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Plan",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"pricePrefix": {
 					"type": "string",
 					"label": "Before the price",
 					"default": "",
-					"description": "A word before the amount, such as From, for a price that starts there."
+					"description": "A word before the amount, such as From, for a price that starts there.",
+					"maxLength": 40
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "$0",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "",
-					"description": "What the price covers, such as per month or one visit."
+					"description": "What the price covers, such as per month or one visit.",
+					"maxLength": 120
 				},
 				"priceNote": {
 					"type": "string",
 					"label": "Price note",
 					"default": "",
-					"description": "A short qualifier after the period, such as plus GST or billed yearly."
+					"description": "A short qualifier after the period, such as plus GST or billed yearly.",
+					"maxLength": 240
 				},
 				"description": {
 					"type": "string",
@@ -118,7 +123,8 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
+					"description": "Use a short label such as Most popular. Highlight chooses a full field of colour or just the label.",
+					"maxLength": 48
 				},
 				"features": {
 					"type": "richtext",
@@ -142,7 +148,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"actionLink": {
 					"type": "link",
@@ -279,6 +286,13 @@
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number the plans",
+			"default": true,
+			"group": "Layout",
+			"description": "Plan numbers sit over the name. When a plan has a picture, any gaps in the set get a large number instead."
 		}
 	},
 	"copyFields": [
@@ -287,6 +301,7 @@
 		"lead",
 		"plans.image",
 		"plans.name",
+		"plans.badge",
 		"plans.pricePrefix",
 		"plans.price",
 		"plans.period",
@@ -402,6 +417,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "pricePrefix"
+															},
+															"when": {
+																"$item": "price"
 															}
 														},
 														{
@@ -418,6 +436,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "period"
+															},
+															"when": {
+																"$item": "price"
 															}
 														},
 														{
@@ -545,7 +566,11 @@
 				"aspectRatio",
 				"radius",
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"price": {
@@ -572,6 +597,15 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			],
+			"list": "plans"
+		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "plans"
 		}
@@ -603,6 +637,38 @@
 				},
 				"inset": {
 					"label": "Stepped in from half-way"
+				}
+			}
+		},
+		"highlight": {
+			"label": "Highlight",
+			"prop": "variant_highlight",
+			"default": "solid",
+			"options": {
+				"solid": {
+					"label": "Solid field"
+				},
+				"accent": {
+					"label": "Accent field"
+				},
+				"badge": {
+					"label": "Badge only"
+				}
+			}
+		},
+		"crop": {
+			"label": "Picture shape",
+			"prop": "variant_crop",
+			"default": "portrait",
+			"options": {
+				"portrait": {
+					"label": "Portrait"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"landscape": {
+					"label": "Landscape"
 				}
 			}
 		}
@@ -653,6 +719,19 @@
 					"action"
 				]
 			]
+		},
+		"plans.period": {
+			"has": [
+				"plans.price"
+			]
+		},
+		"plans.pricePrefix": {
+			"has": [
+				"plans.price"
+			]
 		}
-	}
+	},
+	"clippedPictures": [
+		"planImage"
+	]
 }
