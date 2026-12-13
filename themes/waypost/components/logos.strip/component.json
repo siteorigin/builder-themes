@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "A ruled strip of logos for an owner who really has them: local partners, memberships, stockists or the places guests are sent to. A short label hangs from a rule at the start and the logos sit in hairline-divided cells in one grey at one height; a name without a logo shows as a wordmark. Choose a wrapping row or one row that scrolls. It never moves. Leave it out if there is nothing true to show.",
+	"description": "A ruled strip for local partners, stockists or memberships. Logos can keep their colours or share a grey finish. Names stand in for missing pictures. Choose wrapping cells or a single row visitors can scroll themselves.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -34,7 +34,8 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Partner name",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Shown in the display face if the logo is missing. Used as alternative text when the image has none."
 				},
 				"logo": {
 					"type": "image",
@@ -43,6 +44,15 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"link": {
+					"type": "link",
+					"label": "Partner link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Optional. Give the partner a name or describe the picture so visitors can identify the link."
 				}
 			},
 			"default": [
@@ -90,6 +100,50 @@
 			"max": 12,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"imageStyle": {
+			"type": "enum",
+			"label": "Logo colours",
+			"default": "mono",
+			"options": [
+				{
+					"value": "mono",
+					"label": "Monochrome"
+				},
+				{
+					"value": "original",
+					"label": "Original colours"
+				},
+				{
+					"value": "paper",
+					"label": "Original on light paper"
+				}
+			],
+			"description": "Monochrome reverses the greys on the dark tone. Use light paper for dark marks on a dark page."
+		},
+		"showNames": {
+			"type": "boolean",
+			"label": "Show names below pictures",
+			"default": false
+		},
+		"centered": {
+			"type": "boolean",
+			"label": "Centre the marks",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"prop": "showNames",
+						"equals": true
+					},
+					"value": true
+				}
+			]
+		},
+		"showRules": {
+			"type": "boolean",
+			"label": "Dividers between marks",
+			"default": true
 		}
 	},
 	"copyFields": [
@@ -122,19 +176,50 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-logo",
+									"id": "cell",
 									"tag": "li",
 									"children": [
 										{
-											"kind": "text",
-											"id": "wordmark",
-											"tag": "span",
-											"text": {
-												"$item": "name"
+											"kind": "element",
+											"id": "md-mark",
+											"tag": "div",
+											"link": {
+												"$item": "link"
 											},
-											"unless": {
-												"$item": "logo"
-											}
+											"children": [
+												{
+													"kind": "text",
+													"id": "wordmark",
+													"tag": "span",
+													"text": {
+														"$item": "name"
+													},
+													"unless": {
+														"$item": "logo"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-pictured",
+													"tag": "div",
+													"when": {
+														"$item": "logo"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-caption",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$prop": "showNames"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -204,7 +289,65 @@
 			"label": "Logo row",
 			"styleControls": [
 				"justify"
-			]
+			],
+			"variables": {
+				"markHeight": {
+					"css": "--logos-height",
+					"kind": "number",
+					"label": "Logo height",
+					"description": "The shared height of the pictures in rem. Individual logos can still have a height of their own.",
+					"min": 1.5,
+					"max": 5,
+					"step": 0.5,
+					"default": 2.5,
+					"presets": [
+						{
+							"label": "Small",
+							"value": 1.5
+						},
+						{
+							"label": "Regular",
+							"value": 2.5
+						},
+						{
+							"label": "Large",
+							"value": 4
+						},
+						{
+							"label": "Tall",
+							"value": 5
+						}
+					]
+				},
+				"measure": {
+					"css": "--logos-measure",
+					"kind": "number",
+					"label": "Cell width",
+					"description": "Minimum width in rem. A scrolling row gives each cell another two rem to make the marks easier to read.",
+					"min": 8,
+					"max": 16,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"label": "Close",
+							"value": 8
+						},
+						{
+							"label": "Regular",
+							"value": 9
+						},
+						{
+							"label": "Wide",
+							"value": 12
+						},
+						{
+							"label": "Extra wide",
+							"value": 16
+						}
+					]
+				}
+			}
 		},
 		"logo": {
 			"nodeId": "logo",
@@ -248,7 +391,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -330,5 +473,19 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"logos.name": [
+			{
+				"lacks": [
+					"logos.logo"
+				]
+			},
+			{
+				"has": [
+					"showNames"
+				]
+			}
+		]
+	}
 }

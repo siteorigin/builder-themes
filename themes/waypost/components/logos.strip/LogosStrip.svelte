@@ -1,20 +1,24 @@
 <script>
 	/**
 	 * A ruled strip of local partners, memberships or stockists, for an owner who really has them. A short label hangs
-	 * from the rule at the start, and the logos sit in hairline-divided cells beside it, every one in the same grey at the
-	 * same height so no single brand shouts. A logo without a picture shows its name as a wordmark in the display face.
-	 * Wrapping row lays the cells out in rows; One row keeps them on a single line that scrolls on a narrow screen.
-	 * Nothing moves.
+	 * from the rule at the start and a wordmark stands in for a missing picture. The cells wrap or stay in a single
+	 * row that the visitor can scroll. The strip never moves by itself.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
 		heading = 'Local partners we send guests to',
 		logos,
+		imageStyle = 'mono',
+		showNames = false,
+		centered,
+		showRules = true,
 		variant_tone = 'default',
 		variant_layout = 'wrap',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -24,39 +28,62 @@
 	} = $props();
 
 	const single = $derived(variant_layout === 'row');
-	const names = $derived((logos ?? []).filter((logo) => has(logo.logo) || has(logo.name)));
+	const names = $derived((Array.isArray(logos) ? logos : []).filter((logo) => has(logo?.logo) || has(logo?.name)));
+	const scrollable = $derived(single && names.length > 1);
+	const labelId = $props.id();
 </script>
 
-<section
-	class={['logos', 'so-section', `logos--tone-${variant_tone}`, `logos--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['logos__inner', so_o?.container]}>
-		{#if has(heading)}
-			<div class={['logos__label-column', so_o?.labelColumn]}>
-				<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>
-			</div>
-		{/if}
-		{#if names.length > 0}
-			<ul class={['logos__row', !has(heading) && 'logos__row--alone', so_o?.row]} tabindex={single ? 0 : undefined} aria-label={single && has(heading) ? heading : undefined}>
-				{#each logos ?? [] as logo (logo.id)}
-					{#if names.includes(logo)}
-						<li class={['logos__item', so_o?.cell, so_oi?.[logo.id]?.cell]}>
-							{#if has(logo.logo)}
-								<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-							{:else}
-								<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-							{/if}
-						</li>
-					{/if}
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+{#if names.length || has(heading) || so_editing}
+	<section
+		class={[
+			'logos', 'so-section', `logos--tone-${variant_tone}`, `logos--layout-${variant_layout}`,
+			`logos--images-${imageStyle}`, (centered ?? showNames) && 'logos--center', !showRules && 'logos--unruled',
+			so_o?.root, className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['logos__inner', so_o?.container]}>
+			{#if has(heading)}
+				<div class={['logos__label-column', so_o?.labelColumn]}>
+					<p id={labelId} data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>
+				</div>
+			{/if}
+			{#if names.length > 0}
+				<ul class={['logos__row', !has(heading) && 'logos__row--alone', so_o?.row]} role="list" tabindex={scrollable ? 0 : undefined} aria-labelledby={has(heading) ? labelId : undefined}>
+					{#each logos ?? [] as logo (logo.id)}
+						{#if names.includes(logo)}
+							{@const pictured = has(logo.logo)}
+							{@const named = has(logo.name)}
+							{@const accessible = named || (!logo.logo?.decorative && has(logo.logo?.alt))}
+							<li class={['logos__item', so_o?.cell, so_oi?.[logo.id]?.cell]}>
+								<SoLink card="div" class="logos__mark" link={accessible ? logo.link : undefined}>
+									{#if pictured}
+										<SoImage
+											image={logo.logo}
+											fallbackAlt={showNames && named ? '' : logo.name}
+											aria-hidden={showNames && named ? 'true' : undefined}
+											sizes="auto, 200px"
+											class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]}
+										/>
+									{/if}
+									{#if named && (!pictured || showNames)}
+										<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', pictured && 'logos__wordmark--caption', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+									{/if}
+								</SoLink>
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.logos {
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
@@ -83,8 +110,18 @@
 		--logos-rule: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent);
 		--logos-hair: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
 		--logos-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
-		/* A logo on the dark ground is one flat light shape, so none depends on its own colours. */
-		--logos-filter: grayscale(1) brightness(0) invert(1);
+		/* Invert the greys so a logo with a white background keeps
+		   its lettering, as well as a transparent mark its outline. */
+		--logos-filter: grayscale(1) invert(1) brightness(1.35);
+		--logos-opacity: 1;
+	}
+
+	.logos:where(.logos--images-original, .logos--images-paper) {
+		--logos-filter: none;
+		--logos-opacity: 1;
+	}
+	.logos:where(.logos--unruled) {
+		--logos-hair: transparent;
 	}
 
 	.logos__inner {
@@ -114,8 +151,10 @@
 
 	/* Cells divided by hairlines: each carries a rule at its start edge and its foot, and the list clips the first edge. */
 	.logos__row {
+		--logos-height: 2.5;
+		--logos-measure: 9;
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--logos-measure) * 1rem), 1fr));
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -123,6 +162,7 @@
 		min-width: 0;
 	}
 	.logos__item {
+		position: relative;
 		display: flex;
 		align-items: center;
 		min-height: 5rem;
@@ -132,15 +172,51 @@
 		border-block-end: 1px solid var(--logos-hair);
 		min-width: 0;
 	}
+	:where(.logos__item) :global(.logos__mark) {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		justify-content: center;
+		gap: var(--so-space-xs);
+		min-block-size: 44px;
+		min-inline-size: 0;
+		width: 100%;
+	}
+	:where(.logos--center) :global(.logos__mark) {
+		align-items: center;
+		text-align: center;
+	}
+	/* A linked mark takes the whole cell. Keep its ring inside the
+	   scrollport, including the first and last marks. */
+	:where(.logos__item) :global(.logos__mark:where([href])::after) {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	:where(.logos__item) :global(.logos__mark:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.logos__item) :global(.logos__mark:where(:focus-visible)::after) {
+		outline: 2px solid currentColor;
+		outline-offset: -3px;
+	}
+	@media (hover: hover) {
+		:where(.logos__item) :global(.logos__mark:where([href]:hover)::after) {
+			border-block-end: 2px solid currentColor;
+		}
+	}
 	:where(.logos__item) :global(.logos__image) {
 		display: block;
 		width: auto;
 		max-width: 100%;
-		height: 2.5rem;
+		height: calc(var(--logos-height) * 1rem);
 		object-fit: contain;
-		object-position: start center;
 		filter: var(--logos-filter);
-		opacity: 0.85;
+		opacity: var(--logos-opacity, 0.85);
+	}
+	:where(.logos--images-paper) :global(.logos__image) {
+		background: var(--so-color-sky-light, var(--so-color-surface));
+		padding: var(--so-space-2xs);
 	}
 	.logos__wordmark {
 		font-family: var(--so-text-h3-family);
@@ -149,6 +225,20 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		overflow-wrap: anywhere;
+	}
+
+	:where(:global(.logos__mark[href])) .logos__wordmark {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+		text-underline-offset: 0.2em;
+	}
+	.logos__wordmark:where(.logos__wordmark--caption) {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
 	}
 
 	/* One row: a single line of cells that scrolls inside the strip on a narrow screen. */
@@ -160,29 +250,39 @@
 		border-block-end: 1px solid var(--logos-hair);
 	}
 	:where(.logos--layout-row) .logos__item {
-		flex: 1 0 11rem;
+		flex: 1 0 min(100%, (var(--logos-measure) + 2) * 1rem);
 		border-block-end: 0;
 		scroll-snap-align: start;
 	}
 
-	@media (min-width: 768px) {
-		.logos__row {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-	}
 	@media (min-width: 1024px) {
-		.logos__inner {
+		.logos:where(.logos--images-original, .logos--images-paper) {
+		--logos-filter: none;
+		--logos-opacity: 1;
+	}
+	.logos:where(.logos--unruled) {
+		--logos-hair: transparent;
+	}
+
+	.logos__inner {
 			display: grid;
 			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--logos-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.logos__row {
-			grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		.logos__label-column:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 		/* No label: the cells take the whole width. */
 		.logos__row--alone {
 			grid-column: 1 / -1;
+		}
+	}
+
+	@media print {
+		.logos__row:where(.logos--layout-row *) {
+			display: grid;
+			overflow: visible;
 		}
 	}
 </style>
