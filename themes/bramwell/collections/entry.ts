@@ -715,6 +715,12 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
         list = { base: { ...RULED, layout: 'stack' }, desktop: { borderBlockStart: 'none', customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline-end: 1px' } };
         break;
       case 'doors':
+        // With pictures, each door is the picture from edge to edge and the words below it.
+        if (o.pictured) {
+          row = item([b.image('row-picture', { $item: 'cardImage' }, { name: 'Picture', when: { $item: 'cardImage' }, styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', customCss: 'display: block' } } }), stack('row-words', 'Words', [title, ...summary, ...facts(false), cue()], 'space.xs', { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') })], { base: { layout: 'stack' } });
+          list = { base: { customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' }, phone: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' } };
+          break;
+        }
         row = item([title, stack('row-words', 'Words', [...summary, ...facts(false), cue()], 'space.sm', { maxWidth: '30em' })], {
           base: { layout: 'stack', justify: 'between', gap: tok('space.xl'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter'), customCss: 'box-shadow: 0 0 0 0.5px color-mix(in srgb, currentColor 40%, transparent)' },
           desktop: { paddingBlock: tok('space.xl'), customCss: 'min-height: 17rem; padding-inline: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))' }

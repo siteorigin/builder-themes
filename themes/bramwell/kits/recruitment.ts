@@ -268,7 +268,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               { text: 'One named consultant who knows your team' },
               { text: 'The terms of our work are agreed and written down before any search begins' }
             ],
-            image: sampleImage('interview-room'),
+            image: sampleImage('advert-corrected'),
             actionLabel: 'Register a vacancy',
             actionLink: EMPLOYERS_ROUTE
           },
@@ -508,6 +508,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               default: [],
               fields: { brief: { type: 'string', label: 'What the job is', required: true, multiline: true } }
             },
+            people: { type: 'image', label: 'The people behind the title', default: { assetId: null, alt: '' }, description: 'A wide picture under the titles: how different the people who do those jobs are.' },
             roles: { type: 'string', label: 'Typical roles', default: '' },
             contracts: { type: 'string', label: 'Hiring types', default: '' }
           },
@@ -525,7 +526,9 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             publishedAt: '2026-11-04',
             draft: false,
             excerpt: 'Finance, accounting and operations roles for growing companies, from the ledger to the leadership of a team.',
+            featuredImage: sampleRef('chair-finance'),
             values: {
+              people: sampleRef('shoes-finance'),
               jobTitle: 'Financial controller',
               jobs: [
                 { brief: 'The books are late every month. Find out where the close gets stuck.' },
@@ -551,7 +554,9 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             publishedAt: '2026-11-03',
             draft: false,
             excerpt: 'Software, platform and data roles, and the IT roles that keep a company running, found by people who can read the work.',
+            featuredImage: sampleRef('chair-technology'),
             values: {
+              people: sampleRef('shoes-technology'),
               jobTitle: 'Platform engineer',
               jobs: [
                 { brief: 'The developers wait all morning for a build. Find out why.' },
@@ -577,7 +582,9 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             publishedAt: '2026-11-02',
             draft: false,
             excerpt: 'Engineering and technical operations roles in manufacturing, utilities and construction support.',
+            featuredImage: sampleRef('chair-engineering'),
             values: {
+              people: sampleRef('shoes-engineering'),
               jobTitle: 'Maintenance planner',
               jobs: [
                 { brief: 'The week goes on breakdowns. Make room for the planned work.' },
@@ -603,7 +610,9 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             publishedAt: '2026-11-01',
             draft: false,
             excerpt: 'Management and administrative roles in clinics, practices and care organisations: the people who run the place around the care.',
+            featuredImage: sampleRef('chair-clinic'),
             values: {
+              people: sampleRef('shoes-clinic'),
               jobTitle: 'Practice manager',
               jobs: [
                 { brief: 'We are opening a second site. Decide what the two front desks should share.' },

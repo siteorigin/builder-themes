@@ -46,7 +46,7 @@ const ONE_TITLE = 'font-size: clamp(1.75rem, 9.4vw, 6.25rem); line-height: 0.95;
 /** One job title, set again for every job that hides behind it, each beside what that job really is. */
 function oneTitleManyJobs(b: B): string[] {
   const job = b.el('job', 'li', { name: 'Job', styles: { base: { layout: 'stack', gap: tok('space.2xs') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'center' } } }, [
-    b.text('job-title', 'p', { $entry: 'field.jobTitle' } as never, { name: 'Job title', when: { $entry: 'field.jobTitle' } as never, styles: { base: { textStyle: tok('text.display'), customCss: ONE_TITLE }, desktop: { columnSpan: '8', customCss: ONE_TITLE.replace('9.4vw', '6.2vw') } } }),
+    b.text('job-title', 'p', { $entry: 'field.jobTitle' } as never, { name: 'Job title', when: { $entry: 'field.jobTitle' } as never, styles: { base: { textStyle: tok('text.display'), customCss: ONE_TITLE }, desktop: { columnSpan: '8', customCss: ONE_TITLE.replace('9.4vw, 6.25rem', '6.2vw, 5.5rem') } } }),
     b.text('job-brief', 'p', { $item: 'brief' } as never, { name: 'What the job is', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '4' } } })
   ]);
   return [
@@ -59,7 +59,8 @@ function oneTitleManyJobs(b: B): string[] {
         b.el('jobs', 'ul', { name: 'Jobs', when: { $entry: 'field.jobs' } as never, styles: { base: { layout: 'stack', gap: tok('space.lg'), marginBlock: '0', customCss: 'list-style-type: none; padding: 0' }, desktop: { gap: tok('space.md') } } }, [each(b, 'jobs-each', 'Jobs', { $entry: 'field.jobs' }, job)]),
         b.text('excerpt', 'p', { $entry: 'excerpt' } as never, { name: 'Summary', when: { $entry: 'excerpt' } as never, unless: { $entry: 'field.jobs' } as never, styles: { textStyle: tok('text.h2'), maxWidth: '24em', customCss: 'text-wrap: pretty' } })
       ])
-    ])
+    ]),
+    b.image('people', { $entry: 'field.people' } as never, { name: 'The people behind the title', when: { $entry: 'field.people' } as never, styles: { base: { width: 'fill', aspectRatio: '5/2', objectFit: 'cover', customCss: 'display: block; max-height: 46rem' } } })
   ];
 }
 
@@ -119,10 +120,11 @@ export const RECRUITMENT_SPECIALISM_ENTRY = entryLayout({
 export const RECRUITMENT_SPECIALISM_ARCHIVE = archiveLayout({
   id: 'recruitment-specialism-archive',
   name: 'Specialisms',
-  description: 'A lead, then the specialisms as doors two across on the strong field: the name set large over what it covers, then both enquiry routes.',
+  description: 'A lead, then the specialisms two across on the strong field: the place that is waiting for somebody in each, from edge to edge, over its name and what it covers, then both enquiry routes.',
   tags: ['specialism', 'sector', 'recruitment', 'index'],
   form: 'doors',
-  lead: 'Each consultant keeps to one or two sectors, so the conversation starts from the work and the people, not from a job title.',
+  pictured: true,
+  lead: 'There is an empty chair in each of these. Each consultant keeps to one or two sectors, so the conversation starts from the work and the people, not from a job title.',
   cue: 'See the roles we fill',
   close: closeFor(false)
 });
