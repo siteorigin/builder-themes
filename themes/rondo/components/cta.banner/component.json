@@ -551,6 +551,12 @@
 								"color": {
 									"token": "color.on-inverse"
 								}
+							},
+							"layout-line": {
+								"background": "transparent",
+								"color": {
+									"token": "color.text"
+								}
 							}
 						},
 						"children": [
@@ -569,16 +575,6 @@
 										"rules": {
 											"base": {
 												"textStyle": "text.eyebrow"
-											},
-											"tone-muted": {
-												"color": {
-													"token": "color.brand"
-												}
-											},
-											"tone-inverse": {
-												"color": {
-													"token": "color.accent"
-												}
 											}
 										},
 										"text": {
@@ -593,7 +589,28 @@
 										"part": "heading",
 										"rules": {
 											"base": {
+												"textStyle": "text.display"
+											},
+											"layout-block": {
 												"textStyle": "text.h1"
+											},
+											"layout-band": {
+												"textStyle": "text.h1"
+											},
+											"layout-line": {
+												"textStyle": "text.h1"
+											},
+											"layout-picture": {
+												"textStyle": "text.h1"
+											},
+											"layout-still": {
+												"textStyle": "text.h1"
+											},
+											"layout-strip": {
+												"textStyle": "text.h2"
+											},
+											"layout-letter": {
+												"textStyle": "text.h2"
 											}
 										},
 										"text": {
@@ -612,6 +629,11 @@
 												"textStyle": "text.lead"
 											},
 											"tone-muted": {
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"layout-line": {
 												"color": {
 													"token": "color.muted"
 												}

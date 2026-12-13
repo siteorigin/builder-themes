@@ -393,6 +393,8 @@
 	}
 	/* The address runs the page's width, shrinking before it would break. */
 	:where(.cta--layout-letter .cta__actions) :global(.cta__primary) {
+		/* It keeps its text colour on hover. Change the underline without filling the line behind it. */
+		--so-btn-bg-hover: transparent;
 		justify-content: start;
 		width: auto;
 		max-width: 100%;
@@ -526,7 +528,14 @@
 			white-space: normal;
 		}
 		:where(.cta--layout-strip .cta__actions) :global(.cta__secondary) {
+			padding-block: var(--so-space-xs);
 			padding-inline: var(--so-space-xl);
+		}
+		/* At the edge of the window keep all four sides of the ring on the action’s own ground. */
+		:where(.cta--layout-strip .cta__actions) :global(.cta__primary:where(:focus-visible)),
+		:where(.cta--layout-strip .cta__actions) :global(.cta__secondary:where(:focus-visible)) {
+			outline-color: currentColor;
+			outline-offset: -6px;
 		}
 		.cta__copy:where(.cta--layout-letter *) {
 			display: grid;

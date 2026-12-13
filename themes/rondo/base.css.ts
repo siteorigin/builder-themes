@@ -166,7 +166,7 @@ ${SURFACES}
 :focus-visible { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
 /* A light button only ever sits on a solid field, so its ring is drawn in the field's own text colour, even on a
    panel that set its ground directly rather than through a section tone. */
-.so-btn--light:focus-visible { outline-color: var(--so-surface-ink, var(--so-color-on-brand)); }
+.so-btn--light:where(:focus-visible) { outline-color: var(--so-surface-ink, var(--so-color-on-brand)); }
 ::selection { background: var(--so-color-accent); color: var(--so-color-inverse); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
