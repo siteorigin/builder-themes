@@ -373,9 +373,12 @@
 		/* Two to a row where a phone number keeps to one line, else one under the other with a rule between them. */
 		@container intro-board (min-width: 23.5rem) { :where(.intro--layout-board .intro__inner--pictured) .intro__choice:where(:nth-child(2)) { border-block-start: 0; } }
 	}
-	/* A picture given a shape of its own keeps it, and the rows follow it. */
+	/* A picture given a shape of its own keeps it, and the rows follow it. The shape may be set for phones alone, so a
+	   desktop always has one to fall back on: with none, nothing would hold the picture open. */
 	@media (min-width: 1024px) {
-		.intro__figure:where(.intro__figure--sized) { align-self: center; }
+		.intro__figure:where(.intro__figure--sized) { align-self: center; aspect-ratio: 3 / 2; }
+		.intro__figure:where(:is(.intro--layout-stacked, .intro--layout-photo-first, .intro--layout-centered) .intro__figure--sized) { aspect-ratio: 10 / 3; }
+		.intro__figure:where(.intro--layout-plate .intro__figure--sized) { aspect-ratio: 2 / 1; }
 		.intro__inner:where(:is(.intro--layout-stacked, .intro--layout-photo-first, .intro--layout-centered) :has(> .intro__figure--sized)) { grid-template-rows: auto auto auto; }
 		.intro__figure:where(.intro--layout-centered .intro__figure--sized) { height: auto; }
 		.intro__inner:where(.intro--layout-plate :has(> .intro__figure--sized)) { min-height: 0; }

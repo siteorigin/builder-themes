@@ -378,7 +378,10 @@
 		.hero__content { grid-row: 1; grid-column: 1 / var(--hero-line); padding-block: var(--so-space-2xl); }
 		.hero__figure { grid-row: 1; grid-column: var(--hero-line) / -1; margin-inline: 0 calc(-1 * var(--hero-edge)); aspect-ratio: auto; }
 		:where(.hero--layout-default) .hero__content:where(:not(:only-child)) { padding-inline-end: var(--so-space-lg); }
-		.hero__figure:where(.hero__figure--sized) { align-self: center; }
+		/* A shape set for phones alone leaves a desktop without one, so each kind of opening has its own to fall back on. */
+		.hero__figure:where(.hero__figure--sized) { align-self: center; aspect-ratio: 3 / 2; }
+		.hero__figure:where(:is(.hero--layout-stacked, .hero--layout-photo-first, .hero--layout-centered) .hero__figure--sized) { aspect-ratio: 5 / 2; }
+		.hero__figure:where(.hero--layout-plate .hero__figure--sized) { aspect-ratio: 2 / 1; }
 		/* Across the whole sign the headline keeps the lines it has on a laptop, however wide the screen. */
 		.hero__heading:where(.hero--layout-stacked *, .hero--layout-photo-first *) { font-size: min(var(--so-text-display-size), 7.6 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); }
 		.hero__heading:where(.hero--layout-stacked *) { font-size: calc(var(--hero-headline) / 100 * min(var(--so-text-display-size), 7.6 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)))); }
