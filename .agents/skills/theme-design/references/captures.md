@@ -77,7 +77,7 @@ bash "$tools/capture-matrix.sh" showcase pavilion .tmp/review/showcase-1
 - A kit's `default/` is the shipping look. `none` requests the base. A look identical to the shipping one
   is skipped. In the example Conference ships in Civic. The reverse `foreign` sweep uses all non-shell IDs
   from the source when none are named. These commands can generate many files.
-- `--starter showcase` uses Studio showcase starter. `npm run showcase -- --theme <id>` builds
+- `--starter showcase` uses Studio's showcase starter. `npm run showcase -- --theme <id>` builds
   [this repository's showcase](../../../../scripts/showcase-state.ts) with fixture selection. Verify which
   cases a showcase actually includes. `--mix foundation,<id>` adds a mixed page.
 - Plain `npm run capture` replaces its default subject folder. Use `--out .tmp/<new-path>` for preserved

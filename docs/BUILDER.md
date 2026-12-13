@@ -28,11 +28,11 @@ for interactions and a [real edit](#agents-driving-the-editor) for the owner's p
   refused: remove it in App settings → Themes to load the build. The check runs in a profile of its own, where nothing
   is installed, and fails unless the theme loaded from the development folders.
 - **Projects made with a development theme** record no release digest (a development build is rebuilt under one
-  version), so a person's Studio edits them only while a development build of that theme is loaded, never with the
+  version), so a person's copy of Studio edits them only while a development build of that theme is loaded, never with the
   catalogue's installed copy. Make throwaway projects with it, not real sites.
 - **Versions.** The themes are built against the Studio pinned in `builder/`, and run in whichever Studio is started.
   Check both revisions and the app build before changing a theme. Reproduce on an external checkout at
-  the pin. Follow [the submodule procedure](../AGENTS.md#the-builders-test-releases) only for a genuine
+  the pin. Follow [the submodule procedure](../AGENTS.md#studios-test-releases) only for a genuine
   upstream change that has landed.
 
 ## Which Studio
@@ -40,7 +40,7 @@ for interactions and a [real edit](#agents-driving-the-editor) for the owner's p
 `npm run studio` starts, in order: the one `--builder <path>` names; the one `SITEORIGIN_BUILDER` names (set it in your
 shell profile once; `~` is read as your home folder); a checkout named `builder` beside this repository (`../builder`);
 the installed app (`/Applications/SiteOrigin Studio.app` or `~/Applications` on macOS,
-`%LOCALAPPDATA%\Programs\siteorigin-studio\` on Windows; on Linux, name the AppImage). A path named must be Studio,
+`%LOCALAPPDATA%\Programs\siteorigin-studio\` on Windows; on Linux, name the AppImage). A path named must be one of these,
 or the command stops: a **checkout** of siteorigin/builder (started with its own `npm run dev`, which builds it: the
 current development version), the **macOS app**, or an **executable** (a Linux AppImage).
 
@@ -56,7 +56,7 @@ npm run studio                         # the themes in progress (IN_PROGRESS_THE
 npm run studio -- <id> [<id> …]        # any themes, published or not; --all alone for every theme
 npm run studio -- <id> --watch         # rebuild on every change to the theme, a theme it adopts, or shared/
 npm run studio -- <id> --no-launch     # build only, and print the SITEORIGIN_DEV_PACKS line to start Studio with
-npm run studio -- <id> --builder ~/src/builder    # this Studio
+npm run studio -- <id> --builder ~/src/builder    # this checkout
 npm run studio -- <id> --no-previews   # no Insert thumbnails (drawn once and cached; this only saves the first run)
 ```
 

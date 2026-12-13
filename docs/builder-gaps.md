@@ -1,6 +1,6 @@
 # When Studio seems to lack something
 
-First check the [pinned Studio](https://github.com/siteorigin/builder/commit/e1977f9637ba997d76d75511ab215c828f57cc1a)
+First check the [pinned Studio](https://github.com/siteorigin/builder/commit/a510a1dec8ef7aa16e02c20ebf3de54c9fbb35a1)
 and the app build actually being used. A historical limitation may already have a solution. The entries
 below were checked against that revision and their linked issues. **All the issues previously listed here
 are closed.** Keep this page current when a Studio pin or the publishing pipeline changes.
@@ -19,7 +19,7 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
 
 ## Boundaries that still matter
 
-- **Catalogue ordering.** The [Studio's priority rules](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/design-priority.ts)
+- **Catalogue ordering.** [Studio's priority rules](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/design-priority.ts)
   support an optional theme rating ([#5566](https://github.com/siteorigin/builder/issues/5566)).
   The [publisher](../scripts/catalogue-run.ts) and [index builder](../shared/catalogue.ts) apply
   [editorial entries](../catalogue/editorial.json) to the signed index at publication and renewal.

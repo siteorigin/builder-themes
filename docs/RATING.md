@@ -40,7 +40,7 @@ It cannot waive a difficult dimension or add bonus points for the motif the auth
    a quiet end page at reading size. Audit the generated site, visit each distinct kind of generated
    route, complete the visitor's task using a phone and keyboard and return from a deep link. If the site
    is a single page, use its opening, decision and ending. Record exact routes and states.
-3. Import into the [Studio](BUILDER.md) with sample images and without them. Repeat the owner's edit
+3. Import into [Studio](BUILDER.md) with sample images and without them. Repeat the owner's edit
    on a real project. Use a doubled title, remove an optional field, replace the lead picture with one
    of the other orientation, change the navigation and inspect the export. For a list, also try one,
    many and no results. For a static site try removing or moving a whole section. Record what needed

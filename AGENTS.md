@@ -97,7 +97,7 @@ catalogue/featured.json   the designs Studio leads with, in order
 catalogue/editorial.json  each published theme's rating (editorial priority) and launch date, for the signed index
 catalogue/site/           the Cloudflare Worker that serves the gallery and the readable catalogue
 catalogue/revoked.json    withdrawn releases
-scripts/                build, capture, showcase, foundations, new-theme, new-component, builder (try and check in Studio)
+scripts/                build, capture, showcase, foundations, new-theme, new-component, builder (npm run studio and studio:check)
 tests/
 docs/
 ```
@@ -177,7 +177,7 @@ npm test
 ```
 
 `npm run build` writes `dist/packs/<id>/` (`dist/packs-dev/<id>/` for the fixture). Studio's
-[test releases](#the-builders-test-releases) come from a release run and its source commit.
+[test releases](#studios-test-releases) come from a release run and its source commit.
 
 **Run tests, the type check and the fast build locally.** This project does not use spotexec: its checkout is too
 large to sync to a remote runner. Select the tests a change reaches (`npx vitest list --filesOnly --changed <merge
@@ -327,7 +327,7 @@ environment (the catalogue key, never the release key), re-signs the index alone
 The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
 The bucket serves everything else. The gallery shows each theme’s newest listed, unrevoked release, each picture through
 `srcset` and `sizes`, so a card loads a small width and the preview a large one. An index that lists widths is refused
-by any Studio from before siteorigin/builder#5652, and a release already published keeps the one width it was listed
+by any version of Studio from before siteorigin/builder#5652, and a release already published keeps the one width it was listed
 with (re-indexing adds its captures at full size alone); it gains the others with its next version.
 It and Studio use the signed index's `rating` for editorial order. Higher scores come first, using
 the full value. Ties keep catalogue order and unrated themes come last. Visitors see only the order.
@@ -348,7 +348,7 @@ commit here:
 1. **Here.** Commit the change to Foundation or its fixture, and push to `develop`. Nothing either imports or links to
    reaches a theme outside `BUNDLED_THEMES`, `themes/index.ts` or an alias Studio lacks (`@themes/*`,
    `@builder/*`), and both are MIT-0.
-2. **In Studio**, once Foundation's new version is released (`/release`), run
+2. **In the Studio checkout**, once Foundation's new version is released (`/release`), run
    `npm run build:packs -- --release-dir=<dir>`, `<dir>` being that production run's `sopack-release` artifact, downloaded (`gh run download
    <run> -R siteorigin/builder-themes -n sopack-release -D .tmp/sopack-release`): Foundation's committed release is
    that signed, publishable release, unpacked as it was signed, and the fixture is built from a checkout of the commit

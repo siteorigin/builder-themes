@@ -127,7 +127,7 @@ a single site kit. Claude Code uses the same project skills through `.claude/ski
 
 A finished theme, with at least one site kit, moves from `IN_PROGRESS_THEMES` to `PUBLISHED_THEMES`. SiteOrigin then
 signs its release and publishes it to the catalogue, where Studio installs it; `/release` runs that from
-`develop`. To build a published theme's release locally, signed with a test key no released Studio trusts, into
+`develop`. To build a published theme's release locally, signed with a test key no released version of Studio trusts, into
 `dist/sopack/foundation/`:
 
 ```sh

@@ -41,7 +41,7 @@ The second command renders Foundation's contract on Broadsheet's site. To see Br
 use `--theme broadsheet` without `--site`. Compare actual [compositions](research/decisions.md) at the
 same width. Inspect the source of any helper or runtime state the placement list cannot describe.
 
-Record the component's strong move in one sentence and list the techniques that create it. Find Studio
+Record the component's strong move in one sentence and list the techniques that create it. Find the Studio
 equivalent for each technique (DESIGN §3.10) and record gaps under “When the editor can't do something”.
 
 ## Step 2: Decide upgrade or new, and the contract

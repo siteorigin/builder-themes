@@ -40,7 +40,7 @@ It never writes to the catalogue.
 
 1. Follow the [common evidence plan](../../../docs/RATING.md#collect-comparable-evidence). Use
    [capture recipes](../theme-design/references/captures.md), the [browser audit](../theme-audit/SKILL.md)
-   and [Studio](../builder-test/SKILL.md) in assessment mode. Retain reports before rerunning.
+   and [builder-test](../builder-test/SKILL.md) in assessment mode. Retain reports before rerunning.
    Record what was inspected, interacted with and actually edited. Do not repair the subject mid-rating.
 2. Fill `goal` for each kit. Give each check `pass` or `blocked` and a short evidence trail covering the
    whole scope. Leave untested fields null. For each mark supply an integer and evidence, including
