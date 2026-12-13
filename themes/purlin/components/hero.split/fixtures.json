@@ -2643,5 +2643,330 @@
 				}
 			}
 		}
+	},
+	"reach": {
+		"description": "A switch for each service and a main switch for the action",
+		"props": {
+			"eyebrow": "",
+			"heading": "Heating and cooling in Northfield",
+			"lead": "Heat pumps, boilers and air conditioning.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:northwind-thermostat",
+				"alt": "A hand turning a thermostat"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Emergency fault finding",
+					"note": "Trips, flickers and sockets that have stopped working",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Consumer unit replacement",
+					"note": "Replaced, tested and labelled",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Outdoor and garden lighting",
+					"note": "Paths, walls and patios",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops and offices",
+					"note": "Power and data",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "reach"
+		}
+	},
+	"reach-long": {
+		"description": "A switch for each service and a main switch for the action",
+		"props": {
+			"eyebrow": "",
+			"heading": "Heating, air conditioning and ventilation in Northfield and Hartley",
+			"lead": "Heat pumps, boilers and air conditioning: designed for the house, installed, repaired and serviced by the same people.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:northwind-thermostat",
+				"alt": "A hand turning a thermostat"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Emergency fault finding",
+					"note": "Trips, flickers and sockets that have stopped working",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Consumer unit replacement",
+					"note": "Replaced, tested and labelled",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Outdoor and garden lighting",
+					"note": "Paths, walls and patios",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops and offices",
+					"note": "Power and data",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "reach"
+		}
+	},
+	"reach-small": {
+		"description": "A switch for each service and a main switch for the action",
+		"props": {
+			"eyebrow": "",
+			"heading": "Heating and cooling in Northfield",
+			"lead": "Heat pumps, boilers and air conditioning.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:northwind-thermostat",
+				"alt": "A hand turning a thermostat"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Emergency fault finding",
+					"note": "Trips, flickers and sockets that have stopped working",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Consumer unit replacement",
+					"note": "Replaced, tested and labelled",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Outdoor and garden lighting",
+					"note": "Paths, walls and patios",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops and offices",
+					"note": "Power and data",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "reach"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:reachScale": 80
+				}
+			}
+		}
+	},
+	"reach-large": {
+		"description": "A switch for each service and a main switch for the action",
+		"props": {
+			"eyebrow": "",
+			"heading": "Heating and cooling in Northfield",
+			"lead": "Heat pumps, boilers and air conditioning.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:northwind-thermostat",
+				"alt": "A hand turning a thermostat"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Emergency fault finding",
+					"note": "Trips, flickers and sockets that have stopped working",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Consumer unit replacement",
+					"note": "Replaced, tested and labelled",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Outdoor and garden lighting",
+					"note": "Paths, walls and patios",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops and offices",
+					"note": "Power and data",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "reach"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:reachScale": 115
+				}
+			}
+		}
+	},
+	"reach-plain": {
+		"description": "A switch for each service and a main switch for the action",
+		"props": {
+			"eyebrow": "",
+			"heading": "Heating and cooling in Northfield",
+			"lead": "Heat pumps, boilers and air conditioning.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Emergency fault finding",
+					"note": "Trips, flickers and sockets that have stopped working",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Consumer unit replacement",
+					"note": "Replaced, tested and labelled",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Outdoor and garden lighting",
+					"note": "Paths, walls and patios",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops and offices",
+					"note": "Power and data",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "reach"
+		}
 	}
 }

@@ -6,7 +6,8 @@
 	 *
 	 * One step is open at a time, the first until the visitor chooses another: its title is a button that opens its
 	 * description and shows its picture. The closed ones take so-state-off rather than leaving the page, so they still
-	 * print and still show without scripts. On props, every step is in view at once, in an opening knocked through a wall.
+	 * print and still show without scripts. On props, every step is in view at once, in an opening knocked through a wall. On
+	 * built, every step is a picture taken from one spot, and each slides up over the last as the page scrolls.
 	 */
 	import { activeItem, has, itemKey } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -36,6 +37,7 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const open = $derived(activeItem(steps, chosen, 0));
 	const props = $derived(variant_layout === 'props');
+	const built = $derived(variant_layout === 'built');
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	/** On props, a step with no picture stands between two steel props; a step with one is the part that is finished. */
 	const held = $derived((steps ?? []).filter((step) => !step.image?.src).length);
@@ -94,6 +96,23 @@
 							{/if}
 							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['tour__name', so_o?.stepTitle]}>{step.title}</svelte:element>
 							{#if has(step.description)}<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>{/if}
+						</li>
+					{/each}
+				</ol>
+			</div>
+		{:else if has(steps) && built}
+			<div class={['tour__layout', so_o?.layout]}>
+				<!-- In the editor the pictures lie one after another, so each can be reached. -->
+				<ol class={['tour__steps', !so_text && 'tour__steps--over', so_o?.list]}>
+					{#each steps as step (step.id)}
+						<li class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]}>
+							{#if so_text || step.image?.src}
+								<figure class="tour__stage"><SoImage image={step.image} sizes="(min-width: 768px) 100vw, 150vw" class={['tour__picture', so_o?.picture]} /></figure>
+							{/if}
+							<div class="tour__plate">
+								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['tour__name', so_o?.stepTitle]}>{step.title}</svelte:element>
+								{#if has(step.description)}<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>{/if}
+							</div>
 						</li>
 					{/each}
 				</ol>
@@ -182,7 +201,8 @@
 		color: var(--tour-quiet, var(--so-color-muted));
 	}
 
-	.tour__layout { --tour-split: 6; display: grid; row-gap: var(--so-space-xl); min-width: 0; }
+	.tour__layout {
+		--tour-frame: 52; --tour-split: 6; display: grid; row-gap: var(--so-space-xl); min-width: 0; }
 	.tour__steps { display: grid; align-content: start; margin: 0; padding: 0; list-style: none; counter-reset: tour; border-block-end: 1px solid var(--tour-rule, var(--so-color-border)); }
 	.tour__step {
 		position: relative;
@@ -361,6 +381,34 @@
 		}
 		:where(.tour--layout-props .tour__step--held) .tour__prop::before { content: ''; position: absolute; inset-inline: 0.2rem; inset-block: calc(44% - 0.6rem) auto; height: 1.2rem; border-radius: 0.2rem; background: linear-gradient(90deg, var(--prop-dark), var(--prop-light) 34%, var(--prop-steel) 58%, var(--prop-dark)); }
 		:where(.tour--layout-props .tour__step--held) .tour__prop::after { content: ''; position: absolute; inset-inline: -0.35rem; inset-block: calc(44% - 0.12rem) auto; height: 0.3rem; border-radius: 0.2rem; background: var(--prop-dark); }
+	}
+	/*
+	 * Built: one view, photographed at each stage. The pictures run from edge to edge and every one stops under the
+	 * header, so the next slides up over it in the same place and the work grows as the page is scrolled. Each stage
+	 * is named on a plate, in the sky from a tablet up and under the picture on a phone.
+	 */
+	.tour:where(.tour--layout-built) { container-type: inline-size; padding-block: var(--so-space-xl) 0; }
+	.tour__inner:where(.tour--layout-built *) { max-width: none; padding-inline: 0; gap: var(--so-space-lg); }
+	.tour__intro:where(.tour--layout-built *) { box-sizing: border-box; width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
+	:where(.tour--layout-built) .tour__heading:where(h1) { font-size: var(--so-text-display-size); line-height: var(--so-text-display-line-height); }
+	.tour__layout:where(.tour--layout-built *) { display: block; }
+	.tour__steps:where(.tour--layout-built *) { display: grid; gap: 0; border: 0; }
+	.tour__step:where(.tour--layout-built *) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; margin: 0; padding: 0; border: 0; background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-text)); }
+	.tour__step:where(.tour--layout-built *)::before { content: none; }
+	.tour__stage:where(.tour--layout-built *) { position: relative; inset: auto; grid-column: 1; width: 100%; height: min(100cqi, 55svh); margin: 0; overflow: hidden; }
+	:where(.tour--layout-built .tour__stage) :global(:is(picture, img, .so-img--placeholder)) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: 63% 60%; border-radius: 0; }
+	.tour__plate { grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--so-space-2xs); padding: var(--so-space-md) var(--so-container-gutter) var(--so-space-lg); }
+	.tour__name:where(.tour--layout-built *) { grid-area: auto; font-size: calc(1.25 * var(--so-text-h3-size)); }
+	.tour__text:where(.tour--layout-built *) { grid-area: auto; margin: 0; padding: 0; color: inherit; }
+	/* A screen too short for a picture and its plate together leaves them to scroll by, as reduced motion does. */
+	@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) {
+		.tour__step:where(.tour--layout-built .tour__steps--over *) { position: sticky; inset-block-start: var(--so-header-offset, 4.5rem); }
+	}
+	@container (min-width: 48rem) {
+		.tour__step:where(.tour--layout-built *) { grid-template-rows: auto; }
+		.tour__stage:where(.tour--layout-built *) { grid-area: 1 / 1; height: min(1cqi * var(--tour-frame), 100svh - var(--so-header-offset, 4.5rem)); }
+		:where(.tour--layout-built .tour__stage) :global(:is(picture, img, .so-img--placeholder)) { object-position: 50% 62%; }
+		.tour__plate { z-index: 1; grid-area: 1 / 1; align-self: start; justify-self: end; box-sizing: border-box; width: min(24rem, 34cqi); margin-block: var(--so-space-lg); margin-inline: max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2); padding: var(--so-space-md); background: var(--so-color-accent); }
 	}
 	@media (forced-colors: active) { .tour__eyebrow::before { background: Highlight; } :where(.tour__step) :global(.tour__trigger)::before { background: Highlight; } }
 </style>

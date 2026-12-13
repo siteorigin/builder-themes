@@ -292,6 +292,16 @@
 							"label": "Wide steps"
 						}
 					]
+				},
+				"frameHeight": {
+					"css": "--tour-frame",
+					"kind": "number",
+					"label": "Picture height",
+					"description": "How tall each picture is, as a percentage of the screen’s width, from a tablet up. It is never taller than the screen. Only the layout with one view, stage by stage, has it.",
+					"min": 40,
+					"max": 66,
+					"step": 2,
+					"default": 52
 				}
 			}
 		},
@@ -393,6 +403,9 @@
 				},
 				"props": {
 					"label": "On steel props"
+				},
+				"built": {
+					"label": "One view, stage by stage"
 				}
 			}
 		}

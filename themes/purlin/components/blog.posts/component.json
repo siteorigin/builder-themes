@@ -603,6 +603,12 @@
 				},
 				"keys": {
 					"label": "Key tags on a board"
+				},
+				"heat": {
+					"label": "Heat round each picture"
+				},
+				"switches": {
+					"label": "Names on wall switches"
 				}
 			}
 		}

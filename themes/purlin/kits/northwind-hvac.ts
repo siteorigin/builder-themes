@@ -60,21 +60,22 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
     variation: 'blue-service',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: heating and cooling installed, repaired and serviced in Northfield, Elm Park, Lakeside and Hartley.', inMenu: false }, (b) => [
+        // A hand on the dial: what the firm is for, before a word is read.
         b.place('hero.split', {
-          eyebrow: 'Heating and cooling · Northfield',
+          eyebrow: '',
           heading: 'Heating and cooling in Northfield',
           lead: 'Heat pumps, boilers and air conditioning: installed, repaired and serviced.',
           primaryLabel: 'Request an estimate',
           primaryLink: page('contact'),
-          secondaryLabel: `Call ${PHONE}`,
-          secondaryLink: PHONE_LINK,
-          image: sampleImage('northwind-hero'),
+          secondaryLabel: '',
+          secondaryLink: { type: 'none', target: '' },
+          image: sampleImage('northwind-thermostat'),
           services: [
             { label: 'Install a new system', note: 'Heat pumps, boilers, air conditioning', link: page('installation') },
             { label: 'Repair or service', note: 'No heat, a noise, a yearly check', link: page('repairs') },
             { label: 'Compare systems', note: 'What suits which home', link: page('systems') }
           ]
-        }, { variant: { layout: 'dial' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { base: { objectPosition: '100% 50%' } } } }),
+        }, { variant: { layout: 'reach' } }),
         b.place('content.media', {
           eyebrow: 'Repairs',
           heading: 'No heat, no cooling, or a new noise?',
@@ -218,7 +219,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'systems', title: 'Systems', route: '/systems/', description: 'The heating, cooling and ventilation systems Northwind installs and services, and what each one suits.' }, (b) => [
         b.place('blog.posts', {
-          eyebrow: 'Systems',
+          eyebrow: '',
           heading: 'Heating and cooling systems',
           lead: 'The main system types, what each suits and what we check before we recommend one.',
           collection: SYSTEMS,
@@ -226,11 +227,11 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           columns: '2',
           showDate: false,
           showAuthor: false,
-          showCategories: true,
+          showCategories: false,
           showReadMore: true,
           readMoreLabel: 'What we check',
           headingLevel: 'h1'
-        }, { variant: { tone: 'brand', layout: 'grid' } }),
+        }, { variant: { tone: 'brand', layout: 'heat' } }),
         b.place('cta.banner', {
           eyebrow: 'Not sure what you have?',
           heading: 'We can identify it on the visit',

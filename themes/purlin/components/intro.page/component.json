@@ -383,7 +383,7 @@
 					"label": "Ceiling tilt",
 					"description": "How steeply the ceiling of lit panels runs away overhead, in degrees, from the width of a laptop. At 0 it is flat. Only the layout with lit panels has it.",
 					"min": 0,
-					"max": 36,
+					"max": 20,
 					"step": 2,
 					"default": 14
 				}

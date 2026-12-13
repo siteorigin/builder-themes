@@ -116,5 +116,35 @@
 		"variants": {
 			"layout": "keys"
 		}
+	},
+	"heat": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing and repairs",
+			"lead": "What each job involves.",
+			"count": 6,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "heat",
+			"tone": "brand"
+		}
+	},
+	"switches": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing and repairs",
+			"lead": "What each job involves.",
+			"count": 6,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "switches",
+			"tone": "brand"
+		}
 	}
 }

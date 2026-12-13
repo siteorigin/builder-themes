@@ -134,7 +134,7 @@
 	/*
 	 * Purlin's latest notes: entries as ruled rows, a hairline above each, a 3:2 thumbnail at the start edge (or the end, or
 	 * alternating) beside the category, the title (a heading) as the link, the date and byline, and the excerpt. Grid, Masonry and Featured
-	 * first set the same entries in columns, each under its own rule; Text only drops the pictures; Keys hangs them on a board. The whole row is the
+	 * first set the same entries in columns, each under its own rule; Text only drops the pictures; Keys hangs them on a board; Heat lets warmth or cold spread from each picture; Switches names each lit room on a wall switch. The whole row is the
 	 * title link's target. No cards, no shadows.
 	 */
 	:where(.posts--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
@@ -425,6 +425,48 @@
 	}
 	@media (min-width: 1024px) {
 		.posts__list:where(.posts--layout-keys *) { grid-template-columns: repeat(var(--posts-n), minmax(0, 1fr)); }
+	}
+	/*
+	 * Heat: each picture stands in a field of its own, as a thermal camera would show it. In order, and round again: warm
+	 * at the picture and cool further out, warm all the way, cold, and moving air. The names stand at the cool edge.
+	 */
+	.posts:where(.posts--layout-heat) { container: posts / inline-size; overflow: clip; padding-block: var(--so-space-xl) var(--so-space-2xl); }
+	.posts__list:where(.posts--layout-heat *) { --heat-band: clamp(0.7rem, 1.5cqi, 1.25rem); --heat-cool: var(--so-color-sign, var(--so-color-brand)); isolation: isolate; grid-template-columns: minmax(0, 1fr); row-gap: calc(7 * var(--heat-band)); padding-block: calc(3.2 * var(--heat-band)) 0; border: 0; }
+	.posts__item:where(.posts--layout-heat *) { --heat-1: var(--so-color-accent); --heat-2: color-mix(in oklch, var(--so-color-accent) 70%, var(--heat-cool)); --heat-3: color-mix(in oklch, var(--so-color-accent) 42%, var(--heat-cool)); --heat-4: color-mix(in oklch, var(--so-color-accent) 16%, var(--heat-cool)); --heat-shape: 1.5rem 3.5rem 2rem 4.5rem; padding: 0; border: 0; }
+	.posts__item:where(.posts--layout-heat :nth-child(4n + 2)) { --heat-2: color-mix(in oklab, var(--so-color-accent) 55%, var(--so-color-error)); --heat-3: color-mix(in oklab, var(--so-color-error) 88%, var(--so-color-accent)); --heat-4: color-mix(in oklab, var(--so-color-error) 42%, var(--heat-cool)); --heat-shape: 4rem 1.75rem 4.5rem 2rem; }
+	.posts__item:where(.posts--layout-heat :nth-child(4n + 3)) { --heat-1: white; --heat-2: color-mix(in oklab, white 72%, var(--heat-cool)); --heat-3: color-mix(in oklab, white 44%, var(--heat-cool)); --heat-4: color-mix(in oklab, white 18%, var(--heat-cool)); --heat-shape: 2.25rem 2.25rem 5rem 5rem; }
+	.posts__item:where(.posts--layout-heat :nth-child(4n + 4)) { --heat-1: color-mix(in oklab, white 78%, var(--heat-cool)); --heat-2: var(--heat-cool); --heat-3: color-mix(in oklab, white 46%, var(--heat-cool)); --heat-4: var(--heat-cool); --heat-5: color-mix(in oklab, white 22%, var(--heat-cool)); --heat-shape: 5rem; }
+	.posts__card:where(.posts--layout-heat *, .posts--layout-heat .posts__card--pictured) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: calc(4.4 * var(--heat-band)); padding: 0; border: 0; margin-inline: calc(1.5 * var(--heat-band)); }
+	:where(.posts--layout-heat) .posts__card--pictured::before { content: ''; position: absolute; z-index: 0; inset-block: 0 auto; inset-inline: 0; aspect-ratio: var(--posts-ratio); border-radius: var(--heat-shape); box-shadow: 0 0 0 var(--heat-band) var(--heat-1), 0 0 0 calc(2 * var(--heat-band)) var(--heat-2), 0 0 0 calc(3 * var(--heat-band)) var(--heat-3), 0 0 0 calc(4 * var(--heat-band)) var(--heat-4), 0 0 0 calc(5 * var(--heat-band)) var(--heat-5, transparent); }
+	:where(.posts--layout-heat .posts__card) :global(.posts__image) { position: relative; z-index: 1; grid-area: auto; width: 100%; aspect-ratio: var(--posts-ratio); border-radius: var(--heat-shape); }
+	.posts__body:where(.posts--layout-heat *) { position: relative; z-index: 2; grid-area: auto; margin-inline: calc(-1.5 * var(--heat-band)); }
+	.posts__name:where(.posts--layout-heat *) { display: block; }
+	.posts__name:where(.posts--layout-heat *)::before { content: none; }
+	:where(.posts--layout-heat .posts__body) :global(.posts__title) { font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: 1.04; letter-spacing: var(--so-text-h2-tracking); }
+	@container posts (min-width: 48rem) {
+		.posts__list:where(.posts--layout-heat *) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(8 * var(--heat-band)); row-gap: calc(7 * var(--heat-band)); padding-inline: calc(2 * var(--heat-band)); }
+	}
+
+	/*
+	 * Switches: lit rooms, and beside each the switch that lights it. The entry's name is printed on a white wall plate,
+	 * fixed over the foot of its picture, with a rocker that is down.
+	 */
+	.posts:where(.posts--layout-switches) { container: posts / inline-size; overflow: clip; }
+	.posts__list:where(.posts--layout-switches *) { grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-xl); border: 0; }
+	.posts__item:where(.posts--layout-switches *) { padding: 0; border: 0; }
+	.posts__card:where(.posts--layout-switches *, .posts--layout-switches .posts__card--pictured) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; border: 0; }
+	:where(.posts--layout-switches .posts__card) :global(.posts__image) { grid-area: auto; width: calc(100% + 2 * var(--so-container-gutter)); max-width: none; margin-inline: calc(-1 * var(--so-container-gutter)); aspect-ratio: 5 / 4; border-radius: 0; }
+	.posts__body:where(.posts--layout-switches *) { --plate: color-mix(in srgb, var(--so-color-on-inverse) 60%, white); --plate-edge: color-mix(in srgb, var(--so-color-inverse) 26%, var(--plate)); --posts-quiet: color-mix(in srgb, currentColor 82%, var(--plate)); --so-surface-ink: currentColor; --so-surface-ink-secondary: currentColor; --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent); position: relative; z-index: 1; grid-area: auto; grid-template-columns: minmax(0, 1fr); align-content: center; row-gap: var(--so-space-2xs); min-height: 7rem; padding-block: var(--so-space-md); padding-inline: 5.5rem var(--so-space-md); border-radius: 0.5rem; background: var(--plate); box-shadow: inset 0 -0.25rem 0 var(--plate-edge), 0 0.4rem 1rem color-mix(in srgb, black 34%, transparent); color: var(--so-color-inverse); }
+	.posts__body:where(.posts--layout-switches .posts__card--pictured *) { margin-block-start: -3.25rem; }
+	/* The rocker: its lower half pressed in, the upper half pale. */
+	.posts__body:where(.posts--layout-switches *)::before { content: ''; position: absolute; inset-block: calc(50% - 2rem) auto; inset-inline: 1.375rem auto; box-sizing: border-box; width: 2.75rem; height: 4rem; border: 2px solid currentColor; border-radius: 0.3rem; background: linear-gradient(var(--plate-edge) 0.35rem, white 0.35rem 50%, color-mix(in srgb, currentColor 13%, var(--plate)) 0); }
+	.posts__name:where(.posts--layout-switches *) { display: block; }
+	.posts__name:where(.posts--layout-switches *)::before { content: none; }
+	:where(.posts--layout-switches .posts__body) :global(.posts__title) { font-size: calc(1.1 * var(--so-text-h3-size)); line-height: 1.1; }
+	@container posts (min-width: 48rem) {
+		.posts__list:where(.posts--layout-switches *) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-lg); row-gap: var(--so-space-2xl); }
+		:where(.posts--layout-switches .posts__card) :global(.posts__image) { width: 100%; margin-inline: 0; aspect-ratio: 3 / 2; }
+		.posts__body:where(.posts--layout-switches *) { margin-inline: var(--so-space-lg); }
 	}
 	@media (forced-colors: active) { .posts__eyebrow::before, .posts__name::before { background: Highlight; } }
 </style>

@@ -371,7 +371,19 @@
 				"background",
 				"color",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"reachScale": {
+					"css": "--hero-reach",
+					"kind": "number",
+					"label": "Cut-out size",
+					"description": "How large the cut-out picture is, in percent. The words take what it leaves. Only the layout with a cut-out reaching in has it.",
+					"min": 80,
+					"max": 115,
+					"step": 5,
+					"default": 100
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -813,6 +825,9 @@
 				},
 				"survey": {
 					"label": "Survey marks on the photo"
+				},
+				"reach": {
+					"label": "Cut-out reaching in"
 				}
 			}
 		}

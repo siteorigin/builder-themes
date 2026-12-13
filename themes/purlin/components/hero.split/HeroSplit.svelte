@@ -196,7 +196,7 @@
 		--so-eyebrow-mark: currentColor;
 	}
 
-	.hero { container-type: inline-size; align-content: center; }
+	.hero { --hero-reach: 100; container-type: inline-size; align-content: center; }
 	.hero__container {
 		--hero-split: 7;
 		--hero-car-scale: 100;
@@ -1119,6 +1119,22 @@
 		.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(6)) { --hero-x: 0.05; --hero-y: 0.467; }
 		.hero__service-copy:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(n) *) { margin: 0; padding: 0; background: none; }
 		:where(.hero--layout-lift .hero__figure ~ .hero__services) :global(.hero__service-name) { font-size: calc(1.08 * var(--so-text-body-size)); }
+	}
+
+	/*
+	 * Reaching in: a picture cut out of its ground, a hand and what it holds, coming in from the end edge of the screen
+	 * over the sign. The words stand clear of it. On a phone it comes close under them and runs off the edge.
+	 */
+	.hero:where(.hero--layout-reach) { overflow: clip; }
+	@media (max-width: 1023.98px) { .hero__container:where(.hero--layout-reach .hero__container) { grid-template-columns: minmax(0, 1fr); } }
+	.hero__figure:where(.hero--layout-reach *) { --hero-arm: calc(1.3cqi * var(--hero-reach)); grid-row: auto; justify-self: start; width: var(--hero-arm); max-width: none; margin-inline: calc(var(--so-space-sm) - var(--hero-edge)) 0; margin-block-end: var(--so-space-md); aspect-ratio: 3 / 2; overflow: visible; background: none; }
+	:where(.hero--layout-reach .hero__figure) :global(:is(picture, img)) { object-fit: contain; }
+	.hero__content:where(.hero--layout-reach :has(~ .hero__figure)) { padding-block-end: var(--so-space-md); }
+	@media (min-width: 768px) {
+		.hero__figure:where(.hero--layout-reach *) { --hero-arm: calc(min(0.65cqi, 0.64rem) * var(--hero-reach)); position: relative; z-index: 0; grid-area: 1 / 1 / auto / -1; align-self: center; justify-self: end; margin-inline: 0 calc(-1 * var(--hero-edge)); margin-block: var(--so-space-md); }
+		.hero__content:where(.hero--layout-reach :has(~ .hero__figure)) { position: relative; z-index: 1; grid-area: 1 / 1 / auto / -1; align-self: center; width: calc(100% + var(--hero-edge) - min(0.63cqi, 0.62rem) * var(--hero-reach)); min-width: 30%; max-width: none; padding-block: var(--so-space-lg); padding-inline-end: 0; }
+		.hero__heading:where(.hero--layout-reach *) { --hero-room: calc((50cqi + min(50cqi, var(--so-container-content) / 2) - var(--so-space-md) - min(0.63cqi, 0.62rem) * var(--hero-reach)) / 6.2); font-size: min(var(--so-text-display-size), 5.3cqi, var(--hero-room)); }
+		.hero__services:where(.hero--layout-reach *) { grid-row: 2; }
 	}
 
 	@media (forced-colors: active) { .hero__eyebrow::before, .hero__service-copy::before { background: Highlight; } }

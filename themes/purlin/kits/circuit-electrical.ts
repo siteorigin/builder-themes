@@ -165,7 +165,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'projects', title: 'Projects', route: '/projects/', description: 'Finished electrical projects from {siteName}: homes and a business.' }, (b) => [
-        b.place('blog.posts', { eyebrow: 'Example work', heading: 'Example projects', lead: 'Illustrative jobs of the kind we take on: what was asked and what we did.', collection: PROJECTS, count: 12, columns: '3', imageShape: '3/2', showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'See the project', headingLevel: 'h1' }, { variant: { layout: 'featured' } }),
+        b.place('blog.posts', { eyebrow: '', heading: 'Example projects', lead: 'Illustrative jobs of the kind we take on: what was asked and what we did.', collection: PROJECTS, count: 12, columns: '3', imageShape: '3/2', showDate: false, showAuthor: false, showCategories: false, showExcerpt: true, showReadMore: false, readMoreLabel: 'See the project', headingLevel: 'h1' }, { variant: { tone: 'brand', layout: 'switches' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Have a job like these?', lead: 'Tell us what you need and where.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
       ]),
 
@@ -270,7 +270,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
             categories: { label: 'Sector', terms: { residential: { label: 'Residential' }, commercial: { label: 'Commercial' } } }
           }
         },
-        entryLayout: 'project',
+        entryLayout: 'project-lit',
         entries: [
           {
             entryId: 'en_ceunit',

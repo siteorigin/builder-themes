@@ -407,6 +407,28 @@ export const PROJECT_LAYOUT = collectionLayout(
   ]
 );
 
+/** A finished job that opens on its picture, edge to edge, with the title on a plate over it and the facts after. */
+export const PROJECT_LIT_LAYOUT = collectionLayout(
+  {
+    id: 'project-lit',
+    name: 'Project, picture first',
+    description: 'A finished job that opens on its picture from edge to edge, the title on a plate over its corner, then the facts of the job, its other pictures, the account in labelled sections, a call to ask about a job like it, and more jobs.',
+    tags: ['project', 'job', 'case study', 'portfolio', 'lighting', 'picture'],
+    target: 'entry',
+    kind: 'editorial'
+  },
+  (b) => [
+    b.el('project', 'article', { name: 'Project' }, [
+      b.place('intro.page', { eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, image: { $entry: 'featuredImage' }, showBreadcrumbs: true }, { name: 'Picture and title', variant: { tone: 'brand', layout: 'plate' }, overrides: { figure: { phone: { aspectRatio: '1 / 1' } } } }),
+      placeWhen(b, 'block.facts', { heading: '', headingLevel: 'h2', items: { $entry: 'field.facts' } }, { name: 'The job', variant: { tone: 'muted' }, overrides: { row: { phone: { paddingBlock: tok('space.xs'), gridTemplate: '6rem minmax(0, 1fr)' } } } }, { when: { $entry: 'field.facts' } }),
+      placeWhen(b, 'media.gallery', { eyebrow: '', heading: '', lead: '', images: { $entry: 'field.pictures' } }, { name: 'Pictures', overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: '0px' } }, image: { base: { aspectRatio: '4 / 3' } } } }, { when: { $entry: 'field.pictures' } }),
+      placeWhen(b, 'content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'Account of the work', variant: { layout: 'record' }, overrides: { root: { base: { paddingBlock: tok('space.2xl') } } } }, { when: { $entry: 'body' } }),
+      CALL(b),
+      moreJobs(b)
+    ])
+  ]
+);
+
 /**
  * One finished job in a list: its picture cropped to 3:2, the job type under a hairline, the title, and one line of
  * what was done, all one link to the job's page.

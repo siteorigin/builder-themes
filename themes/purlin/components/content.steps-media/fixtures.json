@@ -471,5 +471,193 @@
 				}
 			}
 		}
+	},
+	"built": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"headingLevel": "h1",
+			"lead": "Four stages, seen from one garden chair.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "First conversation",
+					"description": "You describe the project. We ask about the house.",
+					"image": {
+						"assetId": "@media:oakline-build-1",
+						"alt": "One garden, stage 1"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Site visit and quote",
+					"description": "We measure up and write the cost down.",
+					"image": {
+						"assetId": "@media:oakline-build-2",
+						"alt": "One garden, stage 2"
+					}
+				},
+				{
+					"id": "c",
+					"title": "The build",
+					"description": "We set up the site and keep you updated.",
+					"image": {
+						"assetId": "@media:oakline-build-3",
+						"alt": "One garden, stage 3"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Handover",
+					"description": "We walk round the finished work with you.",
+					"image": {
+						"assetId": "@media:oakline-build-4",
+						"alt": "One garden, stage 4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "built"
+		}
+	},
+	"built-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"headingLevel": "h1",
+			"lead": "Four stages, seen from one garden chair.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "Conversation, measurements and the first drawings of the house",
+					"description": "You describe the project. We ask about the house, the timing, how you live in it, what you would keep, and what has to stay standing while the work goes on around you and your family.",
+					"image": {
+						"assetId": "@media:oakline-build-1",
+						"alt": "One garden, stage 1"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Site visit and quote",
+					"description": "We measure up and write the cost down."
+				}
+			]
+		},
+		"variants": {
+			"layout": "built"
+		}
+	},
+	"built-low": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"headingLevel": "h1",
+			"lead": "Four stages, seen from one garden chair.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "First conversation",
+					"description": "You describe the project. We ask about the house.",
+					"image": {
+						"assetId": "@media:oakline-build-1",
+						"alt": "One garden, stage 1"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Site visit and quote",
+					"description": "We measure up and write the cost down.",
+					"image": {
+						"assetId": "@media:oakline-build-2",
+						"alt": "One garden, stage 2"
+					}
+				},
+				{
+					"id": "c",
+					"title": "The build",
+					"description": "We set up the site and keep you updated.",
+					"image": {
+						"assetId": "@media:oakline-build-3",
+						"alt": "One garden, stage 3"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Handover",
+					"description": "We walk round the finished work with you.",
+					"image": {
+						"assetId": "@media:oakline-build-4",
+						"alt": "One garden, stage 4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "built"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:frameHeight": 40
+				}
+			}
+		}
+	},
+	"built-tall": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"headingLevel": "h1",
+			"lead": "Four stages, seen from one garden chair.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "First conversation",
+					"description": "You describe the project. We ask about the house.",
+					"image": {
+						"assetId": "@media:oakline-build-1",
+						"alt": "One garden, stage 1"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Site visit and quote",
+					"description": "We measure up and write the cost down.",
+					"image": {
+						"assetId": "@media:oakline-build-2",
+						"alt": "One garden, stage 2"
+					}
+				},
+				{
+					"id": "c",
+					"title": "The build",
+					"description": "We set up the site and keep you updated.",
+					"image": {
+						"assetId": "@media:oakline-build-3",
+						"alt": "One garden, stage 3"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Handover",
+					"description": "We walk round the finished work with you.",
+					"image": {
+						"assetId": "@media:oakline-build-4",
+						"alt": "One garden, stage 4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "built"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:frameHeight": 66
+				}
+			}
+		}
 	}
 }

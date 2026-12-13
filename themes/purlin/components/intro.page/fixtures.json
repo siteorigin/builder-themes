@@ -1414,7 +1414,7 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"var:ceilingTilt": 36
+					"var:ceilingTilt": 20
 				}
 			}
 		}

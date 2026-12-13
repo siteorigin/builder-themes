@@ -446,13 +446,15 @@
 
 	/*
 	 * Lit panels: an office ceiling seen from below, a grid of dark tiles with a panel alight for each choice, its name
-	 * printed on the light. From a laptop up it runs away overhead and the title stands in the room under it.
+	 * printed on the light. From a laptop up it runs away overhead and the title stands in the room under it: the tiles and
+	 * the panels' shapes are in perspective, and the words stay upright on them.
 	 */
 	.intro:where(.intro--layout-panels) { overflow: clip; }
 	.intro__figure:where(.intro--layout-panels *) { display: none; }
 	.intro__choices:where(.intro--layout-panels *, .intro--layout-panels :has(> :nth-child(n))) { --intro-tile: calc((100cqi - 2 * var(--so-container-gutter)) / 4); position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); gap: calc(var(--intro-tile) / 3); margin-inline: 0; padding: calc(var(--intro-tile) / 3) 0 calc(var(--intro-tile) / 2); background: none; color: inherit; }
 	:where(.intro--layout-panels) .intro__choices::before { content: ''; position: absolute; z-index: -1; inset-block: 0; inset-inline: calc(-12 * var(--intro-tile)); background: linear-gradient(to right, color-mix(in srgb, currentColor 20%, transparent) 2px, transparent 0) 0 0 / var(--intro-tile) 100%, linear-gradient(color-mix(in srgb, currentColor 20%, transparent) 2px, transparent 0) 0 0 / 100% var(--intro-tile), color-mix(in srgb, currentColor 5%, transparent); mask-image: linear-gradient(currentColor 60%, transparent); }
-	.intro__choice:where(.intro--layout-panels *, .intro--layout-panels :nth-child(n)) { --intro-light: color-mix(in srgb, var(--so-color-accent) 9%, white); align-content: center; min-height: var(--intro-tile); margin: 0; padding: var(--so-space-sm) var(--so-space-md); border: 0; background: radial-gradient(closest-side, white 40%, var(--intro-light)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--so-color-inverse) 60%, white), 0 0 3.5rem color-mix(in srgb, var(--so-color-accent) 45%, transparent); color: var(--so-color-inverse); }
+	.intro__choice:where(.intro--layout-panels *, .intro--layout-panels :nth-child(n)) { --intro-light: color-mix(in srgb, var(--so-color-accent) 9%, white); align-content: center; min-height: var(--intro-tile); margin: 0; padding: var(--so-space-sm) var(--so-space-md); border: 0; isolation: isolate; color: var(--so-color-inverse); }
+	:where(.intro--layout-panels) .intro__choice::before { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(closest-side, white 40%, var(--intro-light)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--so-color-inverse) 60%, white), 0 0 3.5rem color-mix(in srgb, var(--so-color-accent) 45%, transparent); }
 	.intro__choice-copy:where(.intro--layout-panels *, .intro--layout-panels :has(> :nth-child(3):last-child) *) { grid-template-columns: minmax(0, 1fr); }
 	.intro__choice-copy:where(.intro--layout-panels *, .intro--layout-panels .intro__choice:not(:has(a)) *)::before { display: none; }
 	.intro__choice-note:where(.intro--layout-panels *) { grid-column: 1; }
@@ -468,14 +470,24 @@
 		.intro__choices:where(.intro--layout-signs :has(> :nth-child(4):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
 	@media (min-width: 768px) {
-		.intro__choice:where(.intro--layout-panels *, .intro--layout-panels :nth-child(n)) { align-items: center; min-height: calc(2 * var(--intro-tile)); padding: var(--so-space-sm) var(--so-space-lg); }
+		.intro__choice:where(.intro--layout-panels *, .intro--layout-panels :nth-child(n)) { align-items: center; min-height: calc(2 * var(--intro-tile)); padding: var(--so-space-sm) 14%; }
 		.intro__choice-copy:where(.intro--layout-panels *) { row-gap: var(--so-space-xs); }
 		:where(.intro--layout-panels .intro__choice) :global(.intro__choice-name) { font-size: clamp(var(--so-text-h3-size), 2.6cqi, 1.6 * var(--so-text-h3-size)); }
 		.intro__choice-note:where(.intro--layout-panels *) { font-size: var(--so-text-body-size); }
 	}
 	@media (min-width: 1024px) {
 		.intro__inner:where(.intro--layout-panels *) { grid-template-rows: auto auto; }
-		.intro__choices:where(.intro--layout-panels *) { grid-row: 1; transform: perspective(70rem) rotateX(calc(-1deg * var(--intro-tilt))); transform-origin: 50% 0; padding-block-start: calc(var(--intro-tile) / 2); }
+		.intro__choices:where(.intro--layout-panels *) { --intro-ceiling: perspective(70rem) rotateX(calc(-1deg * var(--intro-tilt))); grid-row: 1; padding-block-start: calc(var(--intro-tile) / 2); }
+		:where(.intro--layout-panels) .intro__choices::before { transform: var(--intro-ceiling); transform-origin: 50% 0; }
+		/* Every panel recedes to the one point over the middle of the ceiling, whichever place in its row it has. */
+		:where(.intro--layout-panels) .intro__choice::before { transform: var(--intro-ceiling); transform-origin: calc(50% + (2 * var(--intro-per) - 2 - 4 * var(--intro-place, 0)) * var(--intro-tile) * var(--intro-way, 1)) 0; inset-block-end: calc(-0.56% * var(--intro-tilt)); }
+		.intro__choice:where(.intro--layout-panels :nth-child(2)) { --intro-place: 1; }
+		.intro__choice:where(.intro--layout-panels :nth-child(3)) { --intro-place: 2; }
+		.intro__choice:where(.intro--layout-panels :nth-child(4)) { --intro-place: 3; }
+		.intro__choice:where(.intro--layout-panels .intro__choices:has(> :nth-child(5)) > :nth-child(3n + 1)) { --intro-place: 0; }
+		.intro__choice:where(.intro--layout-panels .intro__choices:has(> :nth-child(5)) > :nth-child(3n + 2)) { --intro-place: 1; }
+		.intro__choice:where(.intro--layout-panels .intro__choices:has(> :nth-child(5)) > :nth-child(3n + 3)) { --intro-place: 2; }
+		.intro__choices:where(.intro--layout-panels *):where(:dir(rtl)) { --intro-way: -1; }
 		.intro__content:where(.intro--layout-panels *, .intro--layout-panels .intro__inner--pictured *) { grid-row: 2; grid-column: 1 / -1; max-width: none; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--so-space-xl); align-items: end; padding-block: var(--so-space-sm) var(--so-space-xl); }
 		:where(.intro--layout-panels .intro__content) > * { grid-column: 1 / -1; }
 		:where(.intro--layout-panels .intro__content) > .intro__heading { grid-column: 1; font-size: calc(1.3 * var(--so-text-h1-size)); }
