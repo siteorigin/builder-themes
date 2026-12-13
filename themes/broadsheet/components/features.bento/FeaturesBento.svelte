@@ -41,10 +41,10 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	/** With no section heading the lead story's headline is the section's heading, at its level. */
 	const leadHeading = $derived(has(heading) ? itemHeading : headingLevel);
-	const leadCopy = $derived(has(featuredTitle) || has(featuredDescription) || has(featuredByline) || (has(featuredLabel) && has(featuredLink)));
+	const leadCopy = $derived(has(featuredTitle) || has(featuredDescription) || has(featuredByline) || (has(featuredLabel) && (so_editing || has(featuredLink))));
 	const picture = $derived(has(featuredImage) || so_editing);
 	const story = $derived(leadCopy || picture);
-	const filled = (item) => has(item.title) || has(item.description) || has(item.byline) || has(item.image) || (has(item.linkLabel) && has(item.link));
+	const filled = (item) => has(item.title) || has(item.description) || has(item.byline) || has(item.image) || (has(item.linkLabel) && (so_editing || has(item.link)));
 	const hasStories = $derived(story || items?.some(filled));
 
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -75,7 +75,7 @@
 				{#if has(featuredByline)}
 					<p data-so-text={so_text?.('featuredByline')} class={['bento__byline', so_o?.featuredByline]}>{featuredByline}</p>
 				{/if}
-				{#if has(featuredLabel) && has(featuredLink)}
+				{#if has(featuredLabel)}
 					<SoLink data-so-text={so_text?.('featuredLabel')} link={featuredLink} appearance="text" class={['bento__link', so_o?.featuredLink]}>{featuredLabel}</SoLink>
 				{/if}
 			</div>
@@ -106,7 +106,7 @@
 				{#if has(item.byline)}
 					<p data-so-text={so_text?.('items.byline', item.id)} class={['bento__byline', so_o?.cardByline, so_oi?.[item.id]?.cardByline]}>{item.byline}</p>
 				{/if}
-				{#if has(item.link) && has(item.linkLabel)}
+				{#if has(item.linkLabel)}
 					<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['bento__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
 				{/if}
 			</li>

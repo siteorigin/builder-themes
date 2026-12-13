@@ -753,9 +753,6 @@
 	],
 	"shownWhen": {
 		"featuredLabel": {
-			"has": [
-				"featuredLink"
-			],
 			"parts": [
 				[
 					"root",
@@ -767,9 +764,6 @@
 			]
 		},
 		"items.linkLabel": {
-			"has": [
-				"items.link"
-			],
 			"parts": [
 				[
 					"root",

@@ -18,6 +18,7 @@
 		variant_layout = 'default',
 		variant_size = 'section',
 		so_eager = false,
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -29,7 +30,7 @@
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
-	const filled = (item) => has(item.image) || has(item.title) || has(item.description) || (has(item.linkLabel) && has(item.link));
+	const filled = (item) => has(item.image) || has(item.title) || has(item.description) || (has(item.linkLabel) && (so_editing || has(item.link)));
 	const total = $derived(items?.filter(filled).length ?? 0);
 	const across = $derived(Math.min(total, variant_layout === 'four-columns' ? 4 : variant_layout === 'default' ? 3 : 2));
 
@@ -87,7 +88,7 @@
 								{/if}
 							</div>
 						{/if}
-						{#if has(item.linkLabel) && has(item.link)}
+						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
 						{/if}
 					</li>

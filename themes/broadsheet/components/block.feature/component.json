@@ -301,9 +301,6 @@
 			]
 		},
 		"linkLabel": {
-			"has": [
-				"link"
-			],
 			"parts": [
 				[
 					"root",

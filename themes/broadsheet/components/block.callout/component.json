@@ -249,9 +249,6 @@
 	"insertAs": "element",
 	"shownWhen": {
 		"actionLabel": {
-			"has": [
-				"actionLink"
-			],
 			"parts": [
 				[
 					"root",

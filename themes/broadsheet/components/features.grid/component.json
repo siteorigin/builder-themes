@@ -609,9 +609,6 @@
 	],
 	"shownWhen": {
 		"items.linkLabel": {
-			"has": [
-				"items.link"
-			],
 			"parts": [
 				[
 					"root",

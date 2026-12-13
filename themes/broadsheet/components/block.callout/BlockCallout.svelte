@@ -40,7 +40,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{@render prose(text)}</p>{/if}
-	{#if has(actionLabel) && has(actionLink)}
+	{#if has(actionLabel)}
 		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'text' ? 'text' : actionStyle === 'secondary' ? 'secondary' : 'primary'} class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
 	{/if}
 </div>
