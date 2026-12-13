@@ -562,18 +562,18 @@ export const DENTAL_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'new-patients', title: 'New patients', route: '/new-patients/', description: 'What to expect, what to bring and what appointments cost at {siteName}.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'New patients',
-          heading: 'New to {siteName}?',
-          lead: 'A short guide to your first visit: how to ask, what happens, what to bring and what appointments cost.',
-          facts: [
-            { icon: 'clock', label: '40-minute first visit, 20 for children' },
-            { icon: 'pound-sterling', label: `${FEE.newPatient} new patient examination` }
-          ],
-          actionLabel: REQUEST,
-          actionLink: pageLink('location'),
-          image: sampleImage('dental-consult')
-        }, { variant: { layout: 'split', facts: 'plain' } }),
+        // Home's raised hand, with a child's beside it: each has its own length of first visit.
+        b.place('hero.hands', {
+          heading: 'New here? Hands up.',
+          lead: 'Your first visit to {siteName}: how to ask, what happens, what to bring and what appointments cost.',
+          large: '40 minutes',
+          largeText: 'for your first visit',
+          small: '20 minutes',
+          smallText: 'for a child’s',
+          primaryLabel: REQUEST,
+          primaryLink: pageLink('location'),
+          note: `${FEE.newPatient} new patient examination`
+        }),
         b.place('content.visit', {
           heading: 'Two ways to read your first visit',
           lead: 'The large words are for reading aloud to a child. The small ones are for you.',

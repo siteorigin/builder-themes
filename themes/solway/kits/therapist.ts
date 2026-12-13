@@ -264,12 +264,19 @@ export const THERAPIST_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: `About ${PRACTITIONER}, the counsellor at {siteName}, and the room in Redland where sessions take place.` }, (b) => [
-        // The practitioner: portrait beside the full biography. Credentials are the owner's to add and are left empty.
+        // The listener from Home, on their own.
+        b.place('hero.quiet', {
+          heading: 'Mostly, I listen.',
+          title: `${PRACTITIONER}, counsellor`,
+          lead: 'One to one with adults, in person in Redland and online.',
+          primaryLabel: 'Ask about an introductory call',
+          primaryLink: pageLink('contact')
+        }, { variant: { face: 'listening' } }),
+        // The person herself: a portrait and her biography on the page itself. Credentials are the owner's to add and are left empty.
         b.place(
           'team.grid',
           {
             heading: `About ${PRACTITIONER.split(' ')[0]}`,
-            headingLevel: 'h1',
             people: [
               {
                 portrait: sampleImage('therapist-practitioner', `${PRACTITIONER} in the counselling room`),
@@ -284,7 +291,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               }
             ]
           },
-          { variant: { layout: 'profile' } }
+          { variant: { layout: 'roster' } }
         ),
         b.place(
           'content.media',
@@ -293,9 +300,10 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             heading: 'A quiet place to talk',
             body: [
               'Sessions take place in a calm, daylit room on the ground floor of a converted coach house in Redland. It is kept simple on purpose: two comfortable chairs, a small table with water and tissues, a few plants and a window onto a garden.',
-              'The room is step-free from the street, and there is a waiting area where you will not meet other clients. If you have any access needs, tell me and I will do what I can to meet them.'
+              'The room is step-free from the street, and there is a waiting area where you will not meet other clients. If you have any access needs, tell me and I will do what I can to meet them.',
+              `It is at ${ADDRESS_LINES.join(', ')}, a short walk from Redland station and several bus routes. There is on-street parking nearby, free after 6pm.`
             ],
-            points: [{ text: 'A short walk from Redland station and several bus routes' }, { text: 'On-street parking nearby, free after 6pm' }, { text: `Address: ${ADDRESS_LINES.join(', ')}` }],
+            points: [],
             image: sampleImage('therapist-room'),
             actionLabel: 'Fees and practical information',
             actionLink: pageLink('fees')
@@ -317,17 +325,14 @@ export const THERAPIST_KIT: SiteKit = siteKit(
       kitPage(
         { key: 'fees', title: 'Fees and practical information', route: '/fees/', description: 'What counselling sessions at {siteName} cost, how to pay and cancel, and how to find the room in Redland.' },
         (b) => [
-          b.place('intro.page', {
-            eyebrow: '',
-            heading: 'Fees and practical information',
+          // The one about to speak, from Home: what is paid for is their time.
+          b.place('hero.quiet', {
+            heading: 'Fifty minutes, all yours.',
+            title: `${FEE_IN_PERSON} in person, ${FEE_ONLINE} online`,
             lead: 'What sessions cost, how to pay, and everything practical about coming to the room or meeting online.',
-            facts: [
-              { icon: 'banknote', label: `${FEE_IN_PERSON} in person, ${FEE_ONLINE} online` },
-              { icon: 'clock', label: `Sessions last ${SESSION_LENGTH}` }
-            ],
-            actionLabel: 'How to pay and find the room',
-            actionLink: { ...pageLink('fees'), anchor: 'practical' }
-          }),
+            primaryLabel: 'How to pay and find the room',
+            primaryLink: { ...pageLink('fees'), anchor: 'practical' }
+          }, { variant: { face: 'speaking' } }),
           // The one place the fees live in full. The figures come from therapist-content.ts, as on Home and in each area.
           b.place('pricing.menu', {
             eyebrow: '',

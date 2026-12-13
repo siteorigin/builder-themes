@@ -1,0 +1,329 @@
+{
+	"componentId": "hero.hands",
+	"contractVersion": 1,
+	"name": "Opening with two raised hands",
+	"description": "A grown-up's hand and a child's go up together, each with how long their first visit takes beneath it, beside a short heading. Use on a new patients page, for a school, a swimming club or anyone who welcomes adults and children for the first time.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"new patients",
+		"dentist",
+		"children",
+		"first visit",
+		"hand",
+		"welcome"
+	],
+	"icon": "hand",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "New here? Hands up.",
+			"description": "A few short words.",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Say what this page helps with.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"large": {
+			"type": "string",
+			"label": "Under the large hand",
+			"default": "40 minutes",
+			"sampleDefault": true
+		},
+		"largeText": {
+			"type": "string",
+			"label": "Under the large hand: text",
+			"default": "for your first visit",
+			"sampleDefault": true
+		},
+		"small": {
+			"type": "string",
+			"label": "Under the small hand",
+			"default": "20 minutes",
+			"sampleDefault": true
+		},
+		"smallText": {
+			"type": "string",
+			"label": "Under the small hand: text",
+			"default": "for a child’s",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note beside the button",
+			"default": "",
+			"description": "A fact that helps someone ask, such as what a first visit costs.",
+			"group": "Actions"
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"large",
+		"largeText",
+		"small",
+		"smallText",
+		"note",
+		"primaryLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "large",
+					"tag": "p",
+					"text": {
+						"$prop": "large"
+					},
+					"when": {
+						"$prop": "large"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "largeText",
+					"tag": "p",
+					"text": {
+						"$prop": "largeText"
+					},
+					"when": {
+						"$prop": "largeText"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "small",
+					"tag": "p",
+					"text": {
+						"$prop": "small"
+					},
+					"when": {
+						"$prop": "small"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "smallText",
+					"tag": "p",
+					"text": {
+						"$prop": "smallText"
+					},
+					"when": {
+						"$prop": "smallText"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "primaryLink"
+					},
+					"label": {
+						"$prop": "primaryLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "primaryLabel"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"columnGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Hands",
+			"styleControls": [
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Words under a hand",
+			"styleControls": [
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Opening colour"
+				},
+				"default": {
+					"label": "Page background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A swimming club",
+			"props": {
+				"heading": "First lesson? Hands up.",
+				"large": "45 minutes",
+				"largeText": "for grown-ups",
+				"small": "30 minutes",
+				"smallText": "for under-eights"
+			}
+		}
+	],
+	"fullListingOnly": true
+}

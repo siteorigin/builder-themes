@@ -2,9 +2,8 @@
 	/**
 	 * One large sentence with a picture as a part of it. Object: a thing cut out from its background stands against the
 	 * last words, a little in front of them, on plain colour. Lying: someone seen from above, cut out too, lies across
-	 * the page, with the first half of the sentence over them and the second under; on a phone the same picture is turned
-	 * upright, so they lie the length of the screen. With no picture the sentence stands
-	 * alone.
+	 * the page, with the first half of the sentence over them and the second under. On a phone they lie across it too, from
+	 * edge to edge, and the sentence is set as wide as they are. With no picture the sentence stands alone.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -35,7 +34,7 @@
 	const pictured = $derived(has(image));
 	const primary = $derived(has(primaryLabel) && has(primaryLink));
 	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
-	const sizes = $derived(variant_layout === 'lying' ? '(min-width: 768px) 100vw, 160vw' : '(min-width: 768px) 42vw, 75vw');
+	const sizes = $derived(variant_layout === 'lying' ? '100vw' : '(min-width: 768px) 42vw, 75vw');
 </script>
 
 <section class={['sentence', 'so-section', `sentence--layout-${variant_layout}`, `sentence--tone-${variant_tone}`, pictured && 'sentence--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -141,14 +140,14 @@
 		height: auto;
 	}
 
-	/* Lying: the picture is turned upright on a phone, its length the length of the figure. */
+	/* Lying: they are flat across the page at every width. */
 	.sentence__heading:where(.sentence--layout-lying *) {
 		display: contents;
 	}
 	:is(.sentence__before, .sentence__after):where(.sentence--layout-lying *) {
 		z-index: 1;
 		font-family: var(--so-text-display-family);
-		font-size: clamp(var(--so-text-h1-size), 12cqi, calc(var(--so-text-display-size) * 1.76));
+		font-size: clamp(var(--so-text-h2-size), 12.8cqi, calc(var(--so-text-display-size) * 1.76));
 		line-height: 1;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -164,8 +163,8 @@
 		container-type: size;
 		position: relative;
 		order: 1;
-		height: calc(min(110cqi, 36rem) * var(--sentence-scale));
-		margin-block: -5cqi;
+		height: calc(54cqi * var(--sentence-scale));
+		margin-block: 2cqi;
 		margin-inline: calc(-1 * var(--so-container-gutter));
 	}
 	:where(.sentence--layout-lying) :global(.sentence__picture) {
@@ -178,9 +177,8 @@
 	}
 	@container opening (max-width: 767.98px) {
 		:where(.sentence--layout-lying) :global(.sentence__picture) {
-			width: 96cqh;
-			height: 100cqw;
-			rotate: 90deg;
+			width: 100cqw;
+			height: 100cqh;
 		}
 		.sentence__foot:where(.sentence--layout-lying *),
 		.sentence__who:where(.sentence--layout-lying *) {
