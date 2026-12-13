@@ -2,7 +2,7 @@
 	"componentId": "listing.cards",
 	"contractVersion": 1,
 	"name": "Listing cards",
-	"description": "An index of rooms, tours, homes or units, built to be compared. Each card is a picture (or a home's plan, whole on a white sheet) with its status on a solid tag, the title and a summary, then the same labelled facts in the same order on every card (a small fact band, such as Sleeps, Bed and Size), then the price with its basis and a visible cue; the whole card links to its page. Choose Grid (three columns on a desktop) or Rows (a ruled comparison: picture, text, facts in fixed columns, price). The entries can come from a collection. Use for a rooms page, a tour list, properties for sale or the homes of a development.",
+	"description": "Compare rooms, tours or homes in a grid, ruled rows or a column of colour. Lead with photographs or whole plans and give each entry the same labelled facts, status, price and link. Use a collection or write each card here.",
 	"category": "content",
 	"tags": [
 		"rooms",
@@ -437,7 +437,16 @@
 					"label": "Three"
 				}
 			],
-			"description": "How many cards sit side by side on a wide screen in the Grid layout. Two on a tablet, one on a phone."
+			"description": "How many cards sit side by side on a wide screen in the Grid layout. Two on a tablet, one on a phone.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				}
+			]
 		},
 		"cardCue": {
 			"type": "string",
@@ -449,7 +458,48 @@
 			"type": "string",
 			"label": "Picture label",
 			"default": "",
-			"description": "Optional words shown with every card's picture (on its corner in a grid, under it in rows), such as Illustrative rendering. Empty shows none."
+			"description": "A note that applies to all photographs, such as “Illustrative rendering”. Always shown below the picture in rows and on a wide first entry."
+		},
+		"labelBelow": {
+			"type": "boolean",
+			"label": "Put labels below photographs",
+			"default": false,
+			"description": "Long labels always appear below the photograph.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			]
+		},
+		"fitPhotos": {
+			"type": "boolean",
+			"label": "Show whole photographs",
+			"default": false,
+			"description": "Keep the complete photograph inside the frame, including the edges of tall pictures."
+		},
+		"statusByTitle": {
+			"type": "boolean",
+			"label": "Status above the title",
+			"default": false,
+			"description": "Long statuses and labelled photographs always use this position.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				}
+			]
+		},
+		"showSummary": {
+			"type": "boolean",
+			"label": "Show summaries",
+			"default": true
 		},
 		"actionLabel": {
 			"type": "string",
@@ -521,7 +571,7 @@
 					"label": "Opens the list, as wide as it is"
 				}
 			],
-			"description": "Opens the list on its first entry: a picture as wide as the list, then that entry’s line set large beside its price. Needs a picture."
+			"description": "Let the first entry open the list with a wide photograph and a line of its own. Without a line, its summary appears beside the price."
 		},
 		"items": {
 			"type": "list",
@@ -841,9 +891,19 @@
 			"nodeId": "image",
 			"label": "Picture",
 			"styleControls": [
-				"radius"
+				"radius",
+				"objectPosition"
 			],
 			"list": "items"
+		},
+		"imageLabel": {
+			"nodeId": "imageLabel",
+			"label": "Photograph label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
 		},
 		"body": {
 			"nodeId": "body",
@@ -852,7 +912,8 @@
 				"gap",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "items"
 		},
 		"kicker": {
 			"nodeId": "kicker",
@@ -860,7 +921,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"title": {
 			"nodeId": "title",
@@ -878,7 +940,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "items"
 		},
 		"facts": {
 			"nodeId": "facts",
@@ -910,7 +973,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"status": {
 			"nodeId": "status",
@@ -927,7 +991,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"plan": {
 			"nodeId": "plan",
@@ -1013,7 +1078,11 @@
 			"label": "Opening picture",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -1071,7 +1140,7 @@
 					"label": "Ruled rows"
 				},
 				"column": {
-					"label": "Particulars in a column of colour"
+					"label": "Colour column"
 				}
 			}
 		},
@@ -1081,7 +1150,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -1197,5 +1266,41 @@
 			"of": 12,
 			"sizing": "space"
 		}
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"items.priceNote": {
+			"has": [
+				"items.title",
+				"items.price"
+			]
+		},
+		"items.status": {
+			"has": [
+				"items.title"
+			]
+		},
+		"items.price": {
+			"has": [
+				"items.title"
+			]
+		},
+		"items.kicker": {
+			"has": [
+				"items.title"
+			]
+		},
+		"items.summary": {
+			"has": [
+				"items.title"
+			]
+		}
+	},
+	"clippedPictures": [
+		"view"
 	]
 }

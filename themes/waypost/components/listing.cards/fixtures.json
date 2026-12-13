@@ -4430,5 +4430,1113 @@
 				}
 			]
 		}
+	},
+	"after-wide-1": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"firstEntry": "wide",
+			"items": [
+				{
+					"id": "home-0",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "Guide price £1,150,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard."
+				},
+				{
+					"id": "home-1",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold STC",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "auto",
+					"fact4": "Freehold"
+				}
+			]
+		}
+	},
+	"after-wide-2": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"firstEntry": "wide",
+			"items": [
+				{
+					"id": "home-0",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "Guide price £1,150,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard."
+				},
+				{
+					"id": "home-1",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold STC",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "auto",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "home-2",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed",
+					"fact4": "Freehold"
+				}
+			]
+		}
+	},
+	"after-wide-3": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"firstEntry": "wide",
+			"items": [
+				{
+					"id": "home-0",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "Guide price £1,150,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard."
+				},
+				{
+					"id": "home-1",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold STC",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "auto",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "home-2",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "home-3",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open",
+					"fact4": "Leasehold"
+				}
+			]
+		}
+	},
+	"after-wide-5": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"firstEntry": "wide",
+			"items": [
+				{
+					"id": "home-0",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "Guide price £1,150,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard."
+				},
+				{
+					"id": "home-1",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold STC",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "auto",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "home-2",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "home-3",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open",
+					"fact4": "Leasehold"
+				},
+				{
+					"id": "home-4",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "home-5",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "A",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold"
+				}
+			]
+		}
+	},
+	"extended-labels-grid": {
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Overnight stays",
+			"heading": "The rooms and their outlook",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": ""
+					},
+					"title": "Valley Room",
+					"kicker": "Double room",
+					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
+					"fact1": "2 adults",
+					"fact2": "King",
+					"fact3": "34 m²",
+					"price": "From£165PerPersonIncludingBreakfastAndAfternoonTea",
+					"priceNote": "Rates are indicative. A supplement applies in the school holidays.",
+					"status": "Available on weekends from October to March and over the spring bank holiday, subject to cancellation of a long stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": ""
+					},
+					"title": "Loft Suite",
+					"kicker": "Suite",
+					"summary": "Exposed beams, a reading corner and a rain shower under the roof.",
+					"fact1": "3 adults",
+					"fact2": "Super-king",
+					"fact3": "52 m²",
+					"price": "From £240 a night",
+					"priceNote": "Illustrative rate",
+					"status": "RoomsCurrentlyClosedDuringTheRenovationOfTheEastWingAndTheAdjacentBedrooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-2"
+					},
+					"statusKind": "closed"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": ""
+					},
+					"title": "Garden Room",
+					"kicker": "Double room",
+					"summary": "Doors to a small terrace and the walled garden, on the ground floor.",
+					"fact1": "2 adults",
+					"fact2": "Double",
+					"fact3": "28 m²",
+					"price": "From £140 a night",
+					"priceNote": "Illustrative rate",
+					"status": "Under offer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-3"
+					},
+					"statusKind": "pending"
+				}
+			],
+			"imageLabel": "Illustrative rendering of the interior before finishing. The position of the furniture, materials and fittings may change without notice.",
+			"cardCue": "CheckAvailabilityForAllOurRoomsThenRequestAViewingNow"
+		}
+	},
+	"extended-labels-rows": {
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Overnight stays",
+			"heading": "The rooms and their outlook",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": ""
+					},
+					"title": "Valley Room",
+					"kicker": "Double room",
+					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
+					"fact1": "2 adults",
+					"fact2": "King",
+					"fact3": "34 m²",
+					"price": "From£165PerPersonIncludingBreakfastAndAfternoonTea",
+					"priceNote": "Rates are indicative. A supplement applies in the school holidays.",
+					"status": "Available on weekends from October to March and over the spring bank holiday, subject to cancellation of a long stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": ""
+					},
+					"title": "Loft Suite",
+					"kicker": "Suite",
+					"summary": "Exposed beams, a reading corner and a rain shower under the roof.",
+					"fact1": "3 adults",
+					"fact2": "Super-king",
+					"fact3": "52 m²",
+					"price": "From £240 a night",
+					"priceNote": "Illustrative rate",
+					"status": "RoomsCurrentlyClosedDuringTheRenovationOfTheEastWingAndTheAdjacentBedrooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-2"
+					},
+					"statusKind": "closed"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": ""
+					},
+					"title": "Garden Room",
+					"kicker": "Double room",
+					"summary": "Doors to a small terrace and the walled garden, on the ground floor.",
+					"fact1": "2 adults",
+					"fact2": "Double",
+					"fact3": "28 m²",
+					"price": "From £140 a night",
+					"priceNote": "Illustrative rate",
+					"status": "Under offer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-3"
+					},
+					"statusKind": "pending"
+				}
+			],
+			"imageLabel": "Illustrative rendering of the interior before finishing. The position of the furniture, materials and fittings may change without notice.",
+			"cardCue": "CheckAvailabilityForAllOurRoomsThenRequestAViewingNow"
+		}
+	},
+	"extended-labels-column": {
+		"variants": {
+			"layout": "column",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Overnight stays",
+			"heading": "The rooms and their outlook",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": ""
+					},
+					"title": "Valley Room",
+					"kicker": "Double room",
+					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
+					"fact1": "2 adults",
+					"fact2": "King",
+					"fact3": "34 m²",
+					"price": "From£165PerPersonIncludingBreakfastAndAfternoonTea",
+					"priceNote": "Rates are indicative. A supplement applies in the school holidays.",
+					"status": "Available on weekends from October to March and over the spring bank holiday, subject to cancellation of a long stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": ""
+					},
+					"title": "Loft Suite",
+					"kicker": "Suite",
+					"summary": "Exposed beams, a reading corner and a rain shower under the roof.",
+					"fact1": "3 adults",
+					"fact2": "Super-king",
+					"fact3": "52 m²",
+					"price": "From £240 a night",
+					"priceNote": "Illustrative rate",
+					"status": "RoomsCurrentlyClosedDuringTheRenovationOfTheEastWingAndTheAdjacentBedrooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-2"
+					},
+					"statusKind": "closed"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": ""
+					},
+					"title": "Garden Room",
+					"kicker": "Double room",
+					"summary": "Doors to a small terrace and the walled garden, on the ground floor.",
+					"fact1": "2 adults",
+					"fact2": "Double",
+					"fact3": "28 m²",
+					"price": "From £140 a night",
+					"priceNote": "Illustrative rate",
+					"status": "Under offer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-3"
+					},
+					"statusKind": "pending"
+				}
+			],
+			"imageLabel": "Illustrative rendering of the interior before finishing. The position of the furniture, materials and fittings may change without notice.",
+			"cardCue": "CheckAvailabilityForAllOurRoomsThenRequestAViewingNow"
+		}
+	},
+	"image-credit": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes on the hill and by the quay",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "Guide price £1,150,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open",
+					"fact4": "Freehold",
+					"wide": {
+						"assetId": "@media:hh-p6-2",
+						"alt": ""
+					},
+					"line": "The kitchen opens onto the orchard."
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold STC",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "auto",
+					"fact4": "Freehold"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed",
+					"fact4": "Freehold"
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating",
+			"factLabel4": "Tenure",
+			"firstEntry": "wide",
+			"imageLabel": "Illustrative view"
+		}
+	},
+	"no-line": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"firstEntry": "wide",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": ""
+					},
+					"title": "Valley Room",
+					"kicker": "Double room",
+					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
+					"fact1": "2 adults",
+					"fact2": "King",
+					"fact3": "34 m²",
+					"price": "From £165 a night",
+					"priceNote": "Illustrative rate",
+					"status": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-1"
+					}
+				}
+			]
+		}
+	},
+	"incomplete-records": {
+		"props": {
+			"heading": "The ground floor",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"title": "",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "Garden Room",
+					"priceNote": "Rate on application",
+					"price": "",
+					"status": "Let agreed",
+					"fact2": "King"
+				},
+				{
+					"id": "c",
+					"title": "South Room",
+					"status": "Let",
+					"fact1": "2 adults"
+				}
+			]
+		}
+	},
+	"two-plans": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Four homes beside the water",
+			"lead": "",
+			"cardCue": "See the floorplan",
+			"imageLabel": "Illustrative rendering",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:sr-unit-a",
+						"alt": ""
+					},
+					"title": "Quay One",
+					"kicker": "One bedroom",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "1",
+					"fact2": "54 m²",
+					"fact3": "Balcony",
+					"price": "From £325,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/0"
+					},
+					"statusKind": "open",
+					"plan": {
+						"assetId": "@media:sr-plan-a",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"title": "Quay Two",
+					"kicker": "Two bedrooms",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "2",
+					"fact2": "78 m²",
+					"fact3": "Balcony",
+					"price": "From £435,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/1"
+					},
+					"statusKind": "open",
+					"plan": {
+						"assetId": "@media:sr-plan-b",
+						"alt": ""
+					}
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Size",
+			"factLabel3": "Outside",
+			"leadWith": "plan",
+			"columns": "2"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"action-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"actionLabel": "Compare rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"no-destination": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"actionLabel": "Compare rooms"
+		}
+	},
+	"labels-below": {
+		"props": {
+			"lead": "",
+			"heading": "Rooms overlooking the garden",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": ""
+					},
+					"title": "Valley Room",
+					"kicker": "Double room",
+					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
+					"fact1": "2 adults",
+					"fact2": "King",
+					"fact3": "34 m²",
+					"price": "From £165 a night",
+					"priceNote": "Illustrative rate",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": ""
+					},
+					"title": "Loft Suite",
+					"kicker": "Suite",
+					"summary": "Exposed beams, a reading corner and a rain shower under the roof.",
+					"fact1": "3 adults",
+					"fact2": "Super-king",
+					"fact3": "52 m²",
+					"price": "From £240 a night",
+					"priceNote": "Illustrative rate",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-2"
+					}
+				}
+			],
+			"imageLabel": "Illustrative views",
+			"labelBelow": true,
+			"statusByTitle": true,
+			"fitPhotos": true,
+			"showSummary": false
+		}
+	},
+	"status-by-title": {
+		"props": {
+			"lead": "",
+			"heading": "Rooms overlooking the garden",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": ""
+					},
+					"title": "Valley Room",
+					"kicker": "Double room",
+					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
+					"fact1": "2 adults",
+					"fact2": "King",
+					"fact3": "34 m²",
+					"price": "From £165 a night",
+					"priceNote": "Illustrative rate",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": ""
+					},
+					"title": "Loft Suite",
+					"kicker": "Suite",
+					"summary": "Exposed beams, a reading corner and a rain shower under the roof.",
+					"fact1": "3 adults",
+					"fact2": "Super-king",
+					"fact3": "52 m²",
+					"price": "From £240 a night",
+					"priceNote": "Illustrative rate",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-2"
+					}
+				}
+			],
+			"statusByTitle": true
+		}
+	},
+	"wide-cue": {
+		"props": {
+			"lead": "",
+			"heading": "Rooms overlooking the garden",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": ""
+					},
+					"title": "Valley Room",
+					"kicker": "Double room",
+					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
+					"fact1": "2 adults",
+					"fact2": "King",
+					"fact3": "34 m²",
+					"price": "From £165 a night",
+					"priceNote": "Illustrative rate",
+					"status": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": ""
+					},
+					"title": "Loft Suite",
+					"kicker": "Suite",
+					"summary": "Exposed beams, a reading corner and a rain shower under the roof.",
+					"fact1": "3 adults",
+					"fact2": "Super-king",
+					"fact3": "52 m²",
+					"price": "From £240 a night",
+					"priceNote": "Illustrative rate",
+					"status": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": ""
+					},
+					"title": "Garden Room",
+					"kicker": "Double room",
+					"summary": "Doors to a small terrace and the walled garden, on the ground floor.",
+					"fact1": "2 adults",
+					"fact2": "Double",
+					"fact3": "28 m²",
+					"price": "From £140 a night",
+					"priceNote": "Illustrative rate",
+					"status": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-3"
+					}
+				}
+			],
+			"cardCue": "WIDEWWWWWWWWWW"
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"large-plans": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Four homes beside the water",
+			"lead": "",
+			"cardCue": "See the floorplan",
+			"imageLabel": "Illustrative rendering",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:sr-unit-a",
+						"alt": ""
+					},
+					"title": "Quay One",
+					"kicker": "One bedroom",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "1",
+					"fact2": "54 m²",
+					"fact3": "Balcony",
+					"price": "From £325,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/0"
+					},
+					"statusKind": "open",
+					"plan": {
+						"assetId": "@media:sr-plan-a",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"title": "Quay Two",
+					"kicker": "Two bedrooms",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "2",
+					"fact2": "78 m²",
+					"fact3": "Balcony",
+					"price": "From £435,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/1"
+					},
+					"statusKind": "open",
+					"plan": {
+						"assetId": "@media:sr-plan-b",
+						"alt": ""
+					}
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Size",
+			"factLabel3": "Outside",
+			"leadWith": "plan"
+		},
+		"variants": {
+			"layout": "rows"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureWidthScale": 125
+				}
+			}
+		}
 	}
 }
