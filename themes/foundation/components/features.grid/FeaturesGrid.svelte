@@ -16,6 +16,11 @@
 		headingLevel = 'h2',
 		lead = 'Take one service on its own or the whole project from first visit to handover. Every stage has a fixed fee, agreed before work begins.',
 		items = [],
+		visual = 'default',
+		imageShape = 'default',
+		linkStyle = 'text',
+		so_editing = false,
+		so_eager = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -28,28 +33,19 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
+	const pictures = $derived(visual === 'default' || visual === 'marks' || visual === 'pictures');
+	const icons = $derived(visual === 'default' || visual === 'icons');
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
-	/**
-	 * A picture of a photo's shape (from 4:3 to 5:2: a thumbnail or a screenshot) runs across the card at its own shape.
-	 * Any other stands as a mark of one height in every card: a square app icon or logo, a portrait, a wordmark or
-	 * banner far wider than tall, or one whose size is unknown.
-	 */
-	const landscape = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
-	/** Among photographs an upright one is a photograph too, not a mark: it is cropped to the shape its neighbours have. */
-	const upright = (image) => Number(image?.width) >= 320 && Number(image?.height) >= Number(image?.width) * 1.15 && Number(image?.height) <= Number(image?.width) * 2;
-	const photographs = $derived(items.some((item) => landscape(item.image)));
-	const cropped = (image) => photographs && upright(image);
-	const wide = (image) => landscape(image) || cropped(image);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	hidden={!so_editing && !hasIntro && !has(items)}
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, `features--${so_editing ? 'editing' : 'site'}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['features__inner', so_o?.container]}>
@@ -74,25 +70,34 @@
 		{/if}
 		{#if has(items)}
 			<ul class={['features__grid', so_o?.grid]}>
-				{#each items as item (item.id)}
-					<li class={['features__card', !has(item.image) && 'features__card--icon', so_o?.card, so_oi?.[item.id]?.card]}>
-						<div class={['features__mark', has(item.image) && wide(item.image) && 'features__mark--wide']}>
-							{#if has(item.image)}
-								{#if wide(item.image)}
-									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', cropped(item.image) && 'features__image--cropped', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-								{:else}
-									<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-								{/if}
-							{:else}
-								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+				{#each items as item, i (item.id)}
+					{#if so_editing || has(item.title) || has(item.description) || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link))}
+						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if pictures && has(item.image)}
+								<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
+									<SoImage
+										image={item.image}
+										eager={so_eager && i === 0}
+										sizes={visual === 'marks' ? 'auto, 10rem' : 'auto, (min-width: 768px) 50vw, 100vw'}
+										class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
+									/>
+								</div>
+							{:else if icons && has(item.icon)}
+								<div class="features__mark">
+									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+								</div>
 							{/if}
-						</div>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
-						{/if}
-					</li>
+							{#if has(item.title)}
+								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+							{/if}
+							{#if has(item.description)}
+								<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
+							{/if}
+							{#if has(item.linkLabel) && (has(item.link) || so_editing)}
+								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance={linkStyle} class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -107,6 +112,11 @@
 		color: var(--so-color-text);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
+		overflow-wrap: anywhere;
+	}
+	.features--site:where(:has(.features__grid:only-child:empty)),
+	.features__grid:where(:empty) {
+		display: none;
 	}
 	.features:where(.features--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -163,7 +173,7 @@
 		color: var(--so-color-accent);
 	}
 	.features__heading {
-		max-width: 760px;
+		max-width: var(--so-container-reading);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -173,7 +183,7 @@
 	}
 	.features__lead {
 		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
+		max-width: 34em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -184,7 +194,6 @@
 	}
 	:where(.features--tone-inverse) .features__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	/* No panel and no fill: the services read as the columns of one printed page. */
@@ -196,6 +205,7 @@
 	/* The card's four rows line up with its neighbours' across the panel. */
 	.features__card {
 		display: grid;
+		min-width: 0;
 		grid-row: span 4;
 		grid-template-rows: subgrid;
 		grid-template-columns: minmax(0, 1fr);
@@ -212,7 +222,7 @@
 		}
 	}
 	/* A wide picture is edge enough: no line over it. */
-	.features__card:where(:not(.features__card--icon):has(.features__mark--wide)) {
+	:where(.features:not(.features--visual-marks)) .features__card:where(:has(.features__frame)) {
 		padding-block-start: 0;
 		border-block-start: 0;
 	}
@@ -226,31 +236,44 @@
 	:where(.features--tone-inverse) .features__mark {
 		color: var(--so-color-accent);
 	}
-	/* A card's own picture keeps its colours, untouched by the icon's tint, and never stretches: a mark stands 3rem tall
-	   at its own width, and a wide picture runs the card's width at its own height. */
-	:where(.features__mark) :global(.features__image) {
-		width: auto;
-		max-width: 100%;
-		height: 3rem;
-		object-fit: contain;
+	/* Use the chosen crop for every photograph. A separate treatment
+	   preserves the proportions and colour of logos and small marks. */
+	.features__frame {
+		min-width: 0;
+		overflow: hidden;
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+		margin-block-end: var(--so-space-md);
 	}
-	:where(.features__mark) :global(.features__image--wide) {
+	:where(.features__frame) :global(.features__image) {
+		display: block;
 		width: 100%;
 		height: auto;
-		border-radius: var(--so-radius-picture, var(--so-radius-sm));
-	}
-	:where(.features__mark) :global(.features__image--cropped) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 	}
-	/* Side by side, photographs of different shapes are cut to one, so the titles under them start on one line. */
-	@media (min-width: 768px) {
-		:where(.features__mark) :global(.features__image--wide) {
-			aspect-ratio: 4 / 3;
-			object-fit: cover;
-		}
+	:where(.features--shape-square .features__frame) :global(.features__image) {
+		aspect-ratio: 1;
+	}
+	:where(.features--shape-wide .features__frame) :global(.features__image) {
+		aspect-ratio: 16 / 9;
+	}
+	:where(.features--shape-portrait .features__frame) :global(.features__image) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.features--visual-marks) .features__frame {
+		width: fit-content;
+		max-width: 100%;
+		border-radius: 0;
+	}
+	:where(.features--visual-marks .features__frame) :global(.features__image) {
+		width: auto;
+		max-width: 100%;
+		height: 3rem;
+		aspect-ratio: auto;
+		object-fit: contain;
 	}
 	.features__title {
+		text-wrap: pretty;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -265,13 +288,13 @@
 	}
 	:where(.features--tone-inverse) .features__text {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 	:where(.features__card) :global(.features__link) {
 		justify-content: start;
 		width: fit-content;
 		min-height: 44px;
 		margin-block-start: var(--so-space-md);
+		align-self: start;
 		text-align: start;
 	}
 
@@ -283,15 +306,15 @@
 		.features__grid {
 			row-gap: var(--so-space-lg);
 		}
-		.features__card:where(.features__card--icon) {
-			grid-template-columns: auto minmax(0, 1fr);
+		.features__card:where(:has(.features__mark + .features__title)) {
+			grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
 			column-gap: var(--so-space-sm);
 		}
-		:where(.features__card--icon) .features__text,
-		:where(.features__card--icon) > :global(.features__link) {
+		:where(.features__card:has(.features__mark)) .features__text,
+		:where(.features__card:has(.features__mark)) > :global(.features__link) {
 			grid-column: 1 / -1;
 		}
-		:where(.features__card--icon) .features__mark {
+		:where(.features__card:has(.features__mark)) .features__mark {
 			height: calc(1em * var(--so-text-h3-line-height));
 			margin-block-end: 0;
 		}
@@ -299,7 +322,22 @@
 
 	@media (min-width: 768px) {
 		.features__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, (100% - var(--so-space-2xl)) / 2)), 1fr));
+		}
+
+		/* When a neighbour has no label or icon the other rows stay on
+		   their shared baselines. */
+		.features__title {
+			grid-row: 2;
+		}
+		.features__text {
+			grid-row: 3;
+		}
+		:where(.features__card) :global(.features__link) {
+			grid-row: 4;
+		}
+		.features__card:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
 		}
 
 		/* Pinned: the heading stays in view beside one column of cards while they scroll past. They lie on the site's
@@ -334,7 +372,7 @@
 
 	@media (min-width: 1024px) {
 		.features__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, (100% - 2 * var(--so-space-2xl)) / 3)), 1fr));
 		}
 		/* The title and its lead share one line of the page, the title at the start and the lead over the last columns,
 		   resting on the title's foot. */
@@ -347,6 +385,10 @@
 		:where(.features:not(.features--layout-sticky-split)) .features__intro-copy {
 			grid-column: 2;
 		}
+		:where(.features:not(.features--layout-sticky-split)) .features__intro-copy:where(:only-child),
+		:where(.features:not(.features--layout-sticky-split)) .features__intro-title:where(:only-child) {
+			grid-column: 1 / -1;
+		}
 		/* Alone, the heading keeps a little more room over the cards. */
 		:where(.features:not(.features--layout-sticky-split)) .features__intro-title:where(:only-child:has(> :only-child)) {
 			padding-block-end: var(--so-space-xs);
@@ -357,11 +399,14 @@
 		:where(.features--layout-sticky-split) .features__lead {
 			margin-block-start: var(--so-space-md);
 		}
+		.features__card:where(:last-child:nth-child(odd)) {
+			grid-column: auto;
+		}
 		:where(.features--layout-two-columns) .features__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, (100% - var(--so-space-2xl)) / 2)), 1fr));
 		}
 		:where(.features--layout-four-columns) .features__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, (100% - 3 * var(--so-space-xl)) / 4)), 1fr));
 		}
 		:where(.features--layout-four-columns) .features__grid {
 			column-gap: var(--so-space-xl);
@@ -373,20 +418,73 @@
 			grid-column: 1 / -1;
 		}
 	}
-	/* On a tablet three cards keep to one row of three; any other odd last card takes the whole row of two. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.features__grid:where(:has(> :nth-child(3):last-child)) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			column-gap: var(--so-space-lg);
+	/* A single service and each ledger row use the same site columns as
+	   the pinned introduction. Without a photo, the title takes its place. */
+	:where(.features--layout-ledger) .features__grid,
+	.features__grid:where(:has(> :only-child)) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	@media (min-width: 1024px) {
+		:where(.features--layout-default, .features--layout-four-columns) .features__grid:where(:has(> :nth-child(2):last-child)) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, (100% - var(--so-space-2xl)) / 2)), 1fr));
 		}
-		:where(.features--layout-sticky-split) .features__grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		.features__card:where(:last-child:nth-child(odd):not(:nth-child(3))) {
-			grid-column: 1 / -1;
+		:where(.features--layout-four-columns) .features__grid:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, (100% - 2 * var(--so-space-2xl)) / 3)), 1fr));
 		}
 	}
-
+	@media (min-width: 768px) {
+		:where(.features--layout-ledger) .features__card,
+		:where(.features:not(.features--layout-sticky-split)) .features__card:where(:only-child) {
+			--service-columns: max(2, var(--so-grid-columns));
+			--service-span: round(max(1, min(var(--service-columns) - 1, var(--service-columns) * var(--features-split) / 12)), 1);
+			--service-line: calc(var(--service-span) + 1);
+			grid-row: auto;
+			grid-template-rows: auto;
+			grid-template-columns: repeat(var(--service-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: baseline;
+			padding-block-start: var(--so-space-lg);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		}
+		:where(.features--layout-ledger .features__card, .features:not(.features--layout-sticky-split) .features__card:only-child) .features__mark {
+			grid-column: 1 / var(--service-line);
+		}
+		:where(.features--layout-ledger .features__card, .features:not(.features--layout-sticky-split) .features__card:only-child) .features__title {
+			grid-column: 1 / var(--service-line);
+			grid-row: 2;
+		}
+		:where(.features--layout-ledger .features__card, .features:not(.features--layout-sticky-split) .features__card:only-child) .features__text {
+			grid-row: 2;
+			grid-column: var(--service-line) / -1;
+			margin-block-start: 0;
+		}
+		:where(.features--layout-ledger .features__card, .features:not(.features--layout-sticky-split) .features__card:only-child) :global(.features__link) {
+			grid-row: 3;
+			grid-column: var(--service-line) / -1;
+		}
+		:where(.features--layout-ledger .features__card, .features:not(.features--layout-sticky-split) .features__card:only-child) .features__frame {
+			grid-column: 1 / var(--service-line);
+			grid-row: 1 / 4;
+			align-self: center;
+			margin-block-end: 0;
+		}
+		:where(.features--layout-ledger .features__card, .features:not(.features--layout-sticky-split) .features__card:only-child) :where(.features__frame) + .features__title {
+			grid-column: var(--service-line) / -1;
+			grid-row: 1;
+			align-self: end;
+			padding-block-end: var(--so-space-xs);
+		}
+		:where(.features--layout-ledger) .features__card:where(:has(.features__frame)),
+		:where(.features:not(.features--layout-sticky-split)) .features__card:where(:only-child):where(:has(.features__frame)) {
+			grid-template-rows: 1fr auto 1fr;
+		}
+		:where(.features--layout-ledger, .features__grid:has(> :only-child)) .features__title:where(:only-child) {
+			grid-column: 1 / -1;
+		}
+		:where(.features--layout-ledger) .features__frame {
+			max-width: 18rem;
+		}
+	}
 	/* Printed, the pinned heading takes its place above the cards. */
 	@media print {
 		:where(.features--layout-sticky-split) .features__inner {

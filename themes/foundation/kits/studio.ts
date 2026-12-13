@@ -31,8 +31,6 @@ const UNDER_THE_STRIPS = {
     tablet: { paddingInline: tok('space.md'), paddingBlock: tok('space.lg') },
     phone: { columnGap: '0px', paddingInline: tok('container.gutter'), paddingBlock: tok('space.lg') }
   },
-  // The strip of the picture over each column is its sign, so it needs no icon.
-  cardIcon: { base: { hidden: true } },
   cardTitle: { base: { textStyle: tok('text.h2'), fontSize: 'clamp(1.5rem, 2.9vw, 3.25rem)' }, tablet: { textStyle: tok('text.h3') }, phone: { textStyle: tok('text.h2') } }
 };
 
@@ -322,6 +320,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         } }),
         // The page title above introduces these four hours. Without a title of its own, the grid starts with H2 items.
         lit(b, b.place('features.grid', {
+          visual: 'none',
           eyebrow: '',
           heading: '',
           headingLevel: 'h1',
