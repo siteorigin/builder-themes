@@ -13,7 +13,7 @@
 			},
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			}
 		}
 	},
@@ -59,7 +59,7 @@
 			},
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			}
 		},
 		"variants": {
@@ -109,7 +109,7 @@
 			"caption": "An example of the booking page. The times, prices and practitioners shown are samples and not an offer.",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			}
 		}
 	},
@@ -128,7 +128,7 @@
 			"caption": "مثال على صفحة الحجز. الأوقات المعروضة أمثلة فقط.",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			}
 		}
 	},
@@ -141,7 +141,7 @@
 			},
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			}
 		},
 		"overrides": {
@@ -222,7 +222,7 @@
 			},
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			},
 			"secondaryStyle": "text",
 			"headingEntrance": "words"
@@ -245,7 +245,7 @@
 			"caption": "مثال على صفحة الحجز. الأوقات المعروضة أمثلة فقط.",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			},
 			"secondaryLabel": "اتصل بنا",
 			"secondaryLink": {
@@ -300,7 +300,7 @@
 			},
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			},
 			"frameTitle": "",
 			"caption": ""
@@ -324,7 +324,7 @@
 			},
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			},
 			"frameTitle": "",
 			"caption": ""
@@ -370,7 +370,7 @@
 			},
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			},
 			"caption": "We meet in a private room on the ground floor. Tell reception you have arrived, then take a seat beside the window. We will come and collect you."
 		},
@@ -394,7 +394,7 @@
 			},
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			},
 			"frameTitle": "This title stays out of a plain frame."
 		},
@@ -416,7 +416,7 @@
 			},
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+				"alt": "A physiotherapist with one hand between a standing patient’s shoulder blades"
 			}
 		},
 		"overrides": {

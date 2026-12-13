@@ -13,7 +13,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read more",
@@ -82,7 +82,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read more",
@@ -131,7 +131,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read more",
@@ -215,7 +215,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read more",
@@ -278,7 +278,7 @@
 					"format": "In person at the clinic, or online by secure video",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read the full description of this assessment",
@@ -304,7 +304,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read more",
@@ -333,7 +333,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read more",
@@ -382,7 +382,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read more",
@@ -432,7 +432,7 @@
 					"format": "حضوريًا",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "اقرأ المزيد",
@@ -525,7 +525,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read more",
@@ -599,7 +599,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read more",
@@ -673,7 +673,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "Read more",
@@ -754,7 +754,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "auto",
 					"linkLabel": "Read more",
@@ -824,7 +824,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "auto",
 					"linkLabel": "Read more",
@@ -894,7 +894,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "auto",
 					"linkLabel": "Read more",
@@ -926,7 +926,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "auto",
 					"linkLabel": "Read more",
@@ -986,7 +986,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "auto",
 					"linkLabel": "Read more",
@@ -1081,7 +1081,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "auto",
 					"linkLabel": "Read more",
@@ -1125,7 +1125,7 @@
 					"side": "auto",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "",
 					"eyebrow": "",
@@ -1185,7 +1185,7 @@
 					"format": "حضوريًا",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "end",
 					"linkLabel": "اقرأ المزيد",
@@ -1237,7 +1237,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "auto",
 					"linkLabel": "Read more",
@@ -1313,7 +1313,7 @@
 					"format": "In person",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"side": "auto",
 					"linkLabel": "Read more",

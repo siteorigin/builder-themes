@@ -136,7 +136,7 @@
 					"id": "t1",
 					"image": {
 						"assetId": "@media:studio-reformer",
-						"alt": "Three people on wooden reformers beside a window"
+						"alt": "A Pilates class on wooden reformers beside a window"
 					},
 					"caption": "Reformer room",
 					"action": "image",
@@ -149,7 +149,7 @@
 					"id": "t2",
 					"image": {
 						"assetId": "@media:studio-mat",
-						"alt": "A teacher adjusting a seated twist in a beginners class"
+						"alt": "A teacher helping a beginner with a seated twist"
 					},
 					"caption": "Beginners mat class",
 					"action": "image",

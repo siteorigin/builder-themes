@@ -8,7 +8,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -46,7 +46,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -71,7 +71,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist with a patient"
+						"alt": "A physiotherapist supporting a seated patient’s leg"
 					},
 					"title": "With a picture",
 					"description": "This panel has a picture and the next two do not, so side by side its picture sits small beside its name and every name starts on one line.",
@@ -1208,7 +1208,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -1236,7 +1236,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1274,7 +1274,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -1303,7 +1303,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1341,7 +1341,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -1360,7 +1360,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Follow-up session",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1404,7 +1404,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1436,7 +1436,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1616,7 +1616,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1654,7 +1654,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -1682,7 +1682,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1720,7 +1720,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -1749,7 +1749,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1787,7 +1787,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -1818,7 +1818,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1856,7 +1856,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -1875,7 +1875,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Follow-up session",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1900,7 +1900,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1938,7 +1938,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -1957,7 +1957,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -1995,7 +1995,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -2014,7 +2014,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -2052,7 +2052,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -2071,7 +2071,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -2109,7 +2109,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -2138,7 +2138,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -2176,7 +2176,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -2195,7 +2195,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -2233,7 +2233,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -2252,7 +2252,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -2365,7 +2365,7 @@
 					"id": "sparse",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"link": {
 						"type": "none",
@@ -2392,7 +2392,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -2430,7 +2430,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -2467,7 +2467,7 @@
 					"icon": "leaf",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",
@@ -2505,7 +2505,7 @@
 					"icon": "phone",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"title": "First conversation",
 					"description": "A short call to see whether we are the right fit.",
@@ -2541,7 +2541,7 @@
 					"icon": "",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"title": "Initial assessment",
 					"description": "We talk through what is bothering you, look at how you move and agree a plan together.",

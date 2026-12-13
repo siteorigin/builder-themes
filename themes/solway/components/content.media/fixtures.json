@@ -4,7 +4,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -39,7 +39,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:physio-treatment",
-				"alt": "A physiotherapist gently supporting a patient’s elbow"
+				"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 			},
 			"points": [
 				{
@@ -112,7 +112,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"heading": "A practice that takes its time, listens carefully and explains everything in plain words before it begins",
 			"body": [
@@ -170,7 +170,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -200,7 +200,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -244,7 +244,7 @@
 			],
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -339,7 +339,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -387,7 +387,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -426,7 +426,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [],
 			"actionLabel": "Book an appointment",
@@ -451,7 +451,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -529,7 +529,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -616,7 +616,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -667,7 +667,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -867,7 +867,7 @@
 			"points": [],
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"eyebrow": "",
 			"actionLabel": "",
@@ -887,7 +887,7 @@
 			"eyebrow": "",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -935,7 +935,7 @@
 			],
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -964,7 +964,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -1000,7 +1000,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -1044,7 +1044,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
