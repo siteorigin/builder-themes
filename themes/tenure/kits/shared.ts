@@ -22,6 +22,8 @@ export const EXAMPLE_NOTICE = 'This is a demonstration site, and the firm it des
 
 /** A person's entry, by the slug of their profile, and a link to it: a name that is a link leads to that person. */
 export const personId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
+/** Keep an entry's slug and the stable target used by links in the kit together. */
+export const linkedEntry = (slug: string) => ({ entryId: personId(slug), slug });
 export const personLink = (slug: string) => ({ type: 'entry', target: personId(slug) });
 
 /** Connects one of a placement's lists to a collection: the entries it finds, each read into the item's fields. */

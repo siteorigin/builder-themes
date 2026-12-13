@@ -42,7 +42,7 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import { clientDocument } from '../layouts/index';
-import { personId, personLink, EXAMPLE_NOTICE,
+import { linkedEntry, personId, personLink, EXAMPLE_NOTICE,
   connect,
   contactItems,
   footer,
@@ -774,8 +774,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           },
           {
             title: 'How to read your quarterly report',
-            entryId: 'en_readingyourreport',
-            slug: 'reading-your-report',
+            ...linkedEntry('reading-your-report'),
             terms: { categories: ['reporting'] },
             publishedAt: '2026-10-15',
             draft: false,

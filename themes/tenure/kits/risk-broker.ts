@@ -35,7 +35,7 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import { clientDocument } from '../layouts/index';
-import { personId as entryIdFor, personLink as entryLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, searchPage, PRIVACY_LINE } from './shared';
+import { linkedEntry, personId as entryIdFor, personLink as entryLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, searchPage, PRIVACY_LINE } from './shared';
 
 const PHONE = '+44 20 7946 0587';
 const EMAIL = 'cover@fairwater.example';
@@ -621,8 +621,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         entries: [
           {
             title: 'Life cover',
-            entryId: entryIdFor('life-cover'),
-            slug: 'life-cover',
+            ...linkedEntry('life-cover'),
             draft: false,
             publishedAt: '2026-09-01',
             excerpt: 'A sum paid if you die during the policy, to clear a mortgage or keep the household going.',
@@ -661,8 +660,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           },
           {
             title: 'Income protection',
-            entryId: entryIdFor('income-protection'),
-            slug: 'income-protection',
+            ...linkedEntry('income-protection'),
             draft: false,
             publishedAt: '2026-09-02',
             excerpt: 'A monthly income if illness or injury stops you working, until you recover or retire.',
@@ -702,8 +700,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           },
           {
             title: 'Critical illness cover',
-            entryId: entryIdFor('critical-illness-cover'),
-            slug: 'critical-illness-cover',
+            ...linkedEntry('critical-illness-cover'),
             draft: false,
             publishedAt: '2026-09-03',
             excerpt: 'A lump sum if you are diagnosed with a serious illness the policy names, to give you room to recover.',
