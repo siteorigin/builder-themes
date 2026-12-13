@@ -2,7 +2,7 @@
 	"componentId": "block.testimonial",
 	"contractVersion": 1,
 	"name": "Testimonial card",
-	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Set a letter or quotation in the reading face. The signature sits beside the last lines when there is room. Add a portrait or initials, a source and a disclosure.",
 	"category": "social-proof",
 	"tags": [
 		"testimonial",
@@ -30,7 +30,7 @@
 		},
 		"role": {
 			"type": "string",
-			"label": "Role or project",
+			"label": "Town or role",
 			"default": "Harbor City",
 			"sampleDefault": true
 		},
@@ -46,13 +46,14 @@
 			"type": "string",
 			"label": "Initials",
 			"default": "",
-			"description": "Shown in place of the portrait when there is none."
+			"description": "Shown in place of the portrait when there is none.",
+			"maxLength": 4
 		},
-		"sourceLabel": {
+		"source": {
 			"type": "string",
-			"label": "Source link label",
+			"label": "Source",
 			"default": "",
-			"description": "Where the quote first appeared, such as a review or a case study."
+			"description": "Where the letter first appeared. Add a link to send readers to the original."
 		},
 		"sourceLink": {
 			"type": "link",
@@ -75,7 +76,7 @@
 		"name",
 		"role",
 		"initials",
-		"sourceLabel",
+		"source",
 		"disclosure",
 		"portrait"
 	],
@@ -128,11 +129,11 @@
 								"$prop": "sourceLink"
 							},
 							"label": {
-								"$prop": "sourceLabel"
+								"$prop": "source"
 							},
-							"appearance": "text",
+							"appearance": "link",
 							"when": {
-								"$prop": "sourceLabel"
+								"$prop": "source"
 							}
 						},
 						{
@@ -151,7 +152,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Card",
+			"label": "Letter",
 			"styleControls": [
 				"background",
 				"color",
@@ -179,7 +180,7 @@
 		},
 		"attribution": {
 			"nodeId": "attribution",
-			"label": "Attribution",
+			"label": "Signature",
 			"styleControls": [
 				"gap"
 			]
@@ -188,18 +189,61 @@
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
-				"width",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing",
-				"aspectRatio"
+				"transitionEasing"
 			]
 		},
 		"source": {
 			"nodeId": "source",
-			"label": "Source link"
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Portrait frame",
+			"styleControls": [
+				"width",
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"initials": {
+			"nodeId": "initials",
+			"label": "Initials",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Town or role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -233,5 +277,15 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"clippedPictures": [
+		"portrait"
+	],
+	"shownWhen": {
+		"initials": {
+			"lacks": [
+				"portrait"
+			]
+		}
+	}
 }
