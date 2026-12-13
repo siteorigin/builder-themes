@@ -31,6 +31,7 @@
 	"blog.featured",
 	"blog.posts",
 	"media.gallery",
+	"media.detail",
 	"media.carousel",
 	"media.video",
 	"media.audio",

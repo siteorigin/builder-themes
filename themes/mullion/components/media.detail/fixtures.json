@@ -1,0 +1,920 @@
+{
+	"bakery": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-corner-1",
+				"alt": "A timber shopfront lit up at dusk."
+			},
+			"heading": "At the corner",
+			"caption": "Corner bakery, street elevation",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Windows",
+					"note": "The height of the sill determines how much of the room the street can see.",
+					"x": 72,
+					"y": 62,
+					"zoom": 2,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "Materials",
+					"note": "The timber runs past the window and frames the door.",
+					"x": 52,
+					"y": 70,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "Light",
+					"note": "A lamp over the counter picks out the edge of each loaf.",
+					"x": 42,
+					"y": 54,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"drawing": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-plan",
+				"alt": "A plan of two bedrooms beside an open kitchen and living room."
+			},
+			"heading": "How to read a plan",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Doorways",
+					"note": "An arc marks the swing of the front door.",
+					"x": 52,
+					"y": 74,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "The table",
+					"note": "Leave space to pull a chair back.",
+					"x": 72,
+					"y": 38,
+					"zoom": 2.5,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "Openings",
+					"note": "Two fine lines cross the gap in the wall where a window sits.",
+					"x": 26,
+					"y": 15,
+					"zoom": 4,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"selector": "titles"
+		}
+	},
+	"open": {
+		"variants": {
+			"layout": "open",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit glasshouse in blue, cream and sage green."
+			},
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "The roof",
+					"note": "Thin bars of light split the panes of glass.",
+					"x": 60,
+					"y": 42,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "The moon",
+					"note": "A rough circle of paper left to catch the light.",
+					"x": 19,
+					"y": 15,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "The door",
+					"note": "Blocks of green ink overlap to make a darker edge.",
+					"x": 52,
+					"y": 73,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"heading": "At night"
+		}
+	},
+	"below": {
+		"variants": {
+			"layout": "below",
+			"shape": "wide",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-corner-1",
+				"alt": "A timber shopfront lit up at dusk."
+			},
+			"heading": "At the corner",
+			"caption": "Corner bakery, street elevation",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Windows",
+					"note": "The height of the sill determines how much of the room the street can see.",
+					"x": 72,
+					"y": 62,
+					"zoom": 2,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "Materials",
+					"note": "The timber runs past the window and frames the door.",
+					"x": 52,
+					"y": 70,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "Light",
+					"note": "A lamp over the counter picks out the edge of each loaf.",
+					"x": 42,
+					"y": 54,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"start": 2
+		}
+	},
+	"one": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit glasshouse in blue, cream and sage green."
+			},
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "The roof",
+					"note": "Thin bars of light split the panes of glass.",
+					"x": 60,
+					"y": 42,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"quiet": {
+		"variants": {
+			"shape": "portrait"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit glasshouse in blue, cream and sage green."
+			},
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "The roof",
+					"note": "Thin bars of light split the panes of glass.",
+					"x": 60,
+					"y": 42,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "The moon",
+					"note": "A rough circle of paper left to catch the light.",
+					"x": 19,
+					"y": 15,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "The door",
+					"note": "Blocks of green ink overlap to make a darker edge.",
+					"x": 52,
+					"y": 73,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"guide": false
+		}
+	},
+	"full-list": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit glasshouse in blue, cream and sage green."
+			},
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "The roof",
+					"note": "Thin bars of light split the panes of glass.",
+					"x": 60,
+					"y": 42,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "The moon",
+					"note": "A rough circle of paper left to catch the light.",
+					"x": 19,
+					"y": 15,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "The door",
+					"note": "Blocks of green ink overlap to make a darker edge.",
+					"x": 52,
+					"y": 73,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-4",
+					"title": "The vine",
+					"note": "Leaves cross over the night sky.",
+					"x": 83,
+					"y": 8,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-5",
+					"title": "The path",
+					"note": "Each stone is a separate painted mark.",
+					"x": 40,
+					"y": 93,
+					"zoom": 4,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-6",
+					"title": "The border",
+					"note": "A few light stems above green leaves.",
+					"x": 5,
+					"y": 82,
+					"zoom": 4,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"start": 6,
+			"caption": "A gouache and linocut print, shown whole."
+		}
+	},
+	"four-corners": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit glasshouse in blue, cream and sage green."
+			},
+			"details": [
+				{
+					"id": "detail-0",
+					"title": "Top start",
+					"note": "",
+					"x": 0,
+					"y": 0,
+					"zoom": 6,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-1",
+					"title": "Top end",
+					"note": "",
+					"x": 100,
+					"y": 0,
+					"zoom": 6,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "Bottom start",
+					"note": "",
+					"x": 0,
+					"y": 100,
+					"zoom": 6,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "Bottom end",
+					"note": "",
+					"x": 100,
+					"y": 100,
+					"zoom": 6,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"wide-original": {
+		"variants": {
+			"shape": "wide"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-3",
+				"alt": "A wide band of breaking waves."
+			},
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Cliffs",
+					"note": "",
+					"x": 10,
+					"y": 45,
+					"zoom": 1,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "Waves",
+					"note": "",
+					"x": 66,
+					"y": 75,
+					"zoom": 2,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"tall-original": {
+		"variants": {
+			"shape": "portrait"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "Gulls and bands of rock in a sea cliff."
+			},
+			"caption": "Below the path, ink on paper",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Rock",
+					"note": "",
+					"x": 56,
+					"y": 70,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "Gulls",
+					"note": "",
+					"x": 45,
+					"y": 20,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"missing-image": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"heading": "How to read a plan",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Doorways",
+					"note": "An arc marks the swing of the front door.",
+					"x": 52,
+					"y": 74,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "The table",
+					"note": "Leave space to pull a chair back.",
+					"x": 72,
+					"y": 38,
+					"zoom": 2.5,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "Openings",
+					"note": "Two fine lines cross the gap in the wall where a window sits.",
+					"x": 26,
+					"y": 15,
+					"zoom": 4,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"caption": "Only with the picture."
+		}
+	},
+	"just-the-image": {
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": "@media:ar-plan",
+				"alt": "A plan of two bedrooms beside an open kitchen and living room."
+			},
+			"details": [],
+			"caption": "A plan of the room as it stands."
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"details": [],
+			"caption": ""
+		}
+	},
+	"mixed": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-corner-1",
+				"alt": "A timber shopfront lit up at dusk."
+			},
+			"heading": "At the corner",
+			"caption": "Corner bakery, street elevation",
+			"details": [
+				{
+					"id": "detail-3",
+					"title": "Light",
+					"note": "A lamp over the counter picks out the edge of each loaf.",
+					"x": 42,
+					"y": 54,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-4",
+					"title": "At the counter",
+					"note": "Clay plaster, timber and brass.",
+					"x": 50,
+					"y": 50,
+					"zoom": 2,
+					"image": {
+						"assetId": "@media:ar-corner-2",
+						"alt": "A brass rail beside the pale bakery counter."
+					}
+				},
+				{
+					"id": "detail-5",
+					"title": "",
+					"note": "",
+					"x": 50,
+					"y": 50,
+					"zoom": 2,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"separate": {
+		"props": {
+			"heading": "In the print room",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Carving",
+					"note": "Cut in reverse.",
+					"x": 50,
+					"y": 50,
+					"zoom": 2,
+					"image": {
+						"assetId": "@media:ac-cloud-block",
+						"alt": "The image carved in reverse on a block."
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "Proof",
+					"note": "The image printed in relief.",
+					"x": 50,
+					"y": 50,
+					"zoom": 2,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "One tree and a cloud over a field."
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit glasshouse in blue, cream and sage green."
+			},
+			"heading": "نظرة عن قرب",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "القمر",
+					"note": "دائرة صغيرة من الورق.",
+					"x": 19,
+					"y": 15,
+					"zoom": 4,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "السقف",
+					"note": "الضوء على الزجاج.",
+					"x": 60,
+					"y": 42,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-corner-1",
+				"alt": "A timber shopfront lit up at dusk."
+			},
+			"heading": "A closer look at the timber window of a former bakery on a narrow road",
+			"caption": "Corner bakery, street elevation",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "A strip of glass above the shopfront",
+					"note": "The panes of glass beside the door bring daylight as far back as the wall of shelves behind the counter. After closing, the street lights and the last of the sky are reflected in the window.",
+					"x": 54,
+					"y": 36,
+					"zoom": 2,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "TheLongTimberFrameBelowTheWidePaneOfGlass",
+					"note": "The underside is a deep shadow.",
+					"x": 63,
+					"y": 72,
+					"zoom": 4,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"selector": "titles"
+		}
+	},
+	"no-title": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit glasshouse in blue, cream and sage green."
+			},
+			"heading": "",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "",
+					"note": "A vine crosses the sky.",
+					"x": 90,
+					"y": 20,
+					"zoom": 2,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "",
+					"note": "A path leads inside.",
+					"x": 38,
+					"y": 90,
+					"zoom": 2,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"narrow": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-corner-1",
+				"alt": "A timber shopfront lit up at dusk."
+			},
+			"heading": "At the corner",
+			"caption": "Corner bakery, street elevation",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Windows",
+					"note": "The height of the sill determines how much of the room the street can see.",
+					"x": 72,
+					"y": 62,
+					"zoom": 2,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "Materials",
+					"note": "The timber runs past the window and frames the door.",
+					"x": 52,
+					"y": 70,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "Light",
+					"note": "A lamp over the counter picks out the edge of each loaf.",
+					"x": 42,
+					"y": 54,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			}
+		}
+	},
+	"equal": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-plan",
+				"alt": "A plan of two bedrooms beside an open kitchen and living room."
+			},
+			"heading": "How to read a plan",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Doorways",
+					"note": "An arc marks the swing of the front door.",
+					"x": 52,
+					"y": 74,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "The table",
+					"note": "Leave space to pull a chair back.",
+					"x": 72,
+					"y": 38,
+					"zoom": 2.5,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "Openings",
+					"note": "Two fine lines cross the gap in the wall where a window sits.",
+					"x": 26,
+					"y": 15,
+					"zoom": 4,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"pair": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"large": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-plan",
+				"alt": "A plan of two bedrooms beside an open kitchen and living room."
+			},
+			"heading": "How to read a plan",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Doorways",
+					"note": "An arc marks the swing of the front door.",
+					"x": 52,
+					"y": 74,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "The table",
+					"note": "Leave space to pull a chair back.",
+					"x": 72,
+					"y": 38,
+					"zoom": 2.5,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "Openings",
+					"note": "Two fine lines cross the gap in the wall where a window sits.",
+					"x": 26,
+					"y": 15,
+					"zoom": 4,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"pair": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	}
+}
