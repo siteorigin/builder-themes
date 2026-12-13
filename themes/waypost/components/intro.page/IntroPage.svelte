@@ -101,6 +101,8 @@
 	.intro:where(.intro--tone-panel) {
 		background-color: var(--so-color-intro, var(--so-color-surface-alt));
 		color: var(--so-color-intro-text, var(--so-color-text));
+		/* A breadcrumb on sea-glass or navy needs the introduction’s ink for its focus ring. */
+		--so-surface-ink: var(--so-color-intro-text, var(--so-color-text));
 		--intro-label: currentColor;
 		--intro-crumb: currentColor;
 		--intro-lead: currentColor;
