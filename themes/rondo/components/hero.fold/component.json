@@ -2,7 +2,7 @@
 	"componentId": "hero.fold",
 	"contractVersion": 1,
 	"name": "Folded print hero",
-	"description": "The whole first screen as one large print with its edge folded over: the statement on the bare page, a blade of colour where the back of the sheet shows, and the print itself running off the screen.",
+	"description": "A print runs off the edge of the page. Its folded corner carries a printer’s register mark, a plain back or a colour from Site styles. Set a short title at the top and the invitation at the foot.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -124,7 +124,27 @@
 				"assetId": null,
 				"alt": "A large print of cut-paper shapes"
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "An upright print or book cover works well. Keep the subject clear of the folded edge."
+		},
+		"backColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Fold colour",
+			"description": "Choose the colour of the unprinted corner. Edits to that site colour also update this fold.",
+			"default": {
+				"token": "color.brand"
+			},
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "back",
+						"equals": "custom"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -261,6 +281,30 @@
 							"label": "Wide copy"
 						}
 					]
+				},
+				"foldWidth": {
+					"css": "--fold-scale",
+					"kind": "number",
+					"label": "Fold width",
+					"description": "Set how much of the back of the sheet to reveal, as a percentage of the original fold.",
+					"default": 100,
+					"min": 60,
+					"max": 100,
+					"step": 5,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Narrow"
+						},
+						{
+							"value": 80,
+							"label": "Medium"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
 				}
 			}
 		},
@@ -390,6 +434,22 @@
 				},
 				"brand": {
 					"label": "Brand"
+				}
+			}
+		},
+		"back": {
+			"label": "Back of the sheet",
+			"prop": "variant_back",
+			"default": "register",
+			"options": {
+				"register": {
+					"label": "Register mark"
+				},
+				"plain": {
+					"label": "Plain"
+				},
+				"custom": {
+					"label": "Site colour"
 				}
 			}
 		}

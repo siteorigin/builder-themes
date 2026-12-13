@@ -21,6 +21,8 @@
 		secondaryLink = null,
 		image = { src: null, alt: 'A large print of cut-paper shapes' },
 		variant_tone = 'default',
+		variant_back = 'register',
+		backColor = 'var(--so-color-brand)',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -83,8 +85,8 @@
 				{#if showPicture}<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 62vw, 100vw" frame={so_px?.media} class={['fold__media', so_o?.media]} />{/if}
 			</div>
 			<!-- The back of the sheet, folded over, with half of a printer's register mark on it. -->
-			<div class="fold__flap" aria-hidden="true">
-				<svg class="fold__mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="28" /><path d="M50 0v100M0 50h100" /></svg>
+			<div class="fold__flap" aria-hidden="true" style:--fold-back={variant_back === 'custom' ? backColor : undefined}>
+				{#if variant_back === 'register'}<svg class="fold__mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="28" /><path d="M50 0v100M0 50h100" /></svg>{/if}
 			</div>
 		</figure>
 	</div>
@@ -135,6 +137,7 @@
 
 	.fold__inner {
 		--fold-split: 7;
+		--fold-scale: 100;
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -214,7 +217,7 @@
 	/* The sheet: printed on its face, folded over along a slope, so its back shows as a blade of the field's colour. The
 	   back's far edge leans twice as far as the fold, as paper's does. */
 	.fold__figure {
-		--fold-lean: 7rem;
+		--fold-lean: calc(7rem * var(--fold-scale) / 100);
 		position: relative;
 		flex: 1 1 auto;
 		min-height: 24rem;
@@ -241,7 +244,7 @@
 		position: absolute;
 		inset: 0;
 		overflow: hidden;
-		background: var(--fold-field);
+		background: var(--fold-back, var(--fold-field));
 		color: var(--fold-field-ink);
 		clip-path: polygon(0 var(--fold-lean), 100% 0, 0 calc(var(--fold-lean) * 2.2));
 	}
@@ -261,7 +264,7 @@
 		/* The fold starts at the top where the copy's columns end and leans in under them to the foot. */
 		.fold__inner {
 			--fold-span: round(max(1, min(11, var(--fold-split))), 1);
-			--fold-lean: min(19vw, 25rem);
+			--fold-lean: calc(min(19vw, 25rem) * var(--fold-scale) / 100);
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);

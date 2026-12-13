@@ -2,7 +2,7 @@
 	"componentId": "hero.cutout",
 	"contractVersion": 1,
 	"name": "Cut-out hero",
-	"description": "The whole first screen in one colour: a statement across the top and a large cut-out picture standing at its foot, running off the page.",
+	"description": "A statement over a cut-out picture that stands at the foot of the page. Let the edges run off the screen or keep an entire poster, product or group of objects in view.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -123,7 +123,8 @@
 				"assetId": null,
 				"alt": "One printed picture shown in several places"
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "A transparent cut-out lets the page show through. For a poster or a picture with lettering, try Show whole picture."
 		}
 	},
 	"copyFields": [
@@ -401,6 +402,22 @@
 				},
 				"brand": {
 					"label": "Brand"
+				}
+			}
+		},
+		"framing": {
+			"label": "Framing",
+			"prop": "variant_framing",
+			"default": "crop",
+			"options": {
+				"crop": {
+					"label": "Fill the space"
+				},
+				"phone": {
+					"label": "Show whole picture on phones"
+				},
+				"whole": {
+					"label": "Show whole picture"
 				}
 			}
 		}

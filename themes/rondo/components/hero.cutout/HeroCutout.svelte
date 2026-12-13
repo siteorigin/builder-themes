@@ -22,6 +22,7 @@
 		secondaryLink = null,
 		image = { src: null, alt: 'One printed picture shown in several places' },
 		variant_tone = 'default',
+		variant_framing = 'crop',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -54,7 +55,7 @@
 </script>
 
 <section
-	class={['cutout', 'so-section', !showContent && 'cutout--picture-only', `cutout--tone-${variant_tone}`, !showPicture && 'cutout--bare', 'cutout--spacing-none', so_o?.root, className]}
+	class={['cutout', 'so-section', !showContent && 'cutout--picture-only', `cutout--tone-${variant_tone}`, `cutout--framing-${variant_framing}`, !showPicture && 'cutout--bare', 'cutout--spacing-none', so_o?.root, className]}
 	hidden={so_editing !== true && !showContent && !showPicture} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cutout__inner', so_o?.container]}>
@@ -304,6 +305,30 @@
 		:where(.cutout--picture-only) .cutout__figure {
 			grid-row: 1 / -1;
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* Stand a complete piece of artwork on the same edge, without losing the lettering at its sides. */
+	:where(.cutout--framing-whole .cutout__figure) :global(.cutout__media) {
+		object-fit: contain;
+		object-position: center bottom;
+	}
+	@media (max-width: 767.98px) {
+		.cutout:where(.cutout--framing-phone, .cutout--framing-whole) {
+			min-height: 0;
+		}
+		:where(.cutout--framing-phone .cutout__figure) :global(.cutout__media) {
+			object-fit: contain;
+			object-position: center bottom;
+		}
+		:where(.cutout--framing-phone, .cutout--framing-whole) .cutout__figure {
+			flex: none;
+			min-height: 0;
+		}
+		:where(.cutout--framing-phone .cutout__figure, .cutout--framing-whole .cutout__figure) :global(.cutout__media) {
+			position: static;
+			height: auto;
+			max-height: max(20rem, 70svh);
 		}
 	}
 

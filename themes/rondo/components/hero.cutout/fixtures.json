@@ -262,5 +262,57 @@
 			"secondaryLabel": "",
 			"image": { "assetId": "@media:gm-pears", "alt": "One printed picture shown in several places" }
 		}
+	},
+	"whole-poster": {
+		"variants": { "framing": "whole" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Ink on paper",
+			"lead": "A new series of covers for Saltmarsh Press.",
+			"primaryLabel": "The series",
+			"primaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": {
+				"assetId": "@media:ar-saltmarsh-notes",
+				"alt": "Flat cover artwork: a cropped black letterform on marsh green with a cobalt and a lime block"
+			}
+		}
+	},
+	"phone-set": {
+		"variants": { "framing": "phone" },
+		"props": {
+			"eyebrow": "",
+			"heading": "One picture, everywhere it goes",
+			"lead": "We make the poster, the phone version and the side of the bus, and tell you what each of them did.",
+			"primaryLabel": "Start a project",
+			"primaryLink": { "type": "url", "target": "https://example.com/contact" },
+			"secondaryLabel": "",
+			"secondaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": { "assetId": "@media:gm-pears", "alt": "One printed picture shown in several places" }
+		}
+	},
+	"cropped": {
+		"variants": { "framing": "crop", "tone": "muted" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Ink on paper",
+			"lead": "A new series of covers for Saltmarsh Press.",
+			"primaryLabel": "The series",
+			"primaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": { "assetId": "@media:ar-saltmarsh-cover", "alt": "Three type-led paperback covers in marsh green, bone and rust fanned on a pale surface" }
+		}
+	},
+	"contained-arabic": {
+		"variants": { "framing": "whole", "tone": "inverse" },
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "هوية وتغليف وموقع يبدو كل منها من عائلة واحدة",
+			"lead": "نصمم هوية العلامة الصغيرة كاملة، من أول رسم للشعار إلى آخر صفحة في الموقع.",
+			"primaryLabel": "ابدأ مشروعًا",
+			"primaryLink": { "type": "url", "target": "https://example.com/contact" },
+			"secondaryLabel": "شاهد الأعمال",
+			"secondaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": { "assetId": "@media:gm-pears", "alt": "One printed picture shown in several places" }
+		}
 	}
 }

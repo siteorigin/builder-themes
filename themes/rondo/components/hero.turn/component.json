@@ -2,7 +2,7 @@
 	"componentId": "hero.turn",
 	"contractVersion": 1,
 	"name": "Turning picture hero",
-	"description": "The whole first screen in one colour: a large statement beside one great round picture that runs off the page and turns into place as it opens.",
+	"description": "A large round picture turns into place beside a short statement. Use a cut-out on transparent paper or crop an ordinary photograph to a circle. Set the amount of turn in the picture controls.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -123,7 +123,8 @@
 				"assetId": null,
 				"alt": "A large round subject seen from straight above"
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "A square cut-out can run over the edge. For a photograph, choose the circle and adjust its focus."
 		}
 	},
 	"copyFields": [
@@ -346,10 +347,40 @@
 		},
 		"figure": {
 			"nodeId": "figure",
-			"label": "Image container",
+			"label": "Picture and turn",
 			"styleControls": [
 				"minHeight"
-			]
+			],
+			"variables": {
+				"turnAngle": {
+					"css": "--turn-angle",
+					"kind": "number",
+					"label": "Turn on opening",
+					"description": "The angle in degrees. Set zero for a still picture. Visitors who prefer reduced motion always see the still.",
+					"min": 0,
+					"max": 60,
+					"step": 3,
+					"default": 48,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Still"
+						},
+						{
+							"value": 18,
+							"label": "Gentle"
+						},
+						{
+							"value": 48,
+							"label": "Original"
+						},
+						{
+							"value": 60,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",
@@ -390,6 +421,19 @@
 				},
 				"brand": {
 					"label": "Brand"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "artwork",
+			"options": {
+				"artwork": {
+					"label": "Cut-out artwork"
+				},
+				"circle": {
+					"label": "Circular crop"
 				}
 			}
 		}

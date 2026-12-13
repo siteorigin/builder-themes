@@ -262,5 +262,60 @@
 			"secondaryLabel": "",
 			"image": { "assetId": "@media:gd-dance", "alt": "A large round subject seen from straight above" }
 		}
+	},
+	"round-film": {
+		"variants": { "shape": "circle" },
+		"props": {
+			"heading": "An evening at the mill",
+			"lead": "We followed the night shift from the first delivery until dawn.",
+			"image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" },
+			"primaryLabel": "The film",
+			"primaryLink": { "type": "url", "target": "https://example.com/work" },
+			"secondaryLabel": ""
+		}
+	},
+	"still-portrait": {
+		"variants": { "shape": "circle", "tone": "inverse" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Ink on paper",
+			"lead": "A new series of covers for Saltmarsh Press.",
+			"primaryLabel": "The series",
+			"primaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": {
+				"assetId": "@media:ar-saltmarsh-notes",
+				"alt": "Flat cover artwork: a cropped black letterform on marsh green with a cobalt and a lime block"
+			}
+		},
+		"overrides": { "figure": { "base": { "var:turnAngle": 0 } } }
+	},
+	"gentle": {
+		"variants": { "shape": "artwork" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Everything, seen from above",
+			"lead": "We stand where the whole room can be seen, and plan from there.",
+			"primaryLabel": "Start a project",
+			"primaryLink": { "type": "url", "target": "https://example.com/contact" },
+			"secondaryLabel": "",
+			"secondaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": { "assetId": "@media:gd-dance", "alt": "A large round subject seen from straight above" }
+		},
+		"overrides": { "figure": { "base": { "var:turnAngle": 18 } } }
+	},
+	"circle-rtl": {
+		"variants": { "shape": "circle", "tone": "muted" },
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "هوية وتغليف وموقع يبدو كل منها من عائلة واحدة",
+			"lead": "نصمم هوية العلامة الصغيرة كاملة، من أول رسم للشعار إلى آخر صفحة في الموقع.",
+			"primaryLabel": "ابدأ مشروعًا",
+			"primaryLink": { "type": "url", "target": "https://example.com/contact" },
+			"secondaryLabel": "شاهد الأعمال",
+			"secondaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": { "assetId": "@media:gd-doors", "alt": "A wedding planner at the open green doors of a village hall set with chairs, the paving outside wet" }
+		},
+		"overrides": { "figure": { "base": { "var:turnAngle": 60 } } }
 	}
 }

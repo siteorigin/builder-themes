@@ -262,5 +262,63 @@
 			"secondaryLabel": "",
 			"image": { "assetId": "@media:ar-sheet", "alt": "A large print of cut-paper shapes" }
 		}
+	},
+	"paper-back": {
+		"variants": { "back": "plain", "tone": "muted" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Ink on paper",
+			"lead": "A new series of covers for Saltmarsh Press.",
+			"primaryLabel": "The series",
+			"primaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": {
+				"assetId": "@media:ar-saltmarsh-notes",
+				"alt": "Flat cover artwork: a cropped black letterform on marsh green with a cobalt and a lime block"
+			}
+		},
+		"overrides": { "container": { "base": { "var:foldWidth": 80 } } }
+	},
+	"colour-back": {
+		"variants": { "back": "custom", "tone": "inverse" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Ink on paper",
+			"lead": "A new series of covers for Saltmarsh Press.",
+			"primaryLabel": "The series",
+			"primaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": {
+				"assetId": "@media:ar-saltmarsh-notes",
+				"alt": "Flat cover artwork: a cropped black letterform on marsh green with a cobalt and a lime block"
+			},
+			"backColor": { "token": "color.accent" }
+		},
+		"overrides": { "container": { "base": { "var:foldWidth": 60, "var:copyShare": 6 } } }
+	},
+	"wide-fold": {
+		"variants": { "back": "register", "tone": "brand" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Ink on paper",
+			"lead": "A new series of covers for Saltmarsh Press.",
+			"primaryLabel": "The series",
+			"primaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": null
+		},
+		"overrides": { "container": { "base": { "var:foldWidth": 100, "var:copyShare": 8 } } }
+	},
+	"custom-rtl": {
+		"variants": { "back": "custom" },
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "هوية وتغليف وموقع يبدو كل منها من عائلة واحدة",
+			"lead": "نصمم هوية العلامة الصغيرة كاملة، من أول رسم للشعار إلى آخر صفحة في الموقع.",
+			"primaryLabel": "ابدأ مشروعًا",
+			"primaryLink": { "type": "url", "target": "https://example.com/contact" },
+			"secondaryLabel": "شاهد الأعمال",
+			"secondaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": { "assetId": "@media:ar-sheet", "alt": "A large print of cut-paper shapes" },
+			"backColor": { "token": "color.inverse" }
+		}
 	}
 }

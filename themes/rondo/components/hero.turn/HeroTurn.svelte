@@ -21,6 +21,7 @@
 		secondaryLink = null,
 		image = { src: null, alt: 'A large round subject seen from straight above' },
 		variant_tone = 'default',
+		variant_shape = 'artwork',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -48,7 +49,7 @@
 </script>
 
 <section
-	class={['turn', 'so-section', !showContent && 'turn--picture-only', `turn--tone-${variant_tone}`, !showPicture && 'turn--bare', 'turn--spacing-none', so_o?.root, className]}
+	class={['turn', 'so-section', !showContent && 'turn--picture-only', `turn--tone-${variant_tone}`, `turn--shape-${variant_shape}`, !showPicture && 'turn--bare', 'turn--spacing-none', so_o?.root, className]}
 	hidden={so_editing !== true && !showContent && !showPicture} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['turn__inner', so_o?.container]}>
@@ -212,6 +213,7 @@
 
 	/* The picture is larger than its place, so the screen cuts it off; it turns the last of the way as the page opens. */
 	.turn__figure {
+		--turn-angle: 48;
 		position: relative;
 		container-type: size;
 		flex: 1 1 auto;
@@ -276,13 +278,26 @@
 			inset-inline-start: -10cqw;
 		}
 	}
+	/* A rectangular replacement can take the same round silhouette as the original artwork.
+	   The circle starts at its own edge so the picture cannot darken the words beside it. */
+	:where(.turn--shape-circle .turn__figure) :global(.turn__media) {
+		--turn-size: min(112cqw, 108cqh);
+		inset-block-start: calc((100cqh - var(--turn-size)) / 2);
+		inset-inline-start: calc((100cqw - var(--turn-size)) / 2);
+		clip-path: circle(50%);
+	}
+	@media (min-width: 768px) {
+		:where(.turn--shape-circle .turn__figure) :global(.turn__media) {
+			inset-inline-start: calc(100cqw - var(--turn-size) + var(--so-space-step, var(--so-space-2xl)));
+		}
+	}
 	@media (prefers-reduced-motion: no-preference) {
 		:where(.turn__figure) :global(.turn__media) {
 			animation: turn-in 2200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 		}
 		@keyframes turn-in {
 			from {
-				transform: rotate(-48deg);
+				transform: rotate(calc(-1deg * var(--turn-angle)));
 			}
 		}
 	}
