@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * FAQ: the ruled rail. The heading group sits in the start rail and the questions hang from one ink rule in the wide
-	 * column, each a numbered hairline row that opens to its answer.
+	 * column, each a hairline row that opens to its answer.
 	 *
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
 	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
@@ -17,8 +17,10 @@
 		lead = 'Straight answers about how we work, what we need from you and how engagements are priced.',
 		items = [],
 		structuredData = true,
+		oneAtATime = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_opening = 'closed',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -30,10 +32,15 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// Give each list its own disclosure group, so opening an answer never closes one in another section.
+	const uid = $props.id();
+	const group = $derived(oneAtATime && variant_opening !== 'all' ? uid : undefined);
+	const questions = $derived(items.filter((item) => so_editing || (has(item.question) && has(item.answer))));
+	const first = $derived(questions[0]?.id);
 </script>
 
 <!-- With nothing to list the section leaves the published page, heading and all; the editor keeps it to fill in. -->
-{#if has(items) || so_editing}
+{#if has(questions) || so_editing}
 <section
 	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -41,25 +48,31 @@
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['faq__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['faq__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if has(questions)}
 			<div class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
-					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-							<span class="faq__toggle-icon" aria-hidden="true"></span>
-						</summary>
-						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-						</div>
-					</details>
+					{#if questions.includes(item)}
+						<details
+							class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}
+							name={group}
+							open={variant_opening === 'all' || (variant_opening === 'first' && item.id === first)}
+						>
+							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+								<span class="faq__toggle-icon" aria-hidden="true"></span>
+							</summary>
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</div>
+						</details>
+					{/if}
 				{/each}
 			</div>
 		{/if}
@@ -231,7 +244,13 @@
 		}
 	}
 	.faq__summary:where(:focus-visible) {
-		outline-offset: -2px;
+		outline-offset: 3px;
+	}
+	@media (forced-colors: active) {
+		.faq__toggle-icon::before,
+		.faq__toggle-icon::after {
+			background: ButtonText;
+		}
 	}
 
 	/* The register: the questions as large as a service's name on the theme's strong field, with room for a page that is
