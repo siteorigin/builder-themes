@@ -78,7 +78,9 @@
 		</div>
 		{#if layout === 'picture' || layout === 'still'}
 			<figure class={['cta__figure', so_o?.figure]}>
-				<SoImage {image} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['cta__media', so_o?.media]} />
+				<div class="cta__crop">
+					<SoImage {image} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['cta__media', so_o?.media]} />
+				</div>
 			</figure>
 		{/if}
 	</div>
@@ -429,6 +431,10 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 	}
+	.cta__crop {
+		overflow: clip;
+	}
+	.cta__crop,
 	:where(.cta__figure) :global(.cta__media) {
 		width: 100%;
 		height: 100%;
@@ -474,7 +480,7 @@
 			min-height: 34rem;
 			aspect-ratio: auto;
 		}
-		:where(.cta__figure) :global(.cta__media) {
+		:where(.cta__figure) .cta__crop {
 			position: absolute;
 			inset: 0;
 		}
@@ -581,7 +587,8 @@
 
 	/* A deleted destination must leave neither an empty action row nor a coloured panel. */
 	.cta:where([hidden]),
-	.cta :where([hidden]) {
+	.cta__panel:where([hidden]),
+	.cta__actions:where([hidden]) {
 		display: none;
 	}
 </style>

@@ -429,7 +429,11 @@
 			"styleControls": [
 				"objectFit",
 				"objectPosition",
-				"parallax"
+				"parallax",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		}
 	},
@@ -688,5 +692,8 @@
 				]
 			]
 		}
-	}
+	},
+	"clippedPictures": [
+		"media"
+	]
 }

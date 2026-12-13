@@ -124,7 +124,9 @@
 						<span data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</span>
 					</div>
 				{/if}
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
+				<div class="hero__crop">
+					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
+				</div>
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
@@ -333,6 +335,15 @@
 		overflow-wrap: anywhere;
 	}
 
+	.hero__crop {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		min-height: 0;
+		object-fit: inherit;
+		object-position: inherit;
+		overflow: clip;
+	}
 	:where(.hero__frame) :global(.hero__media) {
 		flex: 1 1 auto;
 		width: 100%;
@@ -633,7 +644,9 @@
 
 	/* A deleted destination must leave neither an empty action row nor a coloured panel. */
 	.hero:where([hidden]),
-	.hero :where([hidden]) {
+	.hero__intro:where([hidden]),
+	.hero__copy:where([hidden]),
+	.hero__actions:where([hidden]) {
 		display: none;
 	}
 </style>

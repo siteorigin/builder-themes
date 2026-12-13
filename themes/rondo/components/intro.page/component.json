@@ -330,7 +330,11 @@
 			"styleControls": [
 				"objectFit",
 				"objectPosition",
-				"parallax"
+				"parallax",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"copy": {
@@ -366,7 +370,11 @@
 			"label": "Picture for phones",
 			"styleControls": [
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		}
 	},
@@ -592,5 +600,9 @@
 				]
 			}
 		]
-	}
+	},
+	"clippedPictures": [
+		"media",
+		"phoneMedia"
+	]
 }

@@ -161,7 +161,9 @@
 								</div>
 								{#if image}
 									<div class={['posts__media', image && first && so_o?.leadPicture]}>
-										<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
+										<div class="posts__crop">
+											<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
+										</div>
 									</div>
 								{/if}
 							{:else}
@@ -300,6 +302,9 @@
 	}
 	.posts__media {
 		min-width: 0;
+	}
+	.posts__crop {
+		overflow: clip;
 	}
 	/* Pictures are square-cornered prints at the layout's shape (4:3 for the tiles), cropped on purpose. */
 	:where(.posts__card) :global(.posts__image) {

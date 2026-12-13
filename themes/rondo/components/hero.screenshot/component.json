@@ -520,7 +520,11 @@
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition",
-				"objectFit"
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {
@@ -908,5 +912,8 @@
 				]
 			}
 		]
-	}
+	},
+	"clippedPictures": [
+		"media"
+	]
 }

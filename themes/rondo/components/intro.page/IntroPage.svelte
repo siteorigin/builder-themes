@@ -90,8 +90,10 @@
 		</div>
 		{#if pictured}
 			<figure class={['intro__figure', so_o?.figure, layout === 'default' && so_o?.picture, layout === 'side' && so_o?.sidePicture]}>
-				<SoImage image={has(image) ? image : phoneImage} eager={so_eager} sizes={words && (layout === 'default' || layout === 'side') ? '(min-width: 1024px) 60vw, 100vw' : '100vw'} frame={so_px?.media} class={['intro__media', upright && 'intro__media--wide', so_o?.media]} />
-				{#if upright}<SoImage image={phoneImage} eager={so_eager} sizes="100vw" class={['intro__media', 'intro__media--tall', so_o?.phoneMedia]} />{/if}
+				<div class="intro__crop">
+					<SoImage image={has(image) ? image : phoneImage} eager={so_eager} sizes={words && (layout === 'default' || layout === 'side') ? '(min-width: 1024px) 60vw, 100vw' : '100vw'} frame={so_px?.media} class={['intro__media', upright && 'intro__media--wide', so_o?.media]} />
+					{#if upright}<SoImage image={phoneImage} eager={so_eager} sizes="100vw" class={['intro__media', 'intro__media--tall', so_o?.phoneMedia]} />{/if}
+				</div>
 			</figure>
 		{/if}
 	</div>
@@ -269,6 +271,10 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 	}
+	.intro__crop {
+		overflow: clip;
+	}
+	.intro__crop,
 	:where(.intro__figure) :global(.intro__media) {
 		width: 100%;
 		height: 100%;
@@ -530,7 +536,7 @@
 			margin: 0;
 			aspect-ratio: auto;
 		}
-		:where(:is(.intro--layout-default.intro--pictured, .intro--layout-side, .intro--layout-cover, .intro--layout-above) .intro__figure) :global(.intro__media) {
+		:where(:is(.intro--layout-default.intro--pictured, .intro--layout-side, .intro--layout-cover, .intro--layout-above) .intro__figure) .intro__crop {
 			position: absolute;
 			inset: 0;
 		}
