@@ -8,27 +8,41 @@
  * version the live catalogue already lists built to the digest it lists (a version is published once).
  *
  *   node .claude/skills/release/scripts/verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json> \
- *     [catalogue-digests.json]
+ *     [catalogue-digests.json] [--json <file>]
  *
- * Prints one line per release and exits 1 if any check fails.
+ * Prints one line per release and exits 1 if any check fails. `--json` also writes the result there: whether it passed,
+ * the plan it was held to, each release's archive (path, size, SHA-256), manifest digest and key ID, the versions the
+ * catalogue already had, and the lines printed. The Sopack workflow's `verify` job runs it on GitHub after signing, and
+ * `/release` and the Catalogue workflow read that result (verified.mjs) instead of downloading the pictures.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [dir, commit, builder, keyId, publishedFile, catalogueFile] = process.argv.slice(2);
-if (!publishedFile) {
-  console.error('usage: verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json>');
+const args = process.argv.slice(2);
+const jsonAt = args.indexOf('--json');
+const jsonFile = jsonAt >= 0 ? args.splice(jsonAt, 2)[1] : undefined;
+const [dir, commit, builder, keyId, publishedFile, catalogueFile] = args;
+if (!publishedFile || (jsonAt >= 0 && !jsonFile)) {
+  console.error('usage: verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json> [catalogue-digests.json] [--json <file>]');
   process.exit(2);
 }
 const { themes } = JSON.parse(readFileSync(publishedFile, 'utf8'));
 // `<theme>@<version>` to the manifest digest the live catalogue lists for it (preflight.sh writes it).
 const catalogue = catalogueFile ? JSON.parse(readFileSync(catalogueFile, 'utf8')) : {};
 let failed = false;
+const lines = [];
+const say = (line) => {
+  console.log(line);
+  lines.push(line);
+};
 const fail = (msg) => {
-  console.log(`FAIL  ${msg}`);
+  say(`FAIL  ${msg}`);
   failed = true;
 };
+// What --json records: each release that passed, and each version the catalogue already had.
+const releases = [];
+const skipped = [];
 
 const found = readdirSync(dir, { withFileTypes: true })
   .filter((e) => e.isDirectory() && existsSync(join(dir, e.name, 'release.json')))
@@ -36,8 +50,10 @@ const found = readdirSync(dir, { withFileTypes: true })
 for (const { id, version } of themes) {
   if (found.includes(id)) continue;
   // A version is published once: the release run builds only the themes whose version the catalogue does not list.
-  if (catalogue[`${id}@${version}`]) console.log(`skip  ${id} ${version}: already in the catalogue, not built again`);
-  else fail(`${id}: no release in the artifact`);
+  if (catalogue[`${id}@${version}`]) {
+    say(`skip  ${id} ${version}: already in the catalogue, not built again`);
+    skipped.push({ id, version, manifestDigest: catalogue[`${id}@${version}`] });
+  } else fail(`${id}: no release in the artifact`);
 }
 for (const id of found) if (!themes.some((t) => t.id === id)) fail(`${id}: released, but not a published theme`);
 
@@ -130,6 +146,14 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
     }
   }
   if (problems.length) fail(`${id} ${version}: ${problems.join('; ')}`);
-  else console.log(`ok    ${id} ${version}${listed ? ' (already published, same release)' : ''}: ${r.archive.path}, ${r.archive.bytes} bytes, sha256 ${r.archive.sha256}, manifest ${r.manifestDigest}, ${r.keyId}`);
+  else {
+    say(`ok    ${id} ${version}${listed ? ' (already published, same release)' : ''}: ${r.archive.path}, ${r.archive.bytes} bytes, sha256 ${r.archive.sha256}, manifest ${r.manifestDigest}, ${r.keyId}`);
+    releases.push({ id, version, archive: { path: r.archive.path, bytes: r.archive.bytes, sha256: r.archive.sha256 }, manifestDigest: r.manifestDigest, keyId: r.keyId, alreadyPublished: Boolean(listed) });
+  }
 }
+if (jsonFile)
+  writeFileSync(
+    jsonFile,
+    `${JSON.stringify({ ok: !failed, plan: { commit, builder, keyId, themes: themes.map(({ id, version }) => ({ id, version })), catalogue }, releases, skipped, lines }, null, 2)}\n`
+  );
 process.exit(failed ? 1 : 0);
