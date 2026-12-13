@@ -1283,7 +1283,7 @@
 	.so-form__send:where(:disabled) {
 		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 7%, transparent);
 		--so-btn-bg-hover: var(--so-btn-bg);
-		--so-btn-fg: var(--so-form-muted);
+		--so-btn-fg: var(--so-form-ink);
 		border-color: color-mix(in srgb, var(--so-form-ink) 14%, transparent);
 		background: var(--so-btn-bg);
 		color: var(--so-btn-fg);
