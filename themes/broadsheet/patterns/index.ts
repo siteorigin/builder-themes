@@ -62,6 +62,16 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
       actionLink: { type: 'email', target: 'lab@example.com' }
     }, { variant: { layout: 'index' } })
   ]),
+  pattern({ id: 'further-reading', name: 'Further reading', description: 'Three annotated references on one subject, set on the same measure as an article.', category: 'content', tags: ['sources', 'reading list', 'annotations', 'references', 'essays', 'notes'] }, (b) => [
+    b.place('content.sources', {
+      heading: 'Three pieces on bridges',
+      items: [
+        { title: 'Nine Bridges', credit: 'Tomas Lindqvist, Issue 14', note: 'Start at the mouth of the river just before the last freight train crosses.' },
+        { title: 'Eleven nights on the Orchard Street bridge', credit: 'Daniel Reyes, Issue 14', note: 'What happens in the six hours between the last bus and the first one.' },
+        { title: 'At the swing bridge, waiting for the tide', credit: 'Joel Okafor, Issue 14', note: 'A shift with the keeper who opens the span eleven times on a busy day.' }
+      ]
+    }, { variant: { layout: 'stacked' } })
+  ]),
   pattern({ id: 'table-and-method', name: 'Table and method', description: 'A plain table with its source, then a short note on how the figures were counted.', category: 'content', tags: ['data', 'table', 'figures', 'method', 'research'] }, (b) => [
     b.place('data.table', { eyebrow: '' }),
     b.place('content.text', {

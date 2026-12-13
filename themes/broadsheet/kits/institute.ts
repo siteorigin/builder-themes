@@ -263,8 +263,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
   {
     id: 'institute',
     name: 'Institute',
-    description: 'For a small research group, think tank or policy institute: Home opens on a city’s rents drawn as rings and the question behind each report, then reports with their tables, the staff, a data page with sources and method, contact and search, with an email sign-up for new reports.',
-    tags: ['research', 'think tank', 'policy', 'institute', 'research lab', 'reports', 'data', 'nonprofit', 'academic'],
+    description: 'For a research group or policy institute. Open with a city’s rents mapped in rings. Publish reports, show the tables and sources behind them, introduce the staff and their seminars, and take corrections and email subscriptions.',
+    tags: ['research', 'think tank', 'policy', 'institute', 'research lab', 'reports', 'data', 'seminars', 'nonprofit', 'academic'],
     variation: 'late-edition',
     siteTypes: ['publication', 'other'],
     siteDescription: '{siteName} is a five-person research group studying housing, transport and work in Harbor City, and publishing its data tables with their sources.',
@@ -338,14 +338,26 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           table: table(RIDERS_HEAD, RIDERS),
           rowHeaders: true
         }, { variant: { layout: 'margin', stress: 'first' } }),
-        b.place('content.text', {
-          eyebrow: '',
+        b.place('content.sources', {
           heading: 'How the figures were counted',
-          body: [
-            'Each table carries its source. Where we collected the figures ourselves, the report that first used them describes how, and the full files are available by writing to the data editor.',
-            'We correct mistakes in the open: a corrected table says so in its source line, with the date and what changed.'
+          lead: 'The data editor can send you the files. When we correct a table we put the date and the change in its source line.',
+          items: [
+            {
+              title: 'Rental listings near the terminal',
+              credit: 'Lena Ortiz and Sam Adeyemi, checked by Ruth Kimani',
+              note: 'We grouped the streets by distance from the gate. For each group we took the middle asking rent, so a single expensive listing makes little difference.',
+              linkText: 'Request the rent figures',
+              link: { type: 'email', target: 'data@example.com' }
+            },
+            {
+              title: 'The night bus survey',
+              credit: 'Ruth Kimani, checked by Sam Adeyemi',
+              note: 'We counted replies on each route separately. Of every hundred people who answered on the N9, 69 were on their way to work or coming home.',
+              linkText: 'Request the rider counts',
+              link: { type: 'email', target: 'data@example.com' }
+            }
           ]
-        }, { variant: { layout: 'default', tone: 'muted' }, anchor: 'method' })
+        }, { variant: { tone: 'muted' }, anchor: 'method' })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         // What people write to a research group about: a correction, as a sentence to finish. Not connected to any form
