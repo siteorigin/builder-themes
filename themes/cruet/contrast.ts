@@ -15,7 +15,7 @@ import type { ContrastPair } from '@shared/contrast';
 /** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
 const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
 
-/** Text fields on espresso paper use an eight percent wash of the light ink. */
+/** Fields and picture mats on espresso paper use an eight percent wash of the light ink. */
 const darkField = { mix: ['color.on-inverse', 8, 'color.inverse'] as [string, number, string] };
 
 const grounds: Array<[token: string, label: string]> = [
@@ -50,7 +50,7 @@ export const CRUET_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-visit', use: 'Visit details in dark sections', fg: 'color.on-inverse', opacity: 0.72, bg: 'color.inverse', state: 'rest', group: 'dark-text', fixable: false },
   { id: 'team-initials', use: 'Initials on a portrait mat', fg: 'color.muted', bg: { mix: ['color.text', 6, 'color.surface'] }, state: 'rest', group: 'muted', fixable: false },
   { id: 'dark-initials', use: 'Initials on a dark portrait mat', fg: 'color.accent', bg: darkField, state: 'rest', group: 'dark-accent', fixable: false },
-  { id: 'dark-field', use: 'Text in form fields on dark paper', fg: 'color.on-inverse', bg: darkField, state: 'rest', group: 'dark-text', fixable: false },
+  { id: 'dark-field', use: 'Text in form fields and on picture mats on dark paper', fg: 'color.on-inverse', bg: darkField, state: 'rest', group: 'dark-text', fixable: false },
   { id: 'dark-field-edge', use: 'Form field edges on dark paper', fg: 'color.on-inverse', opacity: 0.62, bg: darkField, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
