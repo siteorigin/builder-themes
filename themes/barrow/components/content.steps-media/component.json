@@ -1,8 +1,8 @@
 {
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
-	"name": "Steps with pictures",
-	"description": "A list of steps beside a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"name": "Illustrated guide",
+	"description": "Pair each instruction with one picture. Open one step at a time with a shared picture column, or show the full method for reading and printing.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -13,7 +13,11 @@
 		"tour",
 		"media",
 		"split",
-		"showcase"
+		"showcase",
+		"tutorial",
+		"how to",
+		"manual",
+		"method"
 	],
 	"icon": "list-ordered",
 	"properties": {
@@ -21,14 +25,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A pour-over for two",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,10 +72,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Keep a scale under the jug so you can weigh the water as you pour.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"steps": {
 			"type": "list",
@@ -79,15 +86,18 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
-					"sampleDefault": true
+					"default": "Set up the filter",
+					"sampleDefault": true,
+					"maxLength": 110,
+					"required": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the client gets from it.",
+					"default": "Rinse the paper filter in the dripper, then empty the jug.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 660
 				},
 				"image": {
 					"type": "image",
@@ -96,40 +106,100 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 72
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"id": "item-0",
+					"title": "Set up the filter",
+					"description": "Place a paper filter in the dripper. Rinse the paper with warm water, then empty the jug.",
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "Measure the coffee",
+					"description": "Grind 20 g of coffee to a medium texture. Add it to the filter and gently shake it level.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"title": "Watch the bloom",
+					"description": "Zero the scale. Pour 40 g of water over the grounds, wetting every patch. Wait 30 seconds.",
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"title": "Finish the pour",
+					"description": "Keep pouring in slow circles until the scale reads 320 g. Let the last drops fall before lifting the dripper.",
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
 			"max": 8,
 			"titleField": "title",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"min": 0
+		},
+		"firstStep": {
+			"type": "number",
+			"min": 1,
+			"max": 8,
+			"label": "Step to open first",
+			"default": 1,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "mode",
+						"equals": "focus"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -138,7 +208,8 @@
 		"lead",
 		"steps.title",
 		"steps.description",
-		"steps.image"
+		"steps.image",
+		"steps.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -224,8 +295,25 @@
 															"text": {
 																"$item": "description"
 															}
+														},
+														{
+															"kind": "link",
+															"id": "action",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "link"
+															}
 														}
-													]
+													],
+													"when": {
+														"$item": "title"
+													}
 												}
 											]
 										}
@@ -251,7 +339,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -291,9 +381,7 @@
 		"layout": {
 			"nodeId": "layout",
 			"label": "Steps and picture",
-			"styleControls": [
-				"rowGap"
-			],
+			"styleControls": [],
 			"variables": {
 				"stepsShare": {
 					"css": "--tour-split",
@@ -332,9 +420,7 @@
 			"nodeId": "step",
 			"label": "Step",
 			"styleControls": [
-				"background",
 				"border",
-				"radius",
 				"paddingBlock"
 			],
 			"list": "steps"
@@ -348,14 +434,16 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "steps"
 		},
 		"stepDetails": {
 			"nodeId": "stepDetails",
 			"label": "Open step’s text",
 			"styleControls": [
 				"paddingInline"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -375,10 +463,42 @@
 			"nodeId": "picture",
 			"label": "Picture",
 			"styleControls": [
-				"aspectRatio",
-				"radius",
-				"shadow"
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "steps"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"background",
+				"radius"
+			],
+			"list": "steps"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Step link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -424,7 +544,244 @@
 					"label": "Picture first"
 				}
 			}
+		},
+		"mode": {
+			"label": "Reading mode",
+			"prop": "variant_mode",
+			"default": "focus",
+			"options": {
+				"focus": {
+					"label": "One step at a time"
+				},
+				"manual": {
+					"label": "All steps"
+				}
+			}
+		},
+		"frame": {
+			"label": "Picture shape",
+			"prop": "variant_frame",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape 4:3"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait 4:5"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"picture"
+	],
+	"shownWhen": {
+		"steps.linkLabel": {
+			"has": [
+				"steps.link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"tour",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"tour__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"tour__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"tour__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"tour__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"tour__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"tour__layout"
+						],
+						"part": "layout",
+						"children": [
+							{
+								"tag": "ol",
+								"classes": [
+									"tour__steps"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"tour__step"
+										],
+										"part": "step",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"tour__copy"
+												],
+												"children": [
+													{
+														"tag": "h3",
+														"classes": [
+															"tour__title"
+														],
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "title",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "div",
+														"classes": [
+															"tour__details"
+														],
+														"part": "stepDetails",
+														"children": [
+															{
+																"tag": "p",
+																"classes": [
+																	"tour__text"
+																],
+																"part": "stepText",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.body",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		},
+																		"opacity": 0.84
+																	}
+																},
+																"text": {
+																	"field": "description"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								],
+								"each": "steps"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

@@ -120,5 +120,724 @@
 				}
 			}
 		}
+	},
+	"method": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-0",
+					"title": "Set up the filter",
+					"description": "Place a paper filter in the dripper. Rinse the paper with warm water, then empty the jug.",
+					"image": {
+						"assetId": "@media:ember-dripper",
+						"alt": "A white ceramic pour-over dripper resting on a clear glass server"
+					},
+					"linkLabel": "Find a dripper",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-0"
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "Measure the coffee",
+					"description": "Grind 20 g of coffee to a medium texture. Add it to the filter and gently shake it level.",
+					"image": {
+						"assetId": "@media:ember-grind-medium",
+						"alt": "A heap of medium ground coffee on orange paper, seen from above"
+					},
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Watch the bloom",
+					"description": "Zero the scale. Pour 40 g of water over the grounds, wetting every patch. Wait 30 seconds.",
+					"image": {
+						"assetId": "@media:ember-bloom",
+						"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Finish the pour",
+					"description": "Keep pouring in slow circles until the scale reads 320 g. Let the last drops fall before lifting the dripper.",
+					"image": {
+						"assetId": "@media:ember-last-drop",
+						"alt": "A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"mode": "focus",
+			"frame": "landscape"
+		}
+	},
+	"bloom": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-0",
+					"title": "Set up the filter",
+					"description": "Place a paper filter in the dripper. Rinse the paper with warm water, then empty the jug.",
+					"image": {
+						"assetId": "@media:ember-dripper",
+						"alt": "A white ceramic pour-over dripper resting on a clear glass server"
+					},
+					"linkLabel": "Find a dripper",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-0"
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "Measure the coffee",
+					"description": "Grind 20 g of coffee to a medium texture. Add it to the filter and gently shake it level.",
+					"image": {
+						"assetId": "@media:ember-grind-medium",
+						"alt": "A heap of medium ground coffee on orange paper, seen from above"
+					},
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Watch the bloom",
+					"description": "Zero the scale. Pour 40 g of water over the grounds, wetting every patch. Wait 30 seconds.",
+					"image": {
+						"assetId": "@media:ember-bloom",
+						"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Finish the pour",
+					"description": "Keep pouring in slow circles until the scale reads 320 g. Let the last drops fall before lifting the dripper.",
+					"image": {
+						"assetId": "@media:ember-last-drop",
+						"alt": "A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 3
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted",
+			"mode": "focus",
+			"frame": "square"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 5
+				}
+			}
+		}
+	},
+	"cup": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-0",
+					"title": "Set up the filter",
+					"description": "Place a paper filter in the dripper. Rinse the paper with warm water, then empty the jug.",
+					"image": {
+						"assetId": "@media:ember-dripper",
+						"alt": "A white ceramic pour-over dripper resting on a clear glass server"
+					},
+					"linkLabel": "Find a dripper",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-0"
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "Measure the coffee",
+					"description": "Grind 20 g of coffee to a medium texture. Add it to the filter and gently shake it level.",
+					"image": {
+						"assetId": "@media:ember-grind-medium",
+						"alt": "A heap of medium ground coffee on orange paper, seen from above"
+					},
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Watch the bloom",
+					"description": "Zero the scale. Pour 40 g of water over the grounds, wetting every patch. Wait 30 seconds.",
+					"image": {
+						"assetId": "@media:ember-bloom",
+						"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Finish the pour",
+					"description": "Keep pouring in slow circles until the scale reads 320 g. Let the last drops fall before lifting the dripper.",
+					"image": {
+						"assetId": "@media:ember-last-drop",
+						"alt": "A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 8
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse",
+			"mode": "focus",
+			"frame": "portrait"
+		}
+	},
+	"manual": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-0",
+					"title": "Set up the filter",
+					"description": "Place a paper filter in the dripper. Rinse the paper with warm water, then empty the jug.",
+					"image": {
+						"assetId": "@media:ember-dripper",
+						"alt": "A white ceramic pour-over dripper resting on a clear glass server"
+					},
+					"linkLabel": "Find a dripper",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-0"
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "Measure the coffee",
+					"description": "Grind 20 g of coffee to a medium texture. Add it to the filter and gently shake it level.",
+					"image": {
+						"assetId": "@media:ember-grind-medium",
+						"alt": "A heap of medium ground coffee on orange paper, seen from above"
+					},
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Watch the bloom",
+					"description": "Zero the scale. Pour 40 g of water over the grounds, wetting every patch. Wait 30 seconds.",
+					"image": {
+						"assetId": "@media:ember-bloom",
+						"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Finish the pour",
+					"description": "Keep pouring in slow circles until the scale reads 320 g. Let the last drops fall before lifting the dripper.",
+					"image": {
+						"assetId": "@media:ember-last-drop",
+						"alt": "A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted",
+			"mode": "manual",
+			"frame": "landscape"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		}
+	},
+	"wide": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-0",
+					"title": "Set up the filter",
+					"description": "Place a paper filter in the dripper. Rinse the paper with warm water, then empty the jug.",
+					"image": {
+						"assetId": "@media:ember-dripper",
+						"alt": "A white ceramic pour-over dripper resting on a clear glass server"
+					},
+					"linkLabel": "Find a dripper",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-0"
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "Measure the coffee",
+					"description": "Grind 20 g of coffee to a medium texture. Add it to the filter and gently shake it level.",
+					"image": {
+						"assetId": "@media:ember-grind-medium",
+						"alt": "A heap of medium ground coffee on orange paper, seen from above"
+					},
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Watch the bloom",
+					"description": "Zero the scale. Pour 40 g of water over the grounds, wetting every patch. Wait 30 seconds.",
+					"image": {
+						"assetId": "@media:ember-bloom",
+						"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Finish the pour",
+					"description": "Keep pouring in slow circles until the scale reads 320 g. Let the last drops fall before lifting the dripper.",
+					"image": {
+						"assetId": "@media:ember-last-drop",
+						"alt": "A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse",
+			"mode": "manual",
+			"frame": "square"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"partial": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-0",
+					"title": "Set up the filter",
+					"description": "Place a paper filter in the dripper. Rinse the paper with warm water, then empty the jug.",
+					"image": {
+						"assetId": "@media:ember-dripper",
+						"alt": "A white ceramic pour-over dripper resting on a clear glass server"
+					},
+					"linkLabel": "Find a dripper",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-0"
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "Measure the coffee",
+					"description": "Grind 20 g of coffee to a medium texture. Add it to the filter and gently shake it level.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Watch the bloom",
+					"description": "Zero the scale. Pour 40 g of water over the grounds, wetting every patch. Wait 30 seconds.",
+					"image": {
+						"assetId": "@media:ember-bloom",
+						"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Finish the pour",
+					"description": "Keep pouring in slow circles until the scale reads 320 g. Let the last drops fall before lifting the dripper.",
+					"image": {
+						"assetId": "@media:ember-last-drop",
+						"alt": "A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "default",
+			"mode": "focus",
+			"frame": "landscape"
+		}
+	},
+	"single": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-0",
+					"title": "Set up the filter",
+					"description": "Place a paper filter in the dripper. Rinse the paper with warm water, then empty the jug.",
+					"image": {
+						"assetId": "@media:ember-dripper",
+						"alt": "A white ceramic pour-over dripper resting on a clear glass server"
+					},
+					"linkLabel": "Find a dripper",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-0"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "default",
+			"mode": "manual",
+			"frame": "landscape"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-0",
+					"title": "Set up the filter",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find a dripper",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-1",
+					"title": " ",
+					"description": "Grind 20 g of coffee to a medium texture. Add it to the filter and gently shake it level.",
+					"image": {
+						"assetId": "@media:ember-grind-medium",
+						"alt": "A heap of medium ground coffee on orange paper, seen from above"
+					},
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Watch the bloom",
+					"description": "Zero the scale. Pour 40 g of water over the grounds, wetting every patch. Wait 30 seconds.",
+					"image": {
+						"assetId": "@media:ember-bloom",
+						"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"mode": "focus",
+			"frame": "landscape"
+		}
+	},
+	"last": {
+		"props": {
+			"steps": [
+				{
+					"id": "row-1",
+					"title": "Set up the filter",
+					"description": "Place a paper filter in the dripper. Rinse the paper with warm water, then empty the jug.",
+					"image": {
+						"assetId": "@media:ember-dripper",
+						"alt": "A white ceramic pour-over dripper resting on a clear glass server"
+					},
+					"linkLabel": "Find a dripper",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-0"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Measure the coffee",
+					"description": "Grind 20 g of coffee to a medium texture. Add it to the filter and gently shake it level.",
+					"image": {
+						"assetId": "@media:ember-grind-medium",
+						"alt": "A heap of medium ground coffee on orange paper, seen from above"
+					},
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-1"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "Watch the bloom",
+					"description": "Zero the scale. Pour 40 g of water over the grounds, wetting every patch. Wait 30 seconds.",
+					"image": {
+						"assetId": "@media:ember-bloom",
+						"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "Finish the pour",
+					"description": "Keep pouring in slow circles until the scale reads 320 g. Let the last drops fall before lifting the dripper.",
+					"image": {
+						"assetId": "@media:ember-last-drop",
+						"alt": "A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"title": "Set up the filter",
+					"description": "Place a paper filter in the dripper. Rinse the paper with warm water, then empty the jug.",
+					"image": {
+						"assetId": "@media:ember-dripper",
+						"alt": "A white ceramic pour-over dripper resting on a clear glass server"
+					},
+					"linkLabel": "Find a dripper",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-0"
+					}
+				},
+				{
+					"id": "row-6",
+					"title": "Measure the coffee",
+					"description": "Grind 20 g of coffee to a medium texture. Add it to the filter and gently shake it level.",
+					"image": {
+						"assetId": "@media:ember-grind-medium",
+						"alt": "A heap of medium ground coffee on orange paper, seen from above"
+					},
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-1"
+					}
+				},
+				{
+					"id": "row-7",
+					"title": "Watch the bloom",
+					"description": "Zero the scale. Pour 40 g of water over the grounds, wetting every patch. Wait 30 seconds.",
+					"image": {
+						"assetId": "@media:ember-bloom",
+						"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"title": "Finish the pour",
+					"description": "Keep pouring in slow circles until the scale reads 320 g. Let the last drops fall before lifting the dripper.",
+					"image": {
+						"assetId": "@media:ember-last-drop",
+						"alt": "A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstStep": 8
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "inverse",
+			"mode": "focus",
+			"frame": "portrait"
+		}
+	},
+	"title-only": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-3",
+					"title": "Finish the pour",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"mode": "focus",
+			"frame": "landscape"
+		}
+	},
+	"cleared": {
+		"props": {
+			"steps": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse",
+			"mode": "focus",
+			"frame": "square"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-0",
+					"title": "ضع الفلتر",
+					"description": "اشطف الورق بالماء الدافئ.",
+					"image": {
+						"assetId": "@media:ember-dripper",
+						"alt": "A white ceramic pour-over dripper resting on a clear glass server"
+					},
+					"linkLabel": "تسوق الآن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-0"
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "أضف القهوة",
+					"description": "استخدم ملعقتين من القهوة المطحونة.",
+					"image": {
+						"assetId": "@media:ember-grind-medium",
+						"alt": "A heap of medium ground coffee on orange paper, seen from above"
+					},
+					"linkLabel": "اختر القهوة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link-1"
+					}
+				}
+			],
+			"heading": "القهوة في المنزل",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "inverse",
+			"mode": "focus",
+			"frame": "portrait"
+		},
+		"lang": "ar"
 	}
 }

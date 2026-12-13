@@ -89,6 +89,13 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('data.table', sizeChart(), { variant: { layout: 'run' } }),
     b.place('features.grid', careNotes(), { variant: { cards: 'pictures', tone: 'muted' } })
   ]),
+  pattern({ id: 'illustrated-method', name: 'Illustrated method', description: 'Demonstrate a product in four steps. Follow one picture at a time or print the whole guide.', category: 'content', tags: ['how to', 'steps', 'recipe', 'guide', 'instructions'] }, (b) => [
+    b.place('content.steps-media', {
+      steps: defaultItems('content.steps-media', 'steps', (_, i) => ({
+        image: sampleImage(['ember-dripper', 'ember-grind-medium', 'ember-bloom', 'ember-last-drop'][i])
+      }))
+    }, { variant: { frame: 'square', tone: 'muted' } })
+  ]),
   pattern({ id: 'steps-and-comparison', name: 'Steps and comparison', description: 'The steps of a routine or a recipe, then a table comparing the products or methods.', category: 'content', tags: ['guide', 'routine', 'steps', 'compare', 'preparation'] }, (b) => [
     b.place('content.steps', {}, muted),
     b.place('data.table', brewSheet())
