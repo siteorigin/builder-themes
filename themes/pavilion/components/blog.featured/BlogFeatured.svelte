@@ -1,19 +1,20 @@
 <script>
 	/**
 	 * Featured entry, in Pavilion's language: one entry of a collection (the next programme, the lead story) shown
-	 * large: beside its text with no box round either (Image left), or on a hairline card, a date chip over the picture and
+	 * large: to either side of the text on open ground, or on a hairline card, a date chip over the picture and
 	 * the full date written out in a `<time>`. With no picture the card is text alone and the chip sits above the
 	 * category. The whole card is the title's link, underlined on hover; no unlabelled arrow stands in for it. The title
 	 * is a heading one level below the section's (and set a step smaller than it when the section has a heading of its
 	 * own), and comes before the picture in the markup, so it is what a screen reader meets first; an optional "more"
 	 * cue (Read the story) names where the card goes. The compact layout uses a wide strip of picture, with the words beside it
-	 * from tablet up. The charity kit gives the picture a third of the card for a supporting story.
+	 * from tablet up. The charity kit gives the picture a little over half the width.
 	 *
 	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it. With none it draws nothing at all, so a heading never stands over an
 	 * empty space; the editor still shows the section's words, so there is something to select and fill.
 	 */
 	import { has, isDate } from '../runtime/util.js';
+	import { visitorLanguage } from '../runtime/visitor-text.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -26,6 +27,12 @@
 		category = '',
 		tag = '',
 		entry = '',
+		showImage = true,
+		showDate = true,
+		showDateChip = true,
+		showAuthor = true,
+		showCategories = true,
+		showExcerpt = true,
 		moreLabel = '',
 		items = [],
 		variant_tone = 'default',
@@ -39,22 +46,25 @@
 		class: className = ''
 	} = $props();
 
-	/** The month's letters over the day, in the page's language once it is known (the markup is first drawn in English). */
-	let language = $state('en');
-	$effect(() => {
-		const page = document.documentElement.lang;
-		if (page) language = page;
-	});
-	const chipOf = (item) => {
-		if (!isDate(item.date)) return null;
-		const [year, month, day] = item.date.slice(0, 10).split('-').map(Number);
-		let letters = String(month);
+	const language = visitorLanguage();
+	/* Use the same calendar and numerals as the full date. Format the month on its own to keep
+	   suffixes such as 月. Read the day from the same calendar, without its surrounding words. */
+	const formatter = (options) => {
 		try {
-			letters = new Intl.DateTimeFormat(language, { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)));
+			return new Intl.DateTimeFormat([language(), 'en'], { ...options, timeZone: 'UTC' });
 		} catch {
-			// An unknown language tag: the month's number stands in for its letters.
+			return new Intl.DateTimeFormat('en', { ...options, timeZone: 'UTC' });
 		}
-		return { month: letters, day: String(day), past: item.date.slice(0, 10) < today };
+	};
+	const month = $derived(formatter({ month: 'short' }));
+	const day = $derived(formatter({ day: 'numeric' }));
+	const dateOf = (item) => showDate && (has(item.dateLabel) || isDate(item.date));
+	const chipOf = (item) => {
+		if (!showDate || !showDateChip || !isDate(item.date)) return null;
+		const date = item.date.slice(0, 10);
+		const instant = new Date(date + 'T00:00:00Z');
+		const number = day.formatToParts(instant).find((part) => part.type === 'day')?.value;
+		return number ? { month: month.format(instant), day: number, past: date < today } : null;
 	};
 	/**
 	 * Today, where the page is drawn: the day it is built, then the visitor's own day once its scripts take it over. A
@@ -71,9 +81,10 @@
 	/** Each post's title sits one level below the section's heading (Heading 6 at most); with no heading shown, the
 	 * titles take the heading's level themselves, so the outline skips none. */
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
-	/** One entry, whose picture and words are the two sides of the split; several share its width, each in its own row. */
+	const entries = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
+	/** Only a single featured entry can use the picture split handle. */
 	const alone = $derived(entries.length === 1);
+	const open = $derived(variant_layout === 'image-left' || variant_layout === 'image-right');
 	const shown = $derived(entries.length > 0 || !!so_editing);
 </script>
 
@@ -86,7 +97,7 @@
 
 {#if shown}
 	<section
-		class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]}
+		class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, open && 'featured-post--open', so_o?.root, className]}
 		id={so_id}
 		data-appear={so_appear}
 		data-appear-stagger={so_stagger}
@@ -105,27 +116,28 @@
 				<ul role="list" class={['featured-post__list', so_o?.list]}>
 					{#each entries as item (item.id)}
 						{@const when = chipOf(item)}
+						{@const pictured = showImage && has(item.image)}
 						<li class="featured-post__item">
-							<article class={['featured-post__card', 'so-surface', so_o?.card]}>
+							<article class={['featured-post__card', !open && 'so-surface', so_o?.card]}>
 								<div class={['featured-post__body', alone && so_o?.textColumn, so_o?.cardBody]}>
-									{#if !has(item.image) && when}<div class="featured-post__flag">{@render chip(when, false)}</div>{/if}
-									{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+									{#if !pictured && when}<div class="featured-post__flag">{@render chip(when, false)}</div>{/if}
+									{#if showCategories && has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 									<svelte:element this={itemHeading} class={['featured-post__name', has(heading) && 'featured-post__name--sub']}>
 										<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
 									</svelte:element>
-									{#if has(item.dateLabel) || has(item.byline)}
+									{#if dateOf(item) || (showAuthor && has(item.byline))}
 										<p class={['featured-post__meta', so_o?.cardMeta]}>
-											{#if has(item.dateLabel)}
-												<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+											{#if dateOf(item)}
+												<span>{#if isDate(item.date)}<time datetime={item.date}>{has(item.dateLabel) ? item.dateLabel : item.date}</time>{:else}{item.dateLabel}{/if}</span>
 											{/if}
-											{#if has(item.byline)}<span>{item.byline}</span>{/if}
+											{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
 										</p>
 									{/if}
-									{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+									{#if showExcerpt && has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
 									{#if has(moreLabel)}<p data-so-text={so_text?.('moreLabel')} class={['featured-post__more', so_o?.cardMore]}>{moreLabel}<span class="featured-post__arrow" aria-hidden="true"></span></p>{/if}
 								</div>
-								{#if has(item.image)}
-									<div class={['featured-post__media', alone && so_o?.pictureColumn]}>
+								{#if pictured}
+									<div class={['featured-post__media', so_o?.pictureColumn]}>
 										<SoImage image={item.image} sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw" class={['featured-post__image', so_o?.cardImage]} />
 										{#if when}{@render chip(when, true)}{/if}
 									</div>
@@ -145,6 +157,7 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		overflow-wrap: anywhere;
 		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
 	}
@@ -187,7 +200,7 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.featured-post__lead {
 		margin-block-start: var(--so-space-xs);
@@ -209,8 +222,8 @@
 	}
 
 	/*
-	 * The card is a white surface on a hairline with its picture inset (so nothing is clipped). Its split is how many of
-	 * twelve columns the picture takes beside the text in Image left and Compact.
+	 * The card is a white surface on a hairline with an inset picture. Its split is how many of
+	 * twelve columns the picture takes beside the text in the side-by-side layouts.
 	 */
 	.featured-post__card {
 		--featured-split: 6;
@@ -231,17 +244,23 @@
 	.featured-post__media {
 		position: relative;
 		order: -1;
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		width: 100%;
 		min-width: 0;
+		aspect-ratio: 4/3;
+		overflow: hidden;
+		border-radius: var(--so-radius-sm);
 	}
 	:where(.featured-post__card) :global(.featured-post__image) {
 		display: block;
 		width: 100%;
-		height: auto;
-		aspect-ratio: 4/3;
+		height: 100%;
+		min-height: 0;
+		contain: size;
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
 	}
-	:where(.featured-post--layout-standard) :global(.featured-post__image) {
+	:where(.featured-post--layout-standard) .featured-post__media {
 		aspect-ratio: 3/2;
 	}
 
@@ -251,7 +270,10 @@
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		min-width: 3.5rem;
+		min-width: min(3.5rem, 100%);
+		max-width: min(7rem, 100%);
+		text-align: center;
+		overflow-wrap: anywhere;
 		padding: var(--so-space-xs) var(--so-space-sm);
 		background: var(--so-color-accent);
 		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
@@ -273,7 +295,7 @@
 	}
 	.featured-post__chip-day {
 		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.featured-post__chip--over {
@@ -312,14 +334,14 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	/* Under a section heading of its own the title is a step smaller, so the section's heading stays the larger. */
 	:where(.featured-post__name--sub) :global(.featured-post__title) {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
@@ -339,7 +361,7 @@
 	.featured-post__text {
 		max-width: 56ch;
 		color: var(--so-color-muted);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	/* The cue that names where the card goes: in the action's colour, with the arrow that moves on hover. */
 	.featured-post__more {
@@ -412,10 +434,10 @@
 	}
 
 	/*
-	 * Image left: side by side from tablets up, the picture on the left whichever way the text runs; an entry without a
+	 * Side by side from tablets up, the picture on the chosen side whichever way the text runs; an entry without a
 	 * picture has its text across the whole card. The picture takes exactly its share of what the card's gap leaves.
 	 */
-	:where(.featured-post--layout-compact) :global(.featured-post__image) {
+	:where(.featured-post--layout-compact) .featured-post__media {
 		aspect-ratio: 2/1;
 	}
 	@media (max-width: 767.98px) {
@@ -442,21 +464,22 @@
 			flex: 1 1 0;
 			align-self: center;
 		}
-		:where(.featured-post--layout-image-left) .featured-post__card:where(:has(.featured-post__media)) {
+		:where(.featured-post--open) .featured-post__card:where(:has(.featured-post__media)) {
 			flex-direction: row;
 			align-items: center;
 			gap: var(--so-space-xl);
 		}
-		:where(.featured-post--layout-image-left) .featured-post__card:where(:has(.featured-post__media):dir(rtl)) {
+		:where(.featured-post--layout-image-left) .featured-post__card:where(:has(.featured-post__media):dir(rtl)),
+		:where(.featured-post--layout-image-right) .featured-post__card:where(:has(.featured-post__media):dir(ltr)) {
 			flex-direction: row-reverse;
 		}
-		:where(.featured-post--layout-image-left) .featured-post__media {
+		:where(.featured-post--open) .featured-post__media {
 			flex: 0 0 calc((100% - var(--so-space-xl)) * var(--featured-split) / 12);
 		}
-		:where(.featured-post--layout-image-left .featured-post__card:has(.featured-post__media)) .featured-post__body {
+		:where(.featured-post--open .featured-post__card:has(.featured-post__media)) .featured-post__body {
 			flex: 1 1 0;
 		}
-		:where(.featured-post--layout-standard) :global(.featured-post__image) {
+		:where(.featured-post--layout-standard) .featured-post__media {
 			aspect-ratio: 2/1;
 		}
 	}
@@ -467,38 +490,35 @@
 	}
 
 	/*
-	 * Image left is a feature, not a card: the picture large, its text straight on the band's ground beside it with no box
+	 * The open layouts have a large picture with text straight on the ground beside it and no box
 	 * round either, the title at the section scale.
 	 */
-	.featured-post__card:where(.featured-post--layout-image-left *) {
+	.featured-post__card:where(.featured-post--open *) {
 		padding: 0;
 		border-color: transparent;
 		border-radius: 0;
 		background: none;
 		color: inherit;
 	}
-	:where(.featured-post--layout-image-left) :global(.featured-post__image) {
+	:where(.featured-post--open) .featured-post__card:where(:has(:global(a.featured-post__title:focus-visible))) {
+		outline-color: currentColor;
+		outline-offset: 4px;
+	}
+	:where(.featured-post--open) .featured-post__media {
 		aspect-ratio: 5/4;
 		border-radius: var(--so-radius-board, var(--so-radius-lg));
 	}
-	:where(.featured-post--layout-image-left .featured-post__name--sub) :global(.featured-post__title) {
+	:where(.featured-post--open .featured-post__name--sub) :global(.featured-post__title) {
 		font-size: calc(1.3 * var(--so-text-h3-size));
 		line-height: 1.2;
 	}
-	:where(.featured-post--layout-image-left.featured-post--tone-inverse) .featured-post__text,
-	:where(.featured-post--layout-image-left.featured-post--tone-inverse) .featured-post__meta {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	:where(.featured-post--open.featured-post--tone-inverse) .featured-post__text,
+	:where(.featured-post--open.featured-post--tone-inverse) .featured-post__meta {
+		color: var(--so-color-on-inverse);
+		opacity: 0.84;
 	}
-	:where(.featured-post--layout-image-left.featured-post--tone-inverse) .featured-post__category,
-	:where(.featured-post--layout-image-left.featured-post--tone-inverse) .featured-post__more {
+	:where(.featured-post--open.featured-post--tone-inverse) .featured-post__category,
+	:where(.featured-post--open.featured-post--tone-inverse) .featured-post__more {
 		color: var(--so-color-accent);
-	}
-	@media (min-width: 1024px) {
-		:where(.featured-post--layout-image-left) .featured-post__card:where(:has(.featured-post__media)) {
-			gap: var(--so-space-2xl);
-		}
-		:where(.featured-post--layout-image-left) .featured-post__media {
-			flex-basis: calc((100% - var(--so-space-2xl)) * var(--featured-split) / 12);
-		}
 	}
 </style>

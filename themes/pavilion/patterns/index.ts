@@ -219,6 +219,9 @@ export const PAVILION_PATTERNS: Pattern[] = [
   ]),
 
   // Entries of a collection (they show the site's own, once it has some).
+  pattern({ id: 'featured-story', name: 'Story from the hall', description: 'The latest entry on open ground, with its picture beside the words. Pin a story to keep it here.', category: 'content', tags: ['news', 'story', 'post', 'featured'] }, (b) => [
+    b.place('blog.featured', { eyebrow: 'From the hall', moreLabel: 'Read the story', showDateChip: false }, { variant: { layout: 'image-right' } })
+  ]),
   pattern({ id: 'date-rows', name: 'Dates and news', description: "The site's latest entries as ruled date rows with the date first, then a closing call.", category: 'content', tags: ['events', 'news', 'dates', 'list', 'what is on'] }, (b) => [
     b.place('blog.posts', { heading: 'What is on', count: 4 }, { variant: { layout: 'text' } }),
     b.place('cta.banner', closing({ heading: 'Do not miss the next one', lead: 'Ask to hear about new dates as soon as they are set.' }), muted)

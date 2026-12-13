@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another) in the layout you choose, filled in automatically. Use it for programmes, events, sessions, stories and news. Grid draws programme cards (a 4:3 picture, the category as a label, the title, a short excerpt and an arrow); Text only draws ruled date rows; Featured first leads with one larger card beside compact rows; Standard, Image left, Image right, Alternating and Masonry are cards in other arrangements. A date shows as a small chip with the full date written out beside it, and an entry with no picture gets a panel with its first letter. Each whole card is its title's link. Choose a category or tag, and how many to show. Drafts are left out; on an entry's own page that entry is left out, so it works as “Related entries”.",
+	"description": "List the newest published entries as programme cards, ruled date rows, a featured entry beside compact rows or pictures beside text. Filter by category or tag. Choose which details, dates and pictures to include, and optionally link to the full collection. On an entry page, the current entry is left out.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -138,7 +138,39 @@
 				}
 			],
 			"description": "How many columns on a wide screen, for Grid and Masonry. Fewer where the section is narrow.",
-			"group": "Layout options"
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				}
+			]
+		},
+		"showImage": {
+			"type": "boolean",
+			"label": "Featured image",
+			"default": true,
+			"description": "Use the picture chosen for the entry, when available.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
 		},
 		"imageShape": {
 			"type": "enum",
@@ -170,8 +202,31 @@
 					"label": "Portrait (3:4)"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: classic (4:3) for Grid, Featured first and Masonry, landscape (3:2) beside the text, wide for Standard. Masonry keeps each picture's own shape, and Text only shows none.",
-			"group": "Layout options"
+			"description": "Crop pictures to one shape. The default is classic for Grid and Featured first, landscape beside the text and wide above it. Masonry keeps each picture’s own shape.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showImage",
+						"equals": false
+					}
+				}
+			]
 		},
 		"showExcerpt": {
 			"type": "boolean",
@@ -184,6 +239,22 @@
 			"label": "Date",
 			"default": true,
 			"group": "Each entry shows"
+		},
+		"showDateChip": {
+			"type": "boolean",
+			"label": "Date badge",
+			"default": true,
+			"description": "Show a small calendar badge as well as the full date. Past dates use a quieter colour.",
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDate",
+						"equals": true
+					}
+				}
+			]
 		},
 		"showAuthor": {
 			"type": "boolean",
@@ -199,17 +270,59 @@
 		},
 		"showReadMore": {
 			"type": "boolean",
-			"label": "Read more",
+			"label": "Reading cue",
 			"default": false,
-			"description": "A “Read more” link under each entry, to the same page as its title.",
-			"group": "Each entry shows"
+			"description": "A prompt below the excerpt. The title links the whole card to the entry.",
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
 		},
 		"readMoreLabel": {
 			"type": "string",
-			"label": "Read more wording",
-			"default": "Read more",
+			"label": "Cue wording",
+			"default": "Open article",
 			"group": "Each entry shows",
-			"maxLength": 72
+			"maxLength": 72,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showReadMore",
+						"equals": false
+					}
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Archive button",
+			"default": "",
+			"group": "Action",
+			"maxLength": 72,
+			"description": "Add a label and a destination for the full list, such as All stories."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Archive link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
 		},
 		"items": {
 			"type": "list",
@@ -275,8 +388,65 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"readMoreLabel"
+		"readMoreLabel",
+		"actionLabel"
 	],
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"lead"
+				]
+			]
+		},
+		"readMoreLabel": {
+			"has": [
+				"showReadMore"
+			],
+			"variant": {
+				"layout": [
+					"standard",
+					"image-left",
+					"image-right",
+					"alternating",
+					"grid",
+					"masonry",
+					"featured"
+				]
+			}
+		},
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -405,6 +575,20 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "secondary",
+					"when": {
+						"$prop": "actionLabel"
+					}
 				}
 			]
 		}
@@ -573,12 +757,18 @@
 				"transitionEasing"
 			]
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"radius"
+			]
+		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Card image",
 			"styleControls": [
-				"aspectRatio",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -633,6 +823,25 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},
@@ -701,5 +910,8 @@
 			"of": 12,
 			"sizing": "space"
 		}
+	],
+	"clippedPictures": [
+		"cardImage"
 	]
 }

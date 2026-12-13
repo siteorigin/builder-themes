@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "One entry of a collection (the next programme, the lead story) shown large on a hairline card: its featured image with a date chip, category, title, date written out, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on an entry's own page that entry is left out, so it works as “Related entries”.",
+	"description": "Lead with a story, a programme or an event. Place its picture to either side on open ground, or set the entry on a card. Choose the details to show beside the title. Pin one published entry or feature the newest matching the collection and filters. The current entry is left out.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -105,12 +105,60 @@
 			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
 			"group": "Entries shown"
 		},
+		"showImage": {
+			"type": "boolean",
+			"label": "Featured image",
+			"default": true,
+			"description": "Use the picture chosen for the entry, when available.",
+			"group": "Layout options"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Entry details"
+		},
+		"showDateChip": {
+			"type": "boolean",
+			"label": "Date badge",
+			"default": true,
+			"description": "Show a small calendar badge as well as the full date. Past dates use a quieter colour.",
+			"group": "Entry details",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDate",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Entry details"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Entry details"
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Entry details"
+		},
 		"moreLabel": {
 			"type": "string",
 			"label": "Read more cue",
 			"default": "",
 			"description": "Words under the excerpt that say where the card goes, such as Read the story. Leave empty for none: the title is the link either way.",
-			"maxLength": 72
+			"maxLength": 72,
+			"group": "Entry details"
 		},
 		"items": {
 			"type": "list",
@@ -178,6 +226,49 @@
 		"lead",
 		"moreLabel"
 	],
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"lead"
+				]
+			]
+		},
+		"moreLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"card",
+					"cardBody",
+					"cardMore"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -242,6 +333,9 @@
 													"tag": "p",
 													"text": {
 														"$item": "category"
+													},
+													"when": {
+														"$prop": "showCategories"
 													}
 												},
 												{
@@ -267,6 +361,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "dateLabel"
+															},
+															"when": {
+																"$prop": "showDate"
 															}
 														},
 														{
@@ -275,6 +372,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "byline"
+															},
+															"when": {
+																"$prop": "showAuthor"
 															}
 														}
 													]
@@ -285,6 +385,9 @@
 													"tag": "p",
 													"text": {
 														"$item": "excerpt"
+													},
+													"when": {
+														"$prop": "showExcerpt"
 													}
 												},
 												{
@@ -383,7 +486,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in Image left and Compact from tablet up. The text takes the rest.",
+					"description": "How many of twelve columns the picture takes beside the text, from tablet up. The text takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -408,7 +511,10 @@
 		"pictureColumn": {
 			"nodeId": "pictureColumn",
 			"label": "Picture side",
-			"styleControls": []
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
 		},
 		"textColumn": {
 			"nodeId": "textColumn",
@@ -419,8 +525,7 @@
 			"nodeId": "cardImage",
 			"label": "Featured image",
 			"styleControls": [
-				"aspectRatio",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -517,13 +622,19 @@
 				"image-left": {
 					"label": "Image left"
 				},
+				"image-right": {
+					"label": "Image right"
+				},
 				"standard": {
-					"label": "Standard"
+					"label": "Picture above"
 				},
 				"compact": {
 					"label": "Compact"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }
