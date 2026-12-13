@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "The title of an inner page, opened in one of six ways: beside a picture, on it, over a panorama, across the page like a shop sign, or in a column beside what the page is for. With an optional breadcrumb that leads back up to Home.",
+	"description": "Name an inner page or collection. Add breadcrumbs or one way back, put a picture beside the title, under it or behind it, or keep the title in view beside a table, form or product grid.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -11,20 +11,28 @@
 		"heading",
 		"inner page",
 		"breadcrumb",
-		"breadcrumbs"
+		"breadcrumbs",
+		"cover",
+		"category",
+		"collection",
+		"page title",
+		"shop",
+		"sticky"
 	],
 	"icon": "heading-1",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A title for this page",
-			"sampleDefault": true
+			"default": "The workroom",
+			"sampleDefault": true,
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -61,15 +69,17 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence that says what this page covers.",
+			"default": "Come inside to see the cloth we use and how we cut each piece.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Show the route from Home to this page. Hidden on Home and when there is no route.",
+			"group": "Navigation"
 		},
 		"image": {
 			"type": "image",
@@ -78,13 +88,107 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Runs to the screen's edge, where the layout puts it. Without one the band is the title alone."
+			"description": "Runs to the screen's edge, where the layout puts it. Without one the band is the title alone.",
+			"group": "Picture"
+		},
+		"backLabel": {
+			"type": "string",
+			"label": "Return link label",
+			"default": "",
+			"maxLength": 72,
+			"group": "Navigation",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showBreadcrumbs",
+						"equals": false
+					}
+				}
+			]
+		},
+		"backLink": {
+			"type": "link",
+			"label": "Return link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Navigation",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showBreadcrumbs",
+						"equals": false
+					}
+				}
+			],
+			"description": "Give readers one way back, for example from the size guide to a collection."
+		},
+		"pinTitle": {
+			"type": "boolean",
+			"label": "Keep the title in view",
+			"description": "Hold the title beside a long column on wide screens. A picture below the title scrolls with it.",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rail"
+					}
+				}
+			]
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"group": "Picture",
+			"default": false,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "cover"
+					}
+				}
+			]
+		},
+		"mat": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Picture ground",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"description": "The space around a picture that fits inside the frame.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "cover"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "wholePicture",
+						"equals": true
+					}
+				}
+			],
+			"group": "Picture"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"image",
+		"backLabel"
 	],
 	"parts": {
 		"root": {
@@ -93,7 +197,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -201,7 +307,37 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"signSize": {
+					"css": "--intro-sign",
+					"kind": "number",
+					"label": "Shop sign scale",
+					"min": 1,
+					"max": 2,
+					"step": 0.1,
+					"default": 1.7,
+					"presets": [
+						{
+							"value": 1,
+							"label": "Quiet"
+						},
+						{
+							"value": 2,
+							"label": "Full"
+						},
+						{
+							"value": 1.4,
+							"label": "Medium"
+						},
+						{
+							"value": 1.7,
+							"label": "Large"
+						}
+					],
+					"description": "Scale the wide layout’s title relative to the display style, on wide screens."
+				}
+			}
 		},
 		"lead": {
 			"nodeId": "lead",
@@ -221,9 +357,14 @@
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Image",
+			"label": "Picture",
 			"styleControls": [
-				"objectPosition"
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"companionColumn": {
@@ -234,6 +375,28 @@
 		"beside": {
 			"nodeId": "beside",
 			"label": "Beside the title",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"breadcrumb": {
+			"nodeId": "breadcrumb",
+			"label": "Trail",
+			"styleControls": [
+				"textStyle"
+			]
+		},
+		"back": {
+			"nodeId": "back",
+			"label": "Return link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"under": {
+			"nodeId": "under",
+			"label": "Under the title",
 			"styleControls": [
 				"rowGap"
 			]
@@ -336,5 +499,208 @@
 			"label": "Beside the title",
 			"description": "What the page is for, in the wide column of the Title in a side column layout: a product grid, a table, a form or questions. Under the title in the other layouts."
 		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"intro",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			},
+			"layout-cover": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"intro__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"intro__copy"
+						],
+						"part": "copyColumn",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"intro__content"
+								],
+								"part": "content",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"intro__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											},
+											"layout-cover": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"intro__pair"
+										],
+										"part": "panoramaPair",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"intro__title-column"
+												],
+												"part": "titleColumn",
+												"children": [
+													{
+														"tag": "h1",
+														"classes": [
+															"intro__heading"
+														],
+														"part": "heading",
+														"rules": {
+															"base": {
+																"textStyle": "text.h1"
+															},
+															"size-listing": {
+																"textStyle": "text.h2"
+															},
+															"layout-wide": {
+																"textStyle": "text.display"
+															}
+														},
+														"text": {
+															"prop": "heading",
+															"tagProp": "headingLevel"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"intro__lead-column"
+												],
+												"part": "leadColumn",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"intro__lead"
+														],
+														"part": "lead",
+														"rules": {
+															"base": {
+																"textStyle": "text.lead",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.85
+															},
+															"size-listing": {
+																"textStyle": "text.body"
+															},
+															"tone-campaign": {
+																"color": {
+																	"token": "color.text"
+																},
+																"opacity": 0.86
+															},
+															"layout-cover": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 1
+															}
+														},
+														"text": {
+															"prop": "lead"
+														}
+													}
+												]
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"intro__under"
+										],
+										"part": "under",
+										"slot": "under"
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"intro__beside"
+						],
+						"part": "beside",
+						"slot": "beside"
+					}
+				]
+			}
+		]
 	}
 }

@@ -7,7 +7,9 @@
 	},
 	"empty": {
 		"props": {
-			"lead": ""
+			"heading": "",
+			"lead": "",
+			"backLabel": "Missing destination"
 		}
 	},
 	"listing": {
@@ -20,8 +22,10 @@
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"variants": {
 			"layout": "media-start"
@@ -31,8 +35,10 @@
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"variants": {
 			"layout": "cover"
@@ -42,15 +48,21 @@
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"variants": {
 			"layout": "panorama"
 		}
 	},
 	"rail": {
-		"props": {},
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Work shirts and overshirts",
+			"lead": "Cut for an extra layer, with a straight hem and deep pockets."
+		},
 		"variants": {
 			"layout": "rail"
 		},
@@ -108,8 +120,10 @@
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"variants": {
 			"layout": "rail"
@@ -177,8 +191,10 @@
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"overrides": {
 			"container": {
@@ -236,14 +252,21 @@
 					}
 				}
 			]
+		},
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Work shirts and overshirts",
+			"lead": "Cut for an extra layer, with a straight hem and deep pockets."
 		}
 	},
 	"picture-narrow-title": {
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"overrides": {
 			"container": {
@@ -257,8 +280,10 @@
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"variants": {
 			"layout": "media-start"
@@ -309,14 +334,21 @@
 					}
 				}
 			]
+		},
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Work shirts and overshirts",
+			"lead": "Cut for an extra layer, with a straight hem and deep pockets."
 		}
 	},
 	"picture-wide-title": {
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"overrides": {
 			"container": {
@@ -330,8 +362,10 @@
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"variants": {
 			"layout": "media-start"
@@ -348,8 +382,10 @@
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"variants": {
 			"layout": "panorama"
@@ -366,8 +402,10 @@
 		"props": {
 			"image": {
 				"assetId": "@media:form-story",
-				"alt": ""
-			}
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"heading": "Inside the workshop",
+			"lead": "Our tables start as planks of oak on this bench."
 		},
 		"variants": {
 			"layout": "panorama"
@@ -376,6 +414,444 @@
 			"panoramaPair": {
 				"base": {
 					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"return": {
+		"props": {
+			"backLabel": "All collections",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"eyebrow": "From the shop",
+			"heading": "Work shirts and overshirts",
+			"lead": "Cut for an extra layer, with a straight hem and deep pockets.",
+			"image": {
+				"assetId": "@media:alder-worn",
+				"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "campaign",
+			"size": "page"
+		}
+	},
+	"single": {
+		"props": {
+			"backLabel": "All collections",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"eyebrow": "From the shop",
+			"heading": "Work shirts and overshirts",
+			"lead": "",
+			"image": {
+				"assetId": "@media:alder-worn",
+				"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"size": "listing",
+			"layout": "media-start"
+		}
+	},
+	"whole": {
+		"props": {
+			"heading": "Field overshirt",
+			"lead": "Twill from the workroom, in olive.",
+			"wholePicture": true,
+			"mat": {
+				"token": "color.surface"
+			},
+			"image": {
+				"assetId": "@media:alder-overshirt",
+				"alt": "An olive cotton-twill field overshirt with four flap pockets, laid flat"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"size": "tall"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"heading": "Shop help",
+			"backLabel": "Return",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "panorama"
+		}
+	},
+	"rail-picture": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Work shirts and overshirts",
+			"lead": "Cut for an extra layer, with a straight hem and deep pockets.",
+			"backLabel": "All collections",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"wholePicture": true
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"slots": {
+			"under": [
+				{
+					"component": "shop.collection-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "list",
+						"tone": "plain"
+					}
+				}
+			],
+			"beside": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "two-columns",
+						"tone": "plain"
+					}
+				}
+			]
+		}
+	},
+	"rail-unpinned": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Work shirts and overshirts",
+			"lead": "Cut for an extra layer, with a straight hem and deep pockets.",
+			"pinTitle": false
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"slots": {
+			"under": [
+				{
+					"component": "shop.collection-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "list",
+						"tone": "plain"
+					}
+				}
+			],
+			"beside": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "two-columns",
+						"tone": "plain"
+					}
+				}
+			]
+		}
+	},
+	"rail-linked": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Work shirts and overshirts",
+			"lead": "Cut for an extra layer, with a straight hem and deep pockets.",
+			"backLabel": "All collections",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			}
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"slots": {
+			"under": [
+				{
+					"component": "shop.collection-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "list",
+						"tone": "plain"
+					}
+				}
+			],
+			"beside": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "two-columns",
+						"tone": "plain"
+					}
+				}
+			]
+		}
+	},
+	"slot-only": {
+		"props": {
+			"heading": "",
+			"lead": ""
+		},
+		"slots": {
+			"beside": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "two-columns",
+						"tone": "plain"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		}
+	},
+	"empty-cover": {
+		"props": {
+			"heading": "Contact us",
+			"lead": "",
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"layout": "cover",
+			"tone": "inverse"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:alder-worn",
+				"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+			}
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"split-beside": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Work shirts and overshirts",
+			"lead": "Cut for an extra layer, with a straight hem and deep pockets.",
+			"backLabel": "All collections",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "media-start"
+		},
+		"slots": {
+			"beside": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "two-columns",
+						"tone": "plain"
+					}
+				}
+			]
+		}
+	},
+	"sign-small": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Work shirts and overshirts",
+			"lead": "Cut for an extra layer, with a straight hem and deep pockets.",
+			"backLabel": "All collections",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			}
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"var:signSize": 1
+				}
+			}
+		}
+	},
+	"sign-large": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Shirts",
+			"lead": "Cut for an extra layer, with a straight hem and deep pockets.",
+			"backLabel": "All collections",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:alder-line",
+				"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+			}
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "campaign"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"var:signSize": 2
+				}
+			}
+		},
+		"slots": {
+			"under": [
+				{
+					"component": "shop.collection-grid",
+					"props": {
+						"heading": "",
+						"lead": ""
+					},
+					"variants": {
+						"layout": "list",
+						"tone": "plain"
+					}
+				}
+			]
+		}
+	},
+	"title-cover": {
+		"props": {
+			"backLabel": "All collections",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"heading": "The difference between a gel and a cream",
+			"lead": "Move a little between your fingertips. A gel spreads quickly and a cream holds its shape until you smooth it over your skin.",
+			"eyebrow": "Textures",
+			"image": {
+				"assetId": "@media:kindred-texture",
+				"alt": "A cream swatch and a clear gel swatch smeared side by side on a clay tile"
+			}
+		},
+		"variants": {
+			"layout": "cover",
+			"size": "tall"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"heading": "طبقات للمساء",
+			"lead": "قميص من القطن يناسب الأيام الباردة والليالي الطويلة.",
+			"eyebrow": "من المتجر",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+			},
+			"backLabel": "العودة إلى المتجر",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			}
+		},
+		"variants": {
+			"layout": "cover",
+			"tone": "inverse"
+		}
+	},
+	"arabic-column": {
+		"lang": "ar",
+		"props": {
+			"heading": "طبقات للمساء",
+			"lead": "قميص من القطن يناسب الأيام الباردة والليالي الطويلة.",
+			"eyebrow": "من المتجر",
+			"image": {
+				"assetId": "@media:alder-shirt",
+				"alt": "A pale blue-grey linen button-up shirt, laid flat on a neutral ground"
+			},
+			"wholePicture": true,
+			"backLabel": "العودة إلى المتجر",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			}
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "muted"
+		}
+	},
+	"word": {
+		"props": {
+			"heading": "Bekleidungsgrößenumrechnungstabelle",
+			"lead": "",
+			"eyebrow": "Frühjahr",
+			"image": {
+				"assetId": "@media:alder-story",
+				"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 3
 				}
 			}
 		}
