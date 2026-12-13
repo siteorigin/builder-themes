@@ -13,13 +13,14 @@
  *   /typical-day/              Typical day: opens on the day itself (the `routine` collection, in order)
  *   /team/                     Team: opens on the portraits (the `staff` collection)
  *   /admissions/               Admissions: the four steps beside two trails of boot prints (then practical facts, the `faqs` collection)
+ *   /settling-in/              Settling in: coats on pegs, a packing list and a picture tour from the same routine
  *   /contact/                  Contact: the entrance and the contacts, then the parent enquiry form
  * `staff`, `routine` and `faqs` are data only (no pages of their own): other pages show them.
  *
- * What is supplied by the provider and never invented here: fees, opening hours, group sizes and staffing,
+ * What is supplied by the provider and never invented here: fees, group sizes and staffing,
  * available places, registration and inspection details, and every team member's qualifications. The pages say so
  * plainly. The enquiry form is not connected (empty endpoint) and asks for no child's record or medical detail.
- * Age ranges and times are example values for the owner to replace.
+ * Age ranges and times are examples. Replace the opening hours on Admissions and the times in Typical day.
  */
 import type { SiteKit } from '@catalogue/content';
 import type { CollectionQuery } from '@shared/collection-query';
@@ -34,8 +35,8 @@ const ORDERED = (collectionId: string, field: string, limit?: number): Collectio
 });
 
 /** Connect a placed section's list property to a collection: its rows are the entries the query finds. */
-function connect(b: ContentBuilder, nodeId: string, prop: string, query: CollectionQuery, fields: Record<string, string>): string {
-  return connectLists(b, nodeId, { [prop]: { query, fields } });
+function connect(b: ContentBuilder, nodeId: string, prop: string, query: CollectionQuery, fields: Record<string, string>, empty?: string): string {
+  return connectLists(b, nodeId, { [prop]: { query, fields, ...(empty ? { empty } : {}) } });
 }
 
 const PHONE = { type: 'tel', target: '+15550148' } as const;
@@ -73,7 +74,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
     id: 'preschool-daycare',
     name: 'Little Oaks Early Learning',
     description:
-      'A preschool, nursery or daycare for parents choosing childcare, leading with its age groups and a typical day, with learning and care, the team, admissions steps and a visit enquiry form, in illustrated rooms.',
+      'An illustrated preschool and daycare. Explore the rooms by age, meet the team and arrange a visit. A picture book, a settling-in guide and a packing list help families prepare for the first day.',
     siteTypes: ['business', 'community'],
     tags: ['preschool', 'daycare', 'nursery', 'childcare', 'kindergarten', 'early years', 'parents', 'school visits'],
     variation: 'learning',
@@ -84,7 +85,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         const hero = b.place('hero.split', {
           eyebrow: 'Early learning and childcare',
           heading: 'A calm, playful place for your child to learn and grow',
-          lead: 'Three age groups, each with its own room. Come and see them.',
+          lead: 'Each age group has its own room. Come and see where your child could spend the day.',
           primaryLabel: 'Arrange a visit',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See the age groups',
@@ -94,7 +95,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           dateTime: '',
           facts: [
             { label: 'Ages', value: 'About 6 months to 5 years' },
-            { label: 'Groups', value: 'Acorns, Saplings and Oaks' },
+            { label: 'Starting out', value: 'Short visits together, then time apart', link: pageLink('settling-in') },
             { label: 'Visits', value: 'By arrangement' }
           ],
           note: '',
@@ -111,7 +112,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         );
-        connect(b, routes, 'items', ORDERED('age-groups', 'order', 4), ROUTE_FIELDS);
+        connect(b, routes, 'items', ORDERED('age-groups', 'order', 6), ROUTE_FIELDS, 'Ask us about the rooms and which group would suit your child.');
         const day = b.place('content.schedule', {
           eyebrow: 'A typical day',
           heading: 'What a day looks like',
@@ -120,7 +121,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           actionLabel: 'See the whole day',
           actionLink: pageLink('typical-day')
         });
-        connect(b, day, 'items', ORDERED('routine', 'position', 4), DAY_FIELDS);
+        connect(b, day, 'items', ORDERED('routine', 'position', 4), DAY_FIELDS, 'Ask about the morning routine when you arrange your visit.');
         const approach = b.place(
           'content.media',
           {
@@ -148,7 +149,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           lead: 'Every child has a key adult from this team. You can meet them when you visit.',
           people: []
         }, { variant: { tone: 'inverse' } });
-        connect(b, team, 'people', ORDERED('staff', 'order'), TEAM_FIELDS);
+        connect(b, team, 'people', ORDERED('staff', 'order'), TEAM_FIELDS, 'Please get in touch to find out who looks after each group.');
         const visit = b.place(
           'hero.split',
           {
@@ -164,9 +165,9 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             dateDay: '',
             dateTime: '',
             facts: [
-              { label: 'Open', value: 'Monday to Friday, 8:00 to 18:00' },
+              { label: 'Visits', value: 'Arrange a time with the team' },
               { label: 'Where', value: '12 Cedar Lane, Maplewood' },
-              { label: 'Starting here', value: 'How admissions work', link: pageLink('admissions') }
+              { label: 'Starting here', value: 'Opening hours and admissions', link: pageLink('admissions') }
             ],
             note: '',
             image: sampleImage('preschool-entrance')
@@ -205,7 +206,8 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             ],
             image: sampleImage('preschool-nap-room'),
             actionLabel: '',
-            linkLabel: ''
+            linkLabel: 'Your first few days',
+            link: pageLink('settling-in')
           },
           { variant: { tone: 'muted', layout: 'media-end' } }
         ),
@@ -228,17 +230,17 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           lead: 'A steady rhythm helps young children feel secure. Times move a little with each age group: younger children rest and eat on their own schedules.',
           items: []
         }, { variant: { tone: 'opening', layout: 'book' } });
-        connect(b, day, 'items', ORDERED('routine', 'position'), BOOK_FIELDS);
+        connect(b, day, 'items', ORDERED('routine', 'position'), BOOK_FIELDS, 'Ask about the routine for your child’s age group.');
         const facts = b.place(
           'info.panel',
           {
             eyebrow: 'Practical',
-            heading: 'Arriving, collecting and what to bring',
-            lead: '',
+            heading: 'Arriving and going home',
+            lead: 'Agree drop-off and collection times with your child’s key adult. Short first visits can build up to a full day.',
             items: [
-              { label: 'Arrival and collection times', value: SUPPLIED },
+              { label: 'Opening hours', value: 'See our hours and admissions steps', link: pageLink('admissions') },
               { label: 'Meals', value: 'Agreed with you when you visit, including any allergies.' },
-              { label: 'What to bring', value: 'Outdoor clothes for all weathers, a spare set of clothes and anything that comforts your child.' }
+              { label: 'What to bring', value: 'Pack a bag for the first day', link: pageLink('settling-in') }
             ],
             actionLabel: 'Arrange a visit',
             actionLink: pageLink('contact')
@@ -256,7 +258,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           lead: 'Every child has a key adult, who gets to know them and talks with you about how they are getting on.',
           people: []
         }, { variant: { tone: 'opening', layout: 'shelf' } });
-        connect(b, team, 'people', ORDERED('staff', 'order'), TEAM_FIELDS);
+        connect(b, team, 'people', ORDERED('staff', 'order'), TEAM_FIELDS, 'Please get in touch to find out who looks after each group.');
         const note = b.place(
           'content.text',
           {
@@ -304,8 +306,9 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             items: [
               { label: 'Fees', value: 'Explained at your visit, with what is included' },
               { label: 'Opening hours', value: 'Monday to Friday, 8:00 to 18:00' },
-              { label: 'Places', value: 'Ask when you first get in touch, and we will tell you what is free' },
-              { label: 'Registration', value: 'Ask to see our registration details at your visit' }
+              { label: 'Places', value: 'Ask which days have a place in your child’s age group' },
+              { label: 'Registration', value: 'Ask to see our registration details at your visit' },
+              { label: 'Getting ready', value: 'See how the first visits work and what to pack', link: pageLink('settling-in') }
             ],
             actionLabel: '',
             actionLink: NO_LINK
@@ -318,7 +321,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           lead: 'If yours is not here, phone or email us.',
           items: []
         });
-        connect(b, faq, 'items', ORDERED('faqs', 'position'), FAQ_FIELDS);
+        connect(b, faq, 'items', ORDERED('faqs', 'position'), FAQ_FIELDS, 'We’re updating the questions here.');
         const close = b.place(
           'cta.banner',
           {
@@ -333,6 +336,65 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           { variant: { layout: 'peg' } }
         );
         return [steps, facts, faq, close];
+      }),
+
+      kitPage({
+        key: 'settling-in',
+        title: 'Settling in',
+        route: '/settling-in/',
+        description: 'Prepare for the first few days at {siteName}, pack a bag and explore the rooms together in pictures.'
+      }, (b) => {
+        const wall = b.place('content.wall', {
+          eyebrow: 'Settling in',
+          heading: 'The first few days',
+          headingLevel: 'h1',
+          lead: 'We start with short visits. Your child’s key adult will agree the next step with you at the end of each one.',
+          items: [
+            { title: 'Two coats on the pegs', description: 'Stay and play together. Show us a favourite game or song.', drawing: 'two-coats' },
+            { title: 'A short goodbye', description: 'When you’re both ready, pop into the hall for a few minutes. We’ll tell you how it went.', drawing: 'scarf' },
+            { title: 'Stay for a meal', description: 'We talk about food and routines in person before your child joins us for lunch.', drawing: 'bib' },
+            { title: 'A day of their own', description: 'Build up to the hours you’ve agreed. We’ll catch up at the door when you collect.', drawing: 'bag' }
+          ],
+          actionLabel: 'Meet the team',
+          actionLink: pageLink('team')
+        }, { variant: { tone: 'opening' } });
+        const bag = b.place('content.checklist', {
+          eyebrow: 'Before you come',
+          heading: 'What to pack',
+          lead: 'Put your child’s name on the things you bring. There’s a peg for their bag and coat by the green door.',
+          items: [
+            { title: 'A spare set of clothes', detail: 'A dry outfit, right down to the socks.' },
+            { title: 'For the garden', detail: 'Bring a jacket and boots for muddy days.' },
+            { title: 'Something familiar', detail: 'A small toy or a book to share with their key adult.' }
+          ],
+          actionLabel: 'Explore a typical day',
+          actionLink: pageLink('typical-day')
+        }, { variant: { layout: 'backpack' } });
+
+        // The same rooms in the same order as the picture book on Typical day. The prompt goes with its picture.
+        const pictures = b.place('media.carousel', {
+          eyebrow: 'Look together',
+          heading: 'What can you spot?',
+          lead: 'Before a visit, take a little tour with your child. What would they like to try first?',
+          slides: [],
+          expand: true
+        }, { variant: { tone: 'muted', layout: 'two-columns' } });
+        connect(b, pictures, 'slides', ORDERED('routine', 'position'), { image: 'featuredImage', caption: 'field.prompt' });
+
+        const goodbye = b.place('info.panel', {
+          eyebrow: 'At the door',
+          heading: 'Before you say goodbye',
+          lead: 'Tell us how the morning has gone. A favourite song, a word for a toy or a familiar way of saying goodbye can help us settle your child.',
+          items: [
+            { label: 'People', value: 'Meet your child’s key adult and agree who will collect them.' },
+            { label: 'Time', value: 'Agree when to come back. It can be earlier than the usual home time.' },
+            { label: 'Care', value: 'Talk through meals, allergies, rest and any other needs in person.' },
+            { label: 'Change of plan', value: 'Call the team on +1 555 0148', link: PHONE }
+          ],
+          actionLabel: 'Arrange a visit',
+          actionLink: pageLink('contact')
+        });
+        return [wall, bag, pictures, goodbye];
       }),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a visit to {siteName} or ask a question.' }, (b) => [
@@ -350,9 +412,9 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             dateDay: '',
             dateTime: '',
             facts: [
-            { label: 'Phone', value: '+1 555 0148', link: PHONE },
-            { label: 'Email', value: 'hello@littleoaks.example', link: EMAIL },
-            { label: 'Where', value: '12 Cedar Lane, Maplewood' }
+              { label: 'Phone', value: '+1 555 0148', link: PHONE },
+              { label: 'Email', value: 'hello@littleoaks.example', link: EMAIL },
+              { label: 'Where', value: '12 Cedar Lane, Maplewood' }
             ],
             note: '',
             image: sampleImage('preschool-entrance')
@@ -611,7 +673,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           singularName: 'Routine entry',
           kind: 'structured',
           pages: { detail: false, archive: false },
-          description: 'The parts of an example day, in order.',
+          description: 'The parts of the day, in order. Each picture also appears in the tour on Settling in.',
           fields: {
             position: { type: 'number', label: 'Position', default: 0, description: 'Where it falls in the day, smallest first.' },
             timeLabel: { type: 'string', label: 'Time', default: '', description: 'Written as you want it shown, such as "9:00 to 9:45".' },
@@ -625,7 +687,8 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
                 { value: 'afternoon', label: 'Afternoon' }
               ]
             },
-            place: { type: 'string', label: 'Where', default: '' }
+            place: { type: 'string', label: 'Where', default: '' },
+            prompt: { type: 'string', label: 'Picture question', default: '', maxLength: 360, description: 'A question for a parent and child to explore with this picture on Settling in.' }
           }
         },
         entries: [
@@ -635,7 +698,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-50),
             draft: false,
             excerpt: 'A friendly hello, a low peg for each coat and time to choose what to play with.',
-            values: { position: 1, timeLabel: '8:00 to 9:00', dayPart: 'morning', place: 'Entrance hall, then playroom' }
+            values: { position: 1, timeLabel: '8:00 to 9:00', dayPart: 'morning', place: 'Entrance hall, then playroom', prompt: 'Can you find three pairs of boots? Which pair would you choose?' }
           },
           {
             title: 'Stories, songs and talk',
@@ -643,7 +706,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-49),
             draft: false,
             excerpt: 'The group gathers for a story and songs, then talks about the day ahead.',
-            values: { position: 2, timeLabel: '9:00 to 9:45', dayPart: 'morning', place: 'Reading corner' }
+            values: { position: 2, timeLabel: '9:00 to 9:45', dayPart: 'morning', place: 'Reading corner', prompt: 'Where would you sit to hear a story?' }
           },
           {
             title: 'Outdoor play',
@@ -651,7 +714,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-48),
             draft: false,
             excerpt: 'Garden time for digging, climbing, water and mud, with coats and boots for all weathers.',
-            values: { position: 3, timeLabel: '9:45 to 11:30', dayPart: 'morning', place: 'Garden' }
+            values: { position: 3, timeLabel: '9:45 to 11:30', dayPart: 'morning', place: 'Garden', prompt: 'What could you make with a pot, a spoon and a handful of mud?' }
           },
           {
             title: 'Lunch',
@@ -659,7 +722,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-47),
             draft: false,
             excerpt: 'Eating together, with children helping to lay the table and clear up.',
-            values: { position: 4, timeLabel: '11:45 to 12:30', dayPart: 'midday', place: 'Dining table' }
+            values: { position: 4, timeLabel: '11:45 to 12:30', dayPart: 'midday', place: 'Dining table', prompt: 'How many stools can you see around the lunch table?' }
           },
           {
             title: 'Rest and quiet time',
@@ -667,15 +730,15 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-46),
             draft: false,
             excerpt: 'Sleep for those who need it, and quiet books and games for those who do not.',
-            values: { position: 5, timeLabel: '12:30 to 14:30', dayPart: 'afternoon', place: 'Nap room' }
+            values: { position: 5, timeLabel: '12:30 to 14:30', dayPart: 'afternoon', place: 'Nap room', prompt: 'What is hanging above the beds?' }
           },
           {
             title: 'Painting and making',
             featuredImage: sampleRef('preschool-art-table'),
             publishedAt: demoDate(-45),
             draft: false,
-            excerpt: 'Painting, clay and building, with a snack half way.',
-            values: { position: 6, timeLabel: '14:30 to 17:00', dayPart: 'afternoon', place: 'Art table' }
+            excerpt: 'Painting, clay and building, with a snack halfway through.',
+            values: { position: 6, timeLabel: '14:30 to 17:00', dayPart: 'afternoon', place: 'Art table', prompt: 'Which colours would you pick to paint a picture?' }
           },
           {
             title: 'Home time',
@@ -683,7 +746,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             publishedAt: demoDate(-44),
             draft: false,
             excerpt: 'Collection is as unhurried as arrival: a few words about the day, then coat, boots and the painting to carry home.',
-            values: { position: 7, timeLabel: '17:00 to 18:00', dayPart: 'afternoon', place: 'Entrance hall' }
+            values: { position: 7, timeLabel: '17:00 to 18:00', dayPart: 'afternoon', place: 'Entrance hall', prompt: 'There’s one coat left. Can you find the painting to take home?' }
           }
         ]
       },
@@ -714,10 +777,10 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             values: { position: 2, answer: ['Groups are based on age, and the ranges can overlap. Tell us your child’s age when you arrange a visit, and we will talk through which group is the best fit.'] }
           },
           {
-            title: 'What are the fees and opening hours?',
+            title: 'Can I ask about fees before a visit?',
             publishedAt: demoDate(-28),
             draft: false,
-            values: { position: 3, answer: ['We are open Monday to Friday, 8:00 to 18:00. We explain fees in full at a visit, with what is included. Phone or email if you would like them before you come.'] }
+            values: { position: 3, answer: ['Yes. Phone or email us with the age group and days you have in mind. We’ll talk you through the fees and what they cover.'] }
           },
           {
             title: 'Are there places available?',
@@ -751,7 +814,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           { label: 'Typical day', link: pageLink('typical-day') },
           { label: 'Team', link: pageLink('team') },
           { label: 'Admissions', link: pageLink('admissions') },
-          { label: 'Contact', link: pageLink('contact') }
+          { label: 'Settling in', link: pageLink('settling-in') }
         ],
         ctaLabel: 'Arrange a visit',
         ctaStyle: 'secondary',
@@ -770,6 +833,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           { label: 'Typical day', link: pageLink('typical-day'), column: '1' },
           { label: 'Team', link: pageLink('team'), column: '2' },
           { label: 'Admissions', link: pageLink('admissions'), column: '2' },
+          { label: 'Settling in', link: pageLink('settling-in'), column: '2' },
           { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         contactHeading: 'Visit and contact',

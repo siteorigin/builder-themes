@@ -14,7 +14,6 @@ import { connectLists } from '../connections';
 import type { CollectionLayout } from '@catalogue/content';
 import { backBar, entryBody, entryListPanel, entryNeighbours } from './dated';
 
-
 const NO_LINK = { type: 'none', target: '' } as const;
 
 export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
@@ -63,8 +62,8 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
         heading: 'Practical information',
         lead: 'Fees and group sizes are explained in full at a visit.',
         items: { $entry: 'field.practical' },
-        actionLabel: '',
-        actionLink: NO_LINK
+        actionLabel: 'Settling in and what to bring',
+        actionLink: pageLink('settling-in')
       },
       { variant: { tone: 'muted' } }
     );
@@ -121,7 +120,9 @@ export const PRESCHOOL_AGE_GROUPS_LAYOUT = collectionLayout(
         heading: 'Not sure which group fits?',
         lead: 'Age ranges can overlap. Tell us your child’s age when you arrange a visit and we will talk it through with you.',
         primaryLabel: 'Arrange a visit',
-        primaryLink: pageLink('contact')
+        primaryLink: pageLink('contact'),
+        secondaryLabel: 'Your first few days',
+        secondaryLink: pageLink('settling-in')
       },
       { variant: { layout: 'band' } }
     );
