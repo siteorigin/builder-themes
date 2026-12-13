@@ -603,6 +603,9 @@
 				},
 				"inventory": {
 					"label": "Answers as a table"
+				},
+				"doors": {
+					"label": "First question as a row of doors"
 				}
 			}
 		}

@@ -584,7 +584,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             submitLabel: 'Send',
             nextSteps: 'We reply within one working day to arrange a consultation, at our office, by telephone or at your home.',
             privacyNotice: PRIVACY_LINE
-          }, { variant: { tone: 'muted', layout: 'question' }, anchor: 'enquiry', name: 'Enquiry form' }),
+          }, { variant: { tone: 'muted', layout: 'doors' }, anchor: 'enquiry', name: 'Enquiry form' }),
           connect(b, b.place('team.grid', { eyebrow: '', heading: 'Who you will meet', rosterLabel: '', lead: '' }), 'people', 'people', PEOPLE_GRID_FIELDS)
         ];
       })

@@ -463,7 +463,7 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout === 'doors' ? 'question' : variant_layout}`, variant_layout === 'doors' && 'so-form--doors', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.container]}>
 		<!-- The introduction is one block, so on a wide screen the notice and the form beside it start at its top however
 		     long the heading runs. -->
@@ -1419,6 +1419,76 @@
 		}
 		.so-form__field:where(.so-form--layout-letter .so-form__form > :is(:nth-child(1 of .so-form__field), :has(textarea, select), .so-form__choices)) {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* Doors: the answers to the first question stand side by side as round-headed doors, the circle to press their
+	   doorknob. The chosen door is open, and light comes through it. */
+	.so-form__choices:where(.so-form--doors .so-form__field:nth-child(1 of .so-form__field)) {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-sm);
+	}
+	:is(.so-form__label, .so-form__hint, .so-form__error):where(.so-form--doors .so-form__choices > *) {
+		grid-column: 1 / -1;
+	}
+	.so-form__option:where(.so-form--doors .so-form__field:nth-child(1 of .so-form__field) > .so-form__option) {
+		--door: var(--so-color-inverse);
+		--door-ink: var(--so-color-on-inverse);
+		position: relative;
+		display: grid;
+		align-items: end;
+		min-height: 12.5rem;
+		padding: var(--so-space-lg) var(--so-space-md) var(--so-space-md);
+		border: 1px solid var(--door-ink);
+		border-radius: 50vw 50vw 0 0;
+		background-color: var(--door);
+		box-shadow: inset 0 0 0 var(--so-space-2xs) var(--door);
+		color: var(--door-ink);
+		font-size: var(--so-text-h3-size);
+		cursor: pointer;
+	}
+	.so-form__option:where(.so-form--tone-inverse.so-form--doors .so-form__field:nth-child(1 of .so-form__field) > .so-form__option) {
+		--door: color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse));
+	}
+	.so-form__option:where(.so-form--doors .so-form__field:nth-child(1 of .so-form__field) > .so-form__option:has(:checked)) {
+		--door: var(--so-color-surface);
+		--door-ink: var(--so-color-text);
+		outline: 2px solid var(--form-mark);
+		outline-offset: 2px;
+	}
+	.so-form__option:where(.so-form--doors .so-form__field:nth-child(1 of .so-form__field) > .so-form__option:has(:focus-visible)) {
+		outline: 3px solid var(--form-mark);
+		outline-offset: 4px;
+	}
+	.so-form__toggle:where(.so-form--doors .so-form__field:nth-child(1 of .so-form__field) > .so-form__option > .so-form__toggle) {
+		position: absolute;
+		inset-block-start: 52%;
+		inset-inline-end: var(--so-space-md);
+		transform: none;
+	}
+	@media (hover: hover) {
+		.so-form__option:where(.so-form--doors .so-form__field:nth-child(1 of .so-form__field) > .so-form__option:hover:not(:has(:checked))) {
+			--door: color-mix(in srgb, var(--so-color-inverse) 84%, var(--so-color-on-inverse));
+		}
+	}
+	@media (min-width: 768px) {
+		.so-form__choices:where(.so-form--doors .so-form__field:nth-child(1 of .so-form__field)) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.so-form__option:where(.so-form--doors .so-form__field:nth-child(1 of .so-form__field) > .so-form__option) {
+			min-height: 15rem;
+		}
+	}
+	@media (min-width: 1024px) {
+		.so-form__option:where(.so-form--doors .so-form__field:nth-child(1 of .so-form__field) > .so-form__option) {
+			min-height: 20rem;
+			padding: var(--so-space-lg);
+			font-size: var(--so-text-h2-size);
+		}
+		.so-form__toggle:where(.so-form--doors .so-form__field:nth-child(1 of .so-form__field) > .so-form__option > .so-form__toggle) {
+			inset-inline-end: var(--so-space-lg);
 		}
 	}
 </style>

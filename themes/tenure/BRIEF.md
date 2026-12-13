@@ -96,6 +96,7 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 | `hero.amended` (new) | **Struck out, and put plainly**: a professional's phrase crossed through by a pen, and under it in large italic what it means at home | Opens the private office's Philosophy |
 | `features.braced` (new) | **Gathered by a brace**: what belongs to a client, large, one thing to a line, and a great brace gathering it into the service that looks after it | The private office's Services |
 | `shell.footer`, four layouts | **A footer for each practice**: a front door with the name and address in it (the planner), a centred letterhead (the private office), an open book of two pages of links (the estate practice), a block to each page (the broker) | Under every page of its kit |
+| `contact.form`, layout `doors` | **Where shall we meet?**: each answer to the first question is a round-headed door with its radio button for a doorknob, and the chosen one stands lit | The estate practice's Contact |
 | `team.directory`, `table` | **Round a table**: up to eight people seated across the edge of a drawn table, the invitation laid on it | The private office's People |
 | `data.levels` | What each of two to four choices leaves, drawn as a pair of open pots filled to their level, the amounts in words beneath. |
 | `data.months` | One year drawn the same way for every choice: regular pay that stops and starts, and what each policy would pay and in which months, as a run of blocks or a single tall one. |
