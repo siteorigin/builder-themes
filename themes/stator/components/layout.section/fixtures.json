@@ -297,5 +297,94 @@
 		"variants": {
 			"tone": "stage"
 		}
+	},
+	"no-inset": {
+		"variants": {
+			"spacing": "none",
+			"tone": "default",
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Version 3.1 is available in the desktop and mobile apps."
+				}
+			]
+		}
+	},
+	"tall-stage": {
+		"variants": {
+			"height": "screen",
+			"tone": "stage",
+			"position": "center",
+			"width": "reading"
+		},
+		"props": {
+			"stageRings": "center"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h1",
+					"text": "Every walk on one map"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Choose a trail to see the photos and notes at each stop."
+				},
+				{
+					"kind": "link",
+					"appearance": "secondary",
+					"label": "Read the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"stage-solid": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"stageRings": "off"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "stage",
+			"spacing": "compact",
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "كل مهام الفريق في مكان واحد"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "تعرّف على الأدوات التي تساعد فريقك في متابعة العمل."
+				},
+				{
+					"kind": "link",
+					"appearance": "primary",
+					"label": "جرّب الآن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
 	}
 }

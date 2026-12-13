@@ -1,18 +1,18 @@
 <script>
 	/**
-	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components, Primary taking the share of twelve columns its split sets beside Secondary. Its options (tone, a
-	 * divider between them, a Secondary that stays in view, and which side Primary takes on wider screens while phones
-	 * keep it on top) are modifier classes on the section for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Two areas on the page grid, with one draggable divider. Keep both drop areas in Edit. If only one
+	 * column is filled, give it the available width on the published page.
 	 */
 	let {
+		stageRings = 'end',
+		verticalAlign = 'start',
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
 		variant_side = 'start',
 		slot_primary = undefined,
 		slot_secondary = undefined,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -26,6 +26,9 @@
 		'split',
 		'so-section',
 		`split--tone-${variant_tone}`,
+		variant_tone === 'stage' && `split--rings-${stageRings}`,
+		variant_sticky === 'flow' && `split--align-${verticalAlign}`,
+		!so_editing && 'split--published',
 		`split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
 		`split--side-${variant_side}`,
@@ -62,6 +65,28 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	:where(.split--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.split--rings-end:dir(rtl)) {
+		--split-origin: 18%;
+	}
+	:where(.split--rings-center) {
+		--split-origin: 50%;
+	}
+	:where(.split--rings-center, .split--rings-end) {
+		background-image: repeating-radial-gradient(
+			circle at var(--split-origin, 82%) 130%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+	}
 	:where(.split) {
 		align-content: center;
 		padding-block: var(--so-space-section);
@@ -73,6 +98,7 @@
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
 		gap: var(--so-space-xl) var(--so-grid-gutter);
+		margin-inline: auto;
 	}
 	.split__primary,
 	.split__secondary {
@@ -82,14 +108,21 @@
 		min-width: 0;
 	}
 	/* Headings an author places take the theme's scale until their own styles say otherwise. */
-	.split__container :global(:where(h2)) {
+	.split__container > :where(.split__primary, .split__secondary) > :global(:where(h1)) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.split__container > :where(.split__primary, .split__secondary) > :global(:where(h2)) {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
-	.split__container :global(:where(h3)) {
+	.split__container > :where(.split__primary, .split__secondary) > :global(:where(h3)) {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -102,7 +135,12 @@
 			--split-span: round(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)), 1);
 			--split-line: calc(var(--split-span) + 1);
 			grid-template-columns: repeat(var(--split-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+		}
+		:where(.split--align-center) .split__container {
+			align-items: center;
+		}
+		:where(.split--align-end) .split__container {
+			align-items: end;
 		}
 		.split__primary {
 			grid-row: 1;
@@ -133,8 +171,9 @@
 			margin-inline-start: calc(var(--so-grid-gutter) / -2);
 			background: color-mix(in srgb, currentColor 18%, transparent);
 		}
-		:where(.split--sticky-pin-secondary) .split__container {
-			align-items: start;
+		:where(.split--sticky-pin-primary) .split__primary {
+			position: sticky;
+			top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 		}
 		:where(.split--sticky-pin-secondary) .split__secondary {
 			position: sticky;
@@ -148,10 +187,15 @@
 		--so-container-gutter: 0px;
 	}
 
-	@media (min-width: 768px) {
-		.split__primary:where(.split--sticky-pin-primary *) {
-			position: sticky;
-			top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
-		}
+	/* A cleared column leaves neither a divider nor an empty track. */
+	:where(.split--published) .split__primary:where(:empty),
+	:where(.split--published) .split__secondary:where(:empty),
+	:where(.split--published) .split__container:where(:has(> :empty))::before {
+		display: none;
+	}
+	:where(.split--published .split__container:has(> :empty)) .split__primary,
+	:where(.split--published .split__container:has(> :empty)) .split__secondary {
+		grid-column: 1 / -1;
+		position: static;
 	}
 </style>

@@ -5,6 +5,7 @@
 	 * the page's shared start edge at every width, and a stack with a gap until the author lays it out otherwise.
 	 */
 	let {
+		stageRings = 'end',
 		variant_tone = 'default',
 		variant_spacing = 'default',
 		variant_width = 'default',
@@ -25,6 +26,7 @@
 		'section',
 		'so-section',
 		`section--tone-${variant_tone}`,
+		variant_tone === 'stage' && `section--rings-${stageRings}`,
 		`section--spacing-${variant_spacing}`,
 		`section--width-${variant_width}`,
 		`section--height-${variant_height}`,
@@ -66,17 +68,25 @@
 	/* The product stage as a band, for a page's closing action. */
 	:where(.section--tone-stage) {
 		background-color: var(--so-color-stage, var(--so-color-brand));
-		background-image: repeating-radial-gradient(
-			circle at 82% 130%,
-			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
-			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
-		);
 		color: var(--so-color-on-stage, var(--so-color-on-brand));
 		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.section--rings-end:dir(rtl)) {
+		--section-origin: 18%;
+	}
+	:where(.section--rings-center) {
+		--section-origin: 50%;
+	}
+	:where(.section--rings-center, .section--rings-end) {
+		background-image: repeating-radial-gradient(
+			circle at var(--section-origin, 82%) 130%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
 	}
 	/* The base is at no specificity, so the option rules below (spacing, position) can change it. */
 	:where(.section) {
@@ -117,21 +127,21 @@
 	}
 
 	/* Headings an author places take the theme's scale until their own styles say otherwise. */
-	.section__container :global(:where(h1)) {
+	.section__container > :global(:where(h1)) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 	}
-	.section__container :global(:where(h2)) {
+	.section__container > :global(:where(h2)) {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
-	.section__container :global(:where(h3)) {
+	.section__container > :global(:where(h3)) {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
