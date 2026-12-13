@@ -22,6 +22,7 @@ import {
   SALON_PHONE_LINK,
   durationRange,
   menuItems,
+  priceFor,
   paragraphs
 } from './salon-data';
 
@@ -57,10 +58,10 @@ export const SALON_KIT: SiteKit = siteKit(
           heading: 'How much off?',
           lead: 'Cuts, colour and styling on Quay Street, Little Harbour. We talk about your hair first, and agree the price before we begin.',
           looks: [
-            { id: 'look-1', image: sampleImage('salon-work-3'), title: 'Crop', detail: '£34', link: menuLink },
-            { id: 'look-2', image: sampleImage('salon-work-1'), title: 'Bob', detail: 'from £56', link: menuLink },
-            { id: 'look-3', image: sampleImage('salon-work-6'), title: 'Balayage', detail: 'from £130', link: menuLink },
-            { id: 'look-4', image: sampleImage('salon-work-5'), title: 'Braid', detail: 'from £48', link: menuLink }
+            { id: 'look-1', image: sampleImage('salon-work-3'), title: 'Crop', detail: priceFor('Short crop or taper'), link: menuLink },
+            { id: 'look-2', image: sampleImage('salon-work-1'), title: 'Bob', detail: priceFor('Cut and finish'), link: menuLink },
+            { id: 'look-3', image: sampleImage('salon-work-6'), title: 'Balayage', detail: priceFor('Balayage or highlights'), link: menuLink },
+            { id: 'look-4', image: sampleImage('salon-work-5'), title: 'Braid', detail: priceFor('Occasion hair'), link: menuLink }
           ],
           primaryLabel: REQUEST,
           primaryLink: pageLink('book'),
@@ -168,7 +169,7 @@ export const SALON_KIT: SiteKit = siteKit(
             heading: 'What the most-booked appointments cost',
             lead: 'Fees are shown with how long each takes. “From” means the price depends on your hair, and your stylist confirms it before they start.',
             items: menuItems(['Cut and finish', 'Restyle cut', 'Root colour', 'Full colour', 'Balayage or highlights', 'Blow-dry and style']),
-            note: 'The full menu, with children’s cuts, short crops and occasion hair, is on the services page.',
+            note: 'See the full menu for children’s cuts, short crops, glosses and occasion hair.',
             linkLabel: 'See the full menu',
             link: pageLink('services')
           },
@@ -191,7 +192,7 @@ export const SALON_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Find us',
             heading: 'Fenwick Yard, Quay Street',
-            lead: `Two minutes from the harbour, with a step-free entrance from the yard. Call, email or ask for an appointment: we reply within one working day.`,
+            lead: `Two minutes from the harbour, with a step-free entrance from the yard. Call, email or ask for an appointment. We reply within one working day.`,
             items: [
               { id: 'item-1', icon: 'map-pin', label: 'Address', value: SALON_ADDRESS, link: NO_LINK },
               { id: 'item-2', icon: 'phone', label: 'Phone', value: SALON_PHONE, link: telLink },
@@ -243,7 +244,7 @@ export const SALON_KIT: SiteKit = siteKit(
             heading: 'The service menu',
             lead: 'Each time includes a consultation and a wash. “From” means the price goes up with hair length, thickness or the amount of colour.',
             items: menuItems(),
-            note: 'Prices are for adult hair of average length and thickness.'
+            note: 'Ask for a quote before we start. We accept cash and cards.'
           },
           { anchor: 'menu' }
         ),
@@ -305,7 +306,7 @@ export const SALON_KIT: SiteKit = siteKit(
             {
               id: 'faq-5',
               question: 'How do I pay?',
-              answer: paragraphs('At the end of your appointment, by card or cash. We do not take deposits for ordinary appointments; if a long colour appointment needs one, we say so when we confirm your time.')
+              answer: paragraphs('At the end of your appointment, by card or cash. We do not take deposits for ordinary appointments. If a long colour appointment needs one, we say so when we confirm your time.')
             }
           ]
         }),
@@ -640,7 +641,7 @@ export const SALON_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'An independent hair salon in Little Harbour: cuts, colour and styling.',
-        // The header's links in its order, then the request: without them the footer would list every page, Home
+        // The header's links and the request. Without them the footer would list every page, Home
         // included, in the order they were made.
         links: [
           { label: 'Services and prices', link: pageLink('services'), column: '1' },

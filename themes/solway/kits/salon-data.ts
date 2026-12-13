@@ -7,7 +7,7 @@
 
 export const SALON_PHONE = '01632 960 418';
 export const SALON_PHONE_LINK = '01632960418';
-export const SALON_EMAIL = 'hello@example.com';
+export const SALON_EMAIL = 'hello@kindred.example';
 export const SALON_ADDRESS = '4 Fenwick Yard, Quay Street, Little Harbour';
 
 /** Opening hours, as the contact details and the footer both list them. */
@@ -18,11 +18,11 @@ export const SALON_HOURS: Array<{ days: string; times: string }> = [
   { days: 'Sunday and Monday', times: 'Closed' }
 ];
 
-export interface SalonService {
+interface SalonService {
   category: string;
   name: string;
   description: string;
-  duration: string;
+  minutes: number;
   /** Words before the price: 'from' wherever the fee depends on the hair, empty for a fixed fee. */
   qualifier: string;
   price: string;
@@ -33,12 +33,12 @@ export const CATEGORY_COLOUR = 'Colour';
 export const CATEGORY_OCCASION = 'Blow-dries and occasion hair';
 
 /** Ten services in three categories, in the order the menu lists them. */
-export const SALON_SERVICES: SalonService[] = [
+const SALON_SERVICES = [
   {
     category: CATEGORY_CUTTING,
     name: 'Cut and finish',
     description: 'A consultation, a wash, a cut and a blow-dry. The price depends on hair length and thickness.',
-    duration: '60 min',
+    minutes: 60,
     qualifier: 'from',
     price: '£56'
   },
@@ -46,7 +46,7 @@ export const SALON_SERVICES: SalonService[] = [
     category: CATEGORY_CUTTING,
     name: 'Restyle cut',
     description: 'For a new shape or a big change. Longer, so there is time to talk it through before the first snip.',
-    duration: '90 min',
+    minutes: 90,
     qualifier: 'from',
     price: '£68'
   },
@@ -54,7 +54,7 @@ export const SALON_SERVICES: SalonService[] = [
     category: CATEGORY_CUTTING,
     name: 'Short crop or taper',
     description: 'Clippers and scissors for short styles and neat necklines, with a quick wash and style.',
-    duration: '40 min',
+    minutes: 40,
     qualifier: '',
     price: '£34'
   },
@@ -62,7 +62,7 @@ export const SALON_SERVICES: SalonService[] = [
     category: CATEGORY_CUTTING,
     name: 'Children’s cut',
     description: 'For under-12s: a cut and a quick dry. A grown-up stays with them.',
-    duration: '30 min',
+    minutes: 30,
     qualifier: '',
     price: '£22'
   },
@@ -70,7 +70,7 @@ export const SALON_SERVICES: SalonService[] = [
     category: CATEGORY_COLOUR,
     name: 'Root colour',
     description: 'Colour on the regrowth only, to match what you already have.',
-    duration: '90 min',
+    minutes: 90,
     qualifier: 'from',
     price: '£64'
   },
@@ -78,7 +78,7 @@ export const SALON_SERVICES: SalonService[] = [
     category: CATEGORY_COLOUR,
     name: 'Full colour',
     description: 'One shade from root to end. We mix it with you at the consultation.',
-    duration: '120 min',
+    minutes: 120,
     qualifier: 'from',
     price: '£88'
   },
@@ -86,7 +86,7 @@ export const SALON_SERVICES: SalonService[] = [
     category: CATEGORY_COLOUR,
     name: 'Balayage or highlights',
     description: 'Lighter strands painted in by hand or foiled. The most variable fee: it depends on length, thickness and where you are starting.',
-    duration: '3 hours',
+    minutes: 180,
     qualifier: 'from',
     price: '£130'
   },
@@ -94,7 +94,7 @@ export const SALON_SERVICES: SalonService[] = [
     category: CATEGORY_COLOUR,
     name: 'Gloss and toner',
     description: 'A short add-on that refreshes the tone of coloured hair. Booked with a cut or on its own.',
-    duration: '30 min',
+    minutes: 30,
     qualifier: '',
     price: '£38'
   },
@@ -102,7 +102,7 @@ export const SALON_SERVICES: SalonService[] = [
     category: CATEGORY_OCCASION,
     name: 'Blow-dry and style',
     description: 'A wash, a blow-dry and a finish, from sleek to soft waves.',
-    duration: '45 min',
+    minutes: 45,
     qualifier: '',
     price: '£32'
   },
@@ -110,26 +110,36 @@ export const SALON_SERVICES: SalonService[] = [
     category: CATEGORY_OCCASION,
     name: 'Occasion hair',
     description: 'Plaits, twists and pinned-up styles for a wedding, a party or a photograph. Bring a picture if you have one.',
-    duration: '60 min',
+    minutes: 60,
     qualifier: 'from',
     price: '£48'
   }
-];
+] as const satisfies readonly SalonService[];
 
-/** The shortest and longest appointment in a category, as "30 to 90 minutes", read from the menu itself. */
-export function durationRange(category: string): string {
-  const minutes = SALON_SERVICES.filter((s) => s.category === category).map((s) => (s.duration.includes('hour') ? parseInt(s.duration, 10) * 60 : parseInt(s.duration, 10)));
-  const lo = Math.min(...minutes);
-  const hi = Math.max(...minutes);
-  const unit = (m: number) => (m >= 120 ? 'hours' : 'minutes');
-  const num = (m: number) => (m >= 120 ? m / 60 : m);
-  if (lo === hi) return `${num(hi)} ${unit(hi)}`;
-  return unit(lo) === unit(hi) ? `${num(lo)} to ${num(hi)} ${unit(hi)}` : `${num(lo)} ${unit(lo)} to ${num(hi)} ${unit(hi)}`;
+type Service = (typeof SALON_SERVICES)[number];
+
+export function priceFor(name: Service['name']): string {
+  const service = SALON_SERVICES.find((s) => s.name === name)!;
+  return [service.qualifier, service.price].filter(Boolean).join(' ');
 }
 
-/** The menu rows the Pricing menu takes, for the services whose name is given (all of them when none is). */
-export function menuItems(only?: string[]) {
-  return SALON_SERVICES.filter((s) => !only || only.includes(s.name)).map((s) => ({ ...s, tags: '', linkLabel: '', link: { type: 'none', target: '' } }));
+/** Keep the category guide and menu in step even when a service's length changes. */
+export function durationRange(category: Service['category']): string {
+  const times = SALON_SERVICES.filter((s) => s.category === category).map((s) => s.minutes);
+  const lo = Math.min(...times);
+  const hi = Math.max(...times);
+  if (lo === hi) return `${hi} minutes`;
+  return hi >= 120 && hi % 60 === 0 ? `${lo} minutes to ${hi / 60} hours` : `${lo} to ${hi} minutes`;
+}
+
+export function menuItems(only?: Service['name'][]) {
+  return SALON_SERVICES.filter((s) => !only || only.includes(s.name)).map(({ minutes, ...service }) => ({
+    ...service,
+    duration: minutes >= 120 && minutes % 60 === 0 ? `${minutes / 60} hours` : `${minutes} min`,
+    tags: '',
+    linkLabel: '',
+    link: { type: 'none', target: '' }
+  }));
 }
 
 /** A rich-text value of plain paragraphs, for the props that take blocks. */
