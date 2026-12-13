@@ -651,5 +651,142 @@
 				}
 			}
 		}
+	},
+	"with-pictures": {
+		"props": {
+			"heading": "From the kitchen to the table",
+			"items": [
+				{"id": "item-1", "pageLink": {"type": "url", "target": "https://example.com/1"}, "title": "Lunch and dinner", "description": "Our everyday menu, with what is in season marked.", "image": {"assetId": "@media:dish-fish", "alt": "White fish with braised greens and lemon"}, "group": "Menus"},
+				{"id": "item-2", "pageLink": {"type": "url", "target": "https://example.com/2"}, "title": "Sunday set menu", "description": "Three courses, shared at the table, from noon.", "image": {"assetId": "@media:table-bread", "alt": "Bread, olives and a glass of red wine"}, "group": "Menus"},
+				{"id": "item-3", "pageLink": {"type": "url", "target": "https://example.com/3"}, "title": "Drinks and wine", "description": "Short and changing, mostly from small growers.", "image": {"assetId": "@media:table-evening", "alt": "Wine glasses and a candle on a linen cloth"}, "group": "Menus"},
+				{"id": "item-4", "pageLink": {"type": "url", "target": "https://example.com/4"}, "title": "Private dining", "description": "The back room seats up to twenty, with its own menu.", "image": {"assetId": "@media:private-room", "alt": "A long table set for ten"}, "group": "Visit"},
+				{"id": "item-5", "pageLink": {"type": "url", "target": "https://example.com/5"}, "title": "Find us", "description": "Address, opening hours and how to get here.", "image": {"assetId": "@media:dining-room", "alt": "Wooden tables beside a tall window"}, "group": "Visit"},
+				{"id": "item-6", "pageLink": {"type": "url", "target": "https://example.com/6"}, "title": "Our story", "description": "Who cooks, who serves and where the food comes from.", "image": {"assetId": "@media:kitchen-pass", "alt": "Hands adding herbs to a plate at the pass"}, "group": "About"}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"numbered": {
+		"props": {
+			"items": [
+				{"id": "item-1", "pageLink": {"type": "url", "target": "https://example.com/1"}, "title": "Lunch and dinner", "description": "Our everyday menu, with what is in season marked.", "image": {"assetId": "@media:dish-fish", "alt": "White fish with braised greens and lemon"}, "group": "Menus"},
+				{"id": "item-2", "pageLink": {"type": "url", "target": "https://example.com/2"}, "title": "Sunday set menu", "description": "Three courses, shared at the table, from noon.", "image": {"assetId": "@media:table-bread", "alt": "Bread, olives and a glass of red wine"}, "group": "Menus"},
+				{"id": "item-3", "pageLink": {"type": "url", "target": "https://example.com/3"}, "title": "Drinks and wine", "description": "Short and changing, mostly from small growers.", "image": {"assetId": "@media:table-evening", "alt": "Wine glasses and a candle on a linen cloth"}, "group": "Menus"},
+				{"id": "item-4", "pageLink": {"type": "url", "target": "https://example.com/4"}, "title": "Private dining", "description": "The back room seats up to twenty, with its own menu.", "image": {"assetId": "@media:private-room", "alt": "A long table set for ten"}, "group": "Visit"},
+				{"id": "item-5", "pageLink": {"type": "url", "target": "https://example.com/5"}, "title": "Find us", "description": "Address, opening hours and how to get here.", "image": {"assetId": "@media:dining-room", "alt": "Wooden tables beside a tall window"}, "group": "Visit"},
+				{"id": "item-6", "pageLink": {"type": "url", "target": "https://example.com/6"}, "title": "Our story", "description": "Who cooks, who serves and where the food comes from.", "image": {"assetId": "@media:kitchen-pass", "alt": "Hands adding herbs to a plate at the pass"}, "group": "About"}
+			],
+			"heading": "Around the table"
+		},
+		"variants": {
+			"layout": "index"
+		}
+	},
+	"index-with-pictures": {
+		"props": {
+			"items": [
+				{"id": "item-1", "pageLink": {"type": "url", "target": "https://example.com/1"}, "title": "Lunch and dinner", "description": "Our everyday menu, with what is in season marked.", "image": {"assetId": "@media:dish-fish", "alt": "White fish with braised greens and lemon"}, "group": "Menus"},
+				{"id": "item-2", "pageLink": {"type": "url", "target": "https://example.com/2"}, "title": "Sunday set menu", "description": "Three courses, shared at the table, from noon.", "image": {"assetId": "@media:table-bread", "alt": "Bread, olives and a glass of red wine"}, "group": "Menus"},
+				{"id": "item-3", "pageLink": {"type": "url", "target": "https://example.com/3"}, "title": "Drinks and wine", "description": "Short and changing, mostly from small growers.", "image": {"assetId": "@media:table-evening", "alt": "Wine glasses and a candle on a linen cloth"}, "group": "Menus"},
+				{"id": "item-4", "pageLink": {"type": "url", "target": "https://example.com/4"}, "title": "Private dining", "description": "The back room seats up to twenty, with its own menu.", "image": {"assetId": "@media:private-room", "alt": "A long table set for ten"}, "group": "Visit"},
+				{"id": "item-5", "pageLink": {"type": "url", "target": "https://example.com/5"}, "title": "Find us", "description": "Address, opening hours and how to get here.", "image": {"assetId": "@media:dining-room", "alt": "Wooden tables beside a tall window"}, "group": "Visit"},
+				{"id": "item-6", "pageLink": {"type": "url", "target": "https://example.com/6"}, "title": "Our story", "description": "Who cooks, who serves and where the food comes from.", "image": {"assetId": "@media:kitchen-pass", "alt": "Hands adding herbs to a plate at the pass"}, "group": "About"}
+			],
+			"showPictures": true,
+			"showDescriptions": true,
+			"showFilter": false
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "muted"
+		}
+	},
+	"mixed-columns": {
+		"props": {
+			"items": [
+				{"id": "item-1", "pageLink": {"type": "url", "target": "https://example.com/1"}, "title": "Lunch and dinner", "description": "Our everyday menu, with what is in season marked.", "image": {"assetId": "@media:dish-fish", "alt": "White fish with braised greens and lemon"}, "group": "Menus"},
+				{"id": "item-2", "pageLink": {"type": "url", "target": "https://example.com/2"}, "title": "Sunday set menu", "description": "Three courses, shared at the table, from noon.", "image": {"assetId": null, "alt": ""}, "group": "Menus"},
+				{"id": "item-3", "pageLink": {"type": "url", "target": "https://example.com/3"}, "title": "Drinks and wine", "description": "", "image": {"assetId": "@media:table-evening", "alt": "Wine glasses and a candle on a linen cloth"}, "group": "Menus"},
+				{"id": "item-4", "pageLink": {"type": "url", "target": "https://example.com/4"}, "title": "Private dining", "description": "The back room seats up to twenty, with its own menu.", "image": {"assetId": null, "alt": ""}, "group": "Visit"},
+				{"id": "item-5", "pageLink": {"type": "url", "target": "https://example.com/5"}, "title": "Find us", "description": "Address, opening hours and how to get here.", "image": {"assetId": "@media:dining-room", "alt": "Wooden tables beside a tall window"}, "group": "   visit "}
+			],
+			"lead": "Lunch, dinner and a little about us."
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"cleared": {
+		"props": {
+			"items": [
+				{"id": "item-1", "pageLink": {"type": "url", "target": "https://example.com/1"}, "title": "", "description": "Our everyday menu, with what is in season marked.", "image": {"assetId": null, "alt": ""}, "group": "Menus"},
+				{"id": "item-2", "pageLink": {"type": "none", "target": ""}, "title": "Sunday set menu", "description": "Three courses, shared at the table, from noon.", "image": {"assetId": null, "alt": ""}, "group": "Menus"}
+			]
+		}
+	},
+	"long-category": {
+		"props": {
+			"items": [
+				{"id": "item-3", "pageLink": {"type": "url", "target": "https://example.com/3"}, "title": "Drinks and wine", "description": "Short and changing, mostly from small growers.", "image": {"assetId": "@media:table-evening", "alt": "Wine glasses and a candle on a linen cloth"}, "group": "Seasonal fruit juices and low alcohol sparkling drinks by the glass and bottle"},
+				{"id": "item-4", "pageLink": {"type": "url", "target": "https://example.com/4"}, "title": "Private dining", "description": "The back room seats up to twenty, with its own menu.", "image": {"assetId": "@media:private-room", "alt": "A long table set for ten"}, "group": "Cateringandprivateeventsattheweekend"},
+				{"id": "item-5", "pageLink": {"type": "url", "target": "https://example.com/5"}, "title": "Find us", "description": "Address, opening hours and how to get here.", "image": {"assetId": "@media:dining-room", "alt": "Wooden tables beside a tall window"}, "group": "Visiting us"}
+			]
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "inverse"
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"heading": "في مطعمنا",
+			"items": [
+				{"id": "item-1", "pageLink": {"type": "url", "target": "https://example.com/1"}, "title": "الغداء والعشاء", "description": "طبق اليوم والخضروات الموسمية", "image": {"assetId": "@media:dish-fish", "alt": "White fish with braised greens and lemon"}, "group": "النهار"},
+				{"id": "item-2", "pageLink": {"type": "url", "target": "https://example.com/2"}, "title": "قائمة الأحد", "description": "ثلاثة أطباق على المائدة", "image": {"assetId": "@media:table-bread", "alt": "Bread, olives and a glass of red wine"}, "group": "النهار"},
+				{"id": "item-3", "pageLink": {"type": "url", "target": "https://example.com/3"}, "title": "المشروبات", "description": "عصائر من فواكه السوق", "image": {"assetId": "@media:table-evening", "alt": "Wine glasses and a candle on a linen cloth"}, "group": "المساء"},
+				{"id": "item-4", "pageLink": {"type": "url", "target": "https://example.com/4"}, "title": "العشاء الخاص", "description": "طاولة كبيرة في غرفة خاصة", "image": {"assetId": "@media:private-room", "alt": "A long table set for ten"}, "group": "المساء"}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "inverse"
+		}
+	},
+	"full-index": {
+		"props": {
+			"heading": "On this site",
+			"items": [
+				{"id": "row-0", "title": "Breakfast", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/1"}, "group": "The menus"},
+				{"id": "row-1", "title": "Lunch", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/2"}, "group": "The menus"},
+				{"id": "row-2", "title": "Dinner", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/3"}, "group": "The menus"},
+				{"id": "row-3", "title": "Afternoon tea", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/4"}, "group": "The menus"},
+				{"id": "row-4", "title": "Sunday supper", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/5"}, "group": "The menus"},
+				{"id": "row-5", "title": "Drinks", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/6"}, "group": "The menus"},
+				{"id": "row-6", "title": "Coffee", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/7"}, "group": "The menus"},
+				{"id": "row-7", "title": "Desserts", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/8"}, "group": "The menus"},
+				{"id": "row-8", "title": "Takeaway", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/9"}, "group": "The menus"},
+				{"id": "row-9", "title": "Catering", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/10"}, "group": "Events and services"},
+				{"id": "row-10", "title": "Birthdays", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/11"}, "group": "Events and services"},
+				{"id": "row-11", "title": "Weddings", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/12"}, "group": "Events and services"},
+				{"id": "row-12", "title": "Private room", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/13"}, "group": "Events and services"},
+				{"id": "row-13", "title": "Hire the truck", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/14"}, "group": "Events and services"},
+				{"id": "row-14", "title": "Gift cards", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/15"}, "group": "Events and services"},
+				{"id": "row-15", "title": "Directions", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/16"}, "group": "Visit us"},
+				{"id": "row-16", "title": "Contact the kitchen", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/17"}, "group": "Visit us"},
+				{"id": "row-17", "title": "Opening hours", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/18"}, "group": "Visit us"},
+				{"id": "row-18", "title": "Book a table", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/19"}, "group": "Visit us"},
+				{"id": "row-19", "title": "Visit our shop", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/20"}, "group": "Visit us"},
+				{"id": "row-20", "title": "Find our stalls", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/21"}, "group": "Visit us"},
+				{"id": "row-21", "title": "Meet the team", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/22"}, "group": "About the kitchen"},
+				{"id": "row-22", "title": "News from the kitchen", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/23"}, "group": "About the kitchen"},
+				{"id": "row-23", "title": "Our suppliers", "description": "", "image": {"assetId": null, "alt": ""}, "pageLink": {"type": "url", "target": "https://example.com/24"}, "group": "About the kitchen"}
+			]
+		},
+		"variants": {
+			"layout": "index"
+		}
 	}
 }
