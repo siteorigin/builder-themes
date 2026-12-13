@@ -1,17 +1,17 @@
 /**
- * Check themes in SiteOrigin Builder, with no one at the screen: build them into `.tmp/theme-check-packs/` (a folder of
- * its own, so a Builder that `npm run builder` opened keeps its themes) and run a Builder checkout's theme check on each (siteorigin/builder `tests/e2e/theme-check.mjs`). The Builder
+ * Check themes in SiteOrigin Studio, with no one at the screen: build them into `.tmp/theme-check-packs/` (a folder of
+ * its own, so the app `npm run studio` opened keeps its themes) and run a Studio checkout's theme check on each (siteorigin/builder `tests/e2e/theme-check.mjs`). Studio
  * loads the theme from that folder as a development theme (no release, no signature, nothing installed), makes a project
  * from each of its site kits and the showcase (every component once), and from its first kit in each style variation,
  * exports each as a website (which builds it with SvelteKit), and opens every exported page at 1280 and 390 pixels wide.
  *
- *   npm run builder:check                       the themes in progress
- *   npm run builder:check -- <id> [<id>…]       the themes named; --all for every theme
- *   npm run builder:check -- <id> --starters business,showcase --variations all|none|<ids> --sample-images
- *   npm run builder:check -- <id> --max-pages <n>   the most pages of one website to open (default 40)
- *   npm run builder:check -- --builder <checkout>   the Builder checkout (else SITEORIGIN_BUILDER, else ../builder)
- *   npm run builder:check -- --build-builder        build that checkout's app first (it is built when it has none)
- *   npm run builder:check -- --no-previews          no Insert thumbnails in the build
+ *   npm run studio:check                        the themes in progress
+ *   npm run studio:check -- <id> [<id>…]        the themes named; --all for every theme
+ *   npm run studio:check -- <id> --starters business,showcase --variations all|none|<ids> --sample-images
+ *   npm run studio:check -- <id> --max-pages <n>    the most pages of one website to open (default 40)
+ *   npm run studio:check -- --builder <checkout>    the Studio checkout (else SITEORIGIN_BUILDER, else ../builder)
+ *   npm run studio:check -- --build-builder         build that checkout's app first (it is built when it has none)
+ *   npm run studio:check -- --no-previews           no Insert thumbnails in the build
  *
  * Each theme's report is `.tmp/theme-check/<id>/report.json`, beside the screenshots it names: each case's editor and
  * every exported page at both widths. Errors (a project not made, an export that failed, a page error or a failed
@@ -58,7 +58,7 @@ const run = (command: string, args: string[], cwd: string, env: NodeJS.ProcessEn
 const found = findBuilder(values.get('--builder'), { root, platform: process.platform, env: process.env, home: homedir(), ...realFiles });
 if (found?.target.kind !== 'checkout') {
   console.error(
-    `The theme check runs from a SiteOrigin Builder checkout${found ? `, and ${found.from} is an app` : ''}. Name one with --builder <folder> or ${BUILDER_ENV}, or clone siteorigin/builder beside this repository as ../builder.`
+    `The theme check runs from a SiteOrigin Studio checkout${found ? `, and ${found.from} is an app` : ''}. Name one with --builder <folder> or ${BUILDER_ENV}, or clone siteorigin/builder beside this repository as ../builder (one from before the app was renamed SiteOrigin Studio is not found: update it).`
   );
   process.exit(1);
 }
@@ -70,7 +70,7 @@ if (!existsSync(join(builder, THEME_CHECK))) {
 
 const out = devPacksOut(root, 'check');
 rmSync(out, { recursive: true, force: true });
-console.log(`Building ${ids.join(', ')} for SiteOrigin Builder…`);
+console.log(`Building ${ids.join(', ')} for SiteOrigin Studio…`);
 if (!(await buildInto(root, ids, out, { previews: !flags.has('--no-previews') }))) {
   console.error('The build failed (above). Fix it and run again: a theme that does not build does not load.');
   process.exit(1);
@@ -78,9 +78,9 @@ if (!(await buildInto(root, ids, out, { previews: !flags.has('--no-previews') })
 const devPacks = devPacksValue(out, existsSync);
 
 if (flags.has('--build-builder') || !existsSync(join(builder, 'out', 'main'))) {
-  console.log(`\nBuilding SiteOrigin Builder in ${builder} (npm run build)…`);
+  console.log(`\nBuilding SiteOrigin Studio in ${builder} (npm run build)…`);
   if ((await run('npm', ['run', 'build'], builder)) !== 0) {
-    console.error(`The Builder did not build. Run npm ci, then npm run build, in ${builder}.`);
+    console.error(`Studio did not build. Run npm ci, then npm run build, in ${builder}.`);
     process.exit(1);
   }
 }
@@ -90,7 +90,7 @@ const results: { id: string; code: number; report: string }[] = [];
 for (const id of ids) {
   const report = join(checks, id);
   rmSync(report, { recursive: true, force: true });
-  console.log(`\nChecking ${id} in SiteOrigin Builder (${builder})…`);
+  console.log(`\nChecking ${id} in SiteOrigin Studio (${builder})…`);
   const code = await run(
     process.execPath,
     themeCheckArgs(id, devPacks, report, {

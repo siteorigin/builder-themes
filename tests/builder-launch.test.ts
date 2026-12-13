@@ -1,6 +1,6 @@
 /**
- * `npm run builder` (scripts/builder.ts, scripts/builder-launch.ts): which themes it builds, which SiteOrigin Builder it
- * starts and how, and the development theme folders it names, held against the pinned Builder's own names for them.
+ * `npm run studio` (scripts/builder.ts, scripts/builder-launch.ts): which themes it builds, which SiteOrigin Studio it
+ * starts and how, and the development theme folders it names, held against the pinned Studio's own names for them.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,7 +21,7 @@ import {
   type FindBuilderContext
 } from '../scripts/builder-launch';
 
-describe('the pinned Builder', () => {
+describe('the pinned Studio', () => {
   it('reads development theme folders from the variable the launcher sets', () => {
     expect(DEV_PACKS_ENV).toBe(BUILDER_DEV_PACKS_ENV.dirs);
   });
@@ -54,7 +54,7 @@ describe('selectThemes', () => {
   });
 
   it('says how to name a theme when none is in progress', () => {
-    expect(() => selectThemes([], { all: ['foundation'], inProgress: [] })).toThrow(/npm run builder -- foundation/);
+    expect(() => selectThemes([], { all: ['foundation'], inProgress: [] })).toThrow(/npm run studio -- foundation/);
   });
 });
 
@@ -70,8 +70,9 @@ function context(files: Record<string, string>, over: Partial<FindBuilderContext
     ...over
   };
 }
-const checkout = (dir: string) => ({ [`${dir}/`]: '', [`${dir}/package.json`]: JSON.stringify({ name: BUILDER_PACKAGE }) });
-const macApp = (app: string) => ({ [`${app}/`]: '', [`${app}/Contents/MacOS/${BUILDER_PRODUCT}`]: '' });
+// The app's names written out, not read from the launcher, so a launcher that looks for another name fails here.
+const checkout = (dir: string, name = 'siteorigin-studio') => ({ [`${dir}/`]: '', [`${dir}/package.json`]: JSON.stringify({ name }) });
+const macApp = (app: string) => ({ [`${app}/`]: '', [`${app}/Contents/MacOS/SiteOrigin Studio`]: '' });
 
 describe('findBuilder', () => {
   it('starts the checkout --builder names, read from this repository and from ~', () => {
@@ -83,12 +84,12 @@ describe('findBuilder', () => {
   });
 
   it('starts the app or executable SITEORIGIN_BUILDER names', () => {
-    const app = `/Volumes/Dev/${BUILDER_PRODUCT}.app`;
+    const app = '/Volumes/Dev/SiteOrigin Studio.app';
     expect(findBuilder(undefined, context(macApp(app), { env: { SITEORIGIN_BUILDER: app } }))).toEqual({
-      target: { kind: 'app', executable: `${app}/Contents/MacOS/${BUILDER_PRODUCT}` },
+      target: { kind: 'app', executable: `${app}/Contents/MacOS/SiteOrigin Studio` },
       from: 'SITEORIGIN_BUILDER'
     });
-    const appImage = '/opt/siteorigin-builder.AppImage';
+    const appImage = '/opt/siteorigin-studio.AppImage';
     expect(findBuilder(undefined, context({ [appImage]: '' }, { platform: 'linux', env: { SITEORIGIN_BUILDER: appImage } }))?.target).toEqual({
       kind: 'app',
       executable: appImage
@@ -100,25 +101,45 @@ describe('findBuilder', () => {
     expect(findBuilder('/work/a', context(files, { env: { SITEORIGIN_BUILDER: '/work/b' } }))?.target).toEqual({ kind: 'checkout', dir: '/work/a' });
   });
 
-  it('refuses a folder named that is not a Builder, rather than starting another', () => {
-    const files = { '/work/other/': '', '/work/other/package.json': JSON.stringify({ name: 'something-else' }), ...macApp(`/Applications/${BUILDER_PRODUCT}.app`) };
-    expect(() => findBuilder('/work/other', context(files))).toThrow(/not a SiteOrigin Builder checkout/);
+  it('refuses a folder named that is not a Studio checkout, rather than starting another', () => {
+    const files = { ...checkout('/work/other', 'something-else'), ...macApp('/Applications/SiteOrigin Studio.app') };
+    expect(() => findBuilder('/work/other', context(files))).toThrow(/not a SiteOrigin Studio checkout/);
+  });
+
+  it('refuses a checkout named from before the app was renamed SiteOrigin Studio', () => {
+    expect(() => findBuilder('/work/old', context(checkout('/work/old', 'siteorigin-builder')))).toThrow(/not a SiteOrigin Studio checkout/);
   });
 
   it('finds a checkout named builder beside this repository before the installed app', () => {
-    const files = { ...checkout('/work/builder'), ...macApp(`/Applications/${BUILDER_PRODUCT}.app`) };
+    const files = { ...checkout('/work/builder'), ...macApp('/Applications/SiteOrigin Studio.app') };
     expect(findBuilder(undefined, context(files))).toEqual({ target: { kind: 'checkout', dir: '/work/builder' }, from: 'the checkout beside this one' });
   });
 
-  it('finds the installed app on macOS, in /Applications or ~/Applications', () => {
-    expect(findBuilder(undefined, context(macApp(`/Users/me/Applications/${BUILDER_PRODUCT}.app`)))).toEqual({
-      target: { kind: 'app', executable: `/Users/me/Applications/${BUILDER_PRODUCT}.app/Contents/MacOS/${BUILDER_PRODUCT}` },
+  it('passes over a checkout beside this one from before the rename, to the installed app', () => {
+    const files = { ...checkout('/work/builder', 'siteorigin-builder'), ...macApp('/Applications/SiteOrigin Studio.app') };
+    expect(findBuilder(undefined, context(files))).toEqual({
+      target: { kind: 'app', executable: '/Applications/SiteOrigin Studio.app/Contents/MacOS/SiteOrigin Studio' },
       from: 'the installed app'
     });
   });
 
-  it('finds the installed app on Windows, where its installer puts it', () => {
-    const exe = join('C:/Users/me/AppData/Local', 'Programs', BUILDER_PACKAGE, `${BUILDER_PRODUCT}.exe`);
+  it('finds the installed app on macOS, in /Applications or ~/Applications', () => {
+    expect(findBuilder(undefined, context(macApp('/Applications/SiteOrigin Studio.app')))?.target).toEqual({
+      kind: 'app',
+      executable: '/Applications/SiteOrigin Studio.app/Contents/MacOS/SiteOrigin Studio'
+    });
+    expect(findBuilder(undefined, context(macApp('/Users/me/Applications/SiteOrigin Studio.app')))).toEqual({
+      target: { kind: 'app', executable: '/Users/me/Applications/SiteOrigin Studio.app/Contents/MacOS/SiteOrigin Studio' },
+      from: 'the installed app'
+    });
+  });
+
+  it('passes over an app still named SiteOrigin Builder', () => {
+    expect(findBuilder(undefined, context({ '/Applications/SiteOrigin Builder.app/': '', '/Applications/SiteOrigin Builder.app/Contents/MacOS/SiteOrigin Builder': '' }))).toBeNull();
+  });
+
+  it('finds the installed app on Windows, in the package-named folder its installer makes', () => {
+    const exe = join('C:/Users/me/AppData/Local', 'Programs', 'siteorigin-studio', 'SiteOrigin Studio.exe');
     const found = findBuilder(undefined, context({ [exe]: '' }, { platform: 'win32', env: { LOCALAPPDATA: 'C:/Users/me/AppData/Local' } }));
     expect(found?.target).toEqual({ kind: 'app', executable: exe });
   });
@@ -136,7 +157,7 @@ describe('launchCommand', () => {
   });
 
   it('runs an app’s executable directly, so it gets the variable', () => {
-    expect(launchCommand({ kind: 'app', executable: '/x/SiteOrigin Builder' }, 'darwin')).toEqual({ command: '/x/SiteOrigin Builder', args: [], shell: false });
+    expect(launchCommand({ kind: 'app', executable: '/x/SiteOrigin Studio' }, 'darwin')).toEqual({ command: '/x/SiteOrigin Studio', args: [], shell: false });
   });
 });
 
@@ -188,7 +209,7 @@ describe('parseCommandLine', () => {
 });
 
 describe('themeCheckArgs', () => {
-  it('runs the Builder’s theme check on the build, writing to the theme’s report folder', () => {
+  it('runs Studio’s theme check on the build, writing to the theme’s report folder', () => {
     expect(themeCheckArgs('harbour', '/t/packs', '/t/check/harbour')).toEqual([
       join('tests', 'e2e', 'theme-check.mjs'),
       '--dev-packs',
@@ -223,7 +244,7 @@ describe('themeCheckArgs', () => {
 });
 
 describe('devPacksOut', () => {
-  it('builds a check into a folder of its own, so a Builder the launcher opened keeps its themes', () => {
+  it('builds a check into a folder of its own, so the app the launcher opened keeps its themes', () => {
     expect(devPacksOut('/r')).toBe(join('/r', '.tmp', 'dev-packs'));
     expect(devPacksOut('/r', 'check')).toBe(join('/r', '.tmp', 'theme-check-packs'));
   });
