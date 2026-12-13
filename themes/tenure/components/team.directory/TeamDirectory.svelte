@@ -11,6 +11,13 @@
 	 * finished rather than as a wall of empty frames. With nobody to list, the section stays in the editor's Edit and
 	 * out of the published page.
 	 *
+	 * Two further layouts, each the standard one until it can be drawn. Together: everyone in one unbroken picture, side
+	 * by side with no gaps, the names beneath; choosing an area keeps the whole firm in view and quietens the others. By
+	 * area: the list turned round, each area large and, beside it, the faces and names of whoever does that work.
+	 *
+	 * At a table: up to eight people round a long drawn table, half along each side, with the heading laid on it. Nothing
+	 * is filtered, since everyone can be seen at once; a larger firm gets the standard layout.
+	 *
 	 * Areas are written per person as text, separated by commas ("Retirement, Pensions"); the filter offers each area
 	 * once, in the order people first name it. Connected to a People collection, each person is an entry.
 	 */
@@ -35,6 +42,7 @@
 			{ id: 'item-4', name: 'Owen Price', role: 'Planner', focus: 'First plans and pensions for people in their thirties and forties', areas: 'Families, Retirement', portrait: { src: null, alt: '' }, link: { type: 'none', target: '' } }
 		],
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_editing = false,
 		so_o = undefined,
@@ -74,6 +82,15 @@
 		return [...found].map(([key, label]) => ({ key, label }));
 	});
 
+	/** Together needs every portrait: one gap would break the picture. */
+	const together = $derived(variant_layout === 'together' && list.length > 1 && !plates);
+	const atTable = $derived(variant_layout === 'table' && list.length > 1 && list.length <= 8);
+	const nearSide = $derived(Math.ceil(list.length / 2));
+	const byArea = $derived(variant_layout === 'areas' && areas.length > 1);
+	const peopleIn = (key) => list.filter((person) => areasOf(person).some((area) => keyOf(area) === key));
+	/** Whoever names no area is still listed, after the areas. */
+	const unplaced = $derived(byArea ? list.filter((person) => !areasOf(person).length) : []);
+
 	let live = $state(false);
 	let chosen = $state('');
 	const active = $derived(live && areas.some((a) => a.key === chosen) ? chosen : '');
@@ -111,15 +128,54 @@
 			.toUpperCase();
 </script>
 
+{#snippet faces(group)}
+	<ul class={['dir__faces', so_o?.faces]} role="list">
+		{#each group as person (person.id)}
+			<li class={['dir__face', so_o?.person]}>
+				<div class={['dir__portrait', so_o?.portrait]}>
+					{#if has(person.portrait)}
+						<SoImage image={{ ...person.portrait, alt: '' }} sizes="(min-width: 768px) 112px, 72px" class="dir__image" />
+					{:else}
+						<span class="dir__initials" aria-hidden="true">{initials(person.name)}</span>
+					{/if}
+				</div>
+				<p class={['dir__name', so_o?.name]}>
+					{#if person.link?.href}<SoLink link={person.link} appearance="plain" card="span" class="dir__link">{person.name}</SoLink>{:else}{person.name}{/if}
+				</p>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
+{#snippet seats(group, side)}
+	<ul class={['dir__seats', `dir__seats--${side}`, so_o?.faces]} role="list">
+		{#each group as person (person.id)}
+			<li class={['dir__seat', so_o?.person]}>
+				<div class={['dir__portrait', so_o?.portrait]}>
+					{#if has(person.portrait)}
+						<SoImage image={{ ...person.portrait, alt: '' }} sizes="(min-width: 768px) 208px, 41vw" class="dir__image" />
+					{:else}
+						<span class="dir__initials" aria-hidden="true">{initials(person.name)}</span>
+					{/if}
+				</div>
+				<div class="dir__card">
+					<svelte:element this={itemHeading} class={['dir__name', so_o?.name]}>{#if person.link?.href}<SoLink link={person.link} appearance="plain" card="span" class="dir__link" data-so-text={so_text?.('people.name', person.id)}>{person.name}</SoLink>{:else}<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>{/if}</svelte:element>
+					{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['dir__role', so_o?.role]}>{person.role}</p>{/if}
+				</div>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <section
-	class={['dir', !unseen && 'so-section', !unseen && `dir--tone-${variant_tone}`, so_o?.root, className]}
+	class={['dir', !unseen && 'so-section', !unseen && `dir--tone-${variant_tone}`, together && 'dir--together', atTable && 'dir--table', atTable && 'dir--quiet-title', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
 	hidden={unseen}
 >
 	<div class={['dir__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if !atTable && (has(eyebrow) || has(heading) || has(lead))}
 			<div class={['dir__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['dir__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -129,7 +185,7 @@
 			</div>
 		{/if}
 
-		{#if areas.length > 1}
+		{#if areas.length > 1 && !byArea && !atTable}
 			<div class={['dir__filter', so_o?.filter]}>
 				<p id={`${uid}-label`} class="dir__filter-label" data-so-text={so_text?.('filterLabel')}>{filterLabel}</p>
 				<div class="dir__segments" role="group" aria-labelledby={`${uid}-label`}>
@@ -152,18 +208,40 @@
 			</div>
 		{/if}
 
-		{#if list.length}
+		{#if atTable}
+			<div class="dir__table">
+				{@render seats(list.slice(0, nearSide), 'far')}
+				<div class={['dir__top', so_o?.intro, so_o?.tableTop]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['dir__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['dir__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['dir__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+				{@render seats(list.slice(nearSide), 'near')}
+			</div>
+		{:else if byArea}
+			<ul class={['dir__areas-list', so_o?.people]} role="list">
+				{#each areas as area (area.key)}
+					<li class="dir__area">
+						<svelte:element this={itemHeading} class={['dir__area-name', so_o?.areaTitle]}>{area.label}</svelte:element>
+						{@render faces(peopleIn(area.key))}
+					</li>
+				{/each}
+				{#if unplaced.length}<li class="dir__area dir__area--rest">{@render faces(unplaced)}</li>{/if}
+			</ul>
+		{:else if list.length}
 			<ul class={['dir__people', list.length === 4 && 'dir__people--four', plates && 'dir__people--plates', bare && 'dir__people--bare', so_o?.people]}>
 				{#each list as person (person.id)}
-					<li class={['dir__person', so_o?.person]} hidden={!shown.includes(person)}>
+					<li class={['dir__person', together && !shown.includes(person) && 'dir__person--quiet', so_o?.person]} hidden={!together && !shown.includes(person)}>
 						<div class={['dir__portrait', so_o?.portrait]}>
 							{#if has(person.portrait)}
-								<SoImage image={person.portrait} sizes={plates ? '(min-width: 768px) 88px, 80px' : '(min-width: 1024px) 280px, (min-width: 560px) 45vw, 96px'} class="dir__image" fallbackAlt={person.name} />
+								<SoImage image={person.portrait} sizes={plates ? '(min-width: 768px) 88px, 80px' : together ? '(min-width: 1024px) 34vw, (min-width: 560px) 50vw, 60vw' : '(min-width: 1024px) 280px, (min-width: 560px) 45vw, 96px'} class="dir__image" fallbackAlt={person.name} />
 							{:else}
 								<span class="dir__initials" aria-hidden="true">{initials(person.name)}</span>
 							{/if}
 						</div>
-						<div class="dir__words">
+						<div class={['dir__words', so_o?.words]}>
 							{#if has(person.name)}
 								<svelte:element this={itemHeading} class={['dir__name', so_o?.name]}>
 									{#if person.link?.href}
@@ -199,7 +277,7 @@
 	.dir:where([hidden]) {
 		display: none;
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as across the theme. */
 	.dir--tone-muted {
 		--dir-rule: color-mix(in srgb, currentColor 22%, transparent);
 		--dir-ground: var(--so-color-surface-alt);
@@ -296,8 +374,10 @@
 			color: var(--dir-mark);
 		}
 	}
+	/* On a phone the choice has a row to itself, so a long area reads whole; its label and the count share the one above. */
 	.dir__select-wrap {
-		flex: 1 1 12rem;
+		flex: 1 0 100%;
+		order: 1;
 	}
 	.dir__select {
 		width: 100%;
@@ -336,6 +416,7 @@
 	}
 	.dir__count {
 		color: var(--dir-quiet);
+		margin-inline-start: auto;
 		font-size: var(--so-text-small-size);
 		font-variant-numeric: tabular-nums;
 	}
@@ -346,12 +427,9 @@
 		.dir__select-wrap {
 			display: none;
 		}
-		.dir__count {
-			margin-inline-start: auto;
-		}
 	}
 
-	/* The people: portraits on a sand mat, names in the serif under each. */
+	/* The people: portraits on a linen mat, names in the serif under each. */
 	.dir__people {
 		display: grid;
 		/* Two across from the phone up (a filtered list stays on screen), three from desktop, like the principals. */
@@ -548,5 +626,277 @@
 			padding-block-start: 0;
 			border-block-start: 0;
 		}
+	}
+
+	/* Together: one unbroken picture of the firm the width of the page, names under each person. Nobody leaves when an
+	   area is chosen: those who do other work stand back. */
+	.dir__people:where(.dir--together .dir__people) {
+		gap: 0;
+		margin-inline: calc(50% - 50vw);
+		border-block-start: 0;
+	}
+	.dir__person:where(.dir--together .dir__person) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	.dir__portrait:where(.dir--together .dir__portrait) {
+		border-radius: 0;
+	}
+	:where(.dir--together .dir__person) :global(.dir__image) {
+		transition: opacity 200ms ease, filter 200ms ease;
+	}
+	:where(.dir--together .dir__person--quiet) :global(.dir__image) {
+		opacity: 0.28;
+		filter: grayscale(1);
+	}
+	.dir__words:where(.dir--together .dir__words) {
+		padding-block: var(--so-space-sm) var(--so-space-xl);
+		padding-inline: var(--so-container-gutter) var(--so-space-sm);
+	}
+	.dir__words:where(.dir--together .dir__person--quiet .dir__words) {
+		color: var(--dir-quiet);
+	}
+	/* The portraits touch, so the ring is drawn inside the entry, over its own portrait and never under a neighbour's. */
+	.dir__person:where(.dir--together .dir__person:has(:global(:focus-visible))) {
+		outline: none;
+	}
+	:where(.dir--together .dir__name) :global(.dir__link:where(:focus-visible)::before) {
+		outline: 3px solid var(--so-color-focus);
+		outline-offset: -3px;
+		box-shadow: inset 0 0 0 5px var(--so-color-background);
+	}
+	.dir__areas:where(.dir--together .dir__areas) {
+		display: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:where(.dir--together .dir__person) :global(.dir__image) {
+			transition: none;
+		}
+	}
+	@media (max-width: 559.98px) {
+		/* On a phone the picture stands on its side: the portraits touch down the page's edge, and each person has the
+		   rest of the line, so no name is broken and no words are squeezed under half a screen. */
+		.dir__people:where(.dir--together .dir__people) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.dir__person:where(.dir--together .dir__person) {
+			grid-template-columns: 40% minmax(0, 1fr);
+			align-items: stretch;
+		}
+		.dir__portrait:where(.dir--together .dir__portrait) {
+			aspect-ratio: 1;
+			height: 100%;
+			width: 100%;
+		}
+		.dir__words:where(.dir--together .dir__words) {
+			align-self: center;
+			padding-block: var(--so-space-sm);
+			padding-inline: var(--so-space-md) var(--so-container-gutter);
+		}
+		/* The choice of area on one line with its name, close over the faces it picks out. */
+		.dir__filter:where(.dir--together .dir__filter) {
+			flex-wrap: nowrap;
+			gap: var(--so-space-md);
+			margin-block-end: var(--so-space-md);
+			padding-block: 0;
+			border-block: 0;
+		}
+		.dir__filter-label:where(.dir--together .dir__filter-label) {
+			flex: none;
+			max-width: 45%;
+		}
+		.dir__select-wrap:where(.dir--together .dir__select-wrap) {
+			flex: 1 1 0;
+			order: 0;
+			min-width: 0;
+		}
+		.dir__count:where(.dir--together .dir__count) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
+	@media (min-width: 1024px) {
+		.dir__people:where(.dir--together .dir__people) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.dir__words:where(.dir--together .dir__words) {
+			padding-block: var(--so-space-md) var(--so-space-2xl);
+			padding-inline: var(--so-container-gutter) var(--so-space-lg);
+		}
+	}
+
+	/* At a table: its edge is drawn, and each portrait sits across that edge as a person does, names on the outside. */
+	.dir--table {
+		padding-block: var(--so-space-lg) var(--so-space-section);
+	}
+	.dir__table {
+		--dir-seat: min(41vw, 10.5rem);
+		/* How far the table's edge stops short of a portrait: on a phone, far enough that none shows between two. */
+		--dir-clear: var(--so-space-md);
+		--dir-lap: calc(var(--dir-seat) * 0.42);
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(15rem, auto) auto;
+	}
+	.dir__seats {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-around;
+		gap: var(--so-space-lg) var(--so-space-sm);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.dir__seats:where(.dir__seats--far) {
+		align-items: flex-end;
+		margin-block-end: calc(-1 * var(--dir-lap));
+	}
+	.dir__seats:where(.dir__seats--near) {
+		align-items: flex-start;
+		margin-block-start: calc(-1 * var(--dir-lap));
+	}
+	.dir__seat {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-sm);
+		width: var(--dir-seat);
+		text-align: center;
+	}
+	.dir__portrait:where(.dir__seat .dir__portrait) {
+		aspect-ratio: 1;
+		box-shadow: 0 0 0 var(--dir-clear) var(--dir-ground);
+	}
+	/* Two to a side on a phone leave a name one line, without its arrow: the whole seat is the link. */
+	@media (max-width: 767.98px) {
+		:where(.dir__seat .dir__name) :global(.dir__link::after) {
+			content: none;
+		}
+	}
+	.dir__card:where(.dir__seats--far .dir__card) {
+		order: -1;
+	}
+	.dir__role:where(.dir__seat .dir__role) {
+		margin-block-start: var(--so-space-2xs);
+	}
+	.dir__seat:where(:has(:global(:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-xs);
+	}
+	@media (hover: hover) {
+		:where(.dir__seat:hover) :global(.dir__link) {
+			color: var(--dir-mark);
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 4px;
+		}
+	}
+	.dir__top {
+		display: grid;
+		align-content: center;
+		justify-items: center;
+		padding-block: calc(var(--dir-lap) + var(--so-space-xl));
+		padding-inline: var(--so-space-lg);
+		border: 1px solid var(--dir-mark);
+		border-radius: 10rem;
+		text-align: center;
+	}
+	.dir__heading:where(.dir__top .dir__heading) {
+		max-width: 14em;
+		text-wrap: balance;
+	}
+	.dir__lead:where(.dir__top .dir__lead) {
+		max-width: 26em;
+		margin-block-start: var(--so-space-sm);
+		text-wrap: balance;
+	}
+	@media (min-width: 768px) {
+		.dir__table {
+			--dir-seat: 13rem;
+			--dir-clear: var(--so-space-xs);
+		}
+		.dir__seats {
+			padding-inline: 4%;
+		}
+		.dir__top {
+			border-radius: 18rem;
+		}
+		.dir__heading:where(.dir__top .dir__heading) {
+			font-size: var(--so-text-h1-size);
+			line-height: var(--so-text-h1-line-height);
+		}
+	}
+
+	/* By area: what the visitor needs, large; who does it, beside it. */
+	.dir__areas-list,
+	.dir__faces {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.dir__areas-list {
+		gap: var(--so-space-2xl);
+	}
+	.dir__area {
+		display: grid;
+		gap: var(--so-space-md);
+	}
+	.dir__area-name {
+		color: var(--dir-mark);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.dir__faces {
+		gap: var(--so-space-sm);
+	}
+	.dir__face {
+		position: relative;
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		align-items: center;
+		gap: var(--so-space-md);
+	}
+	.dir__face:where(:has(:global(:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-2xs);
+	}
+	@media (min-width: 768px) {
+		.dir__areas-list {
+			gap: var(--so-space-2xl);
+		}
+		.dir__area {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.dir__face {
+			grid-template-columns: 7rem minmax(0, 1fr);
+		}
+		.dir__area-name {
+			margin-block-start: -0.12em;
+			font-size: calc(var(--so-text-display-size) * 1.3);
+		}
+		.dir__faces:where(.dir__area--rest .dir__faces) {
+			grid-column: 2;
+		}
+	}
+
+	/* Whoever names no area stands under a rule of their own, so they do not read as the last area's. */
+	.dir__area--rest {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--dir-rule);
 	}
 </style>

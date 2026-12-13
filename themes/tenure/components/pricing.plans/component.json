@@ -86,7 +86,7 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "[Fee]",
+					"default": "£500",
 					"sampleDefault": true
 				},
 				"period": {
@@ -183,7 +183,7 @@
 					"id": "item-2",
 					"name": "Financial plan",
 					"pricePrefix": "From",
-					"price": "[amount]",
+					"price": "£1,800",
 					"period": "once",
 					"priceNote": "Fixed in writing before we start",
 					"description": "A written plan for retirement, tax and what you leave behind, built over two meetings.",
@@ -220,9 +220,9 @@
 					"id": "item-3",
 					"name": "Ongoing advice",
 					"pricePrefix": "",
-					"price": "[percentage]",
+					"price": "£1,200",
 					"period": "a year",
-					"priceNote": "Of what we look after, with a minimum of [amount]",
+					"priceNote": "Shown in every review; stop at any time",
 					"description": "A full review every year, a check-in at six months, and a planner you can call in between.",
 					"badge": "",
 					"features": [
@@ -533,6 +533,13 @@
 			],
 			"list": "plans"
 		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"price": {
 			"nodeId": "price",
 			"label": "Price",
@@ -541,6 +548,13 @@
 				"color"
 			],
 			"list": "plans"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Features and button",
+			"styleControls": [
+				"rowGap"
+			]
 		},
 		"action": {
 			"nodeId": "action",
@@ -572,10 +586,26 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "A row to each fee"
+				},
+				"across": {
+					"label": "Side by side, fee first"
 				}
 			}
 		}

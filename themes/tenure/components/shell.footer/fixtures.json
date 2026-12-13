@@ -402,5 +402,635 @@
 			"legal": [],
 			"social": []
 		}
+	},
+	"narrow-brand": {
+		"props": {
+			"siteName": "A much longer site name that runs over two lines on a phone",
+			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linksHeading": "A longer column heading that wraps",
+			"contactHeading": "A longer heading for the contact details",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A longer link label that runs past the width of a narrow column",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/one"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Another long link label, to show how two of them stack",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "a-much-longer-address@an-example-domain.example.com",
+					"link": {
+						"type": "email",
+						"target": "a-much-longer-address@an-example-domain.example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Building name, a longer street address, District, Town, Postcode",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© {year} A much longer site name that runs over two lines on a phone. All rights reserved.",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "A longer policy link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"lead": {
+				"base": {
+					"var:brandShare": 4
+				}
+			}
+		}
+	},
+	"wide-brand": {
+		"props": {
+			"siteName": "A much longer site name that runs over two lines on a phone",
+			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linksHeading": "A longer column heading that wraps",
+			"contactHeading": "A longer heading for the contact details",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A longer link label that runs past the width of a narrow column",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/one"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Another long link label, to show how two of them stack",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "a-much-longer-address@an-example-domain.example.com",
+					"link": {
+						"type": "email",
+						"target": "a-much-longer-address@an-example-domain.example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Building name, a longer street address, District, Town, Postcode",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© {year} A much longer site name that runs over two lines on a phone. All rights reserved.",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "A longer policy link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"lead": {
+				"base": {
+					"var:brandShare": 7
+				}
+			}
+		}
+	},
+	"door": {
+		"props": {
+			"linksHeading": "Planning ahead",
+			"links2Heading": "After a death",
+			"links": [
+				{
+					"id": "p0",
+					"label": "Where to start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p2",
+					"label": "Documents to gather",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p3",
+					"label": "When someone has died",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p4",
+					"label": "Executor services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p5",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "+44 20 7946 0735",
+					"link": {
+						"type": "tel",
+						"target": "+442079460735"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "enquiries@ashbyestates.example",
+					"link": {
+						"type": "email",
+						"target": "enquiries@ashbyestates.example"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "9 Chapel Walk, Linfield",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "g1",
+					"label": "Disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/d"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "door"
+		}
+	},
+	"letterhead": {
+		"props": {
+			"linksHeading": "Planning ahead",
+			"links2Heading": "After a death",
+			"links": [
+				{
+					"id": "p0",
+					"label": "Where to start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p2",
+					"label": "Documents to gather",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p3",
+					"label": "When someone has died",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p4",
+					"label": "Executor services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p5",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "+44 20 7946 0735",
+					"link": {
+						"type": "tel",
+						"target": "+442079460735"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "enquiries@ashbyestates.example",
+					"link": {
+						"type": "email",
+						"target": "enquiries@ashbyestates.example"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "9 Chapel Walk, Linfield",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "g1",
+					"label": "Disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/d"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "letterhead"
+		}
+	},
+	"spread": {
+		"props": {
+			"linksHeading": "Planning ahead",
+			"links2Heading": "After a death",
+			"links": [
+				{
+					"id": "p0",
+					"label": "Where to start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p2",
+					"label": "Documents to gather",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p3",
+					"label": "When someone has died",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p4",
+					"label": "Executor services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p5",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "+44 20 7946 0735",
+					"link": {
+						"type": "tel",
+						"target": "+442079460735"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "enquiries@ashbyestates.example",
+					"link": {
+						"type": "email",
+						"target": "enquiries@ashbyestates.example"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "9 Chapel Walk, Linfield",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "g1",
+					"label": "Disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/d"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "spread"
+		}
+	},
+	"blocks": {
+		"props": {
+			"linksHeading": "Planning ahead",
+			"links2Heading": "After a death",
+			"links": [
+				{
+					"id": "p0",
+					"label": "Where to start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p2",
+					"label": "Documents to gather",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p3",
+					"label": "When someone has died",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p4",
+					"label": "Executor services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p5",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "+44 20 7946 0735",
+					"link": {
+						"type": "tel",
+						"target": "+442079460735"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "enquiries@ashbyestates.example",
+					"link": {
+						"type": "email",
+						"target": "enquiries@ashbyestates.example"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "9 Chapel Walk, Linfield",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "g1",
+					"label": "Disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/d"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "blocks"
+		}
+	},
+	"door-light": {
+		"props": {
+			"linksHeading": "Planning ahead",
+			"links2Heading": "After a death",
+			"links": [
+				{
+					"id": "p0",
+					"label": "Where to start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p2",
+					"label": "Documents to gather",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p3",
+					"label": "When someone has died",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p4",
+					"label": "Executor services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p5",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "+44 20 7946 0735",
+					"link": {
+						"type": "tel",
+						"target": "+442079460735"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "enquiries@ashbyestates.example",
+					"link": {
+						"type": "email",
+						"target": "enquiries@ashbyestates.example"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "9 Chapel Walk, Linfield",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "g1",
+					"label": "Disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/d"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "door",
+			"tone": "light"
+		}
 	}
 }

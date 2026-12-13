@@ -443,6 +443,55 @@
 			"styleControls": [
 				"rowGap",
 				"maxWidth"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-picture-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns each picture takes beside its text in the layouts with a picture beside the words, from tablet up; the text takes the rest.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"featuredPictureShare": {
+					"css": "--posts-featured-share",
+					"kind": "number",
+					"label": "Featured picture width",
+					"description": "How many of twelve columns the first article’s picture takes beside its text in the Featured layout, from tablet up; the text takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"entryRow": {
+			"nodeId": "entryRow",
+			"label": "Article row",
+			"styleControls": [
+				"paddingBlock"
 			]
 		},
 		"card": {
@@ -498,7 +547,8 @@
 			"label": "Card title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardMeta": {
@@ -514,7 +564,8 @@
 			"label": "Card excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {

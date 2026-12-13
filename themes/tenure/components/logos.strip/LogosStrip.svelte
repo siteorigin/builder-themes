@@ -41,11 +41,11 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['logos__inner', so_o?.container]}>
-		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
+		{#if has(heading)}<div class={['logos__rail', so_o?.headingRail]}><p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p></div>{/if}
 		{#if has(logos)}
 			<ul class={['logos__row', so_o?.row]}>
 				{#each logos as logo (logo.id)}
-					<li class="logos__item">
+					<li class={['logos__item', so_o?.logoItem]}>
 						{#if has(logo.logo)}
 							<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
 						{:else}
@@ -85,6 +85,7 @@
 	}
 
 	.logos__inner {
+		--logos-heading-share: 3;
 		display: grid;
 		gap: var(--so-space-md);
 		width: 100%;
@@ -160,12 +161,14 @@
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
+		.logos__rail {
+			grid-column: 1 / span var(--logos-heading-share);
+		}
 		.logos__heading {
-			grid-column: 1 / span 3;
 			padding-block-start: var(--so-space-md);
 		}
 		.logos__row {
-			grid-column: 4 / -1;
+			grid-column: calc(var(--logos-heading-share) + 1) / -1;
 		}
 		:where(.logos__inner) > .logos__row:where(:only-child) {
 			grid-column: 1 / -1;

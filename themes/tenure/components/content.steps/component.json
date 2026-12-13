@@ -320,8 +320,36 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the steps in the Heading beside steps layout, from desktop up; the steps take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide steps"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"headingRail": {
+			"nodeId": "headingRail",
+			"label": "Heading rail",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -346,6 +374,45 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Steps and note",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [],
+			"variables": {
+				"featuredShare": {
+					"css": "--steps-first-share",
+					"kind": "number",
+					"label": "First step width",
+					"description": "How many of twelve columns the first step’s panel takes beside the rest in the layout that opens on the first step, from desktop up.",
+					"min": 5,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"marker": {
@@ -380,7 +447,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -413,6 +481,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"headingRail",
+				"body"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -427,6 +509,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
@@ -440,6 +525,9 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				},
+				"first": {
+					"label": "First step on a deep panel"
 				}
 			}
 		},

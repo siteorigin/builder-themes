@@ -11,39 +11,39 @@ const NO_IMAGE = { assetId: null, alt: '' };
 
 export const TENURE_EXAMPLES: AiExample[] = [
   {
-    id: 'hero-split-accountant',
-    componentId: 'hero.split',
-    keywords: ['hero', 'home', 'homepage', 'accountant', 'accounting', 'tax', 'practice', 'plaque', 'landing'],
-    description: 'Home page plaque for a family accounting practice, standing alone on the deep ground with no picture',
-    variants: { tone: 'inverse', layout: 'default' },
+    id: 'hero-holdings-accountant',
+    componentId: 'hero.holdings',
+    keywords: ['hero', 'home', 'homepage', 'accountant', 'accounting', 'tax', 'landing'],
+    description: 'Home page opening for an accounting practice, in type alone: all an owner juggles',
+    variants: { tone: 'inverse' },
     props: {
-      eyebrow: 'Accountants for families and small firms',
-      heading: 'Your accounts, kept by people who know your name',
-      lead: 'We prepare accounts and tax returns for owner-run businesses and the families behind them, and we answer the phone.',
+      eyebrow: '',
+      items: [
+        { text: 'The payroll.' }, { text: 'A drawer of receipts.' }, { text: 'Two tax returns.' },
+        { text: 'The van.' }, { text: 'An unpaid invoice.' }, { text: 'A letter you have not opened.' }
+      ],
+      heading: 'Bring us the whole drawer.',
+      lead: 'We prepare accounts and tax returns for owner-run businesses and the families behind them.',
       primaryLabel: 'Book a first meeting',
-      primaryLink: '/contact/',
-      secondaryLabel: 'What we do',
-      secondaryLink: '/services/',
-      image: NO_IMAGE,
-      moreImages: []
+      primaryLink: '/contact/'
     }
   },
   {
-    id: 'hero-split-architect',
-    componentId: 'hero.split',
-    keywords: ['hero', 'architect', 'architecture', 'studio', 'practice', 'photograph', 'sand'],
-    description: 'Opening for a small architecture practice: a photograph of a finished room with a sand plaque at the end',
-    variants: { tone: 'muted', layout: 'plaque-end' },
+    id: 'hero-lines-architect',
+    componentId: 'hero.lines',
+    keywords: ['hero', 'architect', 'architecture', 'house'],
+    description: 'Opening for an architecture practice: what people say, and the work it needs',
+    variants: { tone: 'muted' },
     props: {
-      eyebrow: 'Architects',
-      heading: 'Houses altered with care, for the people who live in them',
-      lead: 'Extensions, conversions and quiet repairs to older homes, from first sketch to the day you move back in.',
+      heading: 'Houses altered for the people who live in them',
+      items: [
+        { text: 'We eat in the hall.', name: 'An extension', detail: 'A room where it is needed.', link: '/services/' },
+        { text: 'The barn is empty.', name: 'A conversion', detail: 'An old building given a new use.', link: '/services/' },
+        { text: 'The roof leaks.', name: 'A repair', detail: 'Work on an older home.', link: '/services/' }
+      ],
+      note: '',
       primaryLabel: 'Arrange a site visit',
-      primaryLink: '/contact/',
-      secondaryLabel: 'See our process',
-      secondaryLink: '/process/',
-      image: NO_IMAGE,
-      moreImages: []
+      primaryLink: '/contact/'
     }
   },
   {
@@ -106,7 +106,7 @@ export const TENURE_EXAMPLES: AiExample[] = [
     variants: { tone: 'muted' },
     props: {
       label: 'Investment risk',
-      text: 'The value of investments can fall as well as rise, and you may get back less than you invest. [Replace with the wording your regulator requires.]',
+      text: 'The value of investments can fall as well as rise, and you may get back less than you invest.',
       linkLabel: '',
       link: ''
     }
@@ -115,13 +115,13 @@ export const TENURE_EXAMPLES: AiExample[] = [
     id: 'block-registration-insurer',
     componentId: 'block.registration',
     keywords: ['registration', 'regulated', 'authorised', 'licence', 'register', 'number', 'broker', 'verify'],
-    description: 'An insurance broker’s registration, with a link to check it, every detail a placeholder',
+    description: 'An insurance broker’s registration, with a link to check it, every detail an example to replace',
     props: {
       label: 'Regulatory information',
-      statement: '[Firm legal name] is authorised and regulated by [regulator] for insurance distribution.',
+      statement: 'Example: the firm’s legal name, and the regulator that authorises it to arrange insurance.',
       details: [
-        { label: 'Register', value: '[Name of the public register]' },
-        { label: 'Firm reference number', value: '[number]' }
+        { label: 'Register', value: 'Example: your regulator’s public register' },
+        { label: 'Firm reference number', value: 'Example: 000000' }
       ],
       links: [{ label: 'Check the public register', link: '' }]
     }

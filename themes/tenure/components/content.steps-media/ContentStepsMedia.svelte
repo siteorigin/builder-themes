@@ -2,7 +2,7 @@
 	/**
 	 * A numbered ledger of steps beside one mounted picture: the steps hang from an ink rule, parted by hairlines, each a
 	 * serif numeral and a serif title; the open step's numeral turns to the brand colour and its description shows
-	 * under it, and its picture fills the sand mat beside the list (above it on a phone, when the picture comes first).
+	 * under it, and its picture fills the linen mat beside the list (above it on a phone, when the picture comes first).
 	 *
 	 * One step is open at a time, the first until the visitor chooses another: its title is a button that opens its
 	 * description and shows its picture. The closed ones take so-state-off rather than leaving the page, so they still
@@ -236,7 +236,7 @@
 		}
 	}
 
-	/* The mount: a sand mat inside a hairline, the open step's picture square-cornered within it. */
+	/* The mount: a linen mat inside a hairline, the open step's picture square-cornered within it. */
 	.tour__stage {
 		min-width: 0;
 		padding: var(--so-space-md);

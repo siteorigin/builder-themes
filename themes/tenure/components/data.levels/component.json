@@ -1,0 +1,484 @@
+{
+	"componentId": "data.levels",
+	"contractVersion": 1,
+	"name": "Two pots",
+	"description": "What each of two to four choices leaves, drawn as a pair of pots filled to their level with the amount in words beneath, so a reader can see what differs. For an example about money: savings or a pension, now or later, who pays.",
+	"category": "content",
+	"tags": [
+		"example",
+		"comparison",
+		"compare",
+		"levels",
+		"pots",
+		"chart",
+		"money",
+		"choice",
+		"figures"
+	],
+	"icon": "chart-column",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "You need £10,000 this year. Which pot does it come from?",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true,
+			"group": "Text"
+		},
+		"firstLabel": {
+			"type": "string",
+			"label": "First pot",
+			"default": "Savings",
+			"description": "What the first pot of every pair holds, or whose it is.",
+			"group": "Pots",
+			"sampleDefault": true
+		},
+		"secondLabel": {
+			"type": "string",
+			"label": "Second pot",
+			"default": "Pension",
+			"description": "What the second pot of every pair holds, or whose it is.",
+			"group": "Pots",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Choices",
+			"itemLabel": "Choice",
+			"description": "Two to four choices, each with how full it leaves the two pots. Use one scale for both, so a pot twice as full holds twice as much.",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Choice",
+					"default": "Spend from savings"
+				},
+				"first": {
+					"type": "number",
+					"label": "First pot, percent full",
+					"default": 50,
+					"min": 0,
+					"max": 100
+				},
+				"firstText": {
+					"type": "string",
+					"label": "First pot, in words",
+					"default": "£20,000"
+				},
+				"second": {
+					"type": "number",
+					"label": "Second pot, percent full",
+					"default": 50,
+					"min": 0,
+					"max": 100
+				},
+				"secondText": {
+					"type": "string",
+					"label": "Second pot, in words",
+					"default": "£20,000"
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Before",
+					"first": 50,
+					"firstText": "£20,000",
+					"second": 100,
+					"secondText": "£40,000"
+				},
+				{
+					"id": "item-2",
+					"title": "Spend from savings",
+					"first": 25,
+					"firstText": "£10,000",
+					"second": 100,
+					"secondText": "£40,000"
+				},
+				{
+					"id": "item-3",
+					"title": "Spend from the pension",
+					"first": 50,
+					"firstText": "£20,000",
+					"second": 75,
+					"secondText": "£30,000"
+				}
+			],
+			"max": 4,
+			"titleField": "title",
+			"group": "Pots",
+			"sampleDefault": true
+		},
+		"showStart": {
+			"type": "boolean",
+			"label": "Mark the starting level",
+			"default": false,
+			"description": "A dashed line in every later pot, at the level the first choice shows, so what has gone can be seen. Use it when the first choice is how things stand before.",
+			"group": "Pots"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "An example, before tax, charges and any growth.",
+			"multiline": true,
+			"description": "What the example leaves out.",
+			"group": "Text",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"firstLabel",
+		"secondLabel",
+		"note",
+		"items.title",
+		"items.firstText",
+		"items.secondText"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"when": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "title",
+													"tag": "p",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "pots",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "first",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "label",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "firstLabel"
+																	},
+																	"when": {
+																		"$prop": "firstLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "amount",
+																	"tag": "p",
+																	"text": {
+																		"$item": "firstText"
+																	},
+																	"when": {
+																		"$item": "firstText"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "second",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "secondLabel",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "secondLabel"
+																	},
+																	"when": {
+																		"$prop": "secondLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "secondAmount",
+																	"tag": "p",
+																	"text": {
+																		"$item": "secondText"
+																	},
+																	"when": {
+																		"$item": "secondText"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Choices",
+			"styleControls": [
+				"columnGap",
+				"paddingBlock"
+			],
+			"variables": {
+				"potHeight": {
+					"css": "--pots-height",
+					"kind": "number",
+					"label": "Pot height",
+					"description": "How tall the pots stand, as a share of their usual height.",
+					"min": 0.5,
+					"max": 1.6,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.7,
+							"label": "Short"
+						},
+						{
+							"value": 1,
+							"label": "Usual"
+						},
+						{
+							"value": 1.4,
+							"label": "Tall"
+						}
+					]
+				}
+			}
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Choice",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Choice’s name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"pots": {
+			"nodeId": "pots",
+			"label": "Pair of pots",
+			"styleControls": [
+				"columnGap",
+				"maxWidth"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "First pot’s name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"amount": {
+			"nodeId": "amount",
+			"label": "First pot, in words",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"secondLabel": {
+			"nodeId": "secondLabel",
+			"label": "Second pot’s name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"secondAmount": {
+			"nodeId": "secondAmount",
+			"label": "Second pot, in words",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Linen"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	}
+}

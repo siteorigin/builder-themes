@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A standfirst beside its evidence: a picture mounted in a sand mat, and beside it a heading, text and a short ruled ledger of points, then the actions.",
+	"description": "A standfirst beside its evidence: a picture mounted in a linen mat, and beside it a heading, text and a short ruled ledger of points, then the actions.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -315,13 +315,42 @@
 							"label": "Widest picture"
 						}
 					]
+				},
+				"panelShare": {
+					"css": "--media-panel-share",
+					"kind": "number",
+					"label": "Panel width",
+					"description": "How many of twelve columns the panel takes over the picture in the two panel layouts, from desktop up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow panel"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 8,
+							"label": "Wide panel"
+						}
+					]
 				}
 			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
-			"styleControls": []
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"marginBlockStart"
+			]
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -348,6 +377,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"point": {
+			"nodeId": "point",
+			"label": "Point",
+			"styleControls": [
+				"paddingBlock"
 			]
 		},
 		"mark": {
@@ -441,10 +477,13 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
@@ -458,6 +497,12 @@
 				},
 				"media-end": {
 					"label": "Image last"
+				},
+				"plaque": {
+					"label": "Plaque on the image, at the start"
+				},
+				"plaque-end": {
+					"label": "Plaque on the image, at the end"
 				}
 			}
 		}

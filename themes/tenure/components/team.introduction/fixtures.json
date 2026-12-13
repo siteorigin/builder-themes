@@ -1,0 +1,771 @@
+{
+	"names-pictured": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"people": [
+				{
+					"id": "a",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				}
+			],
+			"saveLabel": "Save Eleanor’s contact"
+		},
+		"variants": {
+			"layout": "names"
+		}
+	},
+	"names-long-name-no-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"people": [
+				{
+					"id": "a",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				}
+			],
+			"saveLabel": "Save Eleanor’s contact",
+			"heading": "Maximiliane Schwarzenberger-Lindqvist",
+			"quote": "",
+			"eyebrow": "Testamentsvollstreckerin"
+		},
+		"variants": {
+			"layout": "names"
+		}
+	},
+	"number-pictured": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"people": [
+				{
+					"id": "a",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				}
+			],
+			"saveLabel": "Save Eleanor’s contact"
+		},
+		"variants": {
+			"layout": "number"
+		}
+	},
+	"number-long-name-no-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"people": [
+				{
+					"id": "a",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				}
+			],
+			"saveLabel": "Save Eleanor’s contact",
+			"heading": "Maximiliane Schwarzenberger-Lindqvist",
+			"quote": "",
+			"eyebrow": "Testamentsvollstreckerin"
+		},
+		"variants": {
+			"layout": "number"
+		}
+	},
+	"office-pictured": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"people": [
+				{
+					"id": "a",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				}
+			],
+			"saveLabel": "Save Eleanor’s contact"
+		},
+		"variants": {
+			"layout": "office"
+		}
+	},
+	"office-long-name-no-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"people": [
+				{
+					"id": "a",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				}
+			],
+			"saveLabel": "Save Eleanor’s contact",
+			"heading": "Maximiliane Schwarzenberger-Lindqvist",
+			"quote": "",
+			"eyebrow": "Testamentsvollstreckerin"
+		},
+		"variants": {
+			"layout": "office"
+		}
+	},
+	"story-pictured": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"people": [
+				{
+					"id": "a",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				}
+			],
+			"saveLabel": "Save Eleanor’s contact"
+		},
+		"variants": {
+			"layout": "story"
+		}
+	},
+	"story-long-name-no-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"people": [
+				{
+					"id": "a",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				}
+			],
+			"saveLabel": "Save Eleanor’s contact",
+			"heading": "Maximiliane Schwarzenberger-Lindqvist",
+			"quote": "",
+			"eyebrow": "Testamentsvollstreckerin"
+		},
+		"variants": {
+			"layout": "story"
+		}
+	},
+	"story-wide-panel": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"people": [
+				{
+					"id": "a",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				}
+			],
+			"saveLabel": "Save Eleanor’s contact"
+		},
+		"variants": {
+			"layout": "story"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:copyShare": 6
+				}
+			}
+		}
+	},
+	"story-long-name-wide-panel": {
+		"props": {
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"people": [
+				{
+					"id": "a",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"link": {
+						"type": "url",
+						"target": "#people"
+					}
+				}
+			],
+			"saveLabel": "Save Eleanor’s contact",
+			"heading": "Maximiliane Schwarzenberger-Lindqvist",
+			"quote": "",
+			"eyebrow": "Testamentsvollstreckerin"
+		},
+		"variants": {
+			"layout": "story"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:copyShare": 6
+				}
+			}
+		}
+	}
+}

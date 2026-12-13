@@ -284,7 +284,9 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing",
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "images"
 		},
@@ -306,7 +308,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

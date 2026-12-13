@@ -175,9 +175,9 @@
 				{
 					"id": "t1",
 					"quote": "We came in worried about whether we could afford to stop work. We left with a plan we both understood, and someone we could ring.",
-					"name": "[Client name]",
-					"role": "[Who they are]",
-					"source": "[Where and when it was given]",
+					"name": "Client’s name",
+					"role": "Who they are",
+					"source": "Where and when it was given",
 					"portrait": {
 						"assetId": "@media:p-catherine-ashby",
 						"alt": ""
@@ -187,8 +187,8 @@
 				{
 					"id": "t2",
 					"quote": "They explained how they are paid before we had thought to ask.",
-					"name": "[Client name]",
-					"role": "[Who they are]",
+					"name": "Client’s name",
+					"role": "Who they are",
 					"source": "",
 					"portrait": {
 						"assetId": "@media:p-benedict-oyelaran",
@@ -199,8 +199,8 @@
 				{
 					"id": "t3",
 					"quote": "Every review starts with what has changed for us, not with the markets.",
-					"name": "[Client name]",
-					"role": "[Who they are]",
+					"name": "Client’s name",
+					"role": "Who they are",
 					"source": "",
 					"portrait": {
 						"assetId": "@media:p-hannah-lowe",
@@ -217,8 +217,8 @@
 				{
 					"id": "item-1",
 					"quote": "We came in worried about whether we could afford to stop work. We left with a plan we both understood, and someone we could ring.",
-					"name": "[Client name]",
-					"role": "[Who they are, with their permission]",
+					"name": "Client’s name",
+					"role": "Who they are, with their permission",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -229,8 +229,8 @@
 				{
 					"id": "item-2",
 					"quote": "They explained how they are paid before we had thought to ask.",
-					"name": "[Client name]",
-					"role": "[Who they are, with their permission]",
+					"name": "Client’s name",
+					"role": "Who they are, with their permission",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -241,8 +241,8 @@
 				{
 					"id": "item-3",
 					"quote": "Every review starts with what has changed for us, not with the markets.",
-					"name": "[Client name]",
-					"role": "[Who they are, with their permission]",
+					"name": "Client’s name",
+					"role": "Who they are, with their permission",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -253,8 +253,8 @@
 				{
 					"id": "item-4",
 					"quote": "A second sample quote to show how a fourth sits in the set.",
-					"name": "[Client name]",
-					"role": "[Who they are, with their permission]",
+					"name": "Client’s name",
+					"role": "Who they are, with their permission",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -265,8 +265,8 @@
 				{
 					"id": "item-5",
 					"quote": "A third short sample quote.",
-					"name": "[Client name]",
-					"role": "[Who they are, with their permission]",
+					"name": "Client’s name",
+					"role": "Who they are, with their permission",
 					"source": "",
 					"portrait": {
 						"assetId": null,

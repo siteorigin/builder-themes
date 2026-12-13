@@ -207,7 +207,7 @@
 		"qualifications": {
 			"type": "string",
 			"label": "Qualifications",
-			"default": "[Professional qualifications]",
+			"default": "Example: a diploma in financial planning, kept up to date every year",
 			"description": "Their professional qualifications, in a line.",
 			"group": "Registration",
 			"sampleDefault": true
@@ -215,7 +215,7 @@
 		"registration": {
 			"type": "string",
 			"label": "Registration",
-			"default": "[Name] is registered with [regulator]. Individual reference [number].",
+			"default": "Example: registered with the firm’s regulator as a financial adviser, with an individual reference number.",
 			"multiline": true,
 			"description": "Their regulatory status in the regulator's words. Leave it empty for someone who is not individually registered.",
 			"group": "Registration",
@@ -278,7 +278,49 @@
 			"styleControls": [
 				"columns",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"portraitRailScale": {
+					"css": "--profile-rail-scale",
+					"kind": "number",
+					"label": "Portrait column size (%)",
+					"description": "The size of the column with the portrait and credentials, as a percentage of its own, where the page is wide enough for two.",
+					"min": 70,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 85,
+							"label": "Narrow"
+						},
+						{
+							"value": 115,
+							"label": "Wide"
+						}
+					]
+				},
+				"contactShare": {
+					"css": "--profile-contact-share",
+					"kind": "number",
+					"label": "Contact column width",
+					"description": "How wide the contact column is beside the story when there is no portrait, on wide screens.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide story"
+						},
+						{
+							"value": 5,
+							"label": "Wide contacts"
+						}
+					]
+				}
+			}
 		},
 		"portrait": {
 			"nodeId": "portrait",
@@ -287,6 +329,13 @@
 				"aspectRatio",
 				"width",
 				"radius"
+			]
+		},
+		"portraitRail": {
+			"nodeId": "portraitRail",
+			"label": "Portrait and credentials",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"identity": {
@@ -428,7 +477,8 @@
 			"styleControls": [
 				"gap",
 				"border",
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"qualifications": {
@@ -436,7 +486,8 @@
 			"label": "Qualifications",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"statement": {
@@ -444,7 +495,8 @@
 			"label": "Registration statement",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -458,7 +510,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				}
 			}
 		}

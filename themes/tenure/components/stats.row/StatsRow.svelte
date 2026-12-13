@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * The figures strip: three or four serif figures, each standing on its own hairline above a short caption, on sand.
+	 * The figures strip: three or four serif figures, each standing on its own hairline above a short caption, on linen.
 	 * A figure reads as a term of the firm's service: its value with a unit beside it ("2 meetings"), then the caption
 	 * that finishes the sentence. A figure given a link and the words for it closes on a line naming where it leads
 	 * ("How we work →"), so the strip under the plaque doubles as the page's contents; the whole figure is the target,
@@ -101,7 +101,7 @@
 								<dd class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>
 									<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
 								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context]}>{item.context}</dd>{/if}
 								{#if linked}
 									<dd class="stats__more">
 										<SoLink link={item.link} appearance="plain" class="stats__link"><span data-so-text={so_text?.('items.linkLabel', item.id)}>{item.linkLabel}</span></SoLink>
@@ -136,7 +136,7 @@
 		color: var(--so-color-text);
 	}
 	:where(.stats--tone-muted) {
-		/* The paper hairline all but vanishes on sand: the rule here is mixed from the ink. */
+		/* The paper hairline all but vanishes on linen: the rule here is mixed from the ink. */
 		--stats-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
@@ -222,7 +222,7 @@
 	.stats__grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--so-space-xl) var(--so-space-lg);
+		gap: var(--so-space-xl) var(--so-space-md);
 		margin: 0;
 	}
 	.stats__figure {
@@ -243,7 +243,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: var(--so-space-xs);
+		column-gap: 0.4rem;
 		margin: 0 0 var(--so-space-xs);
 		color: var(--stats-figure);
 	}
@@ -356,6 +356,30 @@
 	/* One figure keeps a reading width rather than a quarter of the strip or the whole of it. */
 	.stats__grid:where(.stats--one .stats__grid) {
 		grid-template-columns: minmax(0, 32rem);
+	}
+	/* Three facts on a phone: three ruled rows of one weight, the figure in a column of its own beside its words. */
+	@media (max-width: 479.98px) {
+		.stats__grid:where(.stats--three .stats__grid) {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-lg);
+		}
+		.stats__figure:where(.stats--three .stats__figure) {
+			display: grid;
+			grid-template-columns: minmax(7rem, 36%) minmax(0, 1fr);
+			column-gap: var(--so-space-sm);
+		}
+		.stats__amount:where(.stats--three .stats__amount) {
+			flex-direction: column;
+			grid-row: 1 / span 3;
+		}
+		/* A step smaller, so a price of four or five characters keeps to one line of its column. */
+		.stats__value:where(.stats--three .stats__value) {
+			font-size: calc(var(--so-text-stat-size) * 0.8);
+		}
+		.stats__more:where(.stats--three .stats__more) {
+			margin: 0;
+			padding-block-start: var(--so-space-xs);
+		}
 	}
 	/* Beside a heading (the split) the figures keep two columns at every width, an odd last one taking the row. */
 	@media (min-width: 768px) {

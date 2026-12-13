@@ -72,6 +72,21 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Link to details",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
 		"items": {
 			"type": "list",
 			"label": "Items",
@@ -114,7 +129,7 @@
 					"id": "item-1",
 					"category": "Retirement",
 					"name": "Pension transfer review",
-					"price": "[amount]",
+					"price": "£650",
 					"description": "Whether moving a workplace pension is in your interest, with our reasons in writing.",
 					"tags": "Fixed fee"
 				},
@@ -122,7 +137,7 @@
 					"id": "item-2",
 					"category": "Retirement",
 					"name": "Retirement income plan",
-					"price": "[amount]",
+					"price": "£900",
 					"description": "How much you can draw each year, from which pots, and in what order.",
 					"tags": "Fixed fee"
 				},
@@ -130,7 +145,7 @@
 					"id": "item-3",
 					"category": "Family and estate",
 					"name": "Inheritance tax review",
-					"price": "[amount]",
+					"price": "£750",
 					"description": "What your estate might owe, and the simplest ways to reduce it.",
 					"tags": "Fixed fee"
 				},
@@ -138,7 +153,7 @@
 					"id": "item-4",
 					"category": "Family and estate",
 					"name": "Lasting power of attorney",
-					"price": "[amount]",
+					"price": "£400",
 					"description": "Prepared with you and registered, for each person.",
 					"tags": "Per person"
 				}
@@ -160,6 +175,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"actionLabel",
 		"note",
 		"items.name",
 		"items.price",
@@ -180,7 +196,61 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--menu-summary-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the introduction takes beside the prices in the Summary layout, from tablet up; the prices take the rest.",
+					"min": 4,
+					"max": 6,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide prices"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"categoryShare": {
+					"css": "--menu-category-share",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns each category’s name takes beside its items in the Default layout, from tablet up; the items take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide prices"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"headingRail": {
+			"nodeId": "headingRail",
+			"label": "Introduction side",
+			"styleControls": []
+		},
+		"summaryPrices": {
+			"nodeId": "summaryPrices",
+			"label": "Prices side",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -209,6 +279,17 @@
 				"maxWidth"
 			]
 		},
+		"action": {
+			"nodeId": "action",
+			"label": "Details link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"category": {
 			"nodeId": "category",
 			"label": "Category headings",
@@ -217,11 +298,20 @@
 				"color"
 			]
 		},
+		"itemsList": {
+			"nodeId": "itemsList",
+			"label": "Items",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"item": {
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline",
+				"columnGap"
 			]
 		},
 		"name": {
@@ -258,6 +348,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and prices",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"headingRail",
+				"summaryPrices"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -268,7 +372,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"
@@ -285,6 +389,9 @@
 				},
 				"columns": {
 					"label": "Two columns"
+				},
+				"summary": {
+					"label": "Summary, heading beside prices"
 				}
 			}
 		}

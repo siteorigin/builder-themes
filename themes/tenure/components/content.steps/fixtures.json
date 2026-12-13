@@ -82,7 +82,7 @@
 			"layout": "split"
 		}
 	},
-	"five-stages-sand": {
+	"five-stages-linen": {
 		"props": {
 			"steps": [
 				{
@@ -176,6 +176,70 @@
 		},
 		"variants": {
 			"numbering": "plain"
+		}
+	},
+	"beside-narrow-heading": {
+		"props": {
+			"actionLabel": "Arrange a first conversation",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"beside-wide-heading": {
+		"props": {
+			"actionLabel": "Arrange a first conversation",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"first-narrow-panel": {
+		"props": {},
+		"variants": {
+			"layout": "first"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:featuredShare": 5
+				}
+			}
+		}
+	},
+	"first-wide-panel": {
+		"props": {},
+		"variants": {
+			"layout": "first"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:featuredShare": 7
+				}
+			}
 		}
 	}
 }

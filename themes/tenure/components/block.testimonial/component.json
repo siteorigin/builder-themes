@@ -202,6 +202,13 @@
 		"source": {
 			"nodeId": "source",
 			"label": "Source link"
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -227,7 +234,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

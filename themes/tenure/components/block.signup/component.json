@@ -299,7 +299,10 @@
 				"border",
 				"radius",
 				"shadow",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"inner": {
@@ -381,6 +384,13 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Form",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"variantAxes": {
@@ -393,7 +403,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

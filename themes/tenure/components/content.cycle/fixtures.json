@@ -110,5 +110,97 @@
 			],
 			"returnLabel": "Then the year begins again"
 		}
+	},
+	"narrow-heading": {
+		"props": {
+			"stages": [
+				{
+					"id": "a",
+					"title": "Review",
+					"timing": "Every year",
+					"description": "We meet to see what has changed."
+				},
+				{
+					"id": "b",
+					"title": "Update the figures",
+					"timing": "After we meet",
+					"description": "We refresh your cash flow and test it against bad years."
+				},
+				{
+					"id": "c",
+					"title": "Adjust",
+					"timing": "Where something has changed",
+					"description": "A written change to the plan, with its reasoning."
+				},
+				{
+					"id": "d",
+					"title": "Agree",
+					"timing": "When you are happy",
+					"description": "Nothing is done until you say so."
+				},
+				{
+					"id": "e",
+					"title": "Put in place",
+					"timing": "After you agree",
+					"description": "We arrange it and confirm each step."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"wide-heading": {
+		"props": {
+			"stages": [
+				{
+					"id": "a",
+					"title": "Review",
+					"timing": "Every year",
+					"description": "We meet to see what has changed."
+				},
+				{
+					"id": "b",
+					"title": "Update the figures",
+					"timing": "After we meet",
+					"description": "We refresh your cash flow and test it against bad years."
+				},
+				{
+					"id": "c",
+					"title": "Adjust",
+					"timing": "Where something has changed",
+					"description": "A written change to the plan, with its reasoning."
+				},
+				{
+					"id": "d",
+					"title": "Agree",
+					"timing": "When you are happy",
+					"description": "Nothing is done until you say so."
+				},
+				{
+					"id": "e",
+					"title": "Put in place",
+					"timing": "After you agree",
+					"description": "We arrange it and confirm each step."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
 	}
 }

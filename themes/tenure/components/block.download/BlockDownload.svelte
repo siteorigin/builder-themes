@@ -6,7 +6,7 @@
 	 * hover; a row with none is a plain ruled row of words, its format and size under its title rather than in the
 	 * download column at the end edge, so nothing in it asks to be clicked. A narrow column puts the format and size
 	 * under the title too. A block:
-	 * it takes the ground it is placed on, and paints one of its own only in the sand or deep tone.
+	 * it takes the ground it is placed on, and paints one of its own only in the linen or deep tone.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -38,11 +38,11 @@
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				<li class={['download__item', !item.file?.href && 'download__item--plain']}>
-					<SoLink link={item.file} card="div" class="download__row">
+					<SoLink link={item.file} card="div" class={['download__row', so_o?.fileRow]}>
 						{#if has(item.title)}<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>{/if}
 						{#if has(item.format)}<p data-so-text={so_text?.('files.format', item.id)} class={['download__tile', so_o?.tile]}>{item.format}</p>{/if}
 						{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
-						{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{@render prose(item.description)}</p>{/if}
+						{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class={['download__description', so_o?.description]}>{@render prose(item.description)}</p>{/if}
 					</SoLink>
 				</li>
 			{/each}
@@ -64,13 +64,13 @@
 		gap: var(--so-space-md);
 		min-width: 0;
 	}
-	/* Sand and deep are grounds of their own, so they keep their contents off their edges. */
+	/* Linen and deep are grounds of their own, so they keep their contents off their edges. */
 	/* Paper paints the page's own ground under the block, so its links keep the page's colours inside a darker section. */
 	:where(.download--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* In a sand section the list lies on the sand itself, flush with the section's edges: no paper panel on it. */
+	/* In a linen section the list lies on the linen itself, flush with the section's edges: no paper panel on it. */
 	:global(:where(.so-section[class*='--tone-muted'])) :where(.download--tone-default) {
 		background-color: transparent;
 	}

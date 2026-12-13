@@ -21,6 +21,7 @@ const SURFACES = `:where(
 ) {
   --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial;
   --so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;
+  --so-surface-action: initial; --so-surface-action-text: initial; --so-surface-action-hover: initial;
 }
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
 :where(${ends('--tone-inverse')}) {
@@ -28,6 +29,9 @@ const SURFACES = `:where(
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
   --so-table-pin-fill: var(--so-color-inverse);
+  --so-surface-action: var(--so-color-button-inverse);
+  --so-surface-action-text: var(--so-color-on-button-inverse);
+  --so-surface-action-hover: var(--so-color-button-inverse-hover);
   --so-surface-ink-secondary: currentColor;
   --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 }
@@ -45,9 +49,10 @@ const SURFACES = `:where(
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
  * own styles (which could give it another ground). A Call to action's brand or dark tone colours an inset panel, not
  * its band, so it is never taken for a neighbour on the same ground; on the soft tone it has no panel, and joins a soft
- * neighbour like any section.
+ * neighbour like any section. A plaque on a photograph shows the picture, not its tone's ground, so it is nobody's
+ * neighbour either.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta:not(.cta--tone-muted))`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta:not(.cta--tone-muted), .hero--photo, .intro--pictured, [class*='--layout-plaque'])`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -56,7 +61,7 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta:not(.cta--to
  * choice is the one a reader of the inspector sees, so it is the one that holds.
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
-const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
+const SAME_TONE = ['default', 'muted', 'inverse', 'brand', 'sheet']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
@@ -82,8 +87,10 @@ const ALL_PANELS = (root = '') => {
 export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
-   reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+   reduced-motion rule an id's weight, so it still wins over them. A duration alone would set every property of every
+   element moving, its type size among them, and a page could be drawn for a moment at a size it was leaving: so only
+   an element that names what it moves has anything to move. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-property: none; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -141,6 +148,8 @@ p { text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
+/* A linked heading's underline stays fine at any size: the face's own thickness grows into a bar at display sizes. */
+:where(h1, h2, h3, h4) > a:where(:not([class])) { text-decoration-thickness: max(1px, 0.035em); text-underline-offset: 0.14em; }
 /* A phone number or email address keeps its own order inside right-to-left text: what the link says decides which
    way it runs, so "+1 555 0134" reads left to right while an Arabic "Call us" still reads right to left. */
 a:is([href^='tel:' i], [href^='mailto:' i]) { unicode-bidi: plaintext; }
@@ -163,7 +172,7 @@ ${SURFACES}
 
 .so-rich > * + * { margin-top: 1em; }
 /* Inline links take the surrounding text colour, so they stay readable on every section tone; the underline is mixed at
-   80% of it, so the cue alone keeps 3:1 against paper and sand in every variation, muted text included. */
+   80% of it, so the cue alone keeps 3:1 against paper and linen in every variation, muted text included. */
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 80%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
@@ -180,6 +189,9 @@ ${SURFACES}
 @media (max-width: 767.98px), (any-pointer: coarse) {
   :where(article > h2) > a:not([class]):where(:only-child) { display: inline-block; min-height: 44px; min-width: 44px; align-content: center; margin-block: clamp(calc(-1 * var(--so-space-xs)), calc((1lh - 44px) / 2), 0px); }
 }
+
+/* An article's topics above its title are links on their own, each a full target. */
+:where(article > div, nav) > .so-rich > p > a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
 .so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -298,8 +310,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Pressing answers with its colour, a little quicker than the hover; nothing moves (Tenure's only motion is colour). */
 :is(a, button).so-btn:active { transition-duration: 80ms; }
 .so-btn--primary {
-  --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
+  --so-btn-bg: var(--so-surface-action, var(--so-surface-ink, var(--so-color-brand))); --so-btn-fg: var(--so-surface-action-text, var(--so-surface-ink-text, var(--so-color-on-brand)));
+  --so-btn-bg-hover: var(--so-surface-action-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); box-shadow: var(--so-shadow-sm);
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
@@ -467,21 +479,31 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* On a phone an archive's title keeps close to what it names, rather than standing in a band of its own. */
+@media (max-width: 767.98px) { .so-archive.so-archive:has(+ section) { padding-block: var(--so-space-lg) var(--so-space-md); } }
+/* An archive whose first section stands on the deep ground begins on it: the title joins the section below rather than
+   keeping a pale band to itself. */
+.so-archive:has(+ section[class*='--tone-inverse']) { padding-block: var(--so-space-xl) 0; background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+.so-archive:has(+ section[class*='--tone-inverse']) .so-archive__heading { color: inherit; font-size: calc(var(--so-text-display-size) * 1.28); line-height: 1; }
+.so-archive + section[class*='--tone-inverse']:not(${EXPLICIT_SPACING}) { padding-block-start: var(--so-space-md); }
+/* Where the first section says the thing itself, very large, the title above it is only the name of the page. */
+.so-archive.so-archive:has(+ section[class*='--quiet-title']) { padding-block: var(--so-space-lg) var(--so-space-xl); }
+.so-archive:has(+ section[class*='--quiet-title']) .so-archive__heading { font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); }
 /* An archive's title (the Builder's own header, which keeps its own padding below) and the list under it are one block:
    the list adds no room of its own above. */
-.so-archive + section.so-section:not(${EXPLICIT_SPACING}) { padding-block-start: 0; }
+.so-archive + section.so-section:not(${EXPLICIT_SPACING}):not(${['muted', 'inverse', 'brand', 'sheet'].map((tone) => ends(`--tone-${tone}`)).join(', ')}) { padding-block-start: 0; }
 `;
 
 /**
  * Tenure's own primitives, after the shared ones: flat buttons (no resting shadow, 2px corners, a little taller for an
- * older audience), square filter chips, proportional figures in the serif (Newsreader's default figures are tabular,
+ * older audience), square filter chips, proportional figures in the serif (some display faces' default figures are tabular,
  * which leaves a hole beside each "1" in a date or a phone number; components that stack numbers ask for tabular ones
  * back), quotations in rich text set in the serif's italic (italic is a person speaking), and a warm selection tint.
  */
 const TENURE_CSS = `
 body { font-variant-numeric: proportional-nums; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 14%, var(--so-color-background)); color: var(--so-color-text); }
-.so-btn:where(:not(.so-btn--text)) { min-height: 48px; }
+.so-btn:where(:not(.so-btn--text)) { min-height: 50px; }
 /* A standalone arrow link is a whole action on a phone: its touch target reaches 44px without changing how it reads. */
 @media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; padding-block: max(0.2em, calc((2.75rem - 1lh) / 2)); } }
 .so-btn--primary { box-shadow: none; }

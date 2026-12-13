@@ -10,13 +10,13 @@
 
 	let {
 		label = 'Regulatory information',
-		statement = '[Firm legal name] is authorised and regulated by [regulator].',
+		statement = 'Your firm’s legal name, who authorises and regulates it, and for what.',
 		details = [
-			{ id: 'item-1', label: 'Register', value: '[Name of the public register]' },
-			{ id: 'item-2', label: 'Registration number', value: '[number]' }
+			{ id: 'item-1', label: 'Register', value: 'Your regulator’s public register' },
+			{ id: 'item-2', label: 'Registration number', value: 'Your registration number' }
 		],
 		links = [],
-		placeholderNote = 'Replace every bracketed detail with your own before you publish.',
+		placeholderNote = 'Before you publish, replace this with your firm’s legal name, its regulator, the register and your number.',
 		variant_tone = 'default',
 		so_text,
 		so_editing = false,
@@ -29,7 +29,7 @@
 
 	const rows = $derived((Array.isArray(details) ? details : []).filter((row) => has(row?.label) || has(row?.value)));
 	const verify = $derived((Array.isArray(links) ? links : []).filter((item) => has(item?.label)));
-	const bracketed = $derived([statement, ...rows.map((r) => r.value)].some((v) => typeof v === 'string' && /\[[^\]]+\]/.test(v)));
+	const bracketed = $derived([statement, ...rows.map((r) => r.value)].some((v) => typeof v === 'string' && /\[[^\]]+\]|demonstration firm|^Your /.test(v)));
 </script>
 
 <div
@@ -43,7 +43,7 @@
 	{#if rows.length}
 		<dl class={['registration__details', so_o?.details]}>
 			{#each rows as row (row.id)}
-				<div class="registration__row">
+				<div class={['registration__row', so_o?.detailRow]}>
 					<dt data-so-text={so_text?.('details.label', row.id)} class="registration__term">{row.label}</dt>
 					<dd data-so-text={so_text?.('details.value', row.id)} class={['registration__value', so_o?.value]}>{row.value}</dd>
 				</div>
@@ -51,7 +51,7 @@
 		</dl>
 	{/if}
 	{#if verify.length}
-		<ul class="registration__links">
+		<ul class={['registration__links', so_o?.links]}>
 			{#each verify as item (item.id)}
 				<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="text" class={['registration__link', so_o?.link]}>{item.label}</SoLink></li>
 			{/each}

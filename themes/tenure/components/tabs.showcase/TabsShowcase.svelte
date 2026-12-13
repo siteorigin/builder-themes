@@ -2,7 +2,7 @@
 	/**
 	 * A ruled index of tabs: the labels sit on one hairline like the tabs of a ledger's dividers, the chosen one carried
 	 * by a short bar in the brand colour, and under them the open panel: a serif heading, text and a link beside a
-	 * picture mounted in a sand mat, its corners square. Marks before the labels are off unless asked for.
+	 * picture mounted in a linen mat, its corners square. Marks before the labels are off unless asked for.
 	 *
 	 * The tabs follow the WAI-ARIA tabs pattern: the first is open until the visitor chooses another, the arrow keys,
 	 * Home and End move between them, and a closed panel takes so-state-off rather than leaving the page, so it still
@@ -62,7 +62,7 @@
 					<SoLink
 						appearance="plain"
 						so_control
-						class="tabs__tab"
+						class={['tabs__tab', so_o?.tab]}
 						role="tab"
 						id={tabId(tab)}
 						aria-selected={open === tab.id}
@@ -86,9 +86,9 @@
 						tabindex="0"
 						data-tab-label={label(tab, i)}
 					>
-						<div class="tabs__content">
-							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+						<div class={['tabs__content', so_o?.tabCopy]}>
+							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class={['tabs__title', so_o?.tabTitle]}>{tab.heading}</svelte:element>{/if}
+							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.tabText]} />{/if}
 							{#if has(tab.actionLabel)}
 								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
 							{/if}
@@ -229,7 +229,7 @@
 		line-height: var(--so-text-body-line-height);
 	}
 
-	/* The mount: a sand mat inside a hairline, the picture square-cornered within it. */
+	/* The mount: a linen mat inside a hairline, the picture square-cornered within it. */
 	.tabs__frame {
 		min-width: 0;
 		margin: 0;

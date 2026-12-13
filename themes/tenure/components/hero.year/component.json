@@ -1,0 +1,556 @@
+{
+	"componentId": "hero.year",
+	"contractVersion": 1,
+	"name": "The year, and who pays",
+	"description": "An opening drawn as one year in twelve solid months across the screen: the months one source pays for stand on the line, and the months another takes over drop below it in the bright colour, each group named beside its blocks. The example in words, ways on and an action share the foot. Seven names or fewer draw a week instead.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"banner",
+		"intro",
+		"insurance",
+		"income",
+		"timeline",
+		"months",
+		"example",
+		"top",
+		"week"
+	],
+	"icon": "calendar-range",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "When sick pay stops",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Sam falls ill in March, and the employer pays until the end of May. From June, insurance pays part of Sam’s income each month, until work starts again in November.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"description": "The same year in words. The drawing is for the eye alone, so say here who pays and when."
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"items": {
+			"type": "list",
+			"label": "Ways in",
+			"itemLabel": "Way",
+			"description": "Two to four places to go from here, as links.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Starting a family"
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Starting a family",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Running a business",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Making a claim",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 4,
+			"titleField": "label",
+			"group": "Ways in",
+			"sampleDefault": true
+		},
+		"months": {
+			"type": "string",
+			"label": "Months",
+			"default": "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec",
+			"group": "The year",
+			"sampleDefault": true,
+			"description": "The twelve names, separated by commas. Phones show the first letter of each."
+		},
+		"firstLabel": {
+			"type": "string",
+			"label": "First months",
+			"default": "The employer pays",
+			"group": "The year",
+			"sampleDefault": true,
+			"description": "Who pays before the change, beneath those months."
+		},
+		"dropLabel": {
+			"type": "string",
+			"label": "Months that drop",
+			"default": "Insurance pays",
+			"group": "The year",
+			"sampleDefault": true,
+			"description": "Who pays in between, above those months."
+		},
+		"lastLabel": {
+			"type": "string",
+			"label": "Last months",
+			"default": "Back at work",
+			"group": "The year",
+			"sampleDefault": true,
+			"description": "What happens after, beneath those months."
+		},
+		"dropFrom": {
+			"type": "number",
+			"label": "First month that drops",
+			"default": 6,
+			"min": 0,
+			"max": 12,
+			"step": 1,
+			"description": "1 is January. 0 keeps every month on the line.",
+			"group": "The year"
+		},
+		"dropTo": {
+			"type": "number",
+			"label": "Last month that drops",
+			"default": 10,
+			"min": 0,
+			"max": 12,
+			"step": 1,
+			"description": "1 is January.",
+			"group": "The year"
+		},
+		"event": {
+			"type": "string",
+			"label": "What happened",
+			"default": "Sam falls ill",
+			"group": "The year",
+			"sampleDefault": true,
+			"description": "A few words written in the month it happened, on larger screens."
+		},
+		"eventMonth": {
+			"type": "number",
+			"label": "Month it happened",
+			"default": 3,
+			"min": 0,
+			"max": 12,
+			"step": 1,
+			"description": "1 is January. 0 leaves it out.",
+			"group": "The year"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"primaryLabel",
+		"items.label",
+		"months",
+		"firstLabel",
+		"dropLabel",
+		"lastLabel",
+		"event"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "year",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "firstLabel",
+									"tag": "p",
+									"text": {
+										"$prop": "firstLabel"
+									},
+									"when": {
+										"$prop": "firstLabel"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "dropLabel",
+									"tag": "p",
+									"text": {
+										"$prop": "dropLabel"
+									},
+									"when": {
+										"$prop": "dropLabel"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lastLabel",
+									"tag": "p",
+									"text": {
+										"$prop": "lastLabel"
+									},
+									"when": {
+										"$prop": "lastLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "foot",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "ul",
+									"when": {
+										"$prop": "items"
+									},
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "hy-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "link",
+															"id": "label",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "label"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "label"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "primaryLink"
+									},
+									"label": {
+										"$prop": "primaryLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "primaryLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"year": {
+			"nodeId": "year",
+			"label": "The year",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"variables": {
+				"barHeight": {
+					"css": "--year-height",
+					"kind": "number",
+					"label": "Month height",
+					"description": "How tall the months stand, as a share of their usual height.",
+					"min": 0.6,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.7,
+							"label": "Low"
+						},
+						{
+							"value": 1,
+							"label": "Usual"
+						},
+						{
+							"value": 1.3,
+							"label": "Tall"
+						}
+					]
+				},
+				"dropDepth": {
+					"css": "--year-drop",
+					"kind": "number",
+					"label": "Drop",
+					"description": "How far the months in between fall below the others, as a share of the usual drop.",
+					"min": 0.8,
+					"max": 1.6,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.8,
+							"label": "Shallow"
+						},
+						{
+							"value": 1,
+							"label": "Usual"
+						},
+						{
+							"value": 1.5,
+							"label": "Deep"
+						}
+					]
+				}
+			}
+		},
+		"firstLabel": {
+			"nodeId": "firstLabel",
+			"label": "First months",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"dropLabel": {
+			"nodeId": "dropLabel",
+			"label": "Months that drop",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lastLabel": {
+			"nodeId": "lastLabel",
+			"label": "Last months",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Text and ways in",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "The example in words",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Ways in",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Way",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Way’s link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Linen"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "A block to each month"
+				},
+				"line": {
+					"label": "One line of pay, and a span across the gap"
+				}
+			}
+		}
+	}
+}

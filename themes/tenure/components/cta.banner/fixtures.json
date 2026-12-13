@@ -97,5 +97,258 @@
 				}
 			}
 		}
+	},
+	"portrait": {
+		"props": {
+			"eyebrow": "Who you would speak to",
+			"heading": "Talk to Samuel about your business",
+			"lead": "Samuel works with owners approaching a sale or planning when to stop.",
+			"portrait": {
+				"assetId": "@media:p-samuel-lane",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"compact": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Not sure who to speak to?",
+			"lead": "Tell us a little about what is on your mind and we will introduce you to the person best placed to help.",
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"contacts": [
+				{
+					"label": "Your time",
+					"value": "One hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "What it costs",
+					"value": "No charge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "compact"
+		}
+	},
+	"portrait-ledger": {
+		"props": {
+			"eyebrow": "Who you would speak to",
+			"heading": "Talk to Samuel about your business",
+			"lead": "Samuel works with owners approaching a sale or planning when to stop.",
+			"portrait": {
+				"assetId": "@media:p-samuel-lane",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"letter": {
+		"props": {
+			"eyebrow": "An introduction",
+			"heading": "Start with a conversation",
+			"lead": "Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will reply. The first meeting carries no charge.",
+			"signName": "Fiona Calder",
+			"signRole": "Founding principal",
+			"portrait": {
+				"assetId": "@media:p-fiona-calder",
+				"alt": ""
+			},
+			"primaryLabel": "Request an introduction",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "letter"
+		}
+	},
+	"letter-plain": {
+		"props": {
+			"eyebrow": "An introduction",
+			"heading": "Start with a conversation",
+			"lead": "Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will reply. The first meeting carries no charge.",
+			"signName": "",
+			"signRole": "",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Request an introduction",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "letter"
+		}
+	},
+	"letter-narrow-margin": {
+		"props": {
+			"eyebrow": "An introduction",
+			"heading": "Start with a conversation",
+			"lead": "Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will reply. The first meeting carries no charge.",
+			"signName": "Fiona Calder",
+			"signRole": "Founding principal",
+			"portrait": {
+				"assetId": "@media:p-fiona-calder",
+				"alt": ""
+			},
+			"primaryLabel": "Request an introduction",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "letter"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:letterPictureShare": 2
+				}
+			}
+		}
+	},
+	"letter-wide-margin": {
+		"props": {
+			"eyebrow": "An introduction",
+			"heading": "Start with a conversation",
+			"lead": "Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will reply. The first meeting carries no charge.",
+			"signName": "Fiona Calder",
+			"signRole": "Founding principal",
+			"portrait": {
+				"assetId": "@media:p-fiona-calder",
+				"alt": ""
+			},
+			"primaryLabel": "Request an introduction",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "letter"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:letterPictureShare": 5
+				}
+			}
+		}
+	},
+	"compact-wide-ledger": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Not sure who to speak to?",
+			"lead": "Tell us a little about what is on your mind and we will introduce you to the person best placed to help.",
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"contacts": [
+				{
+					"label": "Your time",
+					"value": "One hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "What it costs",
+					"value": "No charge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "compact"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"compact-wide-copy": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Not sure who to speak to?",
+			"lead": "Tell us a little about what is on your mind and we will introduce you to the person best placed to help.",
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"contacts": [
+				{
+					"label": "Your time",
+					"value": "One hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"label": "What it costs",
+					"value": "No charge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "compact"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:copyShare": 9
+				}
+			}
+		}
 	}
 }

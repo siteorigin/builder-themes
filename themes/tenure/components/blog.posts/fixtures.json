@@ -6,14 +6,19 @@
 			"lead": "",
 			"count": 6
 		},
-		"variants": { "layout": "text" }
+		"variants": {
+			"layout": "text"
+		}
 	},
 	"grid": {
 		"props": {
 			"count": 6,
 			"showReadMore": true
 		},
-		"variants": { "layout": "grid", "tone": "muted" }
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
 	},
 	"long-copy": {
 		"props": {
@@ -42,7 +47,9 @@
 			"imageShape": "3/4",
 			"showReadMore": true
 		},
-		"variants": { "layout": "grid" }
+		"variants": {
+			"layout": "grid"
+		}
 	},
 	"filtered": {
 		"props": {

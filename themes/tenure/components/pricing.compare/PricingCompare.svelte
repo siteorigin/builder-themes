@@ -2,7 +2,7 @@
 	/**
 	 * A ruled comparison of the levels of service: a real table, its plan headings (serif name, fee in tabular figures,
 	 * period) over an ink rule, a hairline under each feature, each cell a check, a dash or a short note. The
-	 * recommended plan's column stands on the other ground (sand on paper, paper on sand) with its label over its name,
+	 * recommended plan's column stands on the other ground (linen on paper, paper on linen) with its label over its name,
 	 * and its action is the primary button. On a phone the levels are ruled entries instead, one after another: each
 	 * one's name and fee, what it includes (a check and the feature, with its note) and, in a line, what it does not, so
 	 * no level is hidden past the edge of the screen. Only one of the two is shown at a time, so a screen reader meets the
@@ -20,9 +20,9 @@
 		heading = 'What each level of service includes',
 		headingLevel = 'h2',
 		lead = 'Every client has a written plan and a named planner. The levels differ in how often we meet and who else we work with.',
-		planOne = { name: 'Plan only', price: '[amount]', period: 'once', actionLabel: '', actionLink: null },
-		planTwo = { name: 'Ongoing advice', price: '[amount]', period: 'a year', actionLabel: '', actionLink: null },
-		planThree = { name: 'Private office', price: 'From [amount]', period: 'a year', actionLabel: '', actionLink: null },
+		planOne = { name: 'Plan only', price: '£1,800', period: 'once', actionLabel: '', actionLink: null },
+		planTwo = { name: 'Ongoing advice', price: '£1,200', period: 'a year', actionLabel: '', actionLink: null },
+		planThree = { name: 'Private office', price: 'From £4,800', period: 'a year', actionLabel: '', actionLink: null },
 		planFour = { name: '', price: '', period: '', actionLabel: '', actionLink: null },
 		highlightLabel = 'Recommended',
 		features,
@@ -138,7 +138,7 @@
 			{#each plans as plan (plan.key)}
 				{@const included = includedIn(plan)}
 				{@const excluded = excludedFrom(plan)}
-				<li class={['compare__level', lifted(plan)]}>
+				<li class={['compare__level', lifted(plan), so_o?.mobilePlan]}>
 					{#if plan.key === variant_highlight && has(highlightLabel)}<p class="compare__flag">{highlightLabel}</p>{/if}
 					{#if has(plan.name)}<svelte:element this={itemHeading} class="compare__plan-name">{plan.name}</svelte:element>{/if}
 					{#if has(plan.price) || has(plan.period)}
@@ -173,7 +173,7 @@
 						</div>
 					{/if}
 					{#if has(plan.actionLabel)}
-						<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class="compare__level-action">{plan.actionLabel}</SoLink>
+						<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class={['compare__level-action', so_o?.mobileAction]}>{plan.actionLabel}</SoLink>
 					{/if}
 				</li>
 			{/each}
@@ -306,6 +306,14 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+	}
+	/* On a tablet three or four levels share the row: their names are set to the column, never broken in a word. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.compare__plan-name {
+			font-size: var(--so-text-body-size);
+			line-height: 1.25;
+			overflow-wrap: normal;
+		}
 	}
 	/* A level's fee in the serif, tabular, as the schedule and every other figure in the theme. */
 	.compare__price {

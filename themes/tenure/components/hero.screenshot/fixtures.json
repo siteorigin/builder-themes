@@ -42,7 +42,7 @@
 			}
 		}
 	},
-	"plain-sand": {
+	"plain-linen": {
 		"props": {
 			"image": {
 				"assetId": "@media:private-office",

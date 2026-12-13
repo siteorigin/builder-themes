@@ -4,7 +4,7 @@
 	 * above, a square white box with the submit button set into its end, 2px corners; the box is a light surface of
 	 * its own, so on the deep ground its button keeps the light ground's colours), a status line in small Inter,
 	 * and the pages found as a ruled list under an ink rule, each a serif title over a passage with the searched words
-	 * marked on a faint claret wash.
+	 * marked on a faint wash of the brand colour.
 	 *
 	 * It searches through the runtime: the site's pages that are not hidden from site search, indexed each time the site
 	 * is generated, or the search service the site's settings name. It runs a search a link sends in the address (?q=),
@@ -227,13 +227,13 @@
 		{#if status === 'done' && found && shown}
 			<ol class="site-search__results" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
 				{#each found.results as result (result.route)}
-					<li class="site-search__result">
+					<li class={['site-search__result', so_o?.result]}>
 						<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
 						<a class="site-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 							<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
 						</a>
 						{#if result.excerpt.length}
-							<p class="site-search__excerpt" lang={result.lang} dir={result.dir}>
+							<p class={['site-search__excerpt', so_o?.excerpt]} lang={result.lang} dir={result.dir}>
 								{#each result.excerpt as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
 							</p>
 						{/if}

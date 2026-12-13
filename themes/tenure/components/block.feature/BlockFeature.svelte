@@ -2,7 +2,7 @@
 	/**
 	 * Feature: a hairline above, then a picture (or a small icon in the link colour when there is none), a serif title,
 	 * a quiet word or two of badge above it, a short description and an optional arrow link. On paper it is set apart
-	 * by the rule alone; sand and deep give it a ground of its own. A block: it goes inside a column, a grid cell or a
+	 * by the rule alone; linen and deep give it a ground of its own. A block: it goes inside a column, a grid cell or a
 	 * component's slot.
 	 */
 	import { has } from '../runtime/util.js';

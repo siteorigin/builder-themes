@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Figures strip",
-	"description": "Three or four serif figures on sand, each on its own hairline: a value with its unit beside it, a caption that finishes the sentence, and, when the figure links, a line naming the page that explains it, so the strip under the plaque doubles as the page's contents. The figures are the firm's own to supply: the sample ones describe how a firm works, not results, and should be replaced. With no figures and no words the strip takes no room.",
+	"description": "Three or four serif figures on linen, each on its own hairline: a value with its unit beside it, a caption that finishes the sentence, and, when the figure links, a line naming the page that explains it, so the strip under the plaque doubles as the page's contents. The figures are the firm's own to supply: the sample ones describe how a firm works, not results, and should be replaced. With no figures and no words the strip takes no room.",
 	"category": "social-proof",
 	"tags": [
 		"facts",
@@ -388,7 +388,7 @@
 					"css": "--stats-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the figures in the split layout, from desktop up; the figures take the rest.",
+					"description": "How many of twelve columns the heading takes beside the figures in the Heading beside figures layout, from desktop up; the figures take the rest.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -451,7 +451,8 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"columnGap"
+				"columnGap",
+				"rowGap"
 			]
 		},
 		"figure": {
@@ -479,6 +480,13 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"styleControls": [
+				"maxWidth"
+			]
 		},
 		"note": {
 			"nodeId": "note",
@@ -511,7 +519,7 @@
 			"default": "muted",
 			"options": {
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"default": {
 					"label": "Paper"

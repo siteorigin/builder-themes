@@ -261,6 +261,20 @@
 				"maxWidth"
 			]
 		},
+		"days": {
+			"nodeId": "days",
+			"label": "Days",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"dayGroup": {
+			"nodeId": "dayGroup",
+			"label": "Day",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"day": {
 			"nodeId": "day",
 			"label": "Day headings",
@@ -273,7 +287,8 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"time": {
@@ -290,6 +305,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Item details",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"action": {
@@ -322,7 +344,7 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

@@ -1,8 +1,9 @@
 /**
- * Tenure's style variations: other values for its colour tokens, the same design in another look, chosen in Site
- * styles. Each is one warm or neutral family with a single deep brand hue, keeps Newsreader and Inter, and every pair
- * in contrast.ts still reads in each of them. All are light-canvas looks: the plaque and the footer already carry the
- * deep ground, so there is no dark mode at launch. None is navy.
+ * Tenure's style variations: the same practice in four other buildings, chosen in Site styles, each the look one of the
+ * kits ships in. A variation is more than a hue: it sets the grounds, the display face with its weight, scale and
+ * tracking, how deep a plaque's words are set and whether a line is engraved inside it, the air between sections, and
+ * the colour and corners of the buttons. The theme's own values (tokens.ts) are a look of their own, oxblood on ivory,
+ * that none of these repeats. Every pair in contrast.ts reads in each. None is navy.
  *
  * Applying a variation sets its tokens over the site's current values, so one chosen after another would keep what
  * the first set and the second leaves out. Each variation is therefore completed below with Tenure's own value for
@@ -10,91 +11,136 @@
  */
 import type { StyleVariation } from '@catalogue/content';
 import { styleVariation } from '@catalogue/content-dsl';
+import { EB_GARAMOND, NEWSREADER, SOURCE_SERIF } from '../fonts';
 import { TENURE_TOKENS } from '../tokens';
+
+const face = { token: 'font.display' };
+/** The four display roles in one look's cut: its weight and tracking, and its own sizes where it speaks larger or smaller. */
+const display = (weight: number, tracking: string, size: { display: string; h1: string; h2: string; h3: string }, leading: [string, string, string] = ['1.02', '1.04', '1.08']) => ({
+  'text.display': { family: face, size: size.display, lineHeight: leading[0], weight, tracking },
+  'text.h1': { family: face, size: size.h1, lineHeight: leading[1], weight, tracking },
+  'text.h2': { family: face, size: size.h2, lineHeight: leading[2], weight, tracking },
+  'text.h3': { family: face, size: size.h3, lineHeight: '1.2', weight, tracking: '-0.004em' }
+});
+/** The theme's own sizes, for the looks in its own face. */
+const GARAMOND = {
+  display: 'clamp(2.375rem, 1.6rem + 3.5vw, 4.5rem)',
+  h1: 'clamp(2.375rem, 1.65rem + 3.1vw, 4.25rem)',
+  h2: 'clamp(2.125rem, 1.6rem + 2.15vw, 3.5rem)',
+  h3: 'clamp(1.5rem, 1.38rem + 0.5vw, 1.8125rem)'
+};
+/** Newsreader and Source Serif stand taller on the body than Garamond, so they are set smaller. */
+const TALL = {
+  display: 'clamp(2.125rem, 1.45rem + 2.85vw, 4rem)',
+  h1: 'clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem)',
+  h2: 'clamp(1.875rem, 1.45rem + 1.75vw, 3rem)',
+  h3: 'clamp(1.3125rem, 1.2rem + 0.45vw, 1.5625rem)'
+};
 
 const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'claret',
     name: 'Claret',
-    description: 'Light and warm: off-white paper and warm cream-sand sections, brown-black ink and a deep claret (oxblood red) for buttons, links, the photo hero panel and a dark footer, with Newsreader serif headings over Inter; the theme as designed.',
-    tags: ['warm', 'claret', 'oxblood', 'default'],
+    description: 'Saturated and warm: a rich garnet plaque, closing panel and footer on cream paper, with rose-tinted sections between; firm EB Garamond headings over Source Sans, and cream buttons on the garnet. Confident and welcoming.',
+    tags: ['warm', 'claret', 'garnet', 'saturated'],
     tokens: {
-      'color.background': '#fafaf9',
-      'color.surface': '#ffffff',
-      'color.surface-alt': '#f3eee8',
-      'color.text': '#2b2322',
-      'color.muted': '#6d5b5a',
-      'color.brand': '#5f2426',
-      'color.brand-strong': '#4a1b1d',
-      'color.on-brand': '#faf8f5',
-      'color.accent': '#dcc9c3',
-      'color.inverse': '#4a1b1d',
-      'color.on-inverse': '#faf8f5',
-      'color.border': '#ddd5ce',
-      'color.focus': '#2b2322'
+      'color.background': '#fdf6ec',
+      'color.surface': '#fffcf7',
+      'color.surface-alt': '#f6e4da',
+      'color.text': '#2d1519',
+      'color.muted': '#70504f',
+      'color.brand': '#7a182e',
+      'color.brand-strong': '#5c0f20',
+      'color.on-brand': '#fff6ea',
+      'color.accent': '#f6c9b0',
+      'color.inverse': '#7a182e',
+      'color.on-inverse': '#fff6ea',
+      'color.border': '#e7cfc3',
+      'color.focus': '#2d1519',
+      'color.error-on-inverse': '#ffd0c6',
+      ...display(550, '-0.02em', GARAMOND),
+      'space.plaque': 'clamp(1.375rem, 1rem + 1.6vw, 2.25rem)',
+      'space.section': 'clamp(3.5rem, 2.6rem + 4vw, 6.25rem)'
     }
   }),
   styleVariation({
     id: 'spruce',
     name: 'Spruce',
-    description: 'Light and calm: soft grey-green paper and sage sections with a deep spruce green, nearly black, for buttons, links, the hero panel and a dark green footer; the same Newsreader serif headings over Inter.',
-    tags: ['green', 'spruce', 'calm', 'natural'],
+    description: 'Cool and airy: pale grey-green paper and sage sections with a deep spruce green for the header, buttons and footer; light Newsreader headings over Source Sans, wide margins inside every panel and unhurried space between sections.',
+    tags: ['green', 'spruce', 'calm', 'airy'],
     tokens: {
-      'color.background': '#f8f9f7',
-      'color.surface': '#ffffff',
-      'color.surface-alt': '#ebeee9',
-      'color.text': '#1e2a26',
-      'color.muted': '#56635d',
-      'color.brand': '#1f3a32',
-      'color.brand-strong': '#152a24',
-      'color.on-brand': '#f6f8f5',
-      'color.accent': '#c7d3c9',
-      'color.inverse': '#1a2f29',
-      'color.on-inverse': '#f6f8f5',
-      'color.border': '#d3d9d3',
-      'color.focus': '#1e2a26'
+      'color.background': '#f3f6ee',
+      'color.surface': '#fcfdf9',
+      'color.surface-alt': '#dfe8d6',
+      'color.text': '#14271f',
+      'color.muted': '#4c6055',
+      'color.brand': '#1d4a3d',
+      'color.brand-strong': '#123128',
+      'color.on-brand': '#eff5e6',
+      'color.accent': '#c5d9ac',
+      'color.inverse': '#173a31',
+      'color.on-inverse': '#eef4e4',
+      'color.border': '#c6d2bf',
+      'color.focus': '#14271f',
+      'font.display': NEWSREADER.stack!,
+      ...display(400, '-0.022em', TALL, ['1.08', '1.1', '1.12']),
+      'space.plaque': 'clamp(1.5rem, 0.8rem + 3.1vw, 3.25rem)',
+      'space.section': 'clamp(4rem, 2.7rem + 5.9vw, 8rem)'
     }
   }),
   styleVariation({
     id: 'graphite',
     name: 'Graphite',
-    description: 'Light and monochrome: white paper and warm stone-grey sections with a charcoal for buttons, links, the hero panel and a dark charcoal footer, and a brass gold for small marks; the same Newsreader serif headings over Inter, formal and quiet.',
-    tags: ['neutral', 'charcoal', 'formal', 'brass'],
+    description: 'Dark: a graphite page with deeper plaques and footer, pearl text, fine pale rules and a brass for buttons, links and the line engraved inside each plaque; solid Source Serif headings over Source Sans. Private and composed.',
+    tags: ['dark', 'graphite', 'brass', 'formal'],
     tokens: {
-      'color.background': '#ffffff',
-      'color.surface': '#ffffff',
-      'color.surface-alt': '#f1f0ed',
-      'color.text': '#262321',
-      'color.muted': '#5f5a55',
-      'color.brand': '#2e2b29',
-      'color.brand-strong': '#191716',
-      'color.on-brand': '#ffffff',
-      'color.accent': '#c4a66a',
-      'color.inverse': '#2e2b29',
-      'color.on-inverse': '#ffffff',
-      'color.border': '#dad7d2',
-      'color.focus': '#262321'
+      'color.background': '#232325',
+      'color.surface': '#2d2d30',
+      'color.surface-alt': '#303034',
+      'color.text': '#f2ede2',
+      'color.muted': '#b9b2a5',
+      'color.brand': '#f2d396',
+      'color.brand-strong': '#f9e4b8',
+      'color.on-brand': '#222224',
+      'color.accent': '#f2d396',
+      'color.inverse': '#171719',
+      'color.on-inverse': '#f4efe4',
+      'color.border': '#504f55',
+      'color.focus': '#f2d396',
+      'color.error': '#ffb4a6',
+      'color.error-on-inverse': '#ffb4a6',
+      'font.display': SOURCE_SERIF.stack!,
+      ...display(500, '-0.026em', TALL, ['1.06', '1.08', '1.12']),
+      'space.plaque': 'clamp(1.375rem, 1rem + 1.6vw, 2.25rem)',
+      // The brass fills the buttons on the plaque and the footer too, where the other looks use the light text colour.
+      'color.button-inverse': '#f2d396',
+      'color.on-button-inverse': '#222224',
+      'color.button-inverse-hover': '#f9e4b8',
+      'border.plaque': '1px solid color-mix(in srgb, var(--so-color-accent) 60%, transparent)'
     }
   }),
   styleVariation({
     id: 'oxford-ink',
     name: 'Oxford ink',
-    description: 'Light and cool: pale lilac-grey paper and sections with a deep plum, almost aubergine, for buttons, links, the hero panel and a dark plum footer; the same Newsreader serif headings over Inter, traditional without navy.',
-    tags: ['plum', 'ink', 'cool', 'traditional'],
+    description: 'Light and expansive: lilac-grey paper and sections with an aubergine for plaques, headlines and the footer, and large, open EB Garamond headings at regular weight over Source Sans; outlined secondary buttons and generous panels.',
+    tags: ['plum', 'aubergine', 'lilac', 'expansive'],
     tokens: {
-      'color.background': '#fafaf8',
-      'color.surface': '#ffffff',
-      'color.surface-alt': '#efedf0',
-      'color.text': '#26212a',
-      'color.muted': '#625a68',
-      'color.brand': '#3b2a3f',
-      'color.brand-strong': '#2b1e2e',
-      'color.on-brand': '#faf8fb',
-      'color.accent': '#d2c6d6',
-      'color.inverse': '#2f2133',
-      'color.on-inverse': '#faf8fb',
-      'color.border': '#dcd6de',
-      'color.focus': '#26212a'
+      'color.background': '#f6f2f7',
+      'color.surface': '#fdfbfe',
+      'color.surface-alt': '#e6dcea',
+      'color.text': '#241a2a',
+      'color.muted': '#5f5266',
+      'color.brand': '#43204f',
+      'color.brand-strong': '#2c1636',
+      'color.on-brand': '#f8ecfb',
+      'color.accent': '#dfc0e8',
+      'color.inverse': '#2c1636',
+      'color.on-inverse': '#f7ebfa',
+      'color.border': '#d3c5d8',
+      'color.focus': '#241a2a',
+      'font.display': EB_GARAMOND.stack!,
+      ...display(400, '-0.008em', { ...GARAMOND, display: 'clamp(2.5rem, 1.6rem + 4vw, 5rem)', h2: 'clamp(2.25rem, 1.6rem + 2.5vw, 3.75rem)' }),
+      'space.plaque': 'clamp(1.5rem, 0.8rem + 2.6vw, 2.75rem)'
     }
   })
 ];

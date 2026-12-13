@@ -1,0 +1,566 @@
+{
+	"componentId": "data.months",
+	"contractVersion": 1,
+	"name": "A year, month by month",
+	"description": "The same year drawn for several policies or plans: a row of regular pay that stops and starts again, and under it what each choice would pay and in which months, as a monthly amount or a single sum. A line marks the month something happened.",
+	"category": "content",
+	"tags": [
+		"timeline",
+		"year",
+		"months",
+		"example",
+		"comparison",
+		"insurance",
+		"cover",
+		"income",
+		"payments"
+	],
+	"icon": "calendar-days",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Sam falls ill in March and goes back to work in November.",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "An example. The same year, with each kind of cover.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"months": {
+			"type": "string",
+			"label": "Months",
+			"default": "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec",
+			"description": "The names across the top, separated by commas. On a phone more than six show their first letters.",
+			"group": "Year",
+			"sampleDefault": true
+		},
+		"event": {
+			"type": "string",
+			"label": "What happened",
+			"default": "Sam falls ill",
+			"description": "A few words beside the line that marks the month.",
+			"group": "Year",
+			"sampleDefault": true
+		},
+		"eventMonth": {
+			"type": "number",
+			"label": "Month it happened",
+			"default": 3,
+			"min": 0,
+			"max": 24,
+			"step": 1,
+			"description": "Counted from the first month shown. 0 draws no line.",
+			"group": "Year"
+		},
+		"payLabel": {
+			"type": "string",
+			"label": "Regular pay: name",
+			"default": "Sam’s pay",
+			"description": "Left empty, the row is not shown.",
+			"group": "Regular pay",
+			"sampleDefault": true
+		},
+		"payText": {
+			"type": "string",
+			"label": "Regular pay: text",
+			"default": "The employer pays to the end of May.",
+			"multiline": true,
+			"group": "Regular pay",
+			"sampleDefault": true
+		},
+		"payUntil": {
+			"type": "number",
+			"label": "Last month paid",
+			"default": 5,
+			"min": 0,
+			"max": 24,
+			"step": 1,
+			"description": "The last month before regular pay stops. Set it to the last month shown when it never stops.",
+			"group": "Regular pay"
+		},
+		"payAgain": {
+			"type": "number",
+			"label": "First month paid again",
+			"default": 11,
+			"min": 0,
+			"max": 24,
+			"step": 1,
+			"description": "The month regular pay starts again. 0 when it does not.",
+			"group": "Regular pay"
+		},
+		"items": {
+			"type": "list",
+			"label": "Choices",
+			"itemLabel": "Choice",
+			"description": "What each policy or plan would pay in the same year.",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "Income protection"
+				},
+				"text": {
+					"type": "string",
+					"label": "What it pays, in words",
+					"default": "",
+					"multiline": true
+				},
+				"from": {
+					"type": "number",
+					"label": "First month paid",
+					"default": 0,
+					"min": 0,
+					"max": 24,
+					"step": 1,
+					"description": "0 when it pays nothing this year."
+				},
+				"to": {
+					"type": "number",
+					"label": "Last month paid",
+					"default": 0,
+					"min": 0,
+					"max": 24,
+					"step": 1,
+					"description": "0 when it goes on past the last month shown."
+				},
+				"single": {
+					"type": "boolean",
+					"label": "A single sum",
+					"default": false,
+					"description": "Drawn as one tall block in the first month paid."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Life cover",
+					"text": "Nothing this year. It pays the family if Sam dies while the policy runs.",
+					"from": 0,
+					"to": 0,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Income protection",
+					"text": "Part of Sam’s pay every month, after a three-month wait, until work starts again.",
+					"from": 6,
+					"to": 10,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Critical illness cover",
+					"text": "A single sum, if the illness is one the policy names and it meets the definition.",
+					"from": 5,
+					"to": 0,
+					"single": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "title",
+			"group": "Choices",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Every policy has its own terms, and pays only within them.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"months",
+		"event",
+		"payLabel",
+		"payText",
+		"note",
+		"items.title",
+		"items.text"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "pay",
+							"tag": "div",
+							"when": {
+								"$prop": "payLabel"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "payLabel",
+									"tag": "p",
+									"text": {
+										"$prop": "payLabel"
+									},
+									"when": {
+										"$prop": "payLabel"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "payText",
+									"tag": "p",
+									"text": {
+										"$prop": "payText"
+									},
+									"when": {
+										"$prop": "payText"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"when": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "words",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "title",
+															"tag": "p",
+															"when": {
+																"$item": "title"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "title"
+																	},
+																	"appearance": "plain"
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "text",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															},
+															"when": {
+																"$item": "text"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--months-label",
+					"kind": "number",
+					"label": "Label width",
+					"description": "How many of twelve columns the names take beside the months, from desktop up.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "Usual"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				},
+				"barHeight": {
+					"css": "--months-height",
+					"kind": "number",
+					"label": "Bar height",
+					"description": "How tall the blocks stand, as a share of their usual height.",
+					"min": 0.6,
+					"max": 1.6,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.7,
+							"label": "Low"
+						},
+						{
+							"value": 1,
+							"label": "Usual"
+						},
+						{
+							"value": 1.4,
+							"label": "Tall"
+						}
+					]
+				}
+			}
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"pay": {
+			"nodeId": "pay",
+			"label": "Regular pay",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"payLabel": {
+			"nodeId": "payLabel",
+			"label": "Regular pay’s name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"payText": {
+			"nodeId": "payText",
+			"label": "Regular pay’s text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Choices",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Choice",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Name and text",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Choice’s name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "What it pays",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Linen"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,114 @@
+{
+	"actions": {
+		"props": {
+			"primaryLabel": "Review my cover",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Starting a family",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Running a business",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Making a claim",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "Wenn die Entgeltfortzahlung im Krankheitsfall endet",
+			"firstLabel": "Der Arbeitgeber zahlt weiter",
+			"dropLabel": "Die Berufsunfähigkeitsversicherung zahlt",
+			"lastLabel": "Wiedereingliederung",
+			"primaryLabel": "Versicherungsschutz überprüfen",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Unternehmensnachfolgeberatung",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"early": {
+		"props": {
+			"dropFrom": 2,
+			"dropTo": 12,
+			"eventMonth": 1,
+			"lastLabel": "",
+			"items": []
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-drop": {
+		"props": {
+			"dropFrom": 0,
+			"dropTo": 0,
+			"dropLabel": "",
+			"lastLabel": "",
+			"event": ""
+		}
+	},
+	"a-week": {
+		"props": {
+			"heading": "If we let you down",
+			"lead": "Someone who was not involved reads the file and replies within five working days.",
+			"months": "Mon, Tue, Wed, Thu, Fri, Mon",
+			"firstLabel": "You tell us",
+			"dropLabel": "Someone else here looks into it",
+			"lastLabel": "We reply",
+			"dropFrom": 2,
+			"dropTo": 5,
+			"event": "",
+			"eventMonth": 0,
+			"items": []
+		}
+	},
+	"line": {
+		"props": {
+			"months": "January, February, March, April, May, June, July, August, September, October, November, December",
+			"dropLabel": "Income protection pays"
+		},
+		"variants": {
+			"layout": "line"
+		}
+	},
+	"line-long-words": {
+		"props": {
+			"months": "January, February, March, April, May, June, July, August, September, October, November, December",
+			"heading": "Wenn das Krankengeld endet",
+			"firstLabel": "Entgeltfortzahlung",
+			"dropLabel": "Berufsunfähigkeitsversicherung",
+			"lastLabel": "Wiedereingliederung",
+			"event": "Arbeitsunfähigkeit"
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	}
+}

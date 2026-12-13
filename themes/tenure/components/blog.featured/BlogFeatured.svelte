@@ -3,7 +3,7 @@
 	 * The lead insight: one entry of a collection shown large. Its picture stands beside (Image left) or above
 	 * (Standard) its words, which hang from an ink rule: the topic as an eyebrow, a serif headline, the date and author
 	 * in small tabular figures, and the excerpt. Without a picture the words take the whole width, the headline beside
-	 * the excerpt. The whole entry is one link (the headline's, stretched over it); hover turns the headline claret.
+	 * the excerpt. The whole entry is one link (the headline's, stretched over it); hover turns the headline the brand colour.
 	 *
 	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it, and nothing when there is none.

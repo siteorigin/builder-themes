@@ -10,7 +10,7 @@
 
 	let {
 		label = 'Important information',
-		text = 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns. [Replace with the wording your regulator requires.]',
+		text = 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',

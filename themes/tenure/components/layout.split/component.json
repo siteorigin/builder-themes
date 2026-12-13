@@ -134,6 +134,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},

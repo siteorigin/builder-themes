@@ -1,0 +1,325 @@
+{
+	"componentId": "features.braced",
+	"contractVersion": 1,
+	"name": "Gathered by a brace",
+	"description": "A few things that belong to a client, large, one to a line, and a great brace gathering them into the service that looks after them, with a link to it and a line under its name. Two to five groups. Connected to a Services collection, each service is a group.",
+	"category": "features",
+	"tags": [
+		"services",
+		"features",
+		"list",
+		"brace",
+		"what we do",
+		"index"
+	],
+	"icon": "braces",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What we look after",
+			"group": "Text",
+			"sampleDefault": true,
+			"description": "Set quietly above the groups."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"items": {
+			"type": "list",
+			"label": "Groups",
+			"itemLabel": "Group",
+			"description": "Two to five services, each with the things it looks after.",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Service",
+					"default": "Service"
+				},
+				"things": {
+					"type": "string",
+					"label": "What it looks after",
+					"default": "",
+					"multiline": true,
+					"description": "Two or three things, one to a line."
+				},
+				"detail": {
+					"type": "string",
+					"label": "Line under the name",
+					"default": "",
+					"description": "A few words, such as who does the work."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"things": "The company.\nThe house.\nThe flat by the sea.",
+					"title": "Wealth planning",
+					"detail": "Everything on one page.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"things": "Two pensions.\nShares nobody has looked at since 1998.",
+					"title": "Investment management",
+					"detail": "Held in your name.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"things": "A trust your father set up.\nSchool fees for three.",
+					"title": "Family and succession",
+					"detail": "Who is given what, and when.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"titleField": "title",
+			"group": "Groups",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"items.things",
+		"items.title",
+		"items.detail"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"when": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "fb-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "group",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "things",
+													"tag": "p",
+													"text": {
+														"$item": "things"
+													},
+													"when": {
+														"$item": "things"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "words",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "title",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "title"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "detail",
+															"tag": "p",
+															"text": {
+																"$item": "detail"
+															},
+															"when": {
+																"$item": "detail"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Groups",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Group",
+			"styleControls": [
+				"columnGap",
+				"paddingBlock"
+			]
+		},
+		"things": {
+			"nodeId": "things",
+			"label": "What it looks after",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Name and line",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Service",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Line under the name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Linen"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	}
+}

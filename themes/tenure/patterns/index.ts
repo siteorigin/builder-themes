@@ -13,7 +13,7 @@ const begin = { primaryLabel: 'Arrange a first conversation', primaryLink: pageL
 export const TENURE_PATTERNS: Pattern[] = [
   // Openings.
   pattern(
-    { id: 'tenure-plaque-and-figures', name: 'Plaque and figures', description: 'The plaque on a photograph, then the strip of figures on sand directly under it.', category: 'hero', tags: ['hero', 'plaque', 'figures', 'opening', 'home'] },
+    { id: 'tenure-plaque-and-figures', name: 'Plaque and figures', description: 'The plaque on a photograph, then the strip of figures on linen directly under it.', category: 'hero', tags: ['hero', 'plaque', 'figures', 'opening', 'home'] },
     (b) => [
       b.place('hero.split', { image: sampleImage('private-office'), primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: 'How we work', secondaryLink: pageLink('approach') }),
       b.place('stats.row', {}, muted)
@@ -46,18 +46,18 @@ export const TENURE_PATTERNS: Pattern[] = [
     (b) => [b.place('data.table', { levelColumn: 'Risk' }, muted)]
   ),
   pattern(
-    { id: 'tenure-registration', name: 'Registration and complaints', description: 'The firm’s registration as a ledger beside how to complain, every detail a placeholder for the owner.', category: 'content', tags: ['registration', 'regulatory', 'complaints', 'disclosures'] },
+    { id: 'tenure-registration', name: 'Registration and complaints', description: 'The firm’s registration as a ledger beside how to complain, every detail an example for the owner to replace.', category: 'content', tags: ['registration', 'regulatory', 'complaints', 'disclosures'] },
     (b) => [
       b.place('layout.split', {}, {
         slots: {
           primary: [b.place('block.registration')],
-          secondary: [b.place('block.disclosure', { label: 'How to complain', text: 'If you are unhappy with our service, tell us first and we will respond in writing. If you are still unhappy you can refer your complaint to [the independent complaints service]. [Replace with your complaints procedure.]' })]
+          secondary: [b.place('block.disclosure', { label: 'How to complain', text: 'If you are unhappy with our service, tell us first and we will respond in writing. If you are still unhappy you can refer your complaint to the independent complaints service for our profession.' })]
         }
       })
     ]
   ),
   pattern(
-    { id: 'tenure-form-and-notice', name: 'Enquiry form with its notice', description: 'An enquiry form on sand whose introduction says that sending it makes no client relationship.', category: 'conversion', tags: ['form', 'contact', 'enquiry', 'disclosure'] },
+    { id: 'tenure-form-and-notice', name: 'Enquiry form with its notice', description: 'An enquiry form on linen whose introduction says that sending it makes no client relationship.', category: 'conversion', tags: ['form', 'contact', 'enquiry', 'disclosure'] },
     (b) => [
       b.place('contact.form', { endpoint: '', accessKey: '', lead: 'A sentence or two is plenty. Sending it does not make you a client, and we cannot advise until we have agreed terms, so please leave out account numbers and other confidential details.' }, muted)
     ]
@@ -65,7 +65,7 @@ export const TENURE_PATTERNS: Pattern[] = [
 
   // Closing.
   pattern(
-    { id: 'tenure-start-a-conversation', name: 'Start with a conversation', description: 'The quiet closing ask on sand, before the deep footer.', category: 'conversion', tags: ['cta', 'contact', 'closing', 'conversation'] },
+    { id: 'tenure-start-a-conversation', name: 'Start with a conversation', description: 'The quiet closing ask on linen, before the deep footer.', category: 'conversion', tags: ['cta', 'contact', 'closing', 'conversation'] },
     (b) => [b.place('cta.banner', begin, muted)]
   )
 ];

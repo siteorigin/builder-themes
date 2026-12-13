@@ -1,8 +1,8 @@
 <script>
 	/**
 	 * Collection grid: the heading group, then the collections chosen (else the store's own list, up to the number set)
-	 * in two, three or four columns, each a picture with 2px corners (sand where it has none) over its serif name. The
-	 * whole entry is its name's link; hover turns the name claret. While the store is read, or when nothing is found or
+	 * in two, three or four columns, each a picture with 2px corners (linen where it has none) over its serif name. The
+	 * whole entry is its name's link; hover turns the name the brand colour. While the store is read, or when nothing is found or
 	 * it cannot be reached, it says so, with a button to try again.
 	 */
 	import { has } from '../runtime/util.js';

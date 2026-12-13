@@ -74,6 +74,9 @@
 				},
 				"brand": {
 					"label": "Brand"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},

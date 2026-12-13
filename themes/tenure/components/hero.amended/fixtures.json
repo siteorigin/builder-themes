@@ -1,0 +1,29 @@
+{
+	"with-action": {
+		"props": {
+			"primaryLabel": "Talk to us",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-words": {
+		"props": {
+			"struck": "Vermögensübertragungsvereinbarungen und Nachfolgeplanung",
+			"heading": "Was bekommen die Kinder, und wann?"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"plain-only": {
+		"props": {
+			"struck": "",
+			"lead": ""
+		}
+	}
+}

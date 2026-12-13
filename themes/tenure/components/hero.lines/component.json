@@ -1,0 +1,475 @@
+{
+	"componentId": "hero.lines",
+	"contractVersion": 1,
+	"name": "Plain lines",
+	"description": "An opening made of a few short sentences, one to a line and as large as the page allows, each with what does it or what it means beside it. Set them all alike for things a visitor might say, or let each be smaller than the one before, for things to do in order of how soon they matter.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"intro",
+		"list",
+		"statement",
+		"wishes",
+		"first steps",
+		"what to do",
+		"services",
+		"top"
+	],
+	"icon": "text",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Three things people ask us to write down",
+			"group": "Text",
+			"sampleDefault": true,
+			"description": "The page’s title, set quietly above the lines."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"label": "Show breadcrumb",
+			"default": true,
+			"description": "Links back up to Home above the words, from the pages this one sits under. Nothing shows on Home."
+		},
+		"items": {
+			"type": "list",
+			"label": "Lines",
+			"itemLabel": "Line",
+			"description": "Three to six short sentences, or things to do.",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Line",
+					"default": "The violin goes to Ruth."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name beside it",
+					"default": "",
+					"description": "What does it, such as a document or a service. The link is on it, or on the line when it is empty."
+				},
+				"detail": {
+					"type": "string",
+					"label": "In a sentence",
+					"default": "",
+					"multiline": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"text": "The violin goes to Ruth.",
+					"name": "A will",
+					"detail": "Who receives what, and who sees to it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"text": "Daniel waits until he is twenty-one.",
+					"name": "A trust",
+					"detail": "Something set aside until a person is ready for it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"text": "If I cannot decide, ask Anne.",
+					"name": "A lasting power of attorney",
+					"detail": "Who would speak for you if you could not.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "text",
+			"group": "Lines",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Many people need only one or two of these.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true,
+			"description": "The last word on the list: what most people need, or what can wait."
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"items.text",
+		"items.name",
+		"items.detail",
+		"note",
+		"primaryLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"when": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "hl-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "line",
+													"tag": "p",
+													"text": {
+														"$item": "text"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "name",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "name"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "name"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "detail",
+													"tag": "p",
+													"text": {
+														"$item": "detail"
+													},
+													"when": {
+														"$item": "detail"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "foot",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "primaryLink"
+									},
+									"label": {
+										"$prop": "primaryLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "primaryLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--lines-copy",
+					"kind": "number",
+					"label": "Line width",
+					"description": "How many of twelve columns the lines take beside what does them, from desktop up.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Wide details"
+						},
+						{
+							"value": 8,
+							"label": "Usual"
+						},
+						{
+							"value": 9,
+							"label": "Wide lines"
+						}
+					]
+				}
+			}
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Lines",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"fall": {
+					"css": "--lines-fall",
+					"kind": "number",
+					"label": "How much smaller the last line is",
+					"description": "In the layout where each line is smaller than the one before: how much of its size the last line gives up. The others step evenly between.",
+					"min": 0.3,
+					"max": 0.8,
+					"step": 0.05,
+					"default": 0.65,
+					"presets": [
+						{
+							"value": 0.4,
+							"label": "A little"
+						},
+						{
+							"value": 0.65,
+							"label": "Usual"
+						},
+						{
+							"value": 0.8,
+							"label": "A lot"
+						}
+					]
+				}
+			}
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Line and details",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"line": {
+			"nodeId": "line",
+			"label": "Line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name beside it",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "In a sentence",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Note and action",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Linen"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Every line alike"
+				},
+				"settling": {
+					"label": "Each line smaller than the one before"
+				}
+			}
+		}
+	}
+}

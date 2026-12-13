@@ -3,10 +3,21 @@
 	 * An inner page's opening: on paper, close under the header, the trail from Home in small type, then the eyebrow,
 	 * the page's title large in the serif and a line on what the page covers. Start-aligned on the page's edge, with
 	 * less air above than a section takes, so the title is the first thing read.
+	 *
+	 * Type-led layouts. Standard: the words on the section's own ground. Plaque: the theme's deep panel stands on the
+	 * section's foot, under the trail. Statement: the title at display size in the brand colour.
+	 *
+	 * Picture-led layouts, each the standard one until it has a picture. Photo: a panel in the section's tone stands on
+	 * the photograph's foot, at either side. Band: the words large on the section's
+	 * own solid colour, the photograph rising out of it beside them (above them on phones), never under them. Split:
+	 * the words on the page, the photograph to the page's edge beside them. Panorama: a statement over a wide picture.
+	 *
+	 * A page can also open on a short ruled list of routes: beside the words, or inside the panel.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -18,12 +29,17 @@
 		showBreadcrumbs = true,
 		actionLabel = '',
 		actionLink = null,
+		image = { src: null, alt: '' },
+		routes = [],
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
+		so_px = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_eager = false,
 		class: className = ''
 	} = $props();
 
@@ -31,7 +47,12 @@
 	// search engines. Nothing on Home, or where no page hands one down.
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
+	/** The layouts that hold a picture; without one they are the standard opening. */
+	const PICTURED = ['photo', 'photo-end', 'band', 'split', 'split-start', 'panorama'];
+	const pictured = $derived(PICTURED.includes(variant_layout) && has(image));
+	const layout = $derived(PICTURED.includes(variant_layout) && !pictured ? 'default' : variant_layout);
+	const ways = $derived((Array.isArray(routes) ? routes : []).filter((route) => has(route?.label)));
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel) || ways.length > 0);
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -39,7 +60,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#snippet copy()}
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
@@ -60,15 +81,45 @@
 						</ol>
 					</nav>
 				{/if}
+				<div class={['intro__words', layout === 'plaque' && 'intro__words--tone-inverse', so_o?.words]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if has(actionLabel)}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
+				</div>
+				{#if ways.length}
+					<ul role="list" class={['intro__routes', so_o?.routes]}>
+						{#each ways as route (route.id)}
+							<li class={['intro__route', so_o?.route]}>
+								<SoLink link={route.link} appearance="plain" class="intro__route-link"><span data-so-text={so_text?.('routes.label', route.id)}>{route.label}</span></SoLink>
+								{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class="intro__route-text">{route.text}</p>{/if}
+							</li>
+						{/each}
+					</ul>
+				{/if}
 			</div>
 		{/if}
 	</div>
+{/snippet}
+
+{#snippet picture()}
+	<figure class={['intro__figure', so_o?.figure]}>
+		<SoImage {image} eager={so_eager} sizes={layout.startsWith('split') ? '(min-width: 1024px) 50vw, 100vw' : '100vw'} frame={so_px?.media} class={['intro__media', so_o?.media]} />
+	</figure>
+{/snippet}
+
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', ways.length > 0 && 'intro--routed', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if pictured && layout.startsWith('split')}
+		<div class={['intro__row', so_o?.splitRow]}>
+			<div class={['intro__side', so_o?.splitCopy]}>{@render copy()}</div>
+			<div class={['intro__side', 'intro__side--picture', so_o?.splitPicture]}>{@render picture()}</div>
+		</div>
+	{:else}
+		{@render copy()}
+		{#if pictured}{@render picture()}{/if}
+	{/if}
 </section>
 
 <style>
@@ -89,7 +140,24 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
+	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as across the theme. */
+	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
+	   section's own colours are set again here, and everything drawn in it follows. */
+	:where(.intro--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+		--so-color-error: var(--so-color-inverse);
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
 	:where(.intro--tone-muted) {
 		--intro-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
@@ -109,7 +177,8 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	.intro__content {
+	.intro__content,
+	.intro__words {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -197,5 +266,418 @@
 		font-weight: var(--so-text-lead-weight);
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* A short opening for pages where the choice immediately below it needs the first screen. */
+	.intro:where(.intro--layout-compact) {
+		padding-block: var(--so-space-lg);
+		overflow-wrap: anywhere;
+	}
+	:where(.intro--layout-compact) .intro__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.intro--layout-compact) .intro__lead {
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	@media (min-width: 768px) {
+		:where(.intro--layout-compact) .intro__words:where(:has(.intro__heading):has(.intro__lead)) {
+			display: grid;
+			align-self: stretch;
+			align-items: center;
+			justify-items: start;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.intro--layout-compact) .intro__eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(.intro--layout-compact .intro__heading) + .intro__lead {
+			margin-block-start: 0;
+		}
+	}
+
+	/* The plaque: the deep panel on linen, its foot on the section's, the trail above it on the linen. */
+	.intro:where(.intro--layout-plaque) {
+		padding-block: var(--so-space-lg) 0;
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+		--intro-quiet: var(--so-color-muted);
+		--intro-rule: color-mix(in srgb, currentColor 40%, transparent);
+	}
+	.intro__breadcrumb:where(.intro--layout-plaque .intro__breadcrumb) {
+		margin-block: 0 var(--so-space-sm);
+	}
+	.intro__words:where(.intro--layout-plaque .intro__words) {
+		--intro-mark: var(--so-color-accent);
+		align-self: stretch;
+		margin-inline: calc(var(--so-space-sm) - var(--so-container-gutter));
+		padding: var(--so-space-plaque, var(--so-space-2xl));
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		outline: var(--so-border-plaque, 0 solid transparent);
+		outline-offset: calc(-1 * var(--so-space-xs));
+	}
+	.intro__heading:where(.intro--layout-statement .intro__heading) {
+		max-width: 20em;
+		color: var(--intro-title, var(--so-color-brand));
+		font-size: calc(var(--so-text-display-size) * 1.08);
+		line-height: var(--so-text-display-line-height);
+	}
+	:where(.intro--layout-statement.intro--tone-inverse) {
+		--intro-title: var(--so-color-on-inverse);
+	}
+	@media (min-width: 768px) {
+		.intro__words:where(.intro--layout-plaque .intro__words) {
+			margin-inline: 0;
+			padding-block: var(--so-space-2xl);
+		}
+		.intro__heading:where(.intro--layout-plaque .intro__heading) {
+			font-size: var(--so-text-display-size);
+		}
+	}
+	/* Wide screens: the plaque's title at its start, what the page covers beside it on the title's last line. */
+	@media (min-width: 1024px) {
+		.intro__words:where(.intro--layout-plaque .intro__words:has(.intro__heading):has(.intro__lead)) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: calc(2 * var(--so-grid-gutter));
+			align-items: end;
+			justify-items: start;
+		}
+		.intro__eyebrow:where(.intro--layout-plaque .intro__eyebrow) {
+			grid-column: 1 / -1;
+		}
+		.intro__lead:where(.intro--layout-plaque .intro__lead) {
+			margin-block: 0 0.5em;
+		}
+		:where(.intro--layout-plaque .intro__words) :global(.intro__action) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* Routes: a ruled list of the ways on from here, each a serif line whose whole row is the target. */
+	.intro__routes {
+		display: grid;
+		align-content: start;
+		grid-template-columns: minmax(0, 1fr);
+		align-self: stretch;
+		margin: var(--so-space-xl) 0 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid currentColor;
+	}
+	.intro__route {
+		position: relative;
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	:where(.intro__route) :global(.intro__route-link) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-md);
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-decoration: none;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+	}
+	:where(.intro__route) :global(.intro__route-link::before) {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	:where(.intro__route) :global(a.intro__route-link::after) {
+		content: '\2192';
+		content: '\2192' / '';
+		flex: none;
+		color: var(--intro-mark);
+		font-family: var(--so-font-body);
+		font-size: 0.8em;
+	}
+	:where(.intro__route:dir(rtl)) :global(a.intro__route-link::after) {
+		content: '\2190';
+		content: '\2190' / '';
+	}
+	:where(.intro__route) :global(.intro__route-link:where(:focus-visible)) {
+		outline: none;
+	}
+	.intro__route:where(:has(:global(:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-2xs);
+		border-radius: var(--so-radius-sm);
+	}
+	@media (hover: hover) {
+		:where(.intro__route:hover) :global(a.intro__route-link) {
+			text-decoration-line: underline;
+		}
+	}
+	.intro__route-text {
+		max-width: 38em;
+		margin-block-start: var(--so-space-2xs);
+		padding-inline-end: var(--so-space-xl);
+		color: var(--intro-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/* The photograph: a band above the words on phones, its place in each layout from there up. */
+	.intro__figure {
+		--intro-photo-inset: 34;
+		position: relative;
+		min-width: 0;
+		margin: 0;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+	}
+	:where(.intro__figure) :global(.intro__media) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 50%;
+	}
+	:where(.intro--layout-photo .intro__figure) :global(.intro__media) {
+		object-position: 85% 50%;
+	}
+	:where(.intro--layout-photo-end .intro__figure) :global(.intro__media) {
+		object-position: 15% 50%;
+	}
+	.intro__row {
+		--intro-split: 6;
+		container-type: inline-size;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.intro__side {
+		min-width: 0;
+	}
+	.intro__side:where(.intro__side--picture) {
+		order: -1;
+	}
+	.intro:where(.intro--pictured) {
+		padding-block: 0;
+	}
+	.intro__figure:where(.intro:not(.intro--layout-panorama) .intro__figure) {
+		order: -1;
+	}
+
+	/* A panel on a photograph: the words in the section's own tone, standing on the picture with the page's linen under it. */
+	.intro:where(.intro--layout-photo, .intro--layout-photo-end) {
+		--intro-panel: var(--so-color-background);
+		--intro-panel-ink: var(--so-color-text);
+		background-color: var(--so-color-surface-alt);
+	}
+	.intro:where(.intro--tone-muted):where(.intro--layout-photo, .intro--layout-photo-end) {
+		--intro-panel: var(--so-color-surface-alt);
+		background-color: var(--so-color-background);
+	}
+	.intro:where(.intro--tone-inverse):where(.intro--layout-photo, .intro--layout-photo-end) {
+		--intro-panel: var(--so-color-inverse);
+		--intro-panel-ink: var(--so-color-on-inverse);
+	}
+	.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content) {
+		position: relative;
+		z-index: 1;
+		margin-block-start: calc(-1 * var(--so-space-xl));
+		margin-inline: calc(var(--so-space-sm) - var(--so-container-gutter));
+		padding: var(--so-space-plaque, var(--so-space-2xl));
+		background-color: var(--intro-panel);
+		color: var(--intro-panel-ink);
+		outline: var(--so-border-plaque, 0 solid transparent);
+		outline-offset: calc(-1 * var(--so-space-xs));
+	}
+	.intro__breadcrumb:where(.intro--pictured:not(.intro--layout-split, .intro--layout-split-start, .intro--layout-panorama) .intro__breadcrumb) {
+		margin-block-end: calc(var(--so-space-lg) - 0.5rem);
+	}
+	.intro__inner:where(.intro--layout-split .intro__inner, .intro--layout-split-start .intro__inner) {
+		padding-block: var(--so-space-xl) var(--so-space-2xl);
+	}
+	.intro__inner:where(.intro--layout-panorama .intro__inner) {
+		padding-block: var(--so-space-xl);
+	}
+	/* Band: the photograph fades into the section's own colour, which carries the words, so any picture keeps them readable. */
+	.intro__inner:where(.intro--layout-band .intro__inner) {
+		position: relative;
+		z-index: 1;
+		margin-block-start: calc(-1 * var(--so-space-lg));
+		padding-block-end: var(--so-space-2xl);
+	}
+	.intro__figure:where(.intro--layout-band .intro__figure) {
+		aspect-ratio: 1 / 1;
+		mask-image: linear-gradient(to bottom, black 62%, transparent 97%);
+	}
+	.intro__heading:where(.intro--layout-band .intro__heading) {
+		color: var(--intro-title, var(--so-color-brand));
+		font-size: calc(var(--so-text-display-size) * 1.12);
+		line-height: var(--so-text-display-line-height);
+	}
+	:where(.intro--layout-band.intro--tone-inverse) {
+		--intro-title: var(--so-color-on-inverse);
+	}
+	.intro__heading:where(.intro--layout-panorama .intro__heading) {
+		max-width: 20em;
+		color: var(--intro-title, var(--so-color-brand));
+		font-size: calc(var(--so-text-display-size) * 1.08);
+		line-height: var(--so-text-display-line-height);
+	}
+	:where(.intro--layout-panorama.intro--tone-inverse) {
+		--intro-title: var(--so-color-on-inverse);
+	}
+
+	@media (min-width: 768px) {
+		.intro__figure {
+			aspect-ratio: 21 / 9;
+		}
+		.intro__inner:where(.intro--layout-panorama .intro__inner) {
+			padding-block: var(--so-space-2xl);
+		}
+		.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content) {
+			margin-block-start: calc(-1 * var(--so-space-3xl));
+			margin-inline: 0;
+		}
+		.intro__content:where(.intro--layout-photo .intro__content) {
+			margin-inline-end: 16%;
+		}
+		.intro__content:where(.intro--layout-photo-end .intro__content) {
+			margin-inline-start: 16%;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		/* Type-led pages with routes: the words, and the ways on beside them. */
+		.intro__content:where(.intro--routed.intro--layout-default .intro__content) {
+			display: grid;
+			grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+			column-gap: calc(2 * var(--so-grid-gutter));
+			align-items: end;
+		}
+		.intro__breadcrumb:where(.intro--routed.intro--layout-default .intro__breadcrumb) {
+			grid-column: 1 / -1;
+		}
+		.intro__routes:where(.intro--routed.intro--layout-default .intro__routes) {
+			margin-block-start: 0;
+		}
+		/* Under a statement or a panorama's title the routes run across the page. */
+		.intro__routes:where(.intro--layout-statement .intro__routes, .intro--layout-panorama .intro__routes, .intro--layout-plaque .intro__routes) {
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			border-block-start: 0;
+		}
+		.intro__route:where(.intro--layout-statement .intro__route, .intro--layout-panorama .intro__route, .intro--layout-plaque .intro__route) {
+			border-block: 1px solid currentColor;
+			border-block-end: 0;
+		}
+		/* Photo: the picture is the whole section, and the panel stands on its foot. */
+		.intro:where(.intro--layout-photo, .intro--layout-photo-end) {
+			position: relative;
+			align-content: end;
+			min-height: clamp(31rem, 66svh, 42rem);
+			padding-block-start: var(--so-space-3xl);
+		}
+		.intro__figure:where(.intro--layout-photo .intro__figure, .intro--layout-photo-end .intro__figure) {
+			position: absolute;
+			inset: 0;
+			aspect-ratio: auto;
+		}
+		.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content) {
+			width: calc(50% + var(--so-grid-gutter));
+			margin: 0;
+		}
+		/* At the start the panel stops short of the middle, where the picture's subject begins. */
+		.intro__content:where(.intro--layout-photo .intro__content) {
+			width: 46%;
+		}
+		.intro__content:where(.intro--layout-photo-end .intro__content) {
+			margin-inline-start: auto;
+		}
+		/* Band: the words keep to the start half, on solid colour; the photograph has faded out before it reaches them. */
+		.intro:where(.intro--layout-band) {
+			--intro-fade: right;
+			position: relative;
+			min-height: clamp(34rem, 80svh, 46rem);
+		}
+		.intro:where(.intro--layout-band:dir(rtl)) {
+			--intro-fade: left;
+		}
+		.intro__figure:where(.intro--layout-band .intro__figure) {
+			position: absolute;
+			inset-block: 0;
+			inset-inline: calc(var(--intro-photo-inset) * 1%) 0;
+			aspect-ratio: auto;
+			mask-image: linear-gradient(to var(--intro-fade), transparent 15%, black 48%);
+		}
+		.intro__inner:where(.intro--layout-band .intro__inner) {
+			margin-block-start: 0;
+			padding-block: var(--so-space-2xl);
+		}
+		.intro__content:where(.intro--layout-band .intro__content) {
+			width: 44%;
+		}
+		.intro__heading:where(.intro--layout-band .intro__heading) {
+			max-width: none;
+			font-size: calc(var(--so-text-display-size) * 1.36);
+		}
+		/* Split: the words on the page, the picture to the page's edge. */
+		/* One row holds the words and the picture: the picture runs to the page's edge, the words start where every page's
+		   do and fill their side. */
+		.intro__row {
+			grid-template-columns: calc((100% - 2 * var(--so-grid-gutter)) * var(--intro-split) / 12) minmax(0, 1fr);
+			column-gap: calc(2 * var(--so-grid-gutter));
+		}
+		.intro__row:where(.intro--layout-split-start .intro__row) {
+			grid-template-columns: minmax(0, 1fr) calc((100% - 2 * var(--so-grid-gutter)) * var(--intro-split) / 12);
+		}
+		.intro__side {
+			align-self: center;
+		}
+		.intro__side:where(.intro--layout-split-start .intro__side:not(.intro__side--picture)) {
+			order: 1;
+		}
+		.intro__side:where(.intro__side--picture) {
+			position: relative;
+			order: 0;
+			align-self: stretch;
+		}
+		.intro__figure:where(.intro__side .intro__figure) {
+			position: absolute;
+			inset: 0;
+			aspect-ratio: auto;
+		}
+		.intro__inner:where(.intro__side .intro__inner) {
+			max-width: none;
+			padding-block: var(--so-space-2xl);
+			padding-inline: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2)) 0;
+		}
+		.intro__inner:where(.intro--layout-split-start .intro__side .intro__inner) {
+			padding-inline: 0 max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
+		}
+		.intro:where(.intro--layout-split, .intro--layout-split-start) {
+			position: relative;
+			align-content: stretch;
+			min-height: clamp(30rem, 64svh, 40rem);
+		}
+		/* Panorama: the statement, then the widest cut of the picture. */
+		.intro__figure:where(.intro--layout-panorama .intro__figure) {
+			aspect-ratio: auto;
+			height: clamp(18rem, 44svh, 30rem);
+		}
 	}
 </style>

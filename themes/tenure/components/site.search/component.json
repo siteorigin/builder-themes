@@ -243,6 +243,21 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"result": {
+			"nodeId": "result",
+			"label": "Result",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"excerpt": {
+			"nodeId": "excerpt",
+			"label": "Result excerpt",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {

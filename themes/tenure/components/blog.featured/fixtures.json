@@ -6,16 +6,25 @@
 			"lead": "Written for the families we advise, and for anyone deciding whether to talk to us."
 		}
 	},
-	"standard-sand": {
+	"standard-linen": {
 		"props": {
 			"eyebrow": "Insights",
 			"heading": "Worth reading this month"
 		},
-		"variants": { "layout": "standard", "tone": "muted" }
+		"variants": {
+			"layout": "standard",
+			"tone": "muted"
+		}
 	},
 	"narrow-picture": {
 		"props": {},
-		"overrides": { "card": { "base": { "var:pictureShare": 4 } } }
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
 	},
 	"long-copy": {
 		"props": {

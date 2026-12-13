@@ -23,7 +23,7 @@
 		"text": {
 			"type": "string",
 			"label": "Wording",
-			"default": "The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns. [Replace with the wording your regulator requires.]",
+			"default": "The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.",
 			"multiline": true,
 			"sampleDefault": true,
 			"description": "The notice as your regulator or professional body requires it. Replace the bracketed sample with your own wording."
@@ -94,7 +94,7 @@
 					"label": "Under a rule"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"

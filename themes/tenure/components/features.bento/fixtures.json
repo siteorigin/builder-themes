@@ -219,7 +219,7 @@
 			]
 		}
 	},
-	"end-sand": {
+	"end-linen": {
 		"props": {
 			"featured": {
 				"title": "Free to recommend anything on the market",
@@ -238,6 +238,148 @@
 		"variants": {
 			"layout": "featured-end",
 			"tone": "muted"
+		}
+	},
+	"narrow-feature": {
+		"props": {
+			"featured": {
+				"title": "Free to recommend anything on the market",
+				"description": "We can suggest any pension, investment or policy that suits you, and we are paid by you rather than by the companies whose products we recommend.",
+				"image": {
+					"assetId": "@media:meeting-table",
+					"alt": ""
+				},
+				"linkLabel": "Why we are independent",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/independent"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "One planner, for the long run",
+					"description": "The partner you meet first writes your plan and reviews it with you every year after.",
+					"image": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Fees agreed in writing",
+					"description": "You know what you will pay, and what it covers, before any work begins.",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "A plan you can read",
+					"description": "Where a term matters we explain it in a sentence, and the rest is plain English.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:featuredShare": 5
+				}
+			}
+		}
+	},
+	"wide-feature-end": {
+		"props": {
+			"featured": {
+				"title": "Free to recommend anything on the market",
+				"description": "We can suggest any pension, investment or policy that suits you, and we are paid by you rather than by the companies whose products we recommend.",
+				"image": {
+					"assetId": "@media:meeting-table",
+					"alt": ""
+				},
+				"linkLabel": "Why we are independent",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/independent"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "One planner, for the long run",
+					"description": "The partner you meet first writes your plan and reviews it with you every year after.",
+					"image": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Fees agreed in writing",
+					"description": "You know what you will pay, and what it covers, before any work begins.",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "A plan you can read",
+					"description": "Where a term matters we explain it in a sentence, and the rest is plain English.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:featuredShare": 8
+				}
+			}
 		}
 	}
 }

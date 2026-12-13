@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "Start with a conversation: a closing band on sand, deep claret or claret with a heading, what happens next and the actions, and a contact ledger beside it whose telephone number and email address are set large. Use to close a page.",
+	"description": "Start with a conversation: a closing band on linen, deep or the brand colour with a heading, what happens next and the actions, and a contact ledger beside it whose telephone number and email address are set large. Or a signed letter on the firm’s own paper. Use to close a page.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -162,12 +162,37 @@
 			"max": 5,
 			"titleField": "label",
 			"sampleDefault": true
+		},
+		"portrait": {
+			"type": "image",
+			"label": "Portrait",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "The person a visitor would speak to, shown down the side of the panel, or small in A signed letter. Leave it empty for a panel of words."
+		},
+		"signName": {
+			"type": "string",
+			"label": "Signed by",
+			"default": "",
+			"group": "Text",
+			"description": "The person this invitation comes from, under the words as a letter is signed."
+		},
+		"signRole": {
+			"type": "string",
+			"label": "Their role",
+			"default": "",
+			"group": "Text"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"signName",
+		"signRole",
 		"primaryLabel",
 		"secondaryLabel",
 		"contacts.label",
@@ -189,6 +214,15 @@
 							"id": "panel",
 							"tag": "div",
 							"children": [
+								{
+									"kind": "element",
+									"id": "portrait",
+									"tag": "figure",
+									"when": {
+										"$prop": "portrait"
+									},
+									"children": []
+								},
 								{
 									"kind": "element",
 									"id": "content",
@@ -228,6 +262,35 @@
 											"when": {
 												"$prop": "lead"
 											}
+										},
+										{
+											"kind": "element",
+											"id": "sign",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "signName",
+													"tag": "p",
+													"text": {
+														"$prop": "signName"
+													},
+													"when": {
+														"$prop": "signName"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "signRole",
+													"tag": "p",
+													"text": {
+														"$prop": "signRole"
+													},
+													"when": {
+														"$prop": "signRole"
+													}
+												}
+											]
 										},
 										{
 											"kind": "element",
@@ -379,11 +442,11 @@
 					"css": "--cta-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many twelfths of the available width the copy takes beside the contact ledger.",
+					"description": "How many twelfths of the available width the copy takes beside the contact ledger. Only in Ledger beside the words, with no portrait.",
 					"min": 5,
 					"max": 9,
 					"step": 1,
-					"default": 8,
+					"default": 7,
 					"presets": [
 						{
 							"value": 5,
@@ -396,6 +459,46 @@
 						{
 							"value": 9,
 							"label": "Wide copy"
+						}
+					]
+				},
+				"pictureShare": {
+					"css": "--cta-picture-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the portrait takes beside the words, from tablet up; the words take the rest. The letter has its own.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow portrait"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"letterPictureShare": {
+					"css": "--cta-letter-share",
+					"kind": "number",
+					"label": "Letter picture width",
+					"description": "How many of twelve columns the portrait’s margin takes beside the letter, from tablet up; the letter takes the rest.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Narrow margin"
+						},
+						{
+							"value": 4,
+							"label": "Wide margin"
 						}
 					]
 				}
@@ -468,7 +571,8 @@
 			"nodeId": "ledger",
 			"label": "Contact ledger",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock"
 			]
 		},
 		"ledgerRow": {
@@ -488,6 +592,39 @@
 				"color"
 			],
 			"list": "contacts"
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": []
+		},
+		"letterRail": {
+			"nodeId": "letterRail",
+			"label": "Letter margin",
+			"styleControls": []
+		},
+		"letterPortrait": {
+			"nodeId": "letterPortrait",
+			"label": "Letter portrait",
+			"styleControls": [
+				"width",
+				"aspectRatio"
+			]
+		},
+		"sign": {
+			"nodeId": "sign",
+			"label": "Signature",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"signName": {
+			"nodeId": "signName",
+			"label": "Signed by",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -502,6 +639,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Portrait and letter",
+			"part": "panel",
+			"variable": "letterPictureShare",
+			"between": [
+				"letterRail",
+				"content"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {
@@ -511,13 +660,16 @@
 			"default": "muted",
 			"options": {
 				"default": {
-					"label": "Claret"
+					"label": "Brand"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Deep claret"
+					"label": "Deep plaque"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
@@ -531,6 +683,12 @@
 				},
 				"start": {
 					"label": "Ledger under the words"
+				},
+				"compact": {
+					"label": "Compact, for a short page"
+				},
+				"letter": {
+					"label": "A signed letter"
 				}
 			}
 		}

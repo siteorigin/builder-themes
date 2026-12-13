@@ -227,6 +227,14 @@
 				"maxWidth"
 			]
 		},
+		"tableTop": {
+			"nodeId": "tableTop",
+			"label": "Table top",
+			"styleControls": [
+				"minHeight",
+				"paddingInline"
+			]
+		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
 			"label": "Eyebrow",
@@ -257,12 +265,29 @@
 			"nodeId": "filter",
 			"label": "Filter",
 			"styleControls": [
-				"border"
+				"border",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
 			]
 		},
 		"people": {
 			"nodeId": "people",
 			"label": "People",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"areaTitle": {
+			"nodeId": "areaTitle",
+			"label": "Area heading",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"faces": {
+			"nodeId": "faces",
+			"label": "People in an area, or along a side of the table",
 			"styleControls": [
 				"rowGap"
 			]
@@ -282,6 +307,14 @@
 				"radius",
 				"background",
 				"objectPosition"
+			]
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Name and details",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"name": {
@@ -319,10 +352,29 @@
 					"label": "Paper"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Portraits and a filter"
+				},
+				"together": {
+					"label": "Everyone in one picture"
+				},
+				"areas": {
+					"label": "By area: what, then who"
+				},
+				"table": {
+					"label": "Round a table, up to eight"
 				}
 			}
 		}

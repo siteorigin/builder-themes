@@ -1,10 +1,10 @@
 /**
  * What Tenure's four kits share: connecting a list to a collection, the collections' settings (people, services,
- * insights), the header with its regulatory bar and the footer with its disclosure, and the placeholders every
+ * insights), the header with its information row and the footer with its disclosure, and the placeholders every
  * regulated fact starts as. Each kit gives its own firm's words.
  *
  * Every firm is fictional, every phone number and address is a reserved example, and every regulated fact (licence
- * wording, registration and reference numbers, the regulator's name) is a bracketed placeholder the owner replaces.
+ * wording, registration and reference numbers, the regulator's name) is left for the owner, in words that say so.
  */
 import type { KitCollection, PackNode } from '@catalogue/content';
 
@@ -14,11 +14,15 @@ import { collectionLink, pageLink } from '@catalogue/content-dsl';
 
 export const NO_LINK = { type: 'none', target: '' };
 
-/** The regulated facts every kit starts with, for the owner to replace. */
-export const REGULATORY = {
-  bar: '[Firm legal name] is authorised and regulated by [regulator]. Registration number [number].',
-  registration: 'Registered in [country], company number [number]. Registered office: [address].'
-};
+/**
+ * What every kit says where a regulated fact belongs: an example, named as one, that says what goes there. Never a
+ * made-up regulator, number or licence, and never a half-filled sentence that reads as a live firm's own.
+ */
+export const EXAMPLE_NOTICE = 'This is a demonstration site, and the firm it describes is fictional.';
+
+/** A person's entry, by the slug of their profile, and a link to it: a name that is a link leads to that person. */
+export const personId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
+export const personLink = (slug: string) => ({ type: 'entry', target: personId(slug) });
 
 /** Connects one of a placement's lists to a collection: the entries it finds, each read into the item's fields. */
 export function connect(b: ContentBuilder, id: string, prop: string, collectionId: string, fields: Record<string, string>, direction: 'asc' | 'desc' = 'desc'): string {
@@ -26,6 +30,18 @@ export function connect(b: ContentBuilder, id: string, prop: string, collectionI
   node.listSources = { ...(node.listSources ?? {}), [prop]: { query: { collectionId, sort: [{ field: 'publishedAt', direction }] }, fields } };
   return id;
 }
+
+/** What stands where a firm's entry on its regulator's register will: that there is none to check, said once and
+    plainly, and what to check about a real firm. */
+export const registrationBlock = (b: ContentBuilder) =>
+  b.place('block.registration', {
+    statement: 'This is a demonstration firm, so there is no registration to look up.',
+    details: [{ label: 'When you choose a firm', value: 'Find it on the regulator’s public register, and check its legal name, its number and the work it is allowed to do.' }],
+    links: []
+  });
+
+/** What an adviser's own registration says until the owner gives it. */
+export const DEMO_PROFILE = 'This profile belongs to a demonstration firm, so there is no registration to look up.';
 
 /** A label and value row for a ledger (block.facts, a collection's `details` or `facts` field). */
 export const row = (label: string, value: string) => ({ label, value });
@@ -40,7 +56,7 @@ export function personDetails(o: { email: string; phone: string; first: string }
 }
 
 /** What a person's registration says when they work under the firm's: true, and a placeholder for nothing. */
-export const underFirm = (first: string) => `${first} works under the firm’s registration and does not advise clients directly.`;
+export const underFirm = (first: string) => `${first} works with the people who advise you, and does not advise clients directly.`;
 
 /** The contact form's first question, for who to speak to: the people of the kit, or whoever is free. Optional, since
     the page is every enquiry's, not only those that start on a person's profile. */
@@ -53,25 +69,25 @@ export const adviserQuestion = (names: string[]) => ({
   options: [...names, 'Whoever is free first']
 });
 
-/** The line under the contact form, its privacy notice linked to the Disclosures page that lists it. */
+/** The line under the contact form: what becomes of the details, and the page that says what the privacy notice covers. */
 export const PRIVACY_LINE = [
   {
     type: 'p',
     spans: [
-      { text: 'We use your details only to reply to you. Our ' },
-      { text: 'privacy notice', link: pageLink('disclosures') },
-      { text: ' says more.' }
+      { text: 'We use your details only to reply to you. Ask us for our privacy notice, or see what it covers under ' },
+      { text: 'Disclosures', link: pageLink('disclosures') },
+      { text: '.' }
     ]
   }
 ];
 
 /** Contact details as contact.details reads them. */
-export function contactItems(o: { email: string; phone: string; office: string; hours: string }) {
+export function contactItems(o: { email: string; phone: string; office?: string; hours?: string }) {
   return [
     { icon: 'phone', label: 'Phone', value: o.phone, link: { type: 'tel', target: o.phone.replace(/[^\d+]/g, '') } },
     { icon: 'mail', label: 'Email', value: o.email, link: { type: 'email', target: o.email } },
-    { icon: 'map-pin', label: 'Office', value: o.office, link: NO_LINK },
-    { icon: 'clock', label: 'Hours', value: o.hours, link: NO_LINK }
+    ...(o.office ? [{ icon: 'map-pin', label: 'Office', value: o.office, link: NO_LINK }] : []),
+    ...(o.hours ? [{ icon: 'clock', label: 'Hours', value: o.hours, link: NO_LINK }] : [])
   ];
 }
 
@@ -101,7 +117,7 @@ export function peopleSettings(description: string): CollectionSettings {
         }
       },
       invite: { type: 'string', label: 'Next step', description: 'The button on their profile, in words that name them, such as Arrange a conversation with Eleanor.' },
-      inviteLink: { type: 'link', label: 'Next step link', default: NO_LINK, description: 'Where the button goes: the Contact page, whose form asks who to speak to, or their own booking page if they have one.' },
+      inviteLink: { type: 'link', label: 'Next step link', default: NO_LINK, description: 'Where the button goes: their own email address, or their booking page if they have one.' },
       workLabel: { type: 'string', label: 'Their work', description: 'The words of a link beside the button to the page about what they do, such as Retirement planning.' },
       workLink: { type: 'link', label: 'Their work link', default: NO_LINK, description: 'Where those words go.' },
       qualifications: { type: 'string', label: 'Qualifications', description: 'Their professional qualifications, in a line.' },
@@ -113,7 +129,7 @@ export function peopleSettings(description: string): CollectionSettings {
 }
 
 /** A Services collection's settings: the fields the service page reads. */
-export function servicesSettings(description: string): CollectionSettings {
+export function servicesSettings(description: string, fields: CollectionSettings['fields'] = {}): CollectionSettings {
   return {
     name: 'Services',
     singularName: 'Service',
@@ -123,20 +139,82 @@ export function servicesSettings(description: string): CollectionSettings {
     fields: {
       suitedTo: { type: 'string', label: 'Who it suits' },
       advisedBy: { type: 'string', label: 'Advised by' },
-      facts: { ...LIST, label: 'At a glance', itemLabel: 'Fact' }
+      adviserPortrait: { type: 'image', label: 'Adviser’s portrait', description: 'A small portrait of the person named first, beside their name in the list of services.' },
+      adviserLink: { type: 'link', label: 'Adviser link', default: NO_LINK, description: 'The adviser’s own page, when one person does this work. Left empty, the names go to everyone’s page in a list.' },
+      invitation: { type: 'string', label: 'Invitation', description: 'The heading that closes the page, naming who the visitor would speak to, such as Talk to Samuel about your business.' },
+      inviteLabel: { type: 'string', label: 'Invitation button', description: 'Words that name the person, such as Write to Samuel.' },
+      inviteLink: { type: 'link', label: 'Invitation link', default: NO_LINK, description: 'That person’s own email address, or their booking page.' },
+      invitationText: { type: 'string', label: 'Invitation text', description: 'A sentence about that person and this work.' },
+      facts: { ...LIST, label: 'At a glance', itemLabel: 'Fact' },
+      holdings: {
+        type: 'list', label: 'What it looks after', itemLabel: 'Thing', titleField: 'text',
+        description: 'Everything a client has to keep track of, each in a few words, with the ones this service looks after marked bright. The page opens on them in the layout on a light sheet.',
+        fields: { text: { type: 'string', label: 'Words', required: true }, bright: { type: 'boolean', label: 'Bright' } }
+      },
+      question: { type: 'string', label: 'The question it answers', description: 'What the service settles, as a person would ask it, such as Who gets what? The statement layout sets it across the page.' },
+      ...fields
     },
     cardFields: ['suitedTo']
   };
 }
 
-/** An Insights collection's settings, with its topics. */
-export function insightsSettings(description: string, topics: Record<string, string>): CollectionSettings {
+/** A kind of cover's part in the example year the list of covers draws, and the example year its own page draws. */
+const MONTHS_PAID: CollectionSettings['fields'] = {
+  from: { type: 'number', label: 'First month paid', min: 0, max: 24, description: '1 is January. 0 when it pays nothing that year.' },
+  to: { type: 'number', label: 'Last month paid', min: 0, max: 24, description: '0 when it goes on past December.' },
+  single: { type: 'boolean', label: 'A single sum' }
+};
+export const COVER_FIELDS: CollectionSettings['fields'] = {
+  inTheYear: { type: 'string', label: 'In the list’s example year', description: 'What this cover would do in the example year drawn on the list of covers, in a sentence.' },
+  ...MONTHS_PAID,
+  yearHeading: { type: 'string', label: 'Its own example: what happens', description: 'A sentence that names the months, such as Alex injures a hand in February and is back at work in September.' },
+  yearEvent: { type: 'string', label: 'Its own example: beside the line', description: 'Two or three words that mark the month.' },
+  yearEventMonth: { type: 'number', label: 'Its own example: the month', min: 0, max: 24 },
+  yearPay: { type: 'string', label: 'Regular pay: name', description: 'Such as Alex’s pay.' },
+  yearPayText: { type: 'string', label: 'Regular pay: text' },
+  yearPayUntil: { type: 'number', label: 'Regular pay: last month', min: 0, max: 24 },
+  yearPayAgain: { type: 'number', label: 'Regular pay: starts again', min: 0, max: 24, description: '0 when it does not.' },
+  year: {
+    type: 'list', label: 'Its own example: what it pays', itemLabel: 'Choice', titleField: 'title',
+    fields: { title: { type: 'string', label: 'Name', required: true }, text: { type: 'string', label: 'What it pays, in words' }, ...MONTHS_PAID }
+  }
+};
+
+/** A guide's two choices and the drawing of what each leaves, which its page opens on in place of a photograph. */
+export const GUIDE_FIELDS: CollectionSettings['fields'] = {
+  one: { type: 'string', label: 'The first choice', description: 'In a word or two, such as Savings. The list of articles sets the two large, with “or” between them.' },
+  other: { type: 'string', label: 'The other choice', description: 'In a word or two, such as pension.' },
+  potsHeading: { type: 'string', label: 'Drawing: heading', description: 'The question the two pots answer. Left empty, the article has no drawing.' },
+  potsFirst: { type: 'string', label: 'Drawing: first pot' },
+  potsSecond: { type: 'string', label: 'Drawing: second pot' },
+  pots: {
+    type: 'list', label: 'Drawing: choices', itemLabel: 'Choice', titleField: 'title',
+    fields: {
+      title: { type: 'string', label: 'Choice', required: true },
+      first: { type: 'number', label: 'First pot, percent full', min: 0, max: 100 },
+      firstText: { type: 'string', label: 'First pot, in words' },
+      second: { type: 'number', label: 'Second pot, percent full', min: 0, max: 100 },
+      secondText: { type: 'string', label: 'Second pot, in words' }
+    }
+  },
+  potsStart: { type: 'boolean', label: 'Drawing: mark the starting level', description: 'When the first choice is how things stand before.' },
+  potsNote: { type: 'string', label: 'Drawing: note', description: 'That it is an example, and what it leaves out.' }
+};
+/** A letter's subject as people say it, and the words that change what it means. */
+export const LETTER_FIELDS: CollectionSettings['fields'] = {
+  said: { type: 'string', label: 'What is said', description: 'A sentence as people say it, such as “We can help with the deposit.”' },
+  meant: { type: 'string', label: 'What was left out', description: 'The words that change it, set bright after it, such as “We would like it back when the house is sold.”' }
+};
+
+/** An Insights collection's settings, with its topics and the fields its articles open on. */
+export function insightsSettings(description: string, topics: Record<string, string>, fields: CollectionSettings['fields'] = {}): CollectionSettings {
   return {
     name: 'Insights',
     singularName: 'Insight',
     kind: 'editorial',
     route: '/insights/',
     description,
+    fields,
     taxonomies: { categories: { label: 'Topics', terms: Object.fromEntries(Object.entries(topics).map(([key, label]) => [key, { label }])) } }
   };
 }
@@ -145,15 +223,15 @@ export function insightsSettings(description: string, topics: Record<string, str
 export const PEOPLE_DIRECTORY_FIELDS = { name: 'title', role: 'field.role', focus: 'field.focus', areas: 'field.areas', portrait: 'featuredImage', link: 'entryLink' };
 export const PEOPLE_GRID_FIELDS = { name: 'title', role: 'field.role', principal: 'field.principal', motto: 'field.motto', bio: 'field.focus', portrait: 'featuredImage', link: 'entryLink' };
 /** The fields a service list reads from a Services collection. */
-export const SERVICE_FIELDS = { title: 'title', description: 'excerpt', advisers: 'field.advisedBy', link: 'entryLink' };
+export const SERVICE_FIELDS = { title: 'title', description: 'excerpt', advisers: 'field.advisedBy', advisersLink: 'field.adviserLink', portrait: 'field.adviserPortrait', link: 'entryLink' };
 
 type Link = { label: string; link: unknown; sub?: boolean };
 
 /**
- * The header: the regulatory bar, the wordmark, four or five links and one action. No kit sets the quiet client login:
+ * The header: the information row (the office and its hours), the practice's name, four or five links and one action. No kit sets the quiet client login:
  * a starter cannot know the portal's address, so the owner gives its words and address together in the header.
  */
-export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; ctaLink?: unknown; phone: string; email: string }) {
+export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; ctaLink?: unknown; phone: string; email: string; info: string; surface?: 'background' | 'inverse' }) {
   return [
     b.place('shell.header', {
       siteName: '{siteName}',
@@ -161,7 +239,8 @@ export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; 
       ctaLabel: o.ctaLabel,
       ctaLink: o.ctaLink ?? pageLink('contact'),
       ctaStyle: 'secondary',
-      regulatory: REGULATORY.bar,
+      regulatory: o.info,
+      surface: o.surface ?? 'background',
       phone: o.phone,
       email: o.email
     })
@@ -171,7 +250,7 @@ export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; 
 /** The footer: the disclosure as a standfirst, the links in columns, the contact details and the small print. */
 export function footer(
   b: ContentBuilder,
-  o: { tagline: string; disclosure: string; columns: [string, Link[]][]; phone: string; email: string; office: string; legal: Link[] }
+  o: { tagline: string; disclosure: string; columns: [string, Link[]][]; phone: string; email: string; office: string; legal: Link[]; layout: string }
 ) {
   const headings = Object.fromEntries(o.columns.map(([heading], i) => [i === 0 ? 'linksHeading' : `links${i + 1}Heading`, heading]));
   return [
@@ -188,9 +267,9 @@ export function footer(
         { label: o.office, link: NO_LINK }
       ],
       copyright: '© {year} {siteName}.',
-      registration: REGULATORY.registration,
+      registration: '',
       legal: o.legal
-    })
+    }, { variant: { layout: o.layout } })
   ];
 }
 

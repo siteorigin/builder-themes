@@ -1,18 +1,23 @@
 <script>
 	/**
-	 * Tenure's footer: the deep ground the page ends on. Its first line is the firm's regulatory disclosure, set as a
-	 * serif standfirst beside the wordmark and its tagline (under them on narrow screens) rather than hidden in small
+	 * Tenure's footer: the deep ground the page ends on. Its first line carries the firm's regulatory disclosure, set as a
+	 * standfirst beside the wordmark and its tagline (under them on narrow screens) rather than hidden in small
 	 * print; then up to four columns of page links,
 	 * each under its heading (a link shows in the column its Column names), and the contact details under theirs; then
 	 * a bottom row with the copyright, the registration line and the policy links. With One row, every page link is in
 	 * one list, in list order, with no column headings or contact details. A Signup form in the Newsletter sign-up slot
 	 * comes before the small print. A link to the page being shown is marked as the current page.
 	 *
+	 * Four more layouts, each the same words told another way. Front door: the name and the address in a round-headed
+	 * opening, the pages beside it, the notice on the floor the door stands on. Letterhead: everything centred, as a
+	 * firm's engraved paper is. Open book: two pages of links lying open on the deep ground, the first link of each the
+	 * one a visitor most likely needs. Blocks: every page a block to press, one in each group wider than the rest.
+	 *
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore). Its Dark
-	 * tone (the default) is the theme's deep ground and sets the colours links and buttons take on it; Light is sand.
+	 * tone (the default) is the theme's deep ground and sets the colours links and buttons take on it; Light is linen.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -26,8 +31,8 @@
 		logo = null,
 		showSiteName = true,
 		tagline = 'Independent financial planning for families and business owners.',
-		disclosure = '[Firm legal name] is authorised and regulated by [regulator]. The value of investments can fall as well as rise, and you may get back less than you invest. [Replace with the wording your regulator requires.]',
-		registration = 'Registered in [country], company number [number]. Registered office: [address].',
+		disclosure = 'Example notice. Your firm’s legal name, its regulator and its registration number go here, in the wording the regulator asks for. The value of investments can fall as well as rise, and you may get back less than you invest.',
+		registration = 'Example: where the company is registered, its number and its registered office.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',
@@ -74,83 +79,157 @@
 	const named = $derived(has(siteName));
 </script>
 
+{#snippet name()}
+	{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
+	<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+{/snippet}
+
+{#snippet words()}
+	{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
+{/snippet}
+
+{#snippet statement()}
+	{#if has(disclosure)}<div class="footer__statement"><p data-so-text={so_text?.('disclosure')} class="footer__disclosure">{disclosure}</p></div>{/if}
+{/snippet}
+
+{#snippet pages()}
+	{#each columns as column (column.key)}
+		<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
+			{#if has(column.heading) && !oneRow}
+				{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
+				{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
+				{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
+				{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+			{/if}
+			<ul class={['footer__list', oneRow && so_o?.linkRow, variant_layout === 'blocks' && so_o?.blockLinks]}>
+				{#each column.items as item (item.id)}
+					<li class={['footer__page', variant_layout === 'blocks' && so_o?.blockTile]}><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+				{/each}
+			</ul>
+		</nav>
+	{/each}
+{/snippet}
+
+{#snippet reach()}
+	<ul class="footer__list footer__contact">
+		{#each contact as item (item.id)}
+			<li class={[!item.link?.href && 'footer__place']}><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+		{/each}
+	</ul>
+{/snippet}
+
+{#snippet profiles()}
+	{#if has(social)}
+		<ul class="footer__social">
+			{#each social as item (item.id)}
+				{#if has(item.link)}
+					<li>
+						<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
+							<SoIcon name={item.icon} />
+						</SoLink>
+					</li>
+				{/if}
+			{/each}
+		</ul>
+	{/if}
+{/snippet}
+
+{#snippet base()}
+	<div class="footer__base">
+		<div class={['footer__small', so_o?.smallPrint]}>
+			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
+			{#if has(registration)}<p data-so-text={so_text?.('registration')} class="footer__registration">{registration}</p>{/if}
+		</div>
+		{#if has(legal)}
+			<ul class={['footer__legal', so_o?.legal]}>
+				{#each legal as item (item.id)}
+					<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+{/snippet}
+
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
-		<div class="footer__lead">
-			<div class="footer__brand">
-				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+		{#if variant_layout === 'door'}
+			<div class="footer__front">
+				<div class={['footer__door', so_o?.doorPanel]}>
+					{@render name()}
+					{#if has(contact)}{@render reach()}{/if}
+					{@render profiles()}
+				</div>
+				<div class="footer__beside">
+					{@render words()}
+					{@render pages()}
+				</div>
 			</div>
-			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class="footer__disclosure">{disclosure}</p>{/if}
-		</div>
-		{#if columns.length || (has(contact) && !oneRow) || has(social)}
-			<div class={['footer__columns', so_o?.columns]}>
-				{#each columns as column (column.key)}
-					<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
-						{#if has(column.heading) && !oneRow}
-							{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
-							{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
-							{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
-							{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
-						{/if}
-						<ul class="footer__list">
-							{#each column.items as item (item.id)}
-								<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-							{/each}
-						</ul>
-					</nav>
-				{/each}
-				{#if (has(contact) && !oneRow) || has(social)}
-					<div class="footer__column footer__column--contact">
-						{#if has(contact) && !oneRow}
-							{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-							<ul class="footer__list footer__contact">
-								{#each contact as item (item.id)}
-									<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-								{/each}
-							</ul>
-						{/if}
-						{#if has(social)}
-							<ul class="footer__social">
-								{#each social as item (item.id)}
-									{#if has(item.link)}
-										<li>
-											<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-												<SoIcon name={item.icon} />
-											</SoLink>
-										</li>
-									{/if}
-								{/each}
-							</ul>
-						{/if}
-					</div>
-				{/if}
+			<div class="footer__floor">
+				{@render slot_newsletter?.()}
+				{@render statement()}
+				{@render base()}
 			</div>
-		{/if}
-		{@render slot_newsletter?.()}
-		<div class="footer__base">
-			<div class="footer__small">
-				<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-				{#if has(registration)}<p data-so-text={so_text?.('registration')} class="footer__registration">{registration}</p>{/if}
+		{:else if variant_layout === 'letterhead'}
+			<div class="footer__head">
+				{@render name()}
+				{@render words()}
+				{#if has(contact)}{@render reach()}{/if}
+				{@render profiles()}
 			</div>
-			{#if has(legal)}
-				<ul class="footer__legal">
-					{#each legal as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
+			{#if columns.length}<div class="footer__runs">{@render pages()}</div>{/if}
+			{@render slot_newsletter?.()}
+			{@render statement()}
+			{@render base()}
+		{:else if variant_layout === 'spread' || variant_layout === 'blocks'}
+			{#if columns.length}<div class={variant_layout === 'spread' ? 'footer__spread' : 'footer__blocks'}>{@render pages()}</div>{/if}
+			<div class="footer__close">
+				<div class="footer__brand">
+					{@render name()}
+					{@render words()}
+				</div>
+				{#if has(contact) || has(social)}<div class="footer__reach">
+					{#if has(contact)}{@render reach()}{/if}
+					{@render profiles()}
+				</div>{/if}
+			</div>
+			{@render slot_newsletter?.()}
+			{@render statement()}
+			{@render base()}
+		{:else}
+			<div class={['footer__lead', so_o?.lead]}>
+				<div class={['footer__brand', so_o?.brandColumn]}>
+					{@render name()}
+					{@render words()}
+				</div>
+				{#if has(disclosure)}<div class={['footer__statement', so_o?.disclosure]}><p data-so-text={so_text?.('disclosure')} class="footer__disclosure">{disclosure}</p></div>{/if}
+			</div>
+			{#if columns.length || (has(contact) && !oneRow) || has(social)}
+				<div class={['footer__columns', so_o?.columns]}>
+					{@render pages()}
+					{#if (has(contact) && !oneRow) || has(social)}
+						<div class="footer__column footer__column--contact">
+							{#if has(contact) && !oneRow}
+								{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+								{@render reach()}
+							{/if}
+							{@render profiles()}
+						</div>
+					{/if}
+				</div>
 			{/if}
-		</div>
+			{@render slot_newsletter?.()}
+			{@render base()}
+		{/if}
 	</div>
 </footer>
 
 <style>
-	/* Dark is the theme's deep ground; Light is sand. Each sets the colours its links and rules take. */
+	/* Dark is the theme's deep ground; Light is linen. Each sets the colours its links and rules take. */
 	.footer {
+		align-content: center;
 		--footer-quiet: color-mix(in srgb, currentColor 76%, transparent);
 		--footer-rule: color-mix(in srgb, currentColor 20%, transparent);
-		padding-block: var(--so-space-3xl) var(--so-space-xl);
+		padding-block: var(--so-space-2xl) var(--so-space-xl);
 		font-family: var(--so-font-body);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -178,15 +257,10 @@
 
 	/* The wordmark and, beside it, the disclosure as a standfirst. */
 	.footer__lead {
+		--footer-brand-share: 5;
 		display: grid;
 		gap: var(--so-space-lg);
-		padding-block-end: var(--so-space-2xl);
-	}
-	/* Stacked, the disclosure still opens the footer, as it does beside the wordmark on a wide screen. */
-	@media (max-width: 899.98px) {
-		.footer__disclosure {
-			order: -1;
-		}
+		padding-block-end: var(--so-space-xl);
 	}
 	.footer__brand {
 		display: grid;
@@ -202,21 +276,21 @@
 	}
 	.footer__name {
 		font-family: var(--so-font-display);
-		font-size: calc(var(--so-text-h3-size) * 1.15);
-		font-weight: var(--so-text-h3-weight);
-		line-height: 1.1;
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: 1;
+		letter-spacing: var(--so-text-h2-tracking);
 	}
 	.footer__tagline {
 		max-width: 22em;
 		color: var(--footer-quiet);
 	}
 	.footer__disclosure {
-		/* A reading measure in the serif (about seventy characters), however long the regulator's wording. */
-		max-width: 32em;
-		font-family: var(--so-font-display);
-		font-size: var(--so-text-lead-size);
-		font-weight: var(--so-text-lead-weight);
-		line-height: 1.45;
+		/* A reading measure, however long the regulator's wording: plain text, so the practice's name leads. */
+		max-width: 65ch;
+		font-family: var(--so-font-body);
+		font-size: var(--so-text-body-size);
+		line-height: 1.55;
 	}
 
 	/* The columns share each line, wrapping when they no longer fit. The contact column starts as wide as its longest
@@ -235,6 +309,25 @@
 	}
 	.footer__column:where(.footer__column--contact) {
 		flex-basis: auto;
+	}
+	/* Phones: two groups of links side by side, and the contact details across both. */
+	@media (max-width: 599.98px) {
+		.footer {
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+		}
+		.footer__lead {
+			gap: var(--so-space-md);
+			padding-block-end: var(--so-space-lg);
+		}
+		.footer__columns {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-lg) var(--so-space-md);
+			padding-block: var(--so-space-md);
+		}
+		.footer__column:where(.footer__column--contact) {
+			grid-column: 1 / -1;
+		}
 	}
 	.footer__heading {
 		margin-block-end: var(--so-space-sm);
@@ -328,7 +421,9 @@
 
 	/* One row: the brand and links share a line above the small print. */
 	:where(.footer--layout-minimal) .footer__columns {
-		display: block;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
 	}
 	:where(.footer--layout-minimal) .footer__list {
 		display: flex;
@@ -338,7 +433,7 @@
 
 	@media (min-width: 900px) {
 		.footer__lead {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--footer-brand-share) / 12) minmax(0, 1fr);
 			gap: var(--so-grid-gutter);
 		}
 		.footer__column {
@@ -346,6 +441,282 @@
 		}
 		.footer__column:where(.footer__column--contact) {
 			flex-basis: auto;
+		}
+	}
+	/* The layouts below share their own colours for what stands on the ground: the opposite of it. */
+	.footer {
+		--footer-paper: var(--so-color-on-inverse);
+		--footer-print: var(--so-color-inverse);
+	}
+	.footer:where(.footer--tone-light) {
+		--footer-paper: var(--so-color-inverse);
+		--footer-print: var(--so-color-on-inverse);
+	}
+	.footer__name:where(:not(.footer--layout-default *, .footer--layout-minimal *)) {
+		line-height: 1.1;
+		overflow-wrap: anywhere;
+	}
+	.footer__statement:where(:not(.footer--layout-default *, .footer--layout-minimal *)) {
+		padding-block-end: var(--so-space-lg);
+	}
+	.footer__heading:where(:not(.footer--layout-default *, .footer--layout-minimal *)) {
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: none;
+	}
+	.footer__list:where(.footer--layout-door .footer__column .footer__list, .footer--layout-letterhead .footer__list) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--so-space-lg);
+	}
+
+	/* Front door: a round-headed opening in the ground, and the floor it opens on runs the width of the page. */
+	.footer:where(.footer--layout-door) {
+		padding-block: var(--so-space-2xl) 0;
+		overflow-x: clip;
+	}
+	.footer__door {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: end;
+		justify-items: center;
+		gap: var(--so-space-sm);
+		width: 100%;
+		max-width: 28rem;
+		min-height: 20rem;
+		margin-inline: auto;
+		padding: 7rem var(--so-space-lg) var(--so-space-xl);
+		border-radius: 14rem 14rem 0 0;
+		background-color: var(--footer-paper);
+		color: var(--footer-print);
+		text-align: center;
+	}
+	.footer__contact:where(.footer__door .footer__contact) {
+		display: grid;
+		justify-items: center;
+	}
+	/* The address is what a door says, so it is the larger. */
+	.footer__place:where(.footer__door .footer__place) {
+		font-family: var(--so-text-h3-family);
+	}
+	:where(.footer__door .footer__place) :global(.footer__link) {
+		font-size: var(--so-text-h3-size);
+	}
+	.footer__beside {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: end;
+		gap: var(--so-space-xl);
+		padding-block: var(--so-space-md) var(--so-space-2xl);
+	}
+	.footer__tagline:where(.footer__beside .footer__tagline, .footer__head .footer__tagline) {
+		max-width: 24em;
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.35;
+		text-wrap: balance;
+	}
+	.footer__heading:where(.footer__beside .footer__heading) {
+		margin-block-end: 0;
+	}
+	.footer__beside:where(:not(:has(*))) {
+		display: none;
+	}
+	.footer__floor {
+		padding-block: var(--so-space-xl) var(--so-space-lg);
+	}
+	.footer__floor,
+	.footer__beside {
+		--footer-quiet: color-mix(in srgb, currentColor 76%, transparent);
+		--footer-rule: color-mix(in srgb, currentColor 20%, transparent);
+		background-color: var(--footer-paper);
+		box-shadow: 0 0 0 100vmax var(--footer-paper);
+		/* A pixel over the top edge, so no seam of the ground shows where two papers meet. */
+		clip-path: inset(-1px -100vmax 0);
+		color: var(--footer-print);
+	}
+	@media (min-width: 900px) {
+		.footer__front {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			column-gap: var(--so-space-3xl);
+		}
+		.footer__door {
+			margin-inline: 0;
+		}
+		.footer__beside {
+			padding-block: 0 var(--so-space-2xl);
+			background-color: transparent;
+			box-shadow: none;
+			color: inherit;
+		}
+	}
+
+	/* Letterhead: centred, the name as large as the line allows, how to reach the firm on one line under it. */
+	.footer__inner:where(.footer--layout-letterhead .footer__inner) {
+		text-align: center;
+	}
+	.footer__head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		gap: var(--so-space-md);
+		padding-block-end: var(--so-space-xl);
+	}
+	.footer__name:where(.footer__head .footer__name) {
+		font-size: calc(var(--so-text-display-size) * 1.1);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.footer__list:where(.footer--layout-letterhead .footer__list) {
+		justify-content: center;
+	}
+	:where(.footer__head .footer__contact) :global(.footer__link) {
+		color: var(--footer-mark, inherit);
+	}
+	.footer--tone-default:where(.footer--layout-letterhead) {
+		--footer-mark: var(--so-color-accent);
+	}
+	.footer__runs {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+		padding-block: var(--so-space-xl);
+		border-block: 1px solid var(--footer-rule);
+	}
+	.footer__heading:where(.footer__runs .footer__heading) {
+		margin-block-end: 0;
+		font-style: italic;
+	}
+	.footer__statement:where(.footer--layout-letterhead .footer__statement) {
+		display: grid;
+		justify-items: center;
+		padding-block: var(--so-space-xl);
+		text-wrap: pretty;
+	}
+	.footer__base:where(.footer--layout-letterhead .footer__base) {
+		justify-content: center;
+		border-block-start: 0;
+		padding-block-start: 0;
+	}
+
+	/* What follows the pages in the last two: the name at the start, how to reach the firm at the end. */
+	.footer__close {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+		padding-block: var(--so-space-2xl) var(--so-space-xl);
+	}
+	.footer__place:where(.footer__reach .footer__place) {
+		color: var(--footer-quiet);
+	}
+	@media (min-width: 900px) {
+		.footer__close {
+			grid-template-columns: minmax(0, 1fr) auto;
+			column-gap: var(--so-space-3xl);
+		}
+	}
+
+	/* Open book: the pages of links on paper, parted by the fold. */
+	.footer__spread {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		border-radius: var(--so-radius-sm);
+		background-color: var(--footer-paper);
+		color: var(--footer-print);
+	}
+	.footer__column:where(.footer__spread .footer__column) {
+		padding: var(--so-space-lg) var(--so-space-md);
+	}
+	.footer__heading:where(.footer__spread .footer__heading) {
+		margin-block-end: var(--so-space-md);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+	}
+	:where(.footer__spread .footer__page:first-child) :global(.footer__link) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+	/* The fold: a soft shade on each side of one line. */
+	:where(.footer__spread .footer__column:nth-child(odd):not(:last-child)) {
+		border-inline-end: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+		background-image: linear-gradient(to left, color-mix(in srgb, currentColor 12%, transparent), transparent 3rem);
+	}
+	:where(.footer__spread .footer__column:nth-child(even)) {
+		background-image: linear-gradient(to right, color-mix(in srgb, currentColor 9%, transparent), transparent 3rem);
+	}
+	.footer__column:where(.footer__spread .footer__column:last-child:nth-child(odd)) {
+		grid-column: 1 / -1;
+	}
+	@media (max-width: 767.98px) {
+		:where(.footer__spread .footer__page:first-child) :global(.footer__link) {
+			font-size: var(--so-text-lead-size);
+			line-height: 1.2;
+		}
+	}
+	@media (min-width: 768px) {
+		.footer__column:where(.footer__spread .footer__column) {
+			padding: var(--so-space-2xl);
+		}
+		.footer__heading:where(.footer__spread .footer__heading) {
+			font-size: var(--so-text-h2-size);
+		}
+	}
+
+	/* Blocks: a page to a block, each a shade of the ground, and in each group one wider than the rest. */
+	.footer__blocks {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+	}
+	.footer__list:where(.footer__blocks .footer__list) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs);
+	}
+	.footer__page:where(.footer__blocks .footer__page) {
+		display: grid;
+		flex: 2 1 8.5rem;
+		min-height: 6rem;
+		background-color: color-mix(in srgb, currentColor 10%, transparent);
+	}
+	.footer__page:where(.footer__blocks .footer__column:nth-child(odd) .footer__page:last-child, .footer__blocks .footer__column:nth-child(even) .footer__page:first-child) {
+		flex-grow: 5;
+		background-color: var(--footer-paper);
+		color: var(--footer-print);
+	}
+	:where(.footer__blocks) :global(.footer__link) {
+		align-items: flex-end;
+		padding: var(--so-space-md);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: 1.15;
+	}
+	@media (min-width: 900px) {
+		.footer__column:where(.footer__blocks .footer__column) {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		.footer__list:where(.footer__blocks .footer__list:only-child) {
+			grid-column: 1 / -1;
+		}
+		.footer__page:where(.footer__blocks .footer__page) {
+			min-height: 8.5rem;
+		}
+	}
+	@media (hover: hover) {
+		:where(.footer__blocks) :global(.footer__link:where(:hover)) {
+			background-color: color-mix(in srgb, currentColor 8%, transparent);
 		}
 	}
 </style>

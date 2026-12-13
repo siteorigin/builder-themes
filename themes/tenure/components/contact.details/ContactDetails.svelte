@@ -18,6 +18,7 @@
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -33,7 +34,7 @@
 </script>
 
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, !hasContent && 'contact--list-only', so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, !hasContent && 'contact--list-only', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -86,6 +87,23 @@
 		align-content: center;
 	}
 	:where(.contact--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
+	   section's own colours are set again here, and everything drawn in it follows. */
+	:where(.contact--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+		--so-color-error: var(--so-color-inverse);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -238,6 +256,25 @@
 		}
 		:where(.contact--list-only) .contact__inner {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* Columns: the introduction over the ways to get in touch, each in a column of its own under the ink rule. */
+	@media (min-width: 1024px) {
+		.contact__inner:where(.contact--layout-columns .contact__inner) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.contact__list:where(.contact--layout-columns .contact__list) {
+			grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.contact__method:where(.contact--layout-columns .contact__method) {
+			grid-template-columns: minmax(0, 1fr);
+			align-content: start;
+			border-block-start: 0;
+		}
+		.contact__detail--direct:where(.contact--layout-columns .contact__detail--direct) {
+			font-size: calc(var(--so-text-h3-size) * 0.86);
 		}
 	}
 </style>
