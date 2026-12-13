@@ -350,14 +350,12 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    runs, they look the same, so nothing moves when they start working. */
 .so-filter { display: flex; flex-wrap: wrap; gap: var(--so-space-xs); margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
-  display: inline-flex; align-items: center; min-height: 2.5rem; max-width: 100%; overflow-wrap: anywhere; padding: 0.35em 0.95em; border-radius: var(--so-radius-sm);
+  display: inline-flex; justify-content: center; align-items: center; min-width: min(44px, 100%); min-height: max(44px, 2.5rem); max-width: 100%; overflow-wrap: anywhere; padding: 0.35em 0.95em; border-radius: var(--so-radius-sm);
   border: 1px solid color-mix(in srgb, currentColor 60%, transparent); background: none; color: inherit; font: inherit;
   font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer;
   transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 .so-filter__pill:disabled { cursor: default; }
-/* On a touch screen each pill is a fingertip tall (WCAG 2.5.5's 44 px). */
-@media (any-pointer: coarse), (max-width: 767.98px) { .so-filter__pill { min-width: 44px; min-height: max(44px, 2.5rem); } }
 @media (hover: hover) { .so-filter__pill:not([aria-pressed='true']):not(:disabled):hover { border-color: currentColor; } }
 .so-filter__pill[aria-pressed='true'] {
   border-color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand));

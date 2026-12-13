@@ -617,5 +617,657 @@
 				}
 			}
 		}
+	},
+	"rows": {
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		},
+		"props": {
+			"heading": "Project directory",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "The long house",
+					"description": "Suffolk, 2025. Timber-clad house in a meadow.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A long timber-clad house in a meadow at dusk"
+					},
+					"group": "Houses"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Courtyard room",
+					"description": "Norwich, 2024. Brick extension with a glazed courtyard.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "A brick extension with a glazed courtyard room"
+					},
+					"group": "Houses"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Terraced garden house",
+					"description": "Devon, 2025. Concrete and timber on a slope.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Houses"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Workshop studio",
+					"description": "Leeds, 2023. Zinc-roofed studio above a yard.",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "A small studio raised above a workshop yard"
+					},
+					"group": "Studios"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Garden flat",
+					"description": "Bristol, 2024. Living room opening to a small garden.",
+					"image": {
+						"assetId": "@media:in-flat-1",
+						"alt": "A white living room whose glossy bottle green floorboards run out through open glass doors to a brick wall"
+					},
+					"group": "Interiors"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Reading room",
+					"description": "Bath, 2025. Built-in oak shelves and an armchair.",
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
+					},
+					"group": "Interiors"
+				}
+			]
+		}
+	},
+	"no-filters": {
+		"variants": {
+			"layout": "rows"
+		},
+		"props": {
+			"heading": "By project",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "The long house",
+					"description": "Suffolk, 2025. Timber-clad house in a meadow.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A long timber-clad house in a meadow at dusk"
+					},
+					"group": "Houses"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Courtyard room",
+					"description": "Norwich, 2024. Brick extension with a glazed courtyard.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "A brick extension with a glazed courtyard room"
+					},
+					"group": "Houses"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Terraced garden house",
+					"description": "Devon, 2025. Concrete and timber on a slope.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Houses"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Workshop studio",
+					"description": "Leeds, 2023. Zinc-roofed studio above a yard.",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "A small studio raised above a workshop yard"
+					},
+					"group": "Studios"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Garden flat",
+					"description": "Bristol, 2024. Living room opening to a small garden.",
+					"image": {
+						"assetId": "@media:in-flat-1",
+						"alt": "A white living room whose glossy bottle green floorboards run out through open glass doors to a brick wall"
+					},
+					"group": "Interiors"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Reading room",
+					"description": "Bath, 2025. Built-in oak shelves and an armchair.",
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
+					},
+					"group": "Interiors"
+				}
+			],
+			"showFilters": false,
+			"showPictures": false
+		}
+	},
+	"whole-prints": {
+		"variants": {
+			"layout": "two-columns"
+		},
+		"props": {
+			"eyebrow": "Prints",
+			"heading": "Two series",
+			"imageFit": "contain",
+			"showDescriptions": false,
+			"items": [
+				{
+					"id": "page-1",
+					"title": "Shore",
+					"description": "On the coast",
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Seabirds above a chalk cliff"
+					},
+					"group": "",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/1"
+					}
+				},
+				{
+					"id": "page-2",
+					"title": "Weather",
+					"description": "Inland",
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "An acacia tree on the plain"
+					},
+					"group": "",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/2"
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "أعمال مختارة",
+			"items": [
+				{
+					"id": "page-1",
+					"title": "بيت في المرج",
+					"description": "منزل خشبي يمتد على طول حقل.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "بيت خشبي منخفض عند الغروب"
+					},
+					"group": "منازل",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/1"
+					}
+				},
+				{
+					"id": "page-2",
+					"title": "استوديو",
+					"description": "مكان للرسم بجانب النافذة.",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "استوديو خشبي مرفوع عن الأرض"
+					},
+					"group": "استوديوهات",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/2"
+					}
+				}
+			]
+		}
+	},
+	"full-index": {
+		"variants": {
+			"layout": "rows"
+		},
+		"props": {
+			"heading": "Work in order of completion",
+			"items": [
+				{
+					"id": "page-0",
+					"title": "Long House",
+					"description": "2026",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Houses",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/0"
+					}
+				},
+				{
+					"id": "page-1",
+					"title": "Court House",
+					"description": "2026",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Interiors",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/1"
+					}
+				},
+				{
+					"id": "page-2",
+					"title": "The Workshop",
+					"description": "2026",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workshops",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/2"
+					}
+				},
+				{
+					"id": "page-3",
+					"title": "Garden Flat",
+					"description": "2025",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Houses",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/3"
+					}
+				},
+				{
+					"id": "page-4",
+					"title": "Corner House",
+					"description": "2025",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Interiors",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/4"
+					}
+				},
+				{
+					"id": "page-5",
+					"title": "The Reading Room",
+					"description": "2025",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workshops",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/5"
+					}
+				},
+				{
+					"id": "page-6",
+					"title": "Studio in the Yard",
+					"description": "2024",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Houses",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/6"
+					}
+				},
+				{
+					"id": "page-7",
+					"title": "Rain Garden",
+					"description": "2024",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Interiors",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/7"
+					}
+				},
+				{
+					"id": "page-8",
+					"title": "Orchard Cottage",
+					"description": "2024",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workshops",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/8"
+					}
+				},
+				{
+					"id": "page-9",
+					"title": "West Stair",
+					"description": "2023",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Houses",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/9"
+					}
+				},
+				{
+					"id": "page-10",
+					"title": "Two Doors",
+					"description": "2023",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Interiors",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/10"
+					}
+				},
+				{
+					"id": "page-11",
+					"title": "The Apothecary",
+					"description": "2023",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workshops",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/11"
+					}
+				},
+				{
+					"id": "page-12",
+					"title": "Bank House",
+					"description": "2022",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Houses",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/12"
+					}
+				},
+				{
+					"id": "page-13",
+					"title": "Orchard Wall",
+					"description": "2022",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Interiors",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/13"
+					}
+				},
+				{
+					"id": "page-14",
+					"title": "The Dye House",
+					"description": "2022",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workshops",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/14"
+					}
+				},
+				{
+					"id": "page-15",
+					"title": "Blue Room",
+					"description": "2021",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Houses",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/15"
+					}
+				},
+				{
+					"id": "page-16",
+					"title": "School on the Hill",
+					"description": "2021",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Interiors",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/16"
+					}
+				},
+				{
+					"id": "page-17",
+					"title": "Hall Farm",
+					"description": "2021",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workshops",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/17"
+					}
+				},
+				{
+					"id": "page-18",
+					"title": "Paper Mill",
+					"description": "2020",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Houses",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/18"
+					}
+				},
+				{
+					"id": "page-19",
+					"title": "Hill Top",
+					"description": "2020",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Interiors",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/19"
+					}
+				},
+				{
+					"id": "page-20",
+					"title": "Oak Room",
+					"description": "2020",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workshops",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/20"
+					}
+				},
+				{
+					"id": "page-21",
+					"title": "Tea Rooms",
+					"description": "2019",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Houses",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/21"
+					}
+				},
+				{
+					"id": "page-22",
+					"title": "The Porch",
+					"description": "2019",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Interiors",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/22"
+					}
+				},
+				{
+					"id": "page-23",
+					"title": "Table by the Window",
+					"description": "2019",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Workshops",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/23"
+					}
+				}
+			]
+		}
+	},
+	"unlinked": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "page-1",
+					"title": "First idea",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"pageLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "page-2",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/projects/2"
+					}
+				}
+			]
+		}
 	}
 }
