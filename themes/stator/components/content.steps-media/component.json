@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A ruled selector list of steps beside an interface frame: choosing a step opens its description and shows its own picture. Works without scripts (every step and picture shows). Use for a product tour or a process with a screen for each step.",
+	"description": "A step-by-step tour with optional links and screenshots. Choose one screen at a time or show the whole guide with a picture beside each instruction.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -10,7 +10,10 @@
 		"product tour",
 		"selector",
 		"interface",
-		"how it works"
+		"how it works",
+		"documentation",
+		"guide",
+		"walkthrough"
 	],
 	"icon": "list-ordered",
 	"properties": {
@@ -64,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose a step to see that part of Taskline.",
+			"default": "Start with a note, give it an owner and send the result for review.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -77,13 +80,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Review the changes",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the reader sees.",
+					"default": "Read the reviewer’s note and open the task to see the latest draft.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -93,6 +96,30 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
+					},
+					"description": "Steps without pictures stay open when other steps have pictures."
+				},
+				"imagePhone": {
+					"type": "image",
+					"label": "Picture for phones",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "On a phone this replaces the larger picture. With no other picture, this one shows at every width."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 100
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			},
@@ -104,6 +131,15 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -113,6 +149,15 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -122,6 +167,15 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -131,12 +185,110 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
 			"max": 8,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"initialStep": {
+			"type": "number",
+			"label": "Start at step",
+			"description": "The first step to show. If this step has no picture in an illustrated tour, the nearest following picture opens, or the final one.",
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"default": 1,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-first"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "stage"
+					}
+				}
+			],
+			"group": "Tour"
+		},
+		"pictureFit": {
+			"type": "enum",
+			"default": "cover",
+			"label": "Picture fit",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Show the entire interface or enlarge a detail to fill the frame. A separate phone picture always shows in full.",
+			"group": "Pictures",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "guide"
+					},
+					"value": "contain"
+				}
+			]
+		},
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the centre of the rings under the copy or towards the end of the section. Turn them off for a solid background.",
+			"group": "Stage",
+			"default": "end",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "stage"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -145,7 +297,9 @@
 		"lead",
 		"steps.title",
 		"steps.description",
-		"steps.image"
+		"steps.image",
+		"steps.imagePhone",
+		"steps.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -213,6 +367,20 @@
 											"tag": "p",
 											"text": {
 												"$item": "description"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "stepLink",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
 											}
 										}
 									]
@@ -352,7 +520,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -376,8 +545,14 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
-				"shadow"
-			]
+				"shadow",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "steps"
 		},
 		"titleColumn": {
 			"nodeId": "titleColumn",
@@ -402,7 +577,40 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
+			],
+			"list": "steps"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
+		},
+		"stepLink": {
+			"nodeId": "stepLink",
+			"label": "Step link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"phonePicture": {
+			"nodeId": "phonePicture",
+			"label": "Phone picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"shadow",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -461,9 +669,23 @@
 				},
 				"stage": {
 					"label": "Picture on the stage, to the edge"
+				},
+				"guide": {
+					"label": "Guide with all steps open"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"steps.linkLabel": {
+			"has": [
+				"steps.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"picture",
+		"phonePicture"
+	]
 }
