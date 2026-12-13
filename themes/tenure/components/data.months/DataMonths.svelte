@@ -22,7 +22,7 @@
 		payText = 'The employer pays to the end of May and again from November.',
 		payUntil = 5,
 		payAgain = 11,
-		items = [],
+		items,
 		note = 'An illustration only. The terms of each policy determine what it pays.',
 		variant_tone = 'inverse',
 		so_text,

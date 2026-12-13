@@ -13,7 +13,7 @@
 		lead = '',
 		firstLabel = 'Savings',
 		secondLabel = 'Pension',
-		items = [],
+		items,
 		usePercentages = false,
 		showStart = false,
 		note = 'An example, before tax, charges and any growth.',

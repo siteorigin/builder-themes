@@ -19,7 +19,7 @@
 		placeholderNote = 'Before you publish, replace this with your firm’s legal name, its regulator, the register and your number.',
 		variant_tone = 'default',
 		so_text,
-		so_editing = false,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,

@@ -46,7 +46,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
-		so_editing = false,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,

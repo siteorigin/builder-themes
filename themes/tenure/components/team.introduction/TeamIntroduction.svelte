@@ -56,7 +56,7 @@
 		variant_layout = 'names',
 		so_text,
 		so_eager = false,
-		so_editing = false,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,

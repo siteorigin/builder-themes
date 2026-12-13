@@ -20,7 +20,7 @@
 		customInk = false,
 		ink = 'var(--so-color-accent)',
 		variant_tone = 'default',
-		so_editing = false,
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,

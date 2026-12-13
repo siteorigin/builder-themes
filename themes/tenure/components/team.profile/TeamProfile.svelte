@@ -53,7 +53,7 @@
 		variant_tone = 'default',
 		so_text,
 		so_eager = false,
-		so_editing = false,
+		so_editing,
 		so_o = undefined,
 		so_oi = undefined,
 		so_id = undefined,

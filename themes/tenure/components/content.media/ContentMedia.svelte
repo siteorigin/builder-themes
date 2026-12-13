@@ -31,7 +31,7 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
-		so_editing = false,
+		so_editing,
 		class: className = ''
 	} = $props();
 
