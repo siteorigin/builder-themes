@@ -80,6 +80,10 @@
 							</summary>
 							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
 								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+								{#if has(item.link) && has(item.linkLabel)}
+									<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text"
+										class={['faq__link', so_o?.answerLink, so_oi?.[item.id]?.answerLink]}>{item.linkLabel}</SoLink>
+								{/if}
 							</div>
 						</details>
 					{/if}
@@ -158,6 +162,12 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
+	:where(.faq__answer) :global(.faq__link) {
+		margin-block-start: var(--so-space-xs);
+		max-width: 100%;
+		min-height: max(44px, 2.75rem);
+		overflow-wrap: anywhere;
+	}
 	:global(.faq__action) {
 		min-height: max(44px, 2.75rem);
 		align-self: start;

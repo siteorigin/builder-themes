@@ -1995,5 +1995,336 @@
 				}
 			]
 		}
+	},
+	"next-step": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "What should I bring to my first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring any letters or notes you want to discuss. It helps to write down your questions beforehand."
+								}
+							]
+						}
+					],
+					"linkLabel": "Your first visit checklist",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first-visit"
+					}
+				},
+				{
+					"id": "item-2",
+					"question": "How long is a first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We allow extra time for a first visit so we can talk things through. We’ll confirm how long to set aside when you book."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"startingState": "first"
+		}
+	},
+	"next-step-quiet": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "What should I bring to my first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring any letters or notes you want to discuss. It helps to write down your questions beforehand."
+								}
+							]
+						}
+					],
+					"linkLabel": "See what happens when you arrive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "item-2",
+					"question": "How long is a first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We allow extra time for a first visit so we can talk things through. We’ll confirm how long to set aside when you book."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"startingState": "first"
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "reading"
+		}
+	},
+	"next-step-dark": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "What should I bring to my first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring any letters or notes you want to discuss. It helps to write down your questions beforehand."
+								}
+							]
+						}
+					],
+					"linkLabel": "Call reception",
+					"link": {
+						"type": "tel",
+						"target": "+441632960000"
+					}
+				},
+				{
+					"id": "item-2",
+					"question": "How long is a first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We allow extra time for a first visit so we can talk things through. We’ll confirm how long to set aside when you book."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"startingState": "first"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "column"
+		}
+	},
+	"long-next-step": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "What should I bring to my first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring any letters or notes you want to discuss. It helps to write down your questions beforehand."
+								}
+							]
+						}
+					],
+					"linkLabel": "Read about your first session and get directions to the waiting room before you set off",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first-visit"
+					}
+				},
+				{
+					"id": "item-2",
+					"question": "How long is a first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We allow extra time for a first visit so we can talk things through. We’ll confirm how long to set aside when you book."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"startingState": "first"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"missing-next-step": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "What should I bring to my first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring any letters or notes you want to discuss. It helps to write down your questions beforehand."
+								}
+							]
+						}
+					],
+					"linkLabel": "Your first visit checklist",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"question": "How long is a first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We allow extra time for a first visit so we can talk things through. We’ll confirm how long to set aside when you book."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"startingState": "first"
+		}
+	},
+	"missing-next-label": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "What should I bring to my first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring any letters or notes you want to discuss. It helps to write down your questions beforehand."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first-visit"
+					}
+				},
+				{
+					"id": "item-2",
+					"question": "How long is a first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We allow extra time for a first visit so we can talk things through. We’ll confirm how long to set aside when you book."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"startingState": "first"
+		}
+	},
+	"next-step-rtl": {
+		"props": {
+			"heading": "أسئلة يطرحها الناس قبل الحجز",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "ماذا أحضر معي؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "أحضر أي تقارير لديك وقائمة بأدويتك."
+								}
+							]
+						}
+					],
+					"linkLabel": "قائمة الزيارة الأولى",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first-visit"
+					}
+				},
+				{
+					"id": "item-2",
+					"question": "كم يستغرق الموعد الأول؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "أطول من المواعيد اللاحقة ليتسع الوقت للحديث."
+								}
+							]
+						}
+					]
+				}
+			],
+			"startingState": "first",
+			"actionLabel": "اطرح سؤالًا آخر",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"lang": "ar"
 	}
 }

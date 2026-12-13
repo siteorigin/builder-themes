@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "Questions and answers",
-	"description": "A ruled list beside the heading, a single column or a sequence of large sentences. Start with all answers closed, the first open or all open. For statements instead of questions, switch off FAQ structured data.",
+	"description": "A ruled list, one column or a sequence of large sentences. Each answer can link to a page, a file or someone to contact. Start with all answers closed, the first open or all open. Turn off FAQ structured data for statements.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -94,6 +94,21 @@
 					"codeForm": "blocks",
 					"required": true,
 					"sampleDefault": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link below the answer",
+					"default": "",
+					"maxLength": 96,
+					"description": "Use a short label that names the destination. Clear the label to hide the link."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
@@ -109,7 +124,12 @@
 								}
 							]
 						}
-					]
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -123,7 +143,12 @@
 								}
 							]
 						}
-					]
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -137,7 +162,12 @@
 								}
 							]
 						}
-					]
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
@@ -151,13 +181,19 @@
 								}
 							]
 						}
-					]
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 30,
 			"titleField": "question",
 			"sampleDefault": true,
-			"min": 0
+			"min": 0,
+			"description": "Give each question an answer. Add a link below it for a next step, such as a preparation checklist."
 		},
 		"structuredData": {
 			"type": "boolean",
@@ -230,6 +266,7 @@
 		"lead",
 		"items.question",
 		"items.answer",
+		"items.linkLabel",
 		"actionLabel"
 	],
 	"outline": {
@@ -316,6 +353,20 @@
 											"id": "answer",
 											"text": {
 												"$item": "answer"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "answerLink",
+											"label": {
+												"$item": "linkLabel"
+											},
+											"link": {
+												"$item": "link"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
 											}
 										}
 									]
@@ -461,6 +512,16 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"answerLink": {
+			"nodeId": "answerLink",
+			"label": "Link below the answer",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
