@@ -95,6 +95,13 @@ export const BARROW_PATTERNS: Pattern[] = [
       actionLabel: 'Ask about a tasting', actionLink: pageLink('contact')
     }, { variant: { layout: 'counter', tone: 'muted' } })
   ]),
+  pattern({ id: 'care-by-material', name: 'Care by material', description: 'Fabric samples open a close-up and washing instructions. All three print together.', category: 'content', tags: ['fabric', 'tabs', 'swatches', 'care', 'clothing'] }, (b) => [
+    b.place('tabs.showcase', {
+      tabs: defaultItems('tabs.showcase', 'tabs', (_, i) => ({
+        image: sampleImage(['alder-twill', 'alder-knit', 'alder-leather'][i])
+      }))
+    }, { variant: { layout: 'picture-first', navigation: 'swatches' } })
+  ]),
   pattern({ id: 'illustrated-method', name: 'Illustrated method', description: 'Demonstrate a product in four steps. Follow one picture at a time or print the whole guide.', category: 'content', tags: ['how to', 'steps', 'recipe', 'guide', 'instructions'] }, (b) => [
     b.place('content.steps-media', {
       steps: defaultItems('content.steps-media', 'steps', (_, i) => ({
