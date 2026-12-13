@@ -42,5 +42,151 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"left": {
+		"props": {
+			"heading": "The same take in four formats",
+			"lead": "We leave room either side of the subject for the final cuts.",
+			"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow jacket coiling rope at first light" },
+			"wideLabel": "Wide 16:9",
+			"frames": [
+				{ "id": "shape-4-3", "ratio": "4:3", "label": "TV 4:3" },
+				{ "id": "shape-4-5", "ratio": "4:5", "label": "Feed 4:5" },
+				{ "id": "shape-9-16", "ratio": "9:16", "label": "Story 9:16" }
+			],
+			"guideColor": { "token": "color.accent" }
+		},
+		"overrides": { "shot": { "base": { "var:subject": 0, "var:heightPosition": 50, "var:shade": 30 } } },
+		"variants": { "tone": "default", "layout": "guides" }
+	},
+	"right": {
+		"props": {
+			"heading": "The same take in four formats",
+			"lead": "We leave room either side of the subject for the final cuts.",
+			"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow jacket coiling rope at first light" },
+			"wideLabel": "Wide 16:9",
+			"frames": [
+				{ "id": "shape-3-2", "ratio": "3:2", "label": "Opening photograph" },
+				{ "id": "shape-2-3", "ratio": "2:3", "label": "Festival posters" },
+				{ "id": "shape-9-16", "ratio": "9:16", "label": "Story and end titles" }
+			]
+		},
+		"overrides": { "shot": { "base": { "var:subject": 100, "var:heightPosition": 0, "var:shade": 15 } } },
+		"variants": { "tone": "muted" }
+	},
+	"source-only": {
+		"props": {
+			"heading": "On the first crossing",
+			"lead": "",
+			"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow jacket coiling rope at first light" },
+			"wideLabel": "Wide 16:9",
+			"frames": []
+		}
+	},
+	"proofs": {
+		"props": {
+			"heading": "The same take in four formats",
+			"lead": "We leave room either side of the subject for the final cuts.",
+			"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow jacket coiling rope at first light" },
+			"wideLabel": "Wide 16:9",
+			"frames": [
+				{ "id": "shape-4-3", "ratio": "4:3", "label": "TV 4:3" },
+				{ "id": "shape-4-5", "ratio": "4:5", "label": "Feed 4:5" },
+				{ "id": "shape-9-16", "ratio": "9:16", "label": "Story 9:16" }
+			]
+		},
+		"variants": { "layout": "proofs", "tone": "inverse" },
+		"overrides": { "shot": { "base": { "var:subject": 41, "var:heightPosition": 50, "var:shade": 30 } } }
+	},
+	"portrait": {
+		"props": {
+			"heading": "The same take in four formats",
+			"lead": "We leave room either side of the subject for the final cuts.",
+			"image": {
+				"assetId": "@media:ar-portrait",
+				"alt": "Portrait of Alex Rowan, a designer with short wavy dark hair, holding up a large print of one vermilion circle"
+			},
+			"wideLabel": "Wide 16:9",
+			"frames": [
+				{ "id": "shape-4-3", "ratio": "4:3", "label": "TV 4:3" },
+				{ "id": "shape-4-5", "ratio": "4:5", "label": "Feed 4:5" },
+				{ "id": "shape-9-16", "ratio": "9:16", "label": "Story 9:16" }
+			]
+		},
+		"overrides": { "shot": { "base": { "var:subject": 50, "var:heightPosition": 20, "var:shade": 0 } } }
+	},
+	"long": {
+		"props": {
+			"heading": "The same take in four formats",
+			"lead": "We leave room either side of the subject for the final cuts.",
+			"image": { "assetId": "@media:gd-doors-tall", "alt": "A wedding planner at the open green doors of a village hall set with chairs" },
+			"wideLabel": "In the cinema and on the sides of our exhibition stands",
+			"frames": [
+				{ "id": "shape-4-3", "ratio": "4:3", "label": "The opening frame of the short film at the station" },
+				{ "id": "shape-4-5", "ratio": "4:5", "label": "A still from the feature for print and outdoor display" },
+				{ "id": "shape-9-16", "ratio": "9:16", "label": "SocialEditWithoutSpacesToCheckSmallDevices" }
+			]
+		},
+		"overrides": { "shot": { "base": { "var:subject": 91, "var:heightPosition": 60, "var:shade": 50 } } },
+		"variants": { "tone": "inverse" }
+	},
+	"matching": {
+		"props": {
+			"heading": "The same take in four formats",
+			"lead": "We leave room either side of the subject for the final cuts.",
+			"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow jacket coiling rope at first light" },
+			"wideLabel": "Wide 16:9",
+			"frames": [
+				{ "id": "shape-a", "ratio": "1:1", "label": "Square cover" },
+				{ "id": "shape-b", "ratio": "1:1", "label": "Square label" },
+				{ "id": "shape-c", "ratio": "1:1", "label": "Square poster" }
+			]
+		}
+	},
+	"arabic": {
+		"props": {
+			"heading": "مشهد واحد، ثلاث شاشات",
+			"lead": "صممنا عدة نسخ من اللقطة نفسها.",
+			"image": { "assetId": "@media:fc-ferry", "alt": "عامل على سطح العبّارة" },
+			"wideLabel": "الشاشة الكبيرة",
+			"frames": [ { "id": "shape-1-1", "ratio": "1:1", "label": "مربع" }, { "id": "shape-9-16", "ratio": "9:16", "label": "الهاتف" } ]
+		},
+		"lang": "ar",
+		"overrides": { "shot": { "base": { "var:subject": 41, "var:heightPosition": 50, "var:shade": 30 } } },
+		"variants": { "tone": "muted" }
+	},
+	"unlabelled": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow jacket coiling rope at first light" },
+			"wideLabel": "",
+			"frames": [
+				{ "id": "shape-4-3", "ratio": "4:3", "label": "" },
+				{ "id": "shape-4-5", "ratio": "4:5", "label": "" },
+				{ "id": "shape-9-16", "ratio": "9:16", "label": "" }
+			]
+		},
+		"overrides": { "shot": { "base": { "var:subject": 50, "var:heightPosition": 90, "var:shade": 45 } } }
+	},
+	"missing": {
+		"props": {
+			"heading": "One shot, three frames",
+			"lead": "Framed on the day for every screen it will be watched on.",
+			"image": { "assetId": null, "alt": "" },
+			"wideLabel": "Wide 16:9",
+			"frames": [ { "id": "square", "ratio": "1:1", "label": "Square 1:1" }, { "id": "tall", "ratio": "9:16", "label": "Upright 9:16" } ]
+		}
+	},
+	"no-content": { "props": { "heading": "", "lead": "", "image": { "assetId": null, "alt": "" } } },
+	"one-proof": {
+		"props": {
+			"heading": "The trailer in two formats",
+			"lead": "Framed on the day for every screen it will be watched on.",
+			"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow jacket coiling rope at first light" },
+			"wideLabel": "Wide 16:9",
+			"frames": [ { "id": "shape-9-16", "ratio": "9:16", "label": "Phone" } ]
+		},
+		"variants": { "layout": "proofs" }
 	}
 }
