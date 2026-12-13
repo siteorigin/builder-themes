@@ -148,9 +148,9 @@
 	   copy from desktop up: the owner drags it between the two. */
 	.hero__intro {
 		--hero-split: 7;
+		display: grid;
 		flex-basis: 100%;
 		min-width: 0;
-		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		width: 100%;
@@ -238,12 +238,11 @@
 		width: 100%;
 	}
 
-	/* The window shares its rows with the figure. Reserve room for the full title, some picture and the caption
-	   even when a wide crop meets a narrow screen or enlarged type. Without a crop, the picture sets the height. */
+	/* A figure crop includes its caption. The gap belongs between the picture and caption alone. */
 	.hero__figure {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: min-content minmax(6rem, 1fr);
+		grid-template-rows: 1fr;
 		row-gap: var(--so-space-sm);
 		min-width: 0;
 		width: 100%;
@@ -251,13 +250,12 @@
 		object-fit: cover;
 	}
 
-	/* A light window, whatever the section's tone: the picture of the product sits on the page it would sit on. */
+	/* A light window, whatever the section's tone. Reserve space for the window bar and some picture under it.
+	   On narrow frames let the image's own crop set the minimum so enlarged labels never squeeze it out. */
 	.hero__frame {
-		grid-row: 1 / 3;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: subgrid;
-		row-gap: 0;
+		display: flex;
+		flex-direction: column;
+		min-height: 10rem;
 		object-fit: inherit;
 		object-position: inherit;
 		overflow: clip;
@@ -268,12 +266,15 @@
 		box-shadow: var(--so-shadow-md);
 	}
 
-	/* With no window round it the picture is a stage: the width of the page, in the theme's picture corners and edge. */
-	.hero__figure:where(.hero--frame-plain *) {
-		grid-template-rows: minmax(6rem, 1fr);
+	@media (max-width: 767.98px) {
+		.hero__frame {
+			min-height: auto;
+		}
 	}
+
+	/* With no window round it the picture is a stage: the width of the page, in the theme's picture corners and edge. */
 	.hero__frame:where(.hero--frame-plain *) {
-		grid-row: -2 / -1;
+		min-height: 6rem;
 		border: var(--so-border-mat, 1px solid transparent);
 		border-radius: var(--so-radius-frame, var(--so-radius-lg));
 		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
@@ -282,6 +283,7 @@
 	/* The window's bar: the dots at the start, the title centred, an empty column of the dots' width at the end. */
 	.hero__chrome {
 		display: grid;
+		flex: none;
 		grid-template-columns: min(2.25rem, 15%) minmax(0, 1fr) min(2.25rem, 15%);
 		align-items: center;
 		gap: var(--so-space-xs);
@@ -317,8 +319,7 @@
 	}
 
 	:where(.hero__frame) :global(.hero__media) {
-		grid-row: -2 / -1;
-		height: 100%;
+		flex: 1 1 auto;
 		width: 100%;
 		min-height: 0;
 		aspect-ratio: 4 / 3;
@@ -347,7 +348,10 @@
 	}
 	@media (min-width: 768px) {
 		.hero__figure:where(.hero--frame-plain *):where(:has(figcaption)) {
-			grid-template-rows: auto minmax(6rem, 1fr);
+			grid-template-rows: auto 1fr;
+		}
+		.hero__frame:where(.hero--frame-plain *) {
+			grid-row: -2 / -1;
 		}
 	}
 	:where(.hero--frame-plain) .hero__caption {

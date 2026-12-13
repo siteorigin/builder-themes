@@ -11,8 +11,8 @@
 	},
 	"hero.screenshot": {
 		"check": "static",
-		"shipped": "cad39796ee688c3d828848a41015661d2990d5f9b957503e156013c4b4761f74",
-		"unmarked": "9d29e540c7e461c8ce9cedf67923ee918f91447e3dd61d7d92154cab5174566b"
+		"shipped": "2170e6aff6f6928d1ff51b424ef68f3ef9aad20a7e7212c6d8317b97dce62c66",
+		"unmarked": "5777fce44489d590321f30ae654c7b0ef24b28e6fcaa011712a9f0e309a2dcf2"
 	},
 	"intro.page": {
 		"check": "static",
