@@ -107,7 +107,7 @@
 		--intro-share: 7;
 	}
 	@media (min-width: 768px) {
-		:where(.intro--layout-split .intro__content:has(> .intro__title + .intro__lead)) {
+		:where(.intro--layout-split .intro__content:has(> .intro__title + .intro__description)) {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
