@@ -186,117 +186,138 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "first",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "beforeLabel",
-							"tag": "p",
-							"text": {
-								"$prop": "beforeLabel"
-							},
-							"when": {
-								"$prop": "beforeLabel"
-							}
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
 						},
 						{
-							"kind": "text",
-							"id": "beforeNote",
-							"tag": "p",
-							"text": {
-								"$prop": "beforeNote"
-							},
-							"when": {
-								"$prop": "beforeNote"
-							}
-						}
-					],
-					"when": {
-						"$prop": "before"
-					}
-				},
-				{
-					"kind": "element",
-					"id": "second",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "afterLabel",
-							"tag": "p",
-							"text": {
-								"$prop": "afterLabel"
-							},
-							"when": {
-								"$prop": "afterLabel"
-							}
+							"kind": "element",
+							"id": "board",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "first",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "beforeLabel",
+											"tag": "p",
+											"text": {
+												"$prop": "beforeLabel"
+											},
+											"when": {
+												"$prop": "beforeLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "beforeNote",
+											"tag": "p",
+											"text": {
+												"$prop": "beforeNote"
+											},
+											"when": {
+												"$prop": "beforeNote"
+											}
+										}
+									],
+									"when": {
+										"$prop": "before"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "second",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "afterLabel",
+											"tag": "p",
+											"text": {
+												"$prop": "afterLabel"
+											},
+											"when": {
+												"$prop": "afterLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "afterNote",
+											"tag": "p",
+											"text": {
+												"$prop": "afterNote"
+											},
+											"when": {
+												"$prop": "afterNote"
+											}
+										}
+									],
+									"when": {
+										"$prop": "after"
+									}
+								}
+							]
 						},
 						{
-							"kind": "text",
-							"id": "afterNote",
-							"tag": "p",
-							"text": {
-								"$prop": "afterNote"
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
 							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "text",
 							"when": {
-								"$prop": "afterNote"
+								"$prop": "actionLabel"
 							}
 						}
-					],
-					"when": {
-						"$prop": "after"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "text",
-					"when": {
-						"$prop": "actionLabel"
-					}
+					]
 				}
 			]
 		}

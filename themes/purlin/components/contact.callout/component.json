@@ -181,97 +181,121 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "phone",
-					"tag": "p",
-					"text": {
-						"$prop": "phone"
-					},
-					"when": {
-						"$prop": "phone"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "hours",
-					"tag": "p",
-					"text": {
-						"$prop": "hours"
-					},
-					"when": {
-						"$prop": "hours"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "area",
-					"tag": "p",
-					"text": {
-						"$prop": "area"
-					},
-					"when": {
-						"$prop": "area"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					},
-					"when": {
-						"$prop": "note"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "text",
-					"when": {
-						"$prop": "actionLabel"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "line",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "phone",
+									"link": {
+										"$prop": "phoneLink"
+									},
+									"label": {
+										"$prop": "phone"
+									},
+									"when": {
+										"$prop": "phone"
+									},
+									"appearance": "plain"
+								},
+								{
+									"kind": "text",
+									"id": "hours",
+									"tag": "p",
+									"text": {
+										"$prop": "hours"
+									},
+									"when": {
+										"$prop": "hours"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "area",
+									"tag": "p",
+									"text": {
+										"$prop": "area"
+									},
+									"when": {
+										"$prop": "area"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
 				}
 			]
 		}
