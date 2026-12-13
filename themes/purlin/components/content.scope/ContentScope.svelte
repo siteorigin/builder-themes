@@ -19,9 +19,9 @@
 		headingLevel = 'h2',
 		lead = '',
 		includedHeading = 'Included',
-		included = [],
+		included,
 		excludedHeading = 'Not included',
-		excluded = [],
+		excluded,
 		note = '',
 		actionLabel = '',
 		actionLink,
@@ -328,6 +328,8 @@
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 		align-content: start; row-gap: var(--so-space-lg);
 		padding: var(--so-space-xl) var(--scope-pad);
 	}
@@ -408,6 +410,8 @@
 		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 		--scope-ink: currentColor;
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 		--scope-rule: color-mix(in srgb, currentColor 34%, transparent);

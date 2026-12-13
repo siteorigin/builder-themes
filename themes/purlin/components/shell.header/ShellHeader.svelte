@@ -700,7 +700,8 @@
 		margin-block-start: -0.2em;
 		border: solid currentColor;
 		border-width: 0;
-		border-right-width: 2px;
+		direction: ltr;
+		border-inline-end-width: 2px;
 		border-block-end-width: 2px;
 		transform: rotate(45deg);
 	}
@@ -786,7 +787,8 @@
 		margin-block-start: -0.2rem;
 		border: solid currentColor;
 		border-width: 0;
-		border-right-width: 2px;
+		direction: ltr;
+		border-inline-end-width: 2px;
 		border-block-end-width: 2px;
 		transform: rotate(45deg);
 	}
