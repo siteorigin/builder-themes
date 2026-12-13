@@ -197,7 +197,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-md);
-		column-gap: var(--so-space-xl);
+		column-gap: var(--so-grid-gutter);
 		align-items: start;
 	}
 	.diary__when {
@@ -305,7 +305,7 @@
 			text-align: center;
 		}
 		.diary__entry {
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-xl)) * var(--diary-date) / 12)) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--diary-date) / 12)) minmax(0, 1fr);
 			align-items: first baseline;
 		}
 		.diary__when {
@@ -335,7 +335,7 @@
 	}
 	@container (min-width: 56rem) {
 		.diary__entry {
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-xl) * 2) * var(--diary-date) / 12)) minmax(0, 1fr) minmax(0, 22%);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter) * 2) * var(--diary-date) / 12)) minmax(0, 1fr) minmax(0, 22%);
 		}
 		:where(.diary__list:not(:has(.diary__when))) .diary__story {
 			grid-column: 1 / 3;

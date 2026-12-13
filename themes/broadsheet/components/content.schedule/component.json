@@ -521,7 +521,6 @@
 			"nodeId": "entry",
 			"label": "Event",
 			"styleControls": [
-				"columnGap",
 				"rowGap"
 			],
 			"list": "items"
