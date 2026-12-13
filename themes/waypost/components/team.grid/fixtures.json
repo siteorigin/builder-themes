@@ -1758,5 +1758,133 @@
 		"variants": {
 			"layout": "directory"
 		}
+	},
+	"portraitWidthScale-min": {
+		"variants": {
+			"layout": "ask"
+		},
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third Person",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitWidthScale": 80
+				}
+			}
+		}
+	},
+	"portraitWidthScale-max": {
+		"variants": {
+			"layout": "ask"
+		},
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third Person",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitWidthScale": 120
+				}
+			}
+		}
 	}
 }

@@ -397,5 +397,25 @@
 		"variants": {
 			"layout": "media-start"
 		}
+	},
+	"copyShare-max": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-dining",
+				"alt": "The breakfast room"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
 	}
 }

@@ -426,5 +426,42 @@
 			"tone": "inverse"
 		},
 		"lang": "ar"
+	},
+	"website-and-document": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Send a proposal",
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "site",
+					"type": "url",
+					"label": "Website",
+					"name": "website",
+					"placeholder": "https://example.com"
+				},
+				{
+					"id": "document",
+					"type": "file",
+					"label": "Route outline",
+					"name": "route",
+					"accept": ".pdf,application/pdf",
+					"hint": "One PDF file."
+				},
+				{
+					"id": "interest",
+					"type": "hidden",
+					"name": "interest",
+					"value": "guides",
+					"label": "Interest"
+				}
+			]
+		}
 	}
 }

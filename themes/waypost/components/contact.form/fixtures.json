@@ -2502,5 +2502,98 @@
 			"tone": "inverse"
 		},
 		"lang": "ar"
+	},
+	"summer-only": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-4",
+					"label": "Website",
+					"name": "website",
+					"type": "url",
+					"required": false,
+					"placeholder": "https://"
+				},
+				{
+					"id": "field-5",
+					"label": "A number",
+					"name": "number",
+					"type": "number",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-6",
+					"label": "First night",
+					"name": "date",
+					"type": "date",
+					"required": false,
+					"placeholder": "",
+					"minDate": "2028-05-01",
+					"maxDate": "2028-09-30"
+				},
+				{
+					"id": "field-7",
+					"label": "A time",
+					"name": "time",
+					"type": "time",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-8",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "A placeholder in the long text field"
+				},
+				{
+					"id": "context",
+					"type": "hidden",
+					"label": "Enquiry type",
+					"name": "interest",
+					"value": "summer"
+				}
+			],
+			"heading": "Ask about summer dates",
+			"next": [],
+			"routes": [],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to reply about your stay."
+						}
+					]
+				}
+			]
+		}
 	}
 }

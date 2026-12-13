@@ -2913,5 +2913,416 @@
 				}
 			}
 		]
+	},
+	"overlapDepth-min": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			}
+		},
+		"variants": {
+			"layout": "panel-below"
+		},
+		"after": [
+			{
+				"component": "facts.band",
+				"props": {
+					"items": [
+						{
+							"id": "i1",
+							"label": "Rooms",
+							"value": "14",
+							"icon": ""
+						},
+						{
+							"id": "i2",
+							"label": "Check-in",
+							"value": "From 3pm",
+							"icon": ""
+						},
+						{
+							"id": "i3",
+							"label": "Setting",
+							"value": "River valley",
+							"icon": ""
+						},
+						{
+							"id": "i4",
+							"label": "Arrival",
+							"value": "By road or rail",
+							"icon": ""
+						}
+					]
+				},
+				"variants": {
+					"layout": "overlap",
+					"tone": "panel"
+				}
+			}
+		],
+		"overrides": {
+			"root": {
+				"base": {
+					"var:overlapDepth": 0
+				}
+			}
+		}
+	},
+	"overlapDepth-max": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			}
+		},
+		"variants": {
+			"layout": "panel-below"
+		},
+		"after": [
+			{
+				"component": "facts.band",
+				"props": {
+					"items": [
+						{
+							"id": "i1",
+							"label": "Rooms",
+							"value": "14",
+							"icon": ""
+						},
+						{
+							"id": "i2",
+							"label": "Check-in",
+							"value": "From 3pm",
+							"icon": ""
+						},
+						{
+							"id": "i3",
+							"label": "Setting",
+							"value": "River valley",
+							"icon": ""
+						},
+						{
+							"id": "i4",
+							"label": "Arrival",
+							"value": "By road or rail",
+							"icon": ""
+						}
+					]
+				},
+				"variants": {
+					"layout": "overlap",
+					"tone": "panel"
+				}
+			}
+		],
+		"overrides": {
+			"root": {
+				"base": {
+					"var:overlapDepth": 150
+				}
+			}
+		}
+	},
+	"besidePictureWidth-min": {
+		"props": {
+			"eyebrow": "A holiday cottage above a pebble bay",
+			"heading": "Wake to the sound of the sea",
+			"lead": "A whitewashed stone cottage for up to five, a short walk from the beach.",
+			"primaryLabel": "Ask about dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See the rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "An enquiry is not a reservation.",
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": "A whitewashed cottage with a teal door above a pebble bay"
+			},
+			"factsLabel": "The cottage at a glance",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-beside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:besidePictureWidth": 11
+				}
+			}
+		}
+	},
+	"besidePictureWidth-max": {
+		"props": {
+			"eyebrow": "A holiday cottage above a pebble bay",
+			"heading": "Wake to the sound of the sea",
+			"lead": "A whitewashed stone cottage for up to five, a short walk from the beach.",
+			"primaryLabel": "Ask about dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See the rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "An enquiry is not a reservation.",
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": "A whitewashed cottage with a teal door above a pebble bay"
+			},
+			"factsLabel": "The cottage at a glance",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-beside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:besidePictureWidth": 15
+				}
+			}
+		}
+	},
+	"panelStep-min": {
+		"props": {
+			"eyebrow": "A holiday cottage above a pebble bay",
+			"heading": "Wake to the sound of the sea",
+			"lead": "A whitewashed stone cottage for up to five, a short walk from the beach.",
+			"primaryLabel": "Ask about dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See the rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "An enquiry is not a reservation.",
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": "A whitewashed cottage with a teal door above a pebble bay"
+			},
+			"factsLabel": "The cottage at a glance",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-beside"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:panelStep": 0
+				}
+			}
+		}
+	},
+	"panelStep-max": {
+		"props": {
+			"eyebrow": "A holiday cottage above a pebble bay",
+			"heading": "Wake to the sound of the sea",
+			"lead": "A whitewashed stone cottage for up to five, a short walk from the beach.",
+			"primaryLabel": "Ask about dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See the rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "An enquiry is not a reservation.",
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": "A whitewashed cottage with a teal door above a pebble bay"
+			},
+			"factsLabel": "The cottage at a glance",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-beside"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:panelStep": 125
+				}
+			}
+		}
+	},
+	"flush-strip": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			}
+		},
+		"variants": {
+			"shape": "strip",
+			"layout": "panel-flush"
+		}
+	},
+	"short-opening": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			}
+		},
+		"variants": {
+			"tone": "sand",
+			"layout": "panel-below",
+			"shape": "strip"
+		}
 	}
 }

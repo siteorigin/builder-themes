@@ -1471,5 +1471,96 @@
 			"homes": [],
 			"primaryLabel": "Ask for details"
 		}
+	},
+	"muted-homes": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 4,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering"
+		}
 	}
 }
