@@ -41,5 +41,125 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"keys": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing and repairs",
+			"lead": "What each job involves.",
+			"count": 6,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "keys",
+			"tone": "inverse"
+		}
+	},
+	"keys-small": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing and repairs",
+			"lead": "What each job involves.",
+			"count": 6,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "keys",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:thumbnailScale": 75
+				}
+			}
+		}
+	},
+	"keys-large": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing and repairs",
+			"lead": "What each job involves.",
+			"count": 6,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "keys",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:thumbnailScale": 125
+				}
+			}
+		}
+	},
+	"keys-everything": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing and repairs",
+			"lead": "What each job involves.",
+			"count": 7,
+			"showDate": true,
+			"showAuthor": false,
+			"showCategories": true,
+			"columns": "2",
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "keys"
+		}
+	},
+	"heat": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing and repairs",
+			"lead": "What each job involves.",
+			"count": 6,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "heat",
+			"tone": "brand"
+		}
+	},
+	"switches": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing and repairs",
+			"lead": "What each job involves.",
+			"count": 6,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "switches",
+			"tone": "brand"
+		}
+	},
+	"parts": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Servicing and repairs",
+			"lead": "What each job involves.",
+			"count": 6,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "parts",
+			"tone": "brand"
+		}
 	}
 }

@@ -309,7 +309,43 @@
 				"paddingBlock",
 				"paddingInline",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--signup-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the width the introduction takes beside the form, where the block is wide enough for both.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide form"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Introduction side",
+			"styleControls": []
+		},
+		"formColumn": {
+			"nodeId": "formColumn",
+			"label": "Form side",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -343,6 +379,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Fields",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"label": {
@@ -383,6 +426,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and form",
+			"part": "inner",
+			"variable": "introShare",
+			"between": [
+				"introColumn",
+				"formColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

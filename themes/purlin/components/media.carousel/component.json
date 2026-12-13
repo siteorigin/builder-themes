@@ -197,7 +197,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"slideGapScale": {
+					"css": "--carousel-gap-scale",
+					"kind": "number",
+					"label": "Slide spacing",
+					"description": "How much space there is between the slides, as a percentage of the usual space.",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Tight"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 140,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -241,6 +267,13 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Slide and caption",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"image": {

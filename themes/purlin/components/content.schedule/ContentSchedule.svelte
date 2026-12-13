@@ -67,7 +67,7 @@
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
-			<div class="schedule__body">
+			<div class={['schedule__body', so_o?.body]}>
 				{#each days as day (day.id)}
 					<div class="schedule__day">
 						{#if has(day.label)}
@@ -122,6 +122,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -132,6 +133,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.schedule__lead {
@@ -150,6 +153,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		padding-block: var(--so-space-sm);
 		border-block-start: 2px solid currentColor;
 	}

@@ -29,7 +29,7 @@
 
 <style>
 	/*
-	 * Purlin's options: each group's name in small Space Grotesk, the values as squared choices at least 44px tall
+	 * Purlin's options: each group's name in small Archivo, the values as squared choices at least 44px tall
 	 * (the runtime's), the chosen one ringed in the ink. Dropdowns and swatches follow the same corners.
 	 */
 	.variant-selector { max-width: 32rem; }

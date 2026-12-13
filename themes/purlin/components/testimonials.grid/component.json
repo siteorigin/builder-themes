@@ -382,7 +382,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"columnGap"
 			],
 			"list": "items"
 		},
@@ -411,7 +412,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"columnGap"
 			],
 			"list": "items"
 		},

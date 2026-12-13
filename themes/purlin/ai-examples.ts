@@ -16,14 +16,13 @@ export const PURLIN_EXAMPLES: AiExample[] = [
     componentId: 'hero.split',
     keywords: ['home', 'homepage', 'hero', 'landing', 'trade', 'service', 'electrician', 'plumber', 'local', 'quote'],
     description: 'Home page opening for a local trade: the service and the area, a quote action and a call',
-    props: { eyebrow: 'Electrician in Fernhill', heading: 'Rewires, repairs and new circuits, done tidily', lead: 'We cover Fernhill, Ashgrove and Riverside. Tell us what you need and we will come back with a clear quote.', primaryLabel: 'Request a quote', primaryLink: '/contact/', secondaryLabel: 'See our services', secondaryLink: '/services/', image: NO_IMAGE }
+    props: { eyebrow: 'Electrician in Fernhill', heading: 'Rewires, repairs and new circuits, done tidily', lead: 'We cover Fernhill, Ashgrove and Riverside. Tell us what you need and we will come back with a clear quote.', primaryLabel: 'Request a quote', primaryLink: '/contact/', secondaryLabel: 'See our services', secondaryLink: '/services/', image: NO_IMAGE, services: [{ label: 'Fault finding', note: 'Tripping circuits, dead sockets', link: '/services/' }, { label: 'Lighting', note: 'Indoors and in the garden', link: '/services/' }, { label: 'Rewires', note: 'One room or the whole house', link: '/services/' }] }
   },
   {
     id: 'hero-split-booking-request',
     componentId: 'hero.split',
     keywords: ['hero', 'booking', 'garage', 'workshop', 'car', 'mot', 'service', 'groomer', 'dog', 'appointment'],
     description: 'Opening for a business that takes booking requests rather than confirmed bookings',
-    variant: 'muted',
     props: { eyebrow: 'Car servicing and repairs', heading: 'Servicing and repairs for the cars on your street', lead: 'Send us the details and a preferred day. We will reply to confirm, or to suggest another time.', primaryLabel: 'Request a booking', primaryLink: '/book/', secondaryLabel: 'Location and hours', secondaryLink: '/contact/', image: NO_IMAGE }
   },
   {

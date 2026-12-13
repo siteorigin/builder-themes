@@ -106,7 +106,31 @@
 		--contact-rule: color-mix(in srgb, currentColor 26%, transparent);
 		--contact-quiet: color-mix(in srgb, currentColor 80%, transparent);
 		--contact-field: color-mix(in srgb, currentColor 8%, transparent);
+	}	/* The opening sign's ground, for a section that opens its page. */
+	:where(.contact--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--contact-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--contact-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
+	/* The highlight as a whole panel: the board at its loudest. */
+	:where(.contact--tone-accent) {
+		background-color: var(--so-color-accent);
+		color: var(--so-color-on-accent, var(--so-color-text));
+		--contact-rule: color-mix(in srgb, currentColor 34%, transparent);
+		--contact-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-on-accent, var(--so-color-text));
+		--so-surface-ink-text: var(--so-color-accent);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: currentColor;
+	}
+
 	.contact__inner {
 		--contact-split: 5;
 		display: grid;
@@ -116,7 +140,7 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	.contact__intro { display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; max-width: 36rem; }
+	.contact__intro { --contact-sign-split: 7; display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; max-width: 36rem; }
 	.contact__eyebrow {
 		display: flex;
 		align-items: center;
@@ -126,6 +150,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -136,8 +161,19 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}	/* As a page's title the heading takes the page title's size. */
+	.contact__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
+
 	.contact__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--contact-quiet); text-wrap: pretty; }
 
 	.contact__content { display: grid; align-content: start; gap: var(--so-space-lg); min-width: 0; }
@@ -171,6 +207,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--contact-quiet);
 	}
@@ -202,6 +239,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: 1.05;
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 	}
 	/* A linked value is a tap target the size of its whole row. */
 	:where(.contact__method) :global(a.contact__value)::after { content: ''; position: absolute; inset: 0; }
@@ -223,6 +262,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 	}
 	:where(.contact--layout-desk) .contact__lead { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); letter-spacing: 0; }
 	:where(.contact--layout-desk) .contact__method { grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: var(--so-space-sm); row-gap: 0; padding-block: var(--so-space-sm); }
@@ -231,7 +272,7 @@
 	:where(.contact--layout-desk .contact__method) :global(.contact__value) { min-height: 1.75rem; font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
 	/* The number is the card's one large thing, on an amber key: the theme's highlight, kept to a small square. */
 	:where(.contact--layout-desk) .contact__method--primary { grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--so-space-md); padding-block: var(--so-space-md); }
-	:where(.contact--layout-desk .contact__method--primary) .contact__icon { width: 2.75rem; height: 2.75rem; margin: 0; background: var(--so-color-accent); color: var(--so-color-text); }
+	:where(.contact--layout-desk .contact__method--primary) .contact__icon { width: 2.75rem; height: 2.75rem; margin: 0; background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-text)); }
 	:where(.contact--layout-desk .contact__method--primary .contact__icon) :global(.so-icon) { width: 1.35rem; height: 1.35rem; }
 	:where(.contact--layout-desk .contact__method--primary) :global(.contact__value) {
 		min-height: 2.75rem;
@@ -254,7 +295,32 @@
 	:where(.contact--layout-desk) :global(.contact__action--card) { display: flex; width: 100%; min-height: 2.75rem; justify-content: center; }
 	@media (forced-colors: active) { :where(.contact--layout-desk) { border: 1px solid CanvasText; } }
 
+	/* The phone sign: the heading, then the number as the largest thing on the page, and the other ways in one ruled row
+	   under it. It opens a page for a business people ring. */
+	:where(.contact--layout-sign) .contact__inner { gap: var(--so-space-lg); }
+	:where(.contact--layout-sign) .contact__list { border-block-end: 0; }
+	:where(.contact--layout-sign) .contact__method { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+	:where(.contact--layout-sign) .contact__icon { display: none; }
+	:where(.contact--layout-sign .contact__method) :global(.contact__value) { font-size: var(--so-text-body-size); }
+	:where(.contact--layout-sign) .contact__method--primary { border-block-start: 0; padding-block: 0 var(--so-space-lg); }
+	:where(.contact--layout-sign) .contact__method--primary:where(:not(:last-child)) { border-block-end: 0; }
+	:where(.contact--layout-sign .contact__method--primary) :global(.contact__value) {
+		font-size: calc(var(--so-text-display-size) * 1.04);
+		line-height: 1;
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		text-decoration: none;
+	}
+
+	/* From a tablet's width the details under the number share one row. */
+	@media (min-width: 640px) and (max-width: 1023.98px) {
+		:where(.contact--layout-sign) .contact__list { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); column-gap: var(--so-grid-gutter); }
+		:where(.contact--layout-sign) .contact__method--primary { grid-column: 1 / -1; }
+	}
+	@container (min-width: 40rem) { :where(.contact--layout-sign .contact__method--primary) :global(.contact__value) { font-size: calc(var(--so-text-display-size) * 1.4); } }
 	@container (min-width: 60rem) {
+		:where(.contact--layout-sign .contact__method--primary) :global(.contact__value) { font-size: calc(var(--so-text-display-size) * 1.75); }
 		.contact__inner {
 			--contact-columns: max(2, var(--so-grid-columns));
 			--contact-line: calc(round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-split) / 12)), 1) + 1);
@@ -268,6 +334,11 @@
 		:where(.contact--layout-desk) .contact__inner { grid-template-columns: minmax(0, 1fr); }
 		:where(.contact--layout-desk) .contact__content, :where(.contact--layout-desk) .contact__list { grid-column: 1 / -1; }
 		.contact__content:where(:only-child) { grid-column: 1 / -1; }
+		:where(.contact--layout-sign) .contact__content, :where(.contact--layout-sign) .contact__list { grid-column: 1 / -1; }
+		:where(.contact--layout-sign) .contact__intro { grid-template-columns: calc((100% - var(--so-space-xl)) * var(--contact-sign-split) / 12) minmax(0, 1fr); column-gap: var(--so-space-xl); align-items: end; max-width: none; }
+		:where(.contact--layout-sign .contact__intro) > .contact__eyebrow { grid-column: 1 / -1; }
+		:where(.contact--layout-sign) .contact__list { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: var(--so-grid-gutter); }
+		:where(.contact--layout-sign) .contact__method--primary { grid-column: 1 / -1; }
 	}
 	@media (forced-colors: active) { .contact__eyebrow::before { background: Highlight; } }
 </style>

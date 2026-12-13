@@ -254,8 +254,55 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the introduction takes beside the steps, from desktop up, in the split layout. The steps start a column after it.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide steps"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"growthScale": {
+					"css": "--steps-growth",
+					"kind": "number",
+					"label": "Growth",
+					"description": "How large the leaves and blossom on the branches are, in percent. Only the fruit tree layout has them.",
+					"min": 75,
+					"max": 120,
+					"step": 5,
+					"default": 100
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Introduction side",
+			"styleControls": []
+		},
+		"listColumn": {
+			"nodeId": "listColumn",
+			"label": "Steps side",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -283,6 +330,15 @@
 				"maxWidth"
 			]
 		},
+		"step": {
+			"nodeId": "step",
+			"label": "Steps",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			],
+			"list": "steps"
+		},
 		"marker": {
 			"nodeId": "marker",
 			"label": "Marker",
@@ -307,7 +363,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -331,6 +388,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"introColumn",
+				"listColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -361,6 +432,9 @@
 				},
 				"list": {
 					"label": "Compact list"
+				},
+				"espalier": {
+					"label": "On a trained fruit tree"
 				}
 			}
 		}

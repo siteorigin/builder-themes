@@ -292,6 +292,16 @@
 							"label": "Wide steps"
 						}
 					]
+				},
+				"frameHeight": {
+					"css": "--tour-frame",
+					"kind": "number",
+					"label": "Picture height",
+					"description": "How tall each picture is, as a percentage of the screen’s width, from a tablet up. It is never taller than the screen. Only the layout with one view, stage by stage, has it.",
+					"min": 40,
+					"max": 66,
+					"step": 2,
+					"default": 52
 				}
 			}
 		},
@@ -317,7 +327,10 @@
 			"label": "Step title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlockStart",
+				"paddingBlockEnd",
+				"minHeight"
 			]
 		},
 		"stepText": {
@@ -325,7 +338,9 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlockEnd",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -342,6 +357,14 @@
 				"radius",
 				"shadow"
 			]
+		},
+		"stepFrame": {
+			"nodeId": "stepFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"height"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -385,6 +408,12 @@
 				},
 				"media-first": {
 					"label": "Picture first"
+				},
+				"props": {
+					"label": "On steel props"
+				},
+				"built": {
+					"label": "One view, stage by stage"
 				}
 			}
 		}

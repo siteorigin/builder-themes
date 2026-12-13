@@ -146,7 +146,8 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			]
 		},
 		"columns": {
@@ -196,6 +197,13 @@
 				"aspectRatio",
 				"radius",
 				"background"
+			]
+		},
+		"thumbnails": {
+			"nodeId": "thumbnails",
+			"label": "Thumbnails",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"thumbnail": {
@@ -294,7 +302,8 @@
 			"label": "Description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlockStart"
 			]
 		}
 	},

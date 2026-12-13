@@ -52,7 +52,7 @@
 <style>
 	/*
 	 * Purlin's feature: one service or point as a squared, hairline-ruled block. A work picture in a 3:2 frame at the top
-	 * (or a square icon tile when there is none), a Space Grotesk title, one short line, a plain text link. A badge is a
+	 * (or a square icon tile when there is none), a Archivo title, one short line, a plain text link. A badge is a
 	 * small marked label, never a promise.
 	 */
 	:where(.feature--tone-default) { background-color: var(--so-color-surface); color: var(--so-color-text); }
@@ -82,6 +82,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-wrap: balance;
 	}
 	.feature__badge {
@@ -94,6 +96,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}

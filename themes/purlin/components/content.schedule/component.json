@@ -262,19 +262,29 @@
 				"maxWidth"
 			]
 		},
+		"body": {
+			"nodeId": "body",
+			"label": "Days",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
 		"day": {
 			"nodeId": "day",
 			"label": "Day headings",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock"
 			]
 		},
 		"item": {
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"time": {

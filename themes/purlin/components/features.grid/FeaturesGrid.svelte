@@ -78,13 +78,24 @@
 
 <style>
 	/*
-	 * Purlin's service grid: hairline-ruled cells rather than cards. Each service sits under its own rule with a short
-	 * brand tab at its start, a line icon (or a picture), the title and a line of copy. Sticky split turns it into ruled
-	 * rows beside a pinned heading.
+	 * Purlin's service grid: hairline-ruled cells rather than cards. Each service sits under its own rule with an amber
+	 * key (or a picture), a strong name and a line of copy. Sticky split turns it into ruled rows beside a pinned
+	 * heading: the key at the start edge, the name and its line, the action at the end edge.
 	 */
 	:where(.features--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.features--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.features--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --features-rule: color-mix(in srgb, currentColor 24%, transparent); --features-quiet: color-mix(in srgb, currentColor 80%, transparent); }
+
+	:where(.features--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--features-rule: color-mix(in srgb, currentColor 34%, transparent);
+		--features-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: currentColor;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
+	}
 
 	.features { align-content: center; padding-block: var(--so-space-section); }
 	.features__inner {
@@ -95,7 +106,7 @@
 		padding-inline: var(--so-container-gutter);
 		min-width: 0;
 	}
-	.features__inner { --features-split: 5; }
+	.features__inner { --features-split: 5; --features-name-share: 5; }
 	.features__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 46rem; min-width: 0; }
 	.features__eyebrow {
 		display: flex;
@@ -106,6 +117,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -116,6 +128,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.features__lead {
@@ -143,8 +157,8 @@
 	   own to the section's closing padding. Ruled rows keep their padding, since a rule closes them. */
 	.features__grid:where(:not(.features--layout-sticky-split *)) { row-gap: var(--so-space-lg); }
 	.features__card:where(:not(.features--layout-sticky-split *)) { padding-block-end: 0; }
-	.features__card::before { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; width: 2.5rem; height: 3px; background: var(--so-surface-ink, var(--so-color-brand)); }
-	:where(.features__card) :global(.features__icon) { width: 1.75rem; height: 1.75rem; margin-block-end: var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); }
+	/* The start marker: a squared key of the highlight holding the service's icon. */
+	:where(.features__card) :global(.features__icon) { box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: 0.55rem; margin-block-end: var(--so-space-sm); border-radius: var(--so-radius-sm); background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-text)); }
 	:where(.features__card) :global(.features__image) { width: 100%; aspect-ratio: 3 / 2; margin-block-end: var(--so-space-xs); object-fit: cover; border-radius: var(--so-radius-md); }
 	.features__title {
 		font-family: var(--so-text-h3-family);
@@ -152,6 +166,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-wrap: balance;
 	}
 	.features__text {
@@ -166,15 +182,27 @@
 	/* On a phone an icon card is a ruled row: the icon at the start, the title and text beside it, a third shorter. */
 	@media (max-width: 767.98px) {
 		/* A card with a picture keeps it on top; grid placement below means nothing to its flex column. */
-		.features__card:where(:not(:has(:global(.features__image)))) { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); justify-items: start; column-gap: var(--so-space-sm); }
+		.features__card:where(:not(:has(:global(.features__image)))) { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); justify-items: start; column-gap: var(--so-space-md); }
 		.features__title, .features__text { grid-column: 2; }
 		:where(.features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 3; margin-block-start: var(--so-space-2xs); }
 		:where(.features__card) > :global(.features__link) { grid-column: 2; }
 	}
 	@media (min-width: 768px) {
 		.features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		/* Two columns of an odd number: the last takes the row whole, its action at the end, so no place stands empty. */
+		:where(.features--layout-two-columns) .features__card:where(:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) { grid-column: 1 / -1; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: var(--so-space-md); }
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :is(.features__title, .features__text) { grid-column: 2; }
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
 		/* One card is one ruled row on a reading measure, not a narrow column beside empty ones. */
 		.features__grid:where(:has(> .features__card:only-child)) { grid-template-columns: minmax(0, 40rem); }
+	}
+	/* On a tablet the other layouts are two columns, so an odd last card takes its row whole there too: the icon beside the words. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:where(:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) { grid-column: 1 / -1; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: var(--so-space-md); }
+		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :is(.features__title, .features__text) { grid-column: 2; }
+		:where(:is(.features--layout-default, .features--layout-four-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
 	}
 	/* The sticky split from a laptop's width, as the theme's other heading-beside-list sections: on a tablet the intro
 	   would be squeezed beside the rows, so the rows stack under it there. */
@@ -192,19 +220,21 @@
 		/* With the introduction cleared there is no rail to keep: the rows start at the start edge, at a reading width. */
 		:where(.features--layout-sticky-split .features__inner:not(:has(> .features__intro))) > .features__grid { grid-column: 1 / span round(var(--features-columns) * 8 / 12, 1); }
 		:where(.features--layout-sticky-split) .features__card {
-			padding-block: var(--so-space-md) var(--so-space-lg);
+			padding-block: var(--so-space-md);
 			display: grid;
-			grid-template-columns: 3rem minmax(0, 1fr);
-			align-items: start;
+			grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+			align-items: center;
 			justify-items: start;
 			column-gap: var(--so-space-md);
-			row-gap: var(--so-space-xs);
+			row-gap: var(--so-space-2xs);
 		}
 		:where(.features--layout-sticky-split) .features__title,
 		:where(.features--layout-sticky-split) .features__text { grid-column: 2; }
-		:where(.features--layout-sticky-split .features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 3; margin-block-end: 0; }
+		:where(.features--layout-sticky-split .features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; }
 		:where(.features--layout-sticky-split .features__card) > :global(:is(.features__image, picture)) { grid-column: 1 / -1; max-width: 28rem; }
-		:where(.features--layout-sticky-split .features__card) > :global(.features__link) { grid-column: 2; margin-block-start: 0; }
+		:where(.features--layout-sticky-split .features__card) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin-block-start: 0; }
+		/* A picture takes the row's start, so its action falls under its words. */
+		:where(.features--layout-sticky-split .features__card:has(.features__image)) > :global(.features__link) { grid-column: 2; grid-row: auto; }
 	}
 	@media (min-width: 1024px) {
 		:where(.features--layout-default) .features__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -214,5 +244,62 @@
 		:where(.features--layout-default, .features--layout-four-columns) .features__grid:where(:has(> .features__card:only-child)) { grid-template-columns: minmax(0, 40rem); }
 		:where(.features--layout-sticky-split) .features__inner { --features-columns: max(2, var(--so-grid-columns)); }
 	}
-	@media (forced-colors: active) { .features__eyebrow::before, .features__card::before { background: Highlight; } }
+	/*
+	 * The wall unit: the list is the indoor unit of an air conditioner, as wide as the page, and each item is printed on
+	 * its smooth front, the name at the start and the line beside it. Air leaves the slot at its foot. The unit is always
+	 * pale with a dark outlet, from the dark sections' two colours, so it reads on every ground.
+	 */
+	.features__grid:where(.features--layout-unit *, .features--layout-unit :has(> .features__card:only-child)) {
+		--unit-ink: var(--so-color-inverse);
+		--unit-paper: color-mix(in srgb, var(--so-color-on-inverse) 60%, white);
+		--unit-edge: color-mix(in srgb, var(--unit-ink) 18%, var(--unit-paper));
+		--unit-side: clamp(1.125rem, 3.4cqi, 2.75rem);
+		--unit-slot: clamp(1rem, 2.2cqi, 1.75rem);
+		position: relative;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0;
+		padding-block: var(--so-space-sm) calc(2 * var(--unit-slot) + var(--so-space-sm));
+		padding-inline: var(--unit-side);
+		border-radius: clamp(0.75rem, 1.6cqi, 1.25rem) clamp(0.75rem, 1.6cqi, 1.25rem) clamp(1.25rem, 3.4cqi, 2.75rem) clamp(1.25rem, 3.4cqi, 2.75rem);
+		background: var(--unit-paper);
+		color: var(--unit-ink);
+	}
+	/* The outlet along the foot, and the lamp over its end. */
+	:where(.features--layout-unit) .features__grid::before { content: ''; position: absolute; inset-block-end: var(--unit-slot); inset-inline: var(--unit-side); height: var(--unit-slot); border-radius: calc(var(--unit-slot) / 2); background: var(--unit-ink); }
+	:where(.features--layout-unit) .features__grid::after { content: ''; position: absolute; inset-block-end: calc(1.5 * var(--unit-slot) - 0.1875rem); inset-inline-end: calc(var(--unit-side) + var(--unit-slot) / 2); width: 2.25rem; height: 0.375rem; background: var(--so-color-accent); }
+	.features__card:where(.features--layout-unit *, .features--layout-unit :not(:has(:global(.features__image))), .features--layout-unit :last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) {
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		justify-items: start;
+		gap: var(--so-space-2xs) var(--so-space-lg);
+		padding-block: var(--so-space-sm);
+		padding-inline: 0;
+		border: 0;
+		border-block-end: 1px solid var(--unit-edge);
+		border-radius: 0;
+		background: none;
+	}
+	.features__card:where(.features--layout-unit :last-child) { border-block-end: 0; }
+	:where(.features--layout-unit .features__card) > :global(:is(.features__icon, .features__image, picture)) { display: none; }
+	:where(.features--layout-unit .features__card) > :is(.features__title, .features__text) { grid-column: auto; color: inherit; }
+	:where(.features--layout-unit .features__card) > :global(.features__link) { grid-column: auto; margin: 0; padding-block: var(--so-space-2xs); color: inherit; }
+	/* The air: fine lines falling from the outlet and thinning out. */
+	:where(.features--layout-unit) .features__inner { container-type: inline-size; row-gap: var(--so-space-lg); }
+	:where(.features--layout-unit) .features__inner:where(:has(> .features__grid))::after { content: ''; height: clamp(2.5rem, 6cqi, 5rem); margin-block-start: calc(-1 * var(--so-space-sm)); margin-inline: 2.5rem; background: repeating-linear-gradient(to right, currentColor 0 2px, transparent 2px 1.25rem); mask-image: linear-gradient(color-mix(in srgb, currentColor 55%, transparent), transparent); }
+	.features:where(.features--layout-unit) { padding-block-end: 0; }
+	@media (min-width: 768px) {
+		.features__card:where(.features--layout-unit *, .features--layout-unit :not(:has(:global(.features__image))), .features--layout-unit :last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) { grid-column: auto; grid-template-columns: minmax(0, calc(100% * var(--features-name-share) / 12)) minmax(0, 1fr) auto; }
+	}
+	@media (min-width: 1024px) {
+		.features:where(.features--layout-unit) { padding-block-start: var(--so-space-2xl); }
+		/* The heading takes the start and the line beside it the end, so the unit hangs high on the page. */
+		.features__intro:where(.features--layout-unit *) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; column-gap: var(--so-space-xl); max-width: none; }
+		:where(.features--layout-unit .features__intro) > .features__eyebrow { grid-column: 1 / -1; }
+		.features__title:where(.features--layout-unit *) { font-size: calc(1.3 * var(--so-text-h3-size)); }
+	}
+	.features__heading:where(.features--layout-unit h1) { font-family: var(--so-text-h1-family); font-size: var(--so-text-h1-size); font-weight: var(--so-text-h1-weight); line-height: var(--so-text-h1-line-height); letter-spacing: var(--so-text-h1-tracking); text-transform: var(--so-text-h1-transform, none); }
+	@media (forced-colors: active) { .features__grid:where(.features--layout-unit *), .features__card:where(.features--layout-unit *) { border: 1px solid CanvasText; } }
+	@media (forced-colors: active) { .features__eyebrow::before { background: Highlight; } }
 </style>

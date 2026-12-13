@@ -38,6 +38,7 @@
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	:where(.collection-filters) :global(.shop-filters__sort label) { font-family: var(--so-text-h3-family); font-size: var(--so-text-small-size); }

@@ -132,5 +132,644 @@
 				}
 			]
 		}
+	},
+	"props": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "The build",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p3",
+					"title": "Handover",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		}
+	},
+	"props-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "A much longer stage name that runs over several lines",
+					"description": "What happens at this stage and what the client gets from it.What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "A much longer stage name that runs over several lines",
+					"description": "What happens at this stage and what the client gets from it.What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "A much longer stage name that runs over several lines",
+					"description": "What happens at this stage and what the client gets from it.What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p3",
+					"title": "A much longer stage name that runs over several lines",
+					"description": "What happens at this stage and what the client gets from it.What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		}
+	},
+	"props-no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "The build",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "default"
+		}
+	},
+	"props-two": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		}
+	},
+	"props-five": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "The build",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p3",
+					"title": "Handover",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p4",
+					"title": "Aftercare",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		}
+	},
+	"props-narrow": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "The build",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p3",
+					"title": "Handover",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"props-wide": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"lead": "What comes next, and what we need from you.",
+			"steps": [
+				{
+					"id": "p0",
+					"title": "First conversation",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"title": "Site visit and quote",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"title": "The build",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"src": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p3",
+					"title": "Handover",
+					"description": "What happens at this stage and what the client gets from it.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "props",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		}
+	},
+	"built": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"headingLevel": "h1",
+			"lead": "Four stages, seen from one garden chair.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "First conversation",
+					"description": "You describe the project. We ask about the house.",
+					"image": {
+						"assetId": "@media:oakline-build-1",
+						"alt": "One garden, stage 1"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Site visit and quote",
+					"description": "We measure up and write the cost down.",
+					"image": {
+						"assetId": "@media:oakline-build-2",
+						"alt": "One garden, stage 2"
+					}
+				},
+				{
+					"id": "c",
+					"title": "The build",
+					"description": "We set up the site and keep you updated.",
+					"image": {
+						"assetId": "@media:oakline-build-3",
+						"alt": "One garden, stage 3"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Handover",
+					"description": "We walk round the finished work with you.",
+					"image": {
+						"assetId": "@media:oakline-build-4",
+						"alt": "One garden, stage 4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "built"
+		}
+	},
+	"built-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"headingLevel": "h1",
+			"lead": "Four stages, seen from one garden chair.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "Conversation, measurements and the first drawings of the house",
+					"description": "You describe the project. We ask about the house, the timing, how you live in it, what you would keep, and what has to stay standing while the work goes on around you and your family.",
+					"image": {
+						"assetId": "@media:oakline-build-1",
+						"alt": "One garden, stage 1"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Site visit and quote",
+					"description": "We measure up and write the cost down."
+				}
+			]
+		},
+		"variants": {
+			"layout": "built"
+		}
+	},
+	"built-low": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"headingLevel": "h1",
+			"lead": "Four stages, seen from one garden chair.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "First conversation",
+					"description": "You describe the project. We ask about the house.",
+					"image": {
+						"assetId": "@media:oakline-build-1",
+						"alt": "One garden, stage 1"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Site visit and quote",
+					"description": "We measure up and write the cost down.",
+					"image": {
+						"assetId": "@media:oakline-build-2",
+						"alt": "One garden, stage 2"
+					}
+				},
+				{
+					"id": "c",
+					"title": "The build",
+					"description": "We set up the site and keep you updated.",
+					"image": {
+						"assetId": "@media:oakline-build-3",
+						"alt": "One garden, stage 3"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Handover",
+					"description": "We walk round the finished work with you.",
+					"image": {
+						"assetId": "@media:oakline-build-4",
+						"alt": "One garden, stage 4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "built"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:frameHeight": 40
+				}
+			}
+		}
+	},
+	"built-tall": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"headingLevel": "h1",
+			"lead": "Four stages, seen from one garden chair.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "First conversation",
+					"description": "You describe the project. We ask about the house.",
+					"image": {
+						"assetId": "@media:oakline-build-1",
+						"alt": "One garden, stage 1"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Site visit and quote",
+					"description": "We measure up and write the cost down.",
+					"image": {
+						"assetId": "@media:oakline-build-2",
+						"alt": "One garden, stage 2"
+					}
+				},
+				{
+					"id": "c",
+					"title": "The build",
+					"description": "We set up the site and keep you updated.",
+					"image": {
+						"assetId": "@media:oakline-build-3",
+						"alt": "One garden, stage 3"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Handover",
+					"description": "We walk round the finished work with you.",
+					"image": {
+						"assetId": "@media:oakline-build-4",
+						"alt": "One garden, stage 4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "built"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:frameHeight": 66
+				}
+			}
+		}
+	},
+	"built-low-frames": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"headingLevel": "h1",
+			"lead": "Four stages, seen from one garden chair.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "First conversation",
+					"description": "You describe the project. We ask about the house.",
+					"image": {
+						"assetId": "@media:oakline-build-1",
+						"alt": "One garden, stage 1"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Site visit and quote",
+					"description": "We measure up and write the cost down.",
+					"image": {
+						"assetId": "@media:oakline-build-2",
+						"alt": "One garden, stage 2"
+					}
+				},
+				{
+					"id": "c",
+					"title": "The build",
+					"description": "We set up the site and keep you updated.",
+					"image": {
+						"assetId": "@media:oakline-build-3",
+						"alt": "One garden, stage 3"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Handover",
+					"description": "We walk round the finished work with you.",
+					"image": {
+						"assetId": "@media:oakline-build-4",
+						"alt": "One garden, stage 4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "built"
+		},
+		"overrides": {
+			"stepFrame": {
+				"base": {
+					"height": "20rem"
+				}
+			}
+		}
+	},
+	"built-tall-frames": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a project runs",
+			"headingLevel": "h1",
+			"lead": "Four stages, seen from one garden chair.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "First conversation",
+					"description": "You describe the project. We ask about the house.",
+					"image": {
+						"assetId": "@media:oakline-build-1",
+						"alt": "One garden, stage 1"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Site visit and quote",
+					"description": "We measure up and write the cost down.",
+					"image": {
+						"assetId": "@media:oakline-build-2",
+						"alt": "One garden, stage 2"
+					}
+				},
+				{
+					"id": "c",
+					"title": "The build",
+					"description": "We set up the site and keep you updated.",
+					"image": {
+						"assetId": "@media:oakline-build-3",
+						"alt": "One garden, stage 3"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Handover",
+					"description": "We walk round the finished work with you.",
+					"image": {
+						"assetId": "@media:oakline-build-4",
+						"alt": "One garden, stage 4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "built"
+		},
+		"overrides": {
+			"stepFrame": {
+				"base": {
+					"height": "90rem"
+				}
+			}
+		}
 	}
 }

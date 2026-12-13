@@ -34,7 +34,7 @@
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				<li class="download__item">
-					<SoLink link={item.file} card="div" class="download__row">
+					<SoLink link={item.file} card="div" class={['download__row', so_o?.row]}>
 						{#if has(item.title)}<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>{/if}
 						{#if has(item.format)}<p data-so-text={so_text?.('files.format', item.id)} class={['download__tile', so_o?.tile]}>{item.format}</p>{/if}
 						{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
@@ -68,6 +68,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-wrap: balance;
 	}
 	.download__heading::before { content: ''; flex: none; width: 0.4em; height: 0.4em; background: var(--so-color-accent); }
@@ -109,6 +111,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: 1;
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: uppercase;
 		color: var(--so-surface-ink, var(--so-color-brand));
 		overflow: hidden;

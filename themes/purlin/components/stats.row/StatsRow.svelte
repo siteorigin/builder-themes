@@ -91,6 +91,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -101,6 +102,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.stats__lead {
@@ -136,6 +139,8 @@
 		font-weight: var(--so-text-stat-weight);
 		line-height: var(--so-text-stat-line-height);
 		letter-spacing: var(--so-text-stat-tracking);
+		text-transform: var(--so-text-stat-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	.stats__unit { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: 1; color: var(--stats-quiet, var(--so-color-muted)); }

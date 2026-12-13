@@ -172,6 +172,50 @@
 					"default": "",
 					"multiline": true
 				},
+				"direction": {
+					"type": "enum",
+					"label": "Direction from the base",
+					"default": "auto",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Next free place"
+						},
+						{
+							"value": "north",
+							"label": "North"
+						},
+						{
+							"value": "north-east",
+							"label": "North-east"
+						},
+						{
+							"value": "east",
+							"label": "East"
+						},
+						{
+							"value": "south-east",
+							"label": "South-east"
+						},
+						{
+							"value": "south",
+							"label": "South"
+						},
+						{
+							"value": "south-west",
+							"label": "South-west"
+						},
+						{
+							"value": "west",
+							"label": "West"
+						},
+						{
+							"value": "north-west",
+							"label": "North-west"
+						}
+					],
+					"description": "Which way the place lies from your base. The Wiring map layout draws it there; the other layouts do not show it."
+				},
 				"link": {
 					"type": "link",
 					"label": "Link",
@@ -538,7 +582,29 @@
 				"paddingBlock",
 				"background",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"fieldHeight": {
+					"css": "--areas-field",
+					"kind": "number",
+					"label": "Field height",
+					"description": "How tall each field is at least, in rem, from a tablet up; a phone's are a little lower. Only the layout with fields has it.",
+					"min": 10,
+					"max": 24,
+					"step": 1,
+					"default": 15
+				},
+				"wipeHeight": {
+					"css": "--areas-wipe",
+					"kind": "number",
+					"label": "Stroke height",
+					"description": "How tall each wiped stroke is at least, in rem, from a tablet up; a phone’s are a little lower. Only the layout wiped through soap has it.",
+					"min": 6,
+					"max": 14,
+					"step": 1,
+					"default": 8
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -546,7 +612,67 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--areas-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many of twelve columns the introduction and the contact details take beside the areas, from desktop up.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide areas"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 5,
+							"label": "Wide introduction"
+						}
+					]
+				},
+				"introContactShare": {
+					"css": "--areas-intro-contact-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many of twelve columns the introduction takes beside the contact details, over the full-width areas, from desktop up. Only the layouts with fields and with strokes through soap have it.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Wide contact details"
+						},
+						{
+							"value": 7,
+							"label": "Wider contact details"
+						},
+						{
+							"value": 8,
+							"label": "Original"
+						}
+					]
+				}
+			}
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Introduction side",
+			"styleControls": []
+		},
+		"indexColumn": {
+			"nodeId": "indexColumn",
+			"label": "Areas side",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -616,6 +742,13 @@
 				"columns"
 			]
 		},
+		"map": {
+			"nodeId": "map",
+			"label": "Map",
+			"styleControls": [
+				"minHeight"
+			]
+		},
 		"area": {
 			"nodeId": "area",
 			"label": "Area",
@@ -652,8 +785,39 @@
 				"maxWidth",
 				"gap"
 			]
+		},
+		"contactColumn": {
+			"nodeId": "contactColumn",
+			"label": "Contact side",
+			"styleControls": []
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and areas",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"rail",
+				"indexColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Introduction and contact details",
+			"part": "container",
+			"variable": "introContactShare",
+			"between": [
+				"rail",
+				"contactColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -668,6 +832,12 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
+				},
+				"accent": {
+					"label": "Highlight panel"
 				}
 			}
 		},
@@ -681,6 +851,18 @@
 				},
 				"strip": {
 					"label": "Compact strip"
+				},
+				"map": {
+					"label": "Wiring map"
+				},
+				"chart": {
+					"label": "Harbour chart"
+				},
+				"fields": {
+					"label": "Fields from the air"
+				},
+				"wiped": {
+					"label": "Wiped through soap"
 				}
 			}
 		}

@@ -493,5 +493,211 @@
 		"props": {
 			"links": []
 		}
+	},
+	"arrangement-below": {
+		"props": {
+			"arrangement": "below",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"noticeLabel": "Call (555) 010-0100",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100100"
+			},
+			"notice": "Mon to Fri, 8:00 to 17:00"
+		}
+	},
+	"arrangement-bar": {
+		"props": {
+			"arrangement": "bar",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"noticeLabel": "Call (555) 010-0100",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100100"
+			}
+		}
+	},
+	"arrangement-stacked": {
+		"props": {
+			"arrangement": "stacked",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"noticeLabel": "Call (555) 010-0100",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100100"
+			}
+		}
+	},
+	"arrangement-plate": {
+		"props": {
+			"arrangement": "plate",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"noticeLabel": "Call (555) 010-0100",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100100"
+			}
+		}
+	},
+	"arrangement-centered": {
+		"props": {
+			"arrangement": "centered",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"noticeLabel": "Call (555) 010-0100",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100100"
+			}
+		}
 	}
 }

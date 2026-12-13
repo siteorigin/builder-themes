@@ -78,6 +78,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-body-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		overflow-wrap: anywhere;
 	}
 	.audio-block__artist { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: color-mix(in srgb, currentColor 78%, transparent); overflow-wrap: anywhere; }

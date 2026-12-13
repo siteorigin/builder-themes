@@ -191,7 +191,7 @@
 			<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
 		{/if}
 		<form
-			class="site-search__form"
+			class={['site-search__form', so_o?.form]}
 			role="search"
 			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
 			aria-label={has(heading) ? undefined : text().searchLandmark}
@@ -226,7 +226,7 @@
 		{#if status === 'done' && found && shown}
 			<ol class="site-search__results" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
 				{#each found.results as result (result.route)}
-					<li class="site-search__result">
+					<li class={['site-search__result', so_o?.result]}>
 						<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
 						<a class="site-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 							<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
@@ -286,6 +286,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -296,6 +297,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.site-search__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--site-search-quiet); text-wrap: pretty; }
@@ -343,6 +346,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		color: inherit;
 		text-decoration: none;
 		overflow-wrap: anywhere;

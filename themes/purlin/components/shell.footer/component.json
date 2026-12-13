@@ -254,19 +254,54 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			]
 		},
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
+			"styleControls": [
+				"gap"
+			],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-brand-share",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How wide the business’s name and tagline stand beside the other columns, from desktop up: at 10 they are as wide as each of the others. It has no effect when five or more columns share the footer, or in the minimal layout.",
+					"min": 9,
+					"max": 16,
+					"step": 1,
+					"default": 12,
+					"presets": [
+						{
+							"value": 10,
+							"label": "Equal columns"
+						},
+						{
+							"value": 12,
+							"label": "Original"
+						},
+						{
+							"value": 16,
+							"label": "Wide brand"
+						}
+					]
+				}
+			}
+		},
+		"brandGroup": {
+			"nodeId": "brandGroup",
+			"label": "Name and social links",
 			"styleControls": [
 				"gap"
 			]
@@ -287,12 +322,26 @@
 				"color"
 			]
 		},
+		"social": {
+			"nodeId": "social",
+			"label": "Social links",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"copyright": {
 			"nodeId": "copyright",
 			"label": "Copyright",
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"legal": {
+			"nodeId": "legal",
+			"label": "Legal links",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"link": {

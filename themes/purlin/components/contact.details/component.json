@@ -76,6 +76,7 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
+					"description": "Not shown in the Phone sign layout.",
 					"default": "mail"
 				},
 				"label": {
@@ -288,7 +289,9 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"variables": {
 				"introShare": {
@@ -330,7 +333,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--contact-sign-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many twelfths of the width the heading takes beside the lead, from desktop up, in the layout with the number as a sign.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -363,7 +392,7 @@
 			"nodeId": "list",
 			"label": "Contact list",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"columns",
 				"gridTemplateRows",
 				"gridAutoFlow",
@@ -424,6 +453,12 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
+				},
+				"accent": {
+					"label": "Highlight panel"
 				}
 			}
 		},
@@ -437,6 +472,9 @@
 				},
 				"desk": {
 					"label": "Call card"
+				},
+				"sign": {
+					"label": "Phone sign"
 				}
 			}
 		}

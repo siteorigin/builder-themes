@@ -65,5 +65,353 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"icon": "circle-check",
+					"title": "Second step",
+					"description": "A sentence or two about the second step."
+				},
+				{
+					"id": "item-3",
+					"icon": "circle-check",
+					"title": "Third step",
+					"description": "A sentence or two about the third step."
+				},
+				{
+					"id": "item-4",
+					"icon": "circle-check",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step."
+				},
+				{
+					"id": "item-5",
+					"icon": "circle-check",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step."
+				},
+				{
+					"id": "item-6",
+					"icon": "circle-check",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"icon": "circle-check",
+					"title": "Second step",
+					"description": "A sentence or two about the second step."
+				},
+				{
+					"id": "item-3",
+					"icon": "circle-check",
+					"title": "Third step",
+					"description": "A sentence or two about the third step."
+				},
+				{
+					"id": "item-4",
+					"icon": "circle-check",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step."
+				},
+				{
+					"id": "item-5",
+					"icon": "circle-check",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step."
+				},
+				{
+					"id": "item-6",
+					"icon": "circle-check",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"espalier": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "Spring",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "Summer",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "Autumn",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s3",
+					"icon": "leaf",
+					"title": "Winter",
+					"description": "Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		}
+	},
+	"espalier-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "A much longer name for this part of the year",
+					"description": "Say what happens now and what the client gets from it.Say what happens now and what the client gets from it.Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "A much longer name for this part of the year",
+					"description": "Say what happens now and what the client gets from it.Say what happens now and what the client gets from it.Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "A much longer name for this part of the year",
+					"description": "Say what happens now and what the client gets from it.Say what happens now and what the client gets from it.Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s3",
+					"icon": "leaf",
+					"title": "A much longer name for this part of the year",
+					"description": "Say what happens now and what the client gets from it.Say what happens now and what the client gets from it.Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		}
+	},
+	"espalier-five": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "Spring",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "Summer",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "Autumn",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s3",
+					"icon": "leaf",
+					"title": "Winter",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s4",
+					"icon": "leaf",
+					"title": "Next spring",
+					"description": "Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		}
+	},
+	"espalier-three": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "Spring",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "Summer",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "Autumn",
+					"description": "Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		}
+	},
+	"espalier-small": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "Spring",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "Summer",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "Autumn",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s3",
+					"icon": "leaf",
+					"title": "Winter",
+					"description": "Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:growthScale": 75
+				}
+			}
+		}
+	},
+	"espalier-large": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden looked after all year",
+			"lead": "A guide to the year.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "leaf",
+					"title": "Spring",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s1",
+					"icon": "leaf",
+					"title": "Summer",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s2",
+					"icon": "leaf",
+					"title": "Autumn",
+					"description": "Say what happens now and what the client gets from it."
+				},
+				{
+					"id": "s3",
+					"icon": "leaf",
+					"title": "Winter",
+					"description": "Say what happens now and what the client gets from it."
+				}
+			]
+		},
+		"variants": {
+			"layout": "espalier"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:growthScale": 120
+				}
+			}
+		}
 	}
 }

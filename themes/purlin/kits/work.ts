@@ -35,6 +35,9 @@ export interface WorkWords {
   sheet: string;
   ask: string;
   more: string;
+  /** The closing call's line and its button, in the kit's own words. */
+  lead?: string;
+  action?: string;
   cue: string;
 }
 
@@ -51,6 +54,8 @@ export const workFields = (words: WorkWords) => ({
   ...WORK_FIELDS,
   sheetHeading: text('Sheet heading', { default: words.sheet, description: 'The heading over the facts beside the title.' }),
   askHeading: text('Closing heading', { default: words.ask, description: 'The closing call, for a visitor with work like this.' }),
+  askText: text('Closing line', { default: words.lead ?? 'Tell us what you need and where. We will come back to you with the next step.', description: 'One line under the closing heading.' }),
+  askAction: text('Closing button', { default: words.action ?? 'Get in touch', description: 'The words on the button to the request page.' }),
   moreHeading: text('More heading', { default: words.more, description: 'The heading over the other entries at the foot of the page.' }),
   cue: text('Link to another', { default: words.cue, description: 'The words on the link to each of the other entries.' })
 });
@@ -61,7 +66,7 @@ export const workFields = (words: WorkWords) => ({
  * and a job the owner adds starts without it.
  */
 export const jobFacts = (rows: Array<[label: string, value: string]>) =>
-  [...rows, ['Note', 'A made-up example of this kind of job'] as const].map(([label, value], i) => ({ id: `fact-${i + 1}`, label, value }));
+  [...rows, ['Note', 'An illustrative example'] as const].map(([label, value], i) => ({ id: `fact-${i + 1}`, label, value }));
 
 /**
  * A job's pictures, a sample picture and its caption each; the caption, which says "Before" or "After", is also the

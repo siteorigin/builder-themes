@@ -83,7 +83,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+					"description": "A photograph shown in place of the icon, cropped to 3:2 across the card. Not for logos: they would be cut off."
 				},
 				"title": {
 					"type": "string",
@@ -330,7 +330,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the cards in the sticky-split layout, from tablet up; the cards take the rest.",
+					"description": "How many of twelve columns the pinned heading takes beside the cards in the Heading pinned beside cards layout, from tablet up; the cards take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -347,6 +347,30 @@
 						{
 							"value": 6,
 							"label": "Equal"
+						}
+					]
+				},
+				"nameShare": {
+					"css": "--features-name-share",
+					"kind": "number",
+					"label": "Name width",
+					"description": "How many of twelve columns each name takes beside its line in the Louvres of a wall unit layout, from tablet up.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 7,
+							"label": "Wide"
 						}
 					]
 				}
@@ -385,7 +409,9 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns"
+				"gridAutoColumns",
+				"rowGap",
+				"columnGap"
 			]
 		},
 		"card": {
@@ -403,7 +429,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -429,7 +456,8 @@
 			"nodeId": "cardImage",
 			"label": "Card picture",
 			"styleControls": [
-				"height"
+				"height",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -472,6 +500,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
 				}
 			}
 		},
@@ -492,6 +523,9 @@
 				"sticky-split": {
 					"label": "Heading pinned beside cards",
 					"fullListingOnly": true
+				},
+				"unit": {
+					"label": "On the front of a wall unit"
 				}
 			}
 		}

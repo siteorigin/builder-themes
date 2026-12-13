@@ -64,7 +64,7 @@
 			<div class={['product-details__columns', so_o?.columns]}>
 				<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
 					{#if variant_content === 'built-in'}
-						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
+						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} thumbnailsClass={so_o?.thumbnails} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
 					{:else}
 						{@render slot_gallery?.()}
 					{/if}
@@ -89,7 +89,7 @@
 	/*
 	 * Purlin's product page: the gallery (a squared 4:3 frame) beside the details from tablet, stacked below it, the
 	 * gallery's share of twelve set by the Columns part (--product-split, six by default). The vendor is a small
-	 * uppercase line, the title a heading, then the price in Space Grotesk, the options, the purchase row and the
+	 * uppercase line, the title a heading, then the price in Archivo, the options, the purchase row and the
 	 * description under a hairline. The runtime draws the controls on the theme's tokens: 3px corners, 44px targets.
 	 */
 	:where(.product-details--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
@@ -127,6 +127,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-color-muted);
 	}
@@ -137,6 +138,8 @@
 		font-weight: var(--so-text-h1-weight);
 		line-height: var(--so-text-h1-line-height);
 		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	:where(.product-details__details) :global(.shop-price) { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); letter-spacing: var(--so-text-h3-tracking); }

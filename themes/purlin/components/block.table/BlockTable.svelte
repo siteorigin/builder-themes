@@ -29,7 +29,7 @@
 <style>
 	/*
 	 * Purlin's table: the runtime's ruled table (a heavy rule under the column heads, a hairline between rows, figures
-	 * on tabular digits), with the headings and caption set in Space Grotesk. Only the table's own region scrolls.
+	 * on tabular digits), with the headings and caption set in Archivo. Only the table's own region scrolls.
 	 * Compact tightens the cells.
 	 */
 	.table-block { min-width: 0; max-width: 100%; }

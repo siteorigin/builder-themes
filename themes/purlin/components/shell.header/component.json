@@ -134,7 +134,7 @@
 			"label": "Notice text",
 			"default": "",
 			"maxLength": 160,
-			"description": "A sentence or two, shown in a bar above the header on every page that shows the header. Clear it to remove the notice and its link.",
+			"description": "A sentence or two, shown in a line with the header on every page that shows it. Clear it to remove the line. Where the arrangement puts the link in the bar itself, the link stays until its label or its link is cleared.",
 			"group": "Notice"
 		},
 		"noticeLabel": {
@@ -161,6 +161,38 @@
 			"description": "The notice's last day, as a reminder: once it has passed, Project health and the export say so, so you can update or clear the notice. The website keeps showing it until you do. Leave it empty for a notice that stays.",
 			"group": "Notice"
 		},
+		"arrangement": {
+			"type": "enum",
+			"label": "Arrangement",
+			"default": "strip",
+			"options": [
+				{
+					"value": "strip",
+					"label": "Notice line above"
+				},
+				{
+					"value": "below",
+					"label": "Notice line below"
+				},
+				{
+					"value": "bar",
+					"label": "One bar, number at the end"
+				},
+				{
+					"value": "stacked",
+					"label": "Number under the name"
+				},
+				{
+					"value": "plate",
+					"label": "Name on a plate"
+				},
+				{
+					"value": "centered",
+					"label": "Name centered over the links"
+				}
+			],
+			"description": "How the header is built. The last four put the notice’s link, such as a phone number, in the bar itself, and need no notice text."
+		},
 		"surface": {
 			"type": "enum",
 			"label": "Background",
@@ -181,13 +213,18 @@
 				{
 					"value": "inverse",
 					"label": "Dark"
+				},
+				{
+					"value": "sign",
+					"label": "Opening sign"
 				}
 			]
 		},
 		"sticky": {
 			"type": "boolean",
 			"label": "Stick to top while scrolling",
-			"default": true
+			"default": true,
+			"description": "With the line below the bar the header is two rows, so on a phone it scrolls away with the page."
 		}
 	},
 	"parts": {
@@ -210,7 +247,16 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"maxWidth"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
 			]
 		},
 		"brand": {
@@ -249,6 +295,30 @@
 				"fontWeight",
 				"color",
 				"background"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice strip",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"noticeAction": {
+			"nodeId": "noticeAction",
+			"label": "Notice link",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"call": {
+			"nodeId": "call",
+			"label": "Call link in the bar",
+			"styleControls": [
+				"minHeight"
 			]
 		},
 		"action": {

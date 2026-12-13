@@ -62,7 +62,7 @@
 					<SoLink
 						appearance="plain"
 						so_control
-						class="tabs__tab"
+						class={['tabs__tab', so_o?.tab]}
 						role="tab"
 						id={tabId(tab)}
 						aria-selected={open === tab.id}
@@ -79,7 +79,7 @@
 				{#each tabs as tab, i (tab.id)}
 					<!-- data-tab-label names the panel where every panel shows at once (in print). -->
 					<div
-						class={['tabs__panel', open !== tab.id && 'so-state-off']}
+						class={['tabs__panel', so_o?.panel, open !== tab.id && 'so-state-off']}
 						id={panelId(tab)}
 						role="tabpanel"
 						aria-labelledby={tabId(tab)}
@@ -88,9 +88,9 @@
 					>
 						<div class="tabs__content">
 							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.panelCopy]} />{/if}
 							{#if has(tab.actionLabel)}
-								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class={['tabs__action', so_o?.panelAction]}>{tab.actionLabel}</SoLink>
 							{/if}
 						</div>
 						{#if has(tab.image)}
@@ -133,6 +133,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -143,6 +144,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.tabs__lead {
@@ -165,6 +168,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: 1.2;
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		max-inline-size: 16em;
 		color: var(--tabs-quiet, var(--so-color-muted));
 	}
@@ -182,6 +187,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-wrap: balance;
 	}
 	:where(.tabs__content) :global(.tabs__copy) { max-width: 32em; color: var(--tabs-quiet, var(--so-color-muted)); }

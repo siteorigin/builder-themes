@@ -580,5 +580,552 @@
 				}
 			]
 		}
+	},
+	"months": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Pick how often",
+			"headingLevel": "h1",
+			"lead": "Three ways to book.",
+			"signsLabel": "",
+			"startLabel": "",
+			"jumpLinks": false,
+			"routes": [
+				{
+					"id": "a",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Once",
+					"summary": "One visit, when it needs doing.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "18"
+				},
+				{
+					"id": "b",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "2, 9, 16, 23, 30"
+				},
+				{
+					"id": "c",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Deep",
+					"summary": "Now and then.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Oven and grout"
+									}
+								],
+								[
+									{
+										"text": "Skirting"
+									}
+								],
+								[
+									{
+										"text": "Window sills"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "12"
+				}
+			]
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "brand",
+			"emphasis": "equal"
+		}
+	},
+	"months-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Pick how often",
+			"headingLevel": "h1",
+			"lead": "Three ways to book.",
+			"signsLabel": "",
+			"startLabel": "",
+			"jumpLinks": false,
+			"routes": [
+				{
+					"id": "a",
+					"tag": "Once only",
+					"icon": "calendar",
+					"title": "One-off clean before or after a move or a party",
+					"summary": "One visit on a day we agree, when the place needs doing from one end to the other and nobody has the time.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about a one-off clean on a date you choose",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": ""
+				},
+				{
+					"id": "b",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "2, 9, 16, 23, 30"
+				},
+				{
+					"id": "c",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Deep",
+					"summary": "Now and then.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Oven and grout"
+									}
+								],
+								[
+									{
+										"text": "Skirting"
+									}
+								],
+								[
+									{
+										"text": "Window sills"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "12"
+				}
+			]
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "brand",
+			"emphasis": "equal"
+		}
+	},
+	"months-low": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Pick how often",
+			"headingLevel": "h1",
+			"lead": "Three ways to book.",
+			"signsLabel": "",
+			"startLabel": "",
+			"jumpLinks": false,
+			"routes": [
+				{
+					"id": "a",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Once",
+					"summary": "One visit, when it needs doing.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "18"
+				},
+				{
+					"id": "b",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "2, 9, 16, 23, 30"
+				},
+				{
+					"id": "c",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Deep",
+					"summary": "Now and then.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Oven and grout"
+									}
+								],
+								[
+									{
+										"text": "Skirting"
+									}
+								],
+								[
+									{
+										"text": "Window sills"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "12"
+				}
+			]
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "default",
+			"emphasis": "equal"
+		},
+		"overrides": {
+			"month": {
+				"base": {
+					"var:dayHeight": 60
+				}
+			}
+		}
+	},
+	"months-tall": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Pick how often",
+			"headingLevel": "h1",
+			"lead": "Three ways to book.",
+			"signsLabel": "",
+			"startLabel": "",
+			"jumpLinks": false,
+			"routes": [
+				{
+					"id": "a",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Once",
+					"summary": "One visit, when it needs doing.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "18"
+				},
+				{
+					"id": "b",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "2, 9, 16, 23, 30"
+				},
+				{
+					"id": "c",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Deep",
+					"summary": "Now and then.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Oven and grout"
+									}
+								],
+								[
+									{
+										"text": "Skirting"
+									}
+								],
+								[
+									{
+										"text": "Window sills"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "12"
+				}
+			]
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "default",
+			"emphasis": "equal"
+		},
+		"overrides": {
+			"month": {
+				"base": {
+					"var:dayHeight": 110
+				}
+			}
+		}
+	},
+	"months-two": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Pick how often",
+			"headingLevel": "h1",
+			"lead": "Three ways to book.",
+			"signsLabel": "",
+			"startLabel": "",
+			"jumpLinks": false,
+			"routes": [
+				{
+					"id": "a",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Once",
+					"summary": "One visit, when it needs doing.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "18"
+				},
+				{
+					"id": "b",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "#"
+					},
+					"note": "",
+					"days": "2, 9, 16, 23, 30"
+				}
+			]
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "inverse",
+			"emphasis": "equal"
+		}
 	}
 }

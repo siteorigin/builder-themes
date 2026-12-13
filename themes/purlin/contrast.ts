@@ -49,7 +49,16 @@ export const PURLIN_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   // The highlight's one light-ground use: a small label in the text colour on the accent (an urgent-service or
   // availability tag the owner supplies).
-  { id: 'accent-label', use: 'Highlight labels (text on the accent)', fg: 'color.text', bg: 'color.accent', state: 'rest', group: 'accent-label', fixable: false },
+  { id: 'accent-label', use: 'Highlight labels (text on the accent)', fg: 'color.on-accent', bg: 'color.accent', state: 'rest', group: 'accent-label', fixable: false },
+  // The opening sign: its text, its small label, and its filled button at rest and on hover.
+  { id: 'sign-text', use: 'Text on the opening sign', fg: 'color.on-sign', bg: 'color.sign', state: 'rest', group: 'sign-text' },
+  { id: 'sign-label', use: 'Labels on the opening sign', fg: 'color.sign-action', bg: 'color.sign', state: 'rest', group: 'sign-label' },
+  { id: 'sign-button', use: 'Button text on the opening sign', fg: 'color.on-sign-action', bg: 'color.sign-action', state: 'rest', group: 'sign-button' },
+  { id: 'sign-button-hover', use: 'Button text on the opening sign on hover', fg: 'color.on-sign-action', bg: { mix: ['color.sign-action', 86, 'color.on-sign'] }, state: 'hover', group: 'sign-button', fixable: false },
+  { id: 'call-text', use: 'Phone number on its tab', fg: 'color.on-call', bg: 'color.call', state: 'rest', group: 'call-text' },
+  // The job sheet under the sign: its names, and the quieter line of detail (the name's ink at 84%).
+  { id: 'sheet-text', use: 'Text on the job sheet', fg: 'color.on-sheet', bg: 'color.sheet', state: 'rest', group: 'sheet-text' },
+  { id: 'sheet-note', use: 'Details on the job sheet', fg: 'color.on-sheet', opacity: 0.84, bg: 'color.sheet', state: 'rest', group: 'sheet-text', fixable: false },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },

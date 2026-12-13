@@ -76,7 +76,7 @@
 			</div>
 		{/if}
 		{#if filtering}
-			<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
+			<div class={['page-list__filter', 'so-filter', so_o?.filters]} role="group" aria-label={text().filterLabel} {@attach remember}>
 				<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
 				{#each categories as category (category.key)}
 					<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
@@ -131,6 +131,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -141,6 +142,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.page-list__lead {
@@ -151,6 +154,7 @@
 		color: var(--page-list-quiet, var(--so-color-muted));
 	}
 
+	.page-list__filter { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 	:where(.page-list__filter) :global(.so-filter__pill) { border-radius: var(--so-radius-sm); }
 	.page-list__cards { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--so-space-xl); margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--page-list-rule, var(--so-color-border)); }
 	.page-list__card {
@@ -175,6 +179,8 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-decoration: none;
 		color: inherit;
 	}

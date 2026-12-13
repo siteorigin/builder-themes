@@ -375,14 +375,16 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"variables": {
 				"introShare": {
 					"css": "--form-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"description": "How many twelfths of the available width the introduction takes beside the form, on a wide open form. The other frames stand it over the form.",
 					"min": 4,
 					"max": 7,
 					"step": 1,
@@ -446,7 +448,33 @@
 			"label": "Form",
 			"styleControls": [
 				"columnGap"
-			]
+			],
+			"variables": {
+				"drawingShare": {
+					"css": "--form-drawing-share",
+					"kind": "number",
+					"label": "Drawing width",
+					"description": "How much of the form’s width the drawing takes between its choices, in percent, on a wide form drawn as a house. The choices keep the room their names need.",
+					"min": 45,
+					"max": 65,
+					"step": 1,
+					"default": 60,
+					"presets": [
+						{
+							"value": 45,
+							"label": "Small"
+						},
+						{
+							"value": 60,
+							"label": "Original"
+						},
+						{
+							"value": 65,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"label": {
 			"nodeId": "label",
@@ -466,7 +494,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -483,6 +512,61 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"object": {
+			"nodeId": "object",
+			"label": "Object",
+			"styleControls": [],
+			"variables": {
+				"objectScale": {
+					"css": "--form-object-scale",
+					"kind": "number",
+					"label": "Object size",
+					"description": "How large the switches, the wall control, the rota’s rows or the dogs are drawn, in percent. Only those frames have it.",
+					"min": 80,
+					"max": 110,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 110,
+							"label": "Large"
+						}
+					]
+				},
+				"planShare": {
+					"css": "--form-plan-share",
+					"kind": "number",
+					"label": "Plan width",
+					"description": "How many of twelve columns the garden plan takes beside its choices, from desktop up. Only the garden plan has it.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide plan"
+						},
+						{
+							"value": 9,
+							"label": "Widest plan"
+						}
+					]
+				}
+			}
 		}
 	},
 	"handles": [
@@ -513,6 +597,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
 				}
 			}
 		},
@@ -526,6 +613,30 @@
 				},
 				"sheet": {
 					"label": "Request sheet"
+				},
+				"ticket": {
+					"label": "Job card with a tear-off stub"
+				},
+				"board": {
+					"label": "Wall switches, one for each choice"
+				},
+				"valves": {
+					"label": "Pipe, a valve for each choice"
+				},
+				"drawing": {
+					"label": "Drawing of a house, a room for each choice"
+				},
+				"plan": {
+					"label": "Garden plan"
+				},
+				"control": {
+					"label": "Wall control, a setting for each choice"
+				},
+				"rota": {
+					"label": "Cleaning rota, eight weeks of it"
+				},
+				"dogs": {
+					"label": "Dogs by size"
 				}
 			}
 		}

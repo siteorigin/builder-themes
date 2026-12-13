@@ -61,12 +61,14 @@
 						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
 						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
 						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
+						{#if has(plan.price) || has(plan.pricePrefix) || has(plan.period) || has(plan.priceNote)}
 						<p class="pricing__price-row">
 							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
 							<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
 							{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
 							{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
 						</p>
+						{/if}
 						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
 						{#if has(plan.actionLabel)}
 							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={lead ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
@@ -89,6 +91,18 @@
 	:where(.pricing--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.pricing--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.pricing--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	/* The opening sign's ground, for a section that opens its page. */
+	:where(.pricing--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--pricing-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--pricing-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
+	}
 
 	.pricing { padding-block: var(--so-space-section); align-content: center; }
 	.pricing__inner {
@@ -108,6 +122,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
@@ -118,9 +133,20 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}	/* As a page's title the heading takes the page title's size. */
+	.pricing__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
-	.pricing__lead { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
+
+	.pricing__lead { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--pricing-quiet, var(--so-color-muted)); }
 	:where(.pricing--tone-inverse) .pricing__lead { color: color-mix(in srgb, currentColor 84%, transparent); }
 
 	.pricing__plans {
@@ -174,6 +200,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-color-on-brand);
 	}
@@ -184,7 +211,11 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
 	}
+	/* A package with no price yet leads with its name instead of a gap. */
+	.pricing__name:where(.pricing__plan:not(:has(.pricing__price-row)) *) { font-size: calc(var(--so-text-h3-size) * 1.3); }
 	.pricing__description { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); }
 	.pricing__price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--so-space-2xs) var(--so-space-xs); margin-block-start: var(--so-space-xs); }
 	.pricing__price {
@@ -193,6 +224,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		font-variant-numeric: tabular-nums;
 		overflow-wrap: anywhere;
 	}
@@ -210,6 +243,7 @@
 	@media (min-width: 768px) {
 		.pricing__plans { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 		/* One package is a card of its own width, not a band across the container. */
+		.pricing__plans:where(:has(> .pricing__plan:nth-child(3):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-space-sm); }
 		.pricing__plans:where(:has(> .pricing__plan:only-child)) { grid-template-columns: minmax(0, 32rem); }
 		/* Packages side by side share their rows, so names, prices, inclusions and actions line up across a row however
 		   long one package's description runs: the comparison a visitor makes reads straight across. */
@@ -219,8 +253,16 @@
 			.pricing__description { grid-row: 2; }
 			.pricing__price-row { grid-row: 3; align-self: start; }
 			:where(.pricing__plan) :global(.pricing__features) { grid-row: 4; align-self: start; }
-			:where(.pricing__plan) :global(.pricing__action) { grid-row: 5; align-self: end; }
+			:where(.pricing__plan) :global(.pricing__action) { grid-row: 5; align-self: stretch; }
+			/* No package has a price yet: the price's row goes, and with it the gap it would leave. */
+			.pricing__plan:where(:not(:has(.pricing__price-row))):where(.pricing__plans:not(:has(.pricing__price-row)) *) { grid-row: span 4; }
+			:where(.pricing__plans:not(:has(.pricing__price-row)) .pricing__plan) :global(.pricing__features) { grid-row: 3; }
+			:where(.pricing__plans:not(:has(.pricing__price-row)) .pricing__plan) :global(.pricing__action) { grid-row: 4; }
 		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.pricing__plan:where(.pricing__plans:has(> :nth-child(3):last-child) > *) { padding: var(--so-space-md); }
+		:where(.pricing__plans:has(> :nth-child(3):last-child)) :global(.pricing__action) { padding-inline: var(--so-space-xs); }
 	}
 	@media (min-width: 1024px) {
 		.pricing__plans { column-gap: var(--so-grid-gutter); }

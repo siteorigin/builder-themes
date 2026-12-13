@@ -99,7 +99,7 @@
 <style>
 	/*
 	 * Purlin's product grid: a catalogue, not a storefront. A heading and a line of copy at the start, then the cards
-	 * in a grid with a hairline above each, squared pictures and prices in Space Grotesk. Two columns on a phone, three
+	 * in a grid with a hairline above each, squared pictures and prices in Archivo. Two columns on a phone, three
 	 * from tablet (two or four by option). The runtime draws the cards on the theme's tokens; the tokens it reads are set
 	 * here so a card title takes the heading face and a badge is square, not a pill.
 	 */
@@ -139,6 +139,8 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
 	.product-grid__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
@@ -159,6 +161,7 @@
 	:where(.product-grid__grid) :global(.shop-card__badge) {
 		font-family: var(--so-text-eyebrow-family);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-stretch: var(--so-container-label-lettering, normal);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.product-grid__more { justify-self: start; margin-block-start: var(--so-space-sm); }

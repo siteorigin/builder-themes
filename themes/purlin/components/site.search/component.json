@@ -200,6 +200,14 @@
 				"maxWidth"
 			]
 		},
+		"form": {
+			"nodeId": "form",
+			"label": "Search form",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
 		"label": {
 			"nodeId": "label",
 			"label": "Search box label",
@@ -227,7 +235,10 @@
 			"label": "Search text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -242,6 +253,14 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"result": {
+			"nodeId": "result",
+			"label": "Result",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
 			]
 		}
 	},

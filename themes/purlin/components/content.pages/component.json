@@ -257,6 +257,13 @@
 				"maxWidth"
 			]
 		},
+		"filters": {
+			"nodeId": "filters",
+			"label": "Filter buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"grid": {
 			"nodeId": "grid",
 			"label": "Card grid",
@@ -314,7 +321,8 @@
 			"label": "Card description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
