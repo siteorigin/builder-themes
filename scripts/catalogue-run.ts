@@ -102,8 +102,13 @@ mkdirSync(work, { recursive: true });
     return { featured: featured as CatalogueFeatured[], editorial };
   };
   let next: ReturnType<typeof nextIndex>;
-  if (!renew) next = nextIndex(published?.index ?? null, staged, revocations, now, undefined, reviewed());
-  else {
+  if (!renew) {
+    const details = reviewed();
+    // A theme reaches the catalogue rated and dated by hand: its entry is reviewed with it.
+    const unlisted = staged.filter((s) => !Object.hasOwn(details.editorial!, s.theme.id)).map((s) => s.theme.id);
+    if (unlisted.length) throw new Error(`catalogue/editorial.json has no rating and launch date for ${unlisted.join(', ')}: add them before publishing.`);
+    next = nextIndex(published?.index ?? null, staged, revocations, now, undefined, details);
+  } else {
     // A renewal keeps the index from lapsing whatever the reviewed files say: if they can't be read, or the index they
     // make can't be signed, it re-signs the published one as it is, and says why.
     try {
@@ -119,6 +124,12 @@ mkdirSync(work, { recursive: true });
     // A renewal keeps the index from lapsing whatever the file says; a publish stops, so the file is fixed first.
     if (!renew) throw new Error(`${say} Take them out, or publish the release that offers them.`);
     console.warn(`⚠ ${say} Left out of the index.`);
+  }
+  if (next.clashes.length) {
+    // As with the featured order: a renewal applies every other entry and leaves these as the index had them; a
+    // publish stops, so the file is fixed first.
+    if (!renew) throw new Error(next.clashes.join('\n'));
+    for (const c of next.clashes) console.warn(`⚠ ${c} Left as the index had it.`);
   }
   const signed = signIndex(next.index, key, published?.seen ?? null, now);
   const { planFile, plan } = writeOutput(out, signed, [...next.added, ...next.enriched]);

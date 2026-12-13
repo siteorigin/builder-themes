@@ -312,8 +312,9 @@ full-length captures it lacks (re-indexed), and keeps everything else as first p
 (`kitDebuts`): a kit the theme launched with shares the launch date, and one a later release added keeps that
 release's date (kept from the published index, else the earliest release offering it). A theme with no entry keeps
 what the published index says. A publish and a renewal both apply the file, so re-rating the catalogue or moving a
-launch date reaches the Builder at the next renewal, with no theme release; a launch date at the very instant a later
-release added a kit is refused, since the kit would then be taken for a launch kit.
+launch date reaches the Builder at the next renewal, with no theme release. A launch date at the very instant a later
+release added a kit the index keeps would make that kit look like a launch kit: a publish stops on it, and a renewal
+leaves that theme as the index had it and applies the rest. A publish also stops on a release whose theme has no entry.
 `catalogue/featured.json` is the order the Builder’s gallery leads with; a publish applies it and stops on a design no listed
 release offers, and a renewal applies it too (leaving such a design out), so a change to it reaches the catalogue at
 the next renewal or a dispatch of the workflow with no run, with no theme release. `npm run catalogue:upload`

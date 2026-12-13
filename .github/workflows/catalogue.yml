@@ -14,8 +14,9 @@ name: Catalogue
 # The index lists each theme's current release alone: a new release replaces the ones before it.
 #
 # Renewal (weekly, or a dispatch naming no run): the published index re-signed at the next sequence with a fresh
-# expiry, so it never lapses while nothing ships, and nothing else changed: no release and no new revocation, which
-# need the publishing path. It runs in `theme-catalogue-renewal`, which holds the catalogue key and never the release
+# expiry, so it never lapses while nothing ships, with the reviewed featured order, ratings and launch dates
+# (catalogue/featured.json, catalogue/editorial.json), and no release and no new revocation, which need the publishing
+# path. It runs in `theme-catalogue-renewal`, which holds the catalogue key and never the release
 # key, and writes `index.json` alone.
 #
 # Sweep (daily, or a dispatch with `sweep` ticked): scripts/catalogue-sweep.sh deletes the archives and covers the
