@@ -10,7 +10,7 @@ import { OCTAVO_CONTENT } from './content';
 export const OCTAVO = createPack({
   id: "octavo",
   name: "Octavo",
-  version: '0.2.0',
+  version: '0.3.0',
   license: "MIT-0",
   description: "An editorial publishing theme made like a magazine: an illustrated lead story printed straight onto a flat panel of ink, a live rail of more to read beside it, heavy Source Sans headlines, generous Source Serif reading text and one strong masthead rule. Fits independent magazines and blogs, email newsletters, author sites with books and events, and interview podcasts with show notes.",
   tokens: OCTAVO_TOKENS,

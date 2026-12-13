@@ -10,7 +10,7 @@ import { BARROW_CONTENT } from './content';
 export const BARROW = createPack({
   id: "barrow",
   name: "Barrow",
-  version: '0.2.0',
+  version: '0.3.0',
   license: "MIT-0",
   description: "A storefront theme for a connected Shopify store that sells from the first screen: a large campaign picture joined to a shelf of priced products, sans-serif Manrope type, flat 4:5 product grids, and product pages that can open on the one fact a buyer needs. Fits small online shops selling clothing, homeware, skin care, coffee and packaged goods.",
   tokens: BARROW_TOKENS,
