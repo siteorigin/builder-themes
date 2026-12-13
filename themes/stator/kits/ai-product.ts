@@ -47,8 +47,9 @@ const LIMITS = [
 ];
 
 /** The close of each use case: its worked example, named, on the Examples page (linked by address: a kit's entries get
- * their IDs only when a site is made, so one entry cannot link to another). */
-const seeExample = (title: string) => `[Read “${title}” on the Examples page: the brief, the draft and the checklist →](/examples/)`;
+ * their IDs only when a site is made, so one entry cannot link to another). The arrow follows the link, out of the
+ * underline the link's words carry. */
+const seeExample = (title: string) => `[Read “${title}” on the Examples page: the brief, the draft and the checklist](/examples/) →`;
 
 /** A use case's brief in pieces: words, then the marked words someone puts their own in place of. */
 const brief = (...pieces: [string, string][]) => pieces.map(([words, swap]) => ({ words, swap }));

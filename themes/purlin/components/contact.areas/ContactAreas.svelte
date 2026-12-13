@@ -520,7 +520,7 @@
 	.areas__area:where(.areas--mapped *) { border: 0; padding-block: 0 var(--so-space-lg); padding-inline-start: calc(var(--areas-terminal) + var(--so-space-md)); grid-template-columns: minmax(0, 1fr); row-gap: var(--so-space-2xs); }
 	.areas__note:where(.areas--mapped *) { grid-row: auto; grid-column: 1; }
 	.areas__area:where(.areas--mapped *)::before { pointer-events: none; content: ''; position: absolute; inset-block: 1rem auto; inset-inline-start: calc((var(--areas-terminal) - var(--areas-wire)) / 2); width: var(--areas-wire); height: 100%; background: var(--areas-ink); }
-	.areas__go:where(.areas--mapped *)::after { font-size: 0.62em; margin-inline-start: 0.35em; }
+	.areas__go:where(.areas--mapped *)::after { font-size: 0.62em; text-indent: 0.35em; }
 	.areas__area:where(.areas--mapped .areas__list > :last-child)::before { display: none; }
 	.areas__terminal { pointer-events: none; position: absolute; z-index: 1; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; width: var(--areas-terminal); height: var(--areas-terminal); border: var(--areas-wire) solid var(--areas-ink); border-radius: var(--so-radius-pill); background: var(--areas-ground); }
 	.areas__terminal::after { content: ''; width: 0.75rem; height: 0.75rem; background: var(--areas-ink); clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%); rotate: var(--areas-bearing); }

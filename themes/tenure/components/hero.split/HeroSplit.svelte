@@ -497,14 +497,15 @@
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.18em;
 	}
-	:where(.hero__route) :global(a.hero__route-link::before) {
+	:where(.hero__route) :global(a.hero__route-link::after) {
 		content: '';
 		position: absolute;
 		inset: 0;
 	}
-	/* Floated to the row's end, out of the words' flow, so no underline reaches it; its line as tall as the title's,
-	   so it sits on the first line's baseline. */
-	:where(.hero__route) :global(a.hero__route-link::after) {
+	/* Floated to the row's end, out of the words' flow, so no underline reaches it. It comes first, so it takes the
+	   first line's end and the words wrap around it, never a line of its own; its line as tall as the title's, so it sits
+	   on that line's baseline. */
+	:where(.hero__route) :global(a.hero__route-link::before) {
 		content: '\2192';
 		content: '\2192' / '';
 		float: inline-end;
@@ -514,7 +515,7 @@
 		font-family: var(--so-font-body);
 		font-size: 0.8em;
 	}
-	:where(.hero__route:dir(rtl)) :global(a.hero__route-link::after) {
+	:where(.hero__route:dir(rtl)) :global(a.hero__route-link::before) {
 		content: '\2190';
 		content: '\2190' / '';
 	}

@@ -310,15 +310,16 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-decoration: none;
 	}
-	:where(.page-list__card) :global(.page-list__title)::before {
+	:where(.page-list__card) :global(.page-list__title)::after {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: 1;
 	}
-	/* Floated to the row's end, out of the words' flow, so the hover underline stays on the words; its line as tall as
-	   the title's, so it sits on the first line's baseline. */
-	:where(.page-list__card) :global(.page-list__title)::after {
+	/* Floated to the row's end, out of the words' flow, so the hover underline stays on the words. It comes first, so it
+	   takes the first line's end and the words wrap around it, never a line of its own; its line as tall as the title's,
+	   so it sits on that line's baseline. */
+	:where(.page-list__card) :global(.page-list__title)::before {
 		content: '→';
 		content: '→' / '';
 		float: inline-end;
@@ -328,7 +329,7 @@
 		font-size: 0.8em;
 		color: var(--pages-accent);
 	}
-	:where(.page-list__card) :global(.page-list__title:where(:dir(rtl)))::after {
+	:where(.page-list__card) :global(.page-list__title:where(:dir(rtl)))::before {
 		content: '←';
 		content: '←' / '';
 	}

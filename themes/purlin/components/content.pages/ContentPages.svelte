@@ -205,16 +205,17 @@
 		color: inherit;
 	}
 	/* The title's link covers the whole row. */
-	:where(.page-list__card) :global(a.page-list__title)::before { content: ''; position: absolute; inset: 0; z-index: 1; }
-	/* Floated to the row's end, out of the words' flow, so the hover underline stays on the words. */
-	:where(.page-list__card) :global(a.page-list__title)::after {
+	:where(.page-list__card) :global(a.page-list__title)::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+	/* Floated to the row's end, out of the words' flow, so the hover underline stays on the words. It comes first, so it
+	   takes the first line's end and the words wrap around it: never a line of its own. */
+	:where(.page-list__card) :global(a.page-list__title)::before {
 		content: '\2192';
 		content: '\2192' / '';
 		float: inline-end;
 		margin-inline-start: var(--so-space-sm);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(:dir(rtl) .page-list__card) :global(a.page-list__title)::after { transform: scaleX(-1); }
+	:where(:dir(rtl) .page-list__card) :global(a.page-list__title)::before { transform: scaleX(-1); }
 	.page-list__text {
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

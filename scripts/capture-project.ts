@@ -64,9 +64,14 @@ const RTL = new Set(['ar', 'he', 'fa', 'ur', 'yi']);
  * A project on `siteId`'s site holding one page per case of `source`'s component: its defaults, each variant option,
  * then each fixture. The component, every component a fixture places beside it, and the pictures fixtures name as
  * `@media:<id>` all come from `source`, as an installed theme's component does on another theme's site.
+ *
+ * `opts.state` adds the pages to a project already made (a showcase, whose pages, posts and products fill a list)
+ * in place of a blank site on `siteId`, and `opts.only` keeps just the named cases, each of which must exist.
  */
-export function componentProject(root: string, source: ThemePack, siteId: string, id: string): CaptureProject {
-  const state = createStarterState('blank', 'Studio', false, siteId);
+export function componentProject(root: string, source: ThemePack, siteId: string, id: string, opts: { state?: ProjectState; only?: readonly string[] } = {}): CaptureProject {
+  const state = opts.state ?? createStarterState('blank', 'Studio', false, siteId);
+  // Pages already added to a given project keep their IDs: the new ones count on from them.
+  const first = opts.state ? state.site.pageOrder.length : 0;
   // Fixtures show the source theme's sample pictures as `@media:<id>`, recorded as a site kit records them.
   provisionalSamples(state, source, (source.media ?? []).map((m) => m.id));
   const resolve = <T>(value: T | undefined): T => resolveRefs(state, source, (value ?? {}) as Record<string, unknown>, {}) as T;
@@ -77,14 +82,17 @@ export function componentProject(root: string, source: ThemePack, siteId: string
   for (const [axis, a] of Object.entries(def.variantAxes ?? {}))
     for (const option of Object.keys(a.options)) if (option !== a.default) runs.push([`${axis}-${option}`, { variants: { [axis]: option } }]);
   runs.push(...Object.entries(loadFixtures<Fixture>(root, source.id, id, ADOPTED_COMPONENTS[source.id])));
+  for (const name of opts.only ?? []) if (!runs.some(([n]) => n === name)) throw new Error(`${source.id} ${id} has no case "${name}".`);
   const cases: Case[] = [];
   for (const [name, f] of runs) {
-    const pageId = `pg_capture${cases.length}`;
+    if (opts.only && !opts.only.includes(name)) continue;
+    const k = first + cases.length;
+    const pageId = `pg_capture${k}`;
     const nodes: Record<string, GraphNode> = {};
     let n = 0;
     // Each entry's node, with its children and slot content, into `nodes`; returns its ID.
     const add = (entry: PageEntry): string => {
-      const id = `n_fx${cases.length}x${n++}`;
+      const id = `n_fx${k}x${n++}`;
       if ('component' in entry && typeof entry.component === 'string') {
         const placed = entry as { component: string; props?: Record<string, unknown>; variants?: Record<string, string>; overrides?: Record<string, ResponsiveStyles>; slots?: Record<string, PageEntry[]> };
         const child = makeInstance(install(placed.component), resolve(placed.props), placed.variants);
@@ -100,7 +108,7 @@ export function componentProject(root: string, source: ThemePack, siteId: string
     if (f.slots) node.slots = Object.fromEntries(Object.entries(f.slots).map(([k, v]) => [k, v.map(add)]));
     nodes[node.id] = node;
     const rootIds = [node.id, ...(f.after ?? []).map(add)];
-    state.pages[pageId] = { ...structuredClone(template), id: pageId, title: def.name, route: `/capture-${cases.length}/`, rootIds, nodes };
+    state.pages[pageId] = { ...structuredClone(template), id: pageId, title: def.name, route: `/capture-${k}/`, rootIds, nodes };
     state.site.pageOrder.push(pageId);
     cases.push({ name, pageId, lang: f.lang });
   }
