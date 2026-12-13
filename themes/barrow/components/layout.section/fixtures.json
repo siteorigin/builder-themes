@@ -95,6 +95,14 @@
           ]
         }
       ]
+    },
+    "variants": {
+      "tone": "default",
+      "width": "default",
+      "height": "default",
+      "position": "start",
+      "spacing": "default",
+      "layout": "stack"
     }
   },
   "brand-compact": {
@@ -1420,6 +1428,335 @@
               },
               "label": "احجز زيارة",
               "appearance": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "swatch-shelf": {
+    "variants": {
+      "tone": "default",
+      "spacing": "shelf",
+      "layout": "shelf",
+      "width": "full"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:alder-folded",
+            "alt": ""
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/5",
+              "objectFit": "cover"
+            }
+          }
+        },
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:alder-buttoned",
+            "alt": ""
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/5",
+              "objectFit": "cover"
+            }
+          }
+        },
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:alder-fabric",
+            "alt": ""
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/5",
+              "objectFit": "cover"
+            }
+          }
+        },
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:alder-belt-hole",
+            "alt": ""
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/5",
+              "objectFit": "cover"
+            }
+          }
+        },
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:alder-knit",
+            "alt": ""
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/5",
+              "objectFit": "cover"
+            }
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:shelfWidth": 9
+        }
+      }
+    }
+  },
+  "story-shelf": {
+    "variants": {
+      "tone": "muted",
+      "spacing": "compact",
+      "layout": "grid",
+      "width": "inset"
+    },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Leather belt",
+            "description": "Five holes and a brushed-metal buckle.",
+            "icon": "",
+            "image": {
+              "assetId": "@media:alder-belt",
+              "alt": ""
+            },
+            "badge": "",
+            "linkLabel": "See the piece",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/alder-belt"
+            }
+          }
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Ribbed beanie",
+            "description": "A deep turn-up over the ears.",
+            "icon": "",
+            "image": {
+              "assetId": "@media:alder-beanie",
+              "alt": ""
+            },
+            "badge": "",
+            "linkLabel": "See the piece",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/alder-beanie"
+            }
+          }
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Merino crew",
+            "description": "A firm rib at the neck and cuffs.",
+            "icon": "",
+            "image": {
+              "assetId": "@media:alder-knit",
+              "alt": ""
+            },
+            "badge": "",
+            "linkLabel": "See the piece",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/alder-knit"
+            }
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:shelfWidth": 18
+        }
+      }
+    }
+  },
+  "shelf-of-one": {
+    "variants": {
+      "tone": "muted",
+      "layout": "shelf",
+      "width": "reading"
+    },
+    "slots": {
+      "content": [
+        {
+          "component": "block.signup",
+          "props": {
+            "heading": "New colours in the workshop"
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:shelfWidth": 32
+        }
+      }
+    }
+  },
+  "rtl-shelf": {
+    "lang": "ar",
+    "variants": {
+      "tone": "brand",
+      "layout": "grid",
+      "spacing": "compact",
+      "width": "inset"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "في المتجر",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "جرّب القميص مع بنطالك المفضل."
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "الاستلام",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "أحضر رقم الطلب إلى المتجر."
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "هل لديك سؤال؟",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "أرسل لنا رقم الطلب وصورة للقطعة."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "inset": {
+    "variants": {
+      "tone": "inverse",
+      "width": "inset",
+      "spacing": "compact"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Last orders for collection",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Come to the side door on Market Lane with your order number."
             }
           ]
         }

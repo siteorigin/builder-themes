@@ -2,7 +2,7 @@
 	"componentId": "layout.section",
 	"contractVersion": 1,
 	"name": "Section",
-	"description": "A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none), its width (content, reading or full), its height (its content, medium, tall or the screen) and where the content sits in a band taller than it (the top, the middle or the bottom), which a Min height in its styles also makes room for. Give it a background picture with a scrim in its styles.",
+	"description": "Build a band from pictures, text and blocks. Stack them, fill a close shelf or leave room between tiles in a grid. Use an inset panel for a notice, or run a full-width picture up to the next row.",
 	"category": "layout",
 	"tags": [
 		"section",
@@ -12,7 +12,10 @@
 		"layout",
 		"custom",
 		"band",
-		"wrapper"
+		"wrapper",
+		"shelf",
+		"notice",
+		"panel"
 	],
 	"icon": "square-dashed",
 	"properties": {},
@@ -48,7 +51,37 @@
 				"align",
 				"justify",
 				"textAlign"
-			]
+			],
+			"variables": {
+				"shelfWidth": {
+					"css": "--section-tile",
+					"kind": "number",
+					"label": "Minimum tile width",
+					"min": 9,
+					"max": 32,
+					"step": 1,
+					"default": 18,
+					"presets": [
+						{
+							"value": 9,
+							"label": "Swatches"
+						},
+						{
+							"value": 18,
+							"label": "Products"
+						},
+						{
+							"value": 25,
+							"label": "Stories"
+						},
+						{
+							"value": 32,
+							"label": "Large panels"
+						}
+					],
+					"description": "Preferred width in rem for each shelf or grid item. A single column can shrink to the width of the screen."
+				}
+			}
 		}
 	},
 	"slots": {
@@ -93,6 +126,9 @@
 				},
 				"none": {
 					"label": "None"
+				},
+				"shelf": {
+					"label": "Shelf gap"
 				}
 			}
 		},
@@ -109,6 +145,9 @@
 				},
 				"full": {
 					"label": "Full width"
+				},
+				"inset": {
+					"label": "Inset panel"
 				}
 			}
 		},
@@ -144,6 +183,22 @@
 				},
 				"end": {
 					"label": "Bottom"
+				}
+			}
+		},
+		"layout": {
+			"label": "Content layout",
+			"prop": "variant_layout",
+			"default": "stack",
+			"options": {
+				"stack": {
+					"label": "Stack"
+				},
+				"shelf": {
+					"label": "Shelf"
+				},
+				"grid": {
+					"label": "Spaced grid"
 				}
 			}
 		}
