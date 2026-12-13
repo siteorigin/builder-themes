@@ -59,7 +59,7 @@ export const CRUET_TOKENS: TokenDef[] = [
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.125rem', lineHeight: '1.55', weight: 400, tracking: '0em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.45', weight: 400, tracking: '0em' } },
   { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.35', weight: 650, tracking: '0.1em', transform: 'uppercase' } },
-  { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.6rem, 2rem + 2.4vw, 4rem)', lineHeight: '1', weight: 630, tracking: '-0.022em' } },
+  { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.6rem, 2rem + 2.4vw, 4rem)', lineHeight: '1', weight: 620, tracking: '-0.022em' } },
   {
     id: 'text.button',
     label: 'Button label',

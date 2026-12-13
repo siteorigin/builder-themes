@@ -8,12 +8,12 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = 'The kitchen in figures',
-		heading = 'A few plain facts',
+		eyebrow = 'At the bakery',
+		heading = 'From first coffee to last loaf',
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'Figures describe the kitchen as it is today. Hours change on public holidays.',
+		note = 'Hours may change on public holidays.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -25,8 +25,8 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
-	/** A visitor sees the figures that have a value or a label; the editor keeps every row to fill in. */
-	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || has(item?.value) || has(item?.label)));
+	/** A visitor sees the figures that have a value; the editor keeps every row to fill in. */
+	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || has(item?.value)));
 </script>
 
 <!-- With no figure filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
@@ -38,7 +38,7 @@
 	<div class={['stats__inner', 'so-container', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['stats__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['stats__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -48,16 +48,16 @@
 		{#if shown.length || has(note)}
 			<div class={['stats__body', so_o?.body]}>
 				{#if shown.length}
-					<dl class={['stats__grid', so_o?.grid]}>
+					<dl class={['stats__grid', so_o?.grid]} style:--stats-count={shown.length}>
 						{#each items ?? [] as item (item.id)}
 							{#if shown.includes(item)}
-								<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
+								<div class={['stats__figure', String(item.value ?? '').length > 5 && 'stats__figure--long', so_o?.figure, so_oi?.[item.id]?.figure]}>
 									<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-									<dd class="stats__amount">
-										<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-										{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
+									<dd class={['stats__amount', so_o?.amount, so_oi?.[item.id]?.amount]}>
+										<span data-so-text={so_text?.('items.value', item.id)} dir="auto" class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+										{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
 									</dd>
-									{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+									{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
 								</div>
 							{/if}
 						{/each}
@@ -108,6 +108,7 @@
 	.stats__heading {
 		margin: 0;
 		max-inline-size: 22em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -126,7 +127,7 @@
 		text-wrap: balance;
 	}
 	:where(.stats--tone-inverse) .stats__lead {
-		color: color-mix(in srgb, currentColor 82%, transparent);
+		color: var(--so-color-on-inverse);
 	}
 
 	/*
@@ -140,6 +141,7 @@
 		--stats-split: 4;
 	}
 	.stats__body {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -149,11 +151,12 @@
 	/* The ledger. A phone: one figure a row, the value in a column of its own. */
 	.stats__grid {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
 	}
 	.stats__figure {
 		display: grid;
-		grid-template-columns: 8rem minmax(0, 1fr);
+		grid-template-columns: min(8rem, 40%) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-items: start;
 		padding-block: var(--so-space-md);
@@ -162,10 +165,17 @@
 	.stats__amount {
 		grid-column: 1;
 		grid-row: 1 / span 2;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		max-inline-size: 100%;
+		gap: var(--so-space-2xs);
+		overflow-wrap: anywhere;
 		margin: 0;
 		font-variant-numeric: lining-nums tabular-nums;
 	}
 	.stats__value {
+		max-inline-size: 100%;
 		font-family: var(--so-text-stat-family);
 		font-size: var(--so-text-stat-size);
 		line-height: var(--so-text-stat-line-height);
@@ -173,13 +183,14 @@
 		letter-spacing: var(--so-text-stat-tracking);
 	}
 	.stats__unit {
-		margin-inline-start: var(--so-space-2xs);
+		line-height: var(--so-text-small-line-height);
 		font-size: var(--so-text-small-size);
 		color: var(--so-color-muted);
 	}
 	.stats__label {
 		grid-column: 2;
 		grid-row: 1;
+		overflow-wrap: anywhere;
 		margin: 0;
 		padding-block-start: var(--so-space-2xs);
 		line-height: var(--so-text-small-line-height);
@@ -188,6 +199,7 @@
 	.stats__context {
 		grid-column: 2;
 		grid-row: 2;
+		overflow-wrap: anywhere;
 		margin: 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -203,48 +215,74 @@
 	:where(.stats--tone-inverse) .stats__unit,
 	:where(.stats--tone-inverse) .stats__context,
 	:where(.stats--tone-inverse) .stats__note {
-		color: color-mix(in srgb, currentColor 80%, transparent);
+		color: var(--so-color-on-inverse);
 	}
 	:where(.stats__grid) + .stats__note {
 		padding-block-start: var(--so-space-xs);
 	}
 
-	/* From tablet: each figure hangs from its own dotted rule, value over label over context. */
-	@media (min-width: 640px) {
-		.stats__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--so-space-xl);
-			row-gap: var(--so-space-xl);
-		}
+	/* Use the width the figures have, including when the heading takes half of the site grid.
+	   A long price, a single figure or the last narrow slot should never get a column only a few digits wide. */
+	.stats__label:where(:empty) {
+		display: none;
+	}
+	@container (max-width: 17rem) {
 		.stats__figure {
-			grid-template-columns: none;
+			display: flex;
+			flex-direction: column;
+		}
+	}
+	@container (max-width: 34rem) {
+		.stats__figure--long {
+			display: flex;
+			flex-direction: column;
+		}
+	}
+	@container (min-width: 34rem) {
+		:where(.stats:not(.stats--layout-ledger)) .stats__grid {
+			grid-template-columns: repeat(min(2, var(--stats-count)), minmax(0, 1fr));
+			gap: var(--so-space-xl);
+		}
+		:where(.stats:not(.stats--layout-ledger)) .stats__figure {
 			display: flex;
 			flex-direction: column;
 			align-items: flex-start;
 			gap: var(--so-space-2xs);
 			padding-block: var(--so-space-md) 0;
 		}
-		.stats__amount {
-			order: 1;
+		:where(.stats:not(.stats--layout-ledger)) .stats__label {
+			padding-block-start: 0;
+		}
+		:where(.stats:not(.stats--layout-ledger)) .stats__amount {
 			margin-block-end: var(--so-space-xs);
 		}
-		.stats__label {
-			padding-block-start: 0;
-			order: 2;
+	}
+	/* The definition list reads label first. A stacked figure prints its value above that label. */
+	.stats__amount {
+		order: -1;
+	}
+	@container (min-width: 46rem) {
+		:where(.stats--layout-three-columns, .stats--layout-default) .stats__grid {
+			grid-template-columns: repeat(min(3, var(--stats-count)), minmax(0, 1fr));
 		}
-		.stats__context {
-			order: 3;
+		:where(.stats--layout-ledger) .stats__figure {
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+			align-items: baseline;
 		}
-		:where(.stats--layout-three-columns) .stats__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+		:where(.stats--layout-ledger) .stats__amount {
+			grid-row: 1;
+		}
+		:where(.stats--layout-ledger) .stats__context {
+			grid-column: 3;
+			grid-row: 1;
 		}
 	}
-	@media (min-width: 1024px) {
-		:where(.stats--layout-default) .stats__grid {
-			grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	@container (min-width: 58rem) {
+		/* Five and six make a cleaner second line under three. */
+		:where(.stats--layout-default) .stats__grid:where(:not(:has(> :is(:nth-child(5), :nth-child(6)):last-child))) {
+			grid-template-columns: repeat(min(4, var(--stats-count)), minmax(0, 1fr));
 		}
 	}
-
 	/* Heading beside the figures. */
 	@media (min-width: 768px) {
 		:where(.stats--layout-split) .stats__inner {
@@ -258,9 +296,6 @@
 		}
 		:where(.stats--layout-split) .stats__inner > :where(.stats__body) {
 			flex: calc(12 - var(--stats-split)) 1 0;
-		}
-		:where(.stats--layout-split) .stats__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 </style>
