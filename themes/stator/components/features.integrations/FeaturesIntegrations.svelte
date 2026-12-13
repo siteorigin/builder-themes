@@ -45,7 +45,7 @@
 	const linked = (item) => has(item.linkLabel) && (so_editing || has(item.link));
 	const shown = (item) => so_editing || has(item.name) || has(item.description) || linked(item);
 	const entries = $derived((items ?? []).filter(shown));
-	const itemLevel = $derived(has(heading) ? `h${Math.min(Number(headingLevel.slice(1)) + 1, 6)}` : headingLevel);
+	const itemLevel = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const groups = $derived(filterCategories(entries, 'category'));
 	const searchable = $derived(entries.length > 1 && (controls === 'both' || controls === 'search'));
