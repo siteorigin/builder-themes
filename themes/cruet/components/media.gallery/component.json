@@ -480,6 +480,9 @@
 				},
 				"window": {
 					"label": "Window (pictures as its panes)"
+				},
+				"panorama": {
+					"label": "Panoramas (long pictures, one under another)"
 				}
 			}
 		}

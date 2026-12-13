@@ -228,23 +228,20 @@ export const CATERER_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Found a menu and a format?', lead: 'Tell us the date and the numbers, and which you liked.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { layout: 'ruled' } })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Examples of the food {siteName} serves, at celebrations and at work.' }, (b) => [
-        // No band: one whole table across the window, then a garden lunch told in the order it happens. The story's words stand by themselves if its pictures go.
-        intro(b, {
-          heading: 'One long table, from linen to last plate',
-          lead: 'What a garden meal looks like when we cook, carry and clear it.',
-          image: sampleImage('evening-table', 'A long table with candles and plum-coloured leaves laid under garden trees at dusk')
-        }, { tone: 'page', layout: 'picture' }),
-        b.place('features.alternating', {
+        // One lunch in three photographs, each longer than a phone: the cloth, the platter and the last tartlets all travel
+        // from one pair of hands to another, and the reader follows them along.
+        b.place('media.gallery', {
           eyebrow: '',
-          heading: 'A garden lunch, in the order it happens',
-          lead: '',
-          items: [
-            { eyebrow: 'Before anyone sits down', title: 'The table is laid', text: 'Linen, glasses and bread go out first, with flowers down the middle and the shade where people will want it.', image: sampleImage('garden-table', 'A long table laid under trees with bread, vegetables and wildflowers'), side: 'end', linkLabel: '', link: { type: 'none', target: '' } },
-            { eyebrow: 'Once everyone has a glass', title: 'Platters are passed along', text: 'A roast, a big green salad and bread, put down in the middle so that people help each other.', image: sampleImage('wedding-service', 'A server setting down a platter of sliced roast meat beside a bowl of salad and white flowers'), side: 'start', linkLabel: '', link: { type: 'none', target: '' } },
-            { eyebrow: 'When the plates are cleared', title: 'Something sweet, standing up', text: 'Small cakes, tarts and macarons on a table of their own, so the afternoon can carry on around it.', image: sampleImage('dessert-table', 'A tiered stand of small cakes, tarts and macarons'), side: 'end', linkLabel: '', link: { type: 'none', target: '' } }
+          heading: 'Pass it along',
+          headingLevel: 'h1',
+          lead: 'One garden lunch, from the linen to the last plate.',
+          images: [
+            { image: sampleImage('garden-linen', 'Two people let a white linen cloth fall along a bare wooden table in a walled garden'), caption: 'The table is laid', action: 'image', link: { type: 'none', target: '' } },
+            { image: sampleImage('garden-platter', 'A platter of sliced roast lamb and green beans held between two guests over a used lunch table'), caption: 'Platters are passed along', action: 'image', link: { type: 'none', target: '' } },
+            { image: sampleImage('garden-tartlets', 'A cut raspberry tart, a hand taking a tartlet from a plate, and a guest in a green dress holding another'), caption: 'Something sweet, standing up', action: 'image', link: { type: 'none', target: '' } }
           ]
-        }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Planning an event?', lead: 'Tell us the date and the numbers.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { layout: 'ruled' } })
+        }, { variant: { layout: 'panorama' } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'What was on the platter?', lead: '', primaryLabel: 'See the summer garden menu', primaryLink: pageLink('menus'), secondaryLabel: '' }, { variant: { layout: 'ruled' } })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes an event from the first message to the clear-down.' }, (b) => [
         // One plate across the join of two photographs, finished in the kitchen and laid in the garden; then the job told in four sentences.

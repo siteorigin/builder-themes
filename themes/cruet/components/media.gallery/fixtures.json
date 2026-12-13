@@ -773,5 +773,56 @@
 			"layout": "window",
 			"tone": "muted"
 		}
+	},
+	"panorama-lunch": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Pass it along",
+			"lead": "One garden lunch.",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:garden-linen",
+						"alt": "A long table in a garden"
+					},
+					"caption": "The table is laid",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:garden-platter",
+						"alt": "A long table in a garden"
+					},
+					"caption": "Platters are passed along, from one end of a very long table to the other and back again",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The speeches, which nobody photographed",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panorama"
+		}
 	}
 }

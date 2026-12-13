@@ -7,6 +7,10 @@
 	 * The window sets the pictures as panes of one window, two to a row between dark bars, each caption on the bar under
 	 * its pane and a sill along the foot: one view at two times of day.
 	 *
+	 * The panorama sets long pictures one under another, each two and a half times as wide as it is tall. A wide window
+	 * shows them whole; on a phone each is longer than the screen and is followed along with a finger (or, once it has
+	 * the focus, the arrow keys), its caption staying put under it over a line that shows how far along it you are.
+	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
 	 * shows a smaller copy), follow its link, or nothing. With the Settle in entrance each picture is marked for the
@@ -47,6 +51,8 @@
 	/** Whether any entry has a picture, and the entries to show: with no pictures at all, the captions only as it is edited. */
 	const pictured = $derived((Array.isArray(images) ? images : []).some((item) => has(item?.image)));
 	const shown = $derived(pictured || so_editing ? (Array.isArray(images) ? images : []).filter((item) => has(item?.image) || has(item?.caption)) : []);
+	/** Pictures longer than a phone's screen: one that opens nothing takes the focus itself, so the keys can move along it. */
+	const long = $derived(variant_layout === 'panorama' && pictured);
 	/** The large first picture, where the layout has one: it spans rows of the grid, so its cell can be made taller. */
 	const opener = $derived(variant_layout === 'lead' && pictured && shown.length > 2 ? shown[0] : undefined);
 </script>
@@ -71,7 +77,8 @@
 					{#each images ?? [] as item (item.id)}
 						{#if shown.includes(item)}
 							{#if has(item.image)}
-								<li class={['gallery__item', item.action !== 'none' && 'gallery__item--live', item === opener && so_o?.leadCell]}>
+								<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+								<li class={['gallery__item', item.action !== 'none' && 'gallery__item--live', item === opener && so_o?.leadCell]} tabindex={long && item.action === 'none' ? 0 : undefined}>
 									<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 										<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 											<SoImage
@@ -424,6 +431,103 @@
 		:where(.gallery--layout-window:not(.gallery--text)) .gallery__caption {
 			font-size: var(--so-text-lead-size);
 			line-height: var(--so-text-lead-line-height);
+		}
+	}
+
+	/*
+	 * The panorama: one long picture under another. On a phone the picture runs past the screen's edge and its cell is
+	 * what moves; the caption keeps to the screen, over the line that shows the place along the picture.
+	 */
+	.gallery:where(.gallery--layout-panorama) {
+		padding-block-start: var(--so-space-2xl);
+	}
+	:where(.gallery--layout-panorama) .gallery__inner {
+		gap: var(--so-space-xl);
+	}
+	:where(.gallery--layout-panorama) .gallery__intro {
+		container-type: inline-size;
+		gap: var(--so-space-lg);
+	}
+	:where(.gallery--layout-panorama) .gallery__heading {
+		max-inline-size: none;
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.5), 18.5cqi);
+		line-height: 0.95;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.gallery--layout-panorama:not(.gallery--text)) .gallery__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+	}
+	:where(.gallery--layout-panorama:not(.gallery--text)) .gallery__figure {
+		gap: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		overflow: visible;
+	}
+	:where(.gallery--layout-panorama .gallery__figure) :global(.gallery__image) {
+		aspect-ratio: 5 / 2;
+	}
+	:where(.gallery--layout-panorama:not(.gallery--text)) .gallery__caption {
+		padding-block-start: var(--so-space-sm);
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-style: normal;
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+	}
+	@media (max-width: 767.98px) {
+		.gallery__item:where(.gallery--layout-panorama:not(.gallery--text) *):where(:has(.gallery__figure)) {
+			display: block;
+			margin-inline: calc(var(--so-container-gutter) * -1);
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scrollbar-width: none;
+		}
+		:where(.gallery--layout-panorama .gallery__item) :global(.so-action) {
+			display: block;
+			inline-size: max-content;
+			outline-offset: -4px;
+		}
+		:where(.gallery--layout-panorama:not(.gallery--text)) .gallery__figure {
+			display: block;
+			inline-size: max-content;
+		}
+		:where(.gallery--layout-panorama .gallery__figure) :global(.gallery__image) {
+			inline-size: 200vw;
+			max-inline-size: none;
+		}
+		:where(.gallery--layout-panorama:not(.gallery--text)) .gallery__caption {
+			position: sticky;
+			inset-inline-start: 0;
+			box-sizing: border-box;
+			inline-size: 100vw;
+			padding-inline: var(--so-container-gutter);
+			text-align: start;
+		}
+		@supports (animation-timeline: scroll(nearest inline)) {
+			:where(.gallery--layout-panorama:not(.gallery--text)) .gallery__caption::after {
+				content: '';
+				display: block;
+				block-size: 3px;
+				margin-block-start: var(--so-space-sm);
+				background:
+					linear-gradient(var(--so-color-brand), var(--so-color-brand)) 0 50% / 50% 3px no-repeat,
+					linear-gradient(var(--so-color-border), var(--so-color-border)) 0 50% / 100% 1px no-repeat;
+				animation: gallery-along linear both;
+				animation-timeline: scroll(nearest inline);
+			}
+		}
+	}
+	/* Moved by the reader's own finger, never by itself. */
+	@keyframes gallery-along {
+		to {
+			background-position: 100% 50%, 0 50%;
 		}
 	}
 
