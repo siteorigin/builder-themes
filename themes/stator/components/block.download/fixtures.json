@@ -454,5 +454,493 @@
 				}
 			}
 		}
+	},
+	"grid": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Import template",
+					"format": "TAR.GZ",
+					"size": "64.75 MB",
+					"description": "The columns Taskline reads when you bring tasks in from a spreadsheet.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/import-template"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Keyboard shortcuts",
+					"format": "",
+					"size": "96 KB",
+					"description": "One page of the board and list shortcuts.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Weekly planning checklist",
+					"format": "ZIP",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/weekly-planning-checklist"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "grid"
+		}
+	},
+	"ready": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Import template",
+					"format": "TAR.GZ",
+					"size": "64.75 MB",
+					"description": "The columns Taskline reads when you bring tasks in from a spreadsheet.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/import-template"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Keyboard shortcuts",
+					"format": "",
+					"size": "96 KB",
+					"description": "One page of the board and list shortcuts.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Weekly planning checklist",
+					"format": "ZIP",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/weekly-planning-checklist"
+					}
+				}
+			],
+			"hideUnlinked": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"grid-max": {
+		"props": {
+			"heading": "All downloads",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "File number 1",
+					"format": "CSV",
+					"size": "17 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "File number 2",
+					"format": "ZIP",
+					"size": "34 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "File number 3",
+					"format": "DOCX",
+					"size": "51 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "File number 4",
+					"format": "PDF",
+					"size": "68 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "File number 5",
+					"format": "CSV",
+					"size": "85 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-5"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "File number 6",
+					"format": "ZIP",
+					"size": "102 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-6"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "File number 7",
+					"format": "DOCX",
+					"size": "119 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-7"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "File number 8",
+					"format": "PDF",
+					"size": "136 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-8"
+					}
+				},
+				{
+					"id": "item-9",
+					"title": "File number 9",
+					"format": "CSV",
+					"size": "153 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-9"
+					}
+				},
+				{
+					"id": "item-10",
+					"title": "File number 10",
+					"format": "ZIP",
+					"size": "170 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-10"
+					}
+				},
+				{
+					"id": "item-11",
+					"title": "File number 11",
+					"format": "DOCX",
+					"size": "187 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-11"
+					}
+				},
+				{
+					"id": "item-12",
+					"title": "File number 12",
+					"format": "PDF",
+					"size": "204 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/file-number-12"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
+		}
+	},
+	"single": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Import template",
+					"format": "CSV",
+					"size": "4 KB",
+					"description": "The columns Taskline reads when you bring tasks in from a spreadsheet.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/import-template"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"long-meta": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "TasklineReviewQueueForTheWholeTeam",
+					"format": "TASKLINE.ZIP",
+					"size": "1,250,400 bytes (with checksums)",
+					"description": "The columns Taskline reads when you bring tasks in from a spreadsheet.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/import-template"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Keyboard shortcuts",
+					"format": "",
+					"size": "96 KB",
+					"description": "One page of the board and list shortcuts.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Weekly planning checklist",
+					"format": "ZIP",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/weekly-planning-checklist"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
+		}
+	},
+	"small-slot": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "TasklineReviewQueueForTheWholeTeam",
+					"format": "TASKLINE.ZIP",
+					"size": "1,250,400 bytes (with checksums)",
+					"description": "The columns Taskline reads when you bring tasks in from a spreadsheet.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/import-template"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Keyboard shortcuts",
+					"format": "",
+					"size": "96 KB",
+					"description": "One page of the board and list shortcuts.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Weekly planning checklist",
+					"format": "ZIP",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/weekly-planning-checklist"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "15rem"
+				}
+			}
+		}
+	},
+	"no-meta": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Import template",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/import-template"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"none-linked": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Import template",
+					"format": "CSV",
+					"size": "4 KB",
+					"description": "The columns Taskline reads when you bring tasks in from a spreadsheet.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Keyboard shortcuts",
+					"format": "PDF",
+					"size": "96 KB",
+					"description": "One page of the board and list shortcuts.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Weekly planning checklist",
+					"format": "DOCX",
+					"size": "38 KB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"hideUnlinked": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"files": [],
+			"heading": ""
+		}
+	},
+	"grid-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "التنزيلات",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "قالب الاستيراد",
+					"format": "CSV",
+					"size": "4 KB",
+					"description": "الأعمدة التي يقرأها Taskline.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/قالب-الاستيراد"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "اختصارات لوحة المفاتيح",
+					"format": "PDF",
+					"size": "96 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/اختصارات-لوحة-المفاتيح"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Import template",
+					"format": "CSV",
+					"size": "4 KB",
+					"description": "The columns Taskline reads when you bring tasks in from a spreadsheet.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/import-template"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Keyboard shortcuts",
+					"format": "PDF",
+					"size": "96 KB",
+					"description": "One page of the board and list shortcuts.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/keyboard-shortcuts"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Weekly planning checklist",
+					"format": "DOCX",
+					"size": "38 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/weekly-planning-checklist"
+					}
+				}
+			],
+			"heading": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
 	}
 }
