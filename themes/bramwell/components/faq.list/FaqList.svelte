@@ -106,6 +106,14 @@
 	.faq:where(.faq--tone-inverse) {
 		--faq-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
+	.faq:where(.faq--tone-field) {
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+		--faq-quiet: var(--so-color-on-field, var(--so-color-on-inverse));
+		background-color: var(--so-color-field, var(--so-color-inverse));
+		color: var(--so-color-on-field, var(--so-color-on-inverse));
+	}
 
 	/* The Container's split: how many of twelve columns the heading rail takes beside the questions, from desktop up.
 	   Stacked below that, each its own row. */
@@ -142,8 +150,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	:where(.faq--tone-inverse) .faq__eyebrow {
-		/* On a dark ground the words take the ground's own ink. */
+	:where(.faq--tone-inverse, .faq--tone-field) .faq__eyebrow {
 		color: inherit;
 	}
 	.faq__heading {
@@ -253,19 +260,9 @@
 		}
 	}
 
-	/* The register: the questions as large as a service's name on the theme's strong field, with room for a page that is
-	   nothing but its questions. */
+	/* The register gives the questions the weight of a service name, on the author's choice of ground. */
 	.faq:where(.faq--layout-register) {
-		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-inverse));
-		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
-		--faq-quiet: var(--so-color-on-field, var(--so-color-on-inverse));
 		--faq-hairline: currentColor;
-		background-color: var(--so-color-field, var(--so-color-inverse));
-		color: var(--so-color-on-field, var(--so-color-on-inverse));
-	}
-	:where(.faq--layout-register) .faq__eyebrow {
-		color: inherit;
 	}
 	.faq__heading:where(.faq--layout-register .faq__heading) {
 		font-size: var(--so-text-h1-size);

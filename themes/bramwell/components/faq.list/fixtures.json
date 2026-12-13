@@ -468,7 +468,8 @@
 			"lead": "What people usually ask before they get in touch."
 		},
 		"variants": {
-			"layout": "register"
+			"layout": "register",
+			"tone": "field"
 		}
 	},
 	"one-at-a-time": {
@@ -574,7 +575,8 @@
 	"first-register": {
 		"variants": {
 			"layout": "register",
-			"opening": "first"
+			"opening": "first",
+			"tone": "field"
 		},
 		"props": {
 			"items": [
@@ -1226,6 +1228,59 @@
 		},
 		"variants": {
 			"opening": "first"
+		}
+	},
+	"large-default": {
+		"variants": {
+			"layout": "register",
+			"tone": "default",
+			"opening": "first"
+		}
+	},
+	"large-muted": {
+		"variants": {
+			"layout": "register",
+			"tone": "muted",
+			"opening": "first"
+		},
+		"props": {
+			"heading": "Joining the practice",
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"large-inverse": {
+		"variants": {
+			"layout": "register",
+			"tone": "inverse",
+			"opening": "first"
+		},
+		"props": {
+			"heading": "A question about fees",
+			"lead": "",
+			"items": [
+				{
+					"id": "work",
+					"question": "What happens if the work changes?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We agree a new scope and a fee with you before starting on the extra work."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"small-on-field": {
+		"variants": {
+			"layout": "default",
+			"tone": "field",
+			"opening": "all"
 		}
 	}
 }

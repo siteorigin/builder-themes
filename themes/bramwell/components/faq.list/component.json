@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Questions and answers on ruled lines beside a heading. Choose which answers start open. For a syllabus, itinerary or set of specifications, switch off FAQ structured data.",
+	"description": "Ruled disclosures for questions, specifications or an itinerary. Use large questions for a full page. Choose the tone and which answers start open. Turn off FAQ structured data for other lists.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -72,7 +72,7 @@
 		"items": {
 			"type": "list",
 			"label": "Questions and answers",
-			"itemLabel": "Item",
+			"itemLabel": "Question",
 			"fields": {
 				"question": {
 					"type": "string",
@@ -452,6 +452,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"field": {
+					"label": "Evidence field"
 				}
 			}
 		},
@@ -464,7 +467,7 @@
 					"label": "Ruled list"
 				},
 				"register": {
-					"label": "Large, on the strong field"
+					"label": "Large questions"
 				}
 			}
 		},
