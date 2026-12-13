@@ -5,76 +5,320 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"text": "The meeting room",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"text": "Many of our clients come to see us with a friend or family member.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"text": "We’ll ask what’s brought you in. You can take your time. If there’s something you’d prefer to discuss on your own, we’ll leave some time for that too.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
 				{
-					"component": "block.callout"
+					"component": "block.callout",
+					"props": {
+						"eyebrow": "",
+						"heading": "A ground-floor room",
+						"headingLevel": "h3",
+						"text": "Let reception know when you book. We can reserve the room that opens straight onto the courtyard.",
+						"actionLabel": "Call reception",
+						"actionLink": {
+							"type": "tel",
+							"target": "+442079460321"
+						}
+					}
 				}
 			]
 		},
-		"overrides": {
-			"container": {
-				"base": {
-					"var:primaryShare": 8
-				}
-			}
-		}
-	},
-	"pinned-divider": {
 		"variants": {
-			"divider": "line",
-			"sticky": "pin-secondary"
-		},
-		"slots": {
-			"primary": [
-				{
-					"kind": "text",
-					"tag": "h2",
-					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				}
-			],
-			"secondary": [
-				{
-					"component": "block.facts"
-				}
-			]
+			"tone": "default",
+			"spacing": "default",
+			"divider": "none",
+			"side": "start",
+			"sticky": "flow",
+			"stack": "tablet"
 		},
 		"overrides": {
 			"container": {
 				"base": {
 					"var:primaryShare": 7
+				}
+			}
+		}
+	},
+	"pinned-divider": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The meeting room",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Many of our clients come to see us with a friend or family member.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll ask what’s brought you in. You can take your time. If there’s something you’d prefer to discuss on your own, we’ll leave some time for that too.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "When you arrive, ask at reception for the person named on your invitation. We’ll meet you there.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll start with the question that brought you to us. It doesn’t need to be written down. If you’ve brought someone with you, we’ll ask how they’d like to take part.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Leave your original documents at home for now. We’ll tell you what to bring if we arrange another appointment.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll make a short note of our conversation for you to take away. It includes the names of the people you met, any next steps and a telephone number for questions.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "What happens after this conversation is up to you. You may want to take a few days to talk things over with your family.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Afterwards",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Leave your original documents at home for now. We’ll tell you what to bring if we arrange another appointment.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll make a short note of our conversation for you to take away. It includes the names of the people you met, any next steps and a telephone number for questions.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "What happens after this conversation is up to you. You may want to take a few days to talk things over with your family.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll make a short note of our conversation for you to take away. It includes the names of the people you met, any next steps and a telephone number for questions.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "What happens after this conversation is up to you. You may want to take a few days to talk things over with your family.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "The arrangements",
+						"headingLevel": "h3",
+						"items": [
+							{
+								"id": "item-1",
+								"label": "When",
+								"value": "Weekdays by appointment",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "item-2",
+								"label": "Where",
+								"value": "In person or by video",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "item-3",
+								"label": "Call",
+								"value": "+44 20 7946 0321",
+								"link": {
+									"type": "tel",
+									"target": "+442079460321"
+								}
+							}
+						]
+					}
+				}
+			],
+			"opening": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Before you visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			],
+			"closing": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We can arrange a video call if you would rather speak from home.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.small"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"divider": "line",
+			"sticky": "pin-secondary"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
 				}
 			}
 		}
@@ -85,26 +329,224 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+					"text": "The meeting room",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"text": "Many of our clients come to see us with a friend or family member.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll ask what’s brought you in. You can take your time. If there’s something you’d prefer to discuss on your own, we’ll leave some time for that too.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the second column"
+					"text": "The meeting room",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"text": "Many of our clients come to see us with a friend or family member.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll ask what’s brought you in. You can take your time. If there’s something you’d prefer to discuss on your own, we’ll leave some time for that too.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "When you arrive, ask at reception for the person named on your invitation. We’ll meet you there.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll start with the question that brought you to us. It doesn’t need to be written down. If you’ve brought someone with you, we’ll ask how they’d like to take part.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Leave your original documents at home for now. We’ll tell you what to bring if we arrange another appointment.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll make a short note of our conversation for you to take away. It includes the names of the people you met, any next steps and a telephone number for questions.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "What happens after this conversation is up to you. You may want to take a few days to talk things over with your family.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Afterwards",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Leave your original documents at home for now. We’ll tell you what to bring if we arrange another appointment.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll make a short note of our conversation for you to take away. It includes the names of the people you met, any next steps and a telephone number for questions.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "What happens after this conversation is up to you. You may want to take a few days to talk things over with your family.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll make a short note of our conversation for you to take away. It includes the names of the people you met, any next steps and a telephone number for questions.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "What happens after this conversation is up to you. You may want to take a few days to talk things over with your family.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "muted",
+			"divider": "line",
+			"side": "end",
+			"sticky": "pin-primary",
+			"stack": "desktop"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 4
+				}
+			}
 		}
 	},
 	"one-side": {
@@ -113,10 +555,826 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "Only the first column has content"
+					"text": "Your first meeting",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Bring a question you’d like to settle. We’ll keep the first hour free and decide together what to do next.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
 				}
 			],
 			"secondary": []
+		},
+		"variants": {
+			"divider": "line",
+			"side": "end"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
 		}
+	},
+	"other-side": {
+		"slots": {
+			"primary": [],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Your first meeting",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Bring a question you’d like to settle. We’ll keep the first hour free and decide together what to do next.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"divider": "line",
+			"sticky": "pin-secondary"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"opening-only": {
+		"slots": {
+			"opening": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Before you visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"spacing": "compact"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 6
+				}
+			}
+		}
+	},
+	"closing-only": {
+		"slots": {
+			"closing": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We can arrange a video call if you would rather speak from home.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.small"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"spacing": "compact"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 6
+				}
+			}
+		}
+	},
+	"correspondence": {
+		"slots": {
+			"opening": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Before you visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The meeting room",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Many of our clients come to see us with a friend or family member.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll ask what’s brought you in. You can take your time. If there’s something you’d prefer to discuss on your own, we’ll leave some time for that too.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "The arrangements",
+						"headingLevel": "h3",
+						"items": [
+							{
+								"id": "item-1",
+								"label": "When",
+								"value": "Weekdays by appointment",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "item-2",
+								"label": "Where",
+								"value": "In person or by video",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "item-3",
+								"label": "Call",
+								"value": "+44 20 7946 0321",
+								"link": {
+									"type": "tel",
+									"target": "+442079460321"
+								}
+							}
+						]
+					}
+				}
+			],
+			"closing": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We can arrange a video call if you would rather speak from home.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.small"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet",
+			"spacing": "compact",
+			"divider": "line"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
+		}
+	},
+	"plaque": {
+		"slots": {
+			"opening": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Office hours",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Your first meeting",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Bring a question you’d like to settle. We’ll keep the first hour free and decide together what to do next.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "From 9am to 5.30pm on weekdays.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"spacing": "spacious",
+			"divider": "line",
+			"side": "end"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
+		}
+	},
+	"narrow-start": {
+		"slots": {
+			"primary": [
+				{
+					"component": "block.stat",
+					"props": {
+						"value": "60",
+						"unit": "min",
+						"label": "The first conversation",
+						"footnote": "By appointment"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The meeting room",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Many of our clients come to see us with a friend or family member.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll ask what’s brought you in. You can take your time. If there’s something you’d prefer to discuss on your own, we’ll leave some time for that too.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"divider": "line",
+			"spacing": "none"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"wide-start": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The meeting room",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Many of our clients come to see us with a friend or family member.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll ask what’s brought you in. You can take your time. If there’s something you’d prefer to discuss on your own, we’ll leave some time for that too.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.stat",
+					"props": {
+						"value": "60",
+						"unit": "min",
+						"label": "The first conversation",
+						"footnote": "By appointment"
+					}
+				}
+			]
+		},
+		"variants": {
+			"divider": "line",
+			"side": "end"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"unbroken": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"opening": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"closing": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet",
+			"divider": "line"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"empty": {
+		"slots": {
+			"primary": [],
+			"secondary": []
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 6
+				}
+			}
+		}
+	},
+	"stack-on-tablet": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The meeting room",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Many of our clients come to see us with a friend or family member.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We’ll ask what’s brought you in. You can take your time. If there’s something you’d prefer to discuss on your own, we’ll leave some time for that too.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "The arrangements",
+						"headingLevel": "h3",
+						"items": [
+							{
+								"id": "item-1",
+								"label": "When",
+								"value": "Weekdays by appointment",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "item-2",
+								"label": "Where",
+								"value": "In person or by video",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "item-3",
+								"label": "Call",
+								"value": "+44 20 7946 0321",
+								"link": {
+									"type": "tel",
+									"target": "+442079460321"
+								}
+							}
+						]
+					}
+				}
+			]
+		},
+		"variants": {
+			"stack": "desktop",
+			"divider": "line"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 5
+				}
+			}
+		}
+	},
+	"arabic": {
+		"slots": {
+			"opening": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "مكتب الأسرة",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "زيارتكم الأولى",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "يمكنكم الحضور إلى المكتب مع أحد أفراد الأسرة. سنبدأ بسؤالكم عمّا يشغلكم اليوم.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "من الاثنين إلى الجمعة عن طريق الحجز المسبق.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"closing": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "يسعدنا استقبالكم في المكتب.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"side": "end",
+			"divider": "line"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
+		},
+		"lang": "ar"
+	},
+	"arabic-first": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "زيارتكم الأولى",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "يمكنكم الحضور إلى المكتب مع أحد أفراد الأسرة. سنبدأ بسؤالكم عمّا يشغلكم اليوم.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "من الاثنين إلى الجمعة عن طريق الحجز المسبق.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"divider": "line"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 5
+				}
+			}
+		},
+		"lang": "ar"
 	}
 }

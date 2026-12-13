@@ -2,7 +2,7 @@
 	"componentId": "layout.section",
 	"contractVersion": 1,
 	"name": "Section",
-	"description": "A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none), its width (content, reading or full), its height (its content, medium, tall or the screen) and where the content sits in a band taller than it (the top, the middle or the bottom), which a Min height in its styles also makes room for. Give it a background picture with a scrim in its styles.",
+	"description": "A band for your own text, pictures, buttons and components. Set the measure and spacing, add rules or an inset border, or place content over a background picture.",
 	"category": "layout",
 	"tags": [
 		"section",
@@ -15,7 +15,27 @@
 		"wrapper"
 	],
 	"icon": "square-dashed",
-	"properties": {},
+	"properties": {
+		"ink": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Fine rule colour",
+			"default": {
+				"token": "color.accent"
+			},
+			"group": "Frame",
+			"description": "The second line of a double rule. The first follows the section text colour.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "rules"
+					}
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -27,7 +47,8 @@
 				"backgroundImage",
 				"parallax",
 				"color",
-				"minHeight"
+				"minHeight",
+				"hidden"
 			]
 		},
 		"container": {
@@ -47,8 +68,40 @@
 				"columnGap",
 				"align",
 				"justify",
-				"textAlign"
-			]
+				"textAlign",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"border",
+				"radius"
+			],
+			"variables": {
+				"framePadding": {
+					"css": "--section-frame-padding",
+					"label": "Inset padding (%)",
+					"kind": "number",
+					"description": "The space just inside the rules or border, as a percentage of the usual space.",
+					"min": 25,
+					"max": 200,
+					"default": 100,
+					"step": 5,
+					"presets": [
+						{
+							"value": 50,
+							"label": "Narrow"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 150,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		}
 	},
 	"slots": {
@@ -64,13 +117,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				},
 				"brand": {
 					"label": "Brand"
@@ -86,7 +139,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Standard"
+					"label": "Section spacing"
 				},
 				"compact": {
 					"label": "Compact"
@@ -112,6 +165,9 @@
 				},
 				"full": {
 					"label": "Full width"
+				},
+				"aligned": {
+					"label": "Reading width at start"
 				}
 			}
 		},
@@ -130,7 +186,7 @@
 					"label": "Tall"
 				},
 				"screen": {
-					"label": "Fills the screen"
+					"label": "Screen below the header"
 				}
 			}
 		},
@@ -149,6 +205,82 @@
 					"label": "Bottom"
 				}
 			}
+		},
+		"frame": {
+			"label": "Frame",
+			"prop": "variant_frame",
+			"default": "plain",
+			"options": {
+				"plain": {
+					"label": "Plain"
+				},
+				"rules": {
+					"label": "Double rule"
+				},
+				"inset": {
+					"label": "Inset border"
+				}
+			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"section",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.brand"
+				},
+				"color": {
+					"token": "color.on-brand"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"section__container"
+				],
+				"part": "container",
+				"slot": "content"
+			}
+		]
 	}
 }
