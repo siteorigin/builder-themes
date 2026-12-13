@@ -141,8 +141,8 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         intro(b, {
           lead: 'Written out in full, and changed when the market changes. Dishes marked Seasonal come and go.',
           links: [
-            { label: 'Dinner', link: { ...pageLink('menus'), anchor: 'dinner' } },
-            { label: 'Weekend lunch', link: { ...pageLink('menus'), anchor: 'lunch' } }
+            { linkLabel: 'Dinner', link: { ...pageLink('menus'), anchor: 'dinner' } },
+            { linkLabel: 'Weekend lunch', link: { ...pageLink('menus'), anchor: 'lunch' } }
           ]
         }, { tone: 'page', layout: 'centered' }),
         b.place('pricing.menu', { eyebrow: '', heading: 'Dinner', lead: 'Tuesday to Sunday, from 5 pm.', showNav: false, items: DINNER, note: MENU_NOTE }, { variant: { layout: 'folio' }, anchor: 'dinner', overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } }),
@@ -174,7 +174,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'The room at the back, all yours',
           lead: 'One long table for up to twelve, with a door of its own from the side street.',
-          links: [{ label: 'Ask about a date', link: { ...pageLink('private-dining'), anchor: 'ask' } }],
+          links: [{ linkLabel: 'Ask about a date', link: { ...pageLink('private-dining'), anchor: 'ask' } }],
           image: sampleImage('pulled-out-chair', 'Friends talking along the far side of a long table in a small room, and one empty chair pulled out on the near side')
         }, { layout: 'chair' }),
         // The room's one table: twelve chairs along it, and each question laid at a place with what a host needs to know.
@@ -204,7 +204,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           eyebrow: '14',
           heading: 'Juniper Lane',
           lead: 'Five minutes’ walk from the harbour front, the second lane on the left. The door is round the corner, level with the pavement.',
-          links: [{ label: 'Request a table', link: pageLink('reservations') }, { label: `Ring ${PHONE.phone}`, link: PHONE.phoneLink }],
+          links: [{ linkLabel: 'Request a table', link: pageLink('reservations') }, { linkLabel: `Ring ${PHONE.phone}`, link: PHONE.phoneLink }],
           facts: [
             ...WEEK.map(({ days, time }) => ({ label: days, text: time.replace(', ', ',\n'), link: { type: 'none', target: '' } })),
             { label: 'Holidays', text: 'Posted here a week ahead', link: { type: 'none', target: '' } }
@@ -221,7 +221,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         intro(b, {
           heading: 'Request a table',
           lead: 'We reply by email or phone to confirm. Until then nothing is booked.',
-          links: [{ label: 'Go to the request form', link: { ...pageLink('reservations'), anchor: 'request' } }],
+          links: [{ linkLabel: 'Go to the request form', link: { ...pageLink('reservations'), anchor: 'request' } }],
           image: sampleImage('table-bread', 'Torn bread, olive oil and a glass of red wine'),
           facts: [
             { label: 'At a table', text: 'One to six', link: { type: 'none', target: '' } },

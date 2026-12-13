@@ -56,7 +56,7 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	// The links to the page's parts that have both a label and somewhere to go.
-	const jumps = $derived(Array.isArray(links) ? links.filter((item) => has(item?.label) && has(item?.link)) : []);
+	const jumps = $derived(Array.isArray(links) ? links.filter((item) => has(item?.linkLabel) && has(item?.link)) : []);
 	// A lone link is a text link with its arrow, but on the truck it is still a door.
 	const oneLink = $derived(jumps.length === 1 && variant_layout !== 'rear');
 	const shown = $derived(Array.isArray(facts) ? facts.filter((item) => has(item?.label) || has(item?.text)) : []);
@@ -100,16 +100,21 @@
 {/snippet}
 
 {#snippet ways()}
-	{#if jumps.length}
-		<!-- Named by the page's title, in its own language. -->
-		<nav class={['intro__contents', oneLink && 'intro__contents--one', so_o?.links]} aria-labelledby={has(heading) ? headingId : undefined}>
-			<ul class={['intro__jumps', so_o?.jumps]} role="list">
-				{#each jumps as item (item.id)}
-					<li class="intro__jump-item"><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={oneLink ? 'text' : 'plain'} class={oneLink ? 'intro__go' : 'intro__jump'}>{item.label}</SoLink></li>
-				{/each}
-			</ul>
-		</nav>
-	{/if}
+	<!-- Named by the page's title, in its own language. -->
+	<nav class={['intro__contents', oneLink && 'intro__contents--one', so_o?.links]} aria-labelledby={has(heading) ? headingId : undefined}>
+		<ul class={['intro__jumps', so_o?.jumps]} role="list">
+			{#each links as item (item.id)}
+				{#if has(item.linkLabel) && has(item.link)}
+					<li class="intro__jump-item">
+						<SoLink data-so-text={so_text?.('links.linkLabel', item.id)} link={item.link} appearance="text"
+							class={[oneLink ? 'intro__go' : 'intro__jump', so_o?.jump]}>
+							{#if !oneLink}<span aria-hidden="true" class="intro__diamond so-link__icon"></span>{/if}{item.linkLabel}
+						</SoLink>
+					</li>
+				{/if}
+			{/each}
+		</ul>
+	</nav>
 {/snippet}
 
 {#snippet title()}
@@ -136,7 +141,7 @@
 			<svelte:element this={headingLevel} id={headingId} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
-		{@render ways()}
+		{#if jumps.length}{@render ways()}{/if}
 	</div>
 {/snippet}
 
@@ -169,7 +174,7 @@
 					{/if}
 				</div>
 				{#if shown.length}{@render details()}{/if}
-				{@render ways()}
+				{#if jumps.length}{@render ways()}{/if}
 			</div>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if pictured}{@render picture()}{/if}
@@ -189,7 +194,7 @@
 			<div class={['intro__inner', 'intro__arrive', so_o?.container]}>
 				<div class={['intro__beside', shown.length && so_o?.arrivalDirections]}>
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
-					{@render ways()}
+					{#if jumps.length}{@render ways()}{/if}
 				</div>
 				{#if shown.length}<div class={['intro__hours', so_o?.arrivalHours]}>{@render details()}</div>{/if}
 			</div>
@@ -206,7 +211,7 @@
 			<div class="intro__beside">
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if shown.length}{@render details()}{/if}
-				{@render ways()}
+				{#if jumps.length}{@render ways()}{/if}
 			</div>
 		</div>
 	{:else if paired}
@@ -416,6 +421,7 @@
 		list-style: none;
 	}
 	:where(.intro__jump-item) :global(.intro__jump) {
+		text-align: start;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-xs);
@@ -431,8 +437,7 @@
 		text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
 		text-underline-offset: 0.3em;
 	}
-	:where(.intro__jump-item) :global(.intro__jump)::before {
-		content: '';
+	.intro__diamond {
 		flex: none;
 		inline-size: 5px;
 		block-size: 5px;
@@ -1136,7 +1141,7 @@
 	:where(.intro__truck) .intro__jump-item:where(:first-child) {
 		border-inline-start: 0;
 	}
-	:where(.intro__truck) :global(.intro__jump)::before {
+	:where(.intro__truck) .intro__diamond {
 		display: none;
 	}
 	/* The handle of each door, hard by the seam. */

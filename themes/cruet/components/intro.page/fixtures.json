@@ -20,6 +20,7 @@
 	},
 	"empty": {
 		"props": {
+			"heading": "",
 			"eyebrow": "",
 			"lead": ""
 		}
@@ -39,7 +40,7 @@
 			"links": [
 				{
 					"id": "j1",
-					"label": "Dinner",
+					"linkLabel": "Dinner",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#dinner"
@@ -47,7 +48,7 @@
 				},
 				{
 					"id": "j2",
-					"label": "Weekend lunch",
+					"linkLabel": "Weekend lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#lunch"
@@ -55,7 +56,7 @@
 				},
 				{
 					"id": "j3",
-					"label": "Sunday roast for the table",
+					"linkLabel": "Sunday roast for the table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#sunday"
@@ -63,7 +64,7 @@
 				},
 				{
 					"id": "j4",
-					"label": "Drinks and the wine list",
+					"linkLabel": "Drinks and the wine list",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#drinks"
@@ -524,7 +525,7 @@
 			"links": [
 				{
 					"id": "j1",
-					"label": "Dinner",
+					"linkLabel": "Dinner",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#dinner"
@@ -532,7 +533,7 @@
 				},
 				{
 					"id": "j2",
-					"label": "Weekend lunch",
+					"linkLabel": "Weekend lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#lunch"
@@ -540,7 +541,7 @@
 				},
 				{
 					"id": "j3",
-					"label": "Sunday roast for the table",
+					"linkLabel": "Sunday roast for the table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#sunday"
@@ -548,7 +549,7 @@
 				},
 				{
 					"id": "j4",
-					"label": "Drinks and the wine list",
+					"linkLabel": "Drinks and the wine list",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#drinks"
@@ -927,7 +928,7 @@
 			"links": [
 				{
 					"id": "j1",
-					"label": "Dinner",
+					"linkLabel": "Dinner",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#dinner"
@@ -935,7 +936,7 @@
 				},
 				{
 					"id": "j2",
-					"label": "Weekend lunch",
+					"linkLabel": "Weekend lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#lunch"
@@ -943,7 +944,7 @@
 				},
 				{
 					"id": "j3",
-					"label": "Sunday roast for the table",
+					"linkLabel": "Sunday roast for the table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#sunday"
@@ -951,7 +952,7 @@
 				},
 				{
 					"id": "j4",
-					"label": "Drinks and the wine list",
+					"linkLabel": "Drinks and the wine list",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus#drinks"
@@ -1245,7 +1246,7 @@
 			"links": [
 				{
 					"id": "a",
-					"label": "This week’s stops",
+					"linkLabel": "This week’s stops",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/a"
@@ -1253,7 +1254,7 @@
 				},
 				{
 					"id": "b",
-					"label": "Hire the truck",
+					"linkLabel": "Hire the truck",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/b"
@@ -1275,7 +1276,7 @@
 			"links": [
 				{
 					"id": "a",
-					"label": "This week’s stops",
+					"linkLabel": "This week’s stops",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/a"
@@ -1310,7 +1311,7 @@
 			"links": [
 				{
 					"id": "a",
-					"label": "Ask about an event",
+					"linkLabel": "Ask about an event",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/a"

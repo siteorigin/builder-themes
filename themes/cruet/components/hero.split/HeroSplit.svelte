@@ -64,7 +64,8 @@
 	/** The laid table has a picture of its own for a phone. */
 	const tall = $derived(variant_layout === 'banquet' && pictured && has(phoneImage));
 	/** The practical links, each shown only with both its words and its destination. */
-	const serviceLinks = $derived((Array.isArray(links) ? links : []).filter((item) => has(item?.label) && has(item?.link)));
+	const menuLinks = $derived(variant_layout === 'serving' || variant_layout === 'tablecloth');
+	const serviceLinks = $derived((Array.isArray(links) ? links : []).filter((item) => has(item?.linkLabel) && has(item?.link)));
 	const headed = $derived(has(eyebrow) || has(heading) || has(dishName));
 	const actioned = $derived(has(primaryLabel) || has(secondaryLabel));
 	/** With facts, the opening closes on the service strip, which takes the actions out of the copy. */
@@ -77,8 +78,6 @@
 	/** The letters in the heading's longest word, so the menu page can set it whole inside its frame. A script written
 	 *  without spaces breaks anywhere, so the count stops at 18. */
 	const longest = $derived(Math.min(18, Math.max(10, ...String(heading ?? '').split(/[\s-]+/).map((word) => word.length))));
-	/** The layouts whose practical links are lines of a menu. */
-	const menuLinks = $derived(variant_layout === 'serving' || variant_layout === 'tablecloth');
 </script>
 
 {#snippet buttons()}
@@ -104,16 +103,27 @@
 	{/if}
 {/snippet}
 
+{#snippet linkList()}
+	<ul class={['hero__links', so_o?.links]} role="list">
+		{#each links as item (item.id)}
+			{#if has(item.linkLabel) && has(item.link)}
+				<li>
+					<SoLink data-so-text={so_text?.('links.linkLabel', item.id)} link={item.link} appearance="text"
+						class={['hero__link', so_o?.serviceLink]}>
+						{item.linkLabel}{#if menuLinks}<span aria-hidden="true" class="hero__chevron so-link__icon"></span>{/if}
+					</SoLink>
+				</li>
+			{/if}
+		{/each}
+	</ul>
+{/snippet}
+
 {#snippet service()}
 	{#if has(note) || has(serviceLinks)}
 		<div class="hero__service">
 			{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
 			{#if has(serviceLinks)}
-				<ul class={['hero__links', so_o?.links]} role="list">
-					{#each serviceLinks as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance={menuLinks ? 'plain' : 'text'} class="hero__link">{item.label}</SoLink></li>
-					{/each}
-				</ul>
+				{@render linkList()}
 			{/if}
 		</div>
 	{/if}
@@ -786,6 +796,7 @@
 		display: flex;
 		inline-size: 100%;
 		min-block-size: 52px;
+		text-align: start;
 		padding: var(--so-space-2xs) 0;
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
 		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
@@ -795,8 +806,7 @@
 		text-decoration: none;
 	}
 	/* The arrow at the line's end, where a menu has its price. */
-	:where(:is(.hero--layout-serving, .hero--layout-tablecloth) .hero__links) :global(.hero__link)::after {
-		content: '';
+	.hero__chevron {
 		flex: none;
 		inline-size: 0.45em;
 		block-size: 0.45em;
@@ -805,7 +815,7 @@
 		border-inline-end: 2px solid var(--hero-label);
 		rotate: 45deg;
 	}
-	:where(:is(.hero--layout-serving, .hero--layout-tablecloth) .hero__links) :global(.hero__link:where(:dir(rtl)))::after {
+	.hero__chevron:where(:dir(rtl)) {
 		rotate: -45deg;
 	}
 	@media (hover: hover) {

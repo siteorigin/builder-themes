@@ -201,8 +201,8 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             { label: 'Email', text: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
           ],
           links: [
-            { label: 'This week’s stops', link: pageLink('find-us') },
-            { label: 'Hire the truck', link: pageLink('event-catering') }
+            { linkLabel: 'This week’s stops', link: pageLink('find-us') },
+            { linkLabel: 'Hire the truck', link: pageLink('event-catering') }
           ]
         }, { layout: 'rear' }),
         b.place('contact.form', {

@@ -174,7 +174,7 @@ export const CAFE_KIT: SiteKit = siteKit(
         // What to know before asking (notice, collection and what is confirmed) opens the page in one line under its title.
         intro(b, {
           lead: 'Loaves, cakes and boxes, baked for the day you need them.',
-          links: [{ label: 'Go to the order form', link: { ...pageLink('orders'), anchor: 'order' } }],
+          links: [{ linkLabel: 'Go to the order form', link: { ...pageLink('orders'), anchor: 'order' } }],
           image: sampleImage('pickup-shelf', 'A boxed celebration cake tied with ribbon beside bagged loaves on the collection shelf'),
           facts: [
             { label: 'Notice', text: 'Two days, or a week for a celebration cake', link: { type: 'none', target: '' } },

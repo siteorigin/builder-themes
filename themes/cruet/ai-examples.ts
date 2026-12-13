@@ -25,7 +25,7 @@ export const CRUET_EXAMPLES: AiExample[] = [
     keywords: ['home', 'homepage', 'hero', 'caterer', 'catering', 'events', 'wedding', 'weddings', 'quote', 'landing'],
     description: 'Caterer home page opening: who it cooks for, a quote request and sample menus. Picture: a laid table from above, bare in the middle',
     variants: { tone: 'inverse', layout: 'banquet' },
-    props: { eyebrow: '', heading: 'Catering for weddings and office lunches', lead: 'Cooked in our kitchen and served where you are.', primaryLabel: 'Request a quote', primaryLink: '/quote/', secondaryLabel: '', note: 'Menus to start from', links: [{ label: 'A garden lunch', link: '/menus/' }, { label: 'A standing supper', link: '/menus/' }], facts: [], image: NO_IMAGE, phoneImage: NO_IMAGE }
+    props: { eyebrow: '', heading: 'Catering for weddings and office lunches', lead: 'Cooked in our kitchen and served where you are.', primaryLabel: 'Request a quote', primaryLink: '/quote/', secondaryLabel: '', note: 'Menus to start from', links: [{ linkLabel: 'A garden lunch', link: '/menus/' }, { linkLabel: 'A standing supper', link: '/menus/' }], facts: [], image: NO_IMAGE, phoneImage: NO_IMAGE }
   },
   {
     id: 'hero-screenshot-bakery',

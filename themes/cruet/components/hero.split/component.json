@@ -144,11 +144,13 @@
 			"description": "Up to three short links under the service note, such as Hours and directions (to the visiting facts on this page) or a phone number to call.",
 			"group": "Text",
 			"fields": {
-				"label": {
+				"linkLabel": {
 					"type": "string",
 					"label": "Label",
 					"default": "Hours and directions",
-					"required": true
+					"required": true,
+					"maxLength": 90,
+					"sampleDefault": true
 				},
 				"link": {
 					"type": "link",
@@ -156,12 +158,13 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Give this link a label and a destination to show it."
 				}
 			},
 			"default": [],
 			"max": 3,
-			"titleField": "label"
+			"titleField": "linkLabel"
 		},
 		"facts": {
 			"type": "list",
@@ -226,9 +229,9 @@
 		"note",
 		"image",
 		"phoneImage",
-		"links.label",
 		"facts.label",
-		"facts.text"
+		"facts.text",
+		"links.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -341,19 +344,22 @@
 													"children": [
 														{
 															"kind": "link",
-															"id": "md-link-label",
+															"id": "serviceLink",
 															"link": {
 																"$item": "link"
 															},
 															"label": {
-																"$item": "label"
+																"$item": "linkLabel"
 															},
 															"appearance": "text",
 															"when": {
 																"$item": "link"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "linkLabel"
+													}
 												}
 											]
 										}
@@ -636,6 +642,14 @@
 				"gap"
 			]
 		},
+		"serviceLink": {
+			"nodeId": "serviceLink",
+			"label": "Practical link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"strip": {
 			"nodeId": "strip",
 			"label": "Service strip",
@@ -723,6 +737,19 @@
 					"label": "Laid table (words on the bare middle of the picture)"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"links.linkLabel": {
+			"has": [
+				"links.link"
+			],
+			"parts": [
+				[
+					"links",
+					"serviceLink"
+				]
+			]
 		}
 	}
 }

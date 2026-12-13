@@ -72,11 +72,12 @@
 			"label": "Links on this page",
 			"itemLabel": "Link",
 			"fields": {
-				"label": {
+				"linkLabel": {
 					"type": "string",
 					"label": "Label",
 					"default": "Section",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 90
 				},
 				"link": {
 					"type": "link",
@@ -84,12 +85,13 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Give this link a label and a destination to show it."
 				}
 			},
 			"default": [],
 			"max": 8,
-			"titleField": "label",
+			"titleField": "linkLabel",
 			"description": "A row of links under the description, each to a section further down the page (Dinner, Weekend lunch), for a long page with several parts. Each shows once it has a label and a destination."
 		},
 		"showBreadcrumbs": {
@@ -143,7 +145,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"links.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -218,6 +221,51 @@
 											},
 											"when": {
 												"$item": "text"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "links",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "jumps",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-link",
+									"list": "links",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-link-item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "link",
+													"id": "jump",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "link"
+													}
+												}
+											],
+											"when": {
+												"$item": "linkLabel"
 											}
 										}
 									]
@@ -441,6 +489,21 @@
 				"columnGap"
 			]
 		},
+		"jump": {
+			"nodeId": "jump",
+			"label": "Page link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"links": {
+			"nodeId": "links",
+			"label": "Link area",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"facts": {
 			"nodeId": "facts",
 			"label": "Facts",
@@ -600,5 +663,19 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"links.linkLabel": {
+			"has": [
+				"links.link"
+			],
+			"parts": [
+				[
+					"links",
+					"jumps",
+					"jump"
+				]
+			]
+		}
+	}
 }

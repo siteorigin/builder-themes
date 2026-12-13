@@ -51,6 +51,7 @@
 	},
 	"empty": {
 		"props": {
+			"heading": "",
 			"eyebrow": "",
 			"lead": ""
 		}
@@ -137,7 +138,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "Hours and directions",
+					"linkLabel": "Hours and directions",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/#hours"
@@ -145,7 +146,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "Call +1 555 0142",
+					"linkLabel": "Call +1 555 0142",
 					"link": {
 						"type": "tel",
 						"target": "+15550142"
@@ -187,7 +188,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "Hours and directions",
+					"linkLabel": "Hours and directions",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/#hours"
@@ -195,7 +196,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "Call +1 555 0142",
+					"linkLabel": "Call +1 555 0142",
 					"link": {
 						"type": "tel",
 						"target": "+15550142"
@@ -396,7 +397,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -404,7 +405,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -412,7 +413,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -439,7 +440,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -447,7 +448,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -455,7 +456,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -481,7 +482,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -489,7 +490,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -497,7 +498,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -527,7 +528,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -535,7 +536,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -543,7 +544,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -734,7 +735,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -742,7 +743,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -750,7 +751,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -787,7 +788,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -795,7 +796,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -803,7 +804,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -913,7 +914,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -921,7 +922,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -929,7 +930,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -972,7 +973,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -980,7 +981,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -988,7 +989,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -1019,7 +1020,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -1027,7 +1028,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -1035,7 +1036,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -1073,7 +1074,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -1081,7 +1082,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -1089,7 +1090,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -1120,7 +1121,7 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "A summer garden table",
+					"linkLabel": "A summer garden table",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -1128,7 +1129,7 @@
 				},
 				{
 					"id": "l2",
-					"label": "A working lunch",
+					"linkLabel": "A working lunch",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"
@@ -1136,7 +1137,7 @@
 				},
 				{
 					"id": "l3",
-					"label": "A standing reception",
+					"linkLabel": "A standing reception",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/menus"

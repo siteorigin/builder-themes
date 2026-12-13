@@ -150,9 +150,9 @@ export const CATERER_KIT: SiteKit = siteKit(
           secondaryLink: { type: 'none', target: '' },
           note: 'Three menus to start from',
           links: [
-            { label: 'A summer garden table', link: pageLink('menus') },
-            { label: 'A working lunch', link: pageLink('menus') },
-            { label: 'A standing reception', link: pageLink('menus') }
+            { linkLabel: 'A summer garden table', link: pageLink('menus') },
+            { linkLabel: 'A working lunch', link: pageLink('menus') },
+            { linkLabel: 'A standing reception', link: pageLink('menus') }
           ],
           facts: [],
           image: sampleImage('feast-table', 'A table laid from edge to edge with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, seen from above, two guests reaching in'),
