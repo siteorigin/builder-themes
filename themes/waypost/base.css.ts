@@ -313,14 +313,14 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :where(.so-btn:not(.so-header__cta)) { width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
 /* Colours come from --so-btn-bg / --so-btn-fg, which the generator sets wherever a button's colours are styled
    (resetting --so-btn-bg-hover), so the hover state follows the colour actually shown. */
-:is(a, button).so-btn:active { transform: scale(0.98); transition-duration: 80ms; }
+:is(a, button).so-btn:where(:not(:disabled)):active { transform: scale(0.98); transition-duration: 80ms; }
 /* Pressing still answers with its colour, without the movement. */
-@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:where(:not(:disabled)):active { transform: none; } }
 .so-btn--primary {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 }
-@media (hover: hover) { :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); } }
+@media (hover: hover) { :is(a, button).so-btn--primary:where(:not(:disabled)):hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); } }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
    its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
    colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
@@ -336,7 +336,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   padding: max(0px, calc(0.78em - var(--so-btn-edge-give))) max(0px, calc(1.5em - var(--so-btn-edge-give)));
 }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
-@media (hover: hover) { :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
+@media (hover: hover) { :is(a, button).so-btn--secondary:where(:not(:disabled)):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */

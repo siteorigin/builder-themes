@@ -22,6 +22,34 @@
 			"default": null,
 			"description": "Empty: the product the page’s address names."
 		},
+		"align": {
+			"type": "enum",
+			"label": "Card position",
+			"default": "centre",
+			"options": [
+				{
+					"value": "centre",
+					"label": "Centre"
+				},
+				{
+					"value": "start",
+					"label": "Start"
+				},
+				{
+					"value": "end",
+					"label": "End"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "card"
+					}
+				}
+			]
+		},
 		"headingLevel": {
 			"type": "enum",
 			"label": "Heading level",
@@ -78,7 +106,44 @@
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 56,
+			"rules": [
+				{
+					"when": {
+						"prop": "quickAdd",
+						"equals": false
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				}
+			],
+			"group": "Pictures"
+		},
+		"fitPictures": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"description": "Keep the edges in view when the frame and the photograph are different shapes.",
+			"group": "Pictures"
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -106,7 +171,8 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 56
 		}
 	},
 	"parts": {
@@ -205,7 +271,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

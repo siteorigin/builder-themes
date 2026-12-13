@@ -83,6 +83,57 @@
 			"max": 48,
 			"description": "When none is chosen."
 		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"group": "Pictures"
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"when": {
+						"prop": "showPictures",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"fitPictures": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"description": "Keep the edges in view when the frame and the photograph are different shapes.",
+			"group": "Pictures",
+			"rules": [
+				{
+					"when": {
+						"prop": "showPictures",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
@@ -109,7 +160,8 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 56
 		}
 	},
 	"copyFields": [
@@ -191,7 +243,7 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"gap"
+				"rowGap"
 			]
 		},
 		"card": {
@@ -232,7 +284,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

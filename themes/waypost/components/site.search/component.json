@@ -224,7 +224,7 @@
 			"nodeId": "container",
 			"label": "Columns",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"intro": {

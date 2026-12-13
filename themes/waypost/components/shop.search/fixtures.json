@@ -47,5 +47,54 @@
 				}
 			}
 		}
+	},
+	"suggestions": {
+		"props": {
+			"hint": "Type two or more letters to see products and collections."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "suggestions"
+		}
+	},
+	"whole-pictures": {
+		"props": {
+			"fitPictures": true,
+			"columns": "two-columns",
+			"shape": "square",
+			"showVendor": true,
+			"quickAdd": true,
+			"showBadge": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "results"
+		}
+	},
+	"compact": {
+		"props": {
+			"columns": "four-columns",
+			"shape": "landscape",
+			"quickAdd": true,
+			"quickAddLabel": "AddTheSelectedItemToMyBasketForCollection",
+			"showCount": false
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "results"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "ابحث في المتجر",
+			"label": "ابحث",
+			"hint": "اكتب حرفين أو أكثر",
+			"placeholder": "الهدايا"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "suggestions"
+		},
+		"lang": "ar"
 	}
 }
