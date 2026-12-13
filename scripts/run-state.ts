@@ -126,8 +126,12 @@ function readPool(theme: string): Pool | undefined {
   }
 }
 
-/** The state with every approved gate the round's findings name outstanding, as they stand when it is re-scored. */
+/**
+ * The state with every approved gate the round's findings name outstanding, as they stand when a round's own rescore
+ * (after its apply) ends; the whole theme's rescore after review leaves the gates a round already took alone.
+ */
 function withFindingGates(state: RunState): RunState {
+  if (state.history.at(-1)?.from !== 'apply') return state;
   const md = review(state.theme);
   const named = new Set<Gate>([...(state.roundGates ?? []), ...(md ? (roundFindings(md, state.round).findings ?? []).flatMap((f) => f.gates) : [])]);
   return { ...state, outstanding: GATES.filter((g) => state.outstanding.includes(g) || (named.has(g) && state.approvals[g])) };
@@ -273,7 +277,8 @@ function exitProblems(state: RunState, to: Step): string[] {
     case 'decide': {
       const ids = decisions(md);
       const found = roundFindings(md, state.round).findings;
-      if (!found) out.push(`round ${state.round} has no Findings table: each finding is decided there`);
+      // A round before the scaffold records its findings in the brief and its notes; once REVIEW.md exists they are here.
+      if (md && !found?.length) out.push(`round ${state.round} has no findings in a Findings table: each finding is decided there`);
       for (const f of found ?? []) {
         const named = f.decision.match(/\bD\d+\b/g) ?? [];
         if (!named.length) out.push(`finding ${f.id || `at line ${f.line}`} names no decision`);

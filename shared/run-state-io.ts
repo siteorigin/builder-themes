@@ -156,7 +156,11 @@ export function withLock<T>(root: string, fn: () => T): T {
           // Another contender reclaimed it first, or took the lock again.
         }
       } else if (Date.now() > deadline) throw new Error(`The run-state lock ${lock} is held; try again.`);
-      else sleep(50);
+      else {
+        // For the tests that hold the lock: a mark that this process is waiting for it.
+        if (process.env.RUN_STATE_TEST_WAITING) writeFileSync(process.env.RUN_STATE_TEST_WAITING, '');
+        sleep(50);
+      }
     }
   }
   try {

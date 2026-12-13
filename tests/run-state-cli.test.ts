@@ -138,11 +138,11 @@ function auditAndPacket(verdict: 'pass' | 'fail' = 'pass'): { code: number; out:
 }
 
 /** Asks the gate question and answers it as the author would in the dialog. */
-/** Resolves once another process is waiting for the run-state lock held here: it has passed its first checks. */
+/** Resolves once the child is waiting for the run-state lock held here (it marks WAITING): it has passed its first checks. */
+const WAITING = () => join(dir, '.tmp/waiting-for-lock');
 async function blockedOnLock(): Promise<void> {
-  const base = join(dir, '.git/new-theme');
   const deadline = Date.now() + 20_000;
-  while (!readdirSync(base).some((n) => n.startsWith('.lock-'))) {
+  while (!existsSync(WAITING())) {
     if (Date.now() > deadline) throw new Error('nothing waited for the lock');
     await new Promise((done) => setTimeout(done, 5));
   }
@@ -481,7 +481,7 @@ describe('a new-theme run, held to its steps', () => {
     const lock = join(dir, '.git/new-theme/.lock');
     mkdirSync(lock, { recursive: true });
     writeFileSync(join(lock, 'owner'), `${process.pid} ${Date.now()} test`);
-    const child = spawn('node', ['scripts/run-state.ts', 'next', T], { cwd: dir, env: { ...process.env, CLAUDE_PROJECT_DIR: dir } });
+    const child = (rmSync(WAITING(), { force: true }), spawn('node', ['scripts/run-state.ts', 'next', T], { cwd: dir, env: { ...process.env, CLAUDE_PROJECT_DIR: dir, RUN_STATE_TEST_WAITING: WAITING() } }));
     let raced = '';
     child.stdout.on('data', (d) => (raced += d));
     child.stderr.on('data', (d) => (raced += d));
@@ -507,7 +507,7 @@ describe('a new-theme run, held to its steps', () => {
     const decided = readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8');
     write(`themes/${T}/REVIEW.md`, decided.replace('### Findings', '### Observations'));
     commit('no findings table');
-    expect(cli('next', T).out).toMatch(/round 1 has no Findings table/);
+    expect(cli('next', T).out).toMatch(/round 1 has no findings in a Findings table/);
     sh('git', ['reset', '-q', '--hard', 'HEAD~1']);
     expect(cli('next', T).code).toBe(0);
     expect(state().step).toBe('apply');
@@ -629,10 +629,15 @@ describe('a new-theme run, held to its steps', () => {
       expect(denied(edit(`themes/${T}/components.ts`))).toBe(false);
       // A gate a finding names by the rescore is taken, even one added after decide.
       const now = sh('git', ['rev-parse', 'HEAD']).trim();
-      put({ step: 'rescore', round: 1, stepCommit: now, outstanding: [], roundGates: [], continuation: 'components', approvals: { ...JSON.parse(saved).approvals, A2: { ...JSON.parse(saved).approvals.A2, commit: now } } });
+      const fromApply = [...JSON.parse(saved).history, { from: 'apply', to: 'rescore', at: new Date().toISOString(), commit: now }];
+      const fresh = { round: 1, stepCommit: now, outstanding: [], roundGates: [], continuation: 'components', approvals: { ...JSON.parse(saved).approvals, A2: { ...JSON.parse(saved).approvals.A2, commit: now } } } as Partial<RunState>;
+      put({ ...fresh, step: 'rescore', history: fromApply });
       const taken = cli('next', T);
       expect(`${taken.out} ${state().step}`).toMatch(/rescore can't move to gate-A2|gate-A2$/);
       expect(taken.out).not.toMatch(/move to components/);
+      // The whole theme's rescore after review leaves the gates the round already took alone.
+      put({ ...fresh, step: 'rescore', history: [...JSON.parse(saved).history, { from: 'review', to: 'rescore', at: new Date().toISOString(), commit: now }] });
+      expect(`${cli('next', T).out} ${state().step}`).not.toMatch(/gate-A2/);
       // The foundations Gate B shows are the ones A2 approved: the value files and the motion default.
       const content = join(dir, `themes/${T}/content.ts`);
       const text = existsSync(content) ? readFileSync(content, 'utf8') : 'export const CONTENT = {};\n';
@@ -832,7 +837,7 @@ describe('a new-theme run, held to its steps', () => {
       const lock = join(dir, '.git/new-theme/.lock');
       mkdirSync(lock, { recursive: true });
       writeFileSync(join(lock, 'owner'), `${process.pid} ${Date.now()} test`);
-      const child = spawn('node', ['scripts/run-state.ts', 'next', T], { cwd: dir, env: { ...process.env, CLAUDE_PROJECT_DIR: dir } });
+      const child = (rmSync(WAITING(), { force: true }), spawn('node', ['scripts/run-state.ts', 'next', T], { cwd: dir, env: { ...process.env, CLAUDE_PROJECT_DIR: dir, RUN_STATE_TEST_WAITING: WAITING() } }));
       let raced = '';
       child.stdout.on('data', (d) => (raced += d));
       child.stderr.on('data', (d) => (raced += d));
