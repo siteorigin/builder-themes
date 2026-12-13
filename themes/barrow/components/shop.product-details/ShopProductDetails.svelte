@@ -97,9 +97,7 @@
 	// until the owner puts something in that particular slot.
 	const built = $derived(variant_content !== 'blocks' || !slot_details);
 	const ownGallery = $derived(variant_content !== 'built-in' && !!slot_gallery);
-	const answers = $derived((notes ?? []).filter((note) =>
-		has(note.title) && (has(note.body) || (has(note.linkLabel) && has(note.link)))
-	));
+	const hasAnswer = (note) => has(note.title) && (has(note.body) || (has(note.linkLabel) && has(note.link)));
 	const pictured = $derived(!away || has(awayPicture));
 	const trade = $derived(['order', 'bay', 'label', 'counter'].includes(variant_layout));
 
@@ -246,19 +244,21 @@
 					{#if slot_details && (!trade || built)}
 						{#if trade}<div class="product-details__facts">{@render slot_details()}</div>{:else}{@render slot_details()}{/if}
 					{/if}
-					{#if answers.length}
+					{#if notes?.some(hasAnswer)}
 						<div class={['product-details__notes', so_o?.notes]}>
-							{#each answers as note (note.id)}
-								<details class={['product-details__note', so_o?.note, so_oi?.[note.id]?.note]}>
-									<summary class={['product-details__note-summary', so_o?.noteSummary, so_oi?.[note.id]?.noteSummary]}>
-										<span data-so-text={so_text?.('notes.title', note.id)} class="product-details__note-title">{note.title}</span>
-										<span class="product-details__note-mark" aria-hidden="true"><SoIcon name="plus" class="product-details__note-icon" /></span>
-									</summary>
-									<div class="product-details__note-body">
-										{#if has(note.body)}<p data-so-text={so_text?.('notes.body', note.id)} class="product-details__note-text">{note.body}</p>{/if}
-										{#if has(note.linkLabel) && has(note.link)}<SoLink data-so-text={so_text?.('notes.linkLabel', note.id)} link={note.link} appearance="link" class="product-details__note-link">{note.linkLabel}</SoLink>{/if}
-									</div>
-								</details>
+							{#each notes as note (note.id)}
+								{#if hasAnswer(note)}
+									<details class={['product-details__note', so_o?.note, so_oi?.[note.id]?.note]}>
+										<summary class={['product-details__note-summary', so_o?.noteSummary, so_oi?.[note.id]?.noteSummary]}>
+											<span data-so-text={so_text?.('notes.title', note.id)} class="product-details__note-title">{note.title}</span>
+											<span class="product-details__note-mark" aria-hidden="true"><SoIcon name="plus" class="product-details__note-icon" /></span>
+										</summary>
+										<div class="product-details__note-body">
+											{#if has(note.body)}<p data-so-text={so_text?.('notes.body', note.id)} class="product-details__note-text">{note.body}</p>{/if}
+											{#if has(note.linkLabel) && has(note.link)}<SoLink data-so-text={so_text?.('notes.linkLabel', note.id)} link={note.link} appearance="link" class="product-details__note-link">{note.linkLabel}</SoLink>{/if}
+										</div>
+									</details>
+								{/if}
 							{/each}
 						</div>
 					{/if}
