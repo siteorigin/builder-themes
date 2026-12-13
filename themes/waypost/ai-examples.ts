@@ -109,7 +109,7 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
         { id: 'fact-1', label: 'Sleeps', value: '5', icon: 'users' },
         { id: 'fact-2', label: 'Bedrooms', value: '3', icon: 'bed' },
         { id: 'fact-3', label: 'Bathrooms', value: '1', icon: 'bath' },
-        { id: 'fact-4', label: 'Dogs', value: 'Up to two' }
+        { id: 'fact-4', label: 'Dogs', value: 'Up to two', icon: 'dog' }
       ],
       note: ''
     }
