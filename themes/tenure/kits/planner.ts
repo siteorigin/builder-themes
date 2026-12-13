@@ -213,7 +213,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         }, { name: 'The first conversation', variant: { tone: 'inverse' } });
         const insights = b.place(
           'blog.posts',
-          { eyebrow: 'Insights', heading: 'The questions people bring to a first meeting', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false },
+          { eyebrow: 'Insights', heading: 'The questions people bring to a first meeting', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false, archiveLabel: 'All insights', archiveLink: collectionLink('insights') },
           { variant: { layout: 'text' } }
         );
         const begin = b.place(

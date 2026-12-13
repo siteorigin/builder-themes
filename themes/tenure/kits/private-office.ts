@@ -232,7 +232,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         );
         const insights = b.place(
           'blog.posts',
-          { eyebrow: 'Insights', heading: 'Notes from the office', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false },
+          { eyebrow: 'Insights', heading: 'Notes from the office', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false, archiveLabel: 'All notes from the office', archiveLink: collectionLink('insights') },
           { variant: { layout: 'text' } }
         );
         const begin = b.place(

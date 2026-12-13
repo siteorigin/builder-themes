@@ -1,8 +1,8 @@
 {
 	"componentId": "blog.featured",
 	"contractVersion": 1,
-	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"name": "Featured article",
+	"description": "Lead with one article. Use the latest from a collection, pin a particular article or choose a page. Set a photograph beside the title or above it, or present a letter in type alone.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -21,19 +21,24 @@
 		"featured post",
 		"hero",
 		"lead story",
-		"highlight"
+		"highlight",
+		"insights",
+		"reading list",
+		"letter"
 	],
 	"icon": "star",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -71,35 +76,153 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 680
+		},
+		"handpicked": {
+			"label": "Choose a page or link",
+			"group": "Source",
+			"type": "boolean",
+			"default": false,
+			"description": "Turn off to choose a collection entry or feature the latest one automatically."
+		},
+		"selection": {
+			"type": "list",
+			"label": "Page or link",
+			"itemLabel": "Article",
+			"fields": {
+				"pageLink": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "",
+					"maxLength": 240
+				},
+				"dateLabel": {
+					"type": "string",
+					"label": "Date as shown",
+					"default": "",
+					"maxLength": 96
+				},
+				"byline": {
+					"type": "string",
+					"label": "Author",
+					"default": "",
+					"maxLength": 148
+				},
+				"excerpt": {
+					"type": "string",
+					"label": "Excerpt",
+					"default": "",
+					"multiline": true,
+					"maxLength": 840
+				},
+				"image": {
+					"type": "image",
+					"label": "Featured image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"category": {
+					"type": "string",
+					"label": "Category",
+					"default": "",
+					"maxLength": 112
+				}
+			},
+			"default": [],
+			"max": 1,
+			"titleField": "title",
+			"min": 0,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "handpicked",
+						"equals": true
+					}
+				}
+			],
+			"description": "Select a page to follow its title, description and picture. For an outside link, add a headline too.",
+			"pageTeaser": {
+				"link": "pageLink",
+				"title": "title",
+				"description": "excerpt",
+				"image": "image"
+			}
 		},
 		"collection": {
 			"type": "string",
 			"label": "Collection",
 			"default": "",
 			"description": "The collection’s ID, such as \"posts\". Empty: the blog, or on an entry’s page, that entry’s collection.",
-			"group": "Entries shown"
-		},
-		"category": {
-			"type": "string",
-			"label": "Category",
-			"default": "",
-			"description": "Only entries in this category, by its name or ID. Empty: every category.",
-			"group": "Entries shown"
-		},
-		"tag": {
-			"type": "string",
-			"label": "Tag",
-			"default": "",
-			"description": "Only entries with this tag, by its name or ID. Empty: every tag.",
-			"group": "Entries shown"
+			"group": "Entries shown",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "handpicked",
+						"equals": false
+					}
+				}
+			]
 		},
 		"entry": {
 			"type": "string",
 			"label": "Pinned entry",
 			"default": "",
 			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
-			"group": "Entries shown"
+			"group": "Entries shown",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "handpicked",
+						"equals": false
+					}
+				}
+			]
+		},
+		"category": {
+			"type": "string",
+			"label": "Category",
+			"default": "",
+			"description": "Only entries in this category, by its name or ID. Empty: every category.",
+			"group": "Entries shown",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "handpicked",
+						"equals": false
+					}
+				}
+			]
+		},
+		"tag": {
+			"type": "string",
+			"label": "Tag",
+			"default": "",
+			"description": "Only entries with this tag, by its name or ID. Empty: every tag.",
+			"group": "Entries shown",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "handpicked",
+						"equals": false
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -158,13 +281,70 @@
 			"max": 1,
 			"titleField": "title",
 			"min": 0,
-			"feed": "entries"
+			"feed": "entries",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "handpicked",
+						"equals": false
+					}
+				}
+			]
+		},
+		"emptyText": {
+			"label": "When there is nothing to show",
+			"group": "Source",
+			"type": "string",
+			"default": "",
+			"description": "Optional message. Leave blank to hide the whole section until there is an article.",
+			"maxLength": 300
+		},
+		"showPictures": {
+			"label": "Picture",
+			"group": "Each entry shows",
+			"type": "boolean",
+			"default": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "letter"
+					}
+				}
+			]
+		},
+		"showExcerpt": {
+			"label": "Excerpt",
+			"group": "Each entry shows",
+			"type": "boolean",
+			"default": true
+		},
+		"showCategories": {
+			"label": "Categories",
+			"group": "Each entry shows",
+			"type": "boolean",
+			"default": true
+		},
+		"showDate": {
+			"label": "Date",
+			"group": "Each entry shows",
+			"type": "boolean",
+			"default": true
+		},
+		"showAuthor": {
+			"label": "Author",
+			"group": "Each entry shows",
+			"type": "boolean",
+			"default": true
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"emptyText"
 	],
 	"outline": {
 		"root": {
@@ -220,6 +400,9 @@
 									"tag": "p",
 									"text": {
 										"$item": "category"
+									},
+									"when": {
+										"$prop": "showCategories"
 									}
 								},
 								{
@@ -244,6 +427,9 @@
 											"tag": "span",
 											"text": {
 												"$item": "dateLabel"
+											},
+											"when": {
+												"$prop": "showDate"
 											}
 										},
 										{
@@ -252,6 +438,9 @@
 											"tag": "span",
 											"text": {
 												"$item": "byline"
+											},
+											"when": {
+												"$prop": "showAuthor"
 											}
 										}
 									]
@@ -262,9 +451,139 @@
 									"tag": "p",
 									"text": {
 										"$item": "excerpt"
+									},
+									"when": {
+										"$prop": "showExcerpt"
 									}
 								}
 							]
+						}
+					],
+					"unless": {
+						"$prop": "handpicked"
+					}
+				},
+				{
+					"kind": "repeat",
+					"id": "picked-md-items",
+					"list": "selection",
+					"children": [
+						{
+							"kind": "element",
+							"id": "picked-card",
+							"tag": "article",
+							"when": {
+								"$item": "pageLink"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "picked-cardCategory",
+									"tag": "p",
+									"text": {
+										"$item": "category"
+									},
+									"when": {
+										"$prop": "showCategories"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "picked-cardTitle",
+									"link": {
+										"$item": "pageLink"
+									},
+									"label": {
+										"$item": "title"
+									},
+									"appearance": "plain"
+								},
+								{
+									"kind": "element",
+									"id": "picked-cardMeta",
+									"tag": "p",
+									"children": [
+										{
+											"kind": "text",
+											"id": "picked-cardMeta-date",
+											"tag": "span",
+											"text": {
+												"$item": "dateLabel"
+											},
+											"when": {
+												"$prop": "showDate"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "picked-cardMeta-byline",
+											"tag": "span",
+											"text": {
+												"$item": "byline"
+											},
+											"when": {
+												"$prop": "showAuthor"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "picked-cardText",
+									"tag": "p",
+									"text": {
+										"$item": "excerpt"
+									},
+									"when": {
+										"$prop": "showExcerpt"
+									}
+								}
+							]
+						}
+					],
+					"when": {
+						"$prop": "handpicked"
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"id": "md-no-feed",
+					"unless": {
+						"$prop": "handpicked"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"id": "message",
+							"text": {
+								"$prop": "emptyText"
+							},
+							"unless": {
+								"$prop": "items"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"id": "md-no-choices",
+					"when": {
+						"$prop": "handpicked"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"id": "md-no-choices-copy",
+							"text": {
+								"$prop": "emptyText"
+							},
+							"unless": {
+								"$prop": "selection"
+							}
 						}
 					]
 				}
@@ -357,6 +676,7 @@
 			"label": "Featured image",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
 				"radius",
 				"scale",
 				"transition",
@@ -383,7 +703,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Title",
+			"label": "Headline",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -406,6 +726,28 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"message": {
+			"nodeId": "message",
+			"label": "Empty message",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": []
 		}
 	},
 	"handles": [
@@ -415,7 +757,7 @@
 			"part": "card",
 			"variable": "pictureShare",
 			"between": [
-				"cardImage",
+				"frame",
 				"cardBody"
 			],
 			"of": 12,
@@ -429,13 +771,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},
@@ -445,12 +787,367 @@
 			"default": "image-left",
 			"options": {
 				"image-left": {
-					"label": "Image left"
+					"label": "Picture at the start"
 				},
 				"standard": {
-					"label": "Standard"
+					"label": "Picture above"
+				},
+				"image-right": {
+					"label": "Picture at the end"
+				},
+				"letter": {
+					"label": "Letter"
 				}
 			}
 		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"featured-post",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"featured-post__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"featured-post__eyebrow"
+						],
+						"part": "eyebrow",
+						"rules": {
+							"base": {
+								"textStyle": "text.eyebrow",
+								"color": {
+									"token": "color.brand"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.accent"
+								}
+							}
+						},
+						"text": {
+							"prop": "eyebrow"
+						}
+					},
+					{
+						"tag": "h2",
+						"classes": [
+							"featured-post__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.h2"
+							}
+						},
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"featured-post__lead"
+						],
+						"part": "lead",
+						"rules": {
+							"base": {
+								"textStyle": "text.lead"
+							}
+						},
+						"text": {
+							"prop": "lead"
+						}
+					},
+					{
+						"tag": "article",
+						"classes": [
+							"featured-post__card"
+						],
+						"part": "card",
+						"each": "items",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"featured-post__body"
+								],
+								"part": "cardBody",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"featured-post__category"
+										],
+										"part": "cardCategory",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"field": "category"
+										}
+									},
+									{
+										"tag": "h3",
+										"classes": [
+											"featured-post__title-heading"
+										],
+										"part": "cardTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"featured-post__meta"
+										],
+										"part": "cardMeta",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"featured-post__date"
+												],
+												"text": {
+													"field": "dateLabel"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"featured-post__author"
+												],
+												"text": {
+													"field": "byline"
+												}
+											}
+										]
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"featured-post__text"
+										],
+										"part": "cardText",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											},
+											"layout-letter": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "excerpt"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "article",
+						"classes": [
+							"featured-post__card"
+						],
+						"part": "card",
+						"each": "selection",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"featured-post__body"
+								],
+								"part": "cardBody",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"featured-post__category"
+										],
+										"part": "cardCategory",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"field": "category"
+										}
+									},
+									{
+										"tag": "h3",
+										"classes": [
+											"featured-post__title-heading"
+										],
+										"part": "cardTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"featured-post__meta"
+										],
+										"part": "cardMeta",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"featured-post__date"
+												],
+												"text": {
+													"field": "dateLabel"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"featured-post__author"
+												],
+												"text": {
+													"field": "byline"
+												}
+											}
+										]
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"featured-post__text"
+										],
+										"part": "cardText",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											},
+											"layout-letter": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "excerpt"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"featured-post__empty"
+						],
+						"part": "message",
+						"rules": {
+							"base": {
+								"textStyle": "text.body"
+							}
+						},
+						"text": {
+							"prop": "emptyText"
+						}
+					}
+				]
+			}
+		]
 	}
 }
