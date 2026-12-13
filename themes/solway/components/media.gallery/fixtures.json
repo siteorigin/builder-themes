@@ -108,7 +108,8 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"framing": "portrait"
 		}
 	},
 	"studio-tight": {
@@ -514,6 +515,1285 @@
 	"empty": {
 		"props": {
 			"images": []
+		}
+	},
+	"three": {
+		"props": {
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "A morning class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "Reformer room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher helping a beginner with a seated twist"
+					},
+					"caption": "Beginners mat class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"five": {
+		"props": {
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "A morning class",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/timetable"
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "Reformer room",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher helping a beginner with a seated twist"
+					},
+					"caption": "Beginners mat class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio with a wooden floor"
+					},
+					"caption": "The studio",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a folded blanket on a pale floor"
+					},
+					"caption": "Props",
+					"action": "link",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"six": {
+		"props": {
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "A morning class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "Reformer room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher helping a beginner with a seated twist"
+					},
+					"caption": "Beginners mat class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio with a wooden floor"
+					},
+					"caption": "The studio",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a folded blanket on a pale floor"
+					},
+					"caption": "Props",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t5",
+					"image": {
+						"assetId": "@media:salon-detail",
+						"alt": "Wooden combs, a ceramic bowl and a plant on a wooden shelf"
+					},
+					"caption": "On the shelf",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"framing": "landscape"
+		}
+	},
+	"nine": {
+		"props": {
+			"images": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "A long French braid in auburn hair"
+					},
+					"caption": "Braided style",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s5",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Mid-length wavy hair with a soft balayage from brown roots to honey ends"
+					},
+					"caption": "Wavy balayage",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s6",
+					"image": {
+						"assetId": "@media:salon-work-7",
+						"alt": "A polished silver-grey cut just below the chin"
+					},
+					"caption": "Silver-grey cut",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s7",
+					"image": {
+						"assetId": "@media:salon-work-8",
+						"alt": "A tidy short men’s cut with a soft taper at the sides"
+					},
+					"caption": "Tidy short cut",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "last",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "tight",
+			"tone": "opening"
+		}
+	},
+	"pairs": {
+		"props": {
+			"images": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"framing": "portrait"
+		},
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"lead-picture": {
+		"props": {
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "A morning class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "Reformer room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher helping a beginner with a seated twist"
+					},
+					"caption": "Beginners mat class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio with a wooden floor"
+					},
+					"caption": "The studio",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a folded blanket on a pale floor"
+					},
+					"caption": "Props",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Come inside",
+			"eyebrow": "Our rooms"
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "lead"
+		}
+	},
+	"hidden-captions": {
+		"props": {
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "A morning class",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/timetable"
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "Reformer room",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher helping a beginner with a seated twist"
+					},
+					"caption": "Beginners mat class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio with a wooden floor"
+					},
+					"caption": "The studio",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a folded blanket on a pale floor"
+					},
+					"caption": "Props",
+					"action": "link",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showCaptions": false
+		},
+		"variants": {
+			"layout": "tight"
+		}
+	},
+	"maximum": {
+		"props": {
+			"images": [
+				{
+					"id": "picture0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture3",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture4",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "A long French braid in auburn hair"
+					},
+					"caption": "Braided style",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture5",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Mid-length wavy hair with a soft balayage from brown roots to honey ends"
+					},
+					"caption": "Wavy balayage",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture6",
+					"image": {
+						"assetId": "@media:salon-work-7",
+						"alt": "A polished silver-grey cut just below the chin"
+					},
+					"caption": "Silver-grey cut",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture7",
+					"image": {
+						"assetId": "@media:salon-work-8",
+						"alt": "A tidy short men’s cut with a soft taper at the sides"
+					},
+					"caption": "Tidy short cut",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture8",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "A morning class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture9",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "Reformer room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture10",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher helping a beginner with a seated twist"
+					},
+					"caption": "Beginners mat class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture11",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio with a wooden floor"
+					},
+					"caption": "The studio",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture12",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a folded blanket on a pale floor"
+					},
+					"caption": "Props",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture13",
+					"image": {
+						"assetId": "@media:salon-detail",
+						"alt": "Wooden combs, a ceramic bowl and a plant on a wooden shelf"
+					},
+					"caption": "On the shelf",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture14",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					},
+					"caption": "Reception",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture15",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room with two armchairs"
+					},
+					"caption": "A quiet room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture16",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture17",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture18",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture19",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture20",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "A long French braid in auburn hair"
+					},
+					"caption": "Braided style",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture21",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Mid-length wavy hair with a soft balayage from brown roots to honey ends"
+					},
+					"caption": "Wavy balayage",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture22",
+					"image": {
+						"assetId": "@media:salon-work-7",
+						"alt": "A polished silver-grey cut just below the chin"
+					},
+					"caption": "Silver-grey cut",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "picture23",
+					"image": {
+						"assetId": "@media:salon-work-8",
+						"alt": "A tidy short men’s cut with a soft taper at the sides"
+					},
+					"caption": "Tidy short cut",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "tight"
+		}
+	},
+	"only-picture": {
+		"props": {
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "A morning class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"odd-images": {
+		"props": {
+			"images": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "Reformer room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"framing": "whole"
+		}
+	},
+	"one-column": {
+		"props": {
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "A morning class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "Reformer room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher helping a beginner with a seated twist"
+					},
+					"caption": "Beginners mat class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"framing": "square",
+			"singleOnPhone": true
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "جولة في الاستوديو",
+			"lead": "اختر صورة لرؤيتها بالحجم الكامل.",
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "جلسة الصباح",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "الأجهزة",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher helping a beginner with a seated twist"
+					},
+					"caption": "درس على الحصائر",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio with a wooden floor"
+					},
+					"caption": "الاستوديو",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a folded blanket on a pale floor"
+					},
+					"caption": "التفاصيل",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"rtl-lead": {
+		"props": {
+			"heading": "جولة في الاستوديو",
+			"lead": "اختر صورة لرؤيتها بالحجم الكامل.",
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "جلسة الصباح",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "الأجهزة",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher helping a beginner with a seated twist"
+					},
+					"caption": "درس على الحصائر",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio with a wooden floor"
+					},
+					"caption": "الاستوديو",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a folded blanket on a pale floor"
+					},
+					"caption": "التفاصيل",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "lead"
+		},
+		"lang": "ar"
+	},
+	"empty-page": {
+		"props": {
+			"images": [],
+			"heading": "Our rooms",
+			"headingLevel": "h1",
+			"lead": "Come inside before you visit."
+		}
+	},
+	"narrow": {
+		"props": {
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "A morning class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "A Pilates class on wooden reformers beside a window"
+					},
+					"caption": "Reformer room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher helping a beginner with a seated twist"
+					},
+					"caption": "Beginners mat class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio with a wooden floor"
+					},
+					"caption": "The studio",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			}
+		}
+	},
+	"crop": {
+		"props": {
+			"images": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"missing-name": {
+		"props": {
+			"images": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
 		}
 	}
 }

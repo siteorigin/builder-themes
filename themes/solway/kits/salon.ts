@@ -171,7 +171,8 @@ export const SALON_KIT: SiteKit = siteKit(
         b.place('media.gallery', {
           eyebrow: 'Our work',
           heading: 'Cuts and colour',
-          lead: 'Different lengths, textures and tones, each with a caption saying what was done.',
+          framing: 'portrait',
+          lead: 'Bring a picture to your appointment, even if you only like the fringe.',
           images: [
             { image: sampleImage('salon-work-2'), caption: 'Long layers with soft caramel tones', action: 'image' },
             { image: sampleImage('salon-work-4'), caption: 'Natural curls, cut to keep their shape', action: 'image' },
@@ -316,6 +317,7 @@ export const SALON_KIT: SiteKit = siteKit(
         b.place('media.gallery', {
           eyebrow: 'Gallery',
           heading: 'Cuts, colour and styling',
+          framing: 'portrait',
           headingLevel: 'h1',
           lead: 'Every length and texture is welcome here. Bring a picture you like, or ask for something close to our own work.',
           images: [

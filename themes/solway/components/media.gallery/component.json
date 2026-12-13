@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Photo gallery",
-	"description": "A quiet grid of pictures on one ratio, four across on desktop and two on a phone, each with an optional descriptive caption beneath. A picture can open full size in the page’s viewer, follow a link or do nothing. The tight layout is a square, closely set contact sheet.",
+	"description": "Show a practice, a class or a portfolio. Choose a balanced grid, contact sheet, pairs or a wide first picture. Give each photo a caption, a link or a full-size view. An empty gallery keeps the page title when it supplies one.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -20,7 +20,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -108,12 +109,14 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "For a linked picture, add a caption or describe the picture in its alternative text."
 				}
 			},
 			"default": [],
 			"max": 24,
-			"titleField": "caption"
+			"titleField": "caption",
+			"min": 0
 		},
 		"imageEntrance": {
 			"type": "enum",
@@ -130,12 +133,61 @@
 				}
 			],
 			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
+		},
+		"framing": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Match layout"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "whole",
+					"label": "Show whole picture"
+				}
+			]
+		},
+		"showCaptions": {
+			"type": "boolean",
+			"label": "Show captions",
+			"default": true,
+			"description": "When hidden, captions remain available to screen readers and in the image viewer."
+		},
+		"singleOnPhone": {
+			"type": "boolean",
+			"label": "One picture per row on phones",
+			"default": false,
+			"description": "Give long captions or detailed photos more room.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "wide"
+					},
+					"value": true
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"images.caption"
 	],
 	"outline": {
 		"root": {
@@ -231,7 +283,8 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -294,12 +347,11 @@
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
-				"aspectRatio",
-				"radius",
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectPosition"
 			],
 			"list": "images"
 		},
@@ -308,8 +360,10 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
-			]
+				"color",
+				"maxWidth"
+			],
+			"list": "images"
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -318,6 +372,16 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background"
+			],
+			"list": "images"
 		}
 	},
 	"variantAxes": {
@@ -334,6 +398,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -346,7 +413,13 @@
 					"label": "Captioned grid"
 				},
 				"tight": {
-					"label": "Tight squares"
+					"label": "Contact sheet"
+				},
+				"wide": {
+					"label": "Large pairs"
+				},
+				"lead": {
+					"label": "Wide first picture"
 				}
 			}
 		}
@@ -373,5 +446,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"image"
 	]
 }
