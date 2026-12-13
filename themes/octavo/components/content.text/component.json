@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories. The Typeset passage layout sets a short extract or a statement large, as a page of a book is shown, with its heading as a small line above. As a letter, the text is set on a sheet of paper laid on a field of cover ink. As a conversation, a paragraph that opens with a name in bold and a line break is someone speaking: the first voice asks quietly and the second answers at headline size.",
+	"description": "A reading column with an optional note. Set an essay with a raised opening or drop cap, a typeset passage, a letter on paper, or a few linked lines. For a conversation, begin each speaker’s paragraph with their name in bold and a line break.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -12,15 +12,21 @@
 		"story",
 		"prose",
 		"policy",
-		"terms"
+		"terms",
+		"margin note",
+		"essay",
+		"excerpt",
+		"letter",
+		"transcript"
 	],
 	"icon": "type",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "From the notebook",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 120
 		},
 		"heading": {
 			"type": "string",
@@ -111,12 +117,103 @@
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true
+		},
+		"opening": {
+			"type": "enum",
+			"label": "First paragraph",
+			"default": "plain",
+			"options": [
+				{
+					"value": "plain",
+					"label": "Regular"
+				},
+				{
+					"value": "lead",
+					"label": "Larger type"
+				},
+				{
+					"value": "initial",
+					"label": "Drop cap"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "essay"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "letter"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "passage"
+					}
+				}
+			],
+			"group": "Typography",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "essay"
+					},
+					"value": "lead"
+				}
+			],
+			"description": "Drop caps apply to paragraphs of at least 24 characters beginning with an unlinked Latin, Greek or Cyrillic letter."
+		},
+		"endMark": {
+			"type": "boolean",
+			"label": "Print a square at the end",
+			"default": false,
+			"group": "Typography"
+		},
+		"noteLabel": {
+			"type": "string",
+			"label": "Note label",
+			"default": "",
+			"group": "Note",
+			"description": "A short heading such as “Source” or “Correction”. Printed with the note.",
+			"maxLength": 80
+		},
+		"note": {
+			"type": "richtext",
+			"label": "Note",
+			"default": [],
+			"group": "Note",
+			"description": "Beside an essay on wide pages. Under the text in a narrow column or in other layouts.",
+			"codeForm": "blocks"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"body"
+		"body",
+		"noteLabel",
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -150,6 +247,37 @@
 					"id": "body",
 					"text": {
 						"$prop": "body"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "margin",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "noteLabel",
+							"tag": "p",
+							"text": {
+								"$prop": "noteLabel"
+							},
+							"when": {
+								"$prop": "noteLabel"
+							}
+						},
+						{
+							"kind": "rich",
+							"id": "note",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					],
+					"when": {
+						"$prop": "note"
 					}
 				}
 			]
@@ -332,12 +460,75 @@
 							"label": "Larger"
 						}
 					]
+				},
+				"readingSize": {
+					"css": "--text-reading-size",
+					"kind": "number",
+					"label": "Reading size (%)",
+					"description": "The text size as a percentage of the body type in essays, in stacked text or beside a heading.",
+					"min": 90,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 90,
+							"label": "Compact"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 115,
+							"label": "Large"
+						},
+						{
+							"value": 130,
+							"label": "Extra large"
+						}
+					]
 				}
 			}
 		},
 		"body": {
 			"nodeId": "body",
 			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"margin": {
+			"nodeId": "margin",
+			"label": "Note column",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"noteLabel": {
+			"nodeId": "noteLabel",
+			"label": "Note label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note text",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -387,6 +578,9 @@
 				"stacked": {
 					"label": "Heading above text"
 				},
+				"essay": {
+					"label": "Essay with margin note"
+				},
 				"passage": {
 					"label": "Typeset passage"
 				},
@@ -417,5 +611,293 @@
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"text",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"layout-letter+ink-first": {
+				"background": {
+					"token": "color.cover"
+				},
+				"color": {
+					"token": "color.on-cover"
+				}
+			},
+			"layout-conversation+ink-first": {
+				"background": {
+					"token": "color.cover"
+				},
+				"color": {
+					"token": "color.on-cover"
+				}
+			},
+			"layout-letter+ink-second": {
+				"background": {
+					"token": "color.cover-2"
+				},
+				"color": {
+					"token": "color.on-cover-2"
+				}
+			},
+			"layout-conversation+ink-second": {
+				"background": {
+					"token": "color.cover-2"
+				},
+				"color": {
+					"token": "color.on-cover-2"
+				}
+			},
+			"layout-letter+ink-third": {
+				"background": {
+					"token": "color.cover-3"
+				},
+				"color": {
+					"token": "color.on-cover-3"
+				}
+			},
+			"layout-conversation+ink-third": {
+				"background": {
+					"token": "color.cover-3"
+				},
+				"color": {
+					"token": "color.on-cover-3"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"text__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"text__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"text__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"layout-letter": {
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"layout-conversation+ink-first": {
+										"color": {
+											"token": "color.on-cover"
+										}
+									},
+									"layout-conversation+ink-second": {
+										"color": {
+											"token": "color.on-cover-2"
+										}
+									},
+									"layout-conversation+ink-third": {
+										"color": {
+											"token": "color.on-cover-3"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"text__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									},
+									"layout-essay": {
+										"textStyle": "text.h1"
+									},
+									"layout-letter": {
+										"textStyle": "text.display"
+									},
+									"layout-conversation": {
+										"textStyle": "text.h3"
+									},
+									"layout-lines": {
+										"textStyle": "text.lead"
+									},
+									"layout-passage": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"text__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"text__body"
+								],
+								"part": "body",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									},
+									"layout-letter": {
+										"textStyle": "text.lead"
+									},
+									"layout-passage": {
+										"textStyle": "text.lead"
+									},
+									"layout-conversation": {
+										"textStyle": "text.lead"
+									},
+									"layout-lines": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"text__margin"
+						],
+						"part": "margin",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"text__label"
+								],
+								"part": "noteLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"layout-letter": {
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"layout-conversation+ink-first": {
+										"color": {
+											"token": "color.on-cover"
+										}
+									},
+									"layout-conversation+ink-second": {
+										"color": {
+											"token": "color.on-cover-2"
+										}
+									},
+									"layout-conversation+ink-third": {
+										"color": {
+											"token": "color.on-cover-3"
+										}
+									}
+								},
+								"text": {
+									"prop": "noteLabel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"text__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "note",
+									"rich": true
+								}
+							}
+						]
+					}
+				],
+				"rules": {
+					"layout-letter": {
+						"background": {
+							"token": "color.surface"
+						},
+						"color": {
+							"token": "color.text"
+						}
+					}
+				}
+			}
+		]
 	}
 }
