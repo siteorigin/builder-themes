@@ -2,7 +2,7 @@
 	"componentId": "block.registration",
 	"contractVersion": 1,
 	"name": "Registration",
-	"description": "The firm’s or an adviser’s regulatory status as a ledger: the statement, the register and number, and links to check them. Ships with bracketed placeholders for the owner to replace.",
+	"description": "A firm or adviser’s registration as a ledger, with reference numbers and links visitors can use to check them. Replace the sample details before publishing.",
 	"category": "content",
 	"tags": [
 		"registration",
@@ -18,7 +18,8 @@
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "Regulatory information"
+			"default": "Regulatory information",
+			"maxLength": 152
 		},
 		"statement": {
 			"type": "string",
@@ -26,7 +27,8 @@
 			"default": "Your firm’s legal name, who authorises and regulates it, and for what.",
 			"multiline": true,
 			"sampleDefault": true,
-			"description": "Who regulates the firm or adviser, as the regulator requires it to be described."
+			"description": "Who regulates the firm or adviser, as the regulator requires it to be described.",
+			"maxLength": 960
 		},
 		"details": {
 			"type": "list",
@@ -36,12 +38,14 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Registration number"
+					"default": "",
+					"maxLength": 120
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "Your registration number"
+					"default": "",
+					"maxLength": 480
 				}
 			},
 			"default": [
@@ -58,7 +62,8 @@
 			],
 			"max": 6,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Use one line per register, reference number or permitted activity."
 		},
 		"links": {
 			"type": "list",
@@ -68,7 +73,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Check the register"
+					"default": "Check the register",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -82,13 +88,22 @@
 			"default": [],
 			"max": 3,
 			"titleField": "label",
-			"description": "Up to three links to the public registers where a visitor can verify the details."
+			"description": "Up to three places to check the details. Each needs a label and a destination."
 		},
 		"placeholderNote": {
 			"type": "string",
 			"label": "Reminder in the editor",
 			"default": "Before you publish, replace this with your firm’s legal name, its regulator, the register and your number.",
-			"description": "Shown only in the editor while a bracketed placeholder remains; never on the published site."
+			"description": "A reminder in the editor while the sample wording or a bracketed placeholder remains. Leave blank to hide it.",
+			"maxLength": 360
+		},
+		"date": {
+			"label": "When checked",
+			"group": "Record",
+			"type": "string",
+			"default": "",
+			"description": "Include the wording, such as “Checked 10 February 2026”.",
+			"maxLength": 120
 		}
 	},
 	"parts": {
@@ -102,7 +117,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"maxWidth",
-				"gap"
+				"gap",
+				"hidden"
 			]
 		},
 		"label": {
@@ -125,7 +141,33 @@
 		"details": {
 			"nodeId": "details",
 			"label": "Details",
-			"styleControls": []
+			"styleControls": [],
+			"variables": {
+				"termShare": {
+					"css": "--registration-share",
+					"label": "Label width (%)",
+					"kind": "number",
+					"description": "Share of each row when the label and value sit side by side.",
+					"min": 24,
+					"max": 56,
+					"default": 35,
+					"step": 1,
+					"presets": [
+						{
+							"value": 25,
+							"label": "Quarter"
+						},
+						{
+							"value": 35,
+							"label": "About a third"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						}
+					]
+				}
+			}
 		},
 		"detailRow": {
 			"nodeId": "detailRow",
@@ -156,6 +198,24 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "When checked",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"term": {
+			"nodeId": "term",
+			"label": "Detail label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -167,11 +227,27 @@
 				"default": {
 					"label": "Under a rule"
 				},
+				"plain": {
+					"label": "On the page"
+				},
 				"muted": {
 					"label": "Linen"
 				},
 				"inverse": {
 					"label": "Deep"
+				}
+			}
+		},
+		"layout": {
+			"label": "Ledger",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Labels beside values"
+				},
+				"stacked": {
+					"label": "Labels above values"
 				}
 			}
 		}
@@ -182,6 +258,7 @@
 		"statement",
 		"details.label",
 		"details.value",
+		"date",
 		"links.label"
 	],
 	"outline": {
@@ -196,6 +273,9 @@
 					"tag": "p",
 					"text": {
 						"$prop": "label"
+					},
+					"when": {
+						"$prop": "label"
 					}
 				},
 				{
@@ -203,6 +283,9 @@
 					"id": "statement",
 					"tag": "p",
 					"text": {
+						"$prop": "statement"
+					},
+					"when": {
 						"$prop": "statement"
 					}
 				},
@@ -213,28 +296,73 @@
 					"children": [
 						{
 							"kind": "repeat",
-							"id": "detail-repeat",
+							"id": "md-details",
 							"list": "details",
 							"children": [
 								{
+									"kind": "text",
+									"id": "detail-label",
+									"tag": "dt",
+									"text": {
+										"$item": "label"
+									},
+									"when": {
+										"$item": "label"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "detail-value",
+									"tag": "dd",
+									"text": {
+										"$item": "value"
+									},
+									"when": {
+										"$item": "value"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "date",
+					"tag": "p",
+					"text": {
+						"$prop": "date"
+					},
+					"when": {
+						"$prop": "date"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "links",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-links",
+							"list": "links",
+							"children": [
+								{
 									"kind": "element",
-									"id": "detail",
-									"tag": "div",
+									"id": "item",
+									"tag": "li",
 									"children": [
 										{
-											"kind": "text",
-											"id": "detailLabel",
-											"tag": "dt",
-											"text": {
+											"kind": "link",
+											"id": "link",
+											"label": {
 												"$item": "label"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "value",
-											"tag": "dd",
-											"text": {
-												"$item": "value"
+											},
+											"link": {
+												"$item": "link"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "link"
 											}
 										}
 									]
@@ -245,5 +373,126 @@
 				}
 			]
 		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"registration"
+		],
+		"part": "root",
+		"rules": {
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"registration__label"
+				],
+				"part": "label",
+				"rules": {
+					"base": {
+						"textStyle": "text.eyebrow"
+					}
+				},
+				"text": {
+					"prop": "label"
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"registration__statement"
+				],
+				"part": "statement",
+				"rules": {
+					"base": {
+						"textStyle": "text.h3"
+					}
+				},
+				"text": {
+					"prop": "statement"
+				}
+			},
+			{
+				"tag": "dl",
+				"classes": [
+					"registration__details"
+				],
+				"part": "details",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"registration__row"
+						],
+						"part": "detailRow",
+						"each": "details",
+						"children": [
+							{
+								"tag": "dt",
+								"classes": [
+									"registration__term"
+								],
+								"part": "term",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"field": "label"
+								}
+							},
+							{
+								"tag": "dd",
+								"classes": [
+									"registration__value"
+								],
+								"part": "value",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"field": "value"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"registration__date"
+				],
+				"part": "date",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "date"
+				}
+			}
+		]
 	}
 }

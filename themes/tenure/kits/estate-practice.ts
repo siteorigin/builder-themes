@@ -18,6 +18,7 @@
  *                                                           help, questions, if you would rather not act
  *   /documents/                Documents to gather          static page: checklists for planning ahead and after a
  *                                                           death, printable lists
+ *   /visiting/                 Meeting us                   static page: visiting the office, a home visit or a call
  *   /fees/                     Fixed fees                   static page: who pays, planning and executor fees,
  *                                                           a worked grant bill, questions
  *   /people/                   People directory             collection `people` (structured), archive layout
@@ -32,10 +33,10 @@
  * services under it; Services; Fixed fees; People; the action "Book a consultation"), the footer (grouped, plus Disclosures), Home (the two
  * routes in the hero; the services and people lists are connected to their collections).
  *
- * Honest content: no client counts, years in practice, awards, testimonials or estate values. Fees are bracketed
- * amounts, and every regulated fact (the regulator, registration numbers, the complaints body) is a placeholder.
+ * No client counts, years in practice, awards, testimonials or estate values. Fees, people and places are examples.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, searchPage, PRIVACY_LINE } from './shared';
@@ -161,7 +162,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
     id: 'estate-practice',
     name: 'Wills and estates practice',
     description:
-      'For a wills, trusts and probate practice. Opens on “The violin goes to Ruth.” and two ways in: planning ahead, or after a death. With a calm page for the first days, help for executors, lists of documents to gather, fixed fees by who pays them, solicitor profiles and a form that asks where to meet.',
+      'For a wills, trusts and probate practice. “The violin goes to Ruth.” opens two paths for families planning ahead or settling an estate. Includes printable lists of documents, help for executors, a sample bill, solicitor profiles and a choice of where to meet.',
     siteTypes: ['business'],
     tags: ['wills', 'probate', 'estate planning', 'trusts', 'lasting power of attorney', 'estate administration', 'executor', 'solicitor', 'law firm'],
     variation: 'oxford-ink',
@@ -457,8 +458,52 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           printLabel: 'Print both lists',
           printListsOnly: true
         }, { variant: { tone: 'inverse', layout: 'sheet' }, anchor: 'after-a-death', overrides: { container: { base: { 'var:tabStart': 5 } } } }),
-        // The checklists sit in a linen section, which gives them the page's edges and the linen ending.
-        b.place('cta.banner', consult('Cannot find something?', 'Come anyway. We can write to the bank, the insurer or the land register for most of it.'), closing)
+        b.place('cta.banner', {
+          ...consult('Cannot find something?', 'Bring what you have. We can write to the bank or insurer with you.'),
+          secondaryLabel: 'Where we can meet', secondaryLink: pageLink('visiting')
+        }, closing)
+      ]),
+
+      kitPage({
+        key: 'visiting', title: 'Meeting us', route: '/visiting/',
+        description: 'How to arrange a home visit or a call with {siteName}, find the office and ask for help getting in.'
+      }, (b) => [
+        b.place('contact.meeting', {
+          eyebrow: 'By appointment',
+          heading: 'We can come to you',
+          headingLevel: 'h1',
+          lead: 'Tell us where you would feel most at ease. You can bring someone you trust or ask for time alone with your solicitor.',
+          duration: '', location: '',
+          actionLabel: ACTION, actionLink: pageLink('contact'),
+          linkLabel: 'What to bring', link: pageLink('documents'),
+          numbered: false,
+          agenda: [
+            { title: 'At home', text: 'Give us your town or village when we speak. We’ll check when we can visit and agree any travel cost with you first.' },
+            { title: 'By telephone', text: 'Choose a time when you can speak privately. Tell us which number to call and whether we may leave a message.' },
+            { title: 'At the office', text: 'We’ll meet you at the door. If you would like a ground-floor room or a little more time, ask when you book.' }
+          ]
+        }, { variant: { layout: 'plaque', tone: 'muted' }, name: 'Three ways to meet' }),
+        b.place('layout.split', {}, {
+          variant: { tone: 'default', divider: 'line' },
+          slots: {
+            opening: [b.text('arriving', 'h2', 'Finding the office', { styles: { textStyle: tok('text.h2') } })],
+            primary: [
+              b.text('door', 'p', 'Chapel Walk runs from the market square to the church. Our brass plate is on the blue door halfway along, opposite the bookshop.', { styles: { textStyle: tok('text.lead') } }),
+              b.text('side', 'p', 'For step-free access, use the side gate on Mill Lane. There’s a bell just inside the gate. If someone is dropping you off, this is the easier entrance.')
+            ],
+            // A fictional office has no map pin. The street address and a number to call are enough.
+            secondary: [b.place('block.map', {
+              title: 'Reception', address: OFFICE, caption: 'Monday to Friday, 9am to 5pm',
+              actionLabel: `Call ${PHONE}`, actionLink: tel
+            }, { variant: { view: 'address' } })],
+            closing: [b.place('block.disclosure', {
+              label: 'A change of plans',
+              text: 'If you cannot travel on the day, call reception. We can often keep the same time and speak by phone.',
+              linkLabel: 'Contact the practice', link: pageLink('contact')
+            }, { variant: { tone: 'plain', layout: 'beside' } })]
+          },
+          name: 'Address and access'
+        })
       ]),
 
       kitPage({ key: 'fees', title: 'Fixed fees', route: '/fees/', description: 'The fixed fees of {siteName} for wills, lasting powers of attorney and estate administration, with what each includes.' }, (b) => [
@@ -577,7 +622,10 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             eyebrow: '',
             heading: 'Book a consultation',
             headingLevel: 'h1',
-            contacts: contactItems({ phone: PHONE, email: EMAIL }).map(({ icon: _icon, ...item }) => item),
+            contacts: [
+              ...contactItems({ phone: PHONE, email: EMAIL }).map(({ icon: _icon, ...item }) => item),
+              { label: 'Before you book', value: 'Home visits and office access', link: pageLink('visiting') }
+            ],
             lead: 'We reply within one working day to arrange a time.',
             endpoint: '',
             accessKey: '',
@@ -726,7 +774,8 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           { label: 'Executor services', link: pageLink('executors'), sub: true },
           { label: 'Services', link: collectionLink('services') },
           { label: 'Fixed fees', link: pageLink('fees') },
-          { label: 'People', link: collectionLink('people') }
+          { label: 'People', link: collectionLink('people') },
+          { label: 'Meeting us', link: pageLink('visiting'), sub: true }
         ],
         ctaLabel: ACTION,
         phone: PHONE,
@@ -739,7 +788,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         disclosure: `${EXAMPLE_NOTICE} The information on this site is general information, not legal advice.`,
         columns: [
           ['Planning ahead', [{ label: 'Where to start', link: pageLink('planning-ahead') }, { label: 'Services', link: collectionLink('services') }, { label: 'Documents to gather', link: pageLink('documents') }, { label: 'Fixed fees', link: pageLink('fees') }]],
-          ['After a death', [{ label: 'When someone has died', link: pageLink('after-a-death') }, { label: 'Executor services', link: pageLink('executors') }, { label: 'People', link: collectionLink('people') }, { label: 'Contact', link: pageLink('contact') }]]
+          ['After a death', [{ label: 'When someone has died', link: pageLink('after-a-death') }, { label: 'Executor services', link: pageLink('executors') }, { label: 'People', link: collectionLink('people') }, { label: 'Meeting us', link: pageLink('visiting') }, { label: 'Contact', link: pageLink('contact') }]]
         ],
         phone: PHONE,
         email: EMAIL,

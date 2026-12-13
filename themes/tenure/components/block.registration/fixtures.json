@@ -1,6 +1,347 @@
 {
 	"with-links": {
 		"props": {
+			"label": "Checking the practice",
+			"statement": "This is a demonstration firm. There is no registration to look up.",
+			"date": "Example record, June 2026",
+			"details": [
+				{
+					"id": "item-1",
+					"label": "Practice name",
+					"value": "Ashby Estates & Trusts"
+				},
+				{
+					"id": "item-2",
+					"label": "Where to check",
+					"value": "The public register for the profession"
+				}
+			],
+			"links": [
+				{
+					"id": "a",
+					"label": "Check the public register",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/register"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Our complaints procedure",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/complaints"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"adviser": {
+		"props": {
+			"label": "About your adviser",
+			"statement": "Check the name and reference on your letter against the register.",
+			"details": [
+				{
+					"id": "item-4",
+					"label": "Adviser",
+					"value": "Your adviser’s full name"
+				},
+				{
+					"id": "item-5",
+					"label": "Adviser reference",
+					"value": "Their individual number"
+				}
+			],
+			"links": [
+				{
+					"id": "a",
+					"label": "Check the public register",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/register"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"deep": {
+		"props": {
+			"label": "Checking the practice",
+			"statement": "This is a demonstration firm. There is no registration to look up.",
+			"date": "Example record, June 2026",
+			"details": [
+				{
+					"id": "item-1",
+					"label": "Practice name",
+					"value": "Ashby Estates & Trusts"
+				},
+				{
+					"id": "item-2",
+					"label": "Where to check",
+					"value": "The public register for the profession"
+				},
+				{
+					"id": "item-3",
+					"label": "Firm reference",
+					"value": "Your firm’s reference number"
+				},
+				{
+					"id": "item-4",
+					"label": "Adviser",
+					"value": "Your adviser’s full name"
+				},
+				{
+					"id": "item-5",
+					"label": "Adviser reference",
+					"value": "Their individual number"
+				},
+				{
+					"id": "item-6",
+					"label": "Work covered",
+					"value": "List only the activities for which the firm has permission."
+				}
+			],
+			"links": [
+				{
+					"id": "a",
+					"label": "Check the public register",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/register"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Our complaints procedure",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/complaints"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"maximum": {
+		"props": {
+			"label": "Checking the practice",
+			"statement": "This is a demonstration firm. There is no registration to look up.",
+			"date": "Example record, June 2026",
+			"details": [
+				{
+					"id": "item-1",
+					"label": "Practice name",
+					"value": "Ashby Estates & Trusts"
+				},
+				{
+					"id": "item-2",
+					"label": "Where to check",
+					"value": "The public register for the profession"
+				},
+				{
+					"id": "item-3",
+					"label": "Firm reference",
+					"value": "Your firm’s reference number"
+				},
+				{
+					"id": "item-4",
+					"label": "Adviser",
+					"value": "Your adviser’s full name"
+				},
+				{
+					"id": "item-5",
+					"label": "Adviser reference",
+					"value": "Their individual number"
+				},
+				{
+					"id": "item-6",
+					"label": "Work covered",
+					"value": "List only the activities for which the firm has permission."
+				}
+			],
+			"links": [
+				{
+					"id": "item-1",
+					"label": "Check the public register",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/register"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our complaints procedure",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/complaints"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Read our disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "plain"
+		},
+		"overrides": {
+			"details": {
+				"base": {
+					"var:termShare": 56
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"label": "When you receive a letter or telephone call from a new adviser",
+			"statement": "If someone calls you out of the blue and asks you to transfer money, take time to check who has called. Look up the office number independently, then ring and ask to speak to your usual adviser.",
+			"details": [
+				{
+					"id": "item-1",
+					"label": "A number you can check away from the screen",
+					"value": "The telephone number on the letter we sent you when we first met."
+				}
+			],
+			"links": [
+				{
+					"id": "a",
+					"label": "Check the public register",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/register"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Our complaints procedure",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/complaints"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"overrides": {
+			"details": {
+				"base": {
+					"var:termShare": 24
+				}
+			}
+		}
+	},
+	"unbroken": {
+		"props": {
+			"label": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"statement": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"date": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+			"details": [
+				{
+					"id": "item-1",
+					"label": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+					"value": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+				}
+			],
+			"links": [
+				{
+					"id": "item-1",
+					"label": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"value-only": {
+		"props": {
+			"label": "",
+			"statement": "",
+			"details": [
+				{
+					"id": "item-1",
+					"label": "",
+					"value": "Our register is available on request."
+				}
+			]
+		}
+	},
+	"partial": {
+		"props": {
+			"label": "Checking the practice",
+			"statement": "This is a demonstration firm. There is no registration to look up.",
+			"date": "Example record, June 2026",
+			"details": [
+				{
+					"id": "item-1",
+					"label": "",
+					"value": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Where to check",
+					"value": "The public register for the profession"
+				},
+				{
+					"id": "item-3",
+					"label": "Enquiries by appointment",
+					"value": ""
+				}
+			],
+			"links": [
+				{
+					"id": "item-1",
+					"label": "Empty"
+				},
+				{
+					"id": "item-2",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Contact us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "plain"
+		}
+	},
+	"only-links": {
+		"props": {
+			"label": "",
+			"statement": "",
+			"details": [],
 			"links": [
 				{
 					"id": "a",
@@ -21,36 +362,15 @@
 			]
 		}
 	},
-	"adviser": {
+	"unlinked": {
 		"props": {
-			"label": "Registration",
-			"statement": "Eleanor Harrow is a registered financial adviser with [regulator].",
-			"details": [
+			"label": "",
+			"statement": "",
+			"details": [],
+			"links": [
 				{
-					"id": "a",
-					"label": "Individual reference",
-					"value": "[number]"
-				}
-			]
-		},
-		"variants": {
-			"tone": "muted"
-		}
-	},
-	"deep": {
-		"props": {},
-		"variants": {
-			"tone": "inverse"
-		}
-	},
-	"long-copy": {
-		"props": {
-			"statement": "A much longer statement that runs over several lines, naming the firm in full, the regulator and the activities it is permitted to carry on, to show how the block holds it.",
-			"details": [
-				{
-					"id": "a",
-					"label": "A much longer label for a detail",
-					"value": "A long value such as an address or a reference number that wraps: ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+					"id": "item-1",
+					"label": "Our register"
 				}
 			]
 		}
@@ -60,6 +380,39 @@
 			"label": "",
 			"statement": "",
 			"details": []
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"label": "التحقق من التفاصيل",
+			"statement": "هذا مثال لبيانات المكتب. يرجى التحقق من اسم المستشار ورقم التسجيل.",
+			"details": [
+				{
+					"id": "item-1",
+					"label": "رقم المرجع",
+					"value": "REF-2026-01"
+				},
+				{
+					"id": "item-2",
+					"label": "المكتب",
+					"value": "مكتب الاستشارات"
+				}
+			],
+			"date": "يونيو ٢٠٢٦",
+			"links": [
+				{
+					"id": "item-1",
+					"label": "تحقق من السجل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/record"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	}
 }
