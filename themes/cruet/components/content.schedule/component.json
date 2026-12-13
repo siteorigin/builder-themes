@@ -582,6 +582,9 @@
 				"poster": {
 					"label": "Poster"
 				},
+				"stops": {
+					"label": "The truck and its stops (streets first)"
+				},
 				"story": {
 					"label": "Told as a story"
 				}

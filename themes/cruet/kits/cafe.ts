@@ -132,17 +132,18 @@ export const CAFE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'overnight' } })
       ]),
       kitPage({ key: 'visit', title: 'Location and hours', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
-        // The counter itself: the address and the week on its front, the way in and the low end where the counter steps down.
+        // The bakery as you walk up to it: past the flower stall, the bench under its window, the door open on the pavement.
         b.place('visit.strip', {
           eyebrow: '',
           heading: 'Beside the flower stall',
           headingLevel: 'h1',
           labelLevel: 'h2',
-          image: sampleImage('low-counter', 'The bakery counter seen straight on: loaves and croissants on the high part, then a step down to a low end with a cup of coffee and a bun'),
+          image: sampleImage('flower-stall', 'Buckets of dahlias and snapdragons on the pavement, and just past them the green front of a bakery: loaves in the window, a bench under it and the door open'),
           addressHeading: '',
           address: '9 Cooper Street\nOld Market',
-          addressNote: 'The door is level with the pavement, and this end of the counter is lower.',
-          addressLabel: '',
+          addressNote: 'The door is level with the pavement, and one end of the counter is lower.',
+          addressLabel: 'Directions and the map',
+          addressLink: { ...pageLink('visit'), anchor: 'map' },
           hoursHeading: '',
           hours: CAFE_WEEK,
           hoursNote: HOURS_NOTE,
@@ -151,10 +152,10 @@ export const CAFE_KIT: SiteKit = siteKit(
           ...PHONE,
           primaryLabel: 'Order ahead',
           primaryLink: pageLink('orders')
-        }, { variant: { layout: 'counter' } }),
+        }, { variant: { layout: 'stall' } }),
         // The map finds the place from its written address (Google Maps, loaded only when asked for), so the one
         // address an owner edits moves the map and the directions with it; no sample coordinates to forget.
-        b.place('media.map', { eyebrow: '', heading: 'On the map', lead: '', provider: 'google', address: '9 Cooper Street, Old Market', latitude: '', longitude: '', title: 'Map showing 9 Cooper Street, Old Market' }, { variant: { tone: 'muted', layout: 'row' } }),
+        b.place('media.map', { eyebrow: '', heading: 'On the map', lead: '', provider: 'google', address: '9 Cooper Street, Old Market', latitude: '', longitude: '', title: 'Map showing 9 Cooper Street, Old Market' }, { variant: { tone: 'muted', layout: 'row' }, anchor: 'map' }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you come',

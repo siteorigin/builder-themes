@@ -414,5 +414,73 @@
 		"variants": {
 			"layout": "linen"
 		}
+	},
+	"stall-street": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Beside the flower stall",
+			"addressHeading": "",
+			"address": "9 Cooper Street\nOld Market",
+			"addressNote": "The door is level with the pavement, and this end of the counter is lower.",
+			"addressLabel": "Get directions",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			},
+			"hoursHeading": "",
+			"contactHeading": "",
+			"contactText": "Ring during opening hours.",
+			"phone": "+1 555 0177",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550177"
+			},
+			"primaryLabel": "Order ahead",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"image": {
+				"assetId": "@media:flower-stall",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "stall"
+		}
+	},
+	"stall-street-long-no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A name far longer than most that still has to fit beside everything else here",
+			"addressHeading": "",
+			"address": "9 Cooper Street\nOld Market",
+			"addressNote": "The door is level with the pavement, and this end of the counter is lower.",
+			"addressLabel": "Get directions",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			},
+			"hoursHeading": "",
+			"contactHeading": "",
+			"contactText": "Ring during opening hours.",
+			"phone": "+1 555 0177",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550177"
+			},
+			"primaryLabel": "Order ahead",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "stall"
+		}
 	}
 }

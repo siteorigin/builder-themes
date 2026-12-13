@@ -113,9 +113,9 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
       ]),
       // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
       kitPage({ key: 'find-us', title: 'Find us', route: '/find-us/', description: 'Where the {siteName} truck stops each week.', inMenu: false }, (b) => [
-        // The week as a street poster, where changes are made first: a stop that moves or is cancelled is changed here,
+        // The truck to look for, standing on the week it drives, each stop led by its street; changes are made here first: a stop that moves or is cancelled is changed here,
         // in its own row. Home's "Weather and changes" lands here, with the weather and cancellation facts under it.
-        b.place('content.schedule', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: 'Five stops a week. If one moves or is cancelled, it changes here first.', items: TRUCK_STOPS }, { variant: { layout: 'poster', tone: 'brand' }, anchor: 'this-week' }),
+        b.place('content.schedule', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: 'Five stops a week. If one moves or is cancelled, it changes here first.', items: TRUCK_STOPS, image: sampleImage('truck-side', 'The truck from the side: dark red, its hatch open under a cream awning') }, { variant: { layout: 'stops', tone: 'brand' }, anchor: 'this-week' }),
         // Weather, cancellations and last orders, under the week.
         b.place('layout.section', {}, { variant: { tone: 'muted' }, anchor: 'before-you-set-out', slots: { content: [b.place('block.facts', {
           headingLevel: 'h2',
