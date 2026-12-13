@@ -571,7 +571,9 @@
 				"objectPosition",
 				"parallax",
 				"radius",
-				"shadow"
+				"shadow",
+				"scale",
+				"transition"
 			]
 		}
 	},
@@ -756,5 +758,20 @@
 				]
 			}
 		}
-	]
+	],
+	"clippedPictures": [
+		"media"
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		}
+	}
 }

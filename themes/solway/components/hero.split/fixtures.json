@@ -877,5 +877,575 @@
 				}
 			}
 		}
+	},
+	"upright-rows": {
+		"props": {
+			"eyebrow": "Physiotherapy in Clifton",
+			"heading": "Physiotherapy for back, joint and sports injuries",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "upright",
+			"facts": "rows",
+			"frame": "space",
+			"tone": "muted"
+		}
+	},
+	"upright-caption": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "upright",
+			"facts": "caption"
+		}
+	},
+	"panorama": {
+		"props": {
+			"eyebrow": "Physiotherapy in Clifton",
+			"heading": "Physiotherapy for back, joint and sports injuries",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panorama",
+			"frame": "space"
+		}
+	},
+	"panorama-dark-rail": {
+		"props": {
+			"eyebrow": "Physiotherapy in Clifton",
+			"heading": "Physiotherapy for back, joint and sports injuries",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panorama",
+			"facts": "strip",
+			"frame": "space",
+			"tone": "inverse"
+		}
+	},
+	"panorama-caption": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "panorama",
+			"facts": "caption"
+		}
+	},
+	"plate": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"plate-without-card": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "plate",
+			"facts": "heavy"
+		}
+	},
+	"curve": {
+		"props": {
+			"eyebrow": "Physiotherapy in Clifton",
+			"heading": "Physiotherapy for back, joint and sports injuries",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "curve",
+			"frame": "space"
+		}
+	},
+	"curve-rtl": {
+		"props": {
+			"eyebrow": "استشارات نفسية",
+			"heading": "استشارات للبالغين الذين يحتاجون إلى مساحة للتفكير",
+			"lead": "جلسات فردية هادئة في غرفة مريحة، أو عبر الإنترنت إذا كان ذلك أنسب لك. ابدأ بمكالمة تعارف قصيرة.",
+			"primaryLabel": "اطلب مكالمة تعارف",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "ريدلاند، بريستول"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "جلسات مدتها 50 دقيقة"
+				},
+				{
+					"id": "fact-3",
+					"icon": "video",
+					"label": "حضورياً أو عبر الإنترنت"
+				}
+			]
+		},
+		"variants": {
+			"layout": "curve",
+			"facts": "caption"
+		},
+		"lang": "ar"
+	},
+	"curve-heavy": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "curve",
+			"facts": "heavy",
+			"tone": "default"
+		}
+	},
+	"offset-caption": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "offset",
+			"facts": "caption"
+		}
+	},
+	"picture-first-caption": {
+		"props": {
+			"eyebrow": "Physiotherapy in Clifton",
+			"heading": "Physiotherapy for back, joint and sports injuries",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-start",
+			"facts": "caption",
+			"frame": "space"
+		}
+	},
+	"caption-actions": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"facts": "caption"
+		}
+	},
+	"headline-caption": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"layout": "headline",
+			"facts": "caption"
+		}
+	},
+	"scene-caption": {
+		"props": {
+			"eyebrow": "استشارات نفسية",
+			"heading": "استشارات للبالغين الذين يحتاجون إلى مساحة للتفكير",
+			"lead": "جلسات فردية هادئة في غرفة مريحة، أو عبر الإنترنت إذا كان ذلك أنسب لك. ابدأ بمكالمة تعارف قصيرة.",
+			"primaryLabel": "اطلب مكالمة تعارف",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "ريدلاند، بريستول"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "جلسات مدتها 50 دقيقة"
+				},
+				{
+					"id": "fact-3",
+					"icon": "video",
+					"label": "حضورياً أو عبر الإنترنت"
+				}
+			]
+		},
+		"variants": {
+			"layout": "scene",
+			"facts": "caption",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"caption-no-facts": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"facts": []
+		},
+		"variants": {
+			"facts": "caption"
+		}
+	},
+	"one-step": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"facts": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"narrow-copy": {
+		"props": {
+			"eyebrow": "Physiotherapy in Clifton",
+			"heading": "Physiotherapy for back, joint and sports injuries",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "upright",
+			"frame": "space"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
 	}
 }
