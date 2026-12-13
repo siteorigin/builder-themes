@@ -59,6 +59,8 @@ export const BRAMWELL_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   // The evidence field, the field on a dark opening, and the second of two doors: their text.
   { id: 'field-text', use: 'Text on the evidence field', fg: 'color.on-field', bg: 'color.field', state: 'rest', group: 'field' },
+  // The sixth, palest stage is the tightest pairing for its description and labels.
+  { id: 'stage-quiet', use: 'Supporting text on the last stage', fg: 'color.on-field', opacity: 0.88, bg: { mix: ['color.on-field', 20, 'color.field'] }, state: 'rest', group: 'field', fixable: false },
   { id: 'field-mark', use: 'Numbers on the evidence field', fg: 'color.field-mark', bg: 'color.field', state: 'rest', group: 'field-mark', fixable: false },
   { id: 'plate-text', use: 'Text on the field of a dark opening', fg: 'color.on-plate', bg: 'color.plate', state: 'rest', group: 'plate' },
   { id: 'close-text', use: 'Text on the closing band', fg: 'color.on-close', bg: 'color.close', state: 'rest', group: 'close' },

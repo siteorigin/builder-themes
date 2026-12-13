@@ -101,7 +101,7 @@
 					"type": "string",
 					"label": "Duration",
 					"default": "",
-					"description": "How long the step takes, such as one call or one to two weeks. Shown under the outcome, so it needs one."
+					"description": "How long this takes. By default the time appears with the outcome. Enable the separate timing option for a call or appointment with no written outcome."
 				}
 			},
 			"default": [
@@ -136,7 +136,7 @@
 			],
 			"max": 6,
 			"titleField": "title",
-			"min": 2,
+			"min": 1,
 			"sampleDefault": true
 		},
 		"durationLabel": {
@@ -182,6 +182,12 @@
 			],
 			"description": "Outlined when the action only leads further into the site (the full process page), so it never competes with the page's enquiry action.",
 			"group": "Action"
+		},
+		"timeWithoutOutcome": {
+			"type": "boolean",
+			"label": "Show timing without an outcome",
+			"default": false,
+			"description": "Allow a duration on its own, for example the length of an introductory call."
 		}
 	},
 	"copyFields": [
@@ -294,63 +300,112 @@
 													"children": [
 														{
 															"kind": "element",
-															"id": "md-outcome-row",
+															"id": "md-outcome-details",
 															"tag": "div",
+															"when": {
+																"$item": "outcome"
+															},
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "md-outcome-label",
-																	"tag": "dt",
-																	"text": {
-																		"$prop": "outcomeLabel"
-																	},
-																	"when": {
-																		"$prop": "outcomeLabel"
-																	}
+																	"kind": "element",
+																	"id": "md-outcome-row",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-outcome-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "outcomeLabel"
+																			},
+																			"when": {
+																				"$prop": "outcomeLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-outcome",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "outcome"
+																			}
+																		}
+																	]
 																},
 																{
-																	"kind": "text",
-																	"id": "md-outcome",
-																	"tag": "dd",
-																	"text": {
-																		"$item": "outcome"
-																	}
+																	"kind": "element",
+																	"id": "md-duration-row",
+																	"tag": "div",
+																	"when": {
+																		"$item": "duration"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-duration-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "durationLabel"
+																			},
+																			"when": {
+																				"$prop": "durationLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-duration",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "duration"
+																			}
+																		}
+																	]
 																}
 															]
 														},
 														{
 															"kind": "element",
-															"id": "md-duration-row",
+															"id": "md-timing-details",
 															"tag": "div",
 															"when": {
-																"$item": "duration"
+																"$prop": "timeWithoutOutcome"
+															},
+															"unless": {
+																"$item": "outcome"
 															},
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "md-duration-label",
-																	"tag": "dt",
-																	"text": {
-																		"$prop": "durationLabel"
-																	},
+																	"kind": "element",
+																	"id": "md-time-only",
+																	"tag": "div",
 																	"when": {
-																		"$prop": "durationLabel"
-																	}
-																},
-																{
-																	"kind": "text",
-																	"id": "md-duration",
-																	"tag": "dd",
-																	"text": {
 																		"$item": "duration"
-																	}
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-time-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "durationLabel"
+																			},
+																			"when": {
+																				"$prop": "durationLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-time",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "duration"
+																			}
+																		}
+																	]
 																}
 															]
 														}
-													],
-													"when": {
-														"$item": "outcome"
-													}
+													]
 												}
 											]
 										}
@@ -416,6 +471,10 @@
 						{
 							"value": 5,
 							"label": "Wide heading"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
 						}
 					]
 				}
@@ -551,6 +610,14 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -645,5 +712,24 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"steps.duration": [
+			{
+				"has": [
+					"steps.outcome"
+				]
+			},
+			{
+				"has": [
+					"timeWithoutOutcome"
+				]
+			}
+		]
+	}
 }
