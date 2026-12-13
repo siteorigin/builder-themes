@@ -101,12 +101,12 @@ describe('the catalogue home page', () => {
 
   it('sorts by the index\'s unrounded rating without exposing scores, leaving unrated themes in catalogue order', () => {
     // Not the authored scores: the order is the index's, a rated tie keeps catalogue order, and 0 is a rating.
-    const ratings: Record<string, number> = { low: 0, mid: 7.123457, tieA: 8.5, tieB: 8.5, top: 9.987654 };
-    const ids = ['new-z', 'tieB', 'low', 'top', 'tieA', 'mid', 'new-a'];
+    const ratings: Record<string, number> = { low: 0, mid: 7.123457, tieA: 8.5, tieB: 8.5, near: 9.9, top: 9.987654 };
+    const ids = ['new-z', 'near', 'tieB', 'low', 'top', 'tieA', 'mid', 'new-a'];
     const themes = ids.map((id) => theme({ id, name: id, releases: [release('1.0.0', id)], ...(id in ratings ? { rating: ratings[id] } : {}) }));
     const html = renderPage(index(themes));
     const cards = [...html.matchAll(/<li class="theme"[\s\S]*?<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
-    expect(cards).toEqual(['top', 'tieB', 'tieA', 'mid', 'low', 'new-z', 'new-a']);
+    expect(cards).toEqual(['top', 'near', 'tieB', 'tieA', 'mid', 'low', 'new-z', 'new-a']);
     expect(themes.map((t) => t.id)).toEqual(ids);
     expect(html).not.toMatch(/data-(rating|score)|"rating"|&quot;rating/);
     expect(html).not.toContain('9.987654');

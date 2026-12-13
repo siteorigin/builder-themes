@@ -603,12 +603,19 @@ describe('the index', () => {
     const third = nextIndex(second.read.index, [dropped], [], RENEWED, undefined, { editorial: { foundation: { rating: 1, launchedAt: '2026-12-16T06:00:00Z' } } });
     expect(third.clashes).toEqual([]);
     expect(third.index.themes[0].kitDebuts).toEqual(['business', 'studio'].map((kit) => ({ kit, firstPublishedAt: '2026-12-16T06:00:00Z' })));
-    // A release published at the very launch date adds a kit, not a launch kit: it clashes, rather than following the
-    // theme's date from then on.
-    const atLaunch = { ...withShop(s), release: { ...withShop(s).release, publishedAt: '2026-12-16T06:00:00Z' } };
-    const clashing = nextIndex(first.read.index, [atLaunch], [], LATER, undefined, { editorial: { foundation: { rating: 8, launchedAt: '2026-12-16T06:00:00Z' } } });
+    // A release published at the very launch date the index has adds a kit, not a launch kit: it clashes, rather than
+    // following the theme's date from then on.
+    const atLaunch = { ...withShop(s), release: { ...withShop(s).release, publishedAt: launch } };
+    const clashing = nextIndex(first.read.index, [atLaunch], [], LATER, undefined, { editorial: { foundation: { rating: 8, launchedAt: launch } } });
     expect(clashing.clashes).toHaveLength(1);
-    expect(clashing.index.themes[0].firstPublishedAt).toBe(launch);
+    expect(clashing.index.themes[0].kitDebuts!.find((d) => d.kit === 'shop')).toEqual({ kit: 'shop', firstPublishedAt: launch });
+    // An index that dates only some of the kits a release it lists offered at the launch: the others launched too.
+    const partial: CatalogueIndex = structuredClone(first.read.index);
+    partial.themes[0].kitDebuts = partial.themes[0].kitDebuts!.filter((d) => d.kit !== 'studio');
+    partial.themes[0].releases[0].publishedAt = launch;
+    const filled = nextIndex(partial, [], [], LATER, undefined, { editorial: { foundation: { rating: 8, launchedAt: '2026-11-03T00:00:00Z' } } });
+    expect(filled.clashes).toEqual([]);
+    expect(filled.index.themes[0].kitDebuts).toEqual(['business', 'studio', 'journal'].map((kit) => ({ kit, firstPublishedAt: '2026-11-03T00:00:00Z' })));
   });
 
   it('renews from catalogue/editorial.json at the command line, with the releases untouched', async () => {

@@ -325,24 +325,30 @@ const sameInstant = (a: string | undefined, b: string | undefined) => a !== unde
  * `theme`'s first-appearance dates (#118) and rating (#195): its own, and each kit any listed release offers, in the
  * order they are offered. Without `entry`, a date the theme already carries is kept, else the earliest `publishedAt` of a
  * listed release (offering the kit). With it, the theme takes the authored launch date and rating, and so does each kit
- * that launched with it; a kit a later release added keeps that release's date. Where the index dates the theme's kits,
- * the kits it launched with are those the index dates at the theme's own date, and a kit it doesn't date yet is new in
- * this run; a theme the index doesn't date (new to it, or listed before dates) launched with the kits its earliest
- * release offered.
+ * that launched with it; a kit a later release added keeps that release's date. The kits it launched with are those
+ * dated at the theme's own date as it stood: by the index, else by the earliest release the index already lists that
+ * offers them. Every kit of a theme new to the index launched with it, and a kit only `added` (this run's release of
+ * the theme) offers did not.
  *
  * A later kit dated at the very launch date would be taken for a launch kit by every index after this one, and follow
  * the theme's date wherever it moved. So when one of the kits the index will keep (`kept`) is, the entry is not applied
  * (the theme is dated as without one) and the reason is returned. A kit no listed release offers loses its date, as the
  * index requires (in nextIndex, once replaced releases leave).
  */
-function dateTheme(theme: CatalogueTheme, entry: EditorialEntry | undefined, kept: ReadonlySet<string>): string | undefined {
+function dateTheme(theme: CatalogueTheme, entry: EditorialEntry | undefined, added: CatalogueRelease | undefined, kept: ReadonlySet<string>): string | undefined {
   const own = theme.firstPublishedAt ?? earliest(theme.releases.map((r) => r.publishedAt));
   const kits = [...new Set(theme.releases.flatMap((r) => r.offers.siteKits.map((k) => k.id)))];
   const had = new Map((theme.kitDebuts ?? []).map((d) => [d.kit, d.firstPublishedAt]));
+  const listed = theme.releases.filter((r) => r !== added);
+  const offering = (releases: CatalogueRelease[], kit: string) => releases.filter((r) => r.offers.siteKits.some((k) => k.id === kit)).map((r) => r.publishedAt);
   const dates = kits.map((kit) => {
     const known = had.get(kit);
-    const at = known ?? earliest(theme.releases.filter((r) => r.offers.siteKits.some((k) => k.id === kit)).map((r) => r.publishedAt))!;
-    return { kit, at, launch: (had.size === 0 || known !== undefined) && sameInstant(at, own) };
+    const at = known ?? earliest(offering(theme.releases, kit))!;
+    // A kit the index dates launched with the theme when it dates it at the theme's own date. One it doesn't date did
+    // when a release it already lists offered it then, and every kit of a theme new to it did; a kit only this run's
+    // release offers is new, whenever that release was published.
+    const launch = known !== undefined ? sameInstant(known, own) : listed.length === 0 ? sameInstant(at, own) : sameInstant(earliest(offering(listed, kit)), own);
+    return { kit, at, launch };
   });
   const clash = entry && dates.find((d) => !d.launch && kept.has(d.kit) && sameInstant(d.at, entry.launchedAt));
   const use = clash ? undefined : entry;
@@ -470,7 +476,7 @@ export function nextIndex(
     const entry = details.editorial && Object.hasOwn(details.editorial, theme.id) ? details.editorial[theme.id] : undefined;
     const newest = added.find((s) => s.theme.id === theme.id)?.release;
     const kept = new Set((newest ? [newest] : theme.releases).flatMap((r) => r.offers.siteKits.map((k) => k.id)));
-    const clash = dateTheme(theme, entry, kept);
+    const clash = dateTheme(theme, entry, newest, kept);
     if (clash) clashes.push(clash);
   }
   // A theme's new release replaces every one before it.
