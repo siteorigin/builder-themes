@@ -16,16 +16,17 @@ export const MULLION_EXAMPLES: AiExample[] = [
     id: 'hero-split-featured-project',
     componentId: 'hero.split',
     keywords: ['home', 'homepage', 'hero', 'opening', 'featured', 'portfolio', 'photographer', 'architect', 'project'],
-    description: 'Home page opening for a portfolio: a featured project picture with one line about what is made and where',
+    description: 'Home page opening for a portfolio: one picture filling the window, a short title cut into its corner and one action',
+    variants: { layout: 'cover' },
     props: {
-      eyebrow: 'Portrait and commercial photography',
-      heading: 'People, places and the things they make',
-      lead: 'Sessions in natural light, made slowly enough that people forget the camera.',
-      primaryLabel: 'Enquire about a session',
+      eyebrow: 'Portrait photography',
+      heading: 'Portraits by window light',
+      lead: '',
+      primaryLabel: 'Enquire about a portrait',
       primaryLink: { type: 'url', target: '/contact/' },
-      secondaryLabel: 'See the work',
-      secondaryLink: { type: 'url', target: '/work/' },
-      image: NO_IMAGE
+      image: NO_IMAGE,
+      captionTitle: 'Project title',
+      caption: 'Place, year'
     }
   },
   {
