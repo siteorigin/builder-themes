@@ -5,7 +5,7 @@
 	 * padding from the space tokens. On the page it takes its ink from its surroundings. An optional caption names it; the first column may name
 	 * each row.
 	 *
-	 * The table, its column headings, its row headings and its other cells are parts of their own: their classes go to
+	 * The table, its column headings, its row and group headings and its other cells are parts of their own: their classes go to
 	 * the runtime Table, which gives each to its elements.
 	 */
 	import SoTable from '../runtime/Table.svelte';
@@ -37,7 +37,7 @@
 		tableClass={so_o?.table}
 		columnHeadClass={so_o?.columnHead}
 		rowHeadClass={so_o?.rowHead}
-		groupHeadClass={so_o?.groupHead}
+		groupHeadClass={so_o?.rowHead}
 		cellClass={so_o?.cell}
 	/>
 </div>
