@@ -125,7 +125,18 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'faq', name: 'Questions', description: 'Searchable answers about subscriptions, delivery and permissions, followed by the desks that can help.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [
     b.place('faq.list', { ...title, lead: '', searchable: true, opening: 'first', items: readerQuestions }, { variant: { layout: 'beside' } }),
-    b.place('contact.details', { eyebrow: '', heading: 'If yours is not here', lead: 'Write to the desk it belongs to, and an editor will answer.' }, { variant: { tone: 'muted', layout: 'desks' } })
+    b.place('contact.details', {
+      heading: 'Still have a question?',
+      lead: 'Write to the desk that handles it. If you’re unsure, send it to Letters.',
+      items: defaultItems('contact.details', 'items', (_item, i) => ({
+        note: [
+          'Letters for publication, permissions and corrections.',
+          'Send a lead for a story or tell us who to call.',
+          'Ask about rates and dates for the next newsletter.',
+          'For a missing issue, have your postcode ready.'
+        ][i]
+      }))
+    }, { variant: { tone: 'muted', layout: 'desks' } })
   ]),
 
   // Front pages.

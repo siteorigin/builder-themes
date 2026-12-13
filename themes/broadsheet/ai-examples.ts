@@ -475,7 +475,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
       items: [
         { icon: 'mail', label: 'Office', value: 'office@example.com', link: { type: 'email', target: 'office@example.com' } },
         { icon: 'phone', label: 'Phone', value: '+1 555 0172', link: { type: 'tel', target: '+15550172' } },
-        { icon: 'map-pin', label: 'Address', value: '8 Mercer Street' }
+        { icon: 'map-pin', label: 'Address', value: '8 Mercer Street', note: 'The step-free entrance is on the courtyard side.' }
       ]
     }
   },

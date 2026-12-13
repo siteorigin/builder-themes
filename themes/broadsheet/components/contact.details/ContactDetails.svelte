@@ -1,10 +1,6 @@
 <script>
-	/**
-	 * Broadsheet's letters to the editor: the kicker, heading, standfirst and one optional action on a start rail, then
-	 * the ways to write in as a short colophon, each method named in small capitals at the start of its line (with its
-	 * small plain icon) and its address or number in the reading face beside it. Lines are parted by space, never ruled.
-	 * From desktop the rail and the colophon stand side by side; below it they stack on one start edge.
-	 */
+	/** The colophon, the desks in columns and the large-address switchboard (D56).
+	 * Keep unfinished methods on the canvas. Only addresses with words go to the reader. */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -14,6 +10,9 @@
 		heading = 'Write to the editors',
 		headingLevel = 'h2',
 		lead = 'We read every letter and print a few in each issue, edited for length. Tips get a reply within a week.',
+		showIcons = true,
+		columns = 4,
+		highlightFirst = true,
 		items,
 		actionLabel = '',
 		actionLink = null,
@@ -36,7 +35,9 @@
 	const listed = $derived(so_editing ? (items ?? []) : (items ?? []).filter((item) => shownOf(item)));
 	// A value that goes somewhere (a call, an email, a map): the same test the link itself makes before it becomes one.
 	const goes = (link) => typeof link?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(link.href);
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || (has(actionLabel) && (so_editing || has(actionLink))));
+	const across = $derived(Math.min(listed.length, columns, listed.length === 5 || listed.length === 6 ? 3 : 4));
+	const direction = (item) => (emailParts(item.value) || item.link?.href?.startsWith('tel:')) ? 'ltr' : 'auto';
 	// A value that is one email address, in the parts a narrow line may break it between: its name with the "@", then
 	// each part of its domain from its dot on. Null for any other value.
 	function emailParts(value) {
@@ -46,61 +47,86 @@
 		return [address.slice(0, at), ...address.slice(at).split(/(?=\.)/)];
 	}
 
-	// The canvas also supplies a class for picking an unstyled part.
-	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
 
-<!-- An email address too long for its line breaks after its "@" or before a dot, never inside a part. The breaks add
-     nothing to the text a visitor copies. -->
-{#snippet value(copy)}{@const parts = emailParts(copy)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{copy}{/if}{/snippet}
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
+<!-- Prefer a break after the @ or before a dot. The copied address has no extra characters. -->
+{#snippet value(copy)}
+	{@const parts = emailParts(copy)}
+	{#if parts}
+		{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}
+	{:else}
+		{@render prose(copy)}
+	{/if}
+{/snippet}
 
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, hasIntro && listed.length && 'contact--paired', so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, hasIntro && listed.length > 0 && 'contact--paired', highlightFirst && 'contact--highlight', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
 >
-	<div class={['contact__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['contact__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['contact__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
-				{/if}
-			</div>
-		{/if}
-		{#if listed.length}
-			<ul class={['contact__list', styled(so_o?.list) && 'contact__list--styled', so_o?.list]}>
-				{#each items ?? [] as item (item.id)}
-					{#if so_editing || shownOf(item)}
-						{@const shown = shownOf(item)}
-						<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-							<span class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>
-								<SoIcon name={item.icon} class="contact__icon" />
-								<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
-							</span>
-							{#if shown || so_editing}
-								<SoLink link={item.link} appearance="plain" class={['contact__value', emailParts(so_editing ? item.value : shown) && 'contact__value--email', so_o?.value, so_oi?.[item.id]?.value]}><span data-so-text={so_text?.('items.value', item.id)}>{@render value(so_editing ? item.value : shown)}</span>{#if goes(item.link)}<span class="contact__arrow" aria-hidden="true">&#8288;<svg viewBox="0 0 16 16" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></span>{/if}</SoLink>
-							{/if}
-						</li>
+	<div class={['contact__measure', so_o?.measure]}>
+		<div class={['contact__inner', so_o?.container]}>
+			{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
+				<div hidden={!hasIntro} class={['contact__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['contact__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-				{/each}
-			</ul>
-		{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if has(actionLabel)}
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+			{#if listed.length}
+				<ul role="list" data-across={across} class={['contact__list', so_o?.list]}>
+					{#each items as item (item.id)}
+						{#if so_editing || shownOf(item)}
+							<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
+								{#if has(item.label)}
+									<span class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>
+										{#if showIcons && variant_layout !== 'lines' && has(item.icon)}
+											<SoIcon name={item.icon} class="contact__icon" />
+										{/if}
+										<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
+									</span>
+								{/if}
+								<div class="contact__entry">
+									<SoLink link={item.link} appearance="plain" class={['contact__value', so_o?.value, so_oi?.[item.id]?.value]}>
+										<bdi dir={direction(item)} data-so-text={so_text?.('items.value', item.id)}>{@render value(so_editing ? item.value : shownOf(item))}</bdi>{#if goes(item.link)}<span class="contact__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></span>{/if}
+									</SoLink>
+									{#if has(item.note)}
+										<p data-so-text={so_text?.('items.note', item.id)} class={['contact__note', so_o?.note, so_oi?.[item.id]?.note]}>{@render prose(item.note)}</p>
+									{/if}
+								</div>
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			{/if}
+		</div>
 	</div>
 </section>
 
 <style>
 	.contact {
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	.contact__measure {
+		container: contacts / inline-size;
+		width: 100%;
+		margin-inline: auto;
 	}
 	.contact__inner {
 		--contact-split: 5;
@@ -122,7 +148,7 @@
 
 	/* The rail: kicker, heading and an italic standfirst on one start edge, the action after them, on the reading
 	   measure and no narrower cap of their own (REVIEW.md D4). */
-	.contact__intro {
+	.contact__intro:where(:not([hidden])) {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -131,7 +157,6 @@
 	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
 	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
 	.contact__eyebrow {
-		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -142,6 +167,9 @@
 	}
 	:where(.contact--tone-inverse) .contact__eyebrow {
 		color: var(--so-color-accent);
+	}
+	.contact__eyebrow:where(:not(:last-child)) {
+		margin-block-end: var(--so-space-lg);
 	}
 	.contact__heading {
 		font-family: var(--so-text-h2-family);
@@ -173,46 +201,41 @@
 		font-style: italic;
 		text-wrap: pretty;
 	}
+	.contact__lead:where(:first-child) {
+		margin-block-start: 0;
+	}
 	/* The action `space.xl` under the standfirst, further than the standfirst sits under its heading, so the opening's
 	   last step reads as the next one and never closes up on the words over it (REVIEW.md D19). */
-	:where(.contact__intro) :global(.contact__action) {
+	:where(.contact__intro) :global(.contact__action:where(:not(:first-child))) {
 		margin-block-start: var(--so-space-xl);
 	}
 
-	/*
-	 * The colophon: one method a line (or as many columns as the author sets), its name in small capitals, its address in
-	 * the reading face. Every name takes one width (up to 9rem, a small step before its address), so the addresses share
-	 * a start edge down the list; where a method's cell is too narrow for both (a phone, or a column of several), the
-	 * address goes under its name.
-	 */
+	/* In the colophon each address starts at the same edge. Stack a label
+	   above its address when the list itself is too narrow for the two. */
 	.contact__list {
 		--contact-line-split: 5;
-		--contact-name: min(9rem, 40%);
+		container: addresses / inline-size;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-sm);
-		margin: 0;
+		gap: var(--so-space-lg) var(--so-space-md);
+		min-inline-size: 0;
 		padding: 0;
+		margin: 0;
 		list-style: none;
 	}
 	.contact__method {
-		container: contact-method / inline-size;
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		align-items: start;
-		column-gap: var(--so-space-sm);
 		row-gap: var(--so-space-2xs);
 		min-width: 0;
 	}
-	/* A name keeps its words whole wherever they fit (break-word, unlike the page's anywhere, counts whole words in the
-	   name's narrowest width), so its track never splits one. */
 	.contact__label {
-		display: inline-flex;
-		flex: 0 0 var(--contact-name);
+		display: flex;
 		align-items: start;
-		overflow-wrap: break-word;
 		gap: var(--so-space-xs);
+		min-inline-size: 0;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -221,49 +244,70 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-muted);
 	}
-	/* Beside its value, the name's first line sits level with the value's first line: lowered by half the difference
-	   between their line boxes, so a name that wraps still starts beside its value. */
-	@media (min-width: 600px) {
-		.contact__label {
-			padding-block-start: calc((var(--so-text-lead-size) * var(--so-text-body-line-height) - var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height)) / 2);
-		}
+	.contact__label > :where(span) {
+		min-inline-size: 0;
 	}
 	:where(.contact--tone-inverse) .contact__label {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
-	/* The icon is a small plain mark at the label's size, never in a box. */
-	/* Centred on the name's first line. */
 	:where(.contact__label) :global(.contact__icon) {
 		flex: none;
 		width: 1.25em;
 		height: 1.25em;
 		margin-block-start: calc((1lh - 1.25em) / 2);
 	}
-	/* The address takes the rest of its line, up to a reading measure, and goes under the name whenever less than an
-	   address's room (12rem) is left beside it, so the addresses beside their names always share one start edge. */
-	:where(.contact__method) :global(.contact__value) {
-		flex: 1 1 12rem;
-		min-width: 0;
-		max-inline-size: var(--so-container-reading);
-		min-block-size: 24px;
+	.contact__entry {
+		min-inline-size: 0;
+	}
+	:where(.contact__entry) :global(.contact__value) {
+		display: block;
+		width: fit-content;
+		max-inline-size: min(100%, var(--so-container-reading));
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
 		color: inherit;
+		white-space: pre-line;
 		overflow-wrap: anywhere;
 	}
-	/* A value that goes somewhere ends in a small arrow in its own ink, held to its last word and left out of what a
-	   visitor selects and copies; a value that goes nowhere has none. */
+	/* The address has its own direction inside bdi. The trailing arrow
+	   belongs to the page, including on telephone and email links. */
+	:where(.contact__entry) :global(a.contact__value) {
+		unicode-bidi: isolate;
+		min-block-size: 44px;
+		min-inline-size: min(44px, 100%);
+	}
+	.contact__note {
+		max-inline-size: var(--so-container-reading);
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+		white-space: pre-line;
+		text-wrap: pretty;
+	}
+	:where(.contact--tone-inverse) .contact__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	/* The word joiner keeps the arrow beside the last word and out of the clipboard. */
 	.contact__arrow {
-		margin-inline-start: var(--so-space-2xs);
 		user-select: none;
 		-webkit-user-select: none;
+		white-space: nowrap;
+	}
+	.contact__arrow::before {
+		content: '\2060';
 	}
 	.contact__arrow svg {
 		display: inline-block;
 		inline-size: var(--so-text-small-size);
 		block-size: var(--so-text-small-size);
+		margin-inline-start: var(--so-space-2xs);
 		vertical-align: -0.05em;
 		fill: none;
 		stroke: currentColor;
@@ -272,209 +316,152 @@
 	.contact__arrow:where(:dir(rtl)) svg {
 		scale: -1 1;
 	}
-	@media (any-pointer: coarse) {
-		/* A linked value starts where a plain one does; its fingertip's height runs on below the words. */
-		:where(.contact__method) :global(a.contact__value) {
-			display: block;
-			min-block-size: 44px;
-			min-inline-size: 44px;
-		}
-	}
 
-	/* A method's cell too narrow for a name and a short address side by side (a phone, or one of several columns): the
-	   name and the address each take the full width, the address just under the name. */
-	@container contact-method (max-width: 23.99rem) {
-		.contact__label {
-			flex-basis: 100%;
-			padding-block-start: 0;
-		}
-		:where(.contact__method) :global(.contact__value) {
-			flex-basis: 100%;
-		}
-		/* An address or opening hours over two lines or more there takes lines of even length; an email address keeps
-		   to its own break points. */
-		:where(.contact__method) :global(.contact__value:where(:not(.contact__value--email))) {
-			text-wrap: balance;
-		}
+	.contact__list:where(.contact--layout-default *) {
+		grid-template-columns: fit-content(12rem) minmax(0, 1fr);
 	}
-
-	/* From tablet the methods sit a line's worth apart. In the list as it comes, every name shares one track as wide as
-	   the longest name (up to 12rem), and the addresses one start edge a small step after it; where the author has laid
-	   the list out themselves, each method keeps its own reflow. */
-	@media (min-width: 600px) {
-		.contact__list {
-			gap: var(--so-space-lg);
-		}
-		.contact__list:where(:not(.contact__list--styled)) {
-			grid-template-columns: fit-content(12rem) minmax(0, 1fr);
-			column-gap: var(--so-space-md);
-		}
-		.contact__method:where(.contact__list:not(.contact__list--styled) > *) {
-			display: grid;
-			grid-column: 1 / -1;
+	.contact__method:where(.contact--layout-default *) {
+		grid-column: 1 / -1;
+	}
+	@container addresses (min-width: 28rem) {
+		.contact__method:where(.contact--layout-default *) {
 			grid-template-columns: subgrid;
-			column-gap: normal;
-			/* A size container cannot share its parent's tracks, and a name with its address in the list as it comes
-			   never needs the narrow-cell reflow. */
-			container-type: normal;
+		}
+		.contact__label:where(.contact--layout-default *) {
+			padding-block-start: calc((var(--so-text-lead-size) * var(--so-text-body-line-height) - 1lh) / 2);
+		}
+		.contact__entry:where(.contact--layout-default *) {
+			grid-column: 2;
+		}
+		.contact__entry:where(.contact--layout-default .contact__list:not(:has(.contact__label)) *) {
+			grid-column: 1 / -1;
 		}
 	}
-
-	/* From desktop, with a rail to stand beside: the rail at the start, the colophon in the wider column beside it. A
-	   colophon on its own keeps the section's width. */
-	@media (min-width: 1024px) {
-		.contact__inner:where(.contact--paired *) {
-			display: grid;
+	@container contacts (min-width: 58rem) {
+		.contact__inner:where(.contact--layout-default.contact--paired *) {
 			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}
-		.contact__intro:where(.contact--paired *) {
+		.contact__intro:where(.contact--layout-default.contact--paired *) {
 			min-width: 0;
 			max-width: none;
 		}
-		.contact__list:where(.contact--paired *) {
-			min-width: 0;
+		.contact__list:where(.contact--layout-default.contact--paired *) {
 			padding-block-start: var(--so-space-xs);
+		}
+		.contact__inner:where(:not(.contact--layout-default *)) {
+			row-gap: var(--so-space-2xl);
 		}
 	}
 
-	/* Desks in columns: the heading runs along the start edge over its standfirst, then each way to write stands in a
-	   column of its own between column rules, its name over its address, as a paper lists its desks. One under another
-	   on a phone, two across on a tablet, all of them (up to four) from desktop. */
-	@media (min-width: 600px) {
-		.contact__list:where(.contact--layout-desks *) {
+	/* Columns share a rule with the desk before them. Keep the measure of
+	   a single address and leave the first one of every row unruled. */
+	.contact__intro:where(:not(.contact--layout-default *)) {
+		max-width: none;
+	}
+	.contact__lead:where(:not(.contact--layout-default *)) {
+		max-width: var(--so-container-reading);
+	}
+	.contact__list:where(.contact--layout-desks *) {
+		column-gap: var(--so-grid-gutter);
+		row-gap: var(--so-space-2xl);
+	}
+	.contact__method:where(.contact--layout-desks *) {
+		position: relative;
+		row-gap: var(--so-space-sm);
+	}
+	@container contacts (min-width: 35rem) {
+		.contact__list:where(.contact--layout-desks *:not([data-across='1'])) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-			/* Each desk draws the rule before it, and the list clips the one before a row's first, so the rules follow the
-			   columns and the gaps however the author sets them. */
-			overflow: clip;
-			overflow-clip-margin: var(--so-space-md);
-			row-gap: var(--so-space-2xl);
 		}
-		.contact__method:where(.contact--layout-desks .contact__list > *) {
-			position: relative;
-			container-type: normal;
-			display: flex;
-			flex-direction: column;
-			flex-wrap: nowrap;
-			grid-column: auto;
-			row-gap: var(--so-space-sm);
-		}
-		.contact__label:where(.contact--layout-desks *) {
-			flex-basis: auto;
-			padding-block-start: 0;
-		}
-		:where(.contact--layout-desks .contact__method) :global(.contact__value) {
-			flex: none;
-			text-wrap: balance;
-		}
-		.contact__method:where(.contact--layout-desks .contact__list > *)::before {
-			content: '';
+		.contact__method:where(.contact--layout-desks *)::before {
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
 			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
-	}
-	.contact__intro:where(.contact--layout-desks.contact--layout-desks *) {
-		max-width: none;
-	}
-	.contact__lead:where(.contact--layout-desks *) {
-		max-width: var(--so-container-reading);
-	}
-	@media (min-width: 1024px) {
-		.contact__inner:where(.contact--layout-desks.contact--paired *) {
-			grid-template-columns: minmax(0, 1fr);
-			row-gap: var(--so-space-2xl);
+		.contact__method:where(.contact--layout-desks *:nth-child(2n))::before {
+			content: '';
 		}
-		.contact__list:where(.contact--layout-desks *) {
-			padding-block-start: 0;
+		.contact__method:where(.contact--layout-desks *:nth-child(odd):last-child) {
+			grid-column: 1 / -1;
 		}
-		.contact__list:where(.contact--layout-desks *) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-		.contact__list:where(.contact--layout-desks *):where(:has(> :nth-child(3):last-child)) {
+	}
+	@container contacts (min-width: 52rem) {
+		.contact__list:where(.contact--layout-desks [data-across='3']) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-
+		.contact__method:where(.contact--layout-desks [data-across='3'] > *) {
+			grid-column: auto;
+		}
+		.contact__method:where(.contact--layout-desks [data-across='3'] > *)::before {
+			content: '';
+		}
+		.contact__method:where(.contact--layout-desks [data-across='3'] > :nth-child(3n + 1))::before {
+			content: none;
+		}
+	}
+	@container contacts (min-width: 58rem) {
+		.contact__list:where(.contact--layout-desks [data-across='4']) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.contact__method:where(.contact--layout-desks [data-across='4'] > *) {
+			grid-column: auto;
+		}
+		.contact__method:where(.contact--layout-desks [data-across='4'] > :not(:nth-child(4n + 1)))::before {
+			content: '';
+		}
 	}
 
-	/* Large addresses: the heading runs along the start edge over its standfirst, then one ruled row a way to write, its
-	   name at the start and its address beside it as large as a section's heading. The first is where to write when in
-	   doubt, so it takes the brand color. */
-	.contact__intro:where(.contact--layout-lines.contact--layout-lines *) {
-		max-width: none;
-	}
-	.contact__lead:where(.contact--layout-lines *) {
-		max-width: var(--so-container-reading);
-	}
+	/* Large addresses use one pair of headlines per line. */
 	.contact__list:where(.contact--layout-lines *) {
-		grid-template-columns: minmax(0, 1fr);
 		gap: 0;
-		padding-block-start: 0;
 	}
-	.contact__method:where(.contact--layout-lines .contact__list > *) {
+	.contact__method:where(.contact--layout-lines *) {
 		padding-block: var(--so-space-lg);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
-	.contact__method:where(.contact--layout-lines .contact__list > :first-child) {
+	.contact__method:where(.contact--layout-lines *:first-child) {
 		border-block-start-color: currentColor;
 	}
-	.contact__method:where(.contact--layout-lines .contact__list > :last-child) {
+	.contact__method:where(.contact--layout-lines *:last-child) {
 		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
-	:where(.contact--layout-lines .contact__method) :global(.contact__value) {
-		max-inline-size: none;
+	.contact__label:where(.contact--layout-lines *),
+	:where(.contact--layout-lines .contact__entry) :global(.contact__value) {
+		max-inline-size: 100%;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
-		text-wrap: balance;
-	}
-	:where(.contact--layout-lines .contact__method:first-child) :global(a.contact__value) {
-		color: var(--so-color-brand);
-	}
-	:where(.contact--layout-lines.contact--tone-inverse .contact__method:first-child) :global(a.contact__value) {
-		color: var(--so-color-accent);
-	}
-	/* As a switchboard lists its desks: each name as large as its address, in the plain weight, with no mark before it. */
-	:where(.contact--layout-lines .contact__label) :global(.contact__icon) {
-		display: none;
+		text-transform: none;
+		text-wrap: pretty;
 	}
 	.contact__label:where(.contact--layout-lines *) {
-		padding-block-start: 0;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: none;
 		color: inherit;
 	}
-	@media (min-width: 768px) {
-		.contact__method:where(.contact--layout-lines .contact__list > *) {
-			display: grid;
+	:where(.contact--layout-lines.contact--highlight .contact__method:first-child) :global(a.contact__value) {
+		color: var(--so-color-brand);
+	}
+	:where(.contact--layout-lines.contact--highlight.contact--tone-inverse .contact__method:first-child) :global(a.contact__value) {
+		color: var(--so-color-accent);
+	}
+	@container addresses (min-width: 42rem) {
+		.contact__method:where(.contact--layout-lines *:has(.contact__label)) {
 			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--contact-line-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: baseline;
 		}
-		.contact__label:where(.contact--layout-lines *) {
-			font-size: var(--so-text-h2-size);
-		}
-		:where(.contact--layout-lines .contact__method) :global(.contact__value) {
+		.contact__label:where(.contact--layout-lines *),
+		:where(.contact--layout-lines .contact__entry) :global(.contact__value) {
 			font-size: var(--so-text-h2-size);
 		}
 		.contact__arrow:where(.contact--layout-lines *) svg {
 			inline-size: 0.6em;
 			block-size: 0.6em;
-		}
-	}
-	@media (min-width: 1024px) {
-		.contact__inner:where(.contact--layout-lines.contact--paired *) {
-			grid-template-columns: minmax(0, 1fr);
-			row-gap: var(--so-space-2xl);
 		}
 	}
 </style>

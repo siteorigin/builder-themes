@@ -393,12 +393,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'For anything else, ask a desk',
           headingLevel: 'h2',
-          lead: 'Four desks, each with its own address. If you are not sure which, write to General.',
+          lead: 'If you are unsure who to ask, write to General. We’ll pass your message to the right person.',
           items: [
-            { icon: 'mail', label: 'General', value: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
-            { icon: 'file-text', label: 'Data', value: 'data@example.com', link: { type: 'email', target: 'data@example.com' } },
-            { icon: 'megaphone', label: 'Press', value: 'press@example.com', link: { type: 'email', target: 'press@example.com' } },
-            { icon: 'map', label: 'Office', value: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
+            { icon: 'mail', label: 'General', note: 'For seminar bookings, visits and speaking invitations.', value: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
+            { icon: 'file-text', label: 'Data', note: 'Include the table number and the year of the figures.', value: 'data@example.com', link: { type: 'email', target: 'data@example.com' } },
+            { icon: 'megaphone', label: 'Press', note: 'Tell us your deadline and time zone.', value: 'press@example.com', link: { type: 'email', target: 'press@example.com' } },
+            { icon: 'map', label: 'Office', note: 'Please arrange a visit before you travel.', value: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
           ]
         }, { variant: { layout: 'lines' } })
       ]),
