@@ -250,7 +250,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         b.place('content.cycle', {
           eyebrow: 'After that',
           heading: 'A review every year, and when life changes',
-          lead: 'Once the plan is in place we come back to it, so it keeps fitting the life it is for.',
+          lead: 'We meet each year to go through your plan. If something changes at home or at work, call us sooner.',
           stages: [
             { title: 'Review', timing: 'At least once a year', description: 'We meet to see what has changed in your life, your finances and the world.' },
             { title: 'Adjust', timing: 'Where something has changed', description: 'We redraft the parts that no longer fit, and give you the reasons.' },
@@ -292,13 +292,13 @@ export const PLANNER_KIT: SiteKit = siteKit(
           b.place('content.cycle', {
             eyebrow: 'Reviews',
             heading: 'How your portfolio is looked after',
-            lead: 'Chosen with your plan and placed when you are ready, the portfolio is then looked after on a steady rhythm.',
+            lead: 'You choose the portfolio as part of your plan. Once you are ready to invest, this is when we check it and write to you.',
             stages: [
               { title: 'Rebalance', timing: 'Twice a year', description: 'We bring the mix back to where it should be when markets have moved it.' },
               { title: 'Report', timing: 'Every six months', description: 'A written report on how the portfolio has done, what it cost and what we changed.' },
               { title: 'Review', timing: 'Every year', description: 'We meet to check the portfolio still matches the plan and the life it is for.' }
             ],
-            returnLabel: 'Then the cycle begins again'
+            returnLabel: 'We agree the date of the next review before you leave.'
           }, { variant: { tone: 'inverse' } }),
           b.place('faq.list', {
             eyebrow: 'Questions',

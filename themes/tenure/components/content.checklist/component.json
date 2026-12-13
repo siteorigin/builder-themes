@@ -78,8 +78,7 @@
 				"title": {
 					"type": "string",
 					"label": "Item",
-					"default": "Something to find",
-					"sampleDefault": true,
+					"default": "",
 					"maxLength": 170
 				},
 				"description": {

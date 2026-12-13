@@ -218,12 +218,12 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           {
             eyebrow: 'The year',
             heading: 'How a year with us runs',
-            lead: 'The same rhythm every year, so you always know what is coming and when.',
+            lead: 'Two meetings give the year its shape. Between them, a letter arrives every quarter.',
             stages: [
               { title: 'Review', timing: 'Each spring', description: 'A full meeting on the portfolio, the plan and anything that has changed in the family.' },
               { title: 'Report', timing: 'Every quarter', description: 'A written valuation and a letter explaining what we did and why.' },
               { title: 'Check in', timing: 'Each autumn', description: 'A shorter meeting to look ahead to the tax year end and any gifts or withdrawals.' },
-              { title: 'Prepare', timing: 'Before the tax year ends', description: 'Allowances used, papers gathered for your accountant, the year’s summary sent.' }
+              { title: 'Prepare', timing: 'Before the tax year ends', description: 'We gather papers for your accountant and send a summary of the year.' }
             ],
             returnLabel: 'Then the year begins again',
             actionLabel: 'Reporting and reviews',
@@ -437,20 +437,20 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         b.place(
           'content.cycle',
           {
-            eyebrow: 'The cycle',
+            eyebrow: 'The review year',
             heading: 'Plan, manage, report, review',
-            lead: 'We agree how to invest your money before we place it. Once your portfolio is in place, we manage it year-round, and plan, report and review on this schedule.',
+            lead: 'You agree the mandate before we invest. This is how we keep in touch from one spring to the next.',
             stages: [
               { title: 'Plan', timing: 'Each spring', description: 'We revisit what the money is for, the mandate and what you will need from it in the year ahead.' },
-              { title: 'Manage', timing: 'All year, within the mandate', description: 'We manage the portfolio within the mandate, and confirm every change to you in writing.' },
-              { title: 'Report', timing: 'Every quarter', description: 'A valuation, the costs as amounts, and a letter from Hugo explaining the quarter.' },
-              { title: 'Review', timing: 'Twice a year', description: 'We meet, look at the plan against the life it is for, and change what needs changing.' }
+              { title: 'Manage', timing: 'Throughout the year', description: 'We manage the portfolio within your mandate and confirm each change in writing.', record: 'How the mandates differ', recordLink: pageLink('investments') },
+              { title: 'Report', timing: 'Every quarter', description: 'We send a valuation and the costs in pounds, with a letter from Hugo explaining the quarter.', record: 'Read the office letters', recordLink: collectionLink('insights') },
+              { title: 'Review', timing: 'Twice a year', description: 'We read the plan together and agree what needs to change before we meet again.' }
             ],
-            returnLabel: 'Then we plan the year ahead again',
+            returnLabel: 'Next spring we begin with the decisions recorded at the last review.',
             actionLabel: '',
             actionLink: null
           },
-          sheet
+          { variant: { tone: 'sheet', layout: 'journal' } }
         ),
         b.place('data.table', {
           eyebrow: 'What you receive',
