@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "One story set large: the newest entry of a collection (the blog unless you choose another), or the one you pin, filled in automatically. It shows its category, headline, deck, author and date, and its picture beside the text or above it when it has one; with no picture it stands on type alone under a rule. Choose a category or tag to feature the newest of those. Use it for the home page's lead story, an issue's cover story or “Read this next”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related reading”.",
+	"description": "Feature the newest story in a collection, category or tag, or pin a published entry. Set the cover above the story or on either side, or let the headline carry it alone. A book jacket fits its frame by default. Drafts and the entry you are reading stay out.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -30,7 +30,7 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": ""
 		},
 		"heading": {
@@ -72,7 +72,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "",
 			"multiline": true
 		},
@@ -104,11 +104,74 @@
 			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
 			"group": "Entries shown"
 		},
+		"hideWhenEmpty": {
+			"type": "boolean",
+			"label": "Hide section when empty",
+			"default": false,
+			"group": "Entries shown",
+			"description": "Leave the heading out too if there is no story to feature."
+		},
+		"showImage": {
+			"type": "boolean",
+			"label": "Picture",
+			"default": true,
+			"group": "Story details"
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Show whole picture",
+			"default": false,
+			"group": "Story details",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showImage",
+						"equals": true
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "picture",
+						"equals": "portrait"
+					},
+					"value": true
+				}
+			],
+			"description": "Fit every edge of the artwork inside the frame. On by default for an upright jacket."
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Story details"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Story details"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Story details"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Category",
+			"default": true,
+			"group": "Story details"
+		},
 		"readMoreLabel": {
 			"type": "string",
 			"label": "Read more wording",
 			"default": "",
-			"description": "A short cue under the byline, such as Show notes and transcript. Left empty, none is shown."
+			"description": "A short cue under the byline, such as Show notes and transcript. Left empty, none is shown.",
+			"group": "Story details"
 		},
 		"items": {
 			"type": "list",
@@ -173,7 +236,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"readMoreLabel"
 	],
 	"outline": {
 		"root": {
@@ -306,6 +370,15 @@
 				"rowGap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -347,7 +420,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in Image left. Set it to three to align the story with the sections below.",
+					"description": "How many of twelve columns the picture takes beside the story. Three leaves room for a long headline.",
 					"min": 2,
 					"max": 8,
 					"step": 1,
@@ -375,7 +448,7 @@
 					"css": "--featured-sleeve",
 					"kind": "number",
 					"label": "Cover size on phones (rem)",
-					"description": "With a square picture beside the text, how wide it is on a phone.",
+					"description": "Width of a square or upright cover beside the deck on a phone.",
 					"min": 4,
 					"max": 8,
 					"step": 0.5,
@@ -457,6 +530,14 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Read more",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -496,10 +577,13 @@
 			"default": "image-left",
 			"options": {
 				"image-left": {
-					"label": "Image left"
+					"label": "Picture at start"
+				},
+				"image-right": {
+					"label": "Picture at end"
 				},
 				"standard": {
-					"label": "Standard"
+					"label": "Picture above"
 				}
 			}
 		},
@@ -513,8 +597,125 @@
 				},
 				"square": {
 					"label": "Square art"
+				},
+				"portrait": {
+					"label": "Upright jacket"
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"featured-post",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"featured-post__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"featured-post__head"
+						],
+						"part": "masthead",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"featured-post__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"featured-post__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"featured-post__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.74
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
