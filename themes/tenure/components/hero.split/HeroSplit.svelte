@@ -150,32 +150,32 @@
 	{/if}
 {/snippet}
 
-{#snippet photograph()}
-	<figure class={['hero__figure', so_o?.figure, stance === 'laid' && so_o?.laidPicture]}>
-		{#each slides as slide, index (index)}
-			{#if index === 0 || (rotates && started)}
-				<SoImage
-					image={slide}
-					aria-hidden={index > 0 ? 'true' : undefined}
-					eager={index === 0 && so_eager}
-					sizes={columnPicture ? '(min-width: 768px) 66vw, 100vw' : '100vw'}
-					frame={index === 0 ? so_px?.media : undefined}
-					class={[
-						'hero__media',
-						slide.width > 0 && slide.height > slide.width && 'hero__media--portrait',
-						index === current && 'hero__media--current',
-						index === previous && index !== current && 'hero__media--previous',
-						so_o?.media
-					]}
-				/>
-			{/if}
-		{/each}
-	</figure>
+{#snippet slidesInFrame()}
+	{#each slides as slide, index (index)}
+		{#if index === 0 || (rotates && started)}
+			<SoImage
+				image={slide}
+				aria-hidden={index > 0 ? 'true' : undefined}
+				eager={index === 0 && so_eager}
+				sizes={columnPicture ? '(min-width: 768px) 66vw, 100vw' : '100vw'}
+				frame={index === 0 ? so_px?.media : undefined}
+				class={[
+					'hero__media',
+					slide.width > 0 && slide.height > slide.width && 'hero__media--portrait',
+					index === current && 'hero__media--current',
+					index === previous && index !== current && 'hero__media--previous',
+					so_o?.media
+				]}
+			/>
+		{/if}
+	{/each}
 {/snippet}
 
 {#snippet box()}
 	<div class={['hero__container', so_o?.container]}>
-		{#if columnPicture}{@render photograph()}{/if}
+		{#if columnPicture}
+			<figure class="hero__figure">{@render slidesInFrame()}</figure>
+		{/if}
 		<div class={['hero__panel', `hero__panel--tone-${tone}`, so_o?.content]}>
 			{#if (!headed && has(eyebrow)) || gallery}
 				<div class={['hero__top', gallery && 'hero__top--gallery', rotates && 'hero__top--control']}>
@@ -248,7 +248,11 @@
 		</div>
 	{/if}
 	<div class={['hero__stage', so_o?.stage]}>
-		{#if hasPhoto && !columnPicture}{@render photograph()}{/if}
+		{#if hasPhoto && !columnPicture}
+			<figure class={['hero__figure', so_o?.figure, stance === 'laid' && so_o?.laidPicture]}>
+				{@render slidesInFrame()}
+			</figure>
+		{/if}
 		{#if hasPanel || gallery}
 			{#if stance === 'doors' && hasPhoto}
 				<div class={['hero__doors', so_o?.doorsColumn]}>{@render box()}</div>

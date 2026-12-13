@@ -52,6 +52,8 @@
 	const PICTURED = ['photo', 'photo-end', 'band', 'split', 'split-start', 'panorama'];
 	const pictured = $derived(PICTURED.includes(variant_layout) && has(image));
 	const layout = $derived(PICTURED.includes(variant_layout) && !pictured ? 'default' : variant_layout);
+	// The panel itself is always deep. Its breadcrumb and routes stay on linen or the light sheet.
+	const tone = $derived(layout === 'plaque' && variant_tone !== 'sheet' ? 'muted' : variant_tone);
 	const ways = $derived((Array.isArray(routes) ? routes : []).filter((route) => has(route?.label)));
 	const hasWords = $derived(has(eyebrow) || has(heading) || has(lead) || (has(actionLabel) && (so_editing || has(actionLink))));
 	const hasContent = $derived(steps.length > 0 || hasWords || ways.length > 0);
@@ -115,7 +117,7 @@
 	</figure>
 {/snippet}
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', portrait && 'intro--portrait', ways.length > 0 && hasWords && 'intro--routed', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', portrait && 'intro--portrait', ways.length > 0 && hasWords && 'intro--routed', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if pictured && layout.startsWith('split')}
 		<div class={['intro__row', so_o?.splitRow]}>
 			<div class={['intro__side', so_o?.splitCopy]}>{@render copy()}</div>
@@ -323,7 +325,6 @@
 		--intro-mark: var(--so-color-brand);
 		--intro-quiet: var(--so-color-muted);
 		--intro-rule: color-mix(in srgb, currentColor 40%, transparent);
-		--so-surface-ink: var(--so-color-text);
 	}
 	.intro__breadcrumb:where(.intro--layout-plaque .intro__breadcrumb) {
 		margin-block: 0 var(--so-space-sm);
