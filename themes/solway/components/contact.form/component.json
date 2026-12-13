@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Enquiry form",
-	"description": "An enquiry form that sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and honest sending, sent and error messages. It cannot send until it is connected to a service: until then a notice above the fields tells visitors so, with a phone number and email address to use instead, and the send button is drawn as unavailable. It never says it has sent when it has not. One column, labels above fields, errors read with their field, answers kept after an error. An optional note sits above the fields (such as a request not to send medical details), and a privacy notice with links above the button. Its fields can be text, numbers, web addresses, dates and times, choices, dropdowns, checkboxes, file uploads and hidden values; once sent it can take visitors to a thank-you page. Two layouts set the form on the visit card, for a page that opens on its enquiry: use them with the opening ground and Heading 1.",
+	"description": "An enquiry form with labelled fields, hints, inline errors and a privacy notice. Suggest times from a list or collection while keeping the answer open. Connect an HTTPS endpoint, Web3Forms or Netlify Forms to accept enquiries. Until then visitors see the phone and email you supply. The Questions layout also shows what to have ready when calling.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -278,6 +278,69 @@
 			"max": 12,
 			"titleField": "label",
 			"description": "Ask only what you need for a reply. Use a clear label for every field and keep private details out of this form."
+		},
+		"showSuggestions": {
+			"type": "boolean",
+			"label": "Suggest answers as visitors type",
+			"default": false,
+			"description": "Offer a list under one short text field. Visitors can pick an answer or write their own, even when their browser doesn’t show suggestions.",
+			"group": "Suggested answers"
+		},
+		"suggestFor": {
+			"type": "string",
+			"label": "Field name",
+			"default": "",
+			"description": "Enter the field name of a short text question above, such as session. Keep the field name the same when you edit the label.",
+			"maxLength": 96,
+			"group": "Suggested answers",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showSuggestions",
+						"equals": true
+					}
+				}
+			]
+		},
+		"suggestions": {
+			"type": "list",
+			"label": "Suggestions",
+			"itemLabel": "Suggestion",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Answer",
+					"default": ""
+				},
+				"before": {
+					"type": "string",
+					"label": "Before the answer",
+					"default": "",
+					"description": "For example, the day of the week."
+				},
+				"after": {
+					"type": "string",
+					"label": "After the answer",
+					"default": "",
+					"description": "For example, the starting time."
+				}
+			},
+			"default": [],
+			"titleField": "title",
+			"min": 0,
+			"max": 80,
+			"description": "Type answers or connect a collection. Each suggestion joins the three parts with a dot. Blank answers and repeats are left out.",
+			"group": "Suggested answers",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showSuggestions",
+						"equals": true
+					}
+				}
+			]
 		},
 		"provider": {
 			"type": "enum",

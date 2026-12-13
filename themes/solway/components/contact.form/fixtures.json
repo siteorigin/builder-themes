@@ -1368,5 +1368,842 @@
 			"tone": "opening",
 			"layout": "questions"
 		}
+	},
+	"suggested-times": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": true,
+			"suggestFor": "session",
+			"suggestions": [
+				{
+					"id": "m",
+					"title": "Foundations",
+					"before": "Monday",
+					"after": "9:00 am"
+				},
+				{
+					"id": "t",
+					"title": "Slow flow",
+					"before": "Tuesday",
+					"after": "6:00 pm"
+				},
+				{
+					"id": "x",
+					"title": "Please suggest a class"
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place"
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "card"
+		}
+	},
+	"no-suggestions": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": true,
+			"suggestFor": "session",
+			"suggestions": [],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place"
+		}
+	},
+	"suggestions-off": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": false,
+			"suggestFor": "session",
+			"suggestions": [
+				{
+					"id": "m",
+					"title": "Foundations",
+					"before": "Monday",
+					"after": "9:00 am"
+				},
+				{
+					"id": "t",
+					"title": "Slow flow",
+					"before": "Tuesday",
+					"after": "6:00 pm"
+				},
+				{
+					"id": "x",
+					"title": "Please suggest a class"
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place"
+		}
+	},
+	"missing-field": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": true,
+			"suggestFor": "class",
+			"suggestions": [
+				{
+					"id": "m",
+					"title": "Foundations",
+					"before": "Monday",
+					"after": "9:00 am"
+				},
+				{
+					"id": "t",
+					"title": "Slow flow",
+					"before": "Tuesday",
+					"after": "6:00 pm"
+				},
+				{
+					"id": "x",
+					"title": "Please suggest a class"
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place"
+		}
+	},
+	"one-suggestion": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": true,
+			"suggestFor": "session",
+			"suggestions": [
+				{
+					"id": "m",
+					"title": "Foundations",
+					"before": "Monday",
+					"after": "9:00 am"
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "questions"
+		}
+	},
+	"blank-and-repeated": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": true,
+			"suggestFor": "session",
+			"suggestions": [
+				{
+					"id": "m",
+					"title": "Foundations",
+					"before": "Monday",
+					"after": "9:00 am"
+				},
+				{
+					"id": "t",
+					"title": "Slow flow",
+					"before": "Tuesday",
+					"after": "6:00 pm"
+				},
+				{
+					"id": "x",
+					"title": "Please suggest a class"
+				},
+				{
+					"id": "repeat",
+					"title": "  Slow  flow ",
+					"before": "Tuesday",
+					"after": "6:00 pm"
+				},
+				{
+					"id": "blank",
+					"title": " ",
+					"after": "9:00 am"
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place"
+		}
+	},
+	"suggestions-maximum": {
+		"props": {
+			"heading": "Ask about a class",
+			"lead": "Tell us when you’d like to come.",
+			"showSuggestions": true,
+			"suggestFor": "session",
+			"suggestions": [
+				{
+					"id": "s1",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 1",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s2",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 2",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s3",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 3",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s4",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 4",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s5",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 5",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s6",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 6",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s7",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 7",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s8",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 8",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s9",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 9",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s10",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 10",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s11",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 11",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s12",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 12",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s13",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 13",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s14",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 14",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s15",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 15",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s16",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 16",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s17",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 17",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s18",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 18",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s19",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 19",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s20",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 20",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s21",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 21",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s22",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 22",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s23",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 23",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s24",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 24",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s25",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 25",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s26",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 26",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s27",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 27",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s28",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 28",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s29",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 29",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s30",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 30",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s31",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 31",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s32",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 32",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s33",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 33",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s34",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 34",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s35",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 35",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s36",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 36",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s37",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 37",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s38",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 38",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s39",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 39",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s40",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 40",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s41",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 41",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s42",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 42",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s43",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 43",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s44",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 44",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s45",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 45",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s46",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 46",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s47",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 47",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s48",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 48",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s49",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 49",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s50",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 50",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s51",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 51",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s52",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 52",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s53",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 53",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s54",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 54",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s55",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 55",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s56",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 56",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s57",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 57",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s58",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 58",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s59",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 59",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s60",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 60",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s61",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 61",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s62",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 62",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s63",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 63",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s64",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 64",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s65",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 65",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s66",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 66",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s67",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 67",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s68",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 68",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s69",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 69",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s70",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 70",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s71",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 71",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s72",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 72",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s73",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 73",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s74",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 74",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s75",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 75",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s76",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 76",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s77",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 77",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s78",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 78",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s79",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 79",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				},
+				{
+					"id": "s80",
+					"title": "A longer class name repeated in an eighty-week programme",
+					"before": "Week 80",
+					"after": "at the main studio on the first floor, 9:00 am to 10:00 am"
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "Email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "Which class?",
+					"required": true,
+					"hint": "Pick a time or suggest another."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "Ask for a place"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"suggestions-rtl": {
+		"props": {
+			"heading": "اختيار موعد",
+			"lead": "",
+			"showSuggestions": true,
+			"suggestFor": "session",
+			"suggestions": [
+				{
+					"id": "class",
+					"title": "اليوغا للمبتدئين",
+					"before": "الثلاثاء",
+					"after": "السابعة صباحاً"
+				}
+			],
+			"fields": [
+				{
+					"id": "email",
+					"type": "email",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "visit",
+					"type": "text",
+					"name": "session",
+					"label": "ما الحصة التي تودّ حضورها؟",
+					"required": true,
+					"hint": "اختر وقتًا أو اقترح وقتًا آخر."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"note": "",
+			"successMessage": "We will reply to arrange a time.",
+			"errorMessage": "Please try again.",
+			"submitLabel": "إرسال"
+		},
+		"variants": {
+			"layout": "centered"
+		},
+		"lang": "ar"
 	}
 }

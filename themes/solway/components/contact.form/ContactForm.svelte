@@ -44,6 +44,9 @@
 		turnstileSiteKey = '',
 		formName = 'contact',
 		fields,
+		showSuggestions = false,
+		suggestFor = '',
+		suggestions = [],
 		submitLabel = '',
 		successMessage = '',
 		errorMessage = '',
@@ -109,6 +112,21 @@
 	// Netlify Forms keeps every answer to a group of checkboxes only under a list's name, which ends in [].
 	const names = $derived((fields ?? []).map((field, i) => fieldName(field, i) + (provider === 'netlify' && field?.type === 'checkboxes' ? '[]' : '')));
 	const ambiguous = $derived(new Set(names.map((name) => name.replace(/\[\]$/, ''))).size < names.length);
+	// One short text question can suggest answers, including times from the same collection as a timetable.
+	// Match the field name, so reordering or relabelling never moves the suggestions to a different question.
+	const suggested = $derived(showSuggestions && has(suggestFor) && !ambiguous
+		? (fields ?? []).findIndex((field) => field.type === 'text' && field.name?.trim() === suggestFor.trim())
+		: -1);
+	const answers = $derived.by(() => {
+		const words = (part) => String(part ?? '').replace(/\s+/gu, ' ').trim();
+		const unique = new Set();
+		if (suggested >= 0) {
+			for (const item of suggestions ?? []) {
+				if (words(item.title)) unique.add([item.before, item.title, item.after].map(words).filter(Boolean).join(' · '));
+			}
+		}
+		return [...unique];
+	});
 	// A required question with no choices could not be answered, and an optional one asks nothing.
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
 	// A form made up only of hidden fields has nothing for the visitor to answer.
@@ -472,6 +490,7 @@
 			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			type={INPUT_TYPES.includes(field.type) ? field.type : 'text'}
+			list={suggested === i && answers.length ? uid + '-suggestions' : undefined}
 			name={names[i]}
 			data-field={i}
 			data-draft-field={field.id ?? i}
@@ -631,6 +650,13 @@
 					</div>
 				{/if}
 			{/each}
+			{#if answers.length}
+				<datalist id={uid + '-suggestions'}>
+					{#each answers as answer (answer)}
+						<option value={answer}></option>
+					{/each}
+				</datalist>
+			{/if}
 			<!-- The spam trap: hidden from people and their screen readers, filled in by bots. Web3Forms' is a checkbox, which
 			     is only sent when ticked. -->
 			<div class="so-form__trap so-visually-hidden" aria-hidden="true">
