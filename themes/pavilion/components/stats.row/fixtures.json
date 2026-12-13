@@ -1,4 +1,15 @@
 {
+	"at-the-hall": {
+		"props": {
+			"eyebrow": "Open Hands",
+			"heading": "Volunteer shifts",
+			"lead": "Choose a kitchen, workshop or garden session.",
+			"note": "Allow an extra ten minutes to meet the host on your first visit."
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -549,6 +560,110 @@
 					"paddingInline": "3.5rem",
 					"minHeight": "16rem",
 					"rowGap": "2rem"
+				}
+			}
+		}
+	},
+	"rtl-sessions": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "three-columns"
+		},
+		"props": {
+			"eyebrow": "في الحي",
+			"heading": "مدة كل نشاط",
+			"lead": "",
+			"note": "يمكنك البقاء في الحديقة لجزء من الوقت فقط.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "١٢٠",
+					"unit": "دقيقة",
+					"label": "الغداء",
+					"context": "يوم الأربعاء عند الظهر"
+				},
+				{
+					"id": "item-2",
+					"value": "١٥٠",
+					"unit": "دقيقة",
+					"label": "ورشة التصليح",
+					"context": "يوم الخميس في السادسة مساءً"
+				},
+				{
+					"id": "item-3",
+					"value": "٣",
+					"unit": "ساعات",
+					"label": "الحديقة",
+					"context": "السبت في العاشرة صباحاً"
+				}
+			]
+		}
+	},
+	"unbroken": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "MillbrookNeighbourhoodWorkshopSessionCode",
+					"unit": "Thursday evening",
+					"label": "Workshop code",
+					"context": "Ask at the side door."
+				},
+				{
+					"id": "item-2",
+					"value": "12",
+					"unit": "",
+					"label": "Hall number",
+					"context": "Cedar Lane"
+				}
+			]
+		}
+	},
+	"three-session-lengths": {
+		"props": {
+			"heading": "How much time to allow",
+			"items": [
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "hours",
+					"label": "Shared table",
+					"context": "Wednesdays from noon"
+				},
+				{
+					"id": "item-3",
+					"value": "2½",
+					"unit": "hours",
+					"label": "Repair workshop",
+					"context": "Thursdays from 6 pm"
+				},
+				{
+					"id": "item-4",
+					"value": "3",
+					"unit": "hours",
+					"label": "Garden morning",
+					"context": "Saturdays from 10 am"
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns",
+			"tone": "inverse"
+		}
+	},
+	"wide-rail": {
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
 				}
 			}
 		}

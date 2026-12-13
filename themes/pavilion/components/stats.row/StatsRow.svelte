@@ -3,19 +3,19 @@
 	 * Stats, in Pavilion's language, and quiet: the figures as one ruled panel divided by hairlines (a row on a wide
 	 * screen, a stack on a phone), each a small label, a value in the statistic style with an optional unit, and an
 	 * optional line of context, then a plain note on where the figures come from. Optional by design: a site places it
-	 * only with figures its owner can stand behind, and its defaults are placeholders that claim nothing.
+	 * only with figures its owner can stand behind, and its examples give session lengths, without making impact claims.
 	 * Three layouts: up to four across (wrapping), three across (wrapping), and the heading as a rail beside the figures
 	 * in two columns.
 	 */
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A few figures worth knowing',
+		eyebrow = 'Open Hands',
+		heading = 'How long is a session?',
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'A short note, such as where these figures come from or what they leave out.',
+		note = 'These are the full sessions at Millbrook Community Hall. At the garden you can drop in for part of the morning.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -58,7 +58,7 @@
 	<div class={['stats__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['stats__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['stats__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -75,9 +75,9 @@
 									<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 									<dd>
 										<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-										{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
+										{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
 									</dd>
-									{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+									{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
 								</div>
 							{/if}
 						{/each}
@@ -95,6 +95,7 @@
 		--stats-rule: var(--so-color-border);
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		overflow-wrap: anywhere;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		/* With a minimum height taller than the content, the content sits in the middle. */
@@ -117,7 +118,7 @@
 		--stats-split: 4;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-xl) var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -141,18 +142,18 @@
 		color: var(--so-color-accent);
 	}
 	.stats__heading {
-		max-width: 760px;
+		max-width: var(--so-container-reading);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
+		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.stats__lead {
 		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
+		max-width: 33em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -205,7 +206,7 @@
 		letter-spacing: var(--so-text-small-tracking);
 		font-weight: var(--so-text-eyebrow-weight);
 		color: var(--so-color-muted);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.stats__value {
 		font-family: var(--so-text-stat-family);
@@ -217,7 +218,9 @@
 		overflow-wrap: anywhere;
 	}
 	.stats__unit {
-		margin-inline-start: 0.2em;
+		display: inline-block;
+		max-width: calc(100% - var(--so-space-2xs));
+		margin-inline-start: var(--so-space-2xs);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-eyebrow-weight);
 		color: var(--so-color-muted);
@@ -226,7 +229,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.stats__note {
 		max-width: 62ch;

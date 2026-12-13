@@ -30,18 +30,6 @@
 			"tone": "inverse"
 		}
 	},
-	"first-thursday": {
-		"props": {
-			"icon": "clock",
-			"eyebrow": "Repair workshop",
-			"heading": "First Thursday of the month",
-			"text": "Bring one item to the hall between 18:00 and 20:30."
-		},
-		"variants": {
-			"layout": "stacked",
-			"tone": "tinted"
-		}
-	},
 	"short-note": {
 		"props": {
 			"icon": "",
@@ -141,6 +129,18 @@
 	"empty": {
 		"props": {
 			"text": ""
+		}
+	},
+	"thursday-evening": {
+		"props": {
+			"icon": "clock",
+			"eyebrow": "Repair workshop",
+			"heading": "Every Thursday evening",
+			"text": "Bring one item to the hall between 18:00 and 20:30."
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "tinted"
 		}
 	}
 }

@@ -7,11 +7,12 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '6',
-		unit = 'weeks',
-		label = 'Length of the course',
-		footnote = 'A sample figure: replace it with your own, and say where it comes from.',
+		value = '2',
+		unit = 'hours',
+		label = 'Time at the shared table',
+		footnote = 'Lunch runs from noon to 2 pm on Wednesdays.',
 		variant_tone = 'default',
+		so_editing = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -21,9 +22,9 @@
 	} = $props();
 </script>
 
+{#if has(value) || so_editing}
 <div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<!-- A figure with a label is a term and its description; without one, the figure stands alone. The value and unit
-	     are written out in each (not a snippet), so the assistant finds their text from a selected part. -->
+	<!-- A labelled figure reads as a term and its description. A bare number stands on its own. -->
 	{#if has(label)}
 		<dl class={['stat__figure', so_o?.figure]}>
 			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
@@ -33,19 +34,22 @@
 			</dd>
 		</dl>
 	{:else}
-		<p class={['stat__figure', 'stat__reading', so_o?.figure]}>
+		<p class={['stat__bare', 'stat__reading', so_o?.figure]}>
 			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
 			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 		</p>
 	{/if}
 	{#if has(footnote)}<p data-so-text={so_text?.('footnote')} class={['stat__footnote', so_o?.footnote]}>{footnote}</p>{/if}
 </div>
+{/if}
 
 <style>
 	.stat {
 		display: flex;
 		flex-direction: column;
 		flex-grow: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
 		gap: var(--so-space-sm);
 		width: 100%;
 		padding: var(--so-space-lg);
@@ -70,9 +74,9 @@
 	}
 	.stat__label {
 		color: var(--so-color-muted);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		max-width: 28em;
 	}
@@ -80,7 +84,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: var(--so-space-xs);
+		gap: var(--so-space-2xs) var(--so-space-xs);
 		font-variant-numeric: tabular-nums;
 	}
 	.stat__value {
@@ -92,8 +96,8 @@
 	}
 	.stat__unit {
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 	}
 	/* The note sits under its own rule, so a figure and its source read as two things. */
@@ -105,8 +109,8 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	.stat__label:where(.stat--tone-inverse *),
-	.stat__footnote:where(.stat--tone-inverse *) {
+	:where(.stat--tone-inverse) .stat__label,
+	:where(.stat--tone-inverse) .stat__footnote {
 		color: var(--so-color-on-inverse);
 		opacity: 0.82;
 	}
