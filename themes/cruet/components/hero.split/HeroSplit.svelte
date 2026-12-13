@@ -1079,6 +1079,7 @@
 		}
 		/* On one line, so each is underlined rather than followed by an arrow. */
 		:where(.hero--layout-banquet.hero--picture .hero__links) :global(.hero__link) {
+			--so-btn-arrow-room: 0px;
 			text-decoration: underline dotted 1px;
 			text-underline-offset: 0.3em;
 		}

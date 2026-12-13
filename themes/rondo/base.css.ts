@@ -365,12 +365,16 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (hover: hover) { :is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
-   leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
-.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
+   leaving it at the far edge. The arrow is an inline block that counts no width of its own (contain: inline-size),
+   its glyph indented past its gap into room kept at the end for it (the gap and up to 1em of glyph). As a box of its
+   own it takes no underline from the label, and counting no width it always fits on the last word's line, however
+   the label wraps or balances. A component that takes the arrow away gives the room back with --so-btn-arrow-room:
+   0px. Its nudge widens its gap, which moves nothing else. */
+.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; padding-inline-end: var(--so-btn-arrow-room, 1.4em); text-align: start; align-content: center; }
 @media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
-.so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-btn--text::after { content: '→'; content: '→' / ''; display: inline-block; contain: inline-size; text-indent: 0.4em; white-space: nowrap; transition: text-indent 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* The nudge is movement, so it stays still for a visitor who asks for reduced motion; the colour change still shows. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:where(:not(:disabled, [aria-disabled='true'])):hover::after { inset-inline-start: 3px; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:where(:not(:disabled, [aria-disabled='true'])):hover::after { text-indent: calc(0.4em + 3px); } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 [dir='rtl'] .so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *))::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }

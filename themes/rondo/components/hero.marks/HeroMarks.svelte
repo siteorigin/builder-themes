@@ -254,6 +254,7 @@
 		line-height: var(--so-text-body-line-height);
 	}
 	:where(.marks__strip) :global(.marks__action) {
+		--so-btn-arrow-room: 0px;
 		display: inline-flex;
 		padding: 0;
 		border: 0;

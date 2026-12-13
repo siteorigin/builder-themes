@@ -334,10 +334,14 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (hover: hover) { :is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled="true"])):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
-   leaving it at the far edge. The arrow stays put: a hover answers with the underline, not movement. */
-.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
+   leaving it at the far edge. The arrow stays put: a hover answers with the underline, not movement. The arrow is an
+   inline block that counts no width of its own (contain: inline-size), its glyph indented past its gap into room
+   kept at the end for it (the gap and up to 1em of glyph). As a box of its own it takes no underline from the label,
+   and counting no width it always fits on the last word's line, however the label wraps or balances. A component
+   that takes the arrow away gives the room back with --so-btn-arrow-room: 0px. */
+.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; padding-inline-end: var(--so-btn-arrow-room, 1.4em); text-align: start; align-content: center; }
 @media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
-.so-btn--text::after { content: '→'; content: '→' / ''; margin-inline-start: 0.4em; }
+.so-btn--text::after { content: '→'; content: '→' / ''; display: inline-block; contain: inline-size; text-indent: 0.4em; white-space: nowrap; }
 @media (hover: hover) { :is(a, button).so-btn--text:where(:not(:disabled, [aria-disabled="true"])):hover { text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; } }
 /* Right to left, the arrow points the way the text runs. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
