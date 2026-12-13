@@ -1,4 +1,85 @@
 {
+	"hall-sessions": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Lunch",
+					"icon": "utensils",
+					"heading": "Wednesday at the table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Lunch is served from noon until two. Come at ten if you’d like to help cook. Find us at the kitchen hatch in Millbrook Community Hall."
+								}
+							]
+						}
+					],
+					"actionLabel": "Ask about the menu",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours sharing soup and bread at the hall"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Thursday at the repair bench",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a chair with a loose leg or a torn jumper. The workshop opens at six in the evening and finishes at half past eight."
+								}
+							]
+						}
+					],
+					"actionLabel": "Ask what we can mend",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands at a repair bench with a toaster and a bicycle wheel"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Garden",
+					"icon": "sprout",
+					"heading": "Saturday in the garden",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We meet at the raised beds at ten and finish by one. Wear shoes you can get muddy. Tools and gloves are in the shed."
+								}
+							]
+						}
+					],
+					"actionLabel": "Join a garden day",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/planting"
+					},
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers planting seedlings in raised beds"
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -584,5 +665,787 @@
 				}
 			}
 		}
+	},
+	"start-at-three": {
+		"variants": {
+			"layout": "media-start",
+			"tone": "muted"
+		},
+		"props": {
+			"startTab": 3,
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Lunch",
+					"icon": "utensils",
+					"heading": "Wednesday at the table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Lunch is served from noon until two. Come at ten if you’d like to help cook. Find us at the kitchen hatch in Millbrook Community Hall."
+								}
+							]
+						}
+					],
+					"actionLabel": "Ask about the menu",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours sharing soup and bread at the hall"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Thursday at the repair bench",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a chair with a loose leg or a torn jumper. The workshop opens at six in the evening and finishes at half past eight."
+								}
+							]
+						}
+					],
+					"actionLabel": "Ask what we can mend",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands at a repair bench with a toaster and a bicycle wheel"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Garden",
+					"icon": "sprout",
+					"heading": "Saturday in the garden",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We meet at the raised beds at ten and finish by one. Wear shoes you can get muddy. Tools and gloves are in the shed."
+								}
+							]
+						}
+					],
+					"actionLabel": "Join a garden day",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/planting"
+					},
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers planting seedlings in raised beds"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Seeds",
+					"icon": "leaf",
+					"heading": "Bring seeds to swap",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write the name and sowing season on each packet. You can still take seeds home if you have none to share."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the seed list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/seeds"
+					},
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": "Envelopes of seeds on a wooden tray"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Room hire",
+					"icon": "calendar-days",
+					"heading": "Space for a local group",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tell us how many people to expect, when you want to meet and whether you’ll use the kitchen."
+								}
+							]
+						}
+					],
+					"actionLabel": "Ask about hiring a room",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/hall"
+					},
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A hall with folding tables and chairs"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Volunteer",
+					"icon": "users",
+					"heading": "Lend a hand for an hour",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Help put out chairs, make tea or take a turn at the garden gate. Mara can help you find a session that suits your week."
+								}
+							]
+						}
+					],
+					"actionLabel": "Meet the team",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/hands"
+					},
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers passing a crate of vegetables"
+					}
+				}
+			]
+		}
+	},
+	"shortened": {
+		"props": {
+			"startTab": 6,
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Lunch",
+					"icon": "utensils",
+					"heading": "Wednesday at the table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Lunch is served from noon until two. Come at ten if you’d like to help cook. Find us at the kitchen hatch in Millbrook Community Hall."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Thursday at the repair bench",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a chair with a loose leg or a torn jumper. The workshop opens at six in the evening and finishes at half past eight."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"tabListLabel": "Hall activities",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "",
+					"icon": "utensils",
+					"heading": "Wednesday at the table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Lunch is served from noon until two. Come at ten if you’d like to help cook. Find us at the kitchen hatch in Millbrook Community Hall."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Thursday at the repair bench",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a chair with a loose leg or a torn jumper. The workshop opens at six in the evening and finishes at half past eight."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Garden",
+					"icon": "sprout",
+					"heading": "Saturday in the garden",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We meet at the raised beds at ten and finish by one. Wear shoes you can get muddy. Tools and gloves are in the shed."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"unbroken": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "NeighbourhoodWednesdayLunchTableAndGardenHarvest",
+					"icon": "utensils",
+					"heading": "MillbrookCommunityHallAndNeighbourhoodSupportNetwork",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Lunch is served from noon until two. Come at ten if you’d like to help cook. Find us at the kitchen hatch in Millbrook Community Hall."
+								}
+							]
+						}
+					],
+					"actionLabel": "Ask about the menu",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours sharing soup and bread at the hall"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Thursday at the repair bench",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a chair with a loose leg or a torn jumper. The workshop opens at six in the evening and finishes at half past eight."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Garden",
+					"icon": "sprout",
+					"heading": "Saturday in the garden",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We meet at the raised beds at ten and finish by one. Wear shoes you can get muddy. Tools and gloves are in the shed."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"blank-first": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Lunch",
+					"icon": "utensils",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "Ask about the menu",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Thursday at the repair bench",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a chair with a loose leg or a torn jumper. The workshop opens at six in the evening and finishes at half past eight."
+								}
+							]
+						}
+					],
+					"actionLabel": "Ask what we can mend",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands at a repair bench with a toaster and a bicycle wheel"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Garden",
+					"icon": "sprout",
+					"heading": "Saturday in the garden",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We meet at the raised beds at ten and finish by one. Wear shoes you can get muddy. Tools and gloves are in the shed."
+								}
+							]
+						}
+					],
+					"actionLabel": "Join a garden day",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers planting seedlings in raised beds"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Lunch",
+					"icon": "utensils",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "Ask about the menu",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"picture-only": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Lunch",
+					"icon": "utensils",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "Ask about the menu",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours sharing soup and bread at the hall"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Thursday at the repair bench",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a chair with a loose leg or a torn jumper. The workshop opens at six in the evening and finishes at half past eight."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl-activities": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-start"
+		},
+		"props": {
+			"eyebrow": "أهلًا وسهلًا",
+			"heading": "أسبوع في القاعة",
+			"lead": "اختر نشاطاً لتعرف أكثر عن المواعيد.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "الغداء",
+					"icon": "utensils",
+					"heading": "غداء الأربعاء",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نجتمع لتناول الغداء عند الظهر كل أربعاء."
+								}
+							]
+						}
+					],
+					"actionLabel": "اسأل عن الوجبة",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "وجبة مشتركة في قاعة الحي"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "ورشة الإصلاح",
+					"icon": "wrench",
+					"heading": "مساء الخميس",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "أحضر قطعة ملابس أو كرسيّاً لتتعلم إصلاحه."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "الحديقة",
+					"icon": "sprout",
+					"heading": "صباح السبت",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نلتقي بجوار الحديقة الساعة العاشرة صباحًا."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"paired": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Lunch",
+					"icon": "utensils",
+					"heading": "Wednesday at the table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Lunch is served from noon until two. Come at ten if you’d like to help cook. Find us at the kitchen hatch in Millbrook Community Hall."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Thursday at the repair bench",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a chair with a loose leg or a torn jumper. The workshop opens at six in the evening and finishes at half past eight."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Garden",
+					"icon": "sprout",
+					"heading": "Saturday in the garden",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We meet at the raised beds at ten and finish by one. Wear shoes you can get muddy. Tools and gloves are in the shed."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"after": [
+			{
+				"component": "tabs.showcase",
+				"props": {
+					"heading": "Further sessions",
+					"tabs": [
+						{
+							"id": "item-4",
+							"label": "Seeds",
+							"icon": "leaf",
+							"heading": "Bring seeds to swap",
+							"copy": [
+								{
+									"type": "p",
+									"spans": [
+										{
+											"text": "Write the name and sowing season on each packet. You can still take seeds home if you have none to share."
+										}
+									]
+								}
+							],
+							"actionLabel": "See the seed list",
+							"actionLink": {
+								"type": "url",
+								"target": "https://example.org/seeds"
+							},
+							"image": {
+								"assetId": "@media:charity-seeds",
+								"alt": "Envelopes of seeds on a wooden tray"
+							}
+						},
+						{
+							"id": "item-5",
+							"label": "Room hire",
+							"icon": "calendar-days",
+							"heading": "Space for a local group",
+							"copy": [
+								{
+									"type": "p",
+									"spans": [
+										{
+											"text": "Tell us how many people to expect, when you want to meet and whether you’ll use the kitchen."
+										}
+									]
+								}
+							],
+							"actionLabel": "Ask about hiring a room",
+							"actionLink": {
+								"type": "url",
+								"target": "https://example.org/hall"
+							},
+							"image": {
+								"assetId": "@media:charity-hall",
+								"alt": "A hall with folding tables and chairs"
+							}
+						},
+						{
+							"id": "item-6",
+							"label": "Volunteer",
+							"icon": "users",
+							"heading": "Lend a hand for an hour",
+							"copy": [
+								{
+									"type": "p",
+									"spans": [
+										{
+											"text": "Help put out chairs, make tea or take a turn at the garden gate. Mara can help you find a session that suits your week."
+										}
+									]
+								}
+							],
+							"actionLabel": "Meet the team",
+							"actionLink": {
+								"type": "url",
+								"target": "https://example.org/hands"
+							},
+							"image": {
+								"assetId": "@media:charity-hands",
+								"alt": "Two volunteers passing a crate of vegetables"
+							}
+						}
+					],
+					"startTab": 2
+				}
+			}
+		]
 	}
 }
