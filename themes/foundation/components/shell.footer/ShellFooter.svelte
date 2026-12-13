@@ -314,6 +314,8 @@
 	.footer__list {
 		display: flex;
 		flex-direction: column;
+		/* A centered group no longer stretches its list. Keep even one long address inside the column. */
+		max-width: 100%;
 		overflow-wrap: anywhere;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);

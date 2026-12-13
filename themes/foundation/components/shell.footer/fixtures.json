@@ -4353,5 +4353,23 @@
       "legal": [ { "id": "l1", "label": "Privacy", "link": { "type": "none", "target": "" } } ],
       "social": []
     }
+  },
+  "centered-email": {
+    "props": {
+      "contact": [
+        {
+          "id": "address",
+          "label": "questions-about-the-weekend-preview@example.com",
+          "link": { "type": "email", "target": "questions-about-the-weekend-preview@example.com" }
+        }
+      ],
+      "siteName": "An open notebook",
+      "contactHeading": "",
+      "linksHeading": "",
+      "tagline": "",
+      "copyright": ""
+    },
+    "variants": { "tone": "light" },
+    "overrides": { "linkGroup": { "base": { "align": "center" } }, "root": { "base": { "textAlign": "center" } } }
   }
 }
