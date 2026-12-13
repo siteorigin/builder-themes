@@ -3,7 +3,7 @@
  * person, article and place is fictional and written for this kit; none claims a credential, a readership or an award.
  */
 import type { KitCollection } from '@catalogue/content';
-import { sampleRef } from '@catalogue/content-dsl';
+import { sampleImage, sampleRef } from '@catalogue/content-dsl';
 import { entry } from './entry';
 
 const md = (...blocks: string[]) => blocks.join('\n\n');
@@ -34,7 +34,9 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
       taxonomies: {
         categories: { label: 'Topics', terms: { objects: { label: 'Objects' }, streets: { label: 'Streets' }, rooms: { label: 'Rooms' } } },
         tags: { label: 'Contributors', terms: { 'nell-okafor': { label: 'Nell Okafor' }, 'tomas-reyes': { label: 'Tomas Reyes' }, 'dara-quill': { label: 'Dara Quill' } } }
-      }
+      },
+      // The magazine looks twice: a story can end on its opening picture again, as the story leaves it.
+      fields: { later: { type: 'image', label: 'The same picture, later' } }
     },
     entryLayout: 'contributed-article',
     inMenu: true,
@@ -96,6 +98,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Dara Quill' }],
         excerpt: 'Why a paper map on the wall changes how a household plans a weekend, and what to draw on it first.',
         featuredImage: sampleRef('map-desk'),
+        values: { later: sampleImage('marked-map', 'The same map pinned to a wall, with a ring round one building, a dotted line along the river and a question mark by a field, all in red pencil') },
         body: md(
           'A phone shows you where you are. A paper map shows you where everything else is, and that is a different kind of help.',
           'Pin a map of the neighbourhood to a wall near the door and give it a pencil on a string. Within a week it will have a life: a circle round the bakery that opens early, a dotted line along the quiet way home, a question mark by the field nobody has walked.',
@@ -155,6 +158,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Nell Okafor' }],
         excerpt: 'Not when the lamps come on. A slow walk to find out.',
         featuredImage: sampleRef('evening-street'),
+        values: { later: sampleImage('night-street', 'The same street after dark: the windows are lit, a shutter is halfway down and somebody is wheeling the bicycle home') },
         body: md(
           'The lamps on our road come on at a set time, and nobody pays them any attention.',
           'Evening starts with a sound: the first shutter, halfway down, and then a pause while somebody inside remembers the sign. After that it moves along the road like a rumour.',
@@ -174,6 +178,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Dara Quill' }],
         excerpt: 'The oldest writing tool in the house, and why it stays.',
         featuredImage: sampleRef('pencil'),
+        values: { later: sampleImage('pencil-stub', 'The same notebook with its lines crossed out and rubbed away, and the pencil worn down to a stub') },
         body: md(
           'Look under the sofa cushions of almost any house and you will find a pencil. It is the most frequently lost and most reliably replaced object in domestic life.',
           'What it offers is permission to be wrong. A pen commits; a pencil says you may change your mind.'

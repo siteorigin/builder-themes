@@ -184,6 +184,8 @@ function colophonRow(b: ContentBuilder, id: string, label: string, field: string
 }
 
 export interface ReadingOptions {
+  /** An entry's picture field shown after the text, from edge to edge: what the opening picture has become since. */
+  lastPicture?: string;
   /** The label over the entry's tags ("More by", "With"); left out, the tags are not shown. */
   tags?: string;
   /** Whether the entry's topics close the text ("Filed under"). */
@@ -207,10 +209,24 @@ export const NOTE_COLUMN = 'section';
  * the credited author has a biography of their own.
  */
 export function reading(b: ContentBuilder, o: ReadingOptions = {}): string {
+  // The last picture runs from edge to edge of the window; what a scrollbar takes of that width is clipped.
+  const clip: Record<string, string> = o.lastPicture ? { customCss: 'overflow-x: clip' } : {};
   // Both collapse when the entry has no text and nothing for the colophon, so an empty entry leaves no padded band.
-  return b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+  return b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter'), ...clip } } }, [
     b.el('column', o.endMark === false ? NOTE_COLUMN : 'div', { name: 'Reading column', collapseEmpty: true, styles: { base: measure({ gap: tok('space.xl') }) } }, [
       b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
+      ...(o.lastPicture
+        ? [
+            b.image('last-picture', { $entry: o.lastPicture }, {
+              name: 'Last picture',
+              when: { $entry: o.lastPicture },
+              styles: {
+                base: { width: '100vw', aspectRatio: '5 / 3', marginInline: 'calc(50% - 50vw)', marginBlock: tok('space.lg'), customCss: 'max-width: none; max-height: 56rem; object-fit: cover; object-position: 50% 75%' },
+                phone: { aspectRatio: '3 / 2', marginBlock: tok('space.sm'), customCss: 'max-width: none; max-height: none; object-fit: cover; object-position: 50% 75%' }
+              }
+            })
+          ]
+        : []),
       b.el('colophon', 'footer', { name: 'Colophon', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.md'), borderBlockStart: tok('border.default') } } }, [
         b.el('colophon-row', 'div', { name: 'People and topics', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.md') } } }, [
           ...(o.tags ? [colophonRow(b, 'tags', o.tags, 'tags.links')] : []),
