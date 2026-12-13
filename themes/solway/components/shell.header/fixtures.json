@@ -923,5 +923,93 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"siteName": "",
+			"ctaLabel": "Ask for an appointment",
+			"phoneLabel": "0117 496 0123",
+			"notice": "",
+			"noticeLabel": "Holiday hours",
+			"links": [
+				{
+					"id": "cleared",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			]
+		}
+	},
+	"opening-with-submenu": {
+		"props": {
+			"siteName": "Move Well Practice",
+			"surface": "opening",
+			"arrangement": "end",
+			"links": [
+				{
+					"id": "first",
+					"label": "Appointments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/appointments"
+					}
+				},
+				{
+					"id": "second",
+					"label": "Our team",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team"
+					}
+				},
+				{
+					"id": "third",
+					"label": "Physiotherapy and rehabilitation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/physiotherapy"
+					},
+					"sub": true
+				},
+				{
+					"id": "fourth",
+					"label": "Meet our visiting practitioners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visiting"
+					},
+					"sub": true
+				}
+			]
+		}
+	},
+	"name-and-number": {
+		"props": {
+			"siteName": "Willow Counselling",
+			"phoneLabel": "0117 496 0123",
+			"phoneLink": {
+				"type": "tel",
+				"target": "01174960123"
+			},
+			"ctaLabel": "Ask for an appointment at our Redland practice",
+			"ctaShortLabel": "Ask",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"links": [
+				{
+					"id": "nav",
+					"label": "Our practice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			]
+		}
 	}
 }

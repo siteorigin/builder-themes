@@ -13,7 +13,7 @@
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
-	 * Its tones: Soft (the default, a tinted ground), Light (the page's own ground, with a hairline above) and Dark (the
+	 * Its tones: Soft (a tinted ground), Light (the page's own ground, with a hairline above) and Dark (the default, the
 	 * site's dark ground, whose link and button colours come from the base stylesheet's tone classes).
 	 */
 	import { page } from '$app/state';
@@ -44,6 +44,7 @@
 		variant_tone = 'inverse',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -67,7 +68,7 @@
 			{ key: '3', heading: links3Heading, name: 'Links, column 3' },
 			{ key: '4', heading: links4Heading, name: 'Links, column 4' }
 		];
-		const items = Array.isArray(links) ? links : [];
+		const items = (Array.isArray(links) ? links : []).filter((item) => has(item?.label));
 		if (oneRow) return items.length ? [{ ...all[0], items }] : [];
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
@@ -78,7 +79,8 @@
 	const contactShown = $derived((Array.isArray(contact) ? contact : []).filter((item) => has(item?.label)));
 	// How many groups sit beside the identity, so the grid gives each its share of the row.
 	const groupCount = $derived(columns.length + (contactShown.length && !oneRow ? 1 : 0) + (hoursShown.length && !oneRow ? 1 : 0));
-	const hasIdentity = $derived(has(siteName) || logoShown || has(tagline) || (Array.isArray(social) && social.some((item) => has(item?.link))));
+	const socialShown = $derived((Array.isArray(social) ? social : []).filter((item) => has(item?.link) && has(item?.label) && has(item?.icon)));
+	const hasIdentity = $derived(has(siteName) || logoShown || has(tagline) || socialShown.length > 0);
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
 	// A name with a word too long for its column at full size is set smaller.
@@ -87,28 +89,31 @@
 	const emailish = (value, link) => String(link?.href ?? '').startsWith('mailto:') || /^[^\s@]+@[^\s@]+$/.test(String(value ?? '').trim());
 </script>
 
-<!-- An email address may break after its @ and nowhere else; the text stays the same to copy or hear. -->
-{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}<span class={[part.length < 28 && 'footer__whole']}>{part}</span>{/each}{:else}{value}{/if}{/snippet}
+<!-- Prefer a break after @, keeping the address in reading order on a right-to-left page. -->
+{#snippet address(value, link)}
+	{#if emailish(value, link)}
+		<bdi dir="ltr">{#each String(value).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}<span class="footer__whole">{part}</span>{/each}</bdi>
+	{:else}{value}{/if}
+{/snippet}
 
+{#if hasIdentity || groupCount || slot_newsletter || has(copyright) || policies.length || so_editing}
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, !groupCount && 'footer--plain', so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		{#if hasIdentity || groupCount}
-			<div class={['footer__columns', so_o?.columns]} style:--footer-groups={groupCount}>
+			<div class={['footer__columns', groupCount > 4 && 'footer__columns--many', so_o?.columns]} style:--footer-groups={groupCount || 1}>
 				{#if hasIdentity}
 					<div class="footer__identity">
 						{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 						{#if named}<p data-so-text={so_text?.('siteName')} class={['footer__name', nameLong && 'footer__name--long', logoShown && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>{/if}
 						{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
-						{#if has(social)}
+						{#if socialShown.length}
 							<ul class={['footer__social', so_o?.social]}>
-								{#each social as item (item.id)}
-									{#if has(item.link)}
-										<li>
-											<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-												<SoIcon name={item.icon} />
-											</SoLink>
-										</li>
-									{/if}
+								{#each socialShown as item (item.id)}
+									<li>
+										<SoLink link={item.link} card="span" class="footer__social-link" aria-label={item.label}>
+											<SoIcon name={item.icon} />
+										</SoLink>
+									</li>
 								{/each}
 							</ul>
 						{/if}
@@ -169,6 +174,7 @@
 		{/if}
 	</div>
 </footer>
+{/if}
 
 <style>
 	/* The tones. Soft is a tinted ground, Light the page's own with a hairline over it, Dark the site's dark ground. */
@@ -228,7 +234,7 @@
 	:where(.footer__identity) :global(.footer__logo) {
 		display: block;
 		inline-size: auto;
-		max-inline-size: 10rem;
+		max-inline-size: min(10rem, 100%);
 		block-size: 2.5rem;
 		margin-block-end: var(--so-space-sm);
 		object-fit: contain;
@@ -240,19 +246,20 @@
 		flex-wrap: wrap;
 		gap: var(--so-space-xs);
 		margin-block-start: var(--so-space-sm);
-		margin-inline-start: -0.65rem;
+		margin-inline-start: calc(-1 * var(--so-space-sm));
 	}
 	:where(.footer__social) :global(.footer__social-link) {
 		display: inline-grid;
 		place-items: center;
 		inline-size: 44px;
 		block-size: 44px;
-		color: inherit;
-		opacity: 0.8;
+		color: color-mix(in srgb, currentColor 80%, transparent);
+		border-radius: var(--so-radius-sm);
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	@media (hover: hover) {
 		:where(.footer__social) :global(.footer__social-link):where(:hover) {
-			opacity: 1;
+			color: inherit;
 		}
 	}
 
@@ -289,9 +296,12 @@
 		white-space: pre-line;
 		overflow-wrap: anywhere;
 	}
-	/* Not at a hyphen either, unless the part is too long for any column. */
+	/* A long domain can still wrap in a narrow column, including when a visitor enlarges the text. */
 	.footer__whole {
-		white-space: nowrap;
+		display: inline-block;
+		max-inline-size: 100%;
+		vertical-align: top;
+		overflow-wrap: anywhere;
 	}
 	:where(.footer__contact) :global(a.footer__detail) {
 		min-height: 44px;
@@ -354,6 +364,7 @@
 		border-block-start: 0;
 	}
 	.footer__copyright {
+		max-width: 29em;
 		padding-block: var(--so-space-xs);
 		color: color-mix(in srgb, currentColor 78%, transparent);
 	}
@@ -365,6 +376,7 @@
 	:where(.footer__legal) :global(.footer__policy) {
 		display: flex;
 		align-items: center;
+		min-width: 44px;
 		min-height: 44px;
 		color: inherit;
 		text-decoration: none;
@@ -378,9 +390,6 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.footer__identity {
-			grid-column: 1 / -1;
-		}
-		.footer__identity:where(:last-child) {
 			grid-column: 1 / -1;
 		}
 	}
@@ -400,8 +409,8 @@
 			column-gap: var(--so-space-xl);
 		}
 		/* One row: the identity and the one list of links, side by side. */
-		:where(.footer--layout-minimal) .footer__columns {
-			grid-template-columns: minmax(0, 1fr) auto;
+		:where(.footer--layout-minimal) .footer__columns:where(:has(.footer__identity + .footer__group)) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, auto);
 			align-items: center;
 		}
 		:where(.footer--layout-minimal) .footer__list {
@@ -411,7 +420,7 @@
 		}
 	}
 	@media (min-width: 1280px) {
-		:where(.footer:not(.footer--layout-minimal)) .footer__columns {
+		:where(.footer:not(.footer--layout-minimal, .footer--plain)) .footer__columns:where(:has(.footer__identity):not(.footer__columns--many)) {
 			grid-template-columns: calc((100% - var(--footer-groups, 1) * var(--so-space-xl)) * var(--footer-brand-share) / (var(--footer-brand-share) + var(--footer-groups, 1))) repeat(var(--footer-groups, 1), minmax(0, 1fr));
 		}
 	}
@@ -422,7 +431,7 @@
 		}
 	}
 	@media (min-width: 1280px) {
-		.footer__identity {
+		.footer__identity:where(:not(.footer__columns--many > *)) {
 			grid-column: auto;
 		}
 	}

@@ -88,9 +88,17 @@
 	// none before it stays at the top level.
 	const groups = $derived.by(() => {
 		const out = [];
+		// A cleared parent must not pass its children to the preceding group. Show them as links in their own right.
+		let parent;
 		for (const item of Array.isArray(links) ? links : []) {
-			if (item?.sub === true && out.length) out[out.length - 1].children.push(item);
-			else out.push({ item, children: [] });
+			if (!item?.sub) parent = undefined;
+			if (!has(item?.label)) continue;
+			if (parent) parent.children.push(item);
+			else {
+				const group = { item, children: [] };
+				out.push(group);
+				if (!item.sub) parent = group;
+			}
 		}
 		return out;
 	});
@@ -137,7 +145,7 @@
 	// On a phone the bar can carry a shorter label of the same action ("Request"); its full label stays the link's name.
 	const shortWords = $derived(ctaShown && has(ctaShortLabel) ? ctaShortLabel.trim() : '');
 	// A label longer than 18 characters takes two short lines on a tablet and wider.
-	const ctaLong = $derived(ctaShown && (shortWords || ctaLabel.trim()).length > 18);
+	const ctaLong = $derived(ctaShown && ctaLabel.trim().length > 18);
 	// The words the phone bar shows: the short label (else the label), or where that is longer than the bar holds
 	// beside the brand and the menu button (18 characters, or 8 beside the call or search icon too), its first word, so
 	// the action never leaves the bar and the bar never takes a second row.
@@ -552,7 +560,11 @@
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
 			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
-			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', nameLong && 'so-header__name--long', so_o?.brand]}>{name}</span>{/if}
+			{#if nameShown}
+				<span data-so-text={so_text?.('siteName')} class={['so-header__name', nameLong && 'so-header__name--long', so_o?.brand]}>{name}</span>
+			{:else if !logo?.src}
+				<SoIcon name="house" class="so-header__icon" />
+			{/if}
 		</a>
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
@@ -756,10 +768,9 @@
 		gap: var(--so-space-sm);
 		min-height: 44px;
 		margin-inline-end: auto;
-		/* On a phone it takes the room the controls leave, its name wrapping inside it, so it never pushes them onto a
-		   second row. */
+		/* Keep the home link usable even when the author widens the gaps between controls. */
 		flex: 1 1 0;
-		min-width: 0;
+		min-width: 44px;
 		color: inherit;
 		text-decoration: none;
 	}
@@ -831,7 +842,7 @@
 	/* The action: compact, one filled button. */
 	:where(.so-header__inner) :global(.so-header__cta) {
 		min-height: 44px;
-		padding: 0.5em 1.05em;
+		padding: var(--so-space-xs) var(--so-space-md);
 		font-size: var(--so-text-small-size);
 		white-space: nowrap;
 	}
@@ -982,6 +993,12 @@
 		color: var(--header-quiet);
 	}
 
+	/* A folded desktop menu scrolls just like a phone menu. */
+	:where(.so-header--compact .so-header__list) :global(.so-header__link):where(:focus-visible),
+	.so-header__sub-toggle:where(.so-header--compact :focus-visible) {
+		outline-offset: -2px;
+	}
+
 	/* The action's short label is the phone bar's alone. */
 	.so-header__cta-short {
 		display: none;
@@ -1012,8 +1029,20 @@
 		}
 	}
 	@media (max-width: 767.98px) {
+		/* A wide custom gap can leave less room than the short label expects. Let the label give way before
+		   the menu wraps. With extra controls the bar can still break onto two rows. */
+		.so-header__inner:where(:has(> .so-header__menu:nth-child(3):not([open]))) {
+			flex-wrap: nowrap;
+		}
+		.so-header__brand:where(:has(~ .so-header__menu:nth-child(3))) {
+			min-inline-size: max(44px, min(5rem, 29%));
+		}
+		:where(.so-header__brand:has(.so-header__name)) :global(.so-header__logo) {
+			max-inline-size: 40%;
+		}
 		:where(.so-header__inner) :global(.so-header__cta) {
-			padding-inline: 0.85em;
+			min-inline-size: 44px;
+			padding-inline: var(--so-space-sm);
 		}
 		/* A name keeps to two lines beside the controls, three smaller ones when it is long, ending in an ellipsis; the link still reads it whole. */
 		.so-header__name {
@@ -1030,6 +1059,12 @@
 			line-clamp: 3;
 		}
 		@media (max-width: 359.98px) {
+			.so-header__brand {
+				gap: var(--so-space-xs);
+			}
+			:where(.so-header__inner) :global(.so-header__cta) {
+				padding-inline: var(--so-space-xs);
+			}
 			.so-header__name:where(.so-header__name--long) {
 				font-size: calc(var(--so-text-small-size) * 0.86);
 			}
@@ -1038,7 +1073,7 @@
 		   and its gap, and the button's own padding and edge. Past it the words end in an ellipsis, so the bar keeps one
 		   row; the brand gives up room below 5rem only where even the shortest words need it. */
 		.so-header__inner {
-			--header-room: calc(100vw - 2 * var(--so-container-gutter) - 5rem - var(--header-gap) - var(--header-menu, 0px) - var(--header-phone, 0px) - var(--header-search, 0px) - 1.7em - 2px);
+			--header-room: calc(100vw - 2 * var(--so-container-gutter) - 5rem - var(--header-gap) - var(--header-menu, 0px) - var(--header-phone, 0px) - var(--header-search, 0px) - 2 * var(--so-space-sm) - 2px);
 		}
 		.so-header__inner:where(:has(> .so-header__menu)) {
 			--header-menu: calc(44px + var(--header-gap));
@@ -1070,6 +1105,12 @@
 	@media (max-width: 399.98px) {
 		.so-header__inner {
 			--header-gap: var(--so-space-xs);
+		}
+	}
+
+	@media (max-width: 359.98px) {
+		.so-header__inner:where(:has(.so-header__brand :global(.so-header__logo))) {
+			--header-gap: var(--so-space-2xs);
 		}
 	}
 
@@ -1135,7 +1176,7 @@
 		}
 		.so-header__list:where(.so-header--links-below:not(.so-header--compact) *) {
 			column-gap: var(--so-space-md);
-			margin-inline-start: -0.6em;
+			margin-inline-start: calc(-1 * var(--so-space-sm));
 		}
 		.so-header__group:where(.so-header:not(.so-header--compact) *) {
 			flex-wrap: nowrap;
@@ -1143,12 +1184,12 @@
 		:where(.so-header:not(.so-header--compact) .so-header__item) :global(.so-header__link) {
 			flex: none;
 			min-height: 44px;
-			padding-inline: 0.6em;
+			padding-inline: var(--so-space-sm);
 			border-radius: var(--so-radius-sm);
 		}
 		.so-header__sub-toggle:where(.so-header:not(.so-header--compact) *) {
 			inline-size: 28px;
-			margin-inline-start: -0.5rem;
+			margin-inline-start: calc(-1 * var(--so-space-xs));
 		}
 		/* The dropdown is a compact surface under its link. It is the one thing in the header that lifts. */
 		.so-header__sub:where(.so-header:not(.so-header--compact) *) {
@@ -1157,12 +1198,22 @@
 			inset-inline-start: 0;
 			z-index: 40;
 			min-width: 14rem;
+			max-block-size: max(9rem, calc(100dvh - var(--so-header-offset, 4.5rem) - var(--so-space-lg)));
+			overflow-y: auto;
 			padding: var(--so-space-xs);
 			border: 1px solid var(--header-line);
 			border-radius: var(--so-radius-md);
 			background: var(--so-color-surface);
 			color: var(--so-color-text);
 			box-shadow: var(--so-shadow-md);
+		}
+		/* A last dropdown opens toward the page, including when the links sit at the end of the row. */
+		.so-header__sub:where(.so-header--links-end:not(.so-header--compact) .so-header__group:last-child > *) {
+			inset-inline-start: auto;
+			inset-inline-end: 0;
+		}
+		.so-header__sub:where(.so-header--surface-opening:not(.so-header--compact) *) {
+			--so-surface-ink: initial;
 		}
 		.so-header__sub:where(.so-header--surface-inverse:not(.so-header--compact) *) {
 			background: var(--so-color-inverse);
@@ -1179,7 +1230,7 @@
 			}
 		}
 		/* A long label stays in the row, in two short lines, rather than pushing the links out of it. */
-		:where(.so-header--cta-long:not(.so-header--compact)) :global(.so-header__cta) {
+		:where(.so-header--cta-long) :global(.so-header__cta) {
 			flex: 0 1 auto;
 			max-inline-size: 14rem;
 			margin-block-end: 0;
