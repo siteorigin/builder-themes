@@ -3,5 +3,32 @@
 		"props": {
 			"showCompareAt": false
 		}
+	},
+	"price-note": {
+		"props": {
+			"note": "Per copy, before postage."
+		}
+	},
+	"without-comparison": {
+		"props": {
+			"note": "For the complete set.",
+			"showCompareAt": false
+		}
+	},
+	"long-copy": {
+		"props": {
+			"note": "For orders of twenty or more copies, ask the press about rates for libraries, booksellers and reading groups."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"note": "سعر النسخة الواحدة."
+		}
+	},
+	"empty": {
+		"props": {
+			"note": ""
+		}
 	}
 }

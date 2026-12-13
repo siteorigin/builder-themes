@@ -1,1 +1,100 @@
-{}
+{
+	"guide-buttons": {
+		"props": {
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			},
+			"guideLabel": "Compare the editions",
+			"hint": "The paperback and cloth editions share the same page numbers."
+		},
+		"variants": {
+			"presentation": "buttons"
+		}
+	},
+	"guide-dropdowns": {
+		"props": {
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			},
+			"guideLabel": "Compare the editions",
+			"hint": "The paperback and cloth editions share the same page numbers."
+		},
+		"variants": {
+			"presentation": "dropdowns"
+		}
+	},
+	"guide-swatches": {
+		"props": {
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			},
+			"guideLabel": "Compare the editions",
+			"hint": "The paperback and cloth editions share the same page numbers."
+		},
+		"variants": {
+			"presentation": "swatches"
+		}
+	},
+	"no-options-note": {
+		"props": {
+			"hint": "Choose a format to see the price and availability."
+		}
+	},
+	"unlinked-guide": {
+		"props": {
+			"guideLabel": "Select a format",
+			"guideLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"missing-label": {
+		"props": {
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			},
+			"guideLabel": "Read the complete guide to the paper, binding and production of each edition",
+			"hint": "A signed copy has a loose, hand-numbered plate. The unnumbered edition has the same text, pages and illustrations on a slightly lighter stock."
+		},
+		"variants": {
+			"presentation": "dropdowns"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"hint": "اختر النسخة المفضلة.",
+			"guideLabel": "قارن بين الطبعات",
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			}
+		},
+		"variants": {
+			"presentation": "swatches"
+		}
+	},
+	"empty": {
+		"props": {
+			"hint": "",
+			"guideLabel": "",
+			"guideLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	}
+}
