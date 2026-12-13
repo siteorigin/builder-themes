@@ -2,7 +2,7 @@
 	"componentId": "visit.strip",
 	"contractVersion": 1,
 	"name": "Visit strip",
-	"description": "The practical facts of a visit in one band: the address with a directions link, the opening hours as a list (closed days written out), a line of notes and one next step, such as reserving or calling. It states hours in words and never claims to be open now. Put it directly under a hero, or on its own as the Visit page's opening.",
+	"description": "Where to come, when the kitchen is open and how to get in touch. Give closed days a line of their own. Choose a next stop, a paper bag, a bakery counter, a street with a flower stall or a linen runner.",
 	"category": "content",
 	"tags": [
 		"visit",
@@ -138,7 +138,7 @@
 											"label": {
 												"$prop": "addressLabel"
 											},
-											"appearance": "link",
+											"appearance": "text",
 											"when": {
 												"$prop": "addressLink"
 											}
@@ -257,6 +257,17 @@
 											}
 										},
 										{
+											"kind": "text",
+											"id": "phone-text",
+											"tag": "span",
+											"text": {
+												"$prop": "phone"
+											},
+											"unless": {
+												"$prop": "phoneLink"
+											}
+										},
+										{
 											"kind": "link",
 											"id": "action",
 											"link": {
@@ -268,6 +279,20 @@
 											"appearance": "secondary",
 											"when": {
 												"$prop": "primaryLink"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLink"
 											}
 										}
 									]
@@ -352,7 +377,16 @@
 			"label": "Address heading",
 			"default": "Find us",
 			"group": "Address",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "bag"
+					}
+				}
+			]
 		},
 		"address": {
 			"type": "string",
@@ -369,7 +403,7 @@
 			"default": "Entrance on the side street, opposite the bakery.",
 			"group": "Address",
 			"sampleDefault": true,
-			"description": "Optional: how to find the door, parking or step-free access."
+			"description": "Say how to find the door, where to park or which entrance is step-free."
 		},
 		"addressLabel": {
 			"type": "string",
@@ -449,7 +483,7 @@
 			"default": "Times are local. Holiday hours are posted a week ahead.",
 			"group": "Hours",
 			"sampleDefault": true,
-			"description": "A timezone, holiday or last-seating note. The page cannot say whether you are open right now, so say it here in words."
+			"description": "Use this for holiday hours, last orders or the time zone. It appears with the hours you enter."
 		},
 		"contactHeading": {
 			"type": "string",
@@ -461,7 +495,7 @@
 		"contactText": {
 			"type": "string",
 			"label": "Next step text",
-			"default": "Walk-ins welcome; tables are held for 15 minutes.",
+			"default": "Walk in when there’s room. We hold reserved tables for 15 minutes.",
 			"multiline": true,
 			"group": "Next step",
 			"sampleDefault": true
@@ -471,7 +505,7 @@
 			"label": "Phone",
 			"default": "",
 			"group": "Next step",
-			"description": "Shown as written; give it a link below to make it dial."
+			"description": "Shown as written. Add a telephone link to let visitors call."
 		},
 		"phoneLink": {
 			"type": "link",
@@ -504,7 +538,16 @@
 			"label": "Second link label",
 			"default": "",
 			"group": "Next step",
-			"description": "A further way to ask, under the first, in the Laid cloth layout: a private room, say. Other layouts leave it out."
+			"description": "A second way to enquire, such as private dining.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "linen"
+					}
+				}
+			]
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -514,7 +557,16 @@
 				"target": ""
 			},
 			"description": "Where the button goes. A label needs a link.",
-			"group": "Next step"
+			"group": "Next step",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "linen"
+					}
+				}
+			]
 		},
 		"image": {
 			"type": "image",
@@ -524,7 +576,52 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "In the Bread bag layout, what shows through the bag's window. In the Counter layout, what stands on the counter: a picture taken straight on of a counter that steps down at about five eighths of its width. In the Laid cloth layout, the table being laid: a picture whose foot is plain ivory cloth from side to side. Each layout also works without one."
+			"description": "Choose a loaf for the bag, a counter that steps down to the right, flowers on the left of the street or a table set on ivory linen.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "bag"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "counter"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "stall"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "linen"
+					}
+				}
+			]
+		},
+		"streetPhoto": {
+			"type": "boolean",
+			"label": "Separate street photo",
+			"description": "Give a photograph its own space beside the address or below it on a phone. Leave this off for the cutout with flowers beside the sign.",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "stall"
+					}
+				}
+			]
 		}
 	},
 	"parts": {
@@ -699,6 +796,30 @@
 			"styleControls": [
 				"aspectRatio"
 			]
+		},
+		"directions": {
+			"nodeId": "directions",
+			"label": "Directions link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"phone": {
+			"nodeId": "phone",
+			"label": "Phone number",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"secondAction": {
+			"nodeId": "secondAction",
+			"label": "Further enquiry",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -744,5 +865,51 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"action"
+				]
+			]
+		},
+		"addressLabel": {
+			"parts": [
+				[
+					"directions"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"variant": {
+				"layout": [
+					"linen"
+				]
+			},
+			"parts": [
+				[
+					"secondAction"
+				]
+			]
+		},
+		"phone": {
+			"parts": [
+				[
+					"phone"
+				]
+			]
+		},
+		"contactText": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"next",
+					"contactText"
+				]
+			]
+		}
+	}
 }
