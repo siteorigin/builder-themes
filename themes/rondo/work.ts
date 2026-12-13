@@ -145,6 +145,24 @@ export function crew(b: ContentBuilder) {
   });
 }
 
+/** Works on a phone at the viewing, or on a printed copy. */
+export function venueQuestions(b: ContentBuilder) {
+  return b.place('content.checklist', {
+    eyebrow: 'At the viewing', heading: 'Take these questions with you.',
+    lead: 'Ask the person who will be there on the day. Tick each question as you go.',
+    countLabel: 'Covered', resetLabel: 'Start again',
+    items: [
+      { title: 'How will people get in?', detail: 'Walk the step-free route from the drop-off point to the seats, the loos and the table.' },
+      { title: 'Where do the guests go between rooms?', detail: 'Find somewhere to sit, leave coats and have a quiet drink.' },
+      { title: 'What moves if it rains?', detail: 'See the indoor layout with the same number of places.' },
+      { title: 'When can the kitchen start?', detail: 'Check the delivery door, the prep space and who lets the caterer in.' },
+      { title: 'What comes with the room?', detail: 'Ask about chairs, tables, glassware, lighting and the people who put it all away.' },
+      { title: 'Who locks up?', detail: 'Agree a last song, a last car and a time to collect anything left overnight.' }
+    ],
+    note: 'Ticks stay on this page. Print a copy before you leave if you want to keep them.'
+  }, { variant: { layout: 'table', tone: 'muted' } });
+}
+
 export function planning(b: ContentBuilder) {
   return b.place('pricing.tiers', {
     heading: 'From the last month to the whole year',

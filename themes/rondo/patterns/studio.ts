@@ -2,7 +2,7 @@
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 import { toRichText } from '@shared/richtext';
-import { campaign, covers, crew, dance, ferryFrames, ferrySequence, foldedPrint, kilnTranscript, markStair, planning, register, signupNotice, tins } from '../work';
+import { campaign, covers, crew, dance, ferryFrames, ferrySequence, foldedPrint, kilnTranscript, markStair, planning, register, signupNotice, tins, venueQuestions } from '../work';
 
 export const OPENINGS: Pattern[] = [
   pattern({
@@ -115,6 +115,12 @@ export const WORK_PATTERNS: Pattern[] = [
     description: 'A single group portrait changes focus as the reader reaches each name. Separate crops keep each person in view on a phone.',
     category: 'social-proof', tags: ['team', 'portrait', 'people', 'crew', 'focus']
   }, (b) => [crew(b)]),
+  pattern({
+    id: 'venue-visit',
+    name: 'Questions for a venue visit',
+    description: 'Six things to check while you walk through a room. Couples can tick them on a phone or print the list to take along.',
+    category: 'content', tags: ['venue', 'wedding', 'questions', 'checklist', 'print']
+  }, (b) => [venueQuestions(b)]),
   pattern({
     id: 'planning-tiers',
     name: 'Planning packages',

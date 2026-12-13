@@ -8,11 +8,14 @@
  *   /process/                      static page   Process: four stages, a planning calendar, what we ask of you
  *   /about/                        static page   About: Elodie Marsh, how she works, what she will not do
  *   /enquire/                      static page   Enquire (not in the menu; the header's action and the footer lead to it)
+ *   /venues/                       static page   Venue guide with a checklist for a viewing
  *   /celebrations/                 collection    Celebrations: the archive, on the kit's own archive layout
  *   /celebrations/<slug>/          collection    one celebration, on the `wedding-planner-celebration` layout
+ *   /journal/                      collection    field notes by subject
+ *   /search/, /privacy/            static pages  site search and enquiry privacy
  *
- * Menu order (pages first, then collections marked inMenu): Packages, Process, About, Celebrations. The header's
- * project action is "Enquire about your date".
+ * Menu order (pages first, then collections marked inMenu): Packages, Process, About, Venue guide, Celebrations and
+ * Journal. The header's project action is "Enquire about your date".
  *
  * Home order: a concise statement (hero.turn); selected celebrations (blog.posts, grid); the package overview
  * (features.bento); the planner (content.media, the one dark band); a practical FAQ; a
@@ -25,6 +28,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { toRichText } from '@shared/richtext';
+import { venueQuestions } from '../work';
 import { journal } from './journal';
 import { footerLinks, notice, utilityPages } from './practical';
 
@@ -53,7 +57,7 @@ const FAQ = [
   {
     question: 'Can we enquire before we have a date or a venue?',
     answer: answer(
-      'Yes. “We do not know yet” is a perfectly good answer to every question on the form. The first call is where we work out which of the three things to settle first.'
+      'Yes. Leave the date and the place blank if you like. On the first call we’ll look at your guest list and work out how much room you need.'
     )
   },
   {
@@ -173,9 +177,9 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
     id: 'wedding-planner',
     name: 'Gathered Days',
     description:
-      'For a wedding or event planner: it leads with a first dance seen from overhead, then example celebrations, with three packages and how pricing works, the planning process, an about page and an enquiry form that works before the date is known. Made for the Warm style.',
+      'A first dance seen from overhead opens this wedding planner’s site. Browse example celebrations and planning fees, take a checklist to a venue visit, read the journal or enquire before you have a date. Made for the Warm style.',
     siteTypes: ['business', 'personal'],
-    tags: ['wedding', 'wedding planner', 'event planner', 'events', 'elopement', 'celebrations', 'packages', 'wedding packages'],
+    tags: ['wedding', 'wedding planner', 'event planner', 'events', 'elopement', 'celebrations', 'packages', 'wedding packages', 'venue guide', 'checklist', 'journal'],
     variation: 'warm',
     siteDescription:
       '{siteName} plans and designs weddings, suppers and elopements, from the first call to the last dance.',
@@ -247,11 +251,11 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         }, { variant: { opening: 'inset' }, overrides: SECONDARY_SECTION }),
         b.place('contact.form', {
           eyebrow: 'Your date',
-          heading: 'Tell us the date and the place. Or that you do not have either yet.',
-          lead: 'A date here is a request, not a booking: we do not hold dates until a package is agreed.',
+          heading: 'When and where would you like to get married?',
+          lead: 'A season or a town will do. We hold a date once we’ve agreed a package.',
           details: [
             { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-            { label: 'The full enquiry', value: 'Guest numbers, budget and what matters most', link: pageLink('enquire') }
+            { label: 'The full enquiry', value: 'Guest numbers, packages and what matters most', link: pageLink('enquire') }
           ],
           fields: [
             { label: 'Your names', name: 'names', type: 'text', required: true, placeholder: '' },
@@ -320,8 +324,8 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             { icon: 'pen-tool', image: sampleImage('gd-orchard-portrait'), title: 'Plan and design', description: 'Monthly calls, supplier shortlists, a budget and a design direction. You choose; we brief, book and keep the paperwork.' },
             { icon: 'calendar-check', image: sampleImage('gd-celebration'), title: 'The final month and the day', description: 'Suppliers confirmed, a run sheet for each, a rehearsal if you have one. On the day you are a guest; we are not.' }
           ],
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' }
+          actionLabel: 'Take our guide to a viewing',
+          actionLink: pageLink('venues')
         }, { overrides: { stepImage: { base: { objectPosition: '72% 50%' } } } }),
         b.place('content.schedule', {
           eyebrow: 'The planning calendar',
@@ -424,7 +428,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Enquire about your date',
           headingLevel: 'h1',
-          lead: 'Your names and an email are enough. It is a request, not a booking: we hold no date until a package is agreed.',
+          lead: 'Your names and email address are enough to start. We hold a date once we’ve agreed a package.',
           fields: [
             { label: 'Your names', name: 'names', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -450,6 +454,31 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. We have your enquiry and will reply within three working days.',
           errorMessage: 'We could not confirm that your enquiry arrived. Please try again, or email us.'
         }, { variant: { layout: 'invitation', tone: 'inverse' } })
+      ]),
+      kitPage({
+        key: 'venues', title: 'Venue guide', route: '/venues/',
+        description: 'Walk through a wedding venue with {siteName}. Six questions to ask, a room set two ways and a note from the coast.'
+      }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'A guide to venues', heading: 'Visit at the hour you’ll use it.',
+          lead: 'A courtyard in morning sun can be quite cold by supper. Go back at six, take a seat and stay for a while.',
+          image: sampleImage('gd-courtyard')
+        }, { variant: { layout: 'cover' } }),
+        b.place('media.compare', {
+          eyebrow: 'The town hall', heading: 'One room, an hour apart',
+          lead: 'We had eighty guests and a floor we couldn’t drag a table across. We laid the tables along the walls in the morning. Only the chairs had to move.',
+          firstImage: sampleImage('gd-townhall'), firstLabel: 'The ceremony', firstNote: 'Count the chairs on either side of the aisle.',
+          secondImage: sampleImage('gd-townhall-meal'), secondLabel: 'Supper', secondNote: 'Ask who will carry them back to the tables.'
+        }, { variant: { layout: 'pair', shape: 'landscape' } }),
+        venueQuestions(b),
+        b.place('blog.featured', {
+          eyebrow: 'From the journal', collection: '@collection:journal', category: 'venues', readMoreLabel: 'Read the note',
+          showAuthor: true, showReadMore: true
+        }, { variant: { layout: 'image-right', panel: 'field' } }),
+        b.place('cta.banner', {
+          eyebrow: '', heading: 'Shall we look together?', lead: 'Bring us a shortlist, or just a corner of the country.',
+          primaryLabel: 'Arrange a call', primaryLink: pageLink('enquire')
+        }, { variant: { layout: 'line' } })
       ]),
       ...utilityPages(EMAIL,
         'We use your names, email and any dates or places you suggest to check the diary and reply. If you include guest numbers or a budget, we use them to suggest a package. There’s no need to share a guest list.')
