@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text with a large picture, each row saying which side its picture takes.",
+	"description": "A sequence of pictures with short notes at their feet. Put each picture on either side and choose a shared frame shape. A row without a picture becomes a title and a note across the page.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -86,14 +86,14 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Heading",
+					"default": "A room survey",
 					"required": true,
 					"sampleDefault": true
 				},
 				"text": {
 					"type": "string",
 					"label": "Text",
-					"default": "Say what this is and why it matters, in two or three sentences.",
+					"default": "We measure the room and the furniture you want to keep. You get a plan you can mark up before the next visit.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -201,6 +201,20 @@
 		"items.image",
 		"items.linkLabel"
 	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"rows",
+					"row",
+					"rowCopy",
+					"rowLink"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -325,6 +339,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -397,6 +420,16 @@
 			],
 			"list": "items"
 		},
+		"rowEyebrow": {
+			"nodeId": "rowEyebrow",
+			"label": "Row eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
 		"rowTitle": {
 			"nodeId": "rowTitle",
 			"label": "Row title",
@@ -422,7 +455,21 @@
 			"label": "Row image",
 			"styleControls": [
 				"objectPosition",
-				"aspectRatio"
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"rowLink": {
+			"nodeId": "rowLink",
+			"label": "Row link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		}
@@ -434,7 +481,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -459,6 +506,22 @@
 					"label": "Wide"
 				}
 			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
+				}
+			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"rowImage"
+	]
 }

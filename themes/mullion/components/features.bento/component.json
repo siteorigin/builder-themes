@@ -1,8 +1,8 @@
 {
 	"componentId": "features.bento",
 	"contractVersion": 1,
-	"name": "Feature bento",
-	"description": "A featured card with a large picture and smaller cards around it, each with a title, a description and an optional picture and link.",
+	"name": "Project mosaic",
+	"description": "Lead with a large project and hang smaller works alongside it. Each has its own title, short note, picture and optional link. Without pictures the titles sit on fine rules.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -13,7 +13,9 @@
 		"highlights",
 		"what we offer",
 		"facilities",
-		"asymmetric"
+		"asymmetric",
+		"portfolio",
+		"projects"
 	],
 	"icon": "layout-grid",
 	"properties": {
@@ -67,25 +69,25 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A few recent pieces, each with the place, the year and what we did.",
+			"default": "Houses, workrooms and a pavilion, each drawn around the way the light falls on the site.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"featured": {
 			"type": "object",
-			"label": "Featured card",
+			"label": "Lead project",
 			"fields": {
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "The featured item",
+					"default": "The long house, Suffolk",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
+					"default": "A timber-clad house low in a meadow, with deep eaves and a single long room that opens to the south. Built 2025.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -124,23 +126,23 @@
 					"target": ""
 				}
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"description": "The project that takes the larger share of the row. Clear it for an even grid."
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Other projects",
+			"itemLabel": "Project",
 			"fields": {
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Project",
+					"default": "Studio in a yard",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Place, year and what we did, in a line.",
+					"default": "A timber workshop above a narrow lane, Leeds, 2025.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -226,7 +228,6 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2,
 			"sampleDefault": true
 		}
 	},
@@ -239,6 +240,20 @@
 		"items.image",
 		"items.linkLabel"
 	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"card",
+					"cardBody",
+					"cardLink"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -398,6 +413,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -418,7 +442,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Projects",
 			"styleControls": [
 				"gridAutoFlow",
 				"rowGap"
@@ -426,7 +450,7 @@
 		},
 		"featured": {
 			"nodeId": "featured",
-			"label": "Featured card",
+			"label": "Lead project",
 			"styleControls": [
 				"background",
 				"border",
@@ -444,16 +468,25 @@
 		},
 		"featuredBody": {
 			"nodeId": "featuredBody",
-			"label": "Featured card text",
+			"label": "Lead project text",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
 				"rowGap"
 			]
 		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Lead project title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"featuredText": {
 			"nodeId": "featuredText",
-			"label": "Featured card description",
+			"label": "Lead project description",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -474,7 +507,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Project",
 			"styleControls": [
 				"rowSpan",
 				"background",
@@ -503,7 +536,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Project title",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -512,7 +545,7 @@
 		},
 		"cardText": {
 			"nodeId": "cardText",
-			"label": "Card description",
+			"label": "Project description",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -522,7 +555,7 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Project picture",
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition",
@@ -532,6 +565,25 @@
 				"transitionEasing"
 			],
 			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Project link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"featuredLink": {
+			"nodeId": "featuredLink",
+			"label": "Lead project link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -541,7 +593,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -557,12 +609,29 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Featured card first"
+					"label": "Lead project first"
 				},
 				"featured-end": {
-					"label": "Featured card on the end side"
+					"label": "Lead project last"
+				}
+			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"featuredImage",
+		"cardImage"
+	]
 }
