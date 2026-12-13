@@ -288,13 +288,13 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'inverse', layout: 'portrait' }, overrides: { container: { base: { 'var:pictureShare': 6 } }, media: { base: { aspectRatio: '3 / 2' } } } }),
         // What he measures: one house's plan, as a buyer sees it.
         b.place('floorplan.sheet', {
-          eyebrow: '', heading: 'Hillside Villa, as he measured it', headingLevel: 'h2', lead: 'Buyers see the plan beside the photographs.',
+          eyebrow: '', heading: 'Hillside Villa, as he measured it', headingLevel: 'h2', lead: 'The photographs show the rooms. The plans show how they fit together.',
           items: [
-            { id: 'p1', label: 'Ground floor', image: sampleImage('hh-plan-p2-g'), caption: 'Not to scale.', downloadLink: NONE, downloadLabel: '' },
-            { id: 'p2', label: 'First floor', image: sampleImage('hh-plan-p2-f'), caption: 'Not to scale.', downloadLink: NONE, downloadLabel: '' }
+            { id: 'p1', label: 'Ground floor', image: sampleImage('hh-plan-p2-g'), caption: 'The kitchen and dining room open onto the garden. The study is just off the hall.', downloadLink: NONE, downloadLabel: '' },
+            { id: 'p2', label: 'First floor', image: sampleImage('hh-plan-p2-f'), caption: 'Four bedrooms share the landing. The main bedroom has its own bathroom.', downloadLink: NONE, downloadLabel: '' }
           ],
-          note: '', downloadLabel: ''
-        }),
+          note: 'Both plans are for guidance and are not to scale.', downloadLabel: '', showNumbers: false
+        }, { variant: { layout: 'compare' } }),
         b.place(
           'faq.list',
           {

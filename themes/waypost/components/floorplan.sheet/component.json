@@ -2,7 +2,7 @@
 	"componentId": "floorplan.sheet",
 	"contractVersion": 1,
 	"name": "Floorplan sheet",
-	"description": "Floorplans drawn as a sheet: each plan on white at its natural shape, one tab per plan when there is more than one, and a title block beneath with the plan's name, caption and a download link, which saves the plan's own picture unless the plan names another file. Suits flats, cottages, new developments and rooms.",
+	"description": "One sheet for each plan, at its own proportions. Turn through tabs, compare two drawings side by side, or show each in full down the page. Include the area, caption and a download of the picture or a separate file.",
 	"category": "media",
 	"tags": [
 		"floorplan",
@@ -71,13 +71,22 @@
 			"itemLabel": "Plan",
 			"titleField": "label",
 			"max": 8,
-			"description": "One tab for each plan that has an image or a file of its own. A plan with neither is left out.",
+			"description": "One sheet for each plan with a picture or a file to download. Keep pairs together to compare them side by side.",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Name",
 					"default": "Ground floor",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120,
+					"description": "Use a short name such as Ground floor. The caption has room for detail."
+				},
+				"area": {
+					"type": "string",
+					"label": "Floor area",
+					"default": "",
+					"maxLength": 44,
+					"description": "Include units, for example 82 m² or 880 sq ft."
 				},
 				"image": {
 					"type": "image",
@@ -101,13 +110,14 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Another file of the plan, such as a PDF, shown with the download label below. Without one, the link saves the plan's own picture under the section's download words."
+					"description": "A separate file, such as a PDF. With no file, the link saves the plan’s own picture if the section has download words."
 				},
 				"downloadLabel": {
 					"type": "string",
 					"label": "Download label",
 					"default": "",
-					"description": "The words for this plan's own file. Leave both empty to offer the plan's picture instead."
+					"description": "The words for this file, such as Download ground floor (PDF). Leave blank to use the section’s download words.",
+					"maxLength": 96
 				}
 			},
 			"default": [
@@ -147,13 +157,41 @@
 			"label": "Note",
 			"default": "Plans are illustrative, not to scale, and may change.",
 			"sampleDefault": true,
-			"description": "A small honest line under the sheet."
+			"description": "How to read the plans, including whether they are to scale."
 		},
 		"downloadLabel": {
 			"type": "string",
 			"label": "Download words",
 			"default": "Download plan",
-			"description": "The words of each plan's download link, which saves the plan's own picture. A screen reader hears the plan's name after them. Leave empty to offer no download, except a file a plan names itself."
+			"description": "Used for picture downloads and for files with no label of their own. Leave empty to offer only individually labelled files.",
+			"maxLength": 96
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the sheets",
+			"default": true
+		},
+		"openPlans": {
+			"type": "boolean",
+			"label": "Open plans full size",
+			"default": true,
+			"description": "Visitors can open a drawing to inspect its details, independently of any download link."
+		},
+		"tabLabel": {
+			"type": "string",
+			"label": "Tabs label for screen readers",
+			"default": "Floorplans",
+			"maxLength": 100,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "tabs"
+					}
+				}
+			],
+			"description": "Used when the section has no heading."
 		}
 	},
 	"copyFields": [
@@ -161,6 +199,7 @@
 		"heading",
 		"lead",
 		"items.label",
+		"items.area",
 		"items.caption",
 		"items.downloadLabel",
 		"downloadLabel",
@@ -256,6 +295,17 @@
 									}
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "area",
+							"tag": "span",
+							"text": {
+								"$item": "area"
+							},
+							"when": {
+								"$item": "area"
+							}
 						}
 					]
 				},
@@ -286,6 +336,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -347,6 +405,24 @@
 			],
 			"list": "items"
 		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"area": {
+			"nodeId": "area",
+			"label": "Floor area",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
 		"caption": {
 			"nodeId": "caption",
 			"label": "Caption",
@@ -366,7 +442,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "items"
 		},
 		"note": {
 			"nodeId": "note",
@@ -383,7 +460,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"imageHeight": {
+					"css": "--floorplan-height",
+					"kind": "number",
+					"label": "Drawing height",
+					"description": "Maximum height of a plan in percent of the screen, within reading limits. The plan always keeps its proportions.",
+					"min": 45,
+					"max": 125,
+					"step": 5,
+					"default": 85,
+					"presets": [
+						{
+							"label": "Compact",
+							"value": 55
+						},
+						{
+							"label": "Original",
+							"value": 85
+						},
+						{
+							"label": "Tall",
+							"value": 115
+						}
+					]
+				}
+			}
 		},
 		"plate": {
 			"nodeId": "plate",
@@ -432,13 +535,29 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "tabs",
+			"options": {
+				"tabs": {
+					"label": "Tabs"
+				},
+				"compare": {
+					"label": "Side by side"
+				},
+				"stack": {
+					"label": "Down the page"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -502,5 +621,12 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"items.downloadLabel": {
+			"has": [
+				"items.downloadLink"
+			]
+		}
+	}
 }

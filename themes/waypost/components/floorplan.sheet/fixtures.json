@@ -701,5 +701,413 @@
 				}
 			}
 		}
+	},
+	"compare": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Choose a plan",
+			"lead": "Each home type is drawn to the same scale. Select a plan to see it full size.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "Open living and dining room, a bedroom and a balcony.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)",
+					"area": "54 m²"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms off a central hall, with a balcony.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)",
+					"area": "72 m²"
+				}
+			]
+		},
+		"variants": {
+			"layout": "compare"
+		}
+	},
+	"compare-odd": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Choose a plan",
+			"lead": "Each home type is drawn to the same scale. Select a plan to see it full size.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)",
+					"area": "54 m²"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)",
+					"area": "72 m²"
+				},
+				{
+					"id": "item-1",
+					"label": "Quay Three",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Three bedrooms, 96 m². The drawing is in the PDF while the plan is finalised.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-three.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				}
+			],
+			"showNumbers": false
+		},
+		"variants": {
+			"layout": "compare",
+			"tone": "inverse"
+		}
+	},
+	"stacked": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Choose a plan",
+			"lead": "Each home type is drawn to the same scale. Select a plan to see it full size.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)",
+					"area": "54 m²"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)",
+					"area": "72 m²"
+				}
+			],
+			"openPlans": false
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "muted"
+		}
+	},
+	"without-links": {
+		"props": {
+			"heading": "",
+			"tabLabel": "Choose a home",
+			"openPlans": false,
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"downloadLink": {
+						"type": "none",
+						"target": ""
+					},
+					"downloadLabel": "",
+					"area": "54 m²"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
+					"downloadLink": {
+						"type": "none",
+						"target": ""
+					},
+					"downloadLabel": "",
+					"area": "72 m²"
+				}
+			],
+			"downloadLabel": ""
+		}
+	},
+	"no-captions": {
+		"props": {
+			"heading": "Upstairs and down",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)",
+					"area": "54 m²"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)",
+					"area": "72 m²"
+				}
+			],
+			"showNumbers": false
+		}
+	},
+	"file-uses-label": {
+		"props": {
+			"heading": "Drawing desk",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay Three",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Three bedrooms, 96 m². The drawing is in the PDF while the plan is finalised.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-three.pdf"
+					},
+					"downloadLabel": ""
+				}
+			],
+			"downloadLabel": "Get the drawing (PDF)"
+		}
+	},
+	"long-file": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Choose a plan",
+			"lead": "Each home type is drawn to the same scale. Select a plan to see it full size.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "TheGabledTerraceAtTheEndOfThePromenade",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "SouthFacingTwoBedroomApartmentWithARoofTerraceAndSeaViews",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "DownloadTheTwoStoreyPlanWithTerraceAndOldBoundaryWalls",
+					"area": "Over two floors, excluding the balcony"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				}
+			]
+		}
+	},
+	"compact": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Choose a plan",
+			"lead": "Each home type is drawn to the same scale. Select a plan to see it full size.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:imageHeight": 45
+				}
+			}
+		}
+	},
+	"tall": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Choose a plan",
+			"lead": "Each home type is drawn to the same scale. Select a plan to see it full size.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:imageHeight": 125
+				}
+			}
+		}
+	},
+	"compare-mixed": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "Open living and dining room, a bedroom and a balcony.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)",
+					"area": "54 m²"
+				},
+				{
+					"id": "item-1",
+					"label": "Quay Three",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Three bedrooms, 96 m². The drawing is in the PDF while the plan is finalised.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-three.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				}
+			]
+		},
+		"variants": {
+			"layout": "compare"
+		}
 	}
 }
