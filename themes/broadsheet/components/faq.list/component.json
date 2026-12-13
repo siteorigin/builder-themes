@@ -348,7 +348,8 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius"
+				"radius",
+				"paddingBlockEnd"
 			],
 			"list": "items"
 		},

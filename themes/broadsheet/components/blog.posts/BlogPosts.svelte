@@ -429,8 +429,20 @@
 			content: '';
 			position: absolute;
 			inset-block: 0;
-			inset-inline-start: calc(var(--posts-gutter) / -2 - var(--posts-lean));
+			/* As wide as the gutter itself, which an empty grid inherits as its one gap, and moved back half of it, so the
+			 * rule stays in the middle of whatever gap the list is given. */
+			inset-inline-end: 100%;
+			display: grid;
+			grid-template-columns: 0 0;
+			column-gap: inherit;
 			border-inline-start: var(--posts-rule);
+			translate: calc(50% + 0.5px - var(--posts-lean)) 0;
+		}
+		.posts__item:where(.posts--layout-grid *, .posts--layout-featured *):where(:dir(rtl))::before {
+			translate: calc(-50% - 0.5px + var(--posts-lean)) 0;
+		}
+		.posts__item:where(.posts--layout-grid *, .posts--layout-featured *) {
+			column-gap: inherit;
 		}
 		.posts__item:where(.posts__item--lead)::before {
 			content: none;

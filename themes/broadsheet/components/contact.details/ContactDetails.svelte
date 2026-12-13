@@ -343,13 +343,18 @@
 	   column of its own between column rules, its name over its address, as a paper lists its desks. One under another
 	   on a phone, two across on a tablet, all of them (up to four) from desktop. */
 	@media (min-width: 600px) {
-		.contact__list:where(.contact--layout-desks *:not(.contact__list--styled)) {
+		.contact__list:where(.contact--layout-desks *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
+			/* Each desk draws the rule before it, and the list clips the one before a row's first, so the rules follow the
+			   columns and the gaps however the author sets them. */
+			overflow: clip;
+			overflow-clip-margin: var(--so-space-md);
 			row-gap: var(--so-space-2xl);
 		}
-		.contact__method:where(.contact--layout-desks .contact__list:not(.contact__list--styled) > *) {
+		.contact__method:where(.contact--layout-desks .contact__list > *) {
 			position: relative;
+			container-type: normal;
 			display: flex;
 			flex-direction: column;
 			flex-wrap: nowrap;
@@ -364,7 +369,7 @@
 			flex: none;
 			text-wrap: balance;
 		}
-		.contact__method:where(.contact--layout-desks .contact__list:not(.contact__list--styled) > :nth-child(even))::before {
+		.contact__method:where(.contact--layout-desks .contact__list > *)::before {
 			content: '';
 			position: absolute;
 			inset-block: 0;
@@ -386,19 +391,13 @@
 		.contact__list:where(.contact--layout-desks *) {
 			padding-block-start: 0;
 		}
-		.contact__list:where(.contact--layout-desks *:not(.contact__list--styled)) {
+		.contact__list:where(.contact--layout-desks *) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		.contact__list:where(.contact--layout-desks *:not(.contact__list--styled)):where(:has(> :nth-child(3):last-child)) {
+		.contact__list:where(.contact--layout-desks *):where(:has(> :nth-child(3):last-child)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		.contact__method:where(.contact--layout-desks .contact__list:not(.contact__list--styled) > :not(:nth-child(4n + 1)))::before {
-			content: '';
-			position: absolute;
-			inset-block: 0;
-			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
-			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
-		}
+
 	}
 
 	/* Large addresses: the heading runs along the start edge over its standfirst, then one ruled row a way to write, its

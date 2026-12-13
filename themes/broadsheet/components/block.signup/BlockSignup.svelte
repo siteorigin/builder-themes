@@ -548,7 +548,7 @@
 				{#if has(signature)}<p data-so-text={so_text?.('signature')} class={['so-form__signature', so_o?.signature]} style:--so-form-letters={Math.max(6, String(signature).length)}>{signature}</p>{/if}
 			</div>
 		{/if}
-		<div class="so-form__body">
+		<div class={['so-form__body', so_o?.body]}>
 			{#if has(promise)}<p data-so-text={so_text?.('promise')} class={['so-form__promise', so_o?.promise]}>{promise}</p>{/if}
 			{#if has(promiseNote)}<p data-so-text={so_text?.('promiseNote')} class={['so-form__promise-note', so_o?.promiseNote]}>{promiseNote}</p>{/if}
 			<form

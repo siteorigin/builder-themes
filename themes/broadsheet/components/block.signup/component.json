@@ -493,6 +493,13 @@
 				"color"
 			]
 		},
+		"body": {
+			"nodeId": "body",
+			"label": "Promise and form",
+			"styleControls": [
+				"marginBlockStart"
+			]
+		},
 		"promise": {
 			"nodeId": "promise",
 			"label": "Promise over the field",
