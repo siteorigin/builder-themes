@@ -1395,6 +1395,10 @@
 	}
 
 	:where(.so-form--frame-ticket .so-form__form) > .so-form__field--long { grid-column: 1 / -1; grid-row: auto; }
+	@container (min-width: 46rem) {
+		/* When a short question follows the row of services, the notes can share its line. */
+		:where(.so-form--frame-ticket .so-form__field--main + .so-form__field:not(.so-form__field--long, .so-form__field--own)) + .so-form__field--long { grid-column: span 4; }
+	}
 
 	/*
 	 * The switches (frame board): a wall switch to each kind of job, its name printed on the plate. They are all off until

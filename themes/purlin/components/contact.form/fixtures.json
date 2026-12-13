@@ -3802,5 +3802,221 @@
 			"frame": "sheet",
 			"tone": "muted"
 		}
+	},
+	"ticket-handover": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Request a booking",
+			"headingLevel": "h1",
+			"lead": "This card asks for a day. We ring to agree it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Registration number",
+					"name": "registration",
+					"type": "text",
+					"required": false,
+					"placeholder": "",
+					"hint": "Only if you have it to hand"
+				},
+				{
+					"id": "item-2",
+					"label": "Car make and model",
+					"name": "vehicle",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Preferred day",
+					"name": "day",
+					"type": "date",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "What does it need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Car servicing",
+							"value": "Car servicing"
+						},
+						{
+							"id": "o1",
+							"label": "Brakes",
+							"value": "Brakes"
+						},
+						{
+							"id": "o2",
+							"label": "Tyres and wheels",
+							"value": "Tyres and wheels"
+						},
+						{
+							"id": "o3",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					]
+				},
+				{
+					"id": "handover",
+					"name": "handover",
+					"label": "Leaving the car",
+					"type": "select",
+					"required": false,
+					"placeholder": "Decide later",
+					"options": [
+						{
+							"id": "desk",
+							"label": "At reception",
+							"value": "At reception"
+						},
+						{
+							"id": "drop",
+							"label": "Key drop",
+							"value": "Key drop"
+						}
+					],
+					"hint": "We’ll confirm how to leave the keys when we call."
+				},
+				{
+					"id": "item-5",
+					"label": "Anything we should know",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-7",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-8",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"frame": "ticket",
+			"tone": "brand"
+		}
+	},
+	"ticket-handover-rtl": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Request a booking",
+			"headingLevel": "h1",
+			"lead": "",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "What does it need?",
+					"name": "service",
+					"type": "checkboxes",
+					"required": false,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Car servicing",
+							"value": "Car servicing"
+						},
+						{
+							"id": "o1",
+							"label": "Brakes",
+							"value": "Brakes"
+						}
+					]
+				},
+				{
+					"id": "handover",
+					"name": "handover",
+					"label": "Leaving the car",
+					"type": "select",
+					"required": false,
+					"placeholder": "Decide later",
+					"options": [
+						{
+							"id": "desk",
+							"label": "At reception",
+							"value": "At reception"
+						},
+						{
+							"id": "drop",
+							"label": "Key drop",
+							"value": "Key drop"
+						}
+					],
+					"hint": "We’ll confirm how to leave the keys when we call."
+				},
+				{
+					"id": "item-2",
+					"label": "Anything we should know",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"frame": "ticket",
+			"tone": "inverse"
+		},
+		"lang": "ar"
 	}
 }
