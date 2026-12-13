@@ -56,6 +56,7 @@ export const STATOR_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'stage-text-line', use: 'Text across a stage ring', fg: 'color.on-stage', bg: 'color.stage-line', state: 'rest', group: 'stage', fixable: false },
   { id: 'stage-text-soft-line', use: 'Supporting text across a stage ring', fg: 'color.stage-line', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false },
   // The product stage, marked words, and pending states in a command's output.
+  { id: 'stage-soft-caption', use: 'Screen captions on the soft product stage', fg: 'color.text', bg: 'color.stage-soft', state: 'rest', group: 'text', fixable: false },
   { id: 'stage-text', use: 'Text on the product stage', fg: 'color.on-stage', bg: 'color.stage', state: 'rest', group: 'stage' },
   { id: 'stage-text-soft', use: 'Supporting text on the product stage', fg: 'color.stage', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false },
   { id: 'highlight-text', use: 'Words marked by the highlighter', fg: 'color.text', bg: 'color.highlight', state: 'rest', group: 'highlight', fixable: false },
