@@ -210,5 +210,216 @@
 			"layout": "split",
 			"marker": "number"
 		}
+	},
+	"unlinked-action": {
+		"props": {
+			"actionLabel": "Get in touch",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"missing-label": {
+		"props": {
+			"actionLabel": "",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		}
+	},
+	"start-at-five": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Draft and edit",
+					"description": "Your editor reads the draft twice and sends back questions, not rewrites."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Publish",
+					"description": "The piece runs in print and online on the same day, with your notes at the end."
+				}
+			],
+			"firstNumber": 5
+		},
+		"variants": {
+			"layout": "split",
+			"marker": "folio"
+		}
+	},
+	"six-parts": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Pitch",
+					"description": "Send a paragraph on what you want to look at and where. Tell us how much time you’ll need."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Go and look",
+					"description": "Spend real time in the place and keep notes, including how long you stayed."
+				},
+				{
+					"id": "record",
+					"title": "Keep a record",
+					"description": "Write down who you spoke to, and when.",
+					"icon": ""
+				},
+				{
+					"id": "check",
+					"title": "Check the facts",
+					"description": "Send each source the facts you plan to use.",
+					"icon": ""
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Draft and edit",
+					"description": "Your editor reads the draft twice and sends back questions, not rewrites."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Publish",
+					"description": "The piece runs in print and online on the same day, with your notes at the end."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"five-parts": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Pitch",
+					"description": "Send a paragraph on what you want to look at and where. Tell us how much time you’ll need."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Go and look",
+					"description": "Spend real time in the place and keep notes, including how long you stayed."
+				},
+				{
+					"id": "record",
+					"title": "Keep a record",
+					"description": "Write down who you spoke to, and when.",
+					"icon": ""
+				},
+				{
+					"id": "check",
+					"title": "Check the facts",
+					"description": "Send each source the facts you plan to use.",
+					"icon": ""
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Draft and edit",
+					"description": "Your editor reads the draft twice and sends back questions, not rewrites."
+				}
+			],
+			"firstNumber": 99
+		},
+		"variants": {
+			"marker": "number"
+		}
+	},
+	"rtl-folios": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "للمساهمين",
+			"heading": "كيف تصل مقالة إلى المجلة",
+			"lead": "طريق واضح بلا مفاجآت.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "اقتراح",
+					"description": "أرسل فقرة عمّا تريد أن تنظر إليه، وأين."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "اذهب وانظر",
+					"description": "اقضِ وقتاً حقيقياً في المكان."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "النشر",
+					"description": "تُنشر المقالة مطبوعة وعلى الإنترنت في اليوم نفسه."
+				}
+			],
+			"firstNumber": 8
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse",
+			"marker": "folio"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"cleared-items": {
+		"props": {
+			"steps": [
+				{
+					"id": "z",
+					"title": "",
+					"description": "",
+					"icon": "mail"
+				},
+				{
+					"id": "a",
+					"title": "The first draft",
+					"description": "",
+					"icon": ""
+				},
+				{
+					"id": "b",
+					"title": "",
+					"description": "Read it out loud to a friend.",
+					"icon": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"marker": "folio"
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [],
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }
