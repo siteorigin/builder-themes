@@ -117,18 +117,16 @@
 					}
 				}
 			],
-			"featured": {
-				"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-				"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "A text link",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/link"
-				}
+			"featuredTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"featuredDescription": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "A text link",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/link"
 			}
 		}
 	},
@@ -160,19 +158,6 @@
 	},
 	"with-pictures": {
 		"props": {
-			"featured": {
-				"title": "Bathroom renovations",
-				"description": "Plan, strip out, plumb and finish with one tradesperson responsible from first visit to last.",
-				"image": {
-					"assetId": "@media:harbour-bathroom",
-					"alt": "A freshly fitted bathroom"
-				},
-				"linkLabel": "See bathrooms",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -230,24 +215,22 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"featuredTitle": "Bathroom renovations",
+			"featuredDescription": "Plan, strip out, plumb and finish with one tradesperson responsible from first visit to last.",
+			"featuredImage": {
+				"assetId": "@media:harbour-bathroom",
+				"alt": "A freshly fitted bathroom"
+			},
+			"featuredLinkLabel": "See bathrooms",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		}
 	},
 	"with-pictures-featured-end": {
 		"props": {
-			"featured": {
-				"title": "Bathroom renovations",
-				"description": "Plan, strip out, plumb and finish.",
-				"image": {
-					"assetId": "@media:harbour-bathroom",
-					"alt": "A freshly fitted bathroom"
-				},
-				"linkLabel": "See bathrooms",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -277,10 +260,631 @@
 						"target": ""
 					}
 				}
+			],
+			"featuredTitle": "Bathroom renovations",
+			"featuredDescription": "Plan, strip out, plumb and finish.",
+			"featuredImage": {
+				"assetId": "@media:harbour-bathroom",
+				"alt": "A freshly fitted bathroom"
+			},
+			"featuredLinkLabel": "See bathrooms",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "service-1",
+					"title": "Blocked drains",
+					"description": "Cleared and checked, with the cause explained.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-2",
+					"title": "Leak repair",
+					"description": "Found and fixed at the source.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "service-3",
+					"title": "Hot water",
+					"description": "Repair or replacement, gas or electric.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-4",
+					"title": "Gas fitting",
+					"description": "Appliances connected and tested.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				},
+				{
+					"id": "service-5",
+					"title": "Maintenance",
+					"description": "Servicing that stops small faults growing.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-6",
+					"title": "Blocked drains",
+					"description": "Cleared and checked, with the cause explained.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/5"
+					}
+				},
+				{
+					"id": "service-7",
+					"title": "Leak repair",
+					"description": "Found and fixed at the source.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-8",
+					"title": "Hot water",
+					"description": "Repair or replacement, gas or electric.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"linkLabel": "Ask us about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/7"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "featured-end"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "السباكة",
+			"heading": "خدماتنا",
+			"lead": "",
+			"items": [
+				{
+					"id": "service-0",
+					"title": "تركيب",
+					"description": "مواعيد المعاينة من ٠٨:٣٠–١٠:٣٠ على مدار الأسبوع",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "service-1",
+					"title": "تسريبات",
+					"description": "مواعيد المعاينة من ٠٨:٣٠–١٠:٣٠ على مدار الأسبوع",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "service-2",
+					"title": "تدفئة",
+					"description": "مواعيد المعاينة من ٠٨:٣٠–١٠:٣٠ على مدار الأسبوع",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"featuredTitle": "مطابخ وحمامات",
+			"featuredDescription": "زيارة وقياس أولاً",
+			"featuredLinkLabel": "اتصل بنا",
+			"featuredLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"featuredImage": {
+				"assetId": "@media:harbour-pipework",
+				"alt": "Copper pipes fixed to a wall"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "featured-end"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Detached",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "notes",
+					"title": "",
+					"description": "We can fit a new stop valve at the same visit.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "open",
+					"title": "Blocked drains",
+					"description": "Cleared and checked, with the cause explained.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Call for an appointment",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
 			]
 		},
 		"variants": {
 			"layout": "featured-end"
+		}
+	},
+	"links-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Call for an appointment",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredLinkLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"cards-only": {
+		"props": {
+			"items": [
+				{
+					"id": "service-1",
+					"title": "Blocked drains",
+					"description": "Cleared and checked, with the cause explained.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-2",
+					"title": "Leak repair",
+					"description": "Found and fixed at the source.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "service-3",
+					"title": "Hot water",
+					"description": "Repair or replacement, gas or electric.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-4",
+					"title": "Gas fitting",
+					"description": "Appliances connected and tested.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				},
+				{
+					"id": "service-5",
+					"title": "Maintenance",
+					"description": "Servicing that stops small faults growing.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredLinkLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"featured-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"featuredTitle": "Bathroom renovations",
+			"featuredDescription": "Plan, strip out, plumb and finish with one tradesperson responsible from the first visit to the last.",
+			"featuredImage": {
+				"assetId": "@media:harbour-pipework",
+				"alt": "Copper pipes fixed to a wall"
+			},
+			"featuredLinkLabel": "Call for an appointment",
+			"featuredLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"empty-all": {
+		"props": {
+			"items": [],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredLinkLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"linked-end": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "service-1",
+					"title": "Blocked drains",
+					"description": "Cleared and checked, with the cause explained.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-2",
+					"title": "Leak repair",
+					"description": "Found and fixed at the source.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				}
+			],
+			"featuredTitle": "Bathroom renovations",
+			"featuredDescription": "Plan, strip out, plumb and finish with one tradesperson responsible from the first visit to the last.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "Call for an appointment",
+			"featuredLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse"
+		}
+	},
+	"odd-with-photo": {
+		"props": {
+			"items": [
+				{
+					"id": "service-1",
+					"title": "Blocked drains",
+					"description": "Cleared and checked, with the cause explained.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-2",
+					"title": "Leak repair",
+					"description": "Found and fixed at the source.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "service-3",
+					"title": "Hot water",
+					"description": "Repair or replacement, gas or electric.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-4",
+					"title": "Gas fitting",
+					"description": "Appliances connected and tested.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				}
+			],
+			"featuredTitle": "Bathroom renovations",
+			"featuredDescription": "Plan, strip out, plumb and finish with one tradesperson responsible from first visit to last.",
+			"featuredImage": {
+				"assetId": "@media:harbour-bathroom",
+				"alt": "A freshly fitted bathroom"
+			},
+			"featuredLinkLabel": "See bathrooms",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"plans": {
+		"props": {
+			"items": [
+				{
+					"id": "loft",
+					"title": "Loft",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:oakline-plan-loft",
+						"alt": "Proposed loft in section"
+					}
+				},
+				{
+					"id": "kitchen",
+					"title": "Kitchen",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:oakline-plan-kitchen",
+						"alt": "Proposed kitchen in section"
+					}
+				},
+				{
+					"id": "bathroom",
+					"title": "Bathroom",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:oakline-plan-bathroom",
+						"alt": "Proposed bathroom in section"
+					}
+				}
+			],
+			"featuredTitle": "An extension",
+			"featuredDescription": "The new room meets the garden at ground level.",
+			"featuredImage": {
+				"assetId": "@media:oakline-plan-extension",
+				"alt": "Extension marked on a section through a house"
+			},
+			"featuredLinkLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"wholePictures": true
 		}
 	}
 }

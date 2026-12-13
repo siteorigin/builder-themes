@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Everything under one roof, or one van",
+			"default": "From a blocked sink to a new bathroom",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,64 +67,52 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The common jobs, and the bigger ones, from a single local team.",
+			"default": "We handle repairs, replacements and the plumbing for a refit.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
-		"featured": {
-			"type": "object",
-			"label": "Featured card",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Title",
-					"default": "The featured item",
-					"sampleDefault": true
-				},
-				"description": {
-					"type": "string",
-					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
-					"multiline": true,
-					"sampleDefault": true
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				"linkLabel": {
-					"type": "string",
-					"label": "Link label",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
+		"featuredTitle": {
+			"type": "string",
+			"label": "Featured title",
+			"default": "Bathroom renovations",
+			"sampleDefault": true,
+			"group": "Featured card",
+			"maxLength": 120
+		},
+		"featuredDescription": {
+			"type": "string",
+			"label": "Featured description",
+			"default": "Plan, strip out, plumb and finish with one tradesperson responsible from the first visit to the last.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Featured card",
+			"maxLength": 500
+		},
+		"featuredImage": {
+			"type": "image",
+			"label": "Featured picture",
 			"default": {
-				"title": "Bathroom renovations",
-				"description": "Plan, strip out, plumb and finish with one tradesperson responsible from the first visit to the last.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+				"assetId": null,
+				"alt": ""
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"group": "Featured card"
+		},
+		"featuredLinkLabel": {
+			"type": "string",
+			"label": "Featured link label",
+			"default": "",
+			"group": "Featured card",
+			"maxLength": 80
+		},
+		"featuredLink": {
+			"type": "link",
+			"label": "Featured link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Featured card"
 		},
 		"items": {
 			"type": "list",
@@ -242,12 +230,23 @@
 			"titleField": "title",
 			"min": 2,
 			"sampleDefault": true
+		},
+		"wholePictures": {
+			"type": "boolean",
+			"label": "Keep pictures whole",
+			"default": false,
+			"group": "Pictures",
+			"description": "Fit the entire image in each frame. Useful for plans and diagrams."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"featuredTitle",
+		"featuredDescription",
+		"featuredImage",
+		"featuredLinkLabel",
 		"items.title",
 		"items.description",
 		"items.image",
@@ -300,38 +299,33 @@
 							"children": [
 								{
 									"kind": "text",
-									"id": "md-featured-title",
+									"id": "featuredTitle",
 									"tag": "h3",
 									"text": {
-										"$prop": "featured",
-										"field": "title"
+										"$prop": "featuredTitle"
 									},
 									"itemHeading": true
 								},
 								{
 									"kind": "text",
-									"id": "md-featured-description",
+									"id": "featuredText",
 									"tag": "p",
 									"text": {
-										"$prop": "featured",
-										"field": "description"
+										"$prop": "featuredDescription"
 									}
 								},
 								{
 									"kind": "link",
 									"id": "md-featured-link",
 									"link": {
-										"$prop": "featured",
-										"field": "link"
+										"$prop": "featuredLink"
 									},
 									"label": {
-										"$prop": "featured",
-										"field": "linkLabel"
+										"$prop": "featuredLinkLabel"
 									},
 									"appearance": "text",
 									"when": {
-										"$prop": "featured",
-										"field": "linkLabel"
+										"$prop": "featuredLinkLabel"
 									}
 								}
 							]
@@ -487,7 +481,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"aspectRatio"
 			]
 		},
 		"card": {
@@ -547,6 +542,15 @@
 				"transitionEasing"
 			],
 			"list": "items"
+		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -579,5 +583,9 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage",
+		"featuredImage"
+	]
 }

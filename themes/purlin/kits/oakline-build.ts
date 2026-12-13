@@ -118,7 +118,10 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           heading: 'Five kinds of building work',
           headingLevel: 'h1',
           lead: 'Each planned around the house you have.',
-          featured: { title: 'House extensions', description: 'A kitchen that opens to the garden, a bigger living room or a ground-floor bedroom. We build the shell, the roof and the finish.', image: sampleImage('oakline-plan-extension'), linkLabel: '', link: NO_LINK },
+          featuredTitle: 'House extensions',
+          featuredDescription: 'A kitchen that opens to the garden, a bigger living room or a ground-floor bedroom. We build the shell, the roof and the finish.',
+          featuredImage: sampleImage('oakline-plan-extension'),
+          wholePictures: true,
           items: [
             { title: 'Loft conversions', description: 'A roof space turned into a bedroom or office, with new stairs, insulation and a rooflight.', image: sampleImage('oakline-plan-loft'), linkLabel: '', link: NO_LINK },
             { title: 'Kitchen renovation', description: 'We take the old kitchen out, rebuild the room and fit the new one, arranging the trades as we go.', image: sampleImage('oakline-plan-kitchen'), linkLabel: '', link: NO_LINK },

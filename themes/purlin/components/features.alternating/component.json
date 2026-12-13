@@ -68,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Real work from around Harbour Bay, with the same tidy approach on every one.",
+			"default": "A few of our recent jobs around Harbour Bay.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -423,7 +423,11 @@
 			"label": "Row image",
 			"styleControls": [
 				"objectPosition",
-				"aspectRatio"
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		}
@@ -461,5 +465,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"rowImage"
+	]
 }

@@ -439,5 +439,787 @@
 				}
 			}
 		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "service-1",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Blocked drains",
+					"description": "Sinks, toilets and outside drains cleared, with the cause explained.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-2",
+					"icon": "wrench",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Leak repair",
+					"description": "Taps, pipes and joints found and fixed.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "service-3",
+					"icon": "flame",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hot water",
+					"description": "Repairs and replacements for gas and electric systems.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-4",
+					"icon": "bath",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Bathrooms",
+					"description": "Fixtures, tapware and waterproofing, from strip-out to finish.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				},
+				{
+					"id": "service-5",
+					"icon": "thermometer",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Heating",
+					"description": "Radiators, boilers and servicing before the cold sets in.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-6",
+					"icon": "alarm-clock",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Urgent callouts",
+					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/5"
+					}
+				},
+				{
+					"id": "service-7",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Blocked drains",
+					"description": "Sinks, toilets and outside drains cleared, with the cause explained.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-8",
+					"icon": "wrench",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Leak repair",
+					"description": "Taps, pipes and joints found and fixed.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/7"
+					}
+				},
+				{
+					"id": "service-9",
+					"icon": "flame",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hot water",
+					"description": "Repairs and replacements for gas and electric systems.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-10",
+					"icon": "bath",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Bathrooms",
+					"description": "Fixtures, tapware and waterproofing, from strip-out to finish.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/9"
+					}
+				},
+				{
+					"id": "service-11",
+					"icon": "thermometer",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Heating",
+					"description": "Radiators, boilers and servicing before the cold sets in.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-12",
+					"icon": "alarm-clock",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Urgent callouts",
+					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"linkLabel": "Ask us about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/11"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "four-columns"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "السباكة",
+			"heading": "خدماتنا",
+			"lead": "",
+			"items": [
+				{
+					"id": "service-0",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "تركيب",
+					"description": "مواعيد المعاينة من ٠٨:٣٠–١٠:٣٠ على مدار الأسبوع",
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "service-1",
+					"icon": "wrench",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "تسريبات",
+					"description": "مواعيد المعاينة من ٠٨:٣٠–١٠:٣٠ على مدار الأسبوع",
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "service-2",
+					"icon": "flame",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "تدفئة",
+					"description": "مواعيد المعاينة من ٠٨:٣٠–١٠:٣٠ على مدار الأسبوع",
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "sticky-split"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"linkLabel": "Detached",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "notes",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "We can fit a new stop valve at the same visit.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo",
+					"icon": "droplet",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "open",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Blocked drains",
+					"description": "Sinks, toilets and outside drains cleared, with the cause explained.",
+					"linkLabel": "Call for an appointment",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		}
+	},
+	"links-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"linkLabel": "Call for an appointment",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"plain": {
+		"props": {
+			"icons": false,
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Blocked drains",
+					"description": "Sinks, toilets and outside drains cleared, with the cause explained.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "wrench",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Leak repair",
+					"description": "Taps, pipes and joints found and fixed.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "flame",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hot water",
+					"description": "Repairs and replacements for gas and electric systems.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "bath",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Bathrooms",
+					"description": "Fixtures, tapware and waterproofing, from strip-out to finish.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		}
+	},
+	"plain-pinned": {
+		"props": {
+			"items": [
+				{
+					"id": "service-1",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Blocked drains",
+					"description": "Sinks, toilets and outside drains cleared, with the cause explained.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-2",
+					"icon": "wrench",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Leak repair",
+					"description": "Taps, pipes and joints found and fixed.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "service-3",
+					"icon": "flame",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hot water",
+					"description": "Repairs and replacements for gas and electric systems.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-4",
+					"icon": "bath",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Bathrooms",
+					"description": "Fixtures, tapware and waterproofing, from strip-out to finish.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				},
+				{
+					"id": "service-5",
+					"icon": "thermometer",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Heating",
+					"description": "Radiators, boilers and servicing before the cold sets in.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-6",
+					"icon": "alarm-clock",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Urgent callouts",
+					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/5"
+					}
+				},
+				{
+					"id": "service-7",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Blocked drains",
+					"description": "Sinks, toilets and outside drains cleared, with the cause explained.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-8",
+					"icon": "wrench",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Leak repair",
+					"description": "Taps, pipes and joints found and fixed.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/7"
+					}
+				},
+				{
+					"id": "service-9",
+					"icon": "flame",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hot water",
+					"description": "Repairs and replacements for gas and electric systems.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-10",
+					"icon": "bath",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Bathrooms",
+					"description": "Fixtures, tapware and waterproofing, from strip-out to finish.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/9"
+					}
+				},
+				{
+					"id": "service-11",
+					"icon": "thermometer",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Heating",
+					"description": "Radiators, boilers and servicing before the cold sets in.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-12",
+					"icon": "alarm-clock",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Urgent callouts",
+					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"linkLabel": "Ask us about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/11"
+					}
+				}
+			],
+			"icons": false
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"tone": "brand"
+		}
+	},
+	"link-stress": {
+		"props": {
+			"items": [
+				{
+					"id": "service-8",
+					"icon": "wrench",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Leak repair",
+					"description": "Taps, pipes and joints found and fixed.",
+					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				},
+				{
+					"id": "service-9",
+					"icon": "flame",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hot water",
+					"description": "Repairs and replacements for gas and electric systems.",
+					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				},
+				{
+					"id": "service-10",
+					"icon": "bath",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Bathrooms",
+					"description": "Fixtures, tapware and waterproofing, from strip-out to finish.",
+					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				},
+				{
+					"id": "service-11",
+					"icon": "thermometer",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Heating",
+					"description": "Radiators, boilers and servicing before the cold sets in.",
+					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				},
+				{
+					"id": "service-12",
+					"icon": "alarm-clock",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Urgent callouts",
+					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"unit-linked": {
+		"props": {
+			"eyebrow": "",
+			"heading": "What we repair",
+			"lead": "If yours is not listed, ask.",
+			"items": [
+				{
+					"id": "service-8",
+					"icon": "wrench",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Leak repair",
+					"description": "Taps, pipes and joints found and fixed.",
+					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				},
+				{
+					"id": "service-9",
+					"icon": "flame",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hot water",
+					"description": "Repairs and replacements for gas and electric systems.",
+					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				},
+				{
+					"id": "service-10",
+					"icon": "bath",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Bathrooms",
+					"description": "Fixtures, tapware and waterproofing, from strip-out to finish.",
+					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				},
+				{
+					"id": "service-11",
+					"icon": "thermometer",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Heating",
+					"description": "Radiators, boilers and servicing before the cold sets in.",
+					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				},
+				{
+					"id": "service-12",
+					"icon": "alarm-clock",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Urgent callouts",
+					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"linkLabel": "Ask about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "unit",
+			"tone": "inverse"
+		}
 	}
 }

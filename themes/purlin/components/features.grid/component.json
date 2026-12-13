@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"description": "A ruled grid or list of services with optional icon keys, photographs and links. The wall unit sets the names and descriptions on a single appliance, without pictures.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -62,7 +62,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us what is wrong and we will book a time to look at it.",
+			"default": "Tell us what went wrong and when we can come and look.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -207,6 +207,22 @@
 			"max": 12,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"icons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"group": "Cards",
+			"description": "Cards with a picture use it in place of the icon.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "unit"
+					},
+					"effect": "hide"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -456,8 +472,13 @@
 			"nodeId": "cardImage",
 			"label": "Card picture",
 			"styleControls": [
-				"height",
-				"maxWidth"
+				"maxWidth",
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -469,7 +490,8 @@
 				"background",
 				"width",
 				"height"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -529,5 +551,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }
