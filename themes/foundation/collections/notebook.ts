@@ -97,10 +97,10 @@ export const NOTEBOOK_LAYOUT = collectionLayout(
       ])
     ], { start: '0', end: 'space.lg' });
 
-    const turn = { textStyle: tok('text.body'), customCss: FINGERTIP };
+    const turn = { base: { textStyle: tok('text.h3'), customCss: `${FINGERTIP}; flex: 0 1 45%; text-wrap: balance` }, phone: { customCss: `${FINGERTIP}; flex: 1 1 100%` } };
     const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, justify: 'space-between', columnGap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', paddingBlockStart: tok('space.lg') } } }, [
       b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous note', when: { $entry: 'prevEntry' }, styles: turn }),
-      b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next note', when: { $entry: 'nextEntry' }, styles: turn })
+      b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next note', when: { $entry: 'nextEntry' }, styles: { ...turn, base: { ...turn.base, customCss: `${turn.base.customCss}; justify-content: flex-end; text-align: end; margin-inline-start: auto` }, phone: { customCss: `${turn.phone.customCss}; justify-content: flex-start; text-align: start` } } })
     ]);
     return [
       b.el('article', 'article', { name: 'Note', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingInline: tok('space.sm'), paddingBlockStart: tok('space.sm'), paddingBlockEnd: tok('space.2xl') } } }, [
@@ -148,7 +148,7 @@ export const SPREAD_LAYOUT = collectionLayout(
       id: 'none',
       kind: 'repeat',
       name: 'Message while there are no notes',
-      list: { $query: { collectionId: '$current', limit: 1 }, empty: 'The first page is still blank. Please come back soon.' },
+      list: { $query: { collectionId: '$current', limit: 1 }, empty: 'The first page is still blank.' },
       children: [b.el('found', 'div', { name: 'Nothing to draw', styles: { base: { customCss: 'display: none' } } }, [])]
     } as GraphNode;
     // The reader's page: ruled and left blank. After an odd note it is the page facing it; after an even one it runs
@@ -171,7 +171,12 @@ export const SPREAD_LAYOUT = collectionLayout(
         base: { ...SHEET, layout: 'row', wrap: true, gap: '0px', align: 'start', background: 'linear-gradient(90deg, transparent 47%, color-mix(in srgb, var(--so-color-text) 7%, transparent) 49.9%, color-mix(in srgb, var(--so-color-text) 22%, transparent) 50%, color-mix(in srgb, var(--so-color-text) 5%, transparent) 50.1%, transparent 52%), var(--so-color-surface)' },
         phone: { background: tok('color.surface') }
       }
-    }, ['loop', 'none', yours]);
+    }, [
+      // A line of its own over the reader's page, set for the message alone: while there are notes it has no height.
+      b.el('first-page', 'div', { name: 'First page', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'flex: 0 0 100%; font-weight: 400; font-style: italic; font-size: 1.5rem; line-height: 12rem; text-indent: 3rem' }, phone: { customCss: 'flex: 0 0 100%; font-weight: 400; font-style: italic; font-size: 1.25rem; line-height: 6rem; text-indent: 1.5rem' } } }, ['none']),
+      'loop',
+      yours
+    ]);
     return [b.el('index', 'section', { name: 'Index', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') }, phone: { paddingInline: tok('space.sm') } } }, [spread])];
   }
 );
