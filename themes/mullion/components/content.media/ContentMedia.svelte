@@ -14,10 +14,11 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'A visit to the studio',
 		headingLevel = 'h2',
 		body = [],
 		points,
+		showMarks = true,
 		image = { src: null, alt: '' },
 		caption = '',
 		actionLabel = '',
@@ -25,6 +26,7 @@
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',
+		variant_fit = 'cover',
 		variant_layout = 'default',
 		so_text,
 		so_oi,
@@ -46,35 +48,41 @@
 		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
 	};
 
+	const shape = $derived(Number(image?.width) > 0 && Number(image?.height) > 0 ? image.width / image.height : 1.5);
+	const sizes = '(min-width: 768px) 75vw, 100vw';
 	const hasPlate = $derived(has(image) || so_editing === true);
 </script>
 
 {#snippet picture()}
-	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes={cropped(image, 3 / 2, '(min-width: 768px) 70vw, 100vw')} class={['media__image', so_o?.media]} />
-		{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+	<figure class={['media__frame', so_o?.frame]} style:--media-shape={shape}>
+		<div class="media__plate">
+			<SoImage {image} eager={so_eager} sizes={variant_fit === 'contain' ? sizes : cropped(image, 3 / 2, sizes)} class={['media__image', so_o?.media]} />
+		</div>
+		{#if has(image) && has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 	</figure>
 {/snippet}
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--fit-${variant_fit}`, `media--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
 		{#if hasPlate && variant_layout !== 'media-end'}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['media__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}
 				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
 			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
 			{#if has(points)}
-				<ul class={['media__points', so_o?.points]}>
+				<ul role="list" class={['media__points', so_o?.points]}>
 					{#each points as point (point.id)}
-						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-						</li>
+						{#if has(point.text)}
+							<li class="media__point">
+								{#if showMarks}<span aria-hidden="true" class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>{/if}
+								<span data-so-text={so_text?.('points.text', point.id)} class={['media__detail', so_o?.point, so_oi?.[point.id]?.point]}>{point.text}</span>
+							</li>
+						{/if}
 					{/each}
 				</ul>
 			{/if}
@@ -138,11 +146,27 @@
 		min-width: 0;
 		margin: 0;
 	}
-	:where(.media__frame) :global(.media__image) {
+	:where(.media__plate) :global(.media__image) {
+		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		object-position: 50% 30%;
 		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	/* A whole print and its caption share an edge, even for a narrow portrait. */
+	:where(.media--fit-contain) .media__frame {
+		width: min(100%, max(12rem, calc(var(--media-shape) * 76svh)));
+		margin-inline: auto;
+	}
+	.media__plate {
+		overflow: clip;
+	}
+	:where(.media--fit-contain .media__plate) :global(.media__image) {
+		aspect-ratio: var(--media-shape);
+		max-height: 76svh;
+		object-fit: contain;
+		object-position: center;
+		background-color: var(--so-color-mat, var(--so-color-surface-alt));
 	}
 	.media__caption {
 		max-width: 60ch;
@@ -176,6 +200,7 @@
 		color: var(--media-quiet, var(--so-color-muted));
 	}
 	.media__heading {
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -212,6 +237,9 @@
 	:where(.media--tone-inverse) .media__point {
 		border-color: color-mix(in srgb, currentColor 24%, transparent);
 	}
+	.media__detail {
+		min-width: 0;
+	}
 	.media__mark {
 		display: inline-flex;
 		flex: none;
@@ -227,9 +255,18 @@
 	:where(.media__actions) :global(.media__link) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
+		min-height: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
 	}
 
+	/* An unlinked button is only drawn in the editor. An empty row must leave no space. */
+	.media__points:where(:not(:has(.media__point))),
+	.media__actions:where(:not(:has(> :global(*)))),
+	.media__content:where(:not(:has(.media__eyebrow, .media__heading, :global(.media__body), .media__point, :global(.media__action), :global(.media__link)))),
+	.media:where(:not(:has(.media__frame, .media__eyebrow, .media__heading, :global(.media__body), .media__point, :global(.media__action), :global(.media__link)))) {
+		display: none;
+	}
 	/* From tablet up both layouts give the picture its share of the site grid. */
 	@media (min-width: 768px) {
 		.media__inner {
@@ -268,6 +305,10 @@
 			:where(.media__inner:has(> .media__frame)) .media__heading {
 				margin-block-end: auto;
 			}
+		}
+		/* A picture on its own can use the whole grid. */
+		:where(.media__inner:not(:has(.media__eyebrow, .media__heading, :global(.media__body), .media__point, :global(.media__action), :global(.media__link))) > .media__frame) {
+			grid-column: 1 / -1;
 		}
 		/* Text with no picture keeps its measure from the start of the grid. */
 		:where(.media__inner:not(:has(> .media__frame)) > .media__content) {

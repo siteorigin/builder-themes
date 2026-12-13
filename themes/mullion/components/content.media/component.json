@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "One large picture with a caption under it and narrow text in the margin beside it: a heading, a paragraph or two, a ruled list of points and up to two actions. The picture can come first or last.",
+	"description": "Set a short story beside a large picture. Add a caption, a ruled list with optional check marks and up to two ways to continue.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A visit to the studio",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,7 +71,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "Start at the long table by the window. The work is laid out there in the order it was made, from first pencil marks to finished prints."
 						}
 					]
 				},
@@ -79,7 +79,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Visits are by appointment. Let us know what you would like to see when you write."
 						}
 					]
 				}
@@ -87,6 +87,13 @@
 			"group": "Text",
 			"codeForm": "blocks",
 			"sampleDefault": true
+		},
+		"showMarks": {
+			"type": "boolean",
+			"label": "Check marks beside points",
+			"default": true,
+			"group": "Text",
+			"description": "Turn off to show just the ruled lines, for a list of details or credits."
 		},
 		"points": {
 			"type": "list",
@@ -96,22 +103,22 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
-					"default": "A short detail worth checking off",
+					"default": "Look at framing samples",
 					"sampleDefault": true
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "Look through the sketchbooks"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "Compare papers and inks"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
+					"text": "Choose a size on the studio wall"
 				}
 			],
 			"max": 6,
@@ -126,13 +133,14 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "Fill the frame with a crop, or choose Whole picture to keep all four edges."
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "Shown under the picture in small text: what it shows, where and when.",
+			"description": "A short note under the picture, for its title, place or date. Hidden without a picture.",
 			"group": "Media"
 		},
 		"actionLabel": {
@@ -176,6 +184,41 @@
 		"linkLabel",
 		"points.text"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"link"
+				]
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"frame",
+					"caption"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -193,9 +236,15 @@
 							"tag": "figcaption",
 							"text": {
 								"$prop": "caption"
+							},
+							"when": {
+								"$prop": "caption"
 							}
 						}
-					]
+					],
+					"when": {
+						"$prop": "image"
+					}
 				},
 				{
 					"kind": "element",
@@ -343,6 +392,15 @@
 				"rowGap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -370,6 +428,16 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"point": {
+			"nodeId": "point",
+			"label": "Point text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "points"
 		},
 		"mark": {
 			"nodeId": "mark",
@@ -404,7 +472,12 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"action": {
@@ -468,7 +541,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -490,6 +563,22 @@
 					"label": "Image last"
 				}
 			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
+				}
+			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"media"
+	]
 }

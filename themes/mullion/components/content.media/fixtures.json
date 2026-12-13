@@ -255,13 +255,13 @@
 	},
 	"portrait-picture": {
 		"props": {
-			"heading": "A portrait picture",
+			"heading": "Chapter",
 			"body": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A long, low house of timber and brick, set into a meadow so that the eaves are the first thing you see. We worked with the family for a year before the first drawing was made."
+							"text": "He keeps his chair by the window, next to a shelf full of books. We made this portrait there, over a mug of tea."
 						}
 					]
 				}
@@ -270,7 +270,7 @@
 				"assetId": "@media:ph-chapter-1",
 				"alt": "An older man seated by a window"
 			},
-			"caption": "Chapter, 2023.",
+			"caption": "From the series At Home, 2023.",
 			"points": []
 		}
 	},
@@ -440,6 +440,120 @@
 					"rowGap": "32px"
 				}
 			}
+		}
+	},
+	"whole-portrait": {
+		"variants": {
+			"tone": "muted",
+			"fit": "contain",
+			"layout": "media-end"
+		},
+		"props": {
+			"heading": "Chapter",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "He keeps his chair by the window, next to a shelf full of books. We made this portrait there, over a mug of tea."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ph-chapter-1",
+				"alt": "An older man seated by a window"
+			},
+			"caption": "From the series At Home, 2023.",
+			"points": [],
+			"eyebrow": "Portraits",
+			"actionLabel": "See the series",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/series"
+			}
+		}
+	},
+	"credits": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "The landing",
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A bentwood chair beside a blue wall and red handrail"
+			},
+			"body": [],
+			"showMarks": false,
+			"points": [
+				{
+					"id": "j",
+					"text": "Joinery by Arthur Mill"
+				},
+				{
+					"id": "blank",
+					"text": ""
+				},
+				{
+					"id": "p",
+					"text": "Paint mixed by the studio"
+				}
+			]
+		}
+	},
+	"caption-without-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Near the harbour",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "An old caption that belongs to the removed photograph.",
+			"linkLabel": "Read on",
+			"link": {
+				"type": "none"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [
+				{
+					"id": "p",
+					"text": ""
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "",
+			"actionLabel": "Ask about a visit",
+			"actionLink": {
+				"type": "none"
+			}
+		}
+	},
+	"picture-only": {
+		"variants": {
+			"fit": "contain"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-weather-1",
+				"alt": "A single acacia tree beneath a low cloud"
+			},
+			"caption": "Weather, linocut on paper.",
+			"heading": "",
+			"points": [],
+			"body": []
 		}
 	}
 }
