@@ -448,6 +448,14 @@
 	   resting underline; under the pointer, or pressed, the name turns to that colour and underlines. Focus rings the
 	   whole person. */
 	:where(.team__name, .team__row-name) :global(.team__link) {
+		--team-inset: max(0px, (2.75rem - 1lh) / 2);
+		display: inline-block;
+		vertical-align: top;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		max-width: 100%;
+		margin-block: calc(-1 * var(--team-inset));
+		padding-block: var(--team-inset);
 		color: inherit;
 		text-decoration: none;
 		text-decoration-thickness: 1px;

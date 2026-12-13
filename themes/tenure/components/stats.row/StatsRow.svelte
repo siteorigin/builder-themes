@@ -330,6 +330,14 @@
 	/* A linked figure has one link, the line naming where it leads, and its target covers the whole figure. The arrow
 	   is joined to the last word, so it never wraps onto a line alone. */
 	:where(.stats__figure) :global(.stats__link) {
+		--stats-inset: max(0px, (2.75rem - 1lh) / 2);
+		display: inline-block;
+		vertical-align: top;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		max-width: 100%;
+		margin-block: calc(-1 * var(--stats-inset));
+		padding-block: var(--stats-inset);
 		color: inherit;
 		text-decoration: none;
 	}

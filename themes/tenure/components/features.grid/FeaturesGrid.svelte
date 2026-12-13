@@ -309,6 +309,10 @@
 	}
 	/* Linked names are their own target, above the row's: underlined at rest, so a visitor sees they lead to the person. */
 	:where(.features__advisers) :global(.features__advisers-link) {
+		display: flex;
+		align-items: center;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
 		position: relative;
 		z-index: 1;
 		color: inherit;
@@ -318,11 +322,10 @@
 		text-underline-offset: 0.2em;
 	}
 	/* The name has its own target. With a portrait the same link covers both name and face. */
-	:where(.features__advisers) :global(.features__advisers-link::after) {
+	:where(.features__advisers--portrait) :global(.features__advisers-link::after) {
 		content: '';
 		position: absolute;
-		inset-inline: min(0px, calc((100% - 2.75rem) / 2));
-		inset-block: min(0px, calc((100% - 2.8rem) / 2));
+		inset: 0;
 	}
 	.features__advisers:where(.features__advisers--portrait:has(:global(.features__advisers-link))) {
 		position: relative;
@@ -352,6 +355,14 @@
 	/* A title that is the row's link closes on an arrow in the action colour, as a person's name does, so a phone visitor
 	   sees where it leads. */
 	:where(.features__title) :global(.features__title-link) {
+		--features-inset: max(0px, (2.75rem - 1lh) / 2);
+		display: inline-block;
+		vertical-align: top;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		max-width: 100%;
+		margin-block: calc(-1 * var(--features-inset));
+		padding-block: var(--features-inset);
 		color: inherit;
 		text-decoration: none;
 	}
