@@ -1,0 +1,268 @@
+{
+	"empty": {
+		"props": { "heading": "", "lead": "", "items": [] }
+	},
+	"blank-rows": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [ { "id": "task-1", "task": "", "note": "" }, { "id": "task-2", "task": " ", "note": "" } ]
+		}
+	},
+	"blank-between": {
+		"props": {
+			"items": [
+				{ "id": "task-1", "task": "", "note": "" },
+				{ "id": "task-2", "task": " ", "note": "" },
+				{ "id": "task-1", "task": "Take a picture from the doorway", "note": "Try to get the window and the floor in the same shot." },
+				{ "id": "task-2", "task": "Measure the longest wall", "note": "A rough length is enough for a first conversation." },
+				{
+					"id": "task-3",
+					"task": "Choose one thing that has to stay",
+					"note": "A chair, the cooker or even the hook by the back door."
+				}
+			]
+		}
+	},
+	"notes-alone": {
+		"props": { "items": [ { "id": "task-1", "task": "", "note": "Bring a notebook and something to write with." } ] }
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{ "id": "task-1", "task": "Take a picture from the doorway", "note": "Try to get the window and the floor in the same shot." }
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"items": [
+				{ "id": "task-1", "task": "A floor plan", "note": "" },
+				{ "id": "task-2", "task": "Measurements", "note": "" },
+				{ "id": "task-3", "task": "A note on the light", "note": "Bring a spare if you have one." },
+				{ "id": "task-4", "task": "Your favourite colour", "note": "" },
+				{ "id": "task-5", "task": "Wood samples", "note": "" },
+				{ "id": "task-6", "task": "A spare tile", "note": "" },
+				{ "id": "task-7", "task": "The name of your paint", "note": "" },
+				{ "id": "task-8", "task": "Swatches", "note": "" },
+				{ "id": "task-9", "task": "A picture from outside", "note": "" },
+				{ "id": "task-10", "task": "Keys", "note": "" },
+				{ "id": "task-11", "task": "Your list of questions", "note": "" },
+				{ "id": "task-12", "task": "A calendar", "note": "" },
+				{ "id": "task-13", "task": "Pencils", "note": "" },
+				{ "id": "task-14", "task": "Eraser", "note": "" },
+				{ "id": "task-15", "task": "Scissors", "note": "" },
+				{ "id": "task-16", "task": "Glue", "note": "" },
+				{ "id": "task-17", "task": "A spool of thread", "note": "" },
+				{ "id": "task-18", "task": "A sketchbook", "note": "" },
+				{ "id": "task-19", "task": "Card", "note": "" },
+				{ "id": "task-20", "task": "A door handle", "note": "" },
+				{ "id": "task-21", "task": "A paper bag", "note": "" },
+				{ "id": "task-22", "task": "A small tape measure", "note": "" },
+				{ "id": "task-23", "task": "A box for samples", "note": "" },
+				{ "id": "task-24", "task": "The house number", "note": "" }
+			]
+		},
+		"variants": { "layout": "columns" }
+	},
+	"no-intro": {
+		"props": { "heading": "", "lead": "" }
+	},
+	"no-progress": {
+		"props": {
+			"showProgress": false,
+			"heading": "What to bring",
+			"lead": "",
+			"items": [
+				{ "id": "task-1", "task": "A pencil", "note": "" },
+				{ "id": "task-2", "task": "Two sheets of card", "note": "" },
+				{ "id": "task-3", "task": "A ruler", "note": "" },
+				{ "id": "task-4", "task": "A pair of scissors", "note": "" },
+				{ "id": "task-5", "task": "Removable tape", "note": "" },
+				{ "id": "task-6", "task": "Scraps of cloth", "note": "" }
+			]
+		}
+	},
+	"no-reset": {
+		"props": { "resetLabel": "" }
+	},
+	"no-labels": {
+		"props": { "progressLabel": "", "completeLabel": "", "resetLabel": "" }
+	},
+	"compact": {
+		"props": {
+			"heading": "What to bring",
+			"lead": "",
+			"items": [
+				{ "id": "task-1", "task": "A pencil", "note": "" },
+				{ "id": "task-2", "task": "Two sheets of card", "note": "" },
+				{ "id": "task-3", "task": "A ruler", "note": "" },
+				{ "id": "task-4", "task": "A pair of scissors", "note": "" },
+				{ "id": "task-5", "task": "Removable tape", "note": "" },
+				{ "id": "task-6", "task": "Scraps of cloth", "note": "" }
+			]
+		},
+		"variants": { "layout": "compact", "tone": "muted" }
+	},
+	"compact-count": {
+		"props": {
+			"heading": "What to bring",
+			"lead": "",
+			"items": [
+				{ "id": "task-1", "task": "A pencil", "note": "" },
+				{ "id": "task-2", "task": "Two sheets of card", "note": "" },
+				{ "id": "task-3", "task": "A ruler", "note": "" },
+				{ "id": "task-4", "task": "A pair of scissors", "note": "" },
+				{ "id": "task-5", "task": "Removable tape", "note": "" },
+				{ "id": "task-6", "task": "Scraps of cloth", "note": "" }
+			],
+			"showProgress": true
+		},
+		"variants": { "layout": "compact" }
+	},
+	"columns": {
+		"props": {
+			"heading": "What to bring",
+			"lead": "",
+			"items": [
+				{ "id": "task-1", "task": "A pencil", "note": "" },
+				{ "id": "task-2", "task": "Two sheets of card", "note": "" },
+				{ "id": "task-3", "task": "A ruler", "note": "" },
+				{ "id": "task-4", "task": "A pair of scissors", "note": "" },
+				{ "id": "task-5", "task": "Removable tape", "note": "" },
+				{ "id": "task-6", "task": "Scraps of cloth", "note": "" }
+			]
+		},
+		"variants": { "layout": "columns", "tone": "inverse" }
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "task-1",
+					"task": "Take a picture from the one spot in the room where the light changes most in the course of a day",
+					"note": "If that spot is by the window, stand against the wall so you can see both the window frame and the different colours on the floor."
+				},
+				{
+					"id": "task-2",
+					"task": "BringTheLongestNameOnAnyOfYourPaintSampleCardsSoWeCanMatchTheColour",
+					"note": "MahoganyAndSeaGreenAndSmokyBirchBark"
+				}
+			],
+			"resetLabel": "Untick everything on this list to start again",
+			"progressLabel": "Tasks completed before your first appointment",
+			"completeLabel": "That’s everything you’ll need for the first appointment."
+		}
+	},
+	"inverse": {
+		"props": {
+			"items": [
+				{
+					"id": "task-1",
+					"task": "Take a picture from the one spot in the room where the light changes most in the course of a day",
+					"note": "If that spot is by the window, stand against the wall so you can see both the window frame and the different colours on the floor."
+				},
+				{
+					"id": "task-2",
+					"task": "BringTheLongestNameOnAnyOfYourPaintSampleCardsSoWeCanMatchTheColour",
+					"note": "MahoganyAndSeaGreenAndSmokyBirchBark"
+				}
+			],
+			"resetLabel": "Untick everything on this list to start again",
+			"progressLabel": "Tasks completed before your first appointment",
+			"completeLabel": "That’s everything you’ll need for the first appointment."
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "قبل الموعد",
+			"lead": "جهّز هذه الأشياء للمكالمة الأولى.",
+			"items": [
+				{ "id": "task-1", "task": "صورة للغرفة", "note": "صوّرها من عند الباب." },
+				{ "id": "task-2", "task": "طول الجدار", "note": "" },
+				{ "id": "task-3", "task": "قطعة أثاث تريد الاحتفاظ بها", "note": "" }
+			],
+			"resetLabel": "ابدأ من جديد",
+			"progressLabel": "المكتمل",
+			"completeLabel": "انتهى"
+		}
+	},
+	"rtl-columns": {
+		"lang": "ar",
+		"props": {
+			"heading": "قبل الموعد",
+			"lead": "جهّز هذه الأشياء للمكالمة الأولى.",
+			"items": [
+				{ "id": "task-1", "task": "صورة للغرفة", "note": "صوّرها من عند الباب." },
+				{ "id": "task-2", "task": "طول الجدار", "note": "" },
+				{ "id": "task-3", "task": "قطعة أثاث تريد الاحتفاظ بها", "note": "" }
+			],
+			"resetLabel": "ابدأ من جديد",
+			"progressLabel": "المكتمل",
+			"completeLabel": "انتهى"
+		},
+		"variants": { "tone": "inverse", "layout": "columns" }
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"heading": "初回の打ち合わせの前に",
+			"lead": "",
+			"items": [ { "id": "task-1", "task": "部屋の写真", "note": "入り口から撮影してください。" }, { "id": "task-2", "task": "寸法", "note": "" } ],
+			"progressLabel": "完了",
+			"resetLabel": "やり直す",
+			"completeLabel": "準備完了"
+		}
+	},
+	"narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "task-1",
+					"task": "Take a picture from the one spot in the room where the light changes most in the course of a day",
+					"note": "If that spot is by the window, stand against the wall so you can see both the window frame and the different colours on the floor."
+				},
+				{
+					"id": "task-2",
+					"task": "BringTheLongestNameOnAnyOfYourPaintSampleCardsSoWeCanMatchTheColour",
+					"note": "MahoganyAndSeaGreenAndSmokyBirchBark"
+				}
+			],
+			"resetLabel": "Untick everything on this list to start again",
+			"progressLabel": "Tasks completed before your first appointment",
+			"completeLabel": "That’s everything you’ll need for the first appointment."
+		},
+		"variants": { "layout": "columns" },
+		"overrides": { "root": { "base": { "maxWidth": "19rem" } } }
+	},
+	"small-note": {
+		"props": {
+			"items": [
+				{ "id": "task-1", "task": "Take a picture from the doorway", "note": "Try to get the window and the floor in the same shot." },
+				{ "id": "task-2", "task": "Measure the longest wall", "note": "A rough length is enough for a first conversation." },
+				{
+					"id": "task-3",
+					"task": "Choose one thing that has to stay",
+					"note": "A chair, the cooker or even the hook by the back door."
+				}
+			]
+		},
+		"overrides": { "note": { "base": { "textStyle": { "token": "text.small" } } } }
+	},
+	"wide-text": {
+		"props": {
+			"items": [
+				{ "id": "task-1", "task": "Take a picture from the doorway", "note": "Try to get the window and the floor in the same shot." },
+				{ "id": "task-2", "task": "Measure the longest wall", "note": "A rough length is enough for a first conversation." },
+				{
+					"id": "task-3",
+					"task": "Choose one thing that has to stay",
+					"note": "A chair, the cooker or even the hook by the back door."
+				}
+			]
+		},
+		"overrides": { "task": { "base": { "textStyle": { "token": "text.h3" } } } }
+	}
+}
