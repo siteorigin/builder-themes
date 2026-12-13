@@ -507,5 +507,79 @@
 				}
 			]
 		}
+	},
+	"rows": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Use cases",
+			"heading": "Start with your kind of work",
+			"lead": "Pick the route that matches how your team plans.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/1"
+					},
+					"title": "Product teams",
+					"description": "Plan a release as a board, assign each task and review work before it ships.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board of tasks in four columns"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/2"
+					},
+					"title": "Agencies",
+					"description": "Keep several client projects on one timeline, with a review step before anything goes out.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks as bars across four weeks"
+					},
+					"group": "Teams"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/use-cases/3"
+					},
+					"title": "Operations",
+					"description": "Turn a recurring checklist into tasks with owners and due dates that repeat on their own.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary"
+					},
+					"group": "Teams"
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows"
+		},
+		"overrides": {
+			"cardText": {
+				"base": {
+					"maxWidth": "22em"
+				}
+			},
+			"cardImage": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
 	}
 }

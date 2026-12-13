@@ -802,6 +802,14 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"groupHeading": {
+			"nodeId": "groupHeading",
+			"label": "Group heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
 		}
 	},
 	"variantAxes": {

@@ -47,12 +47,14 @@
 			<ul class={['team__grid', so_o?.grid]}>
 				{#each people as person (person.id)}
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
-						{#if has(person.portrait)}
-							<SoImage image={person.portrait} sizes="auto, 100vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
-						{:else}
-							<!-- No portrait yet: the frame keeps its ratio, so the roster lines up, with the person's initials in it. -->
-							<span class={['team__portrait', 'team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</span>
-						{/if}
+						<div class="team__portrait-cell">
+							{#if has(person.portrait)}
+								<SoImage image={person.portrait} sizes="auto, 100vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+							{:else}
+								<!-- No portrait yet: the frame keeps its ratio, so the roster lines up, with the person's initials in it. -->
+								<span class={['team__portrait', 'team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</span>
+							{/if}
+						</div>
 						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
 							{#if has(person.link)}
 								<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
@@ -61,7 +63,7 @@
 							{/if}
 						</svelte:element>
 						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+						{#if has(person.bio)}<div class="team__bio-cell"><p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p></div>{/if}
 					</li>
 				{/each}
 			</ul>
@@ -148,7 +150,7 @@
 	}
 	.team__member {
 		display: grid;
-		grid-template-columns: 5rem minmax(0, 1fr);
+		grid-template-columns: max-content minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-content: start;
 		min-width: 0;
@@ -173,17 +175,23 @@
 		font-size: var(--so-text-h3-size);
 		color: var(--team-muted);
 	}
-	:where(.team__member) :global(.team__portrait), .team__monogram {
+	:where(.team__portrait-cell) :global(img.team__portrait) { display: block; }
+	.team__portrait-cell {
 		grid-column: 1;
 		grid-row: 2 / span 4;
-		width: 100%;
+		min-width: 0;
+	}
+	:where(.team__portrait-cell) :global(.team__portrait), .team__monogram {
+		width: 5rem;
+		max-width: 100%;
 		min-height: 0;
 		aspect-ratio: 1;
 		border-radius: var(--so-radius-md);
 		object-fit: cover;
 		object-position: top;
 	}
-	.team__name, .team__role, .team__bio { grid-column: 2; }
+	.team__name, .team__role, .team__bio-cell { grid-column: 2; }
+	.team__bio-cell { display: flow-root; }
 	.team__name {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -215,9 +223,10 @@
 	@media (min-width: 768px) {
 		.team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.team__member { grid-template-columns: minmax(0, 1fr); }
-		:where(.team__member) :global(.team__portrait), .team__monogram { grid-column: 1; grid-row: auto; aspect-ratio: 4 / 5; }
+		.team__portrait-cell { grid-row: auto; }
+		:where(.team__portrait-cell) :global(.team__portrait), .team__monogram { width: 100%; aspect-ratio: 4 / 5; }
 		.team__monogram { font-size: var(--so-text-h2-size); }
-		.team__name, .team__role, .team__bio { grid-column: 1; }
+		.team__name, .team__role, .team__bio-cell { grid-column: 1; }
 		.team__name { margin-block-start: var(--so-space-md); }
 	}
 	@media (min-width: 1024px) {

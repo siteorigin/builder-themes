@@ -261,7 +261,9 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline"
 			]
 		}
 	},

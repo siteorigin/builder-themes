@@ -1,3 +1,4 @@
+import { NOT_FOUND_CSS } from './not-found.css';
 /* Stator's base stylesheet: the shared primitives, then Stator's own rules (at the end). */
 /** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
 const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'h4', 'lead', 'body', 'small', 'eyebrow', 'stat'];
@@ -48,6 +49,8 @@ const SURFACES = `:where(
  * never taken for a neighbour on the same ground.
  */
 const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
+/** An opening that ends on the full-width stage (`--ends-on-stage`): its foot is the stage's, not the page's ground. */
+const ON_STAGE = ends('--ends-on-stage');
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or only a compact one (an element in a compact Section, such as a callout, would otherwise touch the next
@@ -58,11 +61,11 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}, ${ON_STAGE}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .concat(
     // A Call to action's band is always the page's own ground, so after a section on that ground its panel takes one
     // section's gap, not two.
-    `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}) + section.so-section.cta:not([class*='so-o-'])`
+    `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}, ${ON_STAGE}) + section.so-section.cta:not([class*='so-o-'])`
   )
   .join(',\n');
 
@@ -88,8 +91,10 @@ const ALL_PANELS = (root = '') => {
 export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
-   reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+   reduced-motion rule an id's weight, so it still wins over them. A duration alone would set every property of every
+   element moving, its type size among them, and a page could be drawn for a moment at a size it was leaving: so only
+   an element that names what it moves has anything to move. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-property: none; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -340,7 +345,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :is(.so-btn--primary, .so-btn--light):where([aria-selected='true'], [aria-pressed='true']) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--so-btn-fg, currentColor) 72%, transparent); }
 :is(.so-btn--text, .so-link, .so-plain-link):where([aria-selected='true'], [aria-pressed='true']) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
-.so-img { width: 100%; height: auto; object-fit: cover; }
+.so-img { width: 100%; height: auto; object-fit: cover; filter: brightness(var(--so-picture-light, 1)); }
 .so-img--placeholder {
   display: grid; place-items: center; width: 100%; min-height: 160px; aspect-ratio: 4 / 3;
   /* A quiet frame with its own ground and ink: muted on the soft ground (a checked pair), or on a dark or brand section
@@ -482,16 +487,20 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 /** Stator base stylesheet: reset, document defaults and shared primitive styles, then Stator's own rules. */
 export const STATOR_BASE_CSS = `/* Stator theme base styles */
 ${SHARED_BASE_CSS}
-/* Stator's own rules. Headings and body take Inter's alternates (a tailed l, rounded quotes) so the page reads as one
-   precise voice; figures that sit in columns are set tabular by the component that shows them. */
-h1, h2, h3, h4 { font-feature-settings: 'cv05' 1, 'ss03' 1; }
+/* Stator's own rules. Text takes Inter's alternates (a tailed l, rounded quotes), which headings in another face leave out; figures that sit in columns are set tabular by the component that shows them. */
+body { font-feature-settings: 'cv05' 1, 'ss03' 1; }
+h1, h2 { font-feature-settings: normal; }
 /* Buttons are square-shouldered controls with one pale inner edge on the primary, never a glow. */
 .so-btn--primary { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), var(--so-shadow-sm); }
 .so-btn--primary:where(:active) { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.18); }
 /* Code and commands wherever rich text holds them: no ligatures (a flag's -- stays two hyphens), framed as a terminal. */
 .so-rich code { font-family: var(--so-font-mono); font-size: 0.9em; padding: 0.1em 0.35em; border-radius: var(--so-radius-sm); background: color-mix(in srgb, currentColor 8%, transparent); overflow-wrap: anywhere; font-variant-ligatures: none; }
-.so-rich pre { font-family: var(--so-font-mono); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; padding: var(--so-space-md); border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent); border-radius: var(--so-radius-lg); background: var(--so-color-inverse); color: var(--so-color-on-inverse); font-variant-ligatures: none; }
+.so-rich pre, html .so-rich.so-article-body pre { font-family: var(--so-font-mono); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; padding: var(--so-space-md); border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent); border-radius: var(--so-radius-lg); background: var(--so-color-inverse); color: var(--so-color-on-inverse); font-variant-ligatures: none; }
 .so-rich pre code { padding: 0; background: none; font-size: inherit; }
+/* An entry's text has the Builder's own rules for code, which come later and would leave a block's light text on a light ground: the longer selectors here and above outrank them. */
+html .so-rich.so-article-body code { font-family: var(--so-font-mono); }
+/* A small phone: a command or a terminal table of 39 columns fits inside the block. */
+@media (max-width: 479.98px) { .so-rich pre, html .so-rich.so-article-body pre { padding-inline: var(--so-space-sm); font-size: 0.71875rem; letter-spacing: -0.02em; } }
 /* Headings inside running text (a guide, a release note, a text section) are one step below the page's own h2. */
 .so-rich h2, html .so-rich.so-article-body h2 { font-family: var(--so-text-h2-family); font-weight: var(--so-text-h2-weight); font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); line-height: 1.2; letter-spacing: -0.025em; }
-`;
+${NOT_FOUND_CSS}`;

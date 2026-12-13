@@ -142,5 +142,28 @@
 				}
 			}
 		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Walkthrough",
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			}
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "4/3"
+				}
+			}
+		}
 	}
 }

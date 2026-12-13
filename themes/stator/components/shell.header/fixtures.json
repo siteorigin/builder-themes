@@ -493,5 +493,389 @@
 		"props": {
 			"links": []
 		}
+	},
+	"stage": {
+		"props": {
+			"surface": "stage"
+		}
+	},
+	"handles-set": {
+		"props": {
+			"notice": "A short notice shown on every page, such as a closure or new opening hours.",
+			"noticeLabel": "More details",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"logo": {
+				"assetId": "@media:taskline-board",
+				"alt": "Taskline board"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "70rem"
+				}
+			},
+			"link": {
+				"base": {
+					"minHeight": "3.25rem"
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "2.75rem",
+					"maxWidth": "9rem"
+				}
+			},
+			"notice": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.sm"
+					},
+					"paddingInline": {
+						"token": "space.xl"
+					},
+					"columnGap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"navList": {
+				"base": {
+					"columnGap": {
+						"token": "space.xs"
+					}
+				}
+			}
+		}
+	},
+	"phone-board": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Features",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features"
+					},
+					"sub": false
+				},
+				{
+					"id": "l1",
+					"label": "Boards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boards"
+					},
+					"sub": true
+				},
+				{
+					"id": "l2",
+					"label": "Timelines and dependencies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/timelines"
+					},
+					"sub": true
+				},
+				{
+					"id": "l3",
+					"label": "Pricing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					},
+					"sub": false
+				},
+				{
+					"id": "l4",
+					"label": "Workflows",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workflows"
+					},
+					"sub": false
+				},
+				{
+					"id": "l5",
+					"label": "Help with moving a project from another tool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					},
+					"sub": false
+				},
+				{
+					"id": "l6",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"sub": false
+				}
+			],
+			"ctaLabel": "Start free",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"ctaStyle": "secondary",
+			"phoneMenu": "board"
+		}
+	},
+	"phone-words": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Features",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features"
+					},
+					"sub": false
+				},
+				{
+					"id": "l1",
+					"label": "Boards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boards"
+					},
+					"sub": true
+				},
+				{
+					"id": "l2",
+					"label": "Timelines and dependencies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/timelines"
+					},
+					"sub": true
+				},
+				{
+					"id": "l3",
+					"label": "Pricing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					},
+					"sub": false
+				},
+				{
+					"id": "l4",
+					"label": "Workflows",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workflows"
+					},
+					"sub": false
+				},
+				{
+					"id": "l5",
+					"label": "Help with moving a project from another tool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					},
+					"sub": false
+				},
+				{
+					"id": "l6",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"sub": false
+				}
+			],
+			"ctaLabel": "Start free",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"ctaStyle": "secondary",
+			"phoneMenu": "words"
+		}
+	},
+	"phone-sheet": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Features",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features"
+					},
+					"sub": false
+				},
+				{
+					"id": "l1",
+					"label": "Boards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boards"
+					},
+					"sub": true
+				},
+				{
+					"id": "l2",
+					"label": "Timelines and dependencies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/timelines"
+					},
+					"sub": true
+				},
+				{
+					"id": "l3",
+					"label": "Pricing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					},
+					"sub": false
+				},
+				{
+					"id": "l4",
+					"label": "Workflows",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workflows"
+					},
+					"sub": false
+				},
+				{
+					"id": "l5",
+					"label": "Help with moving a project from another tool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					},
+					"sub": false
+				},
+				{
+					"id": "l6",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"sub": false
+				}
+			],
+			"ctaLabel": "Start free",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"ctaStyle": "secondary",
+			"phoneMenu": "sheet"
+		}
+	},
+	"phone-picker": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Features",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features"
+					},
+					"sub": false
+				},
+				{
+					"id": "l1",
+					"label": "Boards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boards"
+					},
+					"sub": true
+				},
+				{
+					"id": "l2",
+					"label": "Timelines and dependencies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/timelines"
+					},
+					"sub": true
+				},
+				{
+					"id": "l3",
+					"label": "Pricing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					},
+					"sub": false
+				},
+				{
+					"id": "l4",
+					"label": "Workflows",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workflows"
+					},
+					"sub": false
+				},
+				{
+					"id": "l5",
+					"label": "Help with moving a project from another tool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					},
+					"sub": false
+				},
+				{
+					"id": "l6",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"sub": false
+				}
+			],
+			"ctaLabel": "Start free",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"ctaStyle": "secondary",
+			"phoneMenu": "picker"
+		}
 	}
 }

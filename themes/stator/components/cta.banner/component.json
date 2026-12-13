@@ -101,6 +101,23 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"secondaryPlace": {
+			"type": "enum",
+			"label": "Second action",
+			"default": "beside",
+			"options": [
+				{
+					"value": "beside",
+					"label": "A link beside the button"
+				},
+				{
+					"value": "copy",
+					"label": "A link under the text"
+				}
+			],
+			"description": "Where the second action stands.",
+			"group": "Actions"
 		}
 	},
 	"copyFields": [

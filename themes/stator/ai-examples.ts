@@ -13,50 +13,49 @@ export const STATOR_EXAMPLES: AiExample[] = [
     id: 'hero-screenshot-team-tool',
     componentId: 'hero.screenshot',
     keywords: ['hero', 'home', 'homepage', 'saas', 'software', 'app', 'product', 'dashboard', 'screenshot', 'landing', 'team', 'project'],
-    description: 'Home page opening for a team software product, with the product in a frame under the headline',
+    description: 'Home opening for team software: one button, over the product large at one telling moment (add its picture)',
+    variants: { tone: 'stage', frame: 'plain' },
     props: {
-      eyebrow: 'Shift planning for small teams',
+      eyebrow: '',
       heading: 'Plan the rota. See who is on.',
       lead: 'Build a week of shifts, let people swap them and see gaps before they happen.',
       primaryLabel: 'See pricing',
       primaryLink: '/pricing/',
       secondaryLabel: 'Tour the features',
       secondaryLink: '/features/',
+      secondaryPlace: 'note',
       image: NO_IMAGE,
-      frameTitle: 'Rota, week 12',
-      caption: 'A rota with invented sample shifts.'
+      frameTitle: '',
+      caption: 'Sample rota: one shift changing hands.'
     }
   },
   {
     id: 'hero-install-cli',
     componentId: 'hero.install',
     keywords: ['hero', 'install', 'cli', 'command', 'developer', 'terminal', 'open source', 'package', 'npm', 'tool', 'home', 'landing'],
-    description: 'Opening section for a command line tool: what it does and the install command to copy',
+    description: 'Opening section for a command line tool: the install command over its output, the verdict largest',
+    variant: 'stage',
     props: {
       eyebrow: 'A command line tool',
       heading: 'Find the files you never use',
-      lead: 'Scans a project and lists the files nothing imports, so you can delete them with confidence.',
-      commands: [
-        { label: 'npm', command: 'npm install -g example-cli' },
-        { label: 'curl', command: 'curl -fsSL https://example.com/install.sh | sh' }
-      ],
-      copyLabel: 'Copy',
-      copiedLabel: 'Copied',
-      note: 'Example commands: replace them with your own.',
+      lead: 'Scans a project and lists the files nothing imports.',
+      commands: [{ label: 'npm', command: 'npm install -g example-cli' }],
+      note: 'Example command: use your own.',
       primaryLabel: 'Get started',
       primaryLink: '/getting-started/',
       secondaryLabel: 'Read the docs',
       secondaryLink: '/docs/',
-      image: NO_IMAGE,
-      frameTitle: '',
-      caption: ''
+      secondaryPlace: 'output',
+      output: '$ example-cli scan\n2 safe to delete\n\nfile           imports  state\nold-banner.js        0  safe\nold-menu.js          0  safe',
+      frameTitle: 'Sample output'
     }
   },
   {
     id: 'hero-device-notes-app',
     componentId: 'hero.device',
     keywords: ['hero', 'mobile', 'app', 'phone', 'ios', 'android', 'download', 'store', 'home', 'landing'],
-    description: 'Opening section for a phone app: the app on a phone (its screens added in the editor), with store buttons for the platforms it is on',
+    description: 'Opening section for a phone app: two large phones (add their screens) beside its store buttons',
+    variant: 'stage',
     props: {
       eyebrow: 'A habit tracker',
       heading: 'Small habits, tracked in a tap',
@@ -64,8 +63,7 @@ export const STATOR_EXAMPLES: AiExample[] = [
       stores: [{ platform: 'ios', label: 'Download for iPhone', link: '/download/' }],
       storesNote: 'Needs iOS 16.',
       image: NO_IMAGE,
-      imageSecondary: NO_IMAGE,
-      caption: ''
+      imageSecondary: NO_IMAGE
     }
   },
   {

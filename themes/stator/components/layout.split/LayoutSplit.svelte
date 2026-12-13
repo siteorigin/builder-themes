@@ -141,4 +141,17 @@
 			top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 		}
 	}
+
+	/* A section placed in a column starts on the column's edge: the split already stands inside the page's gutter. */
+	.split__primary,
+	.split__secondary {
+		--so-container-gutter: 0px;
+	}
+
+	@media (min-width: 768px) {
+		.split__primary:where(.split--sticky-pin-primary *) {
+			position: sticky;
+			top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+		}
+	}
 </style>

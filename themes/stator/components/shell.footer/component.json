@@ -254,7 +254,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -269,7 +270,33 @@
 			"label": "Columns",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-brand-width",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "Adjusts the width of the brand column on desktop, as a percentage of its usual width.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 85,
+							"label": "Compact"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 115,
+							"label": "Roomy"
+						}
+					]
+				}
+			}
 		},
 		"logo": {
 			"nodeId": "logo",
@@ -314,6 +341,48 @@
 			"styleControls": [
 				"fontWeight",
 				"color"
+			]
+		},
+		"brandGroup": {
+			"nodeId": "brandGroup",
+			"label": "Brand group",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"social": {
+			"nodeId": "social",
+			"label": "Social links",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"legal": {
+			"nodeId": "legal",
+			"label": "Legal links",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"newsletter": {
+			"nodeId": "newsletter",
+			"label": "Newsletter",
+			"styleControls": [
+				"paddingBlockStart"
+			]
+		},
+		"linkList": {
+			"nodeId": "linkList",
+			"label": "Navigation links",
+			"styleControls": [
+				"gap"
 			]
 		}
 	},

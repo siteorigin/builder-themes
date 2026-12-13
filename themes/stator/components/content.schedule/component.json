@@ -233,7 +233,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--schedule-title-split",
+					"kind": "number",
+					"label": "Title width",
+					"description": "How many of twelve shares the title takes beside the lead, from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -302,6 +328,64 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Title column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
+		},
+		"days": {
+			"nodeId": "days",
+			"label": "Schedule",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"dayShare": {
+					"css": "--schedule-day-split",
+					"kind": "number",
+					"label": "Day heading width",
+					"description": "The day heading’s share of twelve beside the agenda, from tablet up.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide agenda"
+						},
+						{
+							"value": 3,
+							"label": "Standard"
+						},
+						{
+							"value": 4,
+							"label": "Wide day heading"
+						}
+					]
+				}
+			}
+		},
+		"dayGroup": {
+			"nodeId": "dayGroup",
+			"label": "Day group",
+			"styleControls": [
+				"rowGap",
+				"paddingBlockStart"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Session details",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -321,5 +405,19 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "intro",
+			"variable": "titleShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

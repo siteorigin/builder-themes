@@ -189,5 +189,112 @@
 				}
 			}
 		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"directory": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"handles-set": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"label": "Second phone",
+					"value": "+1 555 0178",
+					"link": {
+						"type": "tel",
+						"target": "+15550178"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"label": "Second address",
+					"value": "Another street, Another town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 9am to 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "mail",
+					"label": "Second email",
+					"value": "info@example.com",
+					"link": {
+						"type": "email",
+						"target": "info@example.com"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "link",
+					"label": "Website",
+					"value": "example.com",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"icon": {
+				"base": {
+					"width": "2rem",
+					"minHeight": "2.5rem"
+				}
+			}
+		}
 	}
 }

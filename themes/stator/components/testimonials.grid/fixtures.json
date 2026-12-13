@@ -316,5 +316,70 @@
 				}
 			]
 		}
+	},
+	"handles-set": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"rowGap": {
+						"token": "space.sm"
+					}
+				}
+			},
+			"featuredCard": {
+				"base": {
+					"rowGap": {
+						"token": "space.sm"
+					}
+				}
+			},
+			"attribution": {
+				"base": {
+					"columnGap": {
+						"token": "space.xs"
+					}
+				}
+			}
+		}
 	}
 }

@@ -128,12 +128,15 @@
 			font-size: calc(var(--so-text-h2-size) * 0.8);
 		}
 		.text__intro:where(.text:not(.text--layout-stacked) .text__inner > *) {
-			flex: var(--text-split) 1 0;
+			flex: 1 1 0;
 			position: sticky;
 			top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 		}
 		.text__content:where(.text:not(.text--layout-stacked) .text__inner > *) {
-			flex: calc(12 - var(--text-split)) 1 0;
+			flex: 1 1 0;
+		}
+		:where(.text:not(.text--layout-stacked) .text__inner:has(> .text__content)) > .text__intro {
+			flex: 0 0 calc((100% - var(--so-space-3xl)) * var(--text-split) / 12);
 		}
 	}
 </style>

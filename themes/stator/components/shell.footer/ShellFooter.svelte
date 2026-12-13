@@ -76,13 +76,13 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
-			<div class="footer__brand">
+			<div class={['footer__brand', so_o?.brandGroup]}>
 				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />
 				{:else if named && showSiteName}<span class="footer__mark" aria-hidden="true">{Array.from(String(siteName).trim())[0]}</span>{/if}
 				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{#if has(tagline)}<div class="footer__tagline-cell"><p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p></div>{/if}
 				{#if has(social)}
-					<ul class="footer__social">
+					<ul class={['footer__social', so_o?.social]}>
 						{#each social as item (item.id)}
 							{#if has(item.link)}
 								<li>
@@ -103,7 +103,7 @@
 						{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
 						{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
 					{/if}
-					<ul class="footer__list">
+					<ul class={['footer__list', so_o?.linkList]}>
 						{#each column.items as item (item.id)}
 							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
@@ -113,7 +113,7 @@
 			{#if has(contact) && !oneRow}
 				<div class="footer__column footer__column--contact">
 					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-					<ul class="footer__list footer__contact">
+					<ul class={['footer__list', 'footer__contact', so_o?.linkList]}>
 						{#each contact as item (item.id)}
 							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
@@ -121,11 +121,11 @@
 				</div>
 			{/if}
 		</div>
-		{#if slot_newsletter}<div class="footer__newsletter">{@render slot_newsletter()}</div>{/if}
+		{#if slot_newsletter}<div class={['footer__newsletter', so_o?.newsletter]}>{@render slot_newsletter()}</div>{/if}
 		<div class="footer__base">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
-				<ul class="footer__legal">
+				<ul class={['footer__legal', so_o?.legal]}>
 					{#each legal as item (item.id)}
 						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
@@ -166,6 +166,7 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
 	.footer {
+		align-content: center;
 		background: var(--footer-ground);
 		color: var(--footer-ink);
 		border-block-start: 1px solid var(--footer-rule);
@@ -179,6 +180,7 @@
 
 	/* The columns: the brand, then each list. Two to a row on a phone, one row from tablet. */
 	.footer__columns {
+		--footer-brand-width: 100;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--so-space-xl) var(--so-space-lg);
@@ -190,14 +192,25 @@
 		align-items: flex-start;
 		gap: var(--so-space-sm);
 	}
+	/* The mark stands before the name on one line, as in the header. */
+	.footer__brand:where(:has(.footer__mark)) {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		align-content: start;
+		gap: var(--so-space-sm);
+	}
+	.footer__brand:where(:has(.footer__mark)) > :where(:not(.footer__mark, .footer__name)) {
+		grid-column: 1 / -1;
+	}
 	.footer__mark {
 		display: grid;
 		place-items: center;
 		width: 1.75rem;
 		height: 1.75rem;
 		border-radius: var(--so-radius-sm);
-		background: var(--footer-ink);
-		color: var(--footer-ground);
+		background: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
 		font-size: var(--so-text-small-size);
 		line-height: 1;
 		font-weight: var(--so-text-h3-weight);
@@ -210,12 +223,14 @@
 		object-fit: contain;
 	}
 	.footer__name {
-		font-family: var(--so-text-h3-family);
+		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
+	.footer__tagline-cell { display: contents; }
+	:where(.footer__brand:has(.footer__mark)) .footer__tagline-cell { display: flow-root; }
 	.footer__tagline {
 		max-width: 30ch;
 		color: color-mix(in srgb, currentColor 72%, transparent);
@@ -346,7 +361,8 @@
 	}
 
 	/* The contact column spans a phone's two columns, and two of a tablet's four, so an address is not broken across
-	   lines; from desktop every column has the room. */
+	   lines. From desktop the columns share the row, and none is narrower than its longest word, so an email address stays
+	   whole; only one longer than 20rem breaks. */
 	:where(.footer__column--contact) {
 		grid-column: 1 / -1;
 	}
@@ -370,9 +386,9 @@
 			padding-block: var(--so-space-3xl) var(--so-space-xl);
 		}
 		.footer__columns {
-			grid-template-columns: minmax(16rem, 22rem);
+			grid-template-columns: minmax(calc(16rem * var(--footer-brand-width) / 100), calc(22rem * var(--footer-brand-width) / 100));
 			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-columns: minmax(min-content, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.footer__brand {
@@ -382,8 +398,12 @@
 		:where(.footer__column--contact) {
 			grid-column: auto;
 		}
+		:where(.footer__columns) li {
+			max-width: 20rem;
+			overflow-wrap: break-word;
+		}
 		:where(.footer--layout-minimal) .footer__columns {
-			grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, calc(max(16rem, (100% - var(--so-grid-gutter)) / 3) * var(--footer-brand-width) / 100)) minmax(0, 1fr);
 			grid-auto-flow: row;
 			grid-auto-columns: auto;
 			align-items: start;

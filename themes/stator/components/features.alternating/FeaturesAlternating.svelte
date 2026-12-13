@@ -48,15 +48,15 @@
 			<div class={['alternating__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
+					<div class={['alternating__title-column', so_o?.titleColumn]}><svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element></div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class={['alternating__lead-column', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
 		{#if has(items)}
 			<ul class={['alternating__rows', so_o?.rows]}>
 				{#each items as item (item.id)}
-					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
+					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, !has(item.code) && !has(item.image) && !so_editing && 'alternating__row--bare', so_o?.row, so_oi?.[item.id]?.row]}>
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
@@ -69,16 +69,22 @@
 							<!-- Code reads left to right whatever the page's direction; a line wider than the panel scrolls inside
 							     it, so the panel is focusable and named for the keyboard. -->
 							<div class={['alternating__code', so_o?.rowCode, so_oi?.[item.id]?.rowCode]} dir="ltr" role="region" aria-label={has(item.title) ? item.title : 'Code'} tabindex="0">
-								<pre class="alternating__pre"><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{item.code}</code></pre>
+								<pre class={['alternating__pre', so_o?.codePadding, so_oi?.[item.id]?.codePadding]}><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{#if so_editing}{item.code}{:else}{#each String(item.code).split('\n') as line, l}{#if l}{'\n'}{/if}{#if /^[$>] /.test(line)}<b class="alternating__prompt">{line}</b>{:else}{line}{/if}{/each}{/if}</code></pre>
 							</div>
 						{:else if !has(item.image) && !so_editing}
 							<!-- No picture: a published row is its copy alone; the empty frame stays in Edit, to be filled. -->
 						{:else if variant_shape === 'phone'}
-							<div class="alternating__stage">
+							<div class={['alternating__stage', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
 								<SoImage image={item.image} sizes="(min-width: 768px) 288px, 280px" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 							</div>
 						{:else}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							<div class={['alternating__field', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
+							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', has(item.imagePhone) && 'alternating__picture--wide', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							{#if has(item.imagePhone)}
+								<!-- A plain width, not `auto`: a lazy picture sized `auto` has no natural shape to be shown whole at. -->
+								<SoImage image={item.imagePhone} sizes="100vw" fallbackAlt="" class={['alternating__picture', 'alternating__picture--phone', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							{/if}
+							</div>
 						{/if}
 					</li>
 				{/each}
@@ -89,9 +95,9 @@
 
 <style>
 	/*
-	 * The move: product walkthrough rows. Each row hangs from a hairline with its copy on one side and an interface frame on
-	 * the other, the side alternating; the copy keeps its mono index and its related link at the foot. On a phone the
-	 * words come first, whichever side the frame is on.
+	 * The move: a product walkthrough. Each row is one wide soft stage with a close view of the interface raised on it,
+	 * and its copy beside it, the side alternating; the copy keeps its mono index and its related link at the foot. On a
+	 * phone the words come first, whichever side the picture is on.
 	 */
 	:where(.alternating) {
 		--alternating-muted: var(--so-color-muted);
@@ -131,7 +137,9 @@
 	}
 
 	/* The introduction: eyebrow over a heading, the lead beside the heading's last line from desktop up. */
+	.alternating__title-column, .alternating__lead-column { display: contents; }
 	.alternating__intro {
+		--alternating-title-split: 7;
 		display: grid;
 		row-gap: var(--so-space-xs);
 		min-width: 0;
@@ -165,35 +173,37 @@
 	}
 	@media (min-width: 1024px) {
 		.alternating__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--alternating-title-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.alternating__eyebrow {
 			grid-column: 1 / -1;
 		}
-		.alternating__heading {
+		.alternating__title-column {
+			display: flow-root;
 			grid-column: 1;
 		}
-		.alternating__lead {
+		.alternating__lead-column {
+			display: flow-root;
 			grid-column: 2;
 			align-self: end;
+		}
+		.alternating__lead {
 			margin-block-start: 0;
 		}
 	}
 
 	.alternating__rows {
-		--alternating-split: 5;
+		--alternating-split: 4;
 		display: grid;
+		row-gap: var(--so-space-3xl);
 		counter-reset: alternating;
-		border-block-start: 1px solid var(--alternating-rule);
 	}
 	.alternating__row {
 		counter-increment: alternating;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
-		padding-block: var(--so-space-2xl);
-		border-block-end: 1px solid var(--alternating-line);
 	}
 	.alternating__copy {
 		display: grid;
@@ -228,7 +238,7 @@
 		max-width: 16em;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-h2-family);
-		font-size: calc(var(--so-text-h2-size) * 0.72);
+		font-size: calc(var(--so-text-h2-size) * 0.76);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
@@ -255,15 +265,32 @@
 		}
 	}
 
-	/* The frame: hairline, radius, the one elevation, the top left of the interface showing. Landscape is 16:10, the
+	/* The stage: a soft field, the frame raised on it and running off its foot. */
+	.alternating__field {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		overflow: hidden;
+		padding: calc(var(--so-space-stage-inset, 2rem) * 1.25) calc(var(--so-space-stage-inset, 2rem) * 1.25) 0;
+		border-radius: calc(var(--so-radius-frame, var(--so-radius-lg)) + var(--so-space-2xs));
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
+	}
+	:where(.alternating--tone-inverse) .alternating__field {
+		background-color: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		background-image: none;
+	}
+	/* The frame: a fine edge, the one elevation, the top left of the interface showing. Landscape is 16:10, the
 	   shape of a laptop screenshot, so a full interface shows whole rather than cut off at its end edge. */
 	:where(.alternating__row) :global(.alternating__picture) {
 		width: 100%;
+		max-width: 100%;
 		aspect-ratio: 16 / 10;
-		border: 1px solid var(--alternating-line);
-		border-radius: var(--so-radius-lg);
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
+		border-block-end: 0;
+		border-start-start-radius: var(--so-radius-frame, var(--so-radius-lg));
+		border-start-end-radius: var(--so-radius-frame, var(--so-radius-lg));
 		background: var(--so-color-surface);
-		box-shadow: var(--so-shadow-md);
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 		object-fit: cover;
 		object-position: top left;
 	}
@@ -332,6 +359,20 @@
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, var(--so-color-inverse));
 	}
+	/* What was typed stands out from what came back. */
+	.alternating__prompt {
+		font-weight: var(--so-text-h3-weight);
+		color: var(--so-color-accent);
+	}
+	/* The first sample is the section's picture: on the product stage, larger, its command in the stage's own ink. */
+	.alternating__code:where(.alternating__row:first-child *) {
+		border-color: transparent;
+		background: var(--so-color-stage, var(--so-color-brand));
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	.alternating__prompt:where(.alternating__row:first-child *) {
+		color: inherit;
+	}
 	.alternating__code:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
@@ -369,10 +410,9 @@
 			flex: var(--alternating-split) 1 0;
 			min-width: 0;
 		}
-		:where(.alternating__row) :global(.alternating__picture) {
+		.alternating__field {
 			flex: calc(12 - var(--alternating-split)) 1 0;
 			min-width: 0;
-			width: auto;
 		}
 		.alternating__code {
 			flex: calc(12 - var(--alternating-split)) 1 0;
@@ -405,7 +445,7 @@
 	}
 	@media (min-width: 1024px) {
 		.alternating__row {
-			gap: var(--so-space-3xl);
+			gap: var(--so-space-2xl);
 		}
 	}
 
@@ -419,11 +459,8 @@
 		align-items: center;
 		min-width: 0;
 		padding: var(--so-space-xl) var(--so-space-md);
-		border-radius: var(--so-radius-lg);
-		background: color-mix(in srgb, var(--so-color-surface-alt) 70%, var(--so-color-background));
-	}
-	:where(.alternating--tone-muted) .alternating__stage {
-		background: color-mix(in srgb, var(--so-color-surface-alt) 60%, var(--so-color-surface));
+		border-radius: calc(var(--so-radius-frame, var(--so-radius-lg)) + var(--so-space-2xs));
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
 	}
 	:where(.alternating--tone-inverse) .alternating__stage {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
@@ -434,7 +471,7 @@
 		object-fit: cover;
 		object-position: top;
 		border: calc(var(--so-space-2xs) * 1.5) solid var(--so-color-inverse);
-		border-radius: calc(var(--so-radius-lg) * 3);
+		border-radius: 2.75rem;
 		background: var(--so-color-inverse);
 		box-shadow: var(--so-shadow-sm);
 	}
@@ -465,6 +502,62 @@
 		:where(.alternating__stage) :global(.alternating__picture) {
 			flex: none;
 			width: min(18rem, 100%);
+		}
+	}
+
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.alternating__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+
+	/* A picture of its own for phones, shown whole in place of the wide one. */
+	@media (max-width: 767.98px) {
+		:where(.alternating__field) :global(.alternating__picture--wide) {
+			display: none;
+		}
+		:where(.alternating__field) :global(.alternating__picture--phone) {
+			aspect-ratio: auto;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.alternating__field) :global(.alternating__picture--phone) {
+			display: none;
+		}
+	}
+
+	/* No picture: the rows close up into a ruled list, the title on one side and its text on the other. */
+	.alternating__row:where(.alternating__row--bare) {
+		padding-block: var(--so-space-lg) 0;
+		border-block-start: 1px solid var(--alternating-line);
+	}
+	.alternating__rows:where(:has(> .alternating__row--bare)):where(:not(:has(> :not(.alternating__row--bare)))) {
+		row-gap: var(--so-space-xl);
+	}
+	@media (min-width: 768px) {
+		.alternating__copy:where(.alternating__row--bare *) {
+			grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+			align-content: start;
+		}
+		.alternating__title:where(.alternating__row--bare *) {
+			grid-area: 2 / 1 / span 2 / span 2;
+		}
+		.alternating__text:where(.alternating__row--bare *) {
+			grid-area: 2 / 3;
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(.alternating__row--bare) :global(.alternating__link) {
+			grid-area: 3 / 3;
+			margin-block-start: var(--so-space-md);
+		}
+	}
+	@media (min-width: 1024px) {
+		.alternating__code-text:where(.alternating__row:first-child *) {
+			font-size: calc(var(--so-text-body-size) * 1.12);
+			font-weight: var(--so-text-eyebrow-weight);
 		}
 	}
 </style>

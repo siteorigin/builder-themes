@@ -312,6 +312,31 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"searchForm": {
+			"nodeId": "searchForm",
+			"label": "Search form",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"suggestionRow": {
+			"nodeId": "suggestionRow",
+			"label": "Suggestion",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		}
 	},
 	"variantAxes": {

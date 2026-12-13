@@ -546,5 +546,122 @@
 				}
 			]
 		}
+	},
+	"stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"split": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"cards": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "cards"
+		}
+	},
+	"handles-set": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "cards"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"rowGap": "2rem",
+					"columnGap": "2.5rem"
+				}
+			},
+			"answer": {
+				"base": {
+					"paddingBlockEnd": "2rem"
+				}
+			}
+		}
+	},
+	"open": {
+		"props": {
+			"eyebrow": "Questions, answered",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A much longer question that runs over two or three lines on a phone, to show how the row holds it and where the plus sits beside it?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer answer that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph in the same answer, to show the spacing between two paragraphs inside a row."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "A much longer question that runs over two or three lines on a phone, to show how the row holds it and where the plus sits beside it?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer answer that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph in the same answer, to show the spacing between two paragraphs inside a row."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "open"
+		}
 	}
 }

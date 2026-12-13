@@ -292,5 +292,10 @@
 				}
 			}
 		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		}
 	}
 }

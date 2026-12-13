@@ -300,7 +300,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -317,7 +318,8 @@
 			"label": "Card description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -348,6 +350,9 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"rows": {
+					"label": "Large rows"
 				}
 			}
 		}

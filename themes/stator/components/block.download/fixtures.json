@@ -395,5 +395,64 @@
 				}
 			]
 		}
+	},
+	"handles-set": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "A much longer file name that runs over two or three lines in a narrow column, to show how a row holds it",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/a-much-longer-file-name-that-runs-over-two-or-three-lines-in-a-narrow-column,-to-show-how-a-row-holds-it"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second file",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "A sentence or two about the second file.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/second-file"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third file",
+					"format": "ZIP",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/files/third-file"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"paddingBlock": "1.5rem",
+					"paddingInline": "2rem"
+				}
+			},
+			"fileRow": {
+				"base": {
+					"paddingBlock": "1.5rem",
+					"paddingInline": "2rem"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			}
+		}
 	}
 }

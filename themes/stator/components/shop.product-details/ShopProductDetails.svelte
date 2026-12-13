@@ -78,7 +78,7 @@
 						<ShopPurchase {showQuantity} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
 					{/if}
 					{@render slot_details?.()}
-					{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
+					{#if showDescription}<ShopDescription class={['product-details__description', so_o?.description]} />{/if}
 				</div>
 			</div>
 		{/if}
@@ -170,12 +170,14 @@
 	/* Ruled steps: price, options, purchase and description hang from hairlines. */
 	.product-details__inner :global(.shop-options),
 	.product-details__inner :global(.shop-buy),
-	.product-details__inner :global(.shop-description) {
+	:where(.product-details__inner) :global(.product-details__description) {
 		padding-block-start: var(--so-space-lg);
 		border-block-start: var(--so-border-default);
 	}
-	.product-details__inner :global(.shop-description) {
+	:where(.product-details__inner) :global(.product-details__description) {
 		max-width: var(--so-container-reading);
+	}
+	.product-details__inner :global(.shop-description) {
 		color: var(--so-color-muted);
 	}
 	:where(.product-details--tone-inverse) .product-details__vendor,

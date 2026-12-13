@@ -138,6 +138,12 @@
 	:where(.video--tone-inverse) :global(.video__player) {
 		box-shadow: none;
 	}
+	:where(.video__inner) :global(.video__player:where(.so-video)) {
+		aspect-ratio: 16 / 9;
+	}
+	:where(.video__inner) :global(.video__player:where(.so-video))::before {
+		aspect-ratio: inherit !important;
+	}
 	:where(.video__inner) :global(.so-video__label),
 	:where(.video__inner) :global(.so-video__note) {
 		font-family: var(--so-text-eyebrow-family);

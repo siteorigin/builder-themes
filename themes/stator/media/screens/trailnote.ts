@@ -113,13 +113,13 @@ const terrain = (seed = 0) => {
     <path class="lane" d="M-10 300C60 286 120 300 180 290S280 250 320 262"/>`;
 };
 
-const bigMap = () => `<svg class="map" viewBox="14 76 284 204" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+const bigMap = (view = '14 76 284 204', me: Pt = [218, 242]) => `<svg class="map" viewBox="${view}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   ${terrain()}
   <text x="160" y="170" class="hill">Heron Hill</text><text x="160" y="182" class="hill sm">324 m</text>
   <path class="route-halo" d="${loop(ROUTE)}"/><path class="route" d="${loop(ROUTE)}"/>
   <g class="park"><rect x="60" y="262" width="20" height="20" rx="4"/><text x="70" y="276.5">P</text></g>
   ${NOTES.map((x) => { const [cx, cy] = ROUTE[PIN_AT[x.n]]; return `<g class="pin"><circle cx="${cx}" cy="${cy}" r="11"/><text x="${cx}" y="${cy + 4.3}">${x.n}</text></g>`; }).join('')}
-  <g class="me"><circle cx="218" cy="242" r="13" class="halo"/><circle cx="218" cy="242" r="6"/></g>
+  <g class="me"><circle cx="${me[0]}" cy="${me[1]}" r="13" class="halo"/><circle cx="${me[0]}" cy="${me[1]}" r="6"/></g>
 </svg>`;
 
 const miniMap = (seed: number, route = true) => `<svg class="mini" viewBox="40 40 240 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${terrain(seed)}${route ? `<path class="route" d="${loop(ROUTE.map(([x, y]) => [x + (seed % 3) * 6 - 6, y - (seed % 2) * 8] as Pt))}" transform="rotate(${seed * 23} 160 170)"/>` : ''}</svg>`;
@@ -236,6 +236,26 @@ body { font: 500 15px/1.4 Inter, sans-serif; color: var(--ink); background: var(
 .fact .i { color: var(--green); width: 19px; height: 19px; }
 .fact span { color: var(--muted); }
 
+/* Out walking, and a note being written. */
+.walk { position: relative; flex: 1 1 auto; min-height: 0; }
+.walk .map { position: absolute; inset: 0; }
+.walk .hill { display: none; }
+.walk .next { position: absolute; inset-inline: 12px; top: 8px; display: flex; align-items: center; gap: 11px; padding: 12px 14px; border-radius: 16px; background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(20,40,30,.28); }
+.walk .next .i { width: 26px; height: 26px; }
+.walk .next b { display: block; font-size: 17px; font-weight: 700; line-height: 1.2; }
+.walk .next small { font-size: 14px; color: #dcefe3; }
+.walk .dock { position: absolute; inset-inline: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; border-radius: 18px; background: var(--panel); box-shadow: 0 6px 18px rgba(20,40,30,.22); }
+.walk .gone { display: flex; align-items: baseline; gap: 6px; font-size: 15px; color: var(--muted); }
+.walk .gone b { font-size: 26px; font-weight: 750; letter-spacing: -.02em; color: var(--ink); }
+.draft { margin: 12px 16px 0; padding: 14px 14px 16px; min-height: 152px; border-radius: 14px; background: var(--panel); border: 1.5px solid var(--green); }
+.draft h2 { font-size: 20px; line-height: 1.2; font-weight: 750; letter-spacing: -.015em; }
+.draft p { margin-top: 8px; font-size: 16px; line-height: 1.45; }
+.draft i { display: inline-block; width: 2px; height: 19px; margin-inline-start: 2px; vertical-align: -3px; background: var(--green); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 16px 0; }
+.shots span { height: 92px; border-radius: 12px; background: center / cover no-repeat; }
+.shots .add { display: flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px dashed var(--line-2); color: var(--green); font-weight: 650; }
+.chip.off { background: none; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--muted); }
+
 /* Lists of walks and areas. */
 .search { display: flex; align-items: center; gap: 8px; height: 38px; margin: 0 16px 6px; padding: 0 11px; border-radius: 10px; background: #e9ebe6; color: var(--faint); font-size: 15px; }
 .search .i { width: 18px; height: 18px; }
@@ -310,6 +330,22 @@ const noteScreen = () => {
   <div class="facts" style="margin-top:14px"><div class="fact">${icon('pin')}<b>${x.where}</b></div><div class="fact">${icon('clock')}<b>${WALK.date} at ${x.at}</b></div></div>`);
 };
 
+/** Out walking: the map the whole screen's height, how far to the next note, and the two things a walker reaches for. */
+const walkingScreen = () => screen('map', `<div class="walk">${bigMap('146 56 142 212', ROUTE[6])}
+    <div class="next">${icon('drop')}<span class="t"><b>${NOTES[2].title}</b><small>Your note 3, in 180 m</small></span></div>
+    <div class="dock"><div class="gone"><b>2.1 km</b><span>of ${WALK.km}</span></div><span class="btn">${icon('plus')}Pin a note here</span></div></div>`);
+
+/** Writing a note where you stand: the place already set, the photo taken, the words going in. */
+const newNoteScreen = () => {
+  const x = NOTES[0];
+  return screen('map', `${nav('Map', '<span class="txt">Save</span>', 'New note')}
+  <div class="facts" style="margin-top:2px"><div class="fact">${icon('pin')}<b>${x.where}</b></div></div>
+  <div class="draft"><h2>${x.title}</h2><p>Smells strongly from the path. Pick only<i></i></p></div>
+  <div class="shots"><span style="background-image:url(${photo()})"></span><span class="add">${icon('plus')}Photo</span></div>
+  <p class="section">Tags</p>
+  <div class="chips" style="padding:0 18px">${x.tags.map((t) => `<span class="chip">${icon('check')}${t}</span>`).join('')}<span class="chip off">Path</span></div>`);
+};
+
 /** The walks list: each walk with its route, distance, notes and date. */
 const walksScreen = () => screen('walks', `<div class="big"><h1>Walks</h1></div>
   <div class="search">${icon('search')}Search walks and notes</div>
@@ -344,6 +380,8 @@ const shareScreen = (as: 'link' | 'pdf') => () => screen('walks', `${nav('Back',
 const SCREENS: Record<string, () => string> = {
   'trailnote-map': mapScreen,
   'trailnote-note': noteScreen,
+  'trailnote-walking': walkingScreen,
+  'trailnote-new': newNoteScreen,
   'trailnote-walks': walksScreen,
   'trailnote-offline': offlineScreen,
   'trailnote-share': shareScreen('link'),

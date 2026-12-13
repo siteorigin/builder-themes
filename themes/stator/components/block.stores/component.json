@@ -217,6 +217,9 @@
 				},
 				"inverse": {
 					"label": "For dark backgrounds"
+				},
+				"stage": {
+					"label": "For the product stage"
 				}
 			}
 		}

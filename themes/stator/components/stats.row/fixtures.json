@@ -347,5 +347,88 @@
 				}
 			]
 		}
+	},
+	"handles-set": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "Context for figure 1"
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "Context for figure 2"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "Context for figure 3"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "Context for figure 4"
+				},
+				{
+					"id": "item-5",
+					"value": "5",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "Context for figure 5"
+				},
+				{
+					"id": "item-6",
+					"value": "6",
+					"unit": "",
+					"label": "Figure 6",
+					"context": "Context for figure 6"
+				},
+				{
+					"id": "item-7",
+					"value": "7",
+					"unit": "",
+					"label": "Figure 7",
+					"context": "Context for figure 7"
+				},
+				{
+					"id": "item-8",
+					"value": "8",
+					"unit": "",
+					"label": "Figure 8",
+					"context": "Context for figure 8"
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			},
+			"figure": {
+				"base": {
+					"rowGap": {
+						"token": "space.sm"
+					}
+				}
+			},
+			"context": {
+				"base": {
+					"maxWidth": "15em"
+				}
+			}
+		}
 	}
 }

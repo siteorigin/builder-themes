@@ -57,7 +57,7 @@
 								]}
 							>{item.quote}</p>
 						</blockquote>
-						<div class="testimonials__by">
+						<div class={['testimonials__by', so_o?.attribution, so_oi?.[item.id]?.attribution]}>
 							{#if has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 100vw" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
 							<div class="testimonials__person">
 								{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>{/if}
@@ -155,7 +155,6 @@
 	.testimonials__card {
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
 		gap: var(--so-space-xl);
 		min-width: 0;
 		margin-inline-end: -1px;
@@ -179,6 +178,7 @@
 
 	.testimonials__by {
 		display: flex;
+		margin-block-start: auto;
 		align-items: center;
 		gap: var(--so-space-md);
 	}

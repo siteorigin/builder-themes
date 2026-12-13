@@ -327,7 +327,7 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 6,
+					"default": 5,
 					"presets": [
 						{
 							"value": 5,
@@ -493,7 +493,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -525,6 +526,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},
@@ -537,7 +541,7 @@
 					"label": "Copy and phones side by side"
 				},
 				"centered": {
-					"label": "Centered, phones below"
+					"label": "Centred, phones below"
 				}
 			}
 		}

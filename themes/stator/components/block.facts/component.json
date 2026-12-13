@@ -295,6 +295,39 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"factsList": {
+			"nodeId": "factsList",
+			"label": "Facts",
+			"styleControls": [
+				"columnGap"
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--facts-label-split",
+					"kind": "number",
+					"label": "Label width",
+					"description": "The label’s share of twelve in rows with the value beside it, from 480px up.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide value"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		}
 	},
 	"variantAxes": {

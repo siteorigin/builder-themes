@@ -66,9 +66,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="menu__groups">
+		<div class={['menu__groups', so_o?.groups]}>
 		{#each groups as group (group.key)}
-			<div class={['menu__group', !has(group.label) && 'menu__group--plain']}>
+			<div class={['menu__group', !has(group.label) && 'menu__group--plain', so_o?.categoryPanel]}>
 				{#if has(group.label)}
 					<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 				{/if}
@@ -168,7 +168,11 @@
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--menu-rule);
 	}
-	.menu__groups { display: grid; gap: var(--so-space-2xl); }
+	.menu__groups {
+		--menu-category-split: 3;
+		display: grid;
+		gap: var(--so-space-2xl);
+	}
 	.menu__category {
 		align-self: start;
 		font-family: var(--so-text-eyebrow-family);
@@ -243,10 +247,10 @@
 		color: var(--menu-muted);
 	}
 
-	/* Categories beside their rows: the rail takes a third of the width, from desktop up. */
+	/* Categories beside their rows: the rail takes a quarter of the available width by default. */
 	@media (min-width: 1024px) {
 		.menu__group:where(.menu--layout-default *):where(:not(.menu__group--plain)) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-lg)) * var(--menu-category-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 		}
 	}

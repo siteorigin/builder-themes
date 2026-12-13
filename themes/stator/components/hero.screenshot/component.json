@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "An opening for a product page: a heading, supporting copy and up to two actions, then the product itself in an interface frame on a quiet stage, with a numbered caption. A slim titled window frame or a plain picture, with the copy split or centred.",
+	"description": "An opening for a product page: a heading, supporting copy and up to two actions, then the product itself in an interface frame on a quiet stage, with a caption under it. A slim titled window frame or a plain picture, with the copy split or centred.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -121,6 +121,30 @@
 			},
 			"group": "Actions"
 		},
+		"secondaryPlace": {
+			"type": "enum",
+			"label": "Second action",
+			"default": "beside",
+			"options": [
+				{
+					"value": "beside",
+					"label": "A button beside the first"
+				},
+				{
+					"value": "note",
+					"label": "A link in a line under the first"
+				}
+			],
+			"description": "Where the second action stands.",
+			"group": "Actions"
+		},
+		"secondaryNote": {
+			"type": "string",
+			"label": "Words before the link",
+			"default": "",
+			"description": "Shown before the second action when it is a link in a line of its own.",
+			"group": "Actions"
+		},
 		"image": {
 			"type": "image",
 			"label": "Picture",
@@ -129,6 +153,16 @@
 				"alt": ""
 			},
 			"description": "A wide picture, about 16:10: a screenshot of the product. It is cropped from its top-left corner; on a phone a taller part of it shows, around its Image focus.",
+			"group": "Picture"
+		},
+		"imagePhone": {
+			"type": "image",
+			"label": "Picture for phones",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the picture above on phones.",
 			"group": "Picture"
 		},
 		"frameTitle": {
@@ -154,6 +188,7 @@
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
+		"secondaryNote",
 		"frameTitle",
 		"caption",
 		"image"
@@ -300,7 +335,7 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 7,
+					"default": 8,
 					"presets": [
 						{
 							"value": 4,
@@ -414,7 +449,33 @@
 			"styleControls": [
 				"width",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"frameStep": {
+					"css": "--hero-frame-step",
+					"kind": "number",
+					"label": "Frame step",
+					"description": "How far the colour and the page’s own ground step past each other behind the frame, as a percentage of the theme’s own. With the window frame.",
+					"min": 60,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Shallow"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Deep"
+						}
+					]
+				}
+			}
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -424,6 +485,15 @@
 				"shadow",
 				"border",
 				"background"
+			]
+		},
+		"windowBar": {
+			"nodeId": "windowBar",
+			"label": "Title bar",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"media": {
@@ -439,7 +509,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -471,6 +542,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},
@@ -483,7 +557,7 @@
 					"label": "Split introduction"
 				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Centred introduction"
 				}
 			}
 		},

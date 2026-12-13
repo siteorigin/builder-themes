@@ -85,9 +85,13 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['logos__inner', so_o?.container]}>
-		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
+		{#if has(heading)}
+			<div class={['logos__heading-rail', so_o?.headingRail]}>
+				<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>
+			</div>
+		{/if}
 		{#if has(logos)}
-			<div class="logos__stage">
+			<div class={['logos__stage', so_o?.logoStage]}>
 				<div class="logos__viewport" bind:this={viewport}>
 					<div class="logos__track" style={running ? `--logos-seconds: ${seconds}s` : undefined}>
 						<ul class={['logos__row', so_o?.row]} bind:this={row}>
@@ -165,8 +169,9 @@
 
 	/* The strip: ruled above and below, its heading in a rail at the start, the marks beside it. */
 	.logos__inner {
+		--logos-split: 3;
 		display: grid;
-		gap: var(--so-space-md);
+		row-gap: var(--so-space-md);
 		align-items: center;
 		max-width: calc(var(--so-container-content) - 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -238,7 +243,7 @@
 	/* A wide strip: heading rail at the start, the marks filling the rest. */
 	@media (min-width: 1024px) {
 		.logos__inner {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--logos-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 	}

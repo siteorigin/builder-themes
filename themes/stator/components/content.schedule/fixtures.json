@@ -381,5 +381,127 @@
 				"target": "https://example.com/sessions"
 			}
 		}
+	},
+	"titleShare-min": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it above the running order",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "10:00–10:30",
+					"title": "A session title long enough to wrap onto a second and a third line in the middle column of the row",
+					"details": "A longer description that runs to four or five sentences, to show how a row holds more words than the defaults give. The time and the place keep their columns beside it.",
+					"place": "The long-named room on the second floor of the venue"
+				},
+				{
+					"id": "item-2",
+					"day": "Tuesday",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online"
+				},
+				{
+					"id": "item-3",
+					"day": "Wednesday",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online"
+				},
+				{
+					"id": "item-4",
+					"day": "Wednesday",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online"
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 5
+				}
+			}
+		}
+	},
+	"titleShare-max": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it above the running order",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "10:00–10:30",
+					"title": "A session title long enough to wrap onto a second and a third line in the middle column of the row",
+					"details": "A longer description that runs to four or five sentences, to show how a row holds more words than the defaults give. The time and the place keep their columns beside it.",
+					"place": "The long-named room on the second floor of the venue"
+				},
+				{
+					"id": "item-2",
+					"day": "Tuesday",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online"
+				},
+				{
+					"id": "item-3",
+					"day": "Wednesday",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online"
+				},
+				{
+					"id": "item-4",
+					"day": "Wednesday",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online"
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"actionLabel": "See all sessions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/sessions"
+			}
+		},
+		"overrides": {
+			"days": {
+				"base": {
+					"rowGap": "3rem",
+					"var:dayShare": 4
+				}
+			},
+			"dayGroup": {
+				"base": {
+					"rowGap": "1.5rem",
+					"paddingBlockStart": "1.5rem"
+				}
+			},
+			"details": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			}
+		}
 	}
 }

@@ -279,7 +279,7 @@
 					"css": "--stats-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the figures in the split layout, from desktop up; the figures take the rest.",
+					"description": "How many of twelve columns the heading takes beside the figures in the Heading beside figures layout, from desktop up; the figures take the rest.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -341,14 +341,16 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns"
+				"gridAutoColumns",
+				"rowGap"
 			]
 		},
 		"figure": {
 			"nodeId": "figure",
 			"label": "Figure",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -378,6 +380,14 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Figure context",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [

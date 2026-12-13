@@ -13,6 +13,7 @@
 		files,
 		variant_tone = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -34,11 +35,15 @@
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				<li class="download__item">
-					<SoLink link={item.file} card="div" class="download__row">
+					<SoLink link={item.file} card="div" class={['download__row', so_o?.fileRow, so_oi?.[item.id]?.fileRow]}>
 						{#if has(item.title)}<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>{/if}
 						{#if has(item.format)}<p data-so-text={so_text?.('files.format', item.id)} class={['download__tile', so_o?.tile]}>{item.format}</p>{/if}
 						{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
-						{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{@render prose(item.description)}</p>{/if}
+						{#if has(item.description)}
+							<div class="download__description-cell">
+								<p data-so-text={so_text?.('files.description', item.id)} class={['download__description', so_o?.description, so_oi?.[item.id]?.description]}>{@render prose(item.description)}</p>
+							</div>
+						{/if}
 					</SoLink>
 				</li>
 			{/each}
@@ -138,9 +143,11 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
-	.download__description {
+	.download__description-cell {
 		grid-column: 2;
 		grid-row: 2;
+	}
+	.download__description {
 		max-width: 32em;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

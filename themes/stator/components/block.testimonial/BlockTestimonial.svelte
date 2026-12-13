@@ -42,10 +42,14 @@
 	{/if}
 	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
 		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
-			{#if has(portrait)}
-				<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
-			{:else if has(initials)}
-				<span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span>
+			{#if has(portrait) || has(initials)}
+				<div class="testimonial__portrait-cell">
+					{#if has(portrait)}
+						<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
+					{:else}
+						<span data-so-text={so_text?.('initials')} class={['testimonial__initials', so_o?.portrait]}>{initials}</span>
+					{/if}
+				</div>
 			{/if}
 			{#if has(name) || has(role) || has(sourceLabel)}
 				<div class="testimonial__who">
@@ -123,9 +127,10 @@
 		gap: var(--so-space-md);
 	}
 	.testimonial__attribution > :where(.testimonial__disclosure) { grid-column: 1 / -1; }
-	:where(.testimonial__attribution) :global(.testimonial__portrait),
+	.testimonial__portrait-cell { display: flex; }
+	:where(.testimonial__portrait-cell) :global(.testimonial__portrait),
 	.testimonial__initials {
-		inline-size: 3rem;
+		width: 3rem;
 		aspect-ratio: 1;
 		min-height: 0;
 		border-radius: var(--so-radius-sm);

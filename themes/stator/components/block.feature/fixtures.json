@@ -88,5 +88,22 @@
 				"target": "https://example.com/x"
 			}
 		}
+	},
+	"handles-set": {
+		"props": {
+			"linkLabel": "See how assignment works",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/features/assign"
+			}
+		},
+		"overrides": {
+			"icon": {
+				"base": {
+					"width": "3rem",
+					"height": "3rem"
+				}
+			}
+		}
 	}
 }

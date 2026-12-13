@@ -575,5 +575,98 @@
 				}
 			]
 		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Screens",
+			"heading": "Taskline, view by view",
+			"lead": "Swipe or use the buttons to step through.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "The board view",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "The review queue",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "The weekly summary",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "A board filtered to one person",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"caption": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.lg"
+					}
+				}
+			}
+		}
 	}
 }

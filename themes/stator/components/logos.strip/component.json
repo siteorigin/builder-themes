@@ -189,7 +189,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--logos-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many twelfths of the available width the heading rail takes beside the logos on desktop.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide logos"
+						},
+						{
+							"value": 3,
+							"label": "Standard"
+						},
+						{
+							"value": 4,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -227,6 +253,18 @@
 				"fontFamily"
 			],
 			"list": "logos"
+		},
+		"headingRail": {
+			"nodeId": "headingRail",
+			"label": "Heading rail",
+			"styleControls": []
+		},
+		"logoStage": {
+			"nodeId": "logoStage",
+			"label": "Logo stage",
+			"styleControls": [
+				"columnGap"
+			]
 		}
 	},
 	"variantAxes": {
@@ -259,5 +297,19 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and logos",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"headingRail",
+				"logoStage"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

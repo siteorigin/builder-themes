@@ -79,6 +79,12 @@
 		border: 0;
 		box-shadow: none;
 	}
+	:where(.video-block) :global(.video-block__player:where(.so-video)) {
+		aspect-ratio: 16 / 9;
+	}
+	:where(.video-block) :global(.video-block__player:where(.so-video))::before {
+		aspect-ratio: inherit !important;
+	}
 	:where(.video-block) :global(.so-video__label),
 	:where(.video-block) :global(.so-video__note) {
 		font-family: var(--so-text-eyebrow-family);

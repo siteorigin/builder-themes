@@ -368,5 +368,230 @@
 			],
 			"note": "المبالغ غير شاملة للضريبة."
 		}
+	},
+	"handles-set": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Group 1",
+					"name": "Item number 1",
+					"price": "$5",
+					"description": "A short line describing item 1.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "Group 1",
+					"name": "Item number 2",
+					"price": "$10",
+					"description": "A short line describing item 2.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "Group 1",
+					"name": "Item number 3",
+					"price": "$15",
+					"description": "A short line describing item 3.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-4",
+					"category": "Group 1",
+					"name": "Item number 4",
+					"price": "$20",
+					"description": "A short line describing item 4.",
+					"tags": ""
+				},
+				{
+					"id": "item-5",
+					"category": "Group 1",
+					"name": "Item number 5",
+					"price": "$25",
+					"description": "A short line describing item 5.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-6",
+					"category": "Group 2",
+					"name": "Item number 6",
+					"price": "$30",
+					"description": "A short line describing item 6.",
+					"tags": ""
+				},
+				{
+					"id": "item-7",
+					"category": "Group 2",
+					"name": "Item number 7",
+					"price": "$35",
+					"description": "A short line describing item 7.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-8",
+					"category": "Group 2",
+					"name": "Item number 8",
+					"price": "$40",
+					"description": "A short line describing item 8.",
+					"tags": ""
+				},
+				{
+					"id": "item-9",
+					"category": "Group 2",
+					"name": "Item number 9",
+					"price": "$45",
+					"description": "A short line describing item 9.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-10",
+					"category": "Group 2",
+					"name": "Item number 10",
+					"price": "$50",
+					"description": "A short line describing item 10.",
+					"tags": ""
+				},
+				{
+					"id": "item-11",
+					"category": "Group 2",
+					"name": "Item number 11",
+					"price": "$55",
+					"description": "A short line describing item 11.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-12",
+					"category": "Group 3",
+					"name": "Item number 12",
+					"price": "$60",
+					"description": "A short line describing item 12.",
+					"tags": ""
+				},
+				{
+					"id": "item-13",
+					"category": "Group 3",
+					"name": "Item number 13",
+					"price": "$65",
+					"description": "A short line describing item 13.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-14",
+					"category": "Group 3",
+					"name": "Item number 14",
+					"price": "$70",
+					"description": "A short line describing item 14.",
+					"tags": ""
+				},
+				{
+					"id": "item-15",
+					"category": "Group 3",
+					"name": "Item number 15",
+					"price": "$75",
+					"description": "A short line describing item 15.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-16",
+					"category": "Group 3",
+					"name": "Item number 16",
+					"price": "$80",
+					"description": "A short line describing item 16.",
+					"tags": ""
+				},
+				{
+					"id": "item-17",
+					"category": "Group 3",
+					"name": "Item number 17",
+					"price": "$85",
+					"description": "A short line describing item 17.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-18",
+					"category": "Group 4",
+					"name": "Item number 18",
+					"price": "$90",
+					"description": "A short line describing item 18.",
+					"tags": ""
+				},
+				{
+					"id": "item-19",
+					"category": "Group 4",
+					"name": "Item number 19",
+					"price": "$95",
+					"description": "A short line describing item 19.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-20",
+					"category": "Group 4",
+					"name": "Item number 20",
+					"price": "$100",
+					"description": "A short line describing item 20.",
+					"tags": ""
+				},
+				{
+					"id": "item-21",
+					"category": "Group 4",
+					"name": "Item number 21",
+					"price": "$105",
+					"description": "A short line describing item 21.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-22",
+					"category": "Group 4",
+					"name": "Item number 22",
+					"price": "$110",
+					"description": "A short line describing item 22.",
+					"tags": ""
+				},
+				{
+					"id": "item-23",
+					"category": "Group 4",
+					"name": "Item number 23",
+					"price": "$115",
+					"description": "A short line describing item 23.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-24",
+					"category": "Group 5",
+					"name": "Item number 24",
+					"price": "$120",
+					"description": "A short line describing item 24.",
+					"tags": ""
+				}
+			]
+		},
+		"overrides": {
+			"groups": {
+				"base": {
+					"gap": {
+						"token": "space.xl"
+					},
+					"var:categoryShare": 4
+				}
+			},
+			"categoryPanel": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.lg"
+					},
+					"rowGap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"item": {
+				"base": {
+					"columnGap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
 	}
 }

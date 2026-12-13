@@ -19,6 +19,7 @@ import { linked, paragraphs } from '../rich';
 const RELEASES = '@collection:releases';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is a notes app for walks: pin a note to the map, keep it on your phone and share the route.';
+const onStage = { variant: { tone: 'stage' } };
 const muted = { variant: { tone: 'muted' } };
 
 const STORES = [
@@ -26,27 +27,177 @@ const STORES = [
   { platform: 'android', label: 'Download for Android', link: { type: 'url', target: 'https://example.com/trailnote/android' } }
 ];
 
-/** The install close every page that sells the app ends on: the store buttons on the dark band. */
-const downloadBand = (b: ContentBuilder, anchor: string) =>
+/** The install close every page that sells the app ends on: the store buttons, on the stage, or on the page where the
+ * section above is the stage. */
+const downloadBand = (b: ContentBuilder, anchor: string, tone: 'stage' | 'default' = 'stage') =>
   b.place('layout.section', {}, {
     anchor,
-    variant: { tone: 'inverse' },
+    variant: { tone },
     slots: {
       content: [
-        b.text(`${anchor}-heading`, 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h2'), marginBlockEnd: tok('space.lg') } }),
-        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone: 'inverse' } })
+        b.text(`${anchor}-heading`, 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h1'), marginBlockEnd: tok('space.lg') } }),
+        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone } })
       ]
     }
   });
+
+/** Questions placed on a ground of the page's own: no padding, rings or colour of their own. */
+const BARE = { base: { paddingBlock: '0', paddingInline: '0', background: 'transparent', customCss: 'background-image: none' }, tablet: { paddingInline: '0' }, phone: { paddingBlock: '0', paddingInline: '0' } };
+
+/** A phone as large as the page: what is inside it stays on the phone, what is beside it has been shared. */
+function insideThePhone(b: ContentBuilder): string {
+  const beside = b.place('faq.list', {
+    eyebrow: '', heading: 'When you share', lead: '',
+    items: [
+      { question: 'Can I export my notes?', answer: paragraphs('Yes. Export a walk with its notes as a PDF or a route file.') },
+      { question: 'Is there a version for my computer?', answer: paragraphs('No. It is a phone app. You can export a walk as a PDF to read on a computer.') }
+    ],
+    structuredData: true
+  }, { variant: { tone: 'stage', layout: 'open' }, overrides: { root: BARE, container: { base: { rowGap: tok('space.lg') } }, list: { base: { rowGap: tok('space.lg') } } } });
+  const inside = b.place('faq.list', {
+    eyebrow: '', heading: 'On your phone', lead: '',
+    items: [{ question: 'What does it do with my location?', answer: paragraphs('Only while the map is open or a walk is recording, and only if you allow it.', 'Your walks are kept on your phone, and in its backup if you have backups on; they go nowhere else unless you share one. These are sample terms.') }],
+    structuredData: true
+  }, { variant: { tone: 'default', layout: 'open' }, overrides: { root: BARE, container: { base: { rowGap: tok('space.md') } }, heading: { base: { color: tok('color.brand') } } } });
+  return b.el('where', 'section', { name: 'Where walks go', styles: { base: { background: tok('color.stage'), color: tok('color.on-stage'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl'), customCss: 'overflow: clip' }, phone: { paddingBlockStart: tok('space.xl') } } }, [
+    b.el('where-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('where-title', 'h1', 'Where do my walks go?', { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
+      b.el('where-row', 'div', { name: 'Phone, and beside it', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', columnGap: tok('space.2xl'), align: 'center' }, tablet: { layout: 'stack', align: 'stretch', gap: tok('space.2xl') }, phone: { gap: tok('space.xl') } } }, [
+        // Beside the words it shares, the phone runs off the section's foot; above them it is whole.
+        b.el('phone', 'div', { name: 'Phone', styles: {
+          base: { background: tok('color.background'), color: tok('color.text'), paddingInline: tok('space.2xl'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), customCss: 'border-style: solid; border-color: var(--so-color-inverse); border-width: 14px 14px 0; border-radius: 4.5rem 4.5rem 0 0' },
+          tablet: { customCss: 'border-width: 14px; border-radius: 4.5rem' },
+          phone: { paddingInline: tok('space.lg'), paddingBlockEnd: tok('space.xl'), customCss: 'border-width: 10px; border-radius: 3.25rem' }
+        } }, [
+          b.el('phone-camera', 'div', { name: 'Camera', styles: { base: { width: '6.5rem', height: '1.75rem', marginInline: 'auto', marginBlockEnd: tok('space.xl'), background: tok('color.inverse'), customCss: 'border-radius: 999px' }, phone: { marginBlockEnd: tok('space.lg') } } }, []),
+          inside,
+          b.el('phone-walk', 'div', { name: 'A walk', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) auto', align: 'center', columnGap: tok('space.md'), marginBlockStart: tok('space.xl'), paddingInline: tok('space.lg'), paddingBlock: tok('space.md'), background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.md') } } }, [
+            b.text('phone-walk-name', 'p', 'Heron Hill loop', { name: 'Name', styles: { textStyle: tok('text.h3') } }),
+            b.text('phone-walk-facts', 'p', '4.2\u00a0km, 3\u00a0notes', { name: 'Length and notes', styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+          ])
+        ]),
+        b.el('where-shared', 'div', { name: 'Shared', styles: { base: { minWidth: '0', paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } } }, [beside])
+      ])
+    ])
+  ]);
+}
+
+/**
+ * What's new: each release is its news, as large as the page allows, with the screen of the app it changed beside it at
+ * a phone's own size, so the words are read first. The rows are the Releases collection, newest first.
+ */
+function changedParts(b: ContentBuilder): string {
+  const query = { collectionId: 'releases', sort: [{ field: 'publishedAt', direction: 'desc' }] };
+  const release = b.el('part', 'li', { name: 'Release' }, [
+    b.el('part-link', 'div', { name: 'Link', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 8fr) minmax(0, 4fr)', columnGap: tok('space.2xl'), align: 'start' }, tablet: { columnGap: tok('space.xl') }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.xl') } } as never }, [
+      b.el('part-words', 'div', { name: 'What it brought', styles: { base: { layout: 'stack', gap: tok('space.lg') }, phone: { gap: tok('space.md') } } }, [
+        b.text('part-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'overflow-wrap: break-word; text-wrap: balance' } }),
+        b.el('part-notes', 'div', { name: 'Summary and date', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: '34em' } } }, [
+          b.text('part-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead') } }),
+          b.text('part-date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { textStyle: tok('text.small') } })
+        ])
+      ]),
+      // The whole screen, no larger than the phone it is on; on a phone the top of it, which holds the part that changed.
+      b.image('part-picture', { $item: 'featuredImage' } as never, { name: 'The app', when: { $item: 'featuredImage' }, styles: { base: { width: 'fill', maxWidth: '23rem', aspectRatio: '9/16', objectFit: 'cover', objectPosition: '50% 0%', radius: tok('radius.lg') } } } as never)
+    ])
+  ]);
+  const nodes = b.nodes as Record<string, unknown>;
+  nodes['part-rows'] = { id: 'part-rows', kind: 'repeat', name: 'Releases', list: { $query: query }, children: [release] };
+  nodes['part-none'] = { id: 'part-none', kind: 'repeat', name: 'When there are none', list: { $query: { ...query, limit: 1 }, empty: 'Nothing is released yet. What changes in each version of the app will appear here.' }, children: [] };
+  return b.el('parts', 'section', { name: 'What’s new', styles: { base: { background: tok('color.stage'), color: tok('color.on-stage'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.section') } } }, [
+    b.el('parts-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('parts-title', 'h1', 'What’s new', { name: 'Title', styles: { textStyle: tok('text.h3') } }),
+      b.el('parts-none', 'div', { name: 'When there are none', collapseEmpty: true, styles: { base: { textStyle: tok('text.lead') } } }, ['part-none']),
+      b.el('parts-list', 'ol', { name: 'Releases', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.section'), customCss: 'list-style-type: none; margin: 0; padding: 0' } } }, ['part-rows'])
+    ])
+  ]);
+}
+
+/** Features opens on a thing worth finding again: its photo in a map pin as large as the screen, standing on its note. */
+function thingYouFound(b: ContentBuilder): string {
+  const over = 'grid-column: 1; grid-row: 1';
+  return b.el('found', 'section', { name: 'A thing you found', styles: { base: { overflow: 'clip', background: tok('color.surface-alt'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('found-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', align: 'center', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', textAlign: 'center' } } }, [
+      b.text('found-title', 'h1', 'Where was that wild garlic?', { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
+      // The pin is a square with one sharp corner, turned to point down; the photo lies in its round head.
+      b.el('found-pin', 'div', { name: 'Pin', styles: { base: { layout: 'grid', width: 'clamp(20rem, 32vw, 30rem)', aspectRatio: '1/1', customCss: 'margin-block-end: clamp(3.75rem, 6.2vw, 5.75rem)' }, phone: { width: '17rem', customCss: 'margin-block-end: 3.25rem' } } }, [
+        b.el('found-pin-shape', 'div', { name: 'Shape', styles: { base: { background: tok('color.stage'), customCss: `${over}; border-radius: 50% 50% 0 50%; transform: rotate(45deg)` } } }, []),
+        b.image('found-photo', sampleImage('trailnote-garlic'), { name: 'What was found', styles: { base: { width: '100%', height: '100%', objectFit: 'cover', objectPosition: '29% 50%', customCss: `${over}; transform: scale(0.91); border-radius: 50%; min-width: 0; min-height: 0` } } })
+      ]),
+      b.el('found-note', 'div', { name: 'Its note', styles: { base: { layout: 'stack', gap: tok('space.xs'), align: 'center', maxWidth: '36rem' } } }, [
+        b.text('found-place', 'p', 'Heron Hill loop, 0.6\u00a0km in', { name: 'Place', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+        b.text('found-name', 'h2', 'Wild garlic by the stile', { name: 'Note', styles: { textStyle: tok('text.h2'), color: tok('color.brand') } }),
+        b.text('found-words', 'p', 'Smells strongly from the path. Pick only a few leaves.', { name: 'What was written', styles: { textStyle: tok('text.lead') } })
+      ])
+    ])
+  ]);
+}
+
+/** What else the app does, each as the thing someone would want it for, with the screens one link away. */
+function afterYouFoundIt(b: ContentBuilder): string {
+  const uses = [
+    ['Keep it', 'The note stays pinned where you stood, with your words, your photo and its tags. Tap its number on the map to read it again.'],
+    ['Find it with no signal', 'Save the area over Wi-Fi before you leave. The map, your notes and your photos open without a signal.'],
+    ['Show someone the way', 'Send the walk as a link, which you can turn off. Or export it as a PDF, or as a GPX route file for other apps.']
+  ];
+  return b.el('uses', 'section', { name: 'What you can do with it', styles: { base: { background: tok('color.stage'), color: tok('color.on-stage'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('uses-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.xl') } } }, [
+      ...uses.map(([name, does], i) => b.el(`use-${i + 1}`, 'div', { name, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+        b.text(`use-${i + 1}-name`, 'h2', name, { name: 'Use', styles: { base: { textStyle: tok('text.display') }, phone: { textStyle: tok('text.h1') } } }),
+        b.text(`use-${i + 1}-does`, 'p', does, { name: 'How', styles: { textStyle: tok('text.lead'), maxWidth: '36em' } })
+      ])),
+      b.link('uses-link', pageLink('screenshots'), 'See the screenshots', 'plain', { name: 'Screenshots', styles: { textStyle: tok('text.lead'), customCss: 'align-self: start; padding-block: 0.6em; text-decoration: underline; text-underline-offset: 0.25em' } })
+    ])
+  ]);
+}
+
+/** What the app's screens are for: each one's name large, what it does beside it. */
+function screensInWords(b: ContentBuilder): string {
+  const screens = [
+    ['Map and notes', 'The walk with its numbered notes. Tap a number to read the note, or the green button to pin a new one where you stand.'],
+    ['Offline maps', 'The areas saved on your phone, how much room each takes, and whether to wait for Wi-Fi.'],
+    ['Sharing', 'One walk as a link, a three-page PDF or a route file. Turn sharing off and the link stops.']
+  ];
+  return b.el('screens', 'section', { name: 'What each screen is for', styles: { base: { background: tok('color.surface-alt'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('screens-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('screens-title', 'h2', 'What each screen is for', { name: 'Title', styles: { textStyle: tok('text.h3') } }),
+      b.el('screens-list', 'dl', { name: 'Screens', styles: { base: { layout: 'stack', gap: tok('space.xl'), customCss: 'margin: 0' } } }, screens.map(([name, does], i) =>
+        b.el(`screen-${i + 1}`, 'div', { name, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 6fr) minmax(0, 6fr)', columnGap: tok('space.2xl'), align: 'start' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.xs') } } }, [
+          b.text(`screen-${i + 1}-name`, 'dt', name, { name: 'Screen', styles: { textStyle: tok('text.h2'), color: tok('color.brand') } }),
+          b.text(`screen-${i + 1}-does`, 'dd', does, { name: 'What it is for', styles: { textStyle: tok('text.lead'), customCss: 'margin: 0' } })
+        ])
+      ))
+    ])
+  ]);
+}
+
+/** Contact opens on the easiest way to describe a fault: what was pressed, in order, as the app's own buttons. */
+function lastTap(b: ContentBuilder): string {
+  const taps = ['Offline maps', 'Riverside woods', 'Save'];
+  return b.el('taps', 'section', { name: 'What did you tap last?', styles: { base: { background: tok('color.stage'), color: tok('color.on-stage'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('taps-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('taps-title', 'h1', 'What did you tap last?', { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
+      b.el('taps-order', 'ol', { name: 'What was tapped, in order', styles: { base: { layout: 'row', align: 'center', customCss: 'list-style-type: none; margin: 0; padding: 0' }, tablet: { layout: 'stack', align: 'start' }, phone: { layout: 'stack', align: 'start' } } }, taps.map((tap, i) => {
+        const last = i === taps.length - 1;
+        return b.el(`tap-${i + 1}`, 'li', { name: tap, styles: { base: { layout: 'row', align: 'center' }, tablet: { layout: 'stack', align: 'start' }, phone: { layout: 'stack', align: 'start' } } }, [
+          b.text(`tap-${i + 1}-button`, 'span', tap, { name: 'Button', styles: { textStyle: tok('text.h2'), background: tok(last ? 'color.stage-action' : 'color.surface'), color: tok(last ? 'color.on-stage-action' : 'color.text'), paddingInline: tok('space.xl'), paddingBlock: tok('space.md'), radius: tok('radius.lg') } }),
+          ...(last ? [] : [b.el(`tap-${i + 1}-then`, 'div', { name: 'Then', styles: { base: { width: '3rem', height: '4px', background: tok('color.stage-action') }, tablet: { width: '4px', height: '1.5rem', marginInlineStart: tok('space.xl') }, phone: { width: '4px', height: '1.5rem', marginInlineStart: tok('space.xl') } } }, [])])
+        ]);
+      })),
+      b.text('taps-note', 'p', 'For example, to save a map before a walk. What you pressed, in order, and what happened next tells us more than the name of the fault.', { name: 'Note', styles: { textStyle: tok('text.lead'), maxWidth: '34em' } })
+    ])
+  ]);
+}
 
 export const MOBILE_APP_KIT: SiteKit = siteKit(
   {
     id: 'mobile-app',
     name: 'Mobile app',
-    description: 'For an iPhone and Android app: leads with the app on a phone beside download buttons for each store, then features beside phone screens, a screenshot gallery, support answers, FAQs, release notes and a contact form.',
+    description: 'For an iPhone and Android app: a deep green, rounded site that opens on two large phones beside the download buttons, then a picture held in a map pin on the features page, one walk in numbered screenshots, support answers, FAQs, release notes and a contact form.',
     siteTypes: ['product', 'other'],
     tags: ['mobile app', 'app landing page', 'ios', 'android', 'iphone', 'app store', 'google play', 'screenshots', 'release notes'],
     siteDescription: DESCRIPTION,
+    variation: 'field',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: DESCRIPTION }, (b) => [
         b.place('hero.device', {
@@ -58,10 +209,10 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           image: sampleImage('trailnote-map'),
           imageSecondary: sampleImage('trailnote-note'),
           caption: ''
-        }),
+        }, { variant: { tone: 'stage' } }),
         b.place('features.grid', {
           eyebrow: 'What it does',
-          heading: 'Three things, done well',
+          heading: 'Mark it, save it, share it',
           lead: 'A map you can write on, notes that stay with the place and walks you can share.',
           items: [
             { icon: 'map-pin', image: { assetId: null, alt: '' }, title: 'Notes on the map', description: 'Drop a pin and write what you saw. Add a photo and tags to find it again.', linkLabel: '', link: NO_LINK },
@@ -89,103 +240,101 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { label: 'Account', value: 'Not needed to write notes', link: NO_LINK }
           ]
         }, { variant: { layout: 'grid' } })], 'default', 'default', { join: true }),
-        b.place('faq.list', {
-          eyebrow: 'Questions',
-          heading: 'Before you download',
-          lead: 'The FAQs page has more.',
-          items: [
-            { question: 'Does it work without a signal?', answer: paragraphs('Yes, for any map area you saved to your phone. Notes can be written anywhere.') },
-            { question: 'Can I use it on a tablet?', answer: paragraphs('It is made for phones. It runs on a tablet but is not laid out for one.') },
-            { question: 'Can I take a walk into another app?', answer: paragraphs('Yes. On a walk’s share screen, choose Route file to export it as GPX, which most outdoor and mapping apps open.') }
+        b.place('media.gallery', {
+          eyebrow: 'On your phone',
+          heading: 'One walk, start to finish',
+          images: [
+            { image: sampleImage('trailnote-walks'), caption: 'Choose a walk', action: 'image' },
+            { image: sampleImage('trailnote-walking'), caption: 'Follow it on the map', action: 'image' },
+            { image: sampleImage('trailnote-new'), caption: 'Pin what you find', action: 'image' },
+            { image: sampleImage('trailnote-share'), caption: 'Share it', action: 'image' },
+            { image: sampleImage('trailnote-pdf'), caption: 'Or print it', action: 'image' }
           ]
-        }, muted),
+        }, { variant: { tone: 'muted', shape: 'screen', arrangement: 'strip' } }),
         downloadBand(b, 'download')
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: notes on the map, offline use and sharing.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Features', heading: 'Made for the time between the trailhead and the car', lead: 'Three groups of features, each built around being outdoors.' }),
-        b.place('features.alternating', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            { eyebrow: 'Record', title: 'Notes tied to places', text: 'Write a note, attach a photo and tag it. Each note stays pinned to the place you wrote it.', image: sampleImage('trailnote-note'), linkLabel: '', link: NO_LINK },
-            { eyebrow: 'Offline', title: 'A map that comes with you', text: 'Save areas to your phone over Wi-Fi. When you have no signal, the map and your notes still open.', image: sampleImage('trailnote-offline'), side: 'start', linkLabel: '', link: NO_LINK },
-            { eyebrow: 'Share', title: 'Send a walk, not a screenshot', text: 'Anyone with the link can view the walk while sharing is on. Or export it as a PDF, or as a GPX route file for other apps.', image: sampleImage('trailnote-share'), linkLabel: 'See the screenshots', link: pageLink('screenshots') }
-          ]
-        }, { variant: { shape: 'phone' } }),
-        downloadBand(b, 'features-download')
+        thingYouFound(b),
+        afterYouFoundIt(b),
+        downloadBand(b, 'features-download', 'default')
       ]),
       kitPage({ key: 'screenshots', title: 'Screenshots', route: '/screenshots/', description: 'Screenshots of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Screenshots', heading: 'The app, screen by screen', lead: 'One walk, from the map to sharing it. The walks and notes in them are samples.' }),
-        b.place('layout.section', {}, {
-          variant: { tone: 'default', width: 'default', spacing: 'compact' },
-          overrides: { root: { base: { paddingBlockEnd: tok('space.md') } } },
-          slots: { content: [b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' })] }
-        }),
         b.place('media.gallery', {
           eyebrow: '',
-          heading: '',
+          heading: 'One walk, start to finish',
+          headingLevel: 'h1',
+          lead: 'Open any screen to see it full size. The walks and notes in them are samples.',
           images: [
-            { image: sampleImage('trailnote-map'), caption: 'A walk on the map', action: 'image' },
-            { image: sampleImage('trailnote-note'), caption: 'A pinned note', action: 'image' },
-            { image: sampleImage('trailnote-walks'), caption: 'Your walks', action: 'image' },
-            { image: sampleImage('trailnote-offline'), caption: 'Offline maps', action: 'image' },
-            { image: sampleImage('trailnote-share'), caption: 'Sharing a walk', action: 'image' },
-            { image: sampleImage('trailnote-pdf'), caption: 'Exporting a PDF', action: 'image' }
+            { image: sampleImage('trailnote-offline'), caption: 'Save the map at home', action: 'image' },
+            { image: sampleImage('trailnote-walking'), caption: 'Follow it without a signal', action: 'image' },
+            { image: sampleImage('trailnote-new'), caption: 'Write a note where you stand', action: 'image' },
+            { image: sampleImage('trailnote-map'), caption: 'See the whole walk on the map', action: 'image' },
+            { image: sampleImage('trailnote-note'), caption: 'Read a note again', action: 'image' },
+            { image: sampleImage('trailnote-walks'), caption: 'Find the walk later', action: 'image' },
+            { image: sampleImage('trailnote-share'), caption: 'Share it as a link', action: 'image' },
+            { image: sampleImage('trailnote-pdf'), caption: 'Or as a PDF', action: 'image' }
           ]
-        }, { variant: { shape: 'screen' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } })
+        }, { variant: { tone: 'stage', shape: 'screen', arrangement: 'trail' } }),
+        // What each screen is for, in words: the page still says something to a reader who cannot see the pictures, and on
+        // a site that starts without them.
+        screensInWords(b),
+        downloadBand(b, 'screenshots-download', 'default')
       ]),
       kitPage({ key: 'support', title: 'Support', route: '/support/', description: 'Help with {siteName}: common problems and how to reach us.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Support', heading: 'Help with the app', lead: 'The answers people look for most. If yours is not here, write to us.' }),
-        b.place('faq.list', { lead: '',
+        // The question asked most, answered beside the screen it is about; the rest follow.
+        b.place('content.media', {
+          eyebrow: 'Support',
+          heading: 'A saved map will not open?',
+          headingLevel: 'h1',
+          body: ['Nearly always, the area stopped saving halfway. Finish it once over Wi-Fi and it opens anywhere.'],
+          points: [{ text: 'Open Offline maps from the bar at the foot of the app' }, { text: 'Find the area. A tick means it is on the phone; Save means it is not' }, { text: 'Tap Save again over Wi-Fi and leave the app open until the tick shows' }],
+          image: sampleImage('trailnote-offline'),
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: '',
+          link: NO_LINK
+        }, { variant: { tone: 'stage', layout: 'media-end', shape: 'phone' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
+        b.place('faq.list', {
           eyebrow: '',
-          heading: '',
+          heading: 'Other fixes',
+          lead: '',
           items: [
-            { question: 'My saved map will not open offline.', answer: paragraphs('Open Offline maps and check the area shows as saved. If it does not, save it again over Wi-Fi.') },
             { question: 'A photo is missing from a note.', answer: paragraphs('Check the app has permission to read your photos in your phone’s settings, then open the note again.') },
             { question: 'How do I move my notes to a new phone?', answer: paragraphs('Your walks and notes are kept on your phone and go into its own backup (iCloud or Google). Restore that backup on the new phone, then open the app. To keep a single walk, export it as a PDF or a route file first.') },
             { question: 'How do I delete a walk?', answer: paragraphs('Open the walk, then choose Delete. Its notes are deleted with it.') },
             { question: 'The share link does not open.', answer: paragraphs('Links work only while sharing is on for that walk. Turn it on again from the walk’s share screen.') },
+            { question: 'The app takes up too much space.', answer: paragraphs('Open Offline maps and remove an area you have finished with. Its walks and notes stay; only the saved map goes.') },
             { question: 'How do I report a bug?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, ' or to the support address below. Tell us your phone, its software version and what you did.') }
           ]
-        }),
-        b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', lead: 'Write to support with your phone, its software version and what you did, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, muted)
+        }, { variant: { tone: 'muted', layout: 'cards' } }),
+        b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', lead: 'Write to support with your phone, its software version and what you did, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, onStage)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Questions about {siteName}: platforms, privacy and what is included.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Questions, answered plainly', lead: 'About what it runs on, what it keeps and what it costs.' }),
-        b.place('faq.list', { lead: '',
+        insideThePhone(b),
+        b.place('faq.list', {
           eyebrow: '',
           heading: '',
+          lead: '',
           items: [
             { question: 'Which phones does it run on?', answer: paragraphs('iPhones with iOS 16 or newer and Android phones with Android 10 or newer.') },
-            { question: 'Is there a version for my computer?', answer: paragraphs('No. It is a phone app. You can export a walk as a PDF to read on a computer.') },
-            { question: 'What does it cost?', answer: paragraphs('It is free to download and use, with no purchases inside the app and no adverts. These are sample terms: replace them with your own.') },
-            { question: 'What does it do with my location?', answer: paragraphs('Only while the map is open or a walk is recording, and only if you allow it. Your walks are kept on your phone, and in its backup if you have backups on; they go nowhere else unless you share one. These are sample terms: replace them with your own.') },
-            { question: 'Can I export my notes?', answer: paragraphs('Yes. Export a walk with its notes as a PDF or a route file.') }
+            { question: 'What does it cost?', answer: paragraphs('It is free to download and use, with no purchases inside the app and no adverts. These are sample terms.') },
+            { question: 'How do I reach a person?', answer: linked('Support has the fixes people look for most, on the ', { text: 'support page', link: pageLink('support') }, '. Or write to ', { text: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }, '.') }
           ],
           structuredData: true
-        }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Still have a question?', lead: 'Write to us and a person will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
+        }, { variant: { layout: 'open' } })
       ]),
-      kitPage({ key: 'whats-new', title: 'What’s new', route: '/whats-new/', description: 'Release notes for {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'What’s new', heading: 'Release notes', lead: 'What changed in each version of the app.' }),
-        // A release's picture is a phone screen: shown whole at its own proportions, beside the text, not cropped to 3:2,
-        // and at three columns so it stays a phone's size beside one release's notes.
-        b.place('blog.featured', { collection: RELEASES, heading: 'Latest release' }, { overrides: { card: { base: { 'var:pictureShare': 3 } }, cardImage: { base: { aspectRatio: '9/16' } } } }),
-        b.place('blog.posts', { collection: RELEASES, heading: 'All releases', count: 12, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' } })
-      ]),
+      kitPage({ key: 'whats-new', title: 'What’s new', route: '/whats-new/', description: 'Release notes for {siteName}.' }, (b) => [changedParts(b)]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to us', lead: 'Questions, bug reports and ideas are all welcome.' }),
-        b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', items: [
-          { icon: 'mail', label: 'General', value: 'hello@trailnote.example', link: { type: 'email', target: 'hello@trailnote.example' } },
-          { icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }
-        ], lead: 'Support helps with the app; anything else goes to the general address.', actionLabel: '', actionLink: NO_LINK }),
+        lastTap(b),
         contactForm(b, {
-          heading: 'Send us a note',
+          heading: 'Write to us',
           lead: 'For a bug, tell us your phone, its software version and what you did. We reply by email.',
+          contacts: [['General', 'hello@trailnote.example'], ['Support', 'support@trailnote.example']],
           topics: [['Something is not working', 'bug'], ['An idea for the app', 'idea']],
+          topicLabel: 'What is it about?',
+          first: 'topic',
           message: 'What happened, or what would you like it to do?'
-        })
+        }, { tone: 'default', layout: 'options' })
       ])
     ],
     collections: [
@@ -211,7 +360,9 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
-        siteName: '{siteName}',
+        siteName: '{siteName}', phoneMenu: 'sheet',
+        // The bar continues the stage the phones stand on.
+        surface: 'stage',
         links: [
           { label: 'Features', link: pageLink('features'), sub: false },
           { label: 'Screenshots', link: pageLink('screenshots'), sub: false },
@@ -242,7 +393,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [{ label: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { tone: 'dark' } })
     ]
   }
 );

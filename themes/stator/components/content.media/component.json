@@ -318,7 +318,33 @@
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
-			"styleControls": []
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--media-text-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "The heading’s share of twelve beside the text when there is no picture, from tablet up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -358,7 +384,9 @@
 		"actions": {
 			"nodeId": "actions",
 			"label": "Buttons",
-			"styleControls": []
+			"styleControls": [
+				"gap"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -378,7 +406,8 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
-				"objectPosition"
+				"objectPosition",
+				"width"
 			]
 		},
 		"action": {
@@ -411,6 +440,24 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"point": {
+			"nodeId": "point",
+			"label": "Point row",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "points"
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"bodyColumn": {
+			"nodeId": "bodyColumn",
+			"label": "Text column",
+			"styleControls": []
 		}
 	},
 	"handles": [
@@ -425,6 +472,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and text",
+			"part": "content",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"bodyColumn"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {
@@ -441,6 +500,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},

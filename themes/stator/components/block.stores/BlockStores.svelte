@@ -94,6 +94,12 @@
 		--so-btn-fg: var(--so-color-inverse);
 		border-color: var(--so-color-on-inverse);
 	}
+	:where(.stores--tone-stage) :global(.stores__store) {
+		--so-btn-bg: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-btn-bg-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-btn-fg: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		border-color: transparent;
+	}
 	/* On a phone a button is the row's width, its icon and label centred, as in the device hero. */
 	@media (max-width: 479.98px) {
 		:where(.stores__item) :global(.stores__store) {
@@ -114,5 +120,8 @@
 		line-height: var(--so-text-small-line-height);
 		/* A shade of the text around it, so it reads on a light page and inside a dark section alike. */
 		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+	:where(.stores--tone-stage) .stores__note {
+		color: color-mix(in srgb, currentColor 84%, transparent);
 	}
 </style>

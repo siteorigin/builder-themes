@@ -43,6 +43,7 @@
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
 		sticky = true,
+		phoneMenu = 'list',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -349,9 +350,9 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, `so-header--menu-${phoneMenu}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
-		<p class="so-header__notice">
+		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
 			{#if noticeLinked}
 				<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
@@ -366,7 +367,7 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />
+			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />
 			{:else if nameShown}<span class="so-header__mark" aria-hidden="true">{Array.from(name)[0]}</span>{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
@@ -379,7 +380,7 @@
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
-					<ul class="so-header__list">
+					<ul class={['so-header__list', so_o?.navList]}>
 						{#each groups as { item, children } (item.id)}
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
@@ -481,6 +482,17 @@
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
+	/* Stage: the bar continues the field of colour the opening stands on, with no line between them. */
+	:where(.so-header--surface-stage) {
+		--header-ground: var(--so-color-stage, var(--so-color-brand));
+		--header-ink: var(--so-color-on-stage, var(--so-color-on-brand));
+		--header-line: transparent;
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
 	.so-header {
 		position: relative;
 		z-index: 40;
@@ -557,11 +569,11 @@
 		text-transform: uppercase;
 	}
 	.so-header__mark {
-		background: var(--header-ink);
-		color: var(--header-ground);
+		background: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
 	}
 	.so-header__name {
-		font-family: var(--so-text-h3-family);
+		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
@@ -770,14 +782,14 @@
 		cursor: pointer;
 		user-select: none;
 	}
-	:where(.so-header--surface-inverse) .so-header__toggle {
+	:where(.so-header--surface-inverse, .so-header--surface-stage) .so-header__toggle {
 		background: none;
 		color: inherit;
 	}
 	:where(.so-header__menu[open]) > .so-header__toggle {
 		background: color-mix(in srgb, currentColor 8%, transparent);
 	}
-	:where(.so-header--surface-inverse .so-header__menu[open]) > .so-header__toggle {
+	:where(:is(.so-header--surface-inverse, .so-header--surface-stage) .so-header__menu[open]) > .so-header__toggle {
 		background: color-mix(in srgb, currentColor 10%, transparent);
 	}
 	.so-header__bars {
@@ -844,6 +856,7 @@
 		:where(.so-header__menu[open]) ~ .so-header__nav {
 			display: block;
 		}
+		.so-header__list { display: flex; flex-direction: column; }
 		.so-header__item,
 		.so-header__sub :where(.so-header__item) {
 			display: block;
@@ -907,7 +920,7 @@
 			background: var(--so-color-surface);
 			color: var(--so-color-text);
 		}
-		:where(.so-header--surface-inverse) .so-header__search {
+		:where(.so-header--surface-inverse, .so-header--surface-stage) .so-header__search {
 			background: none;
 			color: inherit;
 		}
@@ -926,6 +939,250 @@
 		/* No script: a submenu lies open under its link. */
 		.so-header__sub:where(.so-header__sub-toggle[hidden] ~ *) {
 			display: block;
+		}
+	}
+
+	/*
+	 * Four more ways for the links to open below 1024px. Each takes the screen under the bar (the sheet, its foot), keeps
+	 * its links in their order, and ends on the action, filled, where a thumb rests.
+	 */
+	@media (max-width: 1023.98px) {
+		.so-header__nav:where(:is(.so-header--menu-board, .so-header--menu-words, .so-header--menu-picker) *) {
+			/* A little past the foot of the screen, so no line of the page shows under it. */
+			height: calc(100dvh - max(var(--so-header-offset, 0px), 4rem + var(--so-header-notice, 0px)) + var(--so-space-xs));
+			max-height: none;
+			padding-block: var(--so-space-lg) calc(max(var(--so-space-lg), env(safe-area-inset-bottom, 0px)) + var(--so-space-xs));
+			border: 0;
+			box-shadow: none;
+		}
+		:where(:is(.so-header--menu-board, .so-header--menu-words, .so-header--menu-sheet, .so-header--menu-picker) .so-header__menu[open]) ~ .so-header__nav {
+			display: flex;
+			flex-direction: column;
+		}
+		.so-header__item:where(:is(.so-header--menu-board, .so-header--menu-words, .so-header--menu-sheet, .so-header--menu-picker) .so-header__list > * + *) {
+			border: 0;
+		}
+		:where(:is(.so-header--menu-board, .so-header--menu-words, .so-header--menu-sheet, .so-header--menu-picker) .so-header__nav) :global(.so-header__link) {
+			overflow-wrap: anywhere;
+		}
+		/* The action is filled here whatever it is in the row: nothing beside it competes. */
+		:where(:is(.so-header--menu-board, .so-header--menu-words, .so-header--menu-sheet, .so-header--menu-picker) .so-header__nav) :global(.so-header__cta) {
+			flex: none;
+			min-height: 3.5rem;
+			margin-block-start: auto;
+			border-color: var(--header-action, var(--so-color-brand));
+			background: var(--header-action, var(--so-color-brand));
+			color: var(--header-on-action, var(--so-color-on-brand));
+			font-size: var(--so-text-body-size);
+			white-space: normal;
+		}
+		.so-header__search:where(:is(.so-header--menu-board, .so-header--menu-words, .so-header--menu-sheet, .so-header--menu-picker) *) {
+			flex: none;
+			margin-block: var(--so-space-md);
+		}
+
+		/* A board: the links are its cards, two to a row, and the one you are on is the card in hand. */
+		.so-header__nav:where(.so-header--menu-board *) {
+			background: var(--so-color-surface-alt);
+			color: var(--so-color-text);
+		}
+		.so-header__list:where(.so-header--menu-board *) {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+			gap: var(--so-space-sm);
+			padding-block-end: var(--so-space-lg);
+		}
+		.so-header__item:where(.so-header--menu-board .so-header__list > *) {
+			border-radius: var(--so-radius-md);
+			background: var(--so-color-surface);
+			box-shadow: var(--so-shadow-sm);
+		}
+		.so-header__group:where(.so-header--menu-board *) {
+			grid-column: 1 / -1;
+		}
+		:where(.so-header--menu-board .so-header__list > .so-header__item) > :global(.so-header__link) {
+			align-items: flex-end;
+			min-height: clamp(6.5rem, 15dvh, 9.5rem);
+			padding: var(--so-space-md);
+			border-radius: inherit;
+			font-family: var(--so-text-display-family);
+			font-size: var(--so-text-h3-size);
+			font-weight: var(--so-text-h3-weight);
+			line-height: var(--so-text-h3-line-height);
+			letter-spacing: var(--so-text-h3-tracking);
+		}
+		:where(.so-header--menu-board .so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current='page'])) {
+			background: var(--so-color-brand);
+			color: var(--so-color-on-brand);
+		}
+		:where(.so-header--menu-board .so-header__list > .so-header__group) > :global(.so-header__link) {
+			min-height: 4.5rem;
+		}
+		.so-header__sub-toggle:where(.so-header--menu-board *) {
+			align-self: center;
+			margin-inline-end: var(--so-space-xs);
+		}
+
+		/* Running text: the links follow one another as words do, large, and the page you are on is the word selected. */
+		.so-header__list:where(.so-header--menu-words *) {
+			flex-flow: row wrap;
+			align-items: baseline;
+			gap: var(--so-space-2xs) var(--so-space-lg);
+			padding-block-end: var(--so-space-lg);
+		}
+		.so-header__item:where(.so-header--menu-words .so-header__list > *) {
+			max-width: 100%;
+		}
+		.so-header__group:where(.so-header--menu-words *) {
+			flex: 1 0 100%;
+			grid-template-columns: minmax(0, auto) auto 1fr;
+			align-items: center;
+		}
+		:where(.so-header--menu-words .so-header__list > .so-header__item) > :global(.so-header__link) {
+			display: inline-block;
+			width: auto;
+			min-height: 0;
+			padding-block: 0.22em;
+			font-family: var(--so-text-h1-family);
+			font-size: var(--so-text-h1-size);
+			font-weight: var(--so-text-h1-weight);
+			line-height: var(--so-text-h1-line-height);
+			letter-spacing: var(--so-text-h1-tracking);
+			text-decoration: underline;
+			text-decoration-thickness: 0.06em;
+			text-underline-offset: 0.16em;
+		}
+		:where(.so-header--menu-words .so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current='page'])) {
+			margin-inline: -0.16em;
+			padding-inline: 0.16em;
+			background: currentColor;
+			-webkit-text-fill-color: var(--header-ground);
+			text-decoration: none;
+		}
+
+		/* A sheet: it comes up from the foot of the screen as an app's own does, its last row by the thumb. */
+		.so-header__brand:where(.so-header--menu-sheet *),
+		.so-header__menu:where(.so-header--menu-sheet *) {
+			position: relative;
+			z-index: 1;
+		}
+		.so-header__nav:where(.so-header--menu-sheet *) {
+			--so-surface-ink: initial;
+			--so-surface-ink-secondary: initial;
+			--so-surface-ink-secondary-edge: initial;
+			position: fixed;
+			inset-block: auto 0;
+			width: min(100%, 34rem);
+			max-height: 82dvh;
+			margin-inline: auto;
+			padding: var(--so-space-lg) var(--so-container-gutter) max(var(--so-space-lg), env(safe-area-inset-bottom, 0px));
+			border: 0;
+			border-start-start-radius: calc(var(--so-radius-lg) * 1.5);
+			border-start-end-radius: calc(var(--so-radius-lg) * 1.5);
+			background: var(--so-color-background);
+			color: var(--so-color-text);
+			box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--so-color-inverse) 64%, transparent);
+			clip-path: none;
+			overscroll-behavior: contain;
+		}
+		.so-header__list:where(.so-header--menu-sheet *) {
+			flex: none;
+			margin-block-end: var(--so-space-md);
+			border-radius: var(--so-radius-lg);
+			background: var(--so-color-surface);
+			overflow: clip;
+		}
+		.so-header__item:where(.so-header--menu-sheet .so-header__list > * + *) {
+			border-block-start: 1px solid var(--so-color-border);
+		}
+		:where(.so-header--menu-sheet .so-header__list > .so-header__item) > :global(.so-header__link) {
+			justify-content: space-between;
+			gap: var(--so-space-md);
+			min-height: 3.75rem;
+			padding: var(--so-space-sm) var(--so-space-md);
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			font-weight: var(--so-text-h3-weight);
+			outline-offset: -3px;
+		}
+		/* Each row points on; the one you are on is ticked instead. */
+		:where(.so-header--menu-sheet .so-header__list > .so-header__item:not(.so-header__group)) > :global(.so-header__link)::after {
+			content: '';
+			flex: none;
+			width: 0.45em;
+			height: 0.45em;
+			border: 0 solid var(--so-color-muted);
+			border-block-start-width: 2px;
+			border-inline-end-width: 2px;
+			transform: rotate(45deg);
+		}
+		:where(.so-header--menu-sheet .so-header__list > .so-header__item:not(.so-header__group)) > :global(.so-header__link:where(:dir(rtl)))::after {
+			transform: rotate(-45deg);
+		}
+		:where(.so-header--menu-sheet .so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current='page'])) {
+			background: var(--so-color-brand);
+			color: var(--so-color-on-brand);
+		}
+		:where(.so-header--menu-sheet .so-header__list > .so-header__item:not(.so-header__group)) > :global(.so-header__link:where([aria-current='page']))::after {
+			width: 0.4em;
+			height: 0.75em;
+			border-color: currentColor;
+			border-block-width: 0 2.5px;
+			border-inline-end-width: 2.5px;
+			transform: translateY(-0.1em) rotate(45deg);
+		}
+		:where(.so-header--menu-sheet .so-header__list > .so-header__item:not(.so-header__group)) > :global(.so-header__link:where([aria-current='page']:dir(rtl)))::after {
+			/* A tick is not mirrored: the same shape from the other two edges. */
+			width: 0.75em;
+			height: 0.4em;
+			transform: translateY(-0.1em) rotate(-45deg);
+		}
+		.so-header__sub:where(.so-header--menu-sheet *) {
+			padding-inline: var(--so-space-lg) var(--so-space-md);
+		}
+		.so-header__sub-toggle:where(.so-header--menu-sheet *) {
+			align-self: center;
+		}
+		.so-header:where(.so-header--menu-sheet) {
+			--header-action: var(--so-color-stage-action, var(--so-color-brand));
+			--header-on-action: var(--so-color-on-stage-action, var(--so-color-on-brand));
+		}
+
+		/* A picker: names down one edge with a place kept before them for the mark, as a command's own list has. */
+		.so-header__list:where(.so-header--menu-picker *) {
+			margin-block: auto;
+			padding-block: var(--so-space-md);
+		}
+		:where(.so-header--menu-picker .so-header__list) :global(.so-header__link) {
+			display: grid;
+			grid-template-columns: 2ch minmax(0, 1fr);
+			align-items: center;
+			min-height: 3.75rem;
+			padding-block: var(--so-space-xs);
+			font-family: var(--so-font-mono, ui-monospace, monospace);
+			font-size: calc(var(--so-text-lead-size) * 1.15);
+		}
+		:where(.so-header--menu-picker .so-header__list) :global(.so-header__link)::before {
+			content: '';
+			width: 0.55em;
+			height: 1.15em;
+		}
+		:where(.so-header--menu-picker .so-header__list) :global(.so-header__link:where([aria-current='page'], :focus-visible, :active))::before {
+			background: var(--so-color-brand);
+		}
+		@media (hover: hover) {
+			:where(.so-header--menu-picker .so-header__list) :global(.so-header__link:where(:hover))::before {
+				background: var(--so-color-brand);
+			}
+		}
+		:where(.so-header--menu-picker .so-header__list) :global(.so-header__link:where([aria-current='page'])) {
+			color: var(--so-color-brand);
+		}
+		.so-header__group:where(.so-header--menu-picker *) {
+			align-items: center;
+		}
+		.so-header__sub:where(.so-header--menu-picker *) {
+			padding-inline-start: 2ch;
 		}
 	}
 

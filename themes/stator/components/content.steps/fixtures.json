@@ -269,5 +269,161 @@
 				"target": "https://example.com/start"
 			}
 		}
+	},
+	"titleShare-min": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it above the rail",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "A step title long enough to wrap onto a second and third line in a narrow station",
+					"description": "A longer description that runs to four or five sentences, to show how a station holds more words than the defaults give. The other stations keep their numbers on the same line of the rail."
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner."
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline."
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done."
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 5
+				}
+			}
+		}
+	},
+	"titleShare-max": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it above the rail",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "A step title long enough to wrap onto a second and third line in a narrow station",
+					"description": "A longer description that runs to four or five sentences, to show how a station holds more words than the defaults give. The other stations keep their numbers on the same line of the rail."
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner."
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline."
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done."
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 8
+				}
+			}
+		}
+	},
+	"headingShare-min": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"headingShare-max": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			},
+			"stepColumn": {
+				"base": {
+					"rowGap": "1.5rem"
+				}
+			},
+			"stepList": {
+				"base": {
+					"rowGap": "2rem"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			}
+		}
 	}
 }

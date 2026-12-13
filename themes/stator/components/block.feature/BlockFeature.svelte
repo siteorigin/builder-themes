@@ -39,7 +39,9 @@
 	{#if has(image)}
 		<SoImage {image} eager={so_eager} sizes="auto, 100vw" class={['feature__image', so_o?.image]} />
 	{:else if has(icon)}
-		<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />
+		<div class="feature__icon-cell">
+			<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />
+		</div>
 	{/if}
 	{#if has(title)}
 		<svelte:element this={headingLevel} data-so-text={so_text?.('title')} class={['feature__title', so_o?.title]}>{title}</svelte:element>
@@ -108,8 +110,7 @@
 	:where(.feature--tone-muted, .feature--tone-inverse) {
 		padding-block-start: var(--so-space-lg);
 	}
-	:where(.feature) :global(.feature__image),
-	:where(.feature) :global(.feature__icon) {
+	:where(.feature) :global(.feature__image) {
 		order: -2;
 		grid-column: 1 / -1;
 	}
@@ -139,9 +140,15 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: uppercase;
 	}
-	:where(.feature) :global(.feature__icon) {
+	.feature__icon-cell {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		order: -2;
 		grid-row: 1;
 		grid-column: 1;
+	}
+	:where(.feature__icon-cell) :global(.feature__icon) {
 		width: var(--so-space-lg);
 		height: var(--so-space-lg);
 		margin-block-end: var(--so-space-md);
@@ -171,7 +178,7 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: uppercase;
 	}
-	:where(.feature:has(> :global(.feature__icon))) .feature__badge {
+	:where(.feature:has(> .feature__icon-cell)) .feature__badge {
 		grid-row: 1;
 		grid-column: 2;
 		justify-self: end;

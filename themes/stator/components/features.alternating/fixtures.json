@@ -699,5 +699,223 @@
 				}
 			]
 		}
+	},
+	"titleShare-min": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the first row",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "A row title long enough to wrap onto a second and a third line beside its frame at desktop",
+					"text": "A longer description that runs to four or five sentences, to show how a row holds more words than the defaults give. The frame stays centred against the copy and the related link keeps its place at the foot of the words. A longer description that runs to four or five sentences, to show how a row holds more words than the defaults give. The frame stays centred against the copy and the related link keeps its place at the foot of the words. ",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 5
+				}
+			}
+		}
+	},
+	"titleShare-max": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the first row",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "A row title long enough to wrap onto a second and a third line beside its frame at desktop",
+					"text": "A longer description that runs to four or five sentences, to show how a row holds more words than the defaults give. The frame stays centred against the copy and the related link keeps its place at the foot of the words. A longer description that runs to four or five sentences, to show how a row holds more words than the defaults give. The frame stays centred against the copy and the related link keeps its place at the foot of the words. ",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": "@media:trailnote-note",
+						"alt": "A pinned note in Trailnote"
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					},
+					"code": "$ branchkit --version\nbranchkit 1.0"
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.sm"
+					}
+				}
+			},
+			"rowImage": {
+				"base": {
+					"width": "16rem"
+				}
+			},
+			"rowStage": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"codePadding": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.xl"
+					},
+					"paddingInline": {
+						"token": "space.sm"
+					}
+				}
+			}
+		},
+		"variants": {
+			"shape": "phone"
+		}
 	}
 }

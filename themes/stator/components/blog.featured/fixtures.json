@@ -222,6 +222,16 @@
 			"lead": ""
 		}
 	},
+	"nothing-published": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Changelog",
+			"headingLevel": "h1",
+			"lead": "The latest release. Earlier ones follow, newest first.",
+			"emptyText": "Nothing is released yet. The notes for each version will appear here, newest first.",
+			"items": []
+		}
+	},
 	"rtl": {
 		"lang": "ar",
 		"props": {
@@ -247,5 +257,52 @@
 			]
 		},
 		"variants": {}
+	},
+	"stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "A much longer entry title that runs over two or three lines in a narrow column, to show how the list holds it without breaking",
+					"category": "A longer category name",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "A byline that runs rather long for one person",
+					"excerpt": "A longer passage that runs to three or four sentences, to show how an entry holds more text than most. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				}
+			]
+		},
+		"variants": {},
+		"overrides": {
+			"cardTitle": {
+				"base": {
+					"maxWidth": "16em"
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "21em"
+				}
+			}
+		}
 	}
 }

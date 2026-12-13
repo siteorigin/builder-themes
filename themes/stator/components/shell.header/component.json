@@ -176,6 +176,10 @@
 				{
 					"value": "inverse",
 					"label": "Dark"
+				},
+				{
+					"value": "stage",
+					"label": "Product stage"
 				}
 			]
 		},
@@ -183,6 +187,34 @@
 			"type": "boolean",
 			"label": "Stick to top while scrolling",
 			"default": true
+		},
+		"phoneMenu": {
+			"type": "enum",
+			"label": "Phone menu",
+			"default": "list",
+			"options": [
+				{
+					"value": "list",
+					"label": "A list under the bar"
+				},
+				{
+					"value": "board",
+					"label": "Cards on a board"
+				},
+				{
+					"value": "words",
+					"label": "Links in running text"
+				},
+				{
+					"value": "sheet",
+					"label": "A sheet from the bottom"
+				},
+				{
+					"value": "picker",
+					"label": "A command-line picker"
+				}
+			],
+			"description": "How the links open on phones and tablets."
 		}
 	},
 	"parts": {
@@ -205,7 +237,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"maxWidth"
 			]
 		},
 		"brand": {
@@ -234,7 +267,8 @@
 				"color",
 				"background",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"linkCurrent": {
@@ -261,6 +295,31 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"columnGap"
+			]
+		},
+		"navList": {
+			"nodeId": "navList",
+			"label": "Navigation list",
+			"styleControls": [
+				"columnGap",
+				"rowGap"
 			]
 		}
 	}

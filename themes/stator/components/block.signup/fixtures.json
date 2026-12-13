@@ -90,5 +90,59 @@
 				{ "id": "field-2", "label": "A question with nothing to choose", "name": "question", "type": "choice", "required": false, "options": [] }
 			]
 		}
+	},
+	"handles-set": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
+			]
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"rowGap": "2rem"
+				}
+			},
+			"inner": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"joined-form-gap": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"rowGap": "2rem"
+				}
+			}
+		}
 	}
 }

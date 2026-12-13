@@ -44,7 +44,7 @@
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes={variant_shape === 'phone' ? '(min-width: 768px) 288px, 256px' : '100vw'} class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={variant_shape === 'phone' && variant_tone === 'stage' ? '(min-width: 768px) 528px, 100vw' : variant_shape === 'phone' ? '(min-width: 768px) 288px, 256px' : '(min-width: 768px) 100vw, 180vw'} class={['media__image', so_o?.media]} />
 	</figure>
 {/snippet}
 
@@ -55,28 +55,38 @@
 	<div class={['media__inner', so_o?.container]}>
 		{#if framed && variant_layout !== 'media-end'}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-			{#if has(points)}
-				<ul class={['media__points', so_o?.points]}>
-					{#each points as point (point.id)}
-						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			{#if has(actionLabel) || has(linkLabel)}
-				<div class={['media__actions', so_o?.actions]}>
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+			{#if has(eyebrow) || has(heading)}
+				<div class={['media__heading-column', so_o?.headingColumn]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if has(linkLabel)}
-						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+				</div>
+			{/if}
+			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
+				<div class={['media__body-column', so_o?.bodyColumn]}>
+					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+					{#if has(points)}
+						<ul class={['media__points', so_o?.points]}>
+							{#each points as point (point.id)}
+								<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
+									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if has(actionLabel) || has(linkLabel)}
+						<div class={['media__actions', so_o?.actions]}>
+							{#if has(actionLabel)}
+								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+							{/if}
+							{#if has(linkLabel)}
+								<div class="media__link-slot">
+									<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+								</div>
+							{/if}
+						</div>
 					{/if}
 				</div>
 			{/if}
@@ -114,6 +124,25 @@
 		--media-rule: var(--so-color-on-inverse);
 	}
 
+	:where(.media--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 88% 115%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink-secondary-edge: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 55%, transparent);
+		--media-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--media-line: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 28%, transparent);
+		--media-mark: var(--so-color-on-stage, var(--so-color-on-brand));
+		--media-rule: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+
 	.media {
 		align-content: center;
 		padding-block: var(--so-space-section);
@@ -129,10 +158,15 @@
 	}
 
 	.media__content {
+		--media-text-split: 6;
 		display: grid;
 		justify-items: start;
 		align-content: center;
 		min-width: 0;
+	}
+	.media__heading-column,
+	.media__body-column {
+		display: contents;
 	}
 	.media__eyebrow {
 		margin-block-end: var(--so-space-xs);
@@ -186,8 +220,11 @@
 		gap: var(--so-space-md) var(--so-space-lg);
 		margin-block-start: var(--so-space-lg);
 	}
+	.media__link-slot {
+		display: flex;
+	}
 	/* A text link's own transparent edge would indent it a pixel from the start edge. */
-	:where(.media__actions) :global(.media__link) {
+	:where(.media__link-slot) :global(.media__link) {
 		margin-inline-start: -1px;
 	}
 	@media (any-pointer: coarse) {
@@ -203,30 +240,26 @@
 	.media__frame {
 		display: flex;
 		flex-direction: column;
-		padding-block-start: var(--so-space-lg);
-		padding-inline-start: var(--so-space-lg);
+		padding-block-start: calc(var(--so-space-stage-inset, 2rem) * 1.25);
+		padding-inline-start: calc(var(--so-space-stage-inset, 2rem) * 1.25);
 		overflow: hidden;
 		min-width: 0;
-		border-radius: var(--so-radius-lg);
-	}
-	:where(.media--tone-default) .media__frame {
-		background: color-mix(in srgb, var(--so-color-surface-alt) 55%, var(--so-color-background));
-	}
-	:where(.media--tone-muted) .media__frame {
-		background: color-mix(in srgb, var(--so-color-surface) 80%, var(--so-color-surface-alt));
+		border-radius: calc(var(--so-radius-frame, var(--so-radius-lg)) + var(--so-space-2xs));
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
 	}
 	:where(.media--tone-inverse) .media__frame {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
 	}
 	:where(.media__frame) :global(.media__image) {
 		width: 100%;
+		max-width: 100%;
 		aspect-ratio: 16 / 10;
-		border: 1px solid var(--media-line);
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		border-block-end: 0;
 		border-inline-end: 0;
-		border-start-start-radius: var(--so-radius-md);
+		border-start-start-radius: var(--so-radius-frame, var(--so-radius-lg));
 		background: var(--so-color-surface);
-		box-shadow: var(--so-shadow-md);
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 		object-fit: cover;
 		object-position: top left;
 	}
@@ -260,6 +293,10 @@
 			width: 100%;
 			aspect-ratio: 4 / 5;
 			object-fit: cover;
+		}
+		/* On the stage the picture is the answer, so a phone shows the whole of it. */
+		:where(.media--tone-stage.media--shape-default .media__frame) :global(.media__image:where(:not(.so-img--placeholder))) {
+			aspect-ratio: 16 / 10;
 		}
 	}
 
@@ -308,7 +345,7 @@
 		object-fit: cover;
 		object-position: top;
 		border: calc(var(--so-space-2xs) * 1.5) solid var(--so-color-inverse);
-		border-radius: calc(var(--so-radius-lg) * 3);
+		border-radius: 2.75rem;
 		background: var(--so-color-inverse);
 		box-shadow: var(--so-shadow-sm);
 	}
@@ -335,6 +372,102 @@
 		}
 		:where(.media--shape-phone .media__frame) :global(.media__image) {
 			width: min(18rem, 100%);
+		}
+	}
+	/* A phone screen on the stage: no panel round it and no device. The screen stands on the section's foot, large enough
+	   to read from across the room and cropped by that foot, so the part the words talk about is what shows. */
+	.media:where(.media--tone-stage.media--shape-phone:not(.media--bare)) {
+		padding-block-end: 0;
+		overflow: clip;
+	}
+	.media__inner:where(.media--tone-stage.media--shape-phone *) {
+		row-gap: var(--so-space-xl);
+	}
+	.media__content:where(.media--tone-stage.media--shape-phone *) {
+		padding-block-end: var(--so-space-section);
+	}
+	.media__heading:where(.media--tone-stage.media--shape-phone *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.media__frame:where(.media--tone-stage.media--shape-phone *) {
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		overflow: visible;
+	}
+	:where(.media--tone-stage.media--shape-phone .media__frame) :global(.media__image:where(:not(.so-img--placeholder))) {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		border: 0;
+		border-radius: calc(var(--so-radius-frame, var(--so-radius-lg)) * 1.5) calc(var(--so-radius-frame, var(--so-radius-lg)) * 1.5) 0 0;
+		box-shadow: var(--so-shadow-lg);
+	}
+	@media (max-width: 767.98px) {
+		.media__content:where(.media--tone-stage.media--shape-phone *) {
+			padding-block-end: 0;
+		}
+	}
+	@media (min-width: 768px) {
+		.media__frame:where(.media--tone-stage.media--shape-phone *) {
+			align-self: end;
+			justify-content: end;
+		}
+		:where(.media--tone-stage.media--shape-phone .media__frame) :global(.media__image:where(:not(.so-img--placeholder))) {
+			width: min(33rem, 100%);
+			aspect-ratio: 4 / 5;
+		}
+	}
+
+	/* A landscape interface beside its copy would be too small to read on a tablet: it takes the full measure. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.media__inner:where(:not(.media--shape-phone *)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:is(.media__frame, .media__content):where(:not(.media--shape-phone *)) {
+			grid-row: auto;
+			grid-column: 1;
+		}
+	}
+
+	/* No picture: the heading takes one side of the row and what it introduces the other, so no column stands empty. */
+	@media (min-width: 768px) {
+		.media__content:where(.media--bare *) {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--media-text-split) / 12) minmax(0, 1fr);
+			grid-template-rows: auto auto auto 1fr;
+			column-gap: var(--so-space-2xl);
+			align-content: start;
+		}
+		.media__heading-column:where(.media--bare *),
+		.media__body-column:where(.media--bare *) {
+			display: grid;
+			grid-row: 1 / -1;
+			grid-template-rows: subgrid;
+			justify-self: stretch;
+			justify-items: start;
+			min-width: 0;
+		}
+		.media__heading-column { grid-column: 1; }
+		.media__body-column { grid-column: 2; }
+		:where(.media--bare .media__heading-column) .media__eyebrow {
+			grid-row: 1;
+		}
+		:where(.media--bare .media__heading-column) .media__heading {
+			grid-row: 2 / span 3;
+		}
+		:where(.media--bare .media__body-column) :global(.media__body) {
+			grid-row: 2;
+			margin-block-start: 0;
+		}
+		:where(.media--bare .media__body-column) .media__points {
+			grid-row: 3;
+		}
+		:where(.media--bare .media__body-column) .media__actions {
+			grid-row: 4;
+			align-self: start;
 		}
 	}
 </style>

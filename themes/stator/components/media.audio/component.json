@@ -263,6 +263,13 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"captionGroup": {
+			"nodeId": "captionGroup",
+			"label": "Recording caption",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"fullListingOnly": true,

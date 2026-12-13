@@ -47,6 +47,23 @@
 			"tone": "inverse"
 		}
 	},
+	"stage": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
 	"soft": {
 		"props": {
 			"actionLabel": "Start a plan",
@@ -221,6 +238,184 @@
 					"text": "لوحة وقائمة وجدول زمني"
 				}
 			]
+		}
+	},
+	"headingShare-min": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			},
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it beside the picture",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability and a figure such as 1,250 wrap as they should."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A second paragraph follows the first, so the copy column is taller than the frame beside it and the frame stays centred against it."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A point that is long enough to wrap onto a second line in the narrow copy column on a phone and at tablet width"
+				},
+				{
+					"id": "item-2",
+					"text": "Short point"
+				},
+				{
+					"id": "item-3",
+					"text": "Another point of middling length that sits between the short one and the long one"
+				},
+				{
+					"id": "item-4",
+					"text": "A fourth point"
+				},
+				{
+					"id": "item-5",
+					"text": "A fifth point"
+				},
+				{
+					"id": "item-6",
+					"text": "A sixth point at the list maximum"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"headingShare-max": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			},
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it beside the picture",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability and a figure such as 1,250 wrap as they should."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A second paragraph follows the first, so the copy column is taller than the frame beside it and the frame stays centred against it."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A point that is long enough to wrap onto a second line in the narrow copy column on a phone and at tablet width"
+				},
+				{
+					"id": "item-2",
+					"text": "Short point"
+				},
+				{
+					"id": "item-3",
+					"text": "Another point of middling length that sits between the short one and the long one"
+				},
+				{
+					"id": "item-4",
+					"text": "A fourth point"
+				},
+				{
+					"id": "item-5",
+					"text": "A fifth point"
+				},
+				{
+					"id": "item-6",
+					"text": "A sixth point at the list maximum"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			},
+			"image": {
+				"assetId": "@media:trailnote-note",
+				"alt": "A saved wild garlic note in Trailnote"
+			}
+		},
+		"variants": {
+			"shape": "phone"
+		},
+		"overrides": {
+			"actions": {
+				"base": {
+					"gap": "2rem"
+				}
+			},
+			"media": {
+				"base": {
+					"width": "13rem"
+				}
+			},
+			"point": {
+				"base": {
+					"paddingBlock": "1rem"
+				}
+			}
 		}
 	}
 }

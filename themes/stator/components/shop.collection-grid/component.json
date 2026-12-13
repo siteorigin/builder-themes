@@ -221,7 +221,25 @@
 			"label": "Collection title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"minHeight"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"cardBody": {
+			"nodeId": "cardBody",
+			"label": "Collection details",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"columnGap"
 			]
 		}
 	},

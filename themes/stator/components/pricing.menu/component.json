@@ -235,7 +235,8 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"columnGap"
 			]
 		},
 		"name": {
@@ -269,6 +270,47 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"groups": {
+			"nodeId": "groups",
+			"label": "Categories",
+			"styleControls": [
+				"gap"
+			],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-split",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many twelfths of the available width the category takes beside its items on desktop.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide menu"
+						},
+						{
+							"value": 3,
+							"label": "Standard"
+						},
+						{
+							"value": 4,
+							"label": "Wide category"
+						}
+					]
+				}
+			}
+		},
+		"categoryPanel": {
+			"nodeId": "categoryPanel",
+			"label": "Category panel",
+			"styleControls": [
+				"paddingBlockStart",
+				"rowGap"
 			]
 		}
 	},

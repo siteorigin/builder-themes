@@ -152,5 +152,10 @@
 			],
 			"note": "يتطلب iOS 16 أو Android 10."
 		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		}
 	}
 }
