@@ -27,12 +27,16 @@ export const TENURE_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `focus-${bg.slice(6)}`, use: `Keyboard focus outline on ${label}`, fg: 'color.focus', bg, state: 'rest', group: 'focus', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-${bg.slice(6)}`, use: `Error messages on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error', fixable: false })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
+  // On a brand-coloured band the accent may be the same colour as the band. Use its contrasting ink throughout.
+  { id: 'brand-section', use: 'Text and labels on a brand ground', fg: 'color.on-brand', bg: 'color.brand', state: 'rest', group: 'brand-section', fixable: false },
+  { id: 'brand-section-hover', use: 'Arrow links on a brand ground on hover', fg: 'color.on-brand', opacity: 0.88, bg: 'color.brand', state: 'hover', group: 'brand-section', fixable: false },
+  { id: 'brand-edge', use: 'Outlined buttons on a brand ground', fg: 'color.on-brand', opacity: 0.58, bg: 'color.brand', state: 'rest', group: 'brand-edge', fixable: false, min: 3 },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },
   { id: 'dark-accent', use: 'Accent labels in deep sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   { id: 'dark-quiet', use: 'Supporting text on deep grounds', fg: 'color.on-inverse', opacity: 0.76, bg: 'color.inverse', state: 'rest', group: 'dark-text', fixable: false },
-  { id: 'dark-edge', use: 'Outlined buttons on deep grounds', fg: 'color.on-inverse', opacity: 0.52, bg: 'color.inverse', state: 'rest', group: 'dark-edge', fixable: false, min: 3 },
+  { id: 'dark-edge', use: 'Outlined buttons on deep grounds', fg: 'color.on-inverse', opacity: 0.58, bg: 'color.inverse', state: 'rest', group: 'dark-edge', fixable: false, min: 3 },
   // Primary buttons use their own fill and label. Text links and filter choices still use the ground's ink.
   { id: 'dark-button', use: 'Button text on deep grounds', fg: 'color.on-button-inverse', bg: 'color.button-inverse', state: 'rest', group: 'dark-button', varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text on deep grounds on hover', fg: 'color.on-button-inverse', bg: 'color.button-inverse-hover', state: 'hover', group: 'dark-button', varyingGround: true },

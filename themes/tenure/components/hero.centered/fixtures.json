@@ -14,6 +14,10 @@
 				"type": "url",
 				"target": "https://example.com/secondary"
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "start"
 		}
 	},
 	"empty": {
@@ -35,6 +39,11 @@
 				"type": "url",
 				"target": "https://example.com/fees"
 			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "start",
+			"height": "default"
 		}
 	},
 	"centred-linen": {
@@ -50,7 +59,141 @@
 		},
 		"variants": {
 			"tone": "muted",
+			"layout": "default",
+			"height": "compact"
+		}
+	},
+	"brand-with-both-actions": {
+		"variants": {
+			"tone": "brand",
 			"layout": "default"
+		},
+		"props": {
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we are paid",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"eyebrow": "On the first call",
+			"heading": "What would you like to talk about?",
+			"note": "You can bring someone with you."
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "start"
+		},
+		"props": {
+			"eyebrow": "لقاء التعارف",
+			"heading": "ماذا تريد أن تحقق أنت وأسرتك؟",
+			"lead": "نستمع إليك أولاً ونتحدّث عن الخطوة التالية.",
+			"primaryLabel": "حجز موعد",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اقرأ عن الرسوم",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"note": "يمكننا التحدث عبر الهاتف أو في المكتب."
+		}
+	},
+	"single-question": {
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"height": "compact"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "What would you like to change?",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"a-note-only": {
+		"variants": {
+			"tone": "default",
+			"height": "compact"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "Our entrance is on the garden side of the house."
+		}
+	},
+	"unlinked-actions": {
+		"props": {
+			"heading": "Meet us at the office",
+			"primaryLabel": "Book a meeting",
+			"secondaryLabel": "Get directions"
+		}
+	},
+	"only-the-link": {
+		"variants": {
+			"tone": "brand",
+			"height": "compact"
+		},
+		"props": {
+			"heading": "The first meeting",
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"secondaryLabel": "What to bring with you",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/meeting"
+			}
+		}
+	},
+	"long-german-action": {
+		"lang": "de",
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"eyebrow": "Das erste Gespräch",
+			"heading": "Die Unternehmensnachfolge gemeinsam planen",
+			"lead": "Wer soll den Betrieb weiterführen?",
+			"note": "Bringen Sie Ihre Fragen mit.",
+			"primaryLabel": "Ein unverbindliches Kennenlerngespräch vereinbaren",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"no-heading": {
+		"variants": {
+			"tone": "inverse",
+			"height": "compact"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "The office is open for appointments on Saturday mornings.",
+			"note": "",
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we are paid",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
 		}
 	}
 }

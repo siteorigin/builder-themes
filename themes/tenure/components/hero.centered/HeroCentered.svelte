@@ -21,6 +21,7 @@
 		note = 'The first conversation is an hour, at our office or at your home, and costs nothing.',
 		variant_tone = 'inverse',
 		variant_layout = 'start',
+		variant_height = 'default',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -35,7 +36,7 @@
 </script>
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, `hero--height-${variant_height}`, so_px?.root && 'so-px', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
@@ -73,13 +74,18 @@
 	.hero {
 		position: relative;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow-wrap: anywhere;
 		align-content: center;
 		min-height: clamp(28rem, 62svh, 38rem);
 		padding-block: var(--so-space-section);
 	}
+	.hero:where(.hero--height-compact) {
+		min-height: 0;
+		padding-block: var(--so-space-2xl);
+	}
 	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
 	:where(.hero) {
-		--hero-mark: var(--so-color-brand);
 		--hero-rule: var(--so-color-border);
 	}
 	:where(.hero--tone-default) {
@@ -93,13 +99,11 @@
 	:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-		--hero-mark: var(--so-color-accent);
 		--hero-rule: color-mix(in srgb, currentColor 30%, transparent);
 	}
 	:where(.hero--tone-brand) {
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
-		--hero-mark: var(--so-color-accent);
 		--hero-rule: color-mix(in srgb, currentColor 30%, transparent);
 	}
 
@@ -127,13 +131,19 @@
 		align-self: stretch;
 		padding-block-end: var(--so-space-sm);
 		border-block-end: 1px solid var(--hero-rule);
-		color: var(--hero-mark);
+		color: var(--so-color-brand);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.hero--tone-inverse) .hero__eyebrow {
+		color: var(--so-color-accent);
+	}
+	:where(.hero--tone-brand) .hero__eyebrow {
+		color: var(--so-color-on-brand);
 	}
 	:where(.hero__eyebrow) + .hero__heading {
 		margin-block-start: var(--so-space-lg);
@@ -156,11 +166,18 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	.hero__actions {
+		max-width: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--so-space-md) var(--so-space-xl);
 		margin-block-start: var(--so-space-xl);
+	}
+	.hero__actions:where(:empty) {
+		display: none;
+	}
+	:where(.hero__content) > :is(.hero__lead, .hero__note, .hero__actions):where(:first-child) {
+		margin-block-start: 0;
 	}
 	:where(.hero--layout-default) .hero__actions {
 		justify-content: center;
