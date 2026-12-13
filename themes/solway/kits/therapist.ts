@@ -151,10 +151,11 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               title: 'A quiet room in Redland',
               text: 'A calm, daylit room on the ground floor, with two comfortable chairs and a window onto a small garden. It is a short walk from Redland station and step-free from the street, and you will not meet other clients.',
               suits: 'People who find it easier to talk face to face',
-              duration: `${SESSION_LENGTH}, ${FEE_IN_PERSON}`,
+              duration: SESSION_LENGTH,
+              fee: FEE_IN_PERSON,
               format: 'In the room, Redland',
               image: sampleImage('therapist-room-detail'),
-              side: 'end',
+              side: 'auto',
               linkLabel: 'Fees and practical information',
               link: pageLink('fees')
             },
@@ -163,10 +164,11 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               title: 'By video, from wherever you are',
               text: 'Sessions by secure video call, from home or anywhere private. You will need a quiet space, a device with a camera and sound, and a steady connection. I send the link before each session.',
               suits: 'People who live further away, travel less easily or prefer home',
-              duration: `${SESSION_LENGTH}, ${FEE_ONLINE}`,
+              duration: SESSION_LENGTH,
+              fee: FEE_ONLINE,
               format: 'By video, anywhere private',
               image: sampleImage('therapist-online'),
-              side: 'start',
+              side: 'auto',
               linkLabel: 'Ask about online sessions',
               link: pageLink('contact')
             }

@@ -327,8 +327,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'Anyone who likes equipment, company and a little structure',
                   duration: '45 or 60 minutes',
                   format: 'In person, one to one',
+                  fee: `${RATE.short} or ${RATE.studio}`,
                   image: sampleImage('trainer-space'),
-                  side: 'end',
+                  side: 'auto',
                   linkLabel: '',
                   link: NO_LINK
                 },
@@ -339,8 +340,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'People who prefer fresh air, or want to keep the kit simple',
                   duration: '60 minutes',
                   format: 'In person, one to one or in a pair',
+                  fee: `${RATE.outdoorPair} each in a pair`,
                   image: sampleImage('trainer-outdoor'),
-                  side: 'start',
+                  side: 'auto',
                   linkLabel: '',
                   link: NO_LINK
                 },
@@ -351,8 +353,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'Busy weeks, travel, or living too far from the studio',
                   duration: '45 minutes, or a weekly check-in',
                   format: 'Video call and a shared plan',
+                  fee: `${RATE.video} live or ${RATE.plan} a month`,
                   image: sampleImage('trainer-online'),
-                  side: 'end',
+                  side: 'auto',
                   linkLabel: '',
                   link: NO_LINK
                 }

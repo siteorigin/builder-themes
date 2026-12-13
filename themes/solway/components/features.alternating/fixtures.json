@@ -7,8 +7,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -20,14 +20,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
 					"eyebrow": "Treatment",
 					"title": "Service 2",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -39,14 +40,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
 					"eyebrow": "Treatment",
 					"title": "Service 3",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -58,7 +60,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -73,8 +76,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -86,14 +89,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
 					"eyebrow": "Treatment",
 					"title": "Service 2",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -105,7 +109,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -120,8 +125,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -133,14 +138,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
 					"eyebrow": "Treatment",
 					"title": "Service 2",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -152,7 +158,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -164,8 +171,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"side": "end",
@@ -173,14 +180,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
 					"eyebrow": "Treatment",
 					"title": "Service 2",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"side": "start",
@@ -188,7 +196,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -200,8 +209,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -213,14 +222,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
 					"eyebrow": "Treatment",
 					"title": "Service 2",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"side": "start",
@@ -228,7 +238,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
@@ -247,7 +258,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -273,7 +285,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -285,8 +298,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -298,7 +311,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -313,8 +327,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -326,14 +340,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
 					"eyebrow": "Treatment",
 					"title": "Service 2",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -345,7 +360,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -360,8 +376,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -373,14 +389,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
 					"eyebrow": "Treatment",
 					"title": "Service 2",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -392,7 +409,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -421,7 +439,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -440,7 +459,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -469,7 +489,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "c2",
@@ -484,7 +505,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				}
 			]
 		}
@@ -497,8 +519,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -510,14 +532,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
 					"eyebrow": "Treatment",
 					"title": "Service 2",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -529,14 +552,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
 					"eyebrow": "Treatment",
 					"title": "Service 3",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -548,7 +572,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		},
@@ -568,8 +593,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -581,14 +606,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
 					"eyebrow": "Treatment",
 					"title": "Service 2",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -600,14 +626,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
 					"eyebrow": "Treatment",
 					"title": "Service 3",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -619,7 +646,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		},
@@ -639,8 +667,8 @@
 					"id": "item-1",
 					"eyebrow": "Treatment",
 					"title": "Service 1",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -652,14 +680,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
 					"eyebrow": "Treatment",
 					"title": "Service 2",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -671,14 +700,15 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-3",
 					"eyebrow": "Treatment",
 					"title": "Service 3",
-					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
-					"suits": "Who this is for, in a sentence.",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
 					"duration": "45 minutes",
 					"format": "In person",
 					"image": {
@@ -690,7 +720,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
-					}
+					},
+					"fee": ""
 				}
 			]
 		},
@@ -706,6 +737,679 @@
 				"base": {
 					"rowGap": "32px",
 					"maxWidth": "20rem"
+				}
+			}
+		}
+	},
+	"square": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£55"
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Treatment",
+					"title": "Service 3",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				}
+			]
+		},
+		"variants": {
+			"shape": "square",
+			"tone": "opening"
+		}
+	},
+	"inline": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£55"
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Treatment",
+					"title": "Service 3",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				}
+			]
+		},
+		"variants": {
+			"details": "inline",
+			"tone": "opening"
+		}
+	},
+	"compact": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£55"
+				}
+			],
+			"suitsLabel": ""
+		},
+		"variants": {
+			"details": "inline",
+			"tone": "inverse",
+			"shape": "wide"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£55"
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Treatment",
+					"title": "Service 3",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£55"
+				},
+				{
+					"id": "item-5",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "item-6",
+					"eyebrow": "Treatment",
+					"title": "Service 3",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				}
+			]
+		}
+	},
+	"fee-only": {
+		"props": {
+			"items": [
+				{
+					"id": "blank",
+					"side": "auto",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"eyebrow": "",
+					"text": "",
+					"duration": "",
+					"format": "",
+					"fee": "£45",
+					"suits": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"missing-title": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"fee": "£55"
+				},
+				{
+					"id": "blank",
+					"side": "auto",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"eyebrow": "",
+					"text": "",
+					"duration": "",
+					"format": "",
+					"fee": "",
+					"suits": "",
+					"linkLabel": "Pick a day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"image-only": {
+		"props": {
+			"items": [
+				{
+					"id": "blank",
+					"side": "auto",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"title": "",
+					"eyebrow": "",
+					"text": "",
+					"duration": "",
+					"format": "",
+					"fee": "",
+					"suits": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"bare": {
+		"props": {
+			"items": [
+				{
+					"id": "blank",
+					"side": "auto",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"eyebrow": "",
+					"text": "",
+					"duration": "",
+					"format": "",
+					"fee": "",
+					"suits": "",
+					"linkLabel": "Book now",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl-inline": {
+		"props": {
+			"heading": "ما تتضمنه الزيارة",
+			"lead": "طريقتان من طرق عملنا مع الناس.",
+			"suitsLabel": "لمن تناسب",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "علاج",
+					"title": "علاج يدوي",
+					"text": "عمل لطيف وعملي على المنطقة التي تزعجك مع شرح واضح.",
+					"suits": "كل من يعاني من تيبس أو ألم.",
+					"duration": "30 دقيقة",
+					"format": "حضوريًا",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": ""
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "إرشاد",
+					"title": "تمارين للمنزل",
+					"text": "مجموعة قصيرة وواقعية من التمارين.",
+					"suits": "كل من يعود إلى النشاط.",
+					"duration": "45 دقيقة",
+					"format": "حضوريًا أو عبر الإنترنت",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": ""
+				}
+			]
+		},
+		"variants": {
+			"details": "inline",
+			"tone": "opening",
+			"shape": "portrait"
+		},
+		"lang": "ar"
+	},
+	"narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£55"
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Treatment",
+					"title": "Service 3",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "No charge"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			}
+		}
+	},
+	"small-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£55"
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				}
+			]
+		},
+		"variants": {
+			"shape": "wide"
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 4,
+					"var:cardOverlapScale": 0.4
+				}
+			}
+		}
+	},
+	"large-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£55"
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
+					"suits": "Anyone returning for a follow-up.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"fee": "£42"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 8,
+					"var:cardOverlapScale": 1.5
 				}
 			}
 		}
