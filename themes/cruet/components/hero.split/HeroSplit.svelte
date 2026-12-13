@@ -8,7 +8,7 @@
 	 * - The `masthead` layout sets the heading at display size, stacked beside a picture that fills the other side of the
 	 *   opening to its full height. The other layouts set it a size down over the double rule, beside a 3:2 picture.
 	 * - The `banquet` layout lays the picture across the whole opening, a table seen from above with food round its edges,
-	 *   and sets the words on the bare cloth in the middle of it. A phone is the other way up, so it can have a picture of
+	 *   and sets the words on paper or on the bare cloth in the middle of it. A phone is the other way up, so it can have a picture of
 	 *   its own, as tall as the table seems from there: the words keep to its bare middle and the links follow on linen.
 	 * - The `tablecloth` layout sets the words on the bare part of one wide picture, such as a table seen from above: the
 	 *   picture runs to the window's edge at the end and fades into the page's ground under the words, so they always
@@ -18,7 +18,7 @@
 	 *   large as a heading at the end of its dotted line.
 	 * - The `forkful` layout brings a fork in from the window's end edge with the dish wound round it, and sets the heading
 	 *   in the clear space under its handle, the dish and its price on the line below. Its picture is a cut-out three times as
-	 *   wide as tall, the food in its first third and nothing under the handle.
+	 *   wide as tall, the food in its first third and nothing under the handle. Other pictures sit above the dish.
 	 * - With a dish, the one in the picture is set between the heading and the text as the menu sets it: its name, a
 	 *   dotted leader and its price, the supporting text reading as its description.
 	 * - With facts (the hours, the address, a phone number) every layout closes on the service strip: one ruled band
@@ -45,12 +45,16 @@
 		note = '',
 		links = [],
 		facts = [],
+		actionPosition = 'strip',
 		image = { src: null, alt: '' },
+		forkPicture = 'auto',
+		banquetBackdrop = 'paper',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
 		phoneImage = { assetId: null, alt: '' },
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -63,16 +67,27 @@
 	const pictured = $derived(has(image));
 	/** The laid table has a picture of its own for a phone. */
 	const tall = $derived(variant_layout === 'banquet' && pictured && has(phoneImage));
+	const backed = $derived(variant_layout === 'banquet' && pictured && banquetBackdrop === 'paper');
+	const separateLinks = $derived(tall && !backed);
+	/** Only the 3:1 artwork has space under the handle. Keep ordinary replacements clear of the words. */
+	const cutout = $derived(variant_layout === 'forkful' && pictured && forkPicture === 'auto'
+		&& image.height > 0 && Math.abs(image.width / image.height - 3) < 0.02);
 	/** The practical links, each shown only with both its words and its destination. */
 	const menuLinks = $derived(variant_layout === 'serving' || variant_layout === 'tablecloth');
 	const serviceLinks = $derived((Array.isArray(links) ? links : []).filter((item) => has(item?.linkLabel) && has(item?.link)));
 	const headed = $derived(has(eyebrow) || has(heading) || has(dishName));
-	const actioned = $derived(has(primaryLabel) || has(secondaryLabel));
-	/** With facts, the opening closes on the service strip, which takes the actions out of the copy. */
-	const stripped = $derived(has(facts));
+	const actioned = $derived((has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
+	/** With facts, the opening closes on the service strip, which can carry the actions too. */
+	const stripped = $derived((facts ?? []).some((item) => has(item.text)));
+	const onStrip = $derived(stripped && actionPosition === 'strip');
+	const inCopy = $derived(actioned && !onStrip);
 	/** A price in words rather than figures, or a long one, needs a line of its own on a phone. */
-	const wordedPrice = $derived(has(dishPrice) && (String(dishPrice).trim().length > 12 || !/\p{N}/u.test(String(dishPrice))));
-	const worded = $derived(headed || has(lead) || (actioned && !stripped) || has(note) || has(serviceLinks));
+	const price = $derived(String(dishPrice ?? '').trim());
+	const wordedPrice = $derived(price.length > 8 || !/\p{N}/u.test(price) || /\p{L}.*\s/u.test(price));
+	const worded = $derived(headed || has(lead) || inCopy || has(note) || has(serviceLinks));
+	/** Without a picture, just the short offer and its menu links can sit side by side. */
+	const paired = $derived(menuLinks && !pictured && has(heading) && has(lead) && !has(eyebrow) && !has(dishName)
+		&& (has(note) || has(serviceLinks)));
 	/** The picture comes before the copy: beside it at the start, above it on a phone. */
 	const pictureFirst = $derived(['media-start', 'serving', 'tablecloth', 'banquet', 'menu', 'forkful'].includes(variant_layout));
 	/** The letters in the heading's longest word, so the menu page can set it whole inside its frame. A script written
@@ -81,23 +96,21 @@
 </script>
 
 {#snippet buttons()}
-	{#if has(primaryLabel) || has(secondaryLabel)}
-		<div class={['hero__actions', so_o?.actions]}>
-			{#if has(primaryLabel)}
-				<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-			{/if}
-			{#if has(secondaryLabel)}
-				<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-			{/if}
-		</div>
-	{/if}
+	<div class={['hero__actions', so_o?.actions]}>
+		{#if has(primaryLabel) && has(primaryLink)}
+			<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+		{/if}
+		{#if has(secondaryLabel) && has(secondaryLink)}
+			<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+		{/if}
+	</div>
 {/snippet}
 
 {#snippet picture()}
 	{#if pictured}
 		<figure class={['hero__figure', so_o?.figure]}>
 			<!-- Only one of the two is ever seen, and the other asks for its smallest file. -->
-			{#if tall}<SoImage image={phoneImage} eager={so_eager} sizes="(min-width: 640px) 1px, 100vw" class={['hero__media', 'hero__media--phone']} />{/if}
+			{#if tall}<SoImage image={phoneImage} eager={so_eager} sizes="(min-width: 640px) 1px, 100vw" class={['hero__media', 'hero__media--phone', so_o?.phoneMedia]} />{/if}
 			<SoImage {image} eager={so_eager} sizes={tall ? '(max-width: 639px) 1px, max(100vw, 178vh)' : variant_layout === 'banquet' ? 'max(100vw, 178vh)' : '100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
 	{/if}
@@ -142,6 +155,7 @@
 {/snippet}
 
 <section
+	hidden={!worded && !pictured && !stripped && !so_editing}
 	class={[
 		'hero',
 		'so-section',
@@ -149,6 +163,9 @@
 		`hero--layout-${variant_layout}`,
 		pictured ? 'hero--picture' : 'hero--bare',
 		tall && 'hero--tall',
+		backed && 'hero--backed',
+		cutout && 'hero--cutout',
+		paired && 'hero--paired',
 		!pictured && !has(lead) && 'hero--bare-unled',
 		!worded && 'hero--unworded',
 		stripped && 'hero--stripped', (stripped || variant_tone === 'default') && 'hero--spacing-none',
@@ -156,6 +173,7 @@
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	style:--hero-figures={variant_layout === 'menu' && !wordedPrice ? Math.max(3, price.length) : undefined}
 	style:--hero-word={variant_layout === 'menu' ? longest : undefined}
 >
 	<div class={['hero__container', so_o?.container]}>
@@ -166,36 +184,35 @@
 				{#if has(dishName)}
 					<p class={['hero__dish', has(dishPrice) && 'hero__dish--priced', wordedPrice && 'hero__dish--worded', so_o?.dish]}>
 						<span data-so-text={so_text?.('dishName')} class="hero__dish-name">{dishName}</span>
-						{#if has(dishPrice)}<span data-so-text={so_text?.('dishPrice')} class="hero__dish-price">{dishPrice}</span>{/if}
+						{#if has(dishPrice)}<bdi data-so-text={so_text?.('dishPrice')} class="hero__dish-price">{dishPrice}</bdi>{/if}
 					</p>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if !stripped}{@render buttons()}{/if}
-				{#if !tall}{@render service()}{/if}
+				{#if inCopy}{@render buttons()}{/if}
+				{#if !separateLinks}{@render service()}{/if}
 			</div>
 		{/if}
-		{#if tall}{@render service()}{/if}
+		{#if separateLinks}{@render service()}{/if}
 		{#if !pictureFirst}{@render picture()}{/if}
 	</div>
 	{#if stripped}
 		<div class="hero__strip">
 			<div class={['hero__strip-inner', so_o?.strip]}>
-				{#if has(facts)}
-					<dl class="hero__facts">
-						{#each facts as item (item.id)}
-							<div class={['hero__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
-								{#if has(item.label)}<dt data-so-text={so_text?.('facts.label', item.id)} class="hero__fact-label">{item.label}</dt>{/if}
-								{#if has(item.text)}
-									<dd class="hero__fact-text">
-										{#if has(item.link)}<SoLink data-so-text={so_text?.('facts.text', item.id)} link={item.link} appearance="plain" class="hero__fact-link">{item.text}</SoLink>
-										{:else}<span data-so-text={so_text?.('facts.text', item.id)}>{item.text}</span>{/if}
-									</dd>
+				<ul class="hero__facts" role="list">
+					{#each facts as item (item.id)}
+						{#if has(item.text)}
+							<li class={['hero__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
+								{#if has(item.label)}
+									<p data-so-text={so_text?.('facts.label', item.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[item.id]?.factLabel]}>{item.label}</p>
 								{/if}
-							</div>
-						{/each}
-					</dl>
-				{/if}
-				{@render buttons()}
+								<p class={['hero__fact-text', so_o?.factText, so_oi?.[item.id]?.factText]}>
+									<SoLink link={item.link} appearance="plain" class="hero__fact-link"><bdi dir={/^[+()\p{Nd} .:–-]+$/u.test(item.text) ? 'ltr' : 'auto'} data-so-text={so_text?.('facts.text', item.id)}>{item.text}</bdi></SoLink>
+								</p>
+							</li>
+						{/if}
+					{/each}
+				</ul>
+				{#if onStrip && actioned}{@render buttons()}{/if}
 			</div>
 		</div>
 	{/if}
@@ -261,6 +278,7 @@
 
 	/* The copy, straight on the paper: no card, so the page reads as one masthead, not two boxes. */
 	.hero__content {
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -350,6 +368,8 @@
 	}
 
 	.hero__actions {
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--so-space-sm);
@@ -371,13 +391,14 @@
 	/* How much of the opening's width the tablecloth picture reaches across, in hundredths. */
 	.hero__figure {
 		--hero-photo-reach: 72;
+		overflow: hidden;
 		display: flex;
 		align-self: stretch;
 		justify-self: stretch;
 		min-width: 0;
 		aspect-ratio: 3 / 2;
-		padding: var(--so-space-sm);
-		border: 1px solid var(--hero-edge);
+		padding: var(--so-space-mat, var(--so-space-xs));
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--hero-edge);
 		border-radius: var(--so-radius-md);
 		background: var(--hero-card);
 	}
@@ -390,7 +411,7 @@
 		aspect-ratio: inherit;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
-		outline: 1px solid color-mix(in srgb, var(--hero-ink) 16%, transparent);
+		outline: min(1px, var(--so-space-mat, 1px)) solid color-mix(in srgb, var(--hero-ink) 16%, transparent);
 		outline-offset: -1px;
 	}
 
@@ -476,10 +497,6 @@
 		:where(.hero--bare) .hero__actions {
 			margin-block-start: var(--so-space-lg);
 		}
-
-		:where(.hero--unworded) .hero__figure {
-			grid-column: 1 / -1;
-		}
 	}
 
 	/* The dish in the picture, set as the menu sets it. */
@@ -511,6 +528,7 @@
 		border-block-end: 2px dotted color-mix(in srgb, currentColor 50%, transparent);
 	}
 	.hero__dish-price {
+		min-inline-size: 0;
 		order: 2;
 		flex: none;
 		white-space: nowrap;
@@ -581,14 +599,20 @@
 		padding: var(--so-space-lg) var(--so-container-gutter);
 	}
 	.hero__facts {
+		list-style: none;
+		padding: 0;
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		display: grid;
 		gap: var(--so-space-md);
 		margin: 0;
 	}
 	.hero__fact {
+		overflow-wrap: anywhere;
 		min-inline-size: 0;
 	}
 	.hero__fact-label {
+		margin: 0;
 		margin-block-end: var(--so-space-2xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -606,8 +630,10 @@
 		font-variant-numeric: lining-nums;
 		white-space: pre-line;
 	}
-	:where(.hero__fact-text) :global(.hero__fact-link) {
+	:where(.hero__fact-text) :global(.hero__fact-link:where(a)) {
 		display: inline-block;
+		min-inline-size: min(100%, 2.75rem);
+		max-inline-size: 100%;
 		padding-block: var(--so-space-sm);
 		margin-block: calc(var(--so-space-sm) * -1);
 		text-decoration: underline;
@@ -616,7 +642,7 @@
 		text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
 	}
 	@media (hover: hover) {
-		:where(.hero__fact-text) :global(.hero__fact-link:where(:hover)) {
+		:where(.hero__fact-text) :global(.hero__fact-link:where(a:hover)) {
 			text-decoration-color: currentColor;
 		}
 	}
@@ -638,6 +664,7 @@
 			gap: 0;
 		}
 		:where(.hero__strip) .hero__strip-inner {
+			reading-flow: flex-visual;
 			gap: var(--so-space-md);
 		}
 		.hero__fact {
@@ -648,11 +675,14 @@
 			min-block-size: 44px;
 			border-block-start: 1px dotted color-mix(in srgb, currentColor 55%, transparent);
 		}
+		:where(.hero__fact) .hero__fact-text:where(:only-child) {
+			grid-column: 1 / -1;
+		}
 		:where(.hero__fact) .hero__fact-label {
 			margin-block-end: 0;
 		}
 		/* Each linked fact is a row of its own height, so no two targets meet. */
-		:where(.hero__fact-text) :global(.hero__fact-link) {
+		:where(.hero__fact-text) :global(.hero__fact-link:where(a)) {
 			display: flex;
 			align-items: center;
 			min-block-size: 44px;
@@ -718,7 +748,6 @@
 		:where(.hero--layout-masthead.hero--picture) .hero__figure {
 			aspect-ratio: 8 / 5;
 			margin-block-start: 0;
-			padding: var(--so-space-xs);
 		}
 		.hero__strip-inner {
 			padding-block-start: var(--so-space-md);
@@ -918,7 +947,7 @@
 		}
 		:where(.hero--layout-tablecloth.hero--picture) .hero__content {
 			padding-block: var(--so-space-2xl);
-			/* Clear of where the picture starts to show, so the words read on a dark ground too. */
+			/* Leave a little space between the words and the fade. */
 			padding-inline-end: var(--so-space-2xl);
 		}
 		:where(.hero--layout-tablecloth.hero--picture) .hero__figure {
@@ -930,12 +959,15 @@
 			aspect-ratio: auto;
 		}
 		:where(.hero--layout-tablecloth .hero__figure) :global(.hero__media) {
+			/* Let a wide text column push the fade out to its own edge, including with a narrow site grid. */
+			--copy-edge: calc((var(--hero-span) / var(--hero-columns) - 0.5) * min(100vw, var(--so-container-content)));
+			--fade: max(17%, 100% - 50vw + var(--copy-edge) - var(--so-space-lg));
 			object-position: 100% 50%;
-			mask-image: linear-gradient(to right, transparent 17%, currentColor 36%);
+			mask-image: linear-gradient(to right, transparent var(--fade), currentColor calc(var(--fade) + 19%));
 		}
 		:where(.hero--layout-tablecloth .hero__figure) :global(.hero__media:where(:dir(rtl))) {
 			/* The picture is not mirrored, so its busy side is the one by the words: it starts to show beyond them. */
-			mask-image: linear-gradient(to left, transparent 27%, currentColor 46%);
+			mask-image: linear-gradient(to left, transparent max(27%, var(--fade)), currentColor max(46%, var(--fade) + 19%));
 		}
 	}
 
@@ -1055,7 +1087,7 @@
 		}
 	}
 
-	:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__service {
+	:where(.hero--layout-banquet.hero--picture.hero--tall:not(.hero--backed)) .hero__service {
 		position: relative;
 		text-align: center;
 	}
@@ -1101,31 +1133,58 @@
 			font-size: min(calc(var(--so-text-display-size) * 1.1), 14cqi);
 			line-height: 1;
 		}
-		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__service {
+		:where(.hero--layout-banquet.hero--picture.hero--tall:not(.hero--backed)) .hero__service {
 			margin-block-start: 0;
 			padding-block: var(--so-space-lg) var(--so-space-md);
+			background-color: var(--so-color-background);
 			border-image: conic-gradient(var(--so-color-background) 0 0) 0 fill / 0 / 0 100vw;
 			color: var(--so-color-text);
 			text-align: start;
 		}
-		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__note {
+		:where(.hero--layout-banquet.hero--picture.hero--tall:not(.hero--backed)) .hero__note {
 			margin: 0;
 			color: var(--so-color-muted);
 		}
-		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__links {
+		:where(.hero--layout-banquet.hero--picture.hero--tall:not(.hero--backed)) .hero__links {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
 			justify-content: stretch;
 			gap: 0;
 		}
-		:where(.hero--layout-banquet.hero--picture.hero--tall .hero__links) > :where(li + li) {
+		:where(.hero--layout-banquet.hero--picture.hero--tall:not(.hero--backed) .hero__links) > :where(li + li) {
 			border-block-start: 1px solid var(--so-color-border);
 		}
-		:where(.hero--layout-banquet.hero--picture.hero--tall .hero__links) :global(.hero__link) {
+		:where(.hero--layout-banquet.hero--picture.hero--tall:not(.hero--backed) .hero__links) :global(.hero__link) {
 			justify-content: space-between;
 			inline-size: 100%;
 			min-block-size: 3.25rem;
 			font-size: var(--so-text-h3-size);
+		}
+	}
+
+	/* A menu card protects the type on a photograph without a clear middle. */
+	:where(.hero--backed) .hero__content {
+		padding: var(--so-space-lg);
+		background-color: var(--so-color-opening, var(--so-color-background));
+		outline: 1px solid var(--hero-edge);
+		outline-offset: calc(-1 * var(--so-space-xs));
+	}
+	:where(.hero--backed.hero--tone-muted) .hero__content {
+		background-color: var(--so-color-surface-alt);
+	}
+	:where(.hero--backed.hero--tone-inverse) .hero__content {
+		background-color: var(--so-color-inverse);
+	}
+	@media (max-width: 639.98px) {
+		:where(.hero--backed.hero--tall) .hero__content {
+			max-inline-size: 100%;
+			min-block-size: 0;
+			margin-block: 32vw;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.hero--backed) .hero__content {
+			padding: var(--so-space-xl);
 		}
 	}
 
@@ -1135,12 +1194,21 @@
 		overflow-x: clip;
 	}
 	.hero__container:where(.hero--layout-forkful.hero--picture *) {
-		--fork-wide: 225vw;
 		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.hero--layout-forkful.hero--picture) :is(.hero__figure, .hero__content) {
+		grid-area: auto / 1;
+		margin-block-start: 0;
+	}
+	:where(.hero--layout-forkful.hero--picture) .hero__figure {
+		aspect-ratio: 2 / 1;
+	}
+	.hero__container:where(.hero--cutout *) {
+		--fork-wide: 225vw;
 		row-gap: var(--so-space-xs);
 		padding-block-end: var(--so-space-lg);
 	}
-	:where(.hero--layout-forkful) .hero__figure {
+	:where(.hero--cutout) .hero__figure {
 		inline-size: var(--fork-wide);
 		margin: 0;
 		margin-inline-start: calc(-4vw - var(--so-container-gutter));
@@ -1150,7 +1218,10 @@
 		background: none;
 		aspect-ratio: 3 / 1;
 	}
-	:where(.hero--layout-forkful .hero__figure) :global(.hero__media) {
+	:where(.hero--cutout) .hero__figure:where(:dir(rtl)) {
+		scale: -1 1;
+	}
+	:where(.hero--cutout .hero__figure) :global(.hero__media) {
 		border-radius: 0;
 		outline: 0;
 		object-fit: contain;
@@ -1174,19 +1245,19 @@
 		margin-block-start: var(--so-space-md);
 	}
 	@media (min-width: 768px) {
-		.hero__container:where(.hero--layout-forkful.hero--picture *) {
+		.hero__container:where(.hero--cutout *) {
 			--fork-wide: 100vw;
 			container-type: inline-size;
 			max-width: none;
 			padding-inline: 0;
 			row-gap: 0;
 		}
-		:where(.hero--layout-forkful) .hero__figure {
+		:where(.hero--cutout) .hero__figure {
 			grid-area: 1 / 1;
 			align-self: start;
 			margin-inline: 0;
 		}
-		:where(.hero--layout-forkful.hero--picture) .hero__content {
+		:where(.hero--cutout) .hero__content {
 			/* A third of the picture's height is above the foot of the handle; the words begin just under it. */
 			grid-area: 1 / 1;
 			align-self: start;
@@ -1267,10 +1338,13 @@
 	.hero__dish-price:where(.hero--layout-menu.hero--picture .hero__dish:not(.hero__dish--worded) *) {
 		color: var(--hero-label);
 		font-family: var(--so-text-display-family);
-		font-size: min(calc(var(--so-text-display-size) * 1.5), 27cqi);
-		line-height: 0.9;
+		font-size: min(calc(var(--so-text-display-size) * 1.5), 81cqi / var(--hero-figures, 3));
+		line-height: 1;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
+	}
+	:where(.hero--layout-menu.hero--picture .hero__dish--priced) + .hero__lead {
+		margin-block-start: var(--so-space-xs);
 	}
 	/* The page is too narrow for a price in words beside the dish, so it goes under it at every width. */
 	:where(.hero--layout-menu.hero--picture) .hero__dish--worded {
@@ -1324,29 +1398,61 @@
 		}
 	}
 
-	/* Either of them with no picture: the words at the start and the action with its menu lines at the end, level from the top. */
+	/* Serving or Tablecloth with a short offer and no picture: the words at the start and the action with its menu lines at the end, level from the top. */
 	@media (min-width: 1024px) {
-		.hero:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare) {
+		.hero:where(.hero--paired) {
 			padding-block: var(--so-space-lg);
 		}
-		.hero__content:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *) {
+		.hero__content:where(.hero--paired *) {
 			grid-template-rows: auto 1fr auto;
 		}
-		.hero__heading:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *),
-		.hero__lead:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *) {
+		.hero__heading:where(.hero--paired *),
+		.hero__lead:where(.hero--paired *) {
 			grid-column: 1 / var(--hero-bare-line);
 			grid-row: 3;
 		}
-		.hero__heading:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *) {
+		.hero__heading:where(.hero--paired *) {
 			grid-row: 1 / span 2;
 		}
-		.hero__actions:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *) {
+		.hero__actions:where(.hero--paired *) {
 			grid-row: 1;
 			margin-block-start: var(--so-space-xs);
 		}
-		.hero__service:where(:is(.hero--layout-serving, .hero--layout-tablecloth).hero--bare *) {
+		.hero__service:where(.hero--paired *) {
 			grid-row: 2 / span 2;
 			margin-block-start: var(--so-space-md);
+		}
+	}
+
+	/* A picture alone fills the row. A strip alone takes no space above it. */
+	.hero:where(.hero--unworded.hero--bare.hero--stripped) {
+		padding-block: 0;
+	}
+	:where(.hero--unworded.hero--bare) .hero__container {
+		display: none;
+	}
+	:where(.hero--unworded.hero--picture:not(.hero--cutout)) .hero__container {
+		display: block;
+		min-block-size: 0;
+		padding-block: 0;
+	}
+	:where(.hero--unworded:is(.hero--layout-serving, .hero--layout-menu, .hero--layout-banquet, .hero--layout-tablecloth)) .hero__container {
+		max-width: none;
+		padding-inline: 0;
+	}
+	:where(.hero--unworded.hero--picture:not(.hero--cutout)) .hero__figure {
+		position: relative;
+		inset: auto;
+		inline-size: 100%;
+		margin: 0;
+		aspect-ratio: 16 / 9;
+	}
+	:where(.hero--unworded.hero--layout-tablecloth .hero__figure) :global(.hero__media) {
+		mask-image: none;
+	}
+	@media (max-width: 639.98px) {
+		:where(.hero--unworded.hero--tall) .hero__figure {
+			aspect-ratio: 5 / 8;
 		}
 	}
 </style>

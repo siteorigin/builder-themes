@@ -971,35 +971,15 @@
 			},
 			"note": "Three menus to start from",
 			"links": [
-				{
-					"id": "l1",
-					"linkLabel": "A summer garden table",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				},
-				{
-					"id": "l2",
-					"linkLabel": "A working lunch",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				},
-				{
-					"id": "l3",
-					"linkLabel": "A standing reception",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				}
+				{"id": "l1", "linkLabel": "A summer garden table", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l2", "linkLabel": "A working lunch", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l3", "linkLabel": "A standing reception", "link": {"type": "url", "target": "https://example.com/menus"}}
 			],
 			"image": {
 				"assetId": "@media:feast-table",
 				"alt": "A sample picture"
-			}
+			},
+			"banquetBackdrop": "cloth"
 		},
 		"variants": {
 			"layout": "banquet",
@@ -1018,35 +998,15 @@
 			},
 			"note": "Three menus to start from",
 			"links": [
-				{
-					"id": "l1",
-					"linkLabel": "A summer garden table",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				},
-				{
-					"id": "l2",
-					"linkLabel": "A working lunch",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				},
-				{
-					"id": "l3",
-					"linkLabel": "A standing reception",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				}
+				{"id": "l1", "linkLabel": "A summer garden table", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l2", "linkLabel": "A working lunch", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l3", "linkLabel": "A standing reception", "link": {"type": "url", "target": "https://example.com/menus"}}
 			],
 			"image": {
 				"assetId": "@media:feast-table",
 				"alt": "A sample picture"
-			}
+			},
+			"banquetBackdrop": "cloth"
 		},
 		"variants": {
 			"layout": "banquet",
@@ -1072,35 +1032,15 @@
 			},
 			"note": "Three menus to start from",
 			"links": [
-				{
-					"id": "l1",
-					"linkLabel": "A summer garden table",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				},
-				{
-					"id": "l2",
-					"linkLabel": "A working lunch",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				},
-				{
-					"id": "l3",
-					"linkLabel": "A standing reception",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				}
+				{"id": "l1", "linkLabel": "A summer garden table", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l2", "linkLabel": "A working lunch", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l3", "linkLabel": "A standing reception", "link": {"type": "url", "target": "https://example.com/menus"}}
 			],
 			"image": {
 				"assetId": null,
 				"alt": ""
-			}
+			},
+			"banquetBackdrop": "cloth"
 		},
 		"variants": {
 			"layout": "banquet",
@@ -1119,30 +1059,9 @@
 			},
 			"note": "Three menus to start from",
 			"links": [
-				{
-					"id": "l1",
-					"linkLabel": "A summer garden table",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				},
-				{
-					"id": "l2",
-					"linkLabel": "A working lunch",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				},
-				{
-					"id": "l3",
-					"linkLabel": "A standing reception",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/menus"
-					}
-				}
+				{"id": "l1", "linkLabel": "A summer garden table", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l2", "linkLabel": "A working lunch", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l3", "linkLabel": "A standing reception", "link": {"type": "url", "target": "https://example.com/menus"}}
 			],
 			"image": {
 				"assetId": "@media:feast-table",
@@ -1151,7 +1070,8 @@
 			"phoneImage": {
 				"assetId": "@media:upright-table",
 				"alt": "A table laid for a garden lunch, seen from above"
-			}
+			},
+			"banquetBackdrop": "cloth"
 		},
 		"variants": {
 			"layout": "banquet",
@@ -1321,6 +1241,505 @@
 		},
 		"variants": {
 			"layout": "forkful"
+		}
+	},
+	"only-secondary": {
+		"props": {
+			"primaryLabel": "Unlinked action",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Find us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Book a table",
+			"secondaryLabel": "Find us",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"no-labels": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "  ",
+			"secondaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/book"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"service-in-copy": {
+		"props": {
+			"primaryLabel": "See tonight's menu",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"secondaryLabel": "Find us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"facts": [
+				{"id": "a", "label": "Kitchen hours", "text": "Tuesday to Saturday, noon to 2.30 and 5.30 to 10", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "b", "label": "A table for two", "text": "Ask for a table on the terrace in the garden", "link": {"type": "none", "target": ""}},
+				{"id": "c", "label": "Call", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}}
+			],
+			"actionPosition": "copy"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"single-fact": {
+		"props": {
+			"primaryLabel": "See tonight's menu",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"secondaryLabel": "Find us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"facts": [
+				{"id": "a", "label": "", "text": "Tuesday to Saturday, noon to 2.30 and 5.30 to 10", "link": {"type": "url", "target": "https://example.com/hours"}}
+			]
+		}
+	},
+	"partial-facts": {
+		"props": {
+			"primaryLabel": "See tonight's menu",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"secondaryLabel": "Find us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"facts": [
+				{"id": "a", "label": "Kitchen hours", "text": "  ", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "b", "label": "", "text": "Ask for a table on the terrace in the garden", "link": {"type": "none", "target": ""}},
+				{"id": "c", "label": "Call", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"empty-strip": {
+		"props": {
+			"primaryLabel": "See tonight's menu",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"secondaryLabel": "Find us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"facts": [
+				{"id": "a", "label": "Kitchen hours", "text": "", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "b", "label": "", "text": "", "link": {"type": "none", "target": ""}}
+			]
+		}
+	},
+	"facts-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"facts": [
+				{"id": "a", "label": "Kitchen hours", "text": "Tuesday to Saturday, noon to 2.30 and 5.30 to 10", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "b", "label": "A table for two", "text": "Ask for a table on the terrace in the garden", "link": {"type": "none", "target": ""}},
+				{"id": "c", "label": "Call", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}}
+			],
+			"primaryLabel": "Ask about a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/book"
+			}
+		}
+	},
+	"long-strip": {
+		"props": {
+			"primaryLabel": "See tonight's menu",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"secondaryLabel": "Find us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"facts": [
+				{"id": "a", "label": "Kitchen hours", "text": "Sunday to Thursday 5–10 pm, on Fridays and Saturdays 6–11 pm. The kitchen closes half an hour before we do.", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "b", "label": "A table for two", "text": "Ask for a table on the terrace in the garden", "link": {"type": "none", "target": ""}},
+				{"id": "c", "label": "Email the kitchen regarding a private booking", "text": "thereservationsdeskandkitchenteam@example.org", "link": {"type": "email", "target": "thereservationsdeskandkitchenteam@example.org"}}
+			]
+		}
+	},
+	"menu-price-decimals": {
+		"props": {
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"eyebrow": "",
+			"heading": "Hand-rolled pasta and harbour fish",
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "€19.50",
+			"lead": "Slow-cooked fennel and tomato ragù.",
+			"facts": [
+				{"id": "f1", "label": "Dinner", "text": "Tuesday to Sunday, from 5 pm", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "f2", "label": "Find us", "text": "14 Juniper Lane", "link": {"type": "url", "target": "https://example.com/visit"}},
+				{"id": "f3", "label": "Call", "text": "+1 555 0142", "link": {"type": "none", "target": ""}}
+			],
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "menu",
+			"tone": "muted"
+		}
+	},
+	"banquet-card": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for weddings and working lunches",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{"id": "l1", "linkLabel": "A summer garden table", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l2", "linkLabel": "A working lunch", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l3", "linkLabel": "A standing reception", "link": {"type": "url", "target": "https://example.com/menus"}}
+			],
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"banquetBackdrop": "paper",
+			"phoneImage": {
+				"assetId": "@media:upright-table",
+				"alt": "A table laid for a garden lunch, seen from above"
+			}
+		},
+		"variants": {
+			"layout": "banquet"
+		}
+	},
+	"banquet-menu": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for weddings and working lunches",
+			"lead": "Slow-cooked fennel and tomato ragù.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{"id": "l1", "linkLabel": "A summer garden table", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l2", "linkLabel": "A working lunch", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l3", "linkLabel": "A standing reception", "link": {"type": "url", "target": "https://example.com/menus"}}
+			],
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"banquetBackdrop": "paper",
+			"phoneImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "$22"
+		},
+		"variants": {
+			"layout": "banquet",
+			"tone": "muted"
+		}
+	},
+	"banquet-photo-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"phoneImage": {
+				"assetId": "@media:upright-table",
+				"alt": "A table laid for a garden lunch, seen from above"
+			}
+		},
+		"variants": {
+			"layout": "banquet"
+		}
+	},
+	"strip-with-photo": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"facts": [
+				{"id": "f1", "label": "Dinner", "text": "Tuesday to Sunday, from 5 pm", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "f2", "label": "Find us", "text": "14 Juniper Lane", "link": {"type": "url", "target": "https://example.com/visit"}},
+				{"id": "f3", "label": "Call", "text": "+1 555 0142", "link": {"type": "none", "target": ""}}
+			]
+		},
+		"variants": {
+			"layout": "serving"
+		}
+	},
+	"fork-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"eyebrow": "",
+			"heading": "Hand-rolled pasta and harbour fish",
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "$22",
+			"lead": "Slow-cooked fennel and tomato ragù.",
+			"facts": [
+				{"id": "f1", "label": "Dinner", "text": "Tuesday to Sunday, from 5 pm", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "f2", "label": "Find us", "text": "14 Juniper Lane", "link": {"type": "url", "target": "https://example.com/visit"}},
+				{"id": "f3", "label": "Call", "text": "+1 555 0142", "link": {"type": "none", "target": ""}}
+			],
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"forkPicture": "above"
+		},
+		"variants": {
+			"layout": "forkful",
+			"tone": "inverse"
+		}
+	},
+	"fork-replacement": {
+		"props": {
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"eyebrow": "",
+			"heading": "Hand-rolled pasta and harbour fish",
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "$22",
+			"lead": "Slow-cooked fennel and tomato ragù.",
+			"facts": [
+				{"id": "f1", "label": "Dinner", "text": "Tuesday to Sunday, from 5 pm", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "f2", "label": "Find us", "text": "14 Juniper Lane", "link": {"type": "url", "target": "https://example.com/visit"}},
+				{"id": "f3", "label": "Call", "text": "+1 555 0142", "link": {"type": "none", "target": ""}}
+			],
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Menus",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "forkful"
+		}
+	},
+	"fork-rtl": {
+		"props": {
+			"eyebrow": "من المطبخ",
+			"heading": "عشاء من سوق الميناء",
+			"lead": "نتناول العشاء مع الأصدقاء كل ليلة خميس.",
+			"primaryLabel": "احجز طاولة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "قائمة العشاء",
+			"links": [
+				{"id": "t", "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.org/menu"}}
+			],
+			"image": {
+				"assetId": "@media:forkful",
+				"alt": "A fork wound with broad ribbons of pappardelle in tomato and fennel ragù, two of them hanging loose"
+			},
+			"dishName": "معكرونة بالطماطم والريحان",
+			"dishPrice": "٢٢ ر.س",
+			"facts": [
+				{"id": "phone", "label": "التواصل", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}}
+			]
+		},
+		"variants": {
+			"layout": "forkful"
+		},
+		"lang": "ar"
+	},
+	"serving-text": {
+		"props": {
+			"eyebrow": "من المطبخ",
+			"heading": "عشاء من سوق الميناء",
+			"lead": "نتناول العشاء مع الأصدقاء كل ليلة خميس.",
+			"primaryLabel": "احجز طاولة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "قائمة العشاء",
+			"links": [
+				{"id": "t", "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.org/menu"}}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"dishName": "معكرونة بالطماطم والريحان",
+			"dishPrice": "٢٢ ر.س",
+			"facts": [
+				{"id": "phone", "label": "التواصل", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}}
+			]
+		},
+		"variants": {
+			"layout": "serving",
+			"tone": "muted"
+		},
+		"lang": "ar"
+	},
+	"menu-rtl": {
+		"props": {
+			"eyebrow": "من المطبخ",
+			"heading": "عشاء من سوق الميناء",
+			"lead": "نتناول العشاء مع الأصدقاء كل ليلة خميس.",
+			"primaryLabel": "احجز طاولة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "قائمة العشاء",
+			"links": [
+				{"id": "t", "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.org/menu"}}
+			],
+			"image": {
+				"assetId": "@media:tray-service",
+				"alt": "A sample picture"
+			},
+			"dishName": "معكرونة بالطماطم والريحان",
+			"dishPrice": "٢٢ ر.س",
+			"facts": [
+				{"id": "phone", "label": "التواصل", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}}
+			]
+		},
+		"variants": {
+			"layout": "menu",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"wide-text": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for weddings and working lunches",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{"id": "l1", "linkLabel": "A summer garden table", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l2", "linkLabel": "A working lunch", "link": {"type": "url", "target": "https://example.com/menus"}},
+				{"id": "l3", "linkLabel": "A standing reception", "link": {"type": "url", "target": "https://example.com/menus"}}
+			],
+			"image": {
+				"assetId": "@media:pasta-finish",
+				"alt": "A bowl of pasta in tomato sauce, finished with basil"
+			},
+			"dishName": "Handmade pappardelle",
+			"dishPrice": "$22"
+		},
+		"variants": {
+			"layout": "tablecloth",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			},
+			"figure": {
+				"base": {
+					"var:photoReach": 78
+				}
+			}
 		}
 	}
 }

@@ -155,6 +155,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             { linkLabel: 'A standing reception', link: pageLink('menus') }
           ],
           facts: [],
+          banquetBackdrop: 'cloth',
           image: sampleImage('feast-table', 'A table laid from edge to edge with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, seen from above, two guests reaching in'),
           phoneImage: sampleImage('upright-table', 'A dark green table seen from above with a plum tart, peas, sliced lamb and tomatoes round its edges, two guests helping themselves')
         }, { variant: { tone: 'inverse', layout: 'banquet' } }),

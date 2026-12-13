@@ -20,7 +20,8 @@
 			"label": "Eyebrow",
 			"default": "Dinner, Tuesday to Sunday",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
@@ -85,26 +86,30 @@
 			"default": "A short menu that follows the market, a long table by the window and a kitchen you can watch. Walk in, or hold a table for the evening.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 640
 		},
 		"dishName": {
 			"type": "string",
 			"label": "Dish",
 			"default": "",
 			"description": "The dish in the picture, set as the menu sets it. The supporting text reads as its description.",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 140
 		},
 		"dishPrice": {
 			"type": "string",
 			"label": "Dish price",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 64
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"primaryLink": {
 			"type": "link",
@@ -113,13 +118,15 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination and add a label to show this action."
 		},
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -128,14 +135,16 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination and add a label to show this action."
 		},
 		"note": {
 			"type": "string",
 			"label": "Service note",
 			"default": "",
 			"description": "One short practical line under the actions, such as the hours and the address. Leave it empty to leave it out.",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 220
 		},
 		"links": {
 			"type": "list",
@@ -170,19 +179,22 @@
 			"type": "list",
 			"label": "Service strip",
 			"itemLabel": "Fact",
-			"description": "Up to three practical facts (the hours, the address, a phone number) set as one line that closes the opening, with the buttons at its end. Leave the list empty and the buttons stay under the text.",
+			"description": "Up to three practical details such as hours, address and phone. Labels and links are optional.",
 			"group": "Service strip",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Open"
+					"default": "Open",
+					"maxLength": 52
 				},
 				"text": {
 					"type": "string",
 					"label": "Fact",
 					"default": "Tuesday to Sunday, from 5 pm",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 200,
+					"description": "The detail guests need. Leave this blank to omit the whole fact."
 				},
 				"link": {
 					"type": "link",
@@ -195,7 +207,24 @@
 			},
 			"default": [],
 			"max": 3,
-			"titleField": "label"
+			"titleField": "text"
+		},
+		"actionPosition": {
+			"type": "enum",
+			"label": "Actions with a service strip",
+			"default": "strip",
+			"group": "Service strip",
+			"description": "Without a strip, the actions always follow the introduction.",
+			"options": [
+				{
+					"value": "strip",
+					"label": "With the facts"
+				},
+				{
+					"value": "copy",
+					"label": "Under the introduction"
+				}
+			]
 		},
 		"image": {
 			"type": "image",
@@ -205,7 +234,59 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A natural-light photograph of the food or the room, about 3:2, on a thin paper mat. The layouts that run it to the edge show no mat. Where the words stand on the picture, choose a wide one with its subject at the far side: the side by the words fades out. Left empty, there is no picture side: the masthead takes the whole width."
+			"description": "A photograph of the food or the room. For Tablecloth, keep the subject at the far edge. A clear frame lets the words take the full width."
+		},
+		"forkPicture": {
+			"type": "enum",
+			"label": "Space under the fork",
+			"group": "Media",
+			"default": "auto",
+			"description": "A transparent 3:1 cutout can share the opening with the heading. Other pictures sit above the words.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "forkful"
+					}
+				}
+			],
+			"options": [
+				{
+					"value": "auto",
+					"label": "Under a 3:1 cutout"
+				},
+				{
+					"value": "above",
+					"label": "Always put the picture above"
+				}
+			]
+		},
+		"banquetBackdrop": {
+			"type": "enum",
+			"label": "Words on the table",
+			"group": "Media",
+			"default": "paper",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "banquet"
+					}
+				}
+			],
+			"description": "Keep the menu card on busy photographs. To print directly on the cloth, choose a picture with an empty middle and a tone whose ink stands out against it.",
+			"options": [
+				{
+					"value": "paper",
+					"label": "On a menu card"
+				},
+				{
+					"value": "cloth",
+					"label": "On the bare cloth"
+				}
+			]
 		},
 		"phoneImage": {
 			"type": "image",
@@ -215,7 +296,16 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A second picture for the Laid table layout, shown on a phone in place of the wide one: an upright table seen from above, about 5:9, with food at every edge and its middle half bare for the words. Left empty, the wide picture is used."
+			"description": "On phones a portrait crop can replace the main picture. If the words sit directly on the cloth, leave the middle half clear.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "banquet"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -284,32 +374,52 @@
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
+											"kind": "element",
+											"id": "md-action",
+											"tag": "div",
+											"when": {
 												"$prop": "primaryLink"
 											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												}
+											]
 										},
 										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
+											"kind": "element",
+											"id": "md-secondaryAction",
+											"tag": "div",
+											"when": {
 												"$prop": "secondaryLink"
 											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
+											"children": [
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
 										}
 									]
 								},
@@ -378,33 +488,64 @@
 					},
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-fact",
-							"list": "facts",
+							"kind": "element",
+							"id": "md-facts",
+							"tag": "ul",
 							"children": [
 								{
-									"kind": "element",
-									"id": "fact",
-									"tag": "div",
+									"kind": "repeat",
+									"id": "md-fact",
+									"list": "facts",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-fact-label",
-											"tag": "dt",
-											"text": {
-												"$item": "label"
-											},
-											"when": {
-												"$item": "label"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-fact-text",
-											"tag": "dd",
-											"text": {
-												"$item": "text"
-											},
+											"kind": "element",
+											"id": "fact",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "factLabel",
+													"tag": "p",
+													"text": {
+														"$item": "label"
+													},
+													"when": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "element",
+													"tag": "p",
+													"id": "factText",
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-linked",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "text"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-plain",
+															"tag": "span",
+															"text": {
+																"$item": "text"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											],
 											"when": {
 												"$item": "text"
 											}
@@ -632,7 +773,22 @@
 				"objectPosition",
 				"parallax",
 				"radius",
-				"shadow"
+				"shadow",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"phoneMedia": {
+			"nodeId": "phoneMedia",
+			"label": "Phone picture",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"links": {
@@ -663,6 +819,24 @@
 			"label": "Service fact",
 			"styleControls": [
 				"paddingInline"
+			],
+			"list": "facts"
+		},
+		"factLabel": {
+			"nodeId": "factLabel",
+			"label": "Fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"factText": {
+			"nodeId": "factText",
+			"label": "Fact text",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "facts"
 		},
@@ -731,10 +905,10 @@
 					"label": "Framed menu page beside the picture"
 				},
 				"forkful": {
-					"label": "Forkful (words under the fork)"
+					"label": "Forkful with dish and price"
 				},
 				"banquet": {
-					"label": "Laid table (words on the bare middle of the picture)"
+					"label": "Laid table with a central invitation"
 				}
 			}
 		}
@@ -750,6 +924,42 @@
 					"serviceLink"
 				]
 			]
+		},
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			],
+			"parts": [
+				[
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			],
+			"parts": [
+				[
+					"actions",
+					"secondaryAction"
+				]
+			]
+		},
+		"facts.label": {
+			"has": [
+				"facts.text"
+			]
+		},
+		"dishPrice": {
+			"has": [
+				"dishName"
+			]
 		}
-	}
+	},
+	"clippedPictures": [
+		"media",
+		"phoneMedia"
+	]
 }
