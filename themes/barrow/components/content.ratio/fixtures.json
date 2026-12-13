@@ -1,0 +1,787 @@
+{
+	"filter": {
+		"props": {
+			"methods": [
+				{
+					"id": "recipe-1",
+					"name": "Pour-over",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 320,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "Follow the pour-over",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe0"
+					}
+				},
+				{
+					"id": "recipe-2",
+					"name": "French press",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 450,
+					"note": "Grind coarse. Give the coffee four minutes to steep before pressing.",
+					"actionLabel": "Choose a coffee",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe1"
+					}
+				},
+				{
+					"id": "recipe-3",
+					"name": "Espresso",
+					"base": 18,
+					"otherLabel": "Espresso in the cup",
+					"other": 36,
+					"note": "Use a dose that fits your basket. Weigh the shot in the cup, with the scale zeroed before the pour.",
+					"actionLabel": "Our espresso blend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe2"
+					}
+				}
+			],
+			"eyebrow": "Brewing by weight"
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "muted"
+		}
+	},
+	"shot": {
+		"props": {
+			"methods": [
+				{
+					"id": "recipe-1",
+					"name": "Pour-over",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 320,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "Follow the pour-over",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe0"
+					}
+				},
+				{
+					"id": "recipe-2",
+					"name": "French press",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 450,
+					"note": "Grind coarse. Give the coffee four minutes to steep before pressing.",
+					"actionLabel": "Choose a coffee",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe1"
+					}
+				},
+				{
+					"id": "recipe-3",
+					"name": "Espresso",
+					"base": 18,
+					"otherLabel": "Espresso in the cup",
+					"other": 36,
+					"note": "Use a dose that fits your basket. Weigh the shot in the cup, with the scale zeroed before the pour.",
+					"actionLabel": "Our espresso blend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe2"
+					}
+				}
+			],
+			"firstMethod": 3
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"desk": {
+				"base": {
+					"var:nameShare": 4
+				}
+			}
+		}
+	},
+	"press": {
+		"props": {
+			"methods": [
+				{
+					"id": "recipe-1",
+					"name": "Pour-over",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 320,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "recipe-2",
+					"name": "French press",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 450,
+					"note": "Grind coarse. Give the coffee four minutes to steep before pressing.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "recipe-3",
+					"name": "Espresso",
+					"base": 18,
+					"otherLabel": "Espresso in the cup",
+					"other": 36,
+					"note": "Use a dose that fits your basket. Weigh the shot in the cup, with the scale zeroed before the pour.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstMethod": 2,
+			"showRatio": false
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default"
+		},
+		"overrides": {
+			"desk": {
+				"base": {
+					"var:nameShare": 7
+				}
+			}
+		}
+	},
+	"compare": {
+		"props": {
+			"methods": [
+				{
+					"id": "recipe-1",
+					"name": "Pour-over",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 320,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "Follow the pour-over",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe0"
+					}
+				},
+				{
+					"id": "recipe-2",
+					"name": "French press",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 450,
+					"note": "Grind coarse. Give the coffee four minutes to steep before pressing.",
+					"actionLabel": "Choose a coffee",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe1"
+					}
+				},
+				{
+					"id": "recipe-3",
+					"name": "Espresso",
+					"base": 18,
+					"otherLabel": "Espresso in the cup",
+					"other": 36,
+					"note": "Use a dose that fits your basket. Weigh the shot in the cup, with the scale zeroed before the pour.",
+					"actionLabel": "Our espresso blend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "default"
+		}
+	},
+	"single": {
+		"props": {
+			"methods": [
+				{
+					"id": "recipe-1",
+					"name": "Pour-over",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 320,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "Follow the pour-over",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe0"
+					}
+				}
+			],
+			"lead": "",
+			"heading": ""
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse"
+		}
+	},
+	"one-row": {
+		"props": {
+			"methods": [
+				{
+					"id": "recipe-2",
+					"name": "French press",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 450,
+					"note": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "muted"
+		}
+	},
+	"empty": {
+		"props": {
+			"methods": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse"
+		}
+	},
+	"no-methods": {
+		"props": {
+			"methods": []
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default"
+		}
+	},
+	"no-label": {
+		"props": {
+			"methods": [
+				{
+					"id": "recipe-1",
+					"name": "Pour-over",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 320,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "recipe-2",
+					"name": "French press",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 450,
+					"note": "Grind coarse. Give the coffee four minutes to steep before pressing.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "recipe-3",
+					"name": "Espresso",
+					"base": 18,
+					"otherLabel": "Espresso in the cup",
+					"other": 36,
+					"note": "Use a dose that fits your basket. Weigh the shot in the cup, with the scale zeroed before the pour.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"firstMethod": 6,
+			"baseLabel": " ",
+			"unit": "",
+			"resetLabel": " ",
+			"groupLabel": " ",
+			"invalidMessage": " "
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "muted"
+		}
+	},
+	"editing": {
+		"props": {
+			"methods": [
+				{
+					"id": "recipe-1",
+					"name": "Pour-over",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 320,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "Follow the pour-over",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "recipe-2",
+					"name": " ",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 450,
+					"note": "Grind coarse. Give the coffee four minutes to steep before pressing.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "recipe-3",
+					"name": "Espresso",
+					"base": 18,
+					"otherLabel": " ",
+					"other": 36,
+					"note": "Use a dose that fits your basket. Weigh the shot in the cup, with the scale zeroed before the pour.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default"
+		}
+	},
+	"maximum": {
+		"props": {
+			"methods": [
+				{
+					"id": "row-1",
+					"name": "Pour-over",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 320,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "French press",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 450,
+					"note": "Grind coarse. Give the coffee four minutes to steep before pressing.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "Espresso",
+					"base": 18,
+					"otherLabel": "Espresso in the cup",
+					"other": 36,
+					"note": "Use a dose that fits your basket. Weigh the shot in the cup, with the scale zeroed before the pour.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "Cold brew",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 180,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "Long filter",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 520,
+					"note": "Grind coarse. Give the coffee four minutes to steep before pressing.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "Short filter",
+					"base": 18,
+					"otherLabel": "Espresso in the cup",
+					"other": 24,
+					"note": "Use a dose that fits your basket. Weigh the shot in the cup, with the scale zeroed before the pour.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "inverse"
+		}
+	},
+	"tea": {
+		"props": {
+			"methods": [
+				{
+					"id": "row-1",
+					"name": "Morning tea",
+					"base": 2.5,
+					"otherLabel": "Water",
+					"other": 250,
+					"note": "Leave the leaves room to open.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Iced tea",
+					"base": 7.5,
+					"otherLabel": "Water",
+					"other": 510,
+					"note": "Leave the leaves room to open.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"baseLabel": "Tea leaves",
+			"unit": "grams",
+			"heading": "Scale a pot of tea",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default"
+		}
+	},
+	"extremes": {
+		"props": {
+			"methods": [
+				{
+					"id": "row-1",
+					"name": "Pour-over",
+					"base": 0.01,
+					"otherLabel": "Water",
+					"other": 99999.99,
+					"note": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "French press",
+					"base": 99999.99,
+					"otherLabel": "Water",
+					"other": 0.01,
+					"note": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "Espresso",
+					"base": 0.01,
+					"otherLabel": "Espresso in the cup",
+					"other": 0.01,
+					"note": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "Pour-over",
+					"base": 98081.17,
+					"otherLabel": "Water",
+					"other": 19678.77,
+					"note": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "muted"
+		}
+	},
+	"narrow": {
+		"props": {
+			"methods": [
+				{
+					"id": "recipe-1",
+					"name": "Pour-over",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 320,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "Follow the pour-over",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe0"
+					}
+				},
+				{
+					"id": "recipe-2",
+					"name": "French press",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 450,
+					"note": "Grind coarse. Give the coffee four minutes to steep before pressing.",
+					"actionLabel": "Choose a coffee",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe1"
+					}
+				},
+				{
+					"id": "recipe-3",
+					"name": "Espresso",
+					"base": 18,
+					"otherLabel": "Espresso in the cup",
+					"other": 36,
+					"note": "Use a dose that fits your basket. Weigh the shot in the cup, with the scale zeroed before the pour.",
+					"actionLabel": "Our espresso blend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe2"
+					}
+				}
+			],
+			"firstMethod": 3
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "250px"
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"methods": [
+				{
+					"id": "row-1",
+					"name": "TagesfilterkaffeeverkostungsanleitungTagesfilterkaffeeverkostungsanlei",
+					"base": 20,
+					"otherLabel": "Total water weight including the bloom for the first pour",
+					"other": 320,
+					"note": "Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. ",
+					"actionLabel": "Find out more about each step and how to use your scales",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe0"
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Tagesfilterkaffeeverkostungsanleitung",
+					"base": 30,
+					"otherLabel": "Total water weight including the bloom for the first pour",
+					"other": 450,
+					"note": "Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. ",
+					"actionLabel": "Find out more about each step and how to use your scales",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe1"
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "TagesfilterkaffeeverkostungsanleitungTagesfilterkaffeeverkostungsanlei",
+					"base": 18,
+					"otherLabel": "Total water weight including the bloom for the first pour",
+					"other": 36,
+					"note": "Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. ",
+					"actionLabel": "Find out more about each step and how to use your scales",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe2"
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "Tagesfilterkaffeeverkostungsanleitung",
+					"base": 20,
+					"otherLabel": "Total water weight including the bloom for the first pour",
+					"other": 320,
+					"note": "Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. ",
+					"actionLabel": "Find out more about each step and how to use your scales",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe0"
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "TagesfilterkaffeeverkostungsanleitungTagesfilterkaffeeverkostungsanlei",
+					"base": 30,
+					"otherLabel": "Total water weight including the bloom for the first pour",
+					"other": 450,
+					"note": "Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. ",
+					"actionLabel": "Find out more about each step and how to use your scales",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe1"
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "Tagesfilterkaffeeverkostungsanleitung",
+					"base": 18,
+					"otherLabel": "Total water weight including the bloom for the first pour",
+					"other": 36,
+					"note": "Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. Weigh your coffee, then add the water in stages, keeping track of how much you have used. ",
+					"actionLabel": "Find out more about each step and how to use your scales",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe2"
+					}
+				}
+			],
+			"unit": "Grammes",
+			"resetLabel": "Back to the original quantities for this recipe",
+			"baseLabel": "Weight of ground coffee before adding any water",
+			"firstMethod": 6
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"methods": [
+				{
+					"id": "recipe-1",
+					"name": "ترشيح يدوي",
+					"base": 20,
+					"otherLabel": "الماء",
+					"other": 320,
+					"note": "غيّر إحدى الكميتين لحساب الكمية الأخرى.",
+					"actionLabel": "دليل التحضير",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe"
+					}
+				},
+				{
+					"id": "recipe-2",
+					"name": "المكبس الفرنسي",
+					"base": 30,
+					"otherLabel": "الماء",
+					"other": 450,
+					"note": "غيّر إحدى الكميتين لحساب الكمية الأخرى.",
+					"actionLabel": "دليل التحضير",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe"
+					}
+				},
+				{
+					"id": "recipe-3",
+					"name": "إسبريسو",
+					"base": 18,
+					"otherLabel": "وزن القهوة في الكوب",
+					"other": 36,
+					"note": "غيّر إحدى الكميتين لحساب الكمية الأخرى.",
+					"actionLabel": "دليل التحضير",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/recipe"
+					}
+				}
+			],
+			"eyebrow": "طريقة التحضير",
+			"heading": "اختر كمية القهوة",
+			"instructions": "يمكنك تغيير الوزن في أي من الحقلين.",
+			"baseLabel": "القهوة المطحونة",
+			"unit": "غ",
+			"resetLabel": "إعادة ضبط الأوزان",
+			"invalidMessage": "أدخل وزنًا صحيحًا بمنزلتين عشريتين كحد أقصى.",
+			"groupLabel": "الطريقة",
+			"firstMethod": 3
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "muted"
+		},
+		"lang": "ar"
+	}
+}
