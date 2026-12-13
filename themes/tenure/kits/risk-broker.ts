@@ -464,6 +464,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           b.place('data.table', {
             eyebrow: '',
             heading: 'Going direct, or through us',
+            firstAnswer: true,
             lead: '',
             caption: '',
             levelColumn: '',

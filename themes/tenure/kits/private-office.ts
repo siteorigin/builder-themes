@@ -403,9 +403,10 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           ),
           b.place('data.table', {
             eyebrow: 'Mandates',
-            heading: 'Where each part of the family’s money belongs',
-            lead: 'Most families hold more than one mandate: what they need soon in the first, what is for the children in the last.',
+            heading: 'Different plans for different pots',
+            lead: 'A family may have several mandates. Here are four examples, from a reserve for the next few years to a portfolio for the next generation.',
             caption: 'Our mandates, by what they are for and how much they can move',
+            noteLabel: 'Investment risk',
             levelColumn: 'Risk',
             levelWords: 'Lower, Medium, Higher',
             table: table(
@@ -539,13 +540,13 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
                 ['The next £1 million', '0.75%', '£7,500'],
                 ['The remaining £1 million', '0.5%', '£5,000'],
                 { group: 'In all' },
-                ['Each year', 'The three parts together: 0.75% of the portfolio overall, and more than our £12,000 minimum', '£22,500'],
+                ['Each year', 'Together the three bands cost 0.75% of the portfolio, above the £12,000 minimum.', '£22,500'],
                 ['The first year', 'With £6,000 for setting up', '£28,500']
               ]
             ),
             levelColumn: '',
             totals: true,
-            note: 'Until the three parts add up to more than the minimum, the fee is the minimum. Above it, each rate applies only to the part of the portfolio in its band, so as the portfolio grows the fee as an amount rises while the overall rate falls.'
+            note: 'The annual fee is at least £12,000. For a larger portfolio, the fee in pounds rises while the percentage you pay overall falls.'
           },
           { variant: { tone: 'sheet', measure: 'steps' } }
         ),

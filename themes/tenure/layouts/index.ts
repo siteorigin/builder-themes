@@ -139,7 +139,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
     (b) => [
       intro(b, { eyebrow: 'Service' }),
       b.place('content.media', { eyebrow: 'Our approach', image: sampleImage('reading-corner'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
-      b.place('data.table', { eyebrow: 'Portfolios', heading: 'Five portfolios, one way of thinking', table: investmentTable(), levelColumn: 'Level of risk', levelWords: 'Lower, Medium, Higher' }, muted),
+      b.place('data.table', { eyebrow: 'Portfolios', heading: 'Five portfolios, one way of thinking', lead: 'Compare the aims and holdings behind each example.', table: investmentTable(), levelColumn: 'Level of risk', levelWords: 'Lower, Medium, Higher', noteLabel: 'Investment risk' }, { variant: { tone: 'muted', narrow: 'brief' } }),
       b.place('content.cycle', {
         eyebrow: 'Reviews',
         heading: 'How your portfolio is looked after',
