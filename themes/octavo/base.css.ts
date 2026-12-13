@@ -680,6 +680,11 @@ ${DIVIDER} .so-archive__inner.so-archive__inner > ul.so-archive__list > li { bor
 .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > .so-archive__header * { color: inherit; }
 .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > .so-archive__header .so-archive__heading { max-inline-size: none; margin-inline-start: -0.045em; font-size: clamp(3rem, 16cqi, 13.5rem); line-height: 0.86; letter-spacing: -0.045em; text-wrap: balance; hyphens: auto; overflow-wrap: break-word; }
 .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid { position: relative; margin-block-start: calc(-1 * clamp(3.5rem, 10vw, 7.5rem) - var(--so-space-lg)); }
+/* On a phone the newest keeps the width, and each story after it is a picture with its words beside it. */
+@media (max-width: 767.98px) {
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:nth-child(n + 2) > .so-archive__card:has(.so-archive__image) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--so-space-md); align-items: start; }
+  .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:nth-child(n + 2) > .so-archive__card .so-archive__image { aspect-ratio: 4 / 5; }
+}
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .so-archive:has(.so-archive__eyebrow a):has(> .so-archive__inner > .so-archive__grid):not(:has(.so-archive__facts)) .so-archive__inner > ul.so-archive__grid > li:last-child:nth-child(odd):not(:first-child) > .so-archive__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--so-grid-gutter); align-items: start; }

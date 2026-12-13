@@ -390,7 +390,7 @@
 		max-inline-size: none;
 		margin-inline: calc(50% - 50cqi - var(--so-container-gutter));
 		margin-block-end: calc(-1 * var(--so-space-section));
-		aspect-ratio: 4 / 3;
+		aspect-ratio: 17 / 8;
 		object-fit: cover;
 		object-position: 100% 50%;
 	}

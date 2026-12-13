@@ -945,6 +945,31 @@
 		overflow: visible;
 	}
 
+	/*
+	 * On a phone three portraits set in threes stay side by side, each with its name under it, so they are seen together.
+	 * The summary is on the page each one opens.
+	 */
+	@container posts (max-width: 39.99rem) {
+		.posts__list:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(> :nth-child(3)):not(:has(.posts__card:not(.posts__card--pictured)))) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-sm);
+		}
+		.posts__card:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(> :nth-child(3)):not(:has(.posts__card:not(.posts__card--pictured))) .posts__card) {
+			grid-template-columns: minmax(0, 1fr);
+			align-content: start;
+			row-gap: var(--so-space-xs);
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(> :nth-child(3)):not(:has(.posts__card:not(.posts__card--pictured)))) .posts__body {
+			grid-column: 1;
+			grid-row: 2;
+		}
+		:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(> :nth-child(3)):not(:has(.posts__card:not(.posts__card--pictured)))) .posts__text {
+			display: none;
+		}
+	}
+
 	/* Hover is the card's, since the whole card is the link. */
 	@media (hover: hover) {
 		:where(.posts__card:hover) :global(.posts__title) {
