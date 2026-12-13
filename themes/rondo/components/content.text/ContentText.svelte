@@ -72,7 +72,7 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.text--layout-stacked) .text__inner {
 		max-width: var(--so-container-reading);
@@ -83,7 +83,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.text__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -95,17 +95,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.text__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.text--tone-inverse) .text__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.text__heading {
 		max-width: 16em;

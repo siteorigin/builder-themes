@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "A ruled, numbered index of client, partner or stockist names in the marker face (or their logos in one grey at one optical size) under a short label, optionally a slow ticker. Logos without an image show the name.",
+	"description": "A ruled, numbered index of client, partner or stockist names in the label face (or their logos in one grey at one optical size) under a short label, optionally a slow ticker. Logos without an image show the name.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Sample names: replace with your clients",
+			"default": "Sample client names",
 			"sampleDefault": true
 		},
 		"logos": {
@@ -46,7 +46,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "Sample client 01",
+					"name": "Client A",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -54,7 +54,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Sample client 02",
+					"name": "Client B",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -62,7 +62,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Sample client 03",
+					"name": "Client C",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -70,7 +70,7 @@
 				},
 				{
 					"id": "item-4",
-					"name": "Sample client 04",
+					"name": "Client D",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -78,7 +78,7 @@
 				},
 				{
 					"id": "item-5",
-					"name": "Sample client 05",
+					"name": "Client E",
 					"logo": {
 						"assetId": null,
 						"alt": ""

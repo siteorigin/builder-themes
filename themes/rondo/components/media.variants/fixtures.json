@@ -1,0 +1,276 @@
+{
+	"covers": {
+		"props": {
+			"items": [
+				{
+					"id": "essays",
+					"label": "Essays",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-essays",
+						"alt": "Cropped black letter on bone"
+					}
+				},
+				{
+					"id": "notes",
+					"label": "Field notes",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-notes",
+						"alt": "Cropped black letter on marsh green"
+					}
+				},
+				{
+					"id": "memoir",
+					"label": "The memoir",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-memoir",
+						"alt": "Cropped black letter on rust"
+					}
+				}
+			]
+		}
+	},
+	"single": {
+		"props": {
+			"heading": "Common Ground",
+			"items": [
+				{
+					"id": "mill",
+					"label": "Mill Lane",
+					"image": {
+						"assetId": "@media:ar-commonground-mill",
+						"alt": "Mill Lane watering rota"
+					}
+				}
+			],
+			"changes": "",
+			"stays": "The rota comes first, with everything else one tap away."
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"missing": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "missing",
+					"label": "Blue tin",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "cream",
+					"label": "Cream tin",
+					"image": {
+						"assetId": "@media:ar-tern-cream",
+						"alt": "Black tern on cream"
+					}
+				},
+				{
+					"id": "red",
+					"label": "Red tin",
+					"image": {
+						"assetId": "@media:ar-tern-red",
+						"alt": "Black tern on red"
+					}
+				}
+			],
+			"changes": "",
+			"stays": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "The books we take down to the water",
+			"items": [
+				{
+					"id": "essays",
+					"label": "Collected essays on the landscape of the western shore",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-essays",
+						"alt": "Black letterform on bone"
+					}
+				},
+				{
+					"id": "notes",
+					"label": "Field notes from a winter at the saltmarsh observatory",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-notes",
+						"alt": "Black letterform on green"
+					}
+				}
+			]
+		}
+	},
+	"six": {
+		"props": {
+			"heading": "Books and tins",
+			"items": [
+				{
+					"id": "essays",
+					"label": "Essays",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-essays",
+						"alt": "Black letter on bone"
+					}
+				},
+				{
+					"id": "notes",
+					"label": "Field notes",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-notes",
+						"alt": "Black letter on green"
+					}
+				},
+				{
+					"id": "memoir",
+					"label": "The memoir",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-memoir",
+						"alt": "Black letter on rust"
+					}
+				},
+				{
+					"id": "blue",
+					"label": "Blue tin",
+					"image": {
+						"assetId": "@media:ar-tern-blue",
+						"alt": "Black tern on blue"
+					}
+				},
+				{
+					"id": "cream",
+					"label": "Cream tin",
+					"image": {
+						"assetId": "@media:ar-tern-cream",
+						"alt": "Black tern on cream"
+					}
+				},
+				{
+					"id": "red",
+					"label": "Red tin",
+					"image": {
+						"assetId": "@media:ar-tern-red",
+						"alt": "Black tern on red"
+					}
+				}
+			],
+			"changes": "Switch between two series.",
+			"stays": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "حدائق الحي",
+			"items": [
+				{
+					"id": "mill",
+					"label": "طريق الطاحونة",
+					"image": {
+						"assetId": "@media:ar-commonground-mill",
+						"alt": "جدول الري باللون الأخضر الفاتح"
+					}
+				},
+				{
+					"id": "station",
+					"label": "ساحة المحطة",
+					"image": {
+						"assetId": "@media:ar-commonground-station",
+						"alt": "جدول الري باللون الأزرق"
+					}
+				},
+				{
+					"id": "chapel",
+					"label": "حقل الكنيسة",
+					"image": {
+						"assetId": "@media:ar-commonground-chapel",
+						"alt": "جدول الري باللون الأخضر الداكن"
+					}
+				}
+			],
+			"changes": "غيّر اسم الحديقة ولونها.",
+			"stays": "يبقى جدول الري في المقدمة وكل شيء آخر على بُعد لمسة واحدة."
+		}
+	},
+	"size-least": {
+		"props": {
+			"items": [
+				{
+					"id": "essays",
+					"label": "Essays",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-essays",
+						"alt": "Cropped black letter on bone"
+					}
+				},
+				{
+					"id": "notes",
+					"label": "Field notes",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-notes",
+						"alt": "Cropped black letter on marsh green"
+					}
+				},
+				{
+					"id": "memoir",
+					"label": "The memoir",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-memoir",
+						"alt": "Cropped black letter on rust"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"sheet": {
+				"base": {
+					"var:artworkSize": 70
+				}
+			}
+		}
+	},
+	"size-most": {
+		"props": {
+			"items": [
+				{
+					"id": "essays",
+					"label": "Essays",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-essays",
+						"alt": "Cropped black letter on bone"
+					}
+				},
+				{
+					"id": "notes",
+					"label": "Field notes",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-notes",
+						"alt": "Cropped black letter on marsh green"
+					}
+				},
+				{
+					"id": "memoir",
+					"label": "The memoir",
+					"image": {
+						"assetId": "@media:ar-saltmarsh-memoir",
+						"alt": "Cropped black letter on rust"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"sheet": {
+				"base": {
+					"var:artworkSize": 110
+				}
+			}
+		}
+	}
+}

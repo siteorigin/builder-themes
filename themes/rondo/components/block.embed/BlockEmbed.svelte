@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Compact embed: content from another site in a sandboxed frame with an optional caption, sized to its column.
-	 * Plain on paper, a strong-edged square box as Card, a solid ink field as Dark, with a mono caption.
+	 * Plain on paper, a strong-edged square box as Card, a solid ink field as Dark, with a caption.
 	 * Rondo theme code component (a block).
 	 *
 	 * The frame (../runtime/EmbedFrame.svelte) takes only the HTTPS address of the content and, unless the placement

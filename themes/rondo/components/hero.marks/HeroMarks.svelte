@@ -1,0 +1,289 @@
+<script>
+	/**
+	 * Marks and picture: flat artwork climbing like a stair, each square larger than the last and every one standing on the
+	 * same line, until the stair ends at one very large picture. The heading stands over the low steps, so the words, the
+	 * marks and the picture make one block with no ground left over. Each mark can open a page. A solid strip under it all
+	 * says what the business does and holds the one action. A phone keeps the stair whole, across the page under the
+	 * heading, and the picture follows it. Standing, the picture is a cut-out on the stair's own line, its last and tallest
+	 * step, at every width, and there is no strip: the link follows the heading.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		heading = 'Brands that look like who they are.',
+		headingLevel = 'h1',
+		marks = [],
+		image = null,
+		note = 'Brand strategy and identity',
+		actionLabel = '',
+		actionLink = { type: 'none', target: '' },
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_editing,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_eager = false,
+		class: className = ''
+	} = $props();
+
+	/** The editor keeps an empty picture's place, to be filled; the published page closes it. */
+	const shown = $derived(marks.filter((mark) => so_editing === true || has(mark.image)));
+	const pictured = $derived(so_editing === true || has(image));
+	/** A long heading, or one with a long word, takes a smaller size so that it holds its column. */
+	const long = $derived(String(heading ?? '').length > 44 || /\S{12,}/.test(String(heading ?? '')));
+	const strip = $derived(has(note) || has(actionLabel));
+</script>
+
+{#snippet closing()}
+	<div class={['marks__strip', so_o?.strip]}>
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['marks__note', so_o?.note]}>{note}</p>{/if}
+		{#if has(actionLabel)}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="plain" class={['marks__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
+	</div>
+{/snippet}
+
+<section class={['marks', 'so-section', `marks--tone-${variant_tone}`, `marks--layout-${variant_layout}`, 'marks--spacing-none', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['marks__container', pictured && 'marks__container--pictured', so_o?.container]}>
+		<div class={['marks__words', so_o?.words]}>
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['marks__heading', long && 'marks__heading--long', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if strip && variant_layout === 'standing'}{@render closing()}{/if}
+			{#if shown.length}
+				<ul class={['marks__stair', so_o?.stair]} role="list">
+					{#each marks as mark (mark.id)}
+						{#if so_editing === true || has(mark.image)}
+							<li class="marks__step">
+								{#if has(mark.link)}
+									<SoLink link={mark.link} appearance="plain" class="marks__link" aria-label={mark.label}>
+										<SoImage image={mark.image} eager={so_eager} sizes="(min-width: 768px) 20vw, 45vw" class={['marks__mark', so_o?.mark, so_oi?.[mark.id]?.mark]} />
+									</SoLink>
+								{:else}
+									<SoImage image={mark.image} eager={so_eager} sizes="(min-width: 768px) 20vw, 45vw" class={['marks__mark', so_o?.mark, so_oi?.[mark.id]?.mark]} />
+								{/if}
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			{/if}
+		</div>
+		{#if pictured}
+			<div class={['marks__figure', so_o?.figure]}>
+				<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 67vw, 100vw" class={['marks__picture', so_o?.picture]} />
+			</div>
+		{/if}
+	</div>
+	{#if strip && variant_layout !== 'standing'}{@render closing()}{/if}
+</section>
+
+<style>
+	.marks {
+		--marks-edge: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
+		padding-block: 0;
+		/* A minimum height taller than the block centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.marks:where(.marks--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.marks:where(.marks--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.marks__container {
+		container-type: inline-size;
+		--marks-picture-split: 7;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.marks__words {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--so-space-xl);
+		min-inline-size: 0;
+		padding-block-start: var(--so-space-xl);
+	}
+	.marks__heading {
+		padding-inline: var(--so-container-gutter);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+
+	/* The stair: every square stands on the same line, each about half as wide again as the one before. */
+	.marks__stair {
+		display: flex;
+		align-items: flex-end;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.marks__step {
+		flex: 1 1 0;
+		min-inline-size: 0;
+	}
+	.marks__step:where(:nth-last-child(1)) {
+		flex-grow: 5;
+	}
+	.marks__step:where(:nth-last-child(2)) {
+		flex-grow: 3.1;
+	}
+	.marks__step:where(:nth-last-child(3)) {
+		flex-grow: 2;
+	}
+	.marks__step:where(:nth-last-child(4)) {
+		flex-grow: 1.4;
+	}
+	:where(.marks__step) :global(.marks__link) {
+		display: block;
+	}
+	:where(.marks__step) :global(.marks__mark) {
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+	:where(.marks__step) :global(.marks__link:where(:focus-visible)) {
+		position: relative;
+		z-index: 1;
+	}
+
+	.marks__figure {
+		position: relative;
+		min-block-size: 18rem;
+	}
+	:where(.marks__figure) :global(.marks__picture) {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+	}
+
+	/* Standing: the cut-out on the stair's line, uncropped, beside the last square. */
+	.marks__container:where(.marks--layout-standing *) {
+		row-gap: var(--so-space-lg);
+	}
+	:where(.marks--layout-standing .marks__figure) :global(.marks__picture) {
+		/* A hair over the last square, so no line of the ground shows between them. */
+		inset-inline-start: -2px;
+		object-fit: contain;
+		object-position: 0 100%;
+	}
+	.marks__strip {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		column-gap: var(--so-space-xl);
+		padding-block: var(--so-space-md);
+		padding-inline: var(--marks-edge);
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.marks__strip:where(.marks--layout-standing *) {
+		row-gap: 0;
+		margin-block: calc(-1 * var(--so-space-lg)) auto;
+		padding-block: 0;
+		padding-inline: var(--so-container-gutter);
+		background: none;
+		color: inherit;
+	}
+	.marks__note {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	:where(.marks__strip) :global(.marks__action) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-lead-size);
+		line-height: 1.2;
+		font-weight: var(--so-text-h3-weight);
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 0.08em;
+		text-underline-offset: 0.25em;
+	}
+	@media (hover: hover) {
+		:where(.marks__strip) :global(.marks__action:where(:hover)) {
+			text-decoration-thickness: 0.16em;
+		}
+	}
+
+	/* A phone keeps the whole climb on one line: the squares, then the cut-out. */
+	@media (max-width: 767.98px) {
+		.marks__container:where(.marks--layout-standing .marks__container--pictured) {
+			grid-template-columns: minmax(0, 1fr) 41%;
+			padding-block-start: var(--so-space-lg);
+		}
+		.marks__words:where(.marks--layout-standing .marks__container--pictured *) {
+			display: contents;
+		}
+		.marks__heading:where(.marks--layout-standing *),
+		.marks__strip:where(.marks--layout-standing *) {
+			grid-column: 1 / -1;
+		}
+		.marks__strip:where(.marks--layout-standing *) {
+			margin-block: calc(-1 * var(--so-space-md)) 0;
+		}
+		.marks__stair:where(.marks--layout-standing *) {
+			grid-column: 1;
+			align-self: end;
+		}
+		.marks__figure:where(.marks--layout-standing *) {
+			grid-column: 2;
+			min-block-size: 56cqi;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.marks__strip:where(.marks--layout-standing *) {
+			padding-inline: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2) var(--so-space-lg);
+		}
+		.marks__container:where(.marks__container--pictured) {
+			grid-template-columns: minmax(0, 1fr) calc(100% * var(--marks-picture-split) / 12);
+		}
+		.marks__words {
+			padding-block-start: var(--so-space-2xl);
+		}
+		.marks__heading {
+			padding-inline: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2) var(--so-space-lg);
+			font-size: min(var(--so-text-display-size), 5.6cqi);
+		}
+		.marks__heading:where(.marks__heading--long) {
+			font-size: min(var(--so-text-h1-size), 3.8cqi);
+		}
+		.marks__figure {
+			min-block-size: clamp(28rem, min(100svh - 10.5rem, 72vw), 46rem);
+		}
+		.marks__figure:where(.marks--layout-standing *) {
+			min-block-size: clamp(24rem, min(100svh - var(--so-header-offset, 4.5rem), 56vw), 50rem);
+		}
+	}
+	@media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+		:where(.marks__step) :global(.marks__mark) {
+			transform-origin: 50% 100%;
+			transform: scale(var(--marks-scale, 1));
+			transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.marks__step:where(:hover) {
+			--marks-scale: 1.06;
+		}
+	}
+</style>

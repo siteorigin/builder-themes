@@ -1,0 +1,46 @@
+{
+	"ferry": {
+		"props": {
+			"heading": "One shot, three frames",
+			"lead": "Framed on the day for every screen it will be watched on.",
+			"image": {
+				"assetId": "@media:fc-ferry",
+				"alt": "A deckhand in a yellow jacket coiling rope at first light"
+			},
+			"wideLabel": "Wide 16:9",
+			"frames": [
+				{
+					"id": "square",
+					"ratio": "1:1",
+					"label": "Square 1:1"
+				},
+				{
+					"id": "tall",
+					"ratio": "9:16",
+					"label": "Upright 9:16"
+				}
+			]
+		}
+	},
+	"one-shape": {
+		"props": {
+			"heading": "Wide for the foyer, upright for the phone in your hand",
+			"lead": "",
+			"image": {
+				"assetId": "@media:fc-ferry",
+				"alt": "A deckhand in a yellow jacket coiling rope at first light"
+			},
+			"wideLabel": "",
+			"frames": [
+				{
+					"id": "p",
+					"ratio": "4:5",
+					"label": "Portrait"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

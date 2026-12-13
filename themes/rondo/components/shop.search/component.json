@@ -210,6 +210,13 @@
 				"maxWidth"
 			]
 		},
+		"form": {
+			"nodeId": "form",
+			"label": "Search form",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"field": {
 			"nodeId": "field",
 			"label": "Search box",

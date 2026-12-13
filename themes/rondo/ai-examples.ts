@@ -10,55 +10,42 @@ const NO_IMAGE = { assetId: null, alt: '' };
 
 export const RONDO_EXAMPLES: AiExample[] = [
   {
-    id: 'hero-split-branding-studio',
-    componentId: 'hero.split',
-    keywords: ['hero', 'home', 'homepage', 'branding', 'brand', 'identity', 'studio', 'agency', 'design', 'landing'],
-    description: 'Home opening for a brand identity studio: a big statement, a standfirst and one picture',
-    props: {
-      eyebrow: 'Brand identity studio',
-      heading: 'Identities with a point of view',
-      lead: 'We help small organisations work out what they stand for, then draw it so it holds up on a shopfront, a screen and a paper bag.',
-      primaryLabel: 'Start a project',
-      primaryLink: '/start/',
-      secondaryLabel: 'See the work',
-      secondaryLink: '/work/',
-      image: NO_IMAGE
-    }
-  },
-  {
     id: 'hero-centered-designer',
     componentId: 'hero.centered',
-    keywords: ['hero', 'designer', 'freelance', 'portfolio', 'personal', 'independent', 'text', 'statement'],
-    description: 'A type-only opening for an independent designer, with availability stated in plain words',
+    keywords: ['hero', 'home', 'designer', 'freelance', 'portfolio', 'text'],
+    description: 'A freelance designer with no picture yet',
     variant: 'brand',
-    props: {
-      eyebrow: 'Independent designer',
-      heading: 'Identity and editorial design for small publishers',
-      lead: 'One designer from first call to final files.',
-      primaryLabel: 'Discuss a project',
-      primaryLink: '/contact/',
-      secondaryLabel: 'Selected work',
-      secondaryLink: '/work/',
-      note: 'Taking on new projects from March.'
-    }
+    props: { eyebrow: '', heading: 'Identity and editorial design for small publishers', lead: 'One designer from first call to final files.', primaryLabel: 'Discuss a project', primaryLink: '/contact/', note: '' }
   },
   {
-    id: 'hero-screenshot-work-first',
+    id: 'hero-marks-branding',
+    componentId: 'hero.marks',
+    keywords: ['hero', 'home', 'branding', 'identity', 'logo'],
+    description: 'A branding studio: square marks, then the last one in use',
+    props: { heading: 'A mark that works on a paper bag', marks: ['Symbol', 'Pattern', 'Label'].map((label) => ({ label, image: NO_IMAGE })), image: NO_IMAGE, note: '' }
+  },
+  {
+    id: 'hero-cutout-marketing',
+    componentId: 'hero.cutout',
+    keywords: ['hero', 'home', 'marketing', 'agency', 'campaign'],
+    description: 'A marketing agency: one subject cut out on a clear background',
+    variant: 'brand',
+    props: { heading: 'One campaign, every place it runs', lead: 'Search, paid media and email, planned together.', primaryLabel: 'Book a call', primaryLink: '/contact/', image: NO_IMAGE }
+  },
+  {
+    id: 'hero-turn-wedding',
+    componentId: 'hero.turn',
+    keywords: ['hero', 'home', 'wedding', 'event', 'planner'],
+    description: 'A wedding planner: a subject seen from above',
+    props: { heading: 'Weddings planned around your people', lead: 'Planning and design, up to the last dance.', primaryLabel: 'Enquire about a date', primaryLink: '/contact/', image: NO_IMAGE }
+  },
+  {
+    id: 'hero-screenshot-film',
     componentId: 'hero.screenshot',
-    keywords: ['hero', 'work', 'project', 'case study', 'selected', 'portfolio', 'film', 'video', 'reel', 'poster'],
-    description: 'A work-first opening: the heading over one wide selected project with a caption',
-    props: {
-      eyebrow: 'Film and video production',
-      heading: 'Films made quietly, finished carefully',
-      lead: 'A small production studio for documentary and brand films.',
-      primaryLabel: 'Send a production brief',
-      primaryLink: '/contact/',
-      secondaryLabel: 'Watch the reel',
-      secondaryLink: '/reel/',
-      image: NO_IMAGE,
-      frameTitle: 'The Last Ferry · documentary',
-      caption: 'A still from a fictional demonstration project.'
-    }
+    keywords: ['hero', 'home', 'film', 'video', 'production'],
+    description: 'A film studio: one still, edge to edge',
+    variants: { frame: 'full' },
+    props: { eyebrow: '', heading: 'Films made quietly, finished carefully', lead: 'Documentary and brand films.', primaryLabel: 'Send a brief', primaryLink: '/contact/', image: NO_IMAGE, caption: '' }
   },
   {
     id: 'features-grid-services-ruled',

@@ -2,18 +2,18 @@
  * The collection layouts of the Frame Current kit.
  *
  * `video-production-project`: the page of one film. Every film has the same structure whether or not it can be played
- * here: a title set across the page, the facts of the job in a ruled column beside the synopsis on a solid violet
- * field, the poster at 16:9, the credits in a rail beside the write-up, the stills, an enquiry row, and the next film
- * as the closing link with the previous one after it.
+ * here: a still from edge to edge, the title's ground climbing into it, the facts of the job in a ruled column beside
+ * the synopsis on the solid field, the film in order as stills cut edge to edge, the credits in a rail beside the write-up,
+ * an enquiry row, and the next film as the closing link with the previous one after it.
  * The "Watch the film" action and the transcript link exist only when the entry's `watch` and `transcript` fields are
- * filled; with neither, the poster and the written case carry the page.
+ * filled; with neither, the still and the written case carry the page.
  *
  * Every element reads the entry through `{ $entry: field }` and vanishes when its field is empty.
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { OPENING_RULE, ROW_LINK, TAP_TARGET, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, TAP_TARGET, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowTitle } from './parts';
 
 /** Where a child of the page's 12-column grid starts and how far it reaches; on a phone every child takes the full width. */
 const step = (start: number, span: number, extra: Record<string, unknown> = {}) => ({
@@ -38,6 +38,12 @@ const band = (extra: Record<string, unknown> = {}) => ({
   ...extra
 });
 
+/**
+ * The title's ground climbs a line into the still above it, running off the page's start edge: the opening Rondo's film
+ * pages share with the kit's Home.
+ */
+const RISE = 'margin-block-start: calc(-1 * (var(--so-text-display-size) + var(--so-space-xl))); border-image: linear-gradient(var(--so-color-background) 0 0) fill 0 / 0 / 0 0 0 100vmax';
+
 const present = (field: string) => ({ $entry: field });
 
 export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayout(
@@ -45,7 +51,7 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
     id: 'video-production-project',
     name: 'Project: film',
     description:
-      'A film’s page: a big title, the facts of the job beside the synopsis on a violet field, the 16:9 poster with a watch action only when there is a link, the credits beside the write-up, the stills, an enquiry row and the next and previous film.',
+      'A film’s page: a still from edge to edge with the title climbing into it, the facts of the job beside the synopsis on a solid field, a watch action only when there is a link, the stills in order with their times, the credits beside the write-up, an enquiry row and the next and previous film.',
     tags: ['project', 'film', 'video', 'case study', 'credits', 'poster', 'production'],
     target: 'entry',
     kind: 'structured'
@@ -72,18 +78,18 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
       );
 
     // The opening: the title across the page, then the facts at the start and the synopsis stepped in on a violet field.
-    const opening = b.el('opening', 'header', { name: 'Opening', styles: { base: band({ paddingBlockEnd: tok('space.xl'), background: tok('color.background'), color: tok('color.text') }) } }, [
+    const opening = b.el('opening', 'header', { name: 'Opening', styles: { base: { paddingBlockStart: '0', paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter'), color: tok('color.text') } } }, [
       b.el('opening-frame', 'div', { name: 'Opening grid', styles: { base: FRAME } }, [
         // The format kicker sits close over the title, which keeps to ten columns; the heavy rule comes after them, opening
         // the facts.
-        b.el('title-rule', 'div', { name: 'Title', styles: step(1, 12, { layout: 'stack', gap: tok('space.sm') }) }, [
+        b.el('title-rule', 'div', { name: 'Title', styles: { ...step(1, 9, { layout: 'stack', gap: tok('space.sm'), paddingBlockStart: tok('space.lg'), paddingInlineEnd: tok('space.xl'), background: tok('color.background'), position: 'relative', customCss: RISE }) } }, [
           b.text('kicker', 'p', { $entry: 'categories' }, { name: 'Format', when: present('categories'), styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.display'), maxWidth: '83%', overflowWrap: 'break-word' }, phone: { maxWidth: 'none' } } })
+          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.display'), overflowWrap: 'break-word' } } })
         ]),
         b.el(
           'facts',
           'div',
-          { name: 'Facts of the job', collapseEmpty: true, styles: step(1, 4, { layout: 'stack', gap: tok('space.xs'), ...OPENING_RULE }) },
+          { name: 'Facts of the job', collapseEmpty: true, styles: { ...step(1, 4, { layout: 'stack', gap: tok('space.xs'), ...OPENING_RULE }), tablet: { columnSpan: 'full' } } },
           [
             fact('client', 'Client', 'field.client', 'first'),
             // Runtime and year are short: they share one ruled line, side by side.
@@ -104,8 +110,8 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
             name: 'Synopsis',
             when: present('field.synopsis'),
             // The page's one solid field, oversize type on it, as tall as its own words: the label close over the synopsis,
-            // so a long list of facts beside it never pulls the two apart.
-            styles: step(6, 7, { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.field'), color: tok('color.on-brand'), alignSelf: 'start' })
+            // so a long list of facts beside it never pulls the two apart. On a tablet it takes the whole line, under them.
+            styles: { ...step(6, 7, { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.field'), color: tok('color.on-field'), alignSelf: 'start' }), tablet: { columnSpan: 'full' } }
           },
           [
             b.text('logline-label', 'p', 'Synopsis', { styles: { textStyle: tok('text.eyebrow') } }),
@@ -115,20 +121,15 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
       ])
     ]);
 
-    // The poster at 16:9, with the watch action and the transcript link beneath it when the entry has them. Each part
-    // shows on its own: an entry with no poster still offers its film and transcript.
-    const poster = b.el('poster', 'section', { name: 'Poster', collapseEmpty: true, styles: { base: band({ paddingBlock: tok('space.lg') }) } }, [
-      b.el('poster-frame', 'figure', { name: 'Poster frame', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-        b.image('poster-image', { $entry: 'featuredImage' }, { name: 'Poster', when: present('featuredImage'), styles: { width: 'fill', aspectRatio: '16/9', objectFit: 'cover' } }),
-        b.el(
-          'poster-actions',
-          'div',
-          { name: 'Watch and transcript', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.lg'), rowGap: tok('space.sm') } } },
-          [
-            b.link('watch', { $entry: 'field.watch' }, 'Watch the film', 'primary', { name: 'Watch the film', when: present('field.watch'), icon: 'play' }),
-            b.link('transcript', { $entry: 'field.transcript' }, 'Read the transcript', 'text', { name: 'Transcript', when: present('field.transcript'), styles: { customCss: TAP_TARGET } })
-          ]
-        )
+    // The still first, edge to edge at a cinema's proportion.
+    const poster = b.el('poster', 'div', { name: 'Poster', when: present('featuredImage') }, [
+      b.image('poster-image', { $entry: 'featuredImage' }, { name: 'Poster', styles: { base: { width: 'fill', aspectRatio: '21/9', objectFit: 'cover' }, phone: { aspectRatio: '4/3' } } })
+    ]);
+    // The watch action and the transcript link, each there only when the entry has it.
+    const watch = b.el('poster-actions', 'div', { name: 'Watch and transcript', collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.lg') } } }, [
+      b.el('poster-actions-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.lg'), rowGap: tok('space.sm'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+        b.link('watch', { $entry: 'field.watch' }, 'Watch the film', 'primary', { name: 'Watch the film', when: present('field.watch'), icon: 'play' }),
+        b.link('transcript', { $entry: 'field.transcript' }, 'Read the transcript', 'text', { name: 'Transcript', when: present('field.transcript'), styles: { customCss: TAP_TARGET } })
       ])
     ]);
 
@@ -150,72 +151,54 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
       ])
     ]);
 
-    // The stills: the entry's gallery, each still whole as it was framed, nothing at all for a film without any.
-    const stills = b.place(
-      'media.gallery',
-      { eyebrow: 'Stills', heading: 'Frames from the film', images: { $entry: 'field.stills' } },
-      { id: 'stills', name: 'Stills', variant: { tone: 'muted', shape: 'natural' } }
-    );
+    // The film as it runs: its stills in order, each beside what is heard there and when, cut edge to edge. Nothing at
+    // all for a film without any.
+    const stills = b.place('media.sequence', { eyebrow: '', heading: '', frames: { $entry: 'field.stills' } }, { id: 'stills', name: 'The film in order', variant: { emphasis: 'text' } });
     (b.nodes[stills] as { when?: unknown }).when = present('field.stills');
 
-    const enquire = enquiryRow(b, 'Planning a film like this?', 'Send a production brief', pageLink('contact'));
-    const more = entryNav(b, 'Next film', 'Previous film', { label: 'All projects', link: collectionLink('projects') });
+    const enquire = enquiryRow(b, 'What is yours about?', 'Send a production brief', pageLink('contact'), 'line');
+    const more = entryNav(b, 'Next film', 'Previous film', { label: 'All projects', link: collectionLink('projects') }, 'band');
 
-    return [b.el('article', 'article', { name: 'Film' }, [opening, poster, story, stills, enquire, more])];
+    return [b.el('article', 'article', { name: 'Film' }, [poster, opening, watch, stills, story, enquire, more])];
   }
 );
 
 /**
- * The projects index: a stepped lead, then the films two to a line under the ink rule, unboxed: each a square 16:9
- * still, its format in the marker face, the title, runtime and year, the excerpt and a cue, the whole tile one link
- * to the film. The films wrap two to a line and grow to fill it, so an odd last film takes the whole line rather than leaving
- * half of one empty; on a phone they run one to a line.
+ * The projects index, billed as a cinema bills its week: each film's title with its running time at the other end of the
+ * line, then the still from edge to edge of the page, then a sentence, the format and the year. A long dark interval before
+ * the next. The whole of it is one link.
  */
 export const VIDEO_PRODUCTION_PROJECTS_LAYOUT: CollectionLayout = collectionLayout(
   {
     id: 'video-production-projects',
     name: 'Projects index: films',
-    description: 'The index of films: a stepped lead, then the films two to a line under an ink rule, each a 16:9 still with its format, title, runtime and year, excerpt and a cue; the whole tile is one link to the film. A lone or odd last film keeps the same size, so a filter that leaves one film never turns it into a feature.',
+    description: 'The index of films as a cinema’s programme: each title with its running time at the end of the line, over a still across the whole page, with a sentence, the format and the year beneath; the whole of it is one link to the film.',
     tags: ['projects', 'index', 'film', 'video', 'production'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
-    const fact = (field: string, label: string) =>
-      b.el(`film-fact-${field}`, 'div', { name: label, when: { $item: `field.${field}` }, styles: { base: { layout: 'row', gap: tok('space.xs'), align: 'center' } } }, [
-        b.text(`film-fact-${field}-label`, 'dt', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-        b.text(`film-fact-${field}-value`, 'dd', { $item: `field.${field}` }, { name: label, styles: { textStyle: tok('text.small'), marginInline: '0' } })
-      ]);
-    const film = b.el(
-      'film',
-      'article',
-      {
-        name: 'Film',
-        ...ROW_LINK,
-        styles: {
-          base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0', customCss: 'flex: 0 0 calc(50% - var(--so-space-xl) / 2)' },
-          phone: { customCss: 'flex: 0 0 100%' }
-        }
-      },
-      [
-        b.el('film-still', 'div', { name: 'Still', when: { $item: 'cardImage' }, styles: { base: { paddingBlockEnd: tok('space.xs') } } }, [
-          b.image('film-image', { $item: 'cardImage' }, { name: 'Still', styles: { width: 'fill', aspectRatio: '16 / 9', objectFit: 'cover' } })
-        ]),
-        b.text('film-format', 'p', { $item: 'categories' }, { name: 'Format', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-        // The film's name at the size every Rondo index sets its titles; a half-width tile takes two lines of it.
-        rowTitle(b, 'film-title', 'h2', 'text.h2'),
-        b.el('film-facts', 'dl', { name: 'Runtime and year', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.2xs') } } }, [fact('runtime', 'Runtime'), fact('year', 'Year')]),
-        b.text('film-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
-        rowCue(b, 'film-link', 'About the film')
-      ]
-    );
+    const EDGE = { paddingInline: 'max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2)' };
+    const film = b.el('film', 'article', { name: 'Film', ...ROW_LINK, styles: { base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0' } } }, [
+      b.el('film-billing', 'div', { name: 'Title and running time', styles: { base: { ...EDGE, layout: 'row', wrap: true, align: 'baseline', justify: 'space-between', columnGap: tok('space.lg'), rowGap: '0' } } }, [
+        rowTitle(b, 'film-title', 'h2', 'text.h1'),
+        b.text('film-runtime', 'p', { $item: 'field.runtime' }, { name: 'Running time', when: { $item: 'field.runtime' }, styles: { textStyle: tok('text.lead') } })
+      ]),
+      b.el('film-still', 'div', { name: 'Still', when: { $item: 'cardImage' }, styles: { base: { width: 'fill' } } }, [
+        b.image('film-image', { $item: 'cardImage' }, { name: 'Still', styles: { base: { width: 'fill', aspectRatio: '21 / 9', objectFit: 'cover' }, phone: { aspectRatio: '16 / 9' } } })
+      ]),
+      b.el('film-words', 'div', { name: 'Text', styles: { base: { ...EDGE, layout: 'row', wrap: true, align: 'baseline', justify: 'space-between', columnGap: tok('space.lg'), rowGap: tok('space.2xs') } } }, [
+        b.text('film-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead'), maxWidth: tok('container.reading') } }),
+        b.el('film-facts', 'p', { name: 'Format and year', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), color: tok('color.muted') } } }, [
+          b.text('film-format', 'span', { $item: 'categories' }, { name: 'Format', when: { $item: 'categories' } }),
+          b.text('film-year', 'span', { $item: 'field.year' }, { name: 'Year', when: { $item: 'field.year' } })
+        ])
+      ])
+    ]);
     return [
-      archiveLead(b, 'Demonstration films: the brief, our role, the credits and the stills.', { filters: true }),
-      archiveList(b, 'Films on this page', film, {
-        base: { layout: 'row', wrap: true, align: 'start', columnGap: tok('space.xl'), rowGap: tok('space.2xl'), paddingBlockStart: tok('space.xl') },
-        phone: { rowGap: tok('space.xl') }
-      }),
-      archiveClose(b, 'Planning a film?', 'Send a production brief', pageLink('contact'))
+      archiveLead(b, 'Demonstration films: the brief, our role, the credits and the stills.', { filters: true, flush: true }),
+      archiveList(b, 'Films on this page', film, { base: { layout: 'stack', gap: 'calc(var(--so-space-3xl) * 1.25)' }, phone: { gap: tok('space.3xl') } }, true),
+      archiveClose(b, 'Where would we be filming?', 'Send a production brief', pageLink('contact'), 'field')
     ];
   }
 );

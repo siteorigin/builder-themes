@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Team: portraits on one ratio (4:5, square from desktop up), every second person stepped down the page, each name set
-	 * in display type over a mono role and a line about them. Two people each take half the row from desktop up, a 4:5
+	 * in display type over a role and a line about them. Two people each take half the row from desktop up, a 4:5
 	 * portrait of three columns with their name, role and line beside it at its foot under a heavy rule, the second
 	 * stepped down, so a pair never outweighs the work around it;
 	 * on a phone each person is a ruled row, a square portrait at the start and their name, role and line beside it. A
@@ -85,7 +85,7 @@
 							</svelte:element>
 						{/if}
 						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
 					</li>
 				{/each}
 			</ul>
@@ -135,17 +135,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.team__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.team--tone-inverse) .team__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.team__heading {
 		font-family: var(--so-text-h2-family);
@@ -203,6 +192,8 @@
 		aspect-ratio: 4 / 5;
 		margin-block-end: var(--so-space-sm);
 		object-fit: cover;
+		/* Any tighter crop keeps the upper part of the portrait, where the face is. */
+		object-position: 50% 20%;
 		border-radius: 0;
 	}
 	:where(.team__member) :global(.team__portrait:where(:not(.so-img--placeholder))) {
@@ -268,7 +259,7 @@
 			text-underline-offset: 0.12em;
 		}
 	}
-	/* The role is a mono marker line. */
+	/* The role is a small label line. */
 	.team__role {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -301,7 +292,7 @@
 		.team__grid {
 			grid-template-columns: minmax(0, 1fr);
 			row-gap: 0;
-			border-block-start: 2px solid currentColor;
+			border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		}
 		.team__member {
 			display: grid;
@@ -321,10 +312,6 @@
 			grid-row: 1 / -1;
 			aspect-ratio: 1;
 			margin-block-end: 0;
-		}
-		/* A portrait is taller than the square, so the crop keeps the upper part, where the face is. */
-		:where(.team__member) :global(.team__portrait) {
-			object-position: 50% 20%;
 		}
 		.team__monogram {
 			padding: var(--so-space-sm);
@@ -355,6 +342,29 @@
 		}
 		.team__member:where(:nth-child(even)) {
 			margin-block-start: var(--so-space-xl);
+		}
+		/* An odd last person takes the whole row: the portrait on its half, their words at its foot beside it. */
+		.team__member:where(:last-child:nth-child(odd):not(:first-child)) {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-template-rows: 1fr auto auto;
+			/* The grid's own gutter. */
+			column-gap: normal;
+		}
+		:where(.team__member:last-child:nth-child(odd):not(:first-child)) :global(.team__portrait),
+		.team__monogram:where(.team__member:last-child:nth-child(odd):not(:first-child) *) {
+			grid-column: 1;
+			grid-row: 1 / -1;
+			margin-block-end: 0;
+		}
+		.team__name:where(.team__member:last-child:nth-child(odd):not(:first-child) *),
+		.team__role:where(.team__member:last-child:nth-child(odd):not(:first-child) *),
+		.team__bio:where(.team__member:last-child:nth-child(odd):not(:first-child) *) {
+			grid-column: 2;
+		}
+		.team__name:where(.team__member:last-child:nth-child(odd):not(:first-child) *) {
+			align-self: end;
 		}
 	}
 	@media (min-width: 1024px) {
@@ -412,7 +422,7 @@
 		.team__name:where(.team__grid--pair *) {
 			grid-row: 2;
 			padding-block-start: var(--so-space-sm);
-			border-block-start: 2px solid currentColor;
+			border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		}
 		.team__role:where(.team__grid--pair *) {
 			grid-row: 3;

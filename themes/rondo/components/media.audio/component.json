@@ -82,7 +82,7 @@
 		"artist": {
 			"type": "string",
 			"label": "Artist or subtitle",
-			"default": "Sample show, replace with your own",
+			"default": "Sample show",
 			"maxLength": 200,
 			"description": "Who made it, or a line about it, such as the show’s or the album’s name."
 		},

@@ -1,0 +1,318 @@
+{
+	"componentId": "media.frames",
+	"contractVersion": 1,
+	"name": "One shot, several frames",
+	"description": "One wide picture with the other shapes it will be cropped to drawn on it, as guides are on a camera’s monitor. A phone shows the wide picture whole and each crop beneath it. Use for films, campaigns and anything delivered in more than one shape. Works best with a wide still that has one clear subject with space around it.",
+	"category": "media",
+	"tags": [
+		"film",
+		"video",
+		"picture",
+		"crop",
+		"aspect ratio",
+		"format",
+		"frames",
+		"formats",
+		"opening"
+	],
+	"icon": "images",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "One shot, three frames",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Framed on the day for every screen it will be watched on.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A wide picture, 16:9 or wider, with its subject clear of the edges."
+		},
+		"wideLabel": {
+			"type": "string",
+			"label": "Label on the wide picture",
+			"default": "Wide 16:9",
+			"sampleDefault": true
+		},
+		"frames": {
+			"type": "list",
+			"label": "Other shapes",
+			"itemLabel": "Shape",
+			"fields": {
+				"ratio": {
+					"type": "enum",
+					"label": "Shape",
+					"default": "1:1",
+					"options": [
+						{
+							"value": "4:3",
+							"label": "Classic (4:3)"
+						},
+						{
+							"value": "1:1",
+							"label": "Square (1:1)"
+						},
+						{
+							"value": "4:5",
+							"label": "Portrait (4:5)"
+						},
+						{
+							"value": "9:16",
+							"label": "Upright (9:16)"
+						}
+					]
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Square",
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "square",
+					"ratio": "1:1",
+					"label": "Square"
+				},
+				{
+					"id": "tall",
+					"ratio": "9:16",
+					"label": "Upright"
+				}
+			],
+			"max": 3,
+			"titleField": "label",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"image",
+		"wideLabel",
+		"frames.label"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "shot",
+							"tag": "div",
+							"when": {
+								"$prop": "image"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "wideLabel",
+									"tag": "span",
+									"text": {
+										"$prop": "wideLabel"
+									}
+								},
+								{
+									"kind": "repeat",
+									"id": "md-frames",
+									"list": "frames",
+									"children": [
+										{
+											"kind": "text",
+											"id": "label",
+											"tag": "span",
+											"text": {
+												"$item": "label"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"shot": {
+			"nodeId": "shot",
+			"label": "Picture and frames",
+			"styleControls": [],
+			"variables": {
+				"subject": {
+					"css": "--frames-subject",
+					"kind": "number",
+					"label": "Subject position",
+					"description": "Where the subject stands across the picture, in hundredths from its left edge. Every other shape is cropped round it.",
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"default": 50,
+					"presets": [
+						{
+							"value": 25,
+							"label": "Left"
+						},
+						{
+							"value": 50,
+							"label": "Middle"
+						},
+						{
+							"value": 75,
+							"label": "Right"
+						}
+					]
+				}
+			}
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"list": "frames",
+			"styleControls": [
+				"textStyle"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

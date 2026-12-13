@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.",
+			"default": "Illustrative quotes for a sample studio. Each one says where it came from.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -112,7 +112,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"quote": "Illustrative quote: one sentence on what it was like to work with you, in your client’s own words.",
+					"quote": "What was it like to work with you? One sentence, in a client’s own words.",
 					"name": "Sample client 1",
 					"role": "Role, company (sample)",
 					"source": "",
@@ -124,7 +124,7 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "Illustrative quote: a line about the part of the process that mattered most to them.",
+					"quote": "The part of the process they valued most.",
 					"name": "Sample client 2",
 					"role": "Role, company (sample)",
 					"source": "",
@@ -136,32 +136,8 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "Illustrative quote: what changed for them after the project was finished.",
+					"quote": "What changed for them once the work was live.",
 					"name": "Sample client 3",
-					"role": "Role, company (sample)",
-					"source": "",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"featured": false
-				},
-				{
-					"id": "item-4",
-					"quote": "Illustrative quote: how the brief, the schedule and the fee turned out.",
-					"name": "Sample client 4",
-					"role": "Role, company (sample)",
-					"source": "",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"featured": false
-				},
-				{
-					"id": "item-5",
-					"quote": "Illustrative quote: one thing they would tell someone about to start a project with you.",
-					"name": "Sample client 5",
 					"role": "Role, company (sample)",
 					"source": "",
 					"portrait": {
@@ -432,7 +408,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -461,7 +439,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap",
+				"minHeight"
 			],
 			"list": "items"
 		},

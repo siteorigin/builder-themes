@@ -277,7 +277,33 @@
 			"label": "Grid",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"wideShare": {
+					"css": "--gallery-split",
+					"kind": "number",
+					"label": "Wide picture width",
+					"description": "How many of twelve columns the wider picture of each pair takes, from desktop up; the other takes the rest.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Widest"
+						}
+					]
+				}
+			}
 		},
 		"item": {
 			"nodeId": "item",

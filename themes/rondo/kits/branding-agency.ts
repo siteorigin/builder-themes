@@ -3,14 +3,15 @@
  * thinking as much as its work.
  *
  * Route plan
- *   /                   Home (page): graphic statement, three selected projects, positioning, three services,
- *                       the four-stage process (dark band), what a finished identity contains, the two people, invitation
- *   /studio/            Studio (page): who the studio is, four working principles, the two people in full, invitation
- *   /work/              Work: the `projects` collection's archive (featured first, then a grid; filterable by discipline)
+ *   /                   Home (page): the clients' marks climbing to the newest in use, three selected projects, positioning (dark band), three
+ *                       services, the four-stage process beside its picture, invitation
+ *   /studio/            Studio (page): the two people, what leaves with the client (dark band), four house rules
+ *                       down a stair, invitation
+ *   /work/              Work: the `projects` collection's archive (a spread for each; filterable by discipline)
  *   /work/<slug>/       a case study (entry layout `branding-agency-case`)
- *   /services/          Services: the `services` collection's archive (a numbered, ruled index)
+ *   /services/          Services: the `services` collection's archive (a spread around a tall picture for each)
  *   /services/<slug>/   a service (entry layout `branding-agency-service`)
- *   /start/             Start a project (page): the brief form, an email fallback and what happens next. Not in the
+ *   /start/             Start a project (page): the brief form on the field, three questions that help write it, answers. Not in the
  *                       menus: the header's action and the footer's contact list lead to it.
  *
  * Menu order (pages, then collections marked inMenu): Home, Studio, Work, Services. Header action: "Start a project".
@@ -20,13 +21,11 @@
  * the four projects.
  */
 import type { SiteKit } from '@catalogue/content';
-import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { type ContentBuilder, collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
-const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
-/** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
-const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
 
 const PROJECTS = '@collection:projects';
 const SERVICES = '@collection:services';
@@ -54,46 +53,56 @@ const people = (full: boolean) => [
   }
 ];
 
+/** Fills the stair with the projects' marks, the newest last and largest, each leading to its project. */
+const stair = (id: string, b: ContentBuilder) => {
+  Object.assign(b.nodes[id], {
+    listSources: {
+      marks: {
+        query: { collectionId: 'projects', limit: 4, sort: [{ field: 'publishedAt', direction: 'asc' }] },
+        fields: { label: 'title', image: 'field.mark', link: 'entryLink' }
+      }
+    }
+  });
+  return id;
+};
+
 export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
   {
     id: 'branding-agency',
     name: 'Form & Signal',
     description:
-      'For a branding or identity design studio: it leads with a large-type statement and selected work, with a case-study page for each project, a services index, a studio page and a project brief form.',
+      'For a branding or identity design studio: it leads with clients’ marks climbing to a printed paper bag, then selected work, with a case-study page for each project, a services index, a studio page and a project brief form.',
     siteTypes: ['business', 'portfolio'],
     tags: ['branding', 'brand identity', 'logo design', 'brand strategy', 'design studio', 'creative agency', 'case studies', 'portfolio'],
     siteDescription: '{siteName} is a brand strategy and identity studio. See the work, the thinking behind it, and how to start a project.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: brand strategy and identity for organisations with something to say.' }, (b) => [
-        // 1. The graphic statement.
-        b.place('hero.split', {
-          eyebrow: 'Brand strategy and identity',
-          heading: 'We make small organisations look like what they are.',
-          lead: '{siteName} is a small studio. We work out what you stand for, then draw the mark, the voice and the system that say it, in that order.',
-          primaryLabel: 'Start a project',
-          primaryLink: pageLink('start'),
-          secondaryLabel: 'See the work',
-          secondaryLink: collectionLink('projects'),
-          image: sampleImage('fs-wall')
-        }, { variant: { layout: 'media-start' } }),
+        // 1. The clients' own marks, climbing to the bag the last of them is printed on.
+        stair(b.place('hero.marks', {
+          heading: 'We design brand identities.',
+          image: sampleImage('fs-kettle-bag'),
+          note: '',
+          actionLabel: 'See the work',
+          actionLink: collectionLink('projects')
+        }, { variant: { layout: 'standing' }, overrides: { container: { base: { 'var:pictureShare': 5 } } } }), b),
         // 2. Three selected projects, from the collection.
         b.place(
           'blog.posts',
           {
             eyebrow: 'Selected work',
-            heading: 'Three projects, three different starting points',
+            heading: 'A bakery, a clinic, a bicycle workshop',
             lead: 'Demonstration projects for fictional clients, shown the way we show real ones: what was asked, what we decided, what was made.',
             collection: PROJECTS,
             count: 3,
             columns: '3',
-            imageShape: '4/3',
+            imageShape: '3/2',
             showExcerpt: true,
             showDate: false,
             showAuthor: false,
             showCategories: true,
             showReadMore: false
           },
-          { variant: { layout: 'grid' } }
+          { variant: { layout: 'prints' } }
         ),
         // 3. The positioning statement.
         b.place(
@@ -106,7 +115,8 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               'So we start with questions, not sketches. Who is this for? What do you do that nobody else does? What is the current look getting in the way of? The drawing follows from the answers, and every choice can be traced back to one.'
             ]
           },
-          { variant: { tone: 'muted' } }
+          // The middle of the page in one dark field, its line at the page's largest size after the opening's.
+          { variant: { tone: 'inverse' }, overrides: { heading: { base: { textStyle: tok('text.h1') } }, body: { base: { textStyle: tok('text.lead') } }, container: { base: { 'var:headingShare': 7 } } } }
         ),
         // 4. The three services, as the collection's own ruled index, each row going to its page.
         b.place(
@@ -124,54 +134,25 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             showReadMore: false,
             readMoreLabel: 'See what is included'
           },
-          { variant: { layout: 'text', opening: 'inset' } }
+          { variant: { layout: 'text', opening: 'split' } }
         ),
-        // 5. The process, on the muted ground (the page's one solid field is its call to action).
+        // 5. The process, each round shown by the work it makes.
         b.place(
-          'content.steps',
+          'content.steps-media',
           {
             eyebrow: 'How a project runs',
-            heading: 'Four stages, each ending in something you can hold.',
-            lead: 'You see the working at every stage, with the reasoning attached. Nothing is drawn until the thinking is agreed.',
+            heading: 'Four rounds, from argument to artwork',
+            lead: 'Nothing is drawn until the thinking is agreed.',
             steps: [
-              { icon: 'message-square', title: 'Listen', description: 'Interviews, a look at what exists and a day with your team. We write down what we heard and ask you to correct it.' },
-              { icon: 'target', title: 'Position', description: 'One page that says who you are for, what you offer and how you sound. It is agreed before a single mark is drawn.' },
-              { icon: 'pen-tool', title: 'Design', description: 'Marks, type, colour and a first set of applications, shown on real things: a door, a bag, a leaflet, a screen.' },
-              { icon: 'package', title: 'Hand over', description: 'Guidelines short enough to read, files organised for the person who inherits them, and a session to get your team using them.' }
+              { title: 'Listen', description: 'Interviews, a look at what exists and a day with your team. You get back what we heard, and correct it.', image: sampleImage('fs-orchard-detail') },
+              { title: 'Position', description: 'One page that says who you are for, what you offer and how you sound.', image: sampleImage('fs-orchard-cover') },
+              { title: 'Design', description: 'Marks, type and colour, drawn straight onto real things: a door, a bag, a leaflet, a screen.', image: sampleImage('fs-marrow-detail') },
+              { title: 'Hand over', description: 'Guidelines, files named for whoever inherits them, and a session to get your team using both.', image: sampleImage('fs-lowtide-detail') }
             ]
           },
-          { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION }
+          { variant: { tone: 'muted' } }
         ),
-        // 6. The working shown: what a finished identity contains (a demonstration of deliverables, with no claims).
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'What you receive',
-            heading: 'The working shown, not only the result.',
-            body: [
-              'You see sketches, colour chips and tracing-paper studies as the identity takes shape, with the reasoning written beside them. At the end you get the files and a short document. A finished identity usually holds these.'
-            ],
-            points: [
-              { text: 'A positioning page: who you are for, what you offer, how you sound' },
-              { text: 'A mark and a wordmark, with the rules for using them' },
-              { text: 'Type and colour, checked for print and for contrast on screen' },
-              { text: 'Applications drawn on real things: signs, packaging, print, screens' },
-              { text: 'Guidelines short enough to be read, and files named for whoever inherits them' }
-            ],
-            image: sampleImage('fs-process'),
-            actionLabel: '',
-            linkLabel: ''
-          },
-          { variant: { layout: 'media-end' }, overrides: { ...SECONDARY_HEAD, body: { base: { textStyle: tok('text.body') } } } }
-        ),
-        // 7. The two people.
-        b.place('team.grid', {
-          eyebrow: 'The studio',
-          heading: 'The two people you will work with',
-          lead: 'No account managers between you and the work. Maya and Tomas are in the first conversation and the last.',
-          people: people(false)
-        }, { overrides: SECONDARY_SECTION }),
-        // 8. The invitation: the page's one violet field.
+        // 6. The invitation: the page's one violet field.
         b.place('cta.banner', {
           eyebrow: 'Start a project',
           heading: 'Tell us what you are making and what is in the way.',
@@ -186,49 +167,55 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
       kitPage({ key: 'studio', title: 'Studio', route: '/studio/', description: 'The people, the principles and the way of working behind {siteName}.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Studio',
-          heading: 'A small studio that argues with the brief first.',
-          lead: 'We would rather spend a week on the right question than a month on the wrong answer. That is most of what we do differently.'
+          heading: 'We argue with the brief first.',
+          lead: 'A week on the right question beats a month on the wrong answer. Maya and Tomas will have both conversations with you.',
+          image: sampleImage('fs-process')
+        }, { variant: { tone: 'brand' } }),
+        b.place('team.grid', {
+          eyebrow: 'The people',
+          heading: 'One asks. One draws.',
+          lead: 'Tomas writes the positioning; Maya draws what it describes. Both are in every project, from the first conversation to the files you hand to a printer.',
+          people: people(true)
         }),
         b.place(
           'content.media',
           {
-            eyebrow: 'Who we are',
-            heading: 'Two people, one desk, no hand-offs.',
+            eyebrow: 'What you receive',
+            heading: 'What leaves the studio with you',
             body: [
-              '{siteName} is a brand strategy and identity studio of two. Tomas asks the questions and writes the positioning; Maya draws what the answers describe. Between them they take a project from the first conversation to the files you hand to a printer.',
-              'We keep the studio small on purpose. The people in the first meeting are the people making the work, and nothing you tell us is passed through anyone else.'
+              'A finished identity is a working kit, and this is what is usually in it.'
             ],
-            points: [{ text: 'The same two people from first call to final files' }, { text: 'Sketches and options shown at every stage, with the reasoning' }, { text: 'Files organised for whoever inherits them' }],
-            image: sampleImage('ar-desk'),
+            points: [
+              { text: 'A positioning page: who you are for, what you offer, how you sound' },
+              { text: 'A mark and a wordmark, with the rules for using them' },
+              { text: 'Type and colour, checked for print and for contrast on screen' },
+              { text: 'Applications drawn on real things: signs, packaging, print, screens' },
+              { text: 'Guidelines short enough to be read, and files named for whoever inherits them' }
+            ],
+            image: sampleImage('fs-marrow-detail'),
             actionLabel: '',
             linkLabel: ''
           },
-          { variant: { layout: 'default' } }
+          { variant: { layout: 'default', tone: 'inverse' }, overrides: { ...SECONDARY_HEAD, body: { base: { textStyle: tok('text.body') } } } }
         ),
         b.place(
           'features.grid',
           {
             eyebrow: 'How we work',
-            heading: 'Four things we hold to.',
+            heading: 'House rules',
             lead: '',
             items: [
-              { icon: 'message-square', title: 'Say it plainly', description: 'If a positioning line needs explaining, it is not finished. We write for the people you are trying to reach, not for a panel of judges.' },
+              { icon: 'message-square', title: 'Say it out loud', description: 'If a positioning line needs explaining, it is not finished. We write for the people you are trying to reach, not for a panel of judges.' },
               { icon: 'target', title: 'Use less', description: 'One typeface doing the work of three, one colour that means something, a mark that survives the photocopier.' },
               { icon: 'package', title: 'Design for the second person', description: 'Whoever inherits your files in three years should not need us to use them. The guidelines are written for them.' },
               { icon: 'eye', title: 'Show the working', description: 'You see sketches and options at every stage, with the reasoning attached, so each decision is yours and none is a surprise.' }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { layout: 'stair' } }
         ),
-        b.place('team.grid', {
-          eyebrow: 'The people',
-          heading: 'Maya and Tomas.',
-          lead: 'Both are in every project. If you send a brief, one of them reads it.',
-          people: people(true)
-        }),
         b.place('cta.banner', {
           eyebrow: 'Start a project',
-          heading: 'Have something that needs saying clearly?',
+          heading: 'Bring us the sentence you keep rewriting.',
           lead: 'Send us a short brief. If we are not the right studio, we will say so and suggest who might be.',
           primaryLabel: 'Start a project',
           primaryLink: pageLink('start'),
@@ -239,17 +226,13 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
 
       // Not in the menus: the header's action and the footer's contact list lead here.
       kitPage({ key: 'start', title: 'Start a project', route: '/start/', description: 'Send {siteName} a short brief: who you are, what you need and roughly when.', inMenu: false }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Start a project',
-          heading: 'Tell us what you are making.',
-          lead: 'A page is plenty. Say who you are, what you need and when you would like it done.'
-        }),
         b.place(
           'contact.form',
           {
-            eyebrow: 'The brief',
-            heading: 'Your brief',
-            lead: 'Only your name, an email address and the brief itself are needed. The rest helps us reply with something useful.',
+            eyebrow: '',
+            heading: 'Bring us the problem, not the logo.',
+            headingLevel: 'h1',
+            lead: 'Your name, an address to reply to and the problem in your own words. Everything else is optional.',
             fields: [
               { label: 'Your name', name: 'name', type: 'text', required: true },
               { label: 'Email', name: 'email', type: 'email', required: true, hint: 'This is where we reply.' },
@@ -280,11 +263,11 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
                 ]
               },
               {
-                label: 'Budget range (optional)',
+                label: 'Budget range',
                 name: 'budget',
                 type: 'select',
                 required: false,
-                hint: 'In your own currency. Leave it blank if you would rather talk first.',
+                hint: 'Blank is fine.',
                 options: [
                   { id: 'budget-1', label: 'Under 10,000', value: 'Under 10,000' },
                   { id: 'budget-2', label: '10,000 to 25,000', value: '10,000 to 25,000' },
@@ -298,20 +281,22 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             endpoint: '',
             accessKey: '',
             formName: 'brief',
-            directHeading: 'Rather write directly?',
+            directHeading: 'Stuck on the brief? Answer these three',
             details: [
-              { label: 'Email', value: 'hello@example.com', link: EMAIL },
-              { label: 'What happens next', value: 'Questions about the brief, or a suggested first call', link: NO_LINK }
+              { label: '', value: 'What do people get wrong about you?', link: NO_LINK },
+              { label: '', value: 'What should they say instead?', link: NO_LINK },
+              { label: '', value: 'What forces the date?', link: NO_LINK },
+              { label: 'Or write directly', value: 'hello@example.com', link: EMAIL }
             ],
             actionNote: 'Maya or Tomas reads every brief and replies within three working days.',
             submitLabel: 'Send the brief',
             successMessage: 'Thank you. Your brief has reached us. Maya or Tomas will read it and reply within three working days, either with questions or with a suggested first call.',
             errorMessage: 'We could not confirm that your brief arrived. Try again in a moment, or email it to us.'
           },
-          {}
+          { variant: { layout: 'marks' } }
         ),
         b.place('faq.list', {
-          eyebrow: 'Before you send it',
+          eyebrow: '',
           heading: 'Questions we are usually asked.',
           lead: '',
           items: [
@@ -349,8 +334,8 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             clientLabel: { type: 'string', label: 'Client', default: '', description: 'The client, or a demonstration label for a fictional one.' },
             sector: { type: 'string', label: 'Sector', default: '' },
             year: { type: 'string', label: 'Year', default: '' },
-            brief: { type: 'string', label: 'The brief', default: '', multiline: true, description: 'What was asked, in a sentence or two. It opens the case study.' },
-            approach: { type: 'string', label: 'Approach', default: '', multiline: true, description: 'What was decided and why, in a short paragraph.' },
+            brief: { type: 'string', label: 'The brief', default: '', multiline: true, description: 'What was asked, in a sentence or two. It opens the text.' },
+            approach: { type: 'string', label: 'Approach', default: '', multiline: true, description: 'The idea, in a sentence. It stands under the name, beside the mark.' },
             outcome: {
               type: 'string',
               label: 'Outcome (optional)',
@@ -358,7 +343,9 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               multiline: true,
               description: 'What the work came to, in your own words. Leave it empty and the section is left out. Add only what you can stand behind.'
             },
-            detail: { type: 'image', label: 'Detail picture', default: { assetId: null, alt: '' }, description: 'A second picture of the work in use, shown wide after the approach.' },
+            mark: { type: 'image', label: 'The mark (optional)', default: { assetId: null, alt: '' }, description: 'The mark alone on the client’s own colour, as a square. It opens the case study at three sizes.' },
+            made: { type: 'image', label: 'The mark on its surface (optional)', default: { assetId: null, alt: '' }, description: 'The mark printed, painted or cut on the thing it was made for, as a square. It takes the place of the largest of the three.' },
+            detail: { type: 'image', label: 'Detail picture', default: { assetId: null, alt: '' }, description: 'A second picture of the work in use, shown across the page under the mark.' },
             detailCaption: { type: 'string', label: 'Detail caption', default: '' },
             process: { type: 'image', label: 'Process picture (optional)', default: { assetId: null, alt: '' }, description: 'Sketches, studies or working shown beside the finished piece.' },
             processCaption: { type: 'string', label: 'Process caption', default: '' },
@@ -386,21 +373,16 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               clientLabel: 'Kettle & Fold, a bakery (demonstration client)',
               sector: 'Food and drink',
               year: '2026',
-              brief: 'A neighbourhood bakery with a loyal queue and a sign nobody could read from across the street. It wanted something as warm as the bread smelled, and something a baker could use on a Sunday without calling us.',
-              approach: 'We took the fold of the paper bag as the mark: one geometric shape that can be stamped, printed or cut from card. The palette of oat, rye and burnt crust came from the ovens, not from a mood board.',
-              outcome: 'One shape, stamped by hand or printed on a box. The shop’s bags, cards and boxes now come from one short set of files.',
-              detail: sampleImage('fs-kettle-detail'),
-              detailCaption: 'Before the work: the croissant stamp and brush-marked price card the shop had been making do with.'
+              brief: 'It had good bread, a queue out of the door on Saturdays and a sign nobody could read from across the street.',
+              approach: 'The bakers gave us the shape when they closed the bag.',
+              mark: sampleImage('fs-kettle-mark'),
+              made: sampleImage('fs-kettle-made'),
+              detail: sampleImage('fs-kettle-detail')
             },
             body: [
-              '## What the shop had',
-              'Kettle & Fold had good bread, a queue out of the door on Saturdays and a hand-painted sign that had faded to the colour of the brick behind it. Its packaging was whatever the supplier had in stock, with a croissant stamp on top.',
-              'Tomas spent a morning behind the counter before we wrote anything down. The staff already described the place in three words, warm, quick and a bit messy, and none of the three was visible from the pavement.',
-              '## What we drew',
-              'The bakers fold every bag the same way, a quick double crease that closes the top. That fold became the mark: an upright and two folded leaves, the shop’s initial, drawn to be read at the size of a thumbnail and cut from a single piece of card. It works as a stamp, a sticker, a sign and a die for the box.',
-              'The type is one sturdy grotesque in two weights. The colour comes from the things on the shelves: oat for paper, rye for ink, and a burnt-crust brown kept for the stamp so it always feels hand-applied.',
-              '## What we handed over',
-              'The shop got the mark in every format a printer or a stamp-maker asks for, a one-page guide to the palette and the type, and a set of price cards and bag templates the staff can print themselves. The guide is short enough to pin up next to the till.'
+              '## A fold anyone can make',
+              'The bakers close every bag with the same quick double crease. Folded once more, that crease is the mark: an upright and two leaves, the shop’s initial, cut from a single piece of card.',
+              'It works as a stamp, so a new bag needs no printer. One quarter circle of violet or lime goes in a bottom corner, and nothing else is allowed on the paper.'
             ].join('\n\n')
           },
           {
@@ -416,21 +398,16 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               clientLabel: 'Marrow Health Co-op, a community health co-operative (demonstration client)',
               sector: 'Community health',
               year: '2026',
-              brief: 'A new health co-operative, owned by its members, opening in a converted shop. It needed a look that did not feel like a clinic, and signs that work for people reading in a second language or in a hurry.',
-              approach: 'Three short sessions with staff and members came before any drawing, and every one ended in the same answer: be plain. A clear name on the door, a few pictograms drawn to be understood in half a second, one calm colour.',
-              process: sampleImage('fs-process'),
-              processCaption: 'Sketches, colour chips and tracing paper from the pictogram stage.',
-              detail: sampleImage('fs-marrow-detail'),
-              detailCaption: 'Pictogram wayfinding signs along a corridor wall.'
+              brief: 'A health co-operative was opening in a converted shop, for people who read in a hurry or in a second language.',
+              approach: 'Three circles, for a place its members own together.',
+              mark: sampleImage('fs-marrow-mark'),
+              made: sampleImage('fs-marrow-made'),
+              detail: sampleImage('fs-marrow-detail')
             },
             body: [
-              '## Starting with the people who would use it',
-              'Marrow is run by its members, so the first job was to ask them. Tomas held three short sessions, two with staff and one with members, in the empty shop before the fit-out began. We asked what they were nervous about when they walked into a health building. The same things came up each time: not knowing where to go, not understanding the form, and feeling like a number.',
-              '## Plain, then warm',
-              'That list became the brief. The identity is built from one rounded wordmark and one soft green that appears on signs, cards and the door. Nothing is clinical white and nothing is cartoon. The leaflet, appointment card and entrance sign all use the same grid, so a person who has seen one can read the others.',
-              'The wayfinding is a set of pictograms drawn on a heavy outline, each tested with members in the corridor itself. If someone had to stop and ask what a sign meant, we redrew it.',
-              '## What we handed over',
-              'The co-op received the identity, a pictogram set with the rules for adding new ones, and templates for leaflets and appointment cards that the front desk can edit and print. The rules for adding pictograms are one page, so the set can grow without us.'
+              '## Tested in the corridor',
+              'Staff and members told us what made them nervous in a health building: not knowing where to go, and feeling like a number. So the first things drawn were the signs.',
+              'Every pictogram went up in the corridor on paper. If someone had to ask what it meant, it was redrawn. The rules for adding one fit on a page, so the set can grow without us.'
             ].join('\n\n')
           },
           {
@@ -446,22 +423,16 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               clientLabel: 'Lowtide Cycles, a repair collective (demonstration client)',
               sector: 'Retail and repair',
               year: '2025',
-              brief: 'A bicycle repair collective working out of a lock-up near the water, with more regulars than shelf space. It needed a mark that could go on a shutter, an apron and a repair tag, and survive all three.',
-              approach: 'Everything at Lowtide is cut, stencilled or stamped, so the identity is too. The mark is built from three stencil cuts and one orange that can be bought as spray paint. The stickers are the cheap part and the way word gets round.',
-              outcome: 'One stencil, cut once, paints the shutter and prints the tags. The collective can make new stickers and aprons itself without calling a designer.',
-              process: sampleImage('fs-wall'),
-              processCaption: 'Stencil and mark studies pinned up in the studio.',
-              detail: sampleImage('fs-lowtide-detail'),
-              detailCaption: 'The orange stencil mark on the workshop shutter.'
+              brief: 'A repair collective in a lock-up by the water needed one mark for a shutter, an apron and a repair tag.',
+              approach: 'Half a wheel above the water, to be read from across the road.',
+              mark: sampleImage('fs-lowtide-mark'),
+              made: sampleImage('fs-lowtide-made'),
+              detail: sampleImage('fs-lowtide-detail')
             },
             body: [
-              '## A shutter first',
-              'The most important surface at Lowtide is the shutter. It is the shop front when the lock-up is closed, and when it is open it frames the workshop. We started there, with a ladder and a roll of lining paper, working out how big the mark had to be to be read from the far side of the road.',
-              '## Cut, not drawn',
-              'The answer was a mark built from three stencil cuts, a wheel, a spanner head and a gap that does the work of a spoke. Because it is a stencil it has bridges, the little connecting strips, and we kept them. They are what make it look made rather than designed, and they mean the same file can be cut in vinyl, card or plywood.',
-              'Orange is the only colour. It is a standard spray-paint orange, so repainting the shutter every other winter is an afternoon, not a brief.',
-              '## Things people take home',
-              'Repair tags, apron badges and stickers came next. The tags are a simple two-column form so a mechanic can fill one in with a pen in thirty seconds, and the stickers are three sizes of the same stencil. We left the collective the stencil files, the colour reference and a one-page guide to adding new products.'
+              '## Orange by the can',
+              'The shutter came first, with a ladder and a roll of lining paper. The mark is cut as one stencil, and the bridges that hold it together stay in the drawing.',
+              'Orange is the only colour, and it is a standard spray paint, so repainting the shutter every other winter is an afternoon’s work. The same stencil prints the tags.'
             ].join('\n\n')
           },
           {
@@ -477,19 +448,16 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               clientLabel: 'Orchard Row, a housing association (demonstration client)',
               sector: 'Housing',
               year: '2025',
-              brief: 'A housing association with a good local reputation and an annual report nobody finished reading. It wanted its letters, door plates and newsletter to feel as though they came from one organisation.',
-              approach: 'We began with the thing every resident touches: the door number. A calm green, an embossed numeral and a plain way of explaining things then carried through to the letters, the newsletter and the annual report.',
-              detail: sampleImage('fs-orchard-detail'),
-              detailCaption: 'Embossed door-number plates on a painted green door.'
+              brief: 'A housing association sent letters from four templates and bought door plates from three suppliers.',
+              approach: 'The houses on the door belong on the post that comes through it.',
+              mark: sampleImage('fs-orchard-mark'),
+              made: sampleImage('fs-orchard-made'),
+              detail: sampleImage('fs-orchard-detail')
             },
             body: [
-              '## Starting at the door',
-              'Residents of Orchard Row meet the association in two places: the door of their home and the letters that arrive through it. Both had grown by accident. The door plates came from three different suppliers, and the letters from at least four different templates, each with its own idea of what a heading was.',
-              '## One voice',
-              'Tomas rewrote a sample of letters with the housing officers who sent them. The rule was simple: say what is happening, say what happens next, say who to call. Maya drew the typography around that rule, so the structure of a letter is the same whether it is about a repair or a rent review.',
-              'The door plate came last and set everything else. An embossed numeral on a green plate, in the same grotesque as the letters, so the home and the post it receives clearly belong together.',
-              '## What we handed over',
-              'The association has a short guidelines booklet, letter and newsletter templates its own team can edit, and a specification for the plates that any supplier can quote against. The annual report is laid out on the same grid, in the same two colours, and is considerably shorter than the one before.'
+              '## From the door to the desk',
+              'The door plate came first and set everything else: three houses in a row, one plain numeral, two colours.',
+              'Then the letters. With the housing officers who send them, each notice was rewritten around what happens, when, and who to call. The team edits the templates itself, and any supplier can quote for the plates.'
             ].join('\n\n')
           }
         ]
@@ -506,7 +474,11 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             scope: { type: 'string', label: 'Scope', default: '', multiline: true, description: 'What the service covers, in a sentence or two.' },
             deliverables: { type: 'richtext', label: 'What you receive', default: [], description: 'A short list of what the client receives at the end.' },
             bestFor: { type: 'string', label: 'Best for', default: '', multiline: true },
-            timescale: { type: 'string', label: 'Timescale', default: '' }
+            timescale: { type: 'string', label: 'Timescale', default: '' },
+            sampleHeading: { type: 'string', label: 'Example: its headline', default: '', description: 'A line from something this service made, set large on a sheet.' },
+            sampleText: { type: 'richtext', label: 'Example: its text', default: [] },
+            sampleImage: { type: 'image', label: 'Example: its picture', default: { assetId: null, alt: '' } },
+            sampleCredit: { type: 'string', label: 'Example: whose it is', default: '', description: 'Shown under the example. With none, the page shows the service’s picture instead.' }
           },
           authorArchives: false,
           rss: false,
@@ -524,6 +496,9 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             excerpt: 'Who you are for, what you offer and how you sound, on one page you can agree before anything is drawn.',
             featuredImage: sampleRef('fs-process'),
             values: {
+              sampleHeading: 'Bread for the neighbourhood.',
+              sampleText: ['For people who buy their bread on the way home.', 'We sound warm, quick and a little messy. We say what came out of the oven this morning. We never say “artisan”.'].join('\n\n'),
+              sampleCredit: 'Made for Kettle & Fold, a fictional bakery. It is the example on all three services.',
               scope: 'Interviews with your team and, where you can arrange it, your customers; a review of what exists; a positioning workshop; and one written page of positioning and voice.',
               deliverables: [
                 '- A one-page positioning: audience, offer and difference',
@@ -549,6 +524,8 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             excerpt: 'A mark, type, colour and a first set of applications, drawn together and tested on real things.',
             featuredImage: sampleRef('fs-wall'),
             values: {
+              sampleImage: sampleImage('fs-kettle-cover'),
+              sampleCredit: 'Made for Kettle & Fold, a fictional bakery. It is the example on all three services.',
               scope: 'Marks and wordmarks, typefaces, colour, layout rules and a first set of applications on the things you will use most: signs, packaging, print or screens.',
               deliverables: [
                 '- A mark and wordmark in every format you need',
@@ -575,6 +552,10 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             excerpt: 'Rules short enough to be read, files organised for whoever inherits them, and a session to get your team using them.',
             featuredImage: sampleRef('fs-orchard-cover'),
             values: {
+              sampleHeading: 'One quarter circle on each bag.',
+              sampleText: ['Violet on paper bags, lime on boxes. Always in a bottom corner.', 'Print the mark in brown, and keep it clear of the fold.'].join('\n\n'),
+              sampleImage: sampleImage('fs-kettle-detail'),
+              sampleCredit: 'Made for Kettle & Fold, a fictional bakery. It is the example on all three services.',
               scope: 'A guidelines document sized to your organisation, templates for the things you make every week, and a working session with the people who will use them.',
               deliverables: [
                 '- Guidelines in a form your team will open, not a hundred-page PDF',

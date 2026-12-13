@@ -6,7 +6,7 @@
 	 * named by the caption when there is one. Compact tightens the cells for a narrow column or a long list.
 	 *
 	 * The table, its column headings, its row headings and its other cells are parts of their own: their classes go to
-	 * the runtime Table, which gives each to its elements. Rondo sets the column headings in the marker face over the
+	 * the runtime Table, which gives each to its elements. Rondo sets the column headings in the label face over the
 	 * runtime's heavy ink rule, and the first column's row headings in display type, with hairlines between rows.
 	 */
 	import SoTable from '../runtime/Table.svelte';

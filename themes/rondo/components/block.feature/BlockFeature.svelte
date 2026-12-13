@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Feature: a heavy ink rule over an icon on a square lime tile (or a square-cornered picture), a display-type title
-	 * with an optional mono badge, a short description, and a link pinned to the foot so the links in a row line up. No
+	 * with an optional badge, a short description, and a link pinned to the foot so the links in a row line up. No
 	 * card on paper; the muted and dark tones are solid fields.
 	 */
 	import { has } from '../runtime/util.js';
@@ -70,7 +70,7 @@
 		gap: var(--so-space-sm);
 		width: 100%;
 		padding-block: var(--so-space-md) var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
 		background: none;
 		color: var(--so-color-text);

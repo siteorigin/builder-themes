@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Compact audio: one recording in the browser's own player, sized to its column, with its display-type title, an artist
-	 * or subtitle in the marker face, an optional transcript to open (a mono plus) and an optional download link. Plain
+	 * or subtitle in the label face, an optional transcript to open (a plus) and an optional download link. Plain
 	 * on paper, a strong-edged square box as Card, a solid ink field as Dark. Rondo theme code component (a block).
 	 *
 	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"), and its keyboard

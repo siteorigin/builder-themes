@@ -356,6 +356,14 @@
 				"maxWidth"
 			]
 		},
+		"point": {
+			"nodeId": "point",
+			"label": "Point",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "points"
+		},
 		"mark": {
 			"nodeId": "mark",
 			"label": "Check mark",

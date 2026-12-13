@@ -3,7 +3,7 @@
 	 * Compact signup form (a block) that sends messages to an external form service: an HTTPS form endpoint (Formspree, Basin,
 	 * Getform and similar), Web3Forms or Netlify Forms. Rondo theme code component.
 	 *
-	 * Look: a heavy ink rule over a display-type heading and a one-column form of square, ink-edged fields with mono labels
+	 * Look: a heavy ink rule over a display-type heading and a one-column form of square, ink-edged fields with labels
 	 * above them, on paper; the muted and dark tones are solid fields.
 	 *
 	 * Without JavaScript it is an ordinary form post, checked by the browser. With JavaScript it checks the fields
@@ -486,7 +486,7 @@
 		{/if}
 		<div class="so-form__body">
 			<form
-				class="so-form__form"
+				class={['so-form__form', so_o?.form]}
 				method="POST"
 				action={nativeAction}
 				enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -620,7 +620,7 @@
 		--so-form-edge: var(--so-color-text);
 		--so-form-edge-hover: var(--so-color-text);
 		/* One step raised: a field that is read-only while its message sends. */
-		--so-form-raised: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface));
+		--so-form-raised: color-mix(in srgb, var(--so-color-surface) 55%, var(--so-color-background));
 		--so-form-tick: var(--so-color-brand);
 		--so-form-on-tick: var(--so-color-on-brand);
 		/* What is wrong: the words, their mark and the edges of what to put right. */
@@ -630,7 +630,7 @@
 		width: 100%;
 		min-width: 0;
 		border: 0;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
 		background: none;
 		color: var(--so-form-ink);
@@ -639,9 +639,8 @@
 		border-block-start: 0;
 		background: var(--so-color-surface-alt);
 	}
-	/* A dark card: the fields are a step above the ground rather than white holes in it, the browser draws its own
-	   parts of them (the caret, autofill) for a dark page, and a lit top edge stands in for a shadow, which would
-	   vanish on the dark ground. */
+	/* A dark card: the fields are a step above the ground rather than white holes in it. The browser is never
+	   told the page is dark: in a look whose inverse is light, its own parts would come out white on white. */
 	.so-form:where(.so-form--tone-inverse) {
 		--so-form-ink: var(--so-color-on-inverse);
 		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
@@ -654,7 +653,6 @@
 		--so-form-error: var(--so-color-error-on-inverse);
 		border-block-start: 0;
 		background: var(--so-color-inverse);
-		color-scheme: dark;
 	}
 
 	/* One column; wide, as in a full-width row of a page, the offer at the start and the form beside it. */
@@ -684,17 +682,6 @@
 		display: inline-flex;
 		align-items: start;
 		gap: 0.75em;
-	}
-	.so-form__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where([class*='--tone-inverse'], [class*='--tone-brand']) .so-form__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow {
 		color: var(--so-color-accent);
@@ -764,6 +751,8 @@
 
 	.so-form__control {
 		display: block;
+		/* Jumped to when it is wrong, the field stops far enough below a sticky header to keep its label in view. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		width: 100%;
 		min-width: 0;
 		min-height: 46px;
@@ -858,6 +847,17 @@
 	.so-form__control:where(:autofill) {
 		-webkit-text-fill-color: var(--so-form-ink);
 		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-field));
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink, so they read on any ground: the browser's
+	   follow the page's colour scheme, not the field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	/* Email addresses and phone numbers are typed left to right, whichever way the page runs, and start at the side
 	   the page's text does. */
@@ -966,6 +966,7 @@
 		cursor: default;
 	}
 	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		position: absolute;
 		inset: 0;
 		width: 100%;

@@ -398,8 +398,39 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns"
-			]
+				"gridAutoColumns",
+				"rowGap"
+			],
+			"variables": {
+				"stairDrop": {
+					"css": "--features-stair",
+					"kind": "number",
+					"label": "Step height",
+					"description": "How far each card drops below the one before it in the Stair layout, in hundredths of the stair’s own drop, from tablet up.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flat"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 150,
+							"label": "Deep"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -416,7 +447,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -435,6 +467,16 @@
 			"styleControls": [
 				"color",
 				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardAction": {
+			"nodeId": "cardAction",
+			"label": "Card link",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -505,6 +547,12 @@
 				"sticky-split": {
 					"label": "Heading pinned beside cards",
 					"fullListingOnly": true
+				},
+				"stair": {
+					"label": "Stepped color blocks"
+				},
+				"large": {
+					"label": "Large titles, no icons or pictures"
 				}
 			}
 		},

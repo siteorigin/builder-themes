@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Page list: ruled index rows linking to pages of this site, in the order the author chose. A heavy rule opens the list; each row
-	 * is its mono count, its title in display type, its description, a small picture from tablet up and an arrow, and the whole row
+	 * is its count, its title in display type, its description, a small picture from tablet up and an arrow, and the whole row
 	 * follows the title's link. The Builder fills each row's title, description and picture from its page unless the row has its own.
 	 * Rows that name a category get a row of pills above them that shows one category at a time. A list with no rows leaves
 	 * the published page (its heading would introduce nothing) and stays in the editor's Edit view to be filled.
@@ -134,7 +134,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The marker: a square in the brand colour and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.page-list__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -146,17 +146,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.page-list__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.page-list--tone-inverse) .page-list__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.page-list__heading {
 		max-width: 16em;
@@ -219,7 +208,7 @@
 		display: flex;
 		flex-direction: column;
 		counter-reset: page-list;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.page-list__item {
 		counter-increment: page-list;
@@ -285,6 +274,7 @@
 	/* A picture is a small plate at the row's end from tablet up; a phone keeps the row to its words. */
 	:where(.page-list__card) :global(.page-list__image) {
 		display: none;
+		max-width: 100%;
 		grid-area: img;
 		width: 8rem;
 		aspect-ratio: 4 / 3;

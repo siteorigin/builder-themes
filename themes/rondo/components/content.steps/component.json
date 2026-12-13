@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "\"How it works\" steps in order, each with an icon, a title and a short description, in a row joined by a hairline from desktop and a column on phones, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "\"How it works\" steps drawn as a stair: one line along each step that drops to the next, each with an icon or a picture, a title and a short description, and an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -79,6 +79,12 @@
 					"type": "icon",
 					"label": "Icon",
 					"default": "circle-check"
+				},
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": null,
+					"description": "Shown on the step in place of its icon. Heading beside numbered steps shows neither."
 				},
 				"title": {
 					"type": "string",
@@ -268,7 +274,33 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the steps in the Split layout, from desktop up; the steps take the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide steps"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -277,6 +309,11 @@
 				"maxWidth",
 				"rowGap"
 			]
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Heading column",
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -296,6 +333,50 @@
 				"maxWidth"
 			]
 		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [],
+			"variables": {
+				"stepRise": {
+					"css": "--steps-rise-scale",
+					"kind": "number",
+					"label": "Step height",
+					"description": "How far each step drops below the one before it, in hundredths of the stair’s own drop, in the stair layout from tablet up.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flat"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 150,
+							"label": "Deep"
+						}
+					]
+				}
+			}
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "steps"
+		},
 		"marker": {
 			"nodeId": "marker",
 			"label": "Marker",
@@ -303,6 +384,16 @@
 				"color",
 				"background",
 				"border"
+			],
+			"list": "steps"
+		},
+		"stepImage": {
+			"nodeId": "stepImage",
+			"label": "Step image",
+			"styleControls": [
+				"aspectRatio",
+				"objectFit",
+				"objectPosition"
 			],
 			"list": "steps"
 		},
@@ -320,7 +411,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -344,6 +436,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"rail",
+				"list"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -370,7 +476,7 @@
 					"label": "Steps in a row"
 				},
 				"split": {
-					"label": "Heading beside steps"
+					"label": "Heading beside numbered steps"
 				}
 			}
 		},

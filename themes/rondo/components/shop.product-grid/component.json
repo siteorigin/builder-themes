@@ -247,6 +247,46 @@
 				"maxWidth"
 			]
 		},
+		"body": {
+			"nodeId": "body",
+			"label": "Filters and products",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"filterWidth": {
+					"css": "--product-grid-filters",
+					"kind": "number",
+					"label": "Filters width",
+					"description": "How wide the filters are beside the products, in rem, from desktop up.",
+					"min": 12,
+					"max": 20,
+					"step": 1,
+					"default": 15,
+					"presets": [
+						{
+							"value": 12,
+							"label": "Narrow"
+						},
+						{
+							"value": 15,
+							"label": "Original"
+						},
+						{
+							"value": 18,
+							"label": "Wide"
+						}
+					]
+				}
+			}
+		},
+		"main": {
+			"nodeId": "main",
+			"label": "Products and button",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"grid": {
 			"nodeId": "grid",
 			"label": "Product grid",

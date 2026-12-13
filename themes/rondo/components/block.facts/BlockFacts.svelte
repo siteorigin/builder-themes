@@ -1,8 +1,9 @@
 <script>
 	/**
 	 * Key facts: label and value pairs (hours, fees, what to bring) as a description list under a heavy ink rule, with
-	 * no card on paper. Each pair is a hairline row with a mono label, beside its value once the block is wide enough;
-	 * stacked puts every label above its value, and grid sets the pairs out in columns. A value can link somewhere,
+	 * no card on paper. Each pair is a hairline row with a label, beside its value once the block is wide enough;
+	 * stacked puts every label above its value, grid sets the pairs out in columns, and credits sets them as a film's
+	 * closing roll, the labels and the larger values meeting on a centre line. A value can link somewhere,
 	 * such as an email or a map. The muted and dark tones are solid fields.
 	 */
 	import { has } from '../runtime/util.js';
@@ -29,7 +30,7 @@
 		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(items)}
-		<dl class="facts__list">
+		<dl class={['facts__list', variant_layout === 'grid' && so_o?.list]}>
 			{#each items as item (item.id)}
 				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
@@ -50,6 +51,7 @@
 
 <style>
 	.facts {
+		--facts-label-split: 6;
 		display: flex;
 		flex-direction: column;
 		flex-grow: 1;
@@ -57,7 +59,7 @@
 		container-type: inline-size;
 		width: 100%;
 		padding-block: var(--so-space-md) var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
 		background: none;
 		color: var(--so-color-text);
@@ -110,7 +112,7 @@
 	@container (min-width: 480px) {
 		:where(.facts--layout-default) .facts__row {
 			display: grid;
-			grid-template-columns: 10rem minmax(0, 1fr);
+			grid-template-columns: calc(10rem * var(--facts-label-split) / 6) minmax(0, 1fr);
 			align-items: baseline;
 			gap: 0 var(--so-space-lg);
 		}
@@ -128,6 +130,38 @@
 	@container (min-width: 720px) {
 		:where(.facts--layout-grid) .facts__list {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	/* Credits: no rules; each role runs up to the centre line and its name away from it. */
+	.facts:where(.facts--layout-credits) {
+		gap: var(--so-space-md);
+		border-block-start: 0;
+	}
+	/* The heading stands over the names, on their line. */
+	.facts__heading:where(.facts--layout-credits *) {
+		margin-inline-start: calc((100% - var(--so-space-lg)) * var(--facts-label-split) / 15 + var(--so-space-lg));
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+	}
+	:where(.facts--layout-credits) .facts__list {
+		gap: var(--so-space-md);
+		border-block-end: 0;
+	}
+	:where(.facts--layout-credits) .facts__row {
+		display: grid;
+		grid-template-columns: calc((100% - var(--so-space-lg)) * var(--facts-label-split) / 15) minmax(0, 1fr);
+		align-items: baseline;
+		gap: 0 var(--so-space-lg);
+		padding-block: 0;
+		border-block-start: 0;
+	}
+	@container (min-width: 720px) {
+		:where(.facts--layout-credits) .facts__row {
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--facts-label-split) / 12) minmax(0, 1fr);
+		}
+		.facts__heading:where(.facts--layout-credits *) {
+			margin-inline-start: calc((100% - var(--so-space-lg)) * var(--facts-label-split) / 12 + var(--so-space-lg));
 		}
 	}
 
@@ -174,6 +208,16 @@
 		font-variant-numeric: tabular-nums;
 		white-space: pre-line;
 		unicode-bidi: plaintext;
+	}
+	.facts__label:where(.facts--layout-credits *) {
+		text-align: end;
+	}
+	.facts__value:where(.facts--layout-credits *) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.facts__empty {
 		color: var(--so-color-muted);

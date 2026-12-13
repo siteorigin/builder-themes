@@ -91,7 +91,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	/* The marker: a square and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.embed-section__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -103,17 +103,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.embed-section__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.embed-section--tone-inverse) .embed-section__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.embed-section__heading {
 		font-family: var(--so-text-h1-family);
@@ -157,7 +146,7 @@
 		}
 	}
 
-	/* The runtime's frame, drawn square with a heavy edge, its show control set at the foot in the marker face with a
+	/* The runtime's frame, drawn square with a heavy edge, its show control set at the foot in the label face with a
 	   square mark. These rules outweigh the runtime's own scoped ones. */
 	/* design-lint-allow selector-weight: the runtime frame styles itself with a scoped class; Rondo draws it over them */
 	.embed-section__inner :global(.so-embed__frame) {

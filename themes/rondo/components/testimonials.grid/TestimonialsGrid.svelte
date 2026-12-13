@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Testimonials: quotes set in display-size type under a heavy rule, each signed in the marker face with a name, a
+	 * Testimonials: quotes set in display-size type under a heavy rule, each signed in the label face with a name, a
 	 * role, where it was given and an optional square portrait. One quote can be set very large across the whole width;
 	 * from tablet up the rest sit two across with the second column stepped down. Never stars or scores.
 	 */
@@ -12,7 +12,7 @@
 		eyebrow = 'Client notes',
 		heading = 'What clients say once the work is done',
 		headingLevel = 'h2',
-		lead = 'Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.',
+		lead = 'Illustrative quotes for a sample studio. Each one says where it came from.',
 		items = [],
 		variant_tone = 'muted',
 		so_text,
@@ -112,17 +112,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.testimonials__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.testimonials--tone-inverse) .testimonials__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.testimonials__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -164,7 +153,7 @@
 		gap: var(--so-space-md);
 		min-width: 0;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.testimonials__quote-block {
 		display: flex;

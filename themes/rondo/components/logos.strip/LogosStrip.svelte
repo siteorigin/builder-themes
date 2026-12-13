@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Logo strip: client, partner or stockist names as a ruled index under a short mono label, each in the marker face
+	 * Logo strip: client, partner or stockist names as a ruled index under a short label, each in the label face
 	 * (or its logo in one grey at one optical size) under a heavy rule, numbered, so no single brand shouts. A logo
 	 * without an image shows its name as a wordmark. The label stands in a start rail beside the index from desktop up.
 	 *
@@ -17,7 +17,7 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		heading = 'Sample names: replace with your clients',
+		heading = 'Sample client names',
 		logos = [],
 		speed = 'standard',
 		direction = 'start',
@@ -200,7 +200,7 @@
 		margin-inline: auto;
 	}
 
-	/* The label: a mono line with the theme's marker square, at the start. */
+	/* The label: a small line at the start. */
 	.logos__heading {
 		display: flex;
 		align-items: start;
@@ -214,19 +214,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-muted);
 	}
-	.logos__heading::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: 0.25em;
-		background: var(--so-color-brand);
-	}
 	:where(.logos--tone-inverse) .logos__heading {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
-	}
-	:where(.logos--tone-inverse) .logos__heading::before {
-		background: var(--so-color-accent);
 	}
 
 	/* The ruled index: a heavy rule opens it and each name sits over a hairline, in as many columns as fit. */
@@ -235,7 +224,7 @@
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 		gap: 0 var(--so-space-lg);
 		counter-reset: logos;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.logos__item {
 		display: flex;
@@ -275,7 +264,7 @@
 		filter: brightness(0) invert(1);
 	}
 
-	/* A name in the marker face: small, capitalised and tracked like the theme's labels. */
+	/* A name in the label face: small, like the theme's labels. */
 	.logos__wordmark {
 		max-width: 100%;
 		font-family: var(--so-text-eyebrow-family);

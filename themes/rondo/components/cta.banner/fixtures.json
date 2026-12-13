@@ -5,9 +5,15 @@
       "heading": "Tell us what needs designing",
       "lead": "A short email is enough. We reply within two working days with questions, a rough fee and whether we are the right studio.",
       "primaryLabel": "Start a project",
-      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
       "secondaryLabel": "See our work",
-      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      }
     }
   },
   "bakery-dark": {
@@ -16,11 +22,19 @@
       "heading": "Order a celebration cake five days ahead",
       "lead": "Choose the sponge, filling and lettering online, then collect it from the shop from 8am.",
       "primaryLabel": "Order a cake for collection",
-      "primaryLink": { "type": "url", "target": "https://example.com/cakes" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/cakes"
+      },
       "secondaryLabel": "",
-      "secondaryLink": { "type": "none", "target": "" }
+      "secondaryLink": {
+        "type": "none",
+        "target": ""
+      }
     },
-    "variants": { "tone": "inverse" }
+    "variants": {
+      "tone": "inverse"
+    }
   },
   "clinic-start": {
     "props": {
@@ -28,9 +42,15 @@
       "heading": "Book your next check-up without the phone queue",
       "lead": "Pick a 45-minute check-up and clean online. We are open until 7pm on Thursdays, and new patients are welcome.",
       "primaryLabel": "Book a check-up online",
-      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      },
       "secondaryLabel": "New patient information",
-      "secondaryLink": { "type": "url", "target": "https://example.com/new-patients" }
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/new-patients"
+      }
     },
     "variants": {}
   },
@@ -40,11 +60,19 @@
       "heading": "Swim lessons for every age, every weekend",
       "lead": "Classes run in groups of six, from first splashes to lengths. The autumn term starts on 4 October.",
       "primaryLabel": "See lesson times",
-      "primaryLink": { "type": "url", "target": "https://example.com/lessons" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/lessons"
+      },
       "secondaryLabel": "Ask about private lessons",
-      "secondaryLink": { "type": "url", "target": "https://example.com/contact" }
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
     },
-    "variants": { "tone": "muted" }
+    "variants": {
+      "tone": "muted"
+    }
   },
   "long-copy": {
     "props": {
@@ -52,9 +80,15 @@
       "heading": "Bring us the whole brief: the name, the packaging, the website and the leaflet that has to match them",
       "lead": "We plan the work piece by piece, keep one designer on it from first sketch to launch and stay reachable for the first month, so the day you open the doors everything matches and everyone knows where to find it. Fixed fees are agreed before work begins.",
       "primaryLabel": "Plan the whole project with us",
-      "primaryLink": { "type": "url", "target": "https://example.com/projects" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/projects"
+      },
       "secondaryLabel": "Read how a project runs",
-      "secondaryLink": { "type": "url", "target": "https://example.com/process" }
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/process"
+      }
     },
     "variants": {}
   },
@@ -64,9 +98,15 @@
       "heading": "Start from our project brief sheet",
       "lead": "",
       "primaryLabel": "Download studio-project-brief-sheet-2026.pdf",
-      "primaryLink": { "type": "url", "target": "https://example.com/sheet.pdf" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/sheet.pdf"
+      },
       "secondaryLabel": "Open studio-project-brief-sheet-2026 online",
-      "secondaryLink": { "type": "url", "target": "https://example.com/sheet" }
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/sheet"
+      }
     }
   },
   "title-only": {
@@ -75,7 +115,10 @@
       "heading": "Talk to the studio",
       "lead": "",
       "primaryLabel": "Email the studio",
-      "primaryLink": { "type": "email", "target": "hello@example.com" },
+      "primaryLink": {
+        "type": "email",
+        "target": "hello@example.com"
+      },
       "secondaryLabel": ""
     }
   },
@@ -86,9 +129,15 @@
       "heading": "أخبرنا بما يحتاج إلى تصميم",
       "lead": "رسالة قصيرة تكفي. نردّ خلال يومي عمل بأسئلتنا وتقدير أولي للتكلفة، ونقول لك إن كنا الاستوديو المناسب.",
       "primaryLabel": "ابدأ مشروعًا",
-      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
       "secondaryLabel": "اطّلع على أعمالنا",
-      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      }
     },
     "variants": {}
   },
@@ -99,9 +148,15 @@
       "heading": "デザインしたいことを、聞かせてください",
       "lead": "短いメールで十分です。2営業日以内に、質問と大まかな費用、私たちが合うかどうかをお返事します。",
       "primaryLabel": "プロジェクトを始める",
-      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
       "secondaryLabel": "実績を見る",
-      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      }
     }
   },
   "email-link": {
@@ -110,9 +165,15 @@
       "heading": "Tell us what you are making and what is in the way.",
       "lead": "A short brief is enough: who you are, what you need, roughly when. We reply within three working days, with questions or a suggested first call.",
       "primaryLabel": "Start a project",
-      "primaryLink": { "type": "url", "target": "https://example.com/start" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/start"
+      },
       "secondaryLabel": "Or email hello@example.com",
-      "secondaryLink": { "type": "email", "target": "hello@example.com" }
+      "secondaryLink": {
+        "type": "email",
+        "target": "hello@example.com"
+      }
     }
   },
   "production-brief": {
@@ -121,10 +182,120 @@
       "heading": "Tell us what the film is for.",
       "lead": "A production brief takes about ten minutes: format, audience, location, timing and scope. We reply within three working days, and nobody asks you to upload anything.",
       "primaryLabel": "Send a production brief",
-      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
       "secondaryLabel": "Email the studio",
-      "secondaryLink": { "type": "email", "target": "hello@example.com" }
+      "secondaryLink": {
+        "type": "email",
+        "target": "hello@example.com"
+      }
     },
-    "variants": { "tone": "inverse" }
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "with-picture": {
+    "props": {
+      "heading": "Planning something like this?",
+      "image": {
+        "assetId": "@media:gd-courtyard",
+        "alt": "A long dinner table laid in a stone courtyard"
+      }
+    },
+    "variants": {
+      "layout": "picture"
+    }
+  },
+  "strip": {
+    "props": {
+      "eyebrow": "Start a project",
+      "heading": "Tell us what needs designing",
+      "lead": "A short email is enough. We reply within two working days with questions, a rough fee and whether we are the right studio.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "See our work",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      }
+    },
+    "variants": {
+      "layout": "strip"
+    }
+  },
+  "letter": {
+    "props": {
+      "eyebrow": "Start a project",
+      "heading": "Tell us what needs designing",
+      "lead": "A short email is enough. We reply within two working days with questions, a rough fee and whether we are the right studio.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "See our work",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      }
+    },
+    "variants": {
+      "layout": "letter"
+    }
+  },
+  "still": {
+    "props": {
+      "heading": "Planning something like this?",
+      "image": {
+        "assetId": "@media:gd-courtyard",
+        "alt": "A long dinner table laid in a stone courtyard"
+      }
+    },
+    "variants": {
+      "layout": "still"
+    }
+  },
+  "split-least": {
+    "props": {
+      "heading": "Planning something like this?",
+      "image": {
+        "assetId": "@media:gd-courtyard",
+        "alt": "A long dinner table laid in a stone courtyard"
+      }
+    },
+    "variants": {
+      "layout": "picture"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:panelShare": 5
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "heading": "Planning something like this?",
+      "image": {
+        "assetId": "@media:gd-courtyard",
+        "alt": "A long dinner table laid in a stone courtyard"
+      }
+    },
+    "variants": {
+      "layout": "picture"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:panelShare": 8
+        }
+      }
+    }
   }
 }

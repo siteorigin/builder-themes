@@ -397,6 +397,30 @@
 							"label": "Wide copy"
 						}
 					]
+				},
+				"plateCopyShare": {
+					"css": "--alternating-plate-split",
+					"kind": "number",
+					"label": "Copy width in Plates",
+					"description": "How many of twelve columns the copy takes beside the number and the picture in the Plates shape, from desktop up; the picture takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest picture"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Wide copy"
+						}
+					]
 				}
 			}
 		},
@@ -412,7 +436,8 @@
 			"nodeId": "rowCopy",
 			"label": "Row copy",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock"
 			],
 			"list": "items"
 		},
@@ -433,6 +458,15 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			],
+			"list": "items"
+		},
+		"rowFrame": {
+			"nodeId": "rowFrame",
+			"label": "Row picture’s frame",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "items"
 		},
@@ -476,6 +510,12 @@
 				},
 				"wide": {
 					"label": "Wide"
+				},
+				"mixed": {
+					"label": "A different shape each"
+				},
+				"plates": {
+					"label": "Plates with large numbers"
 				}
 			}
 		}

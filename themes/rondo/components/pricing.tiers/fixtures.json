@@ -1,0 +1,380 @@
+{
+	"three": {
+		"props": {
+			"heading": "How much shall we take on?",
+			"tiers": [
+				{
+					"id": "t0",
+					"name": "Day Coordination",
+					"pricePrefix": "From",
+					"price": "£1,400",
+					"description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Half-day brand workshop"
+									}
+								],
+								[
+									{
+										"text": "Three logo routes"
+									}
+								],
+								[
+									{
+										"text": "Colour and type palette"
+									}
+								],
+								[
+									{
+										"text": "One-page usage notes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a call",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "t1",
+					"name": "Partial Planning",
+					"pricePrefix": "From",
+					"price": "£3,800",
+					"description": "The whole identity, written down so a printer or a new hire can use it.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Identity sprint"
+									}
+								],
+								[
+									{
+										"text": "Guidelines for print and screen"
+									}
+								],
+								[
+									{
+										"text": "Templates for documents and social"
+									}
+								],
+								[
+									{
+										"text": "Two review rounds"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start a project",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "t2",
+					"name": "Full Planning",
+					"pricePrefix": "From",
+					"price": "£7,500",
+					"description": "The identity, then a website built on it, through to launch.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Brand system"
+									}
+								],
+								[
+									{
+										"text": "Design for up to ten pages"
+									}
+								],
+								[
+									{
+										"text": "Built in SiteOrigin Builder"
+									}
+								],
+								[
+									{
+										"text": "Handover and a walkthrough"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"note": "Sample prices for one wedding."
+		}
+	},
+	"one": {
+		"props": {
+			"heading": "One package",
+			"tiers": [
+				{
+					"id": "t0",
+					"name": "Day Coordination",
+					"pricePrefix": "From",
+					"price": "£1,400",
+					"description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Half-day brand workshop"
+									}
+								],
+								[
+									{
+										"text": "Three logo routes"
+									}
+								],
+								[
+									{
+										"text": "Colour and type palette"
+									}
+								],
+								[
+									{
+										"text": "One-page usage notes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a call",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"note": ""
+		}
+	},
+	"five": {
+		"props": {
+			"heading": "How much shall we take on?",
+			"tiers": [
+				{
+					"id": "t0",
+					"name": "Day Coordination",
+					"pricePrefix": "From",
+					"price": "£1,400",
+					"description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Half-day brand workshop"
+									}
+								],
+								[
+									{
+										"text": "Three logo routes"
+									}
+								],
+								[
+									{
+										"text": "Colour and type palette"
+									}
+								],
+								[
+									{
+										"text": "One-page usage notes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a call",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "t1",
+					"name": "Partial Planning",
+					"pricePrefix": "From",
+					"price": "£3,800",
+					"description": "The whole identity, written down so a printer or a new hire can use it.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Identity sprint"
+									}
+								],
+								[
+									{
+										"text": "Guidelines for print and screen"
+									}
+								],
+								[
+									{
+										"text": "Templates for documents and social"
+									}
+								],
+								[
+									{
+										"text": "Two review rounds"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start a project",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "t2",
+					"name": "Full Planning",
+					"pricePrefix": "From",
+					"price": "£7,500",
+					"description": "The identity, then a website built on it, through to launch.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Brand system"
+									}
+								],
+								[
+									{
+										"text": "Design for up to ten pages"
+									}
+								],
+								[
+									{
+										"text": "Built in SiteOrigin Builder"
+									}
+								],
+								[
+									{
+										"text": "Handover and a walkthrough"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "t3",
+					"name": "A weekend for two hundred, with the village",
+					"pricePrefix": "From",
+					"price": "£12,000",
+					"description": "The identity, then a website built on it, through to launch.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Brand system"
+									}
+								],
+								[
+									{
+										"text": "Design for up to ten pages"
+									}
+								],
+								[
+									{
+										"text": "Built in SiteOrigin Builder"
+									}
+								],
+								[
+									{
+										"text": "Handover and a walkthrough"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "t4",
+					"name": "The whole valley",
+					"pricePrefix": "From",
+					"price": "£20,000",
+					"description": "The identity, then a website built on it, through to launch.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Brand system"
+									}
+								],
+								[
+									{
+										"text": "Design for up to ten pages"
+									}
+								],
+								[
+									{
+										"text": "Built in SiteOrigin Builder"
+									}
+								],
+								[
+									{
+										"text": "Handover and a walkthrough"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"note": "Sample prices for one wedding."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	}
+}

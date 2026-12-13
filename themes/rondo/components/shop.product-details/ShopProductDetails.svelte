@@ -48,7 +48,7 @@
 		{#if shop.product}
 			<div class={['product-details__columns', so_o?.columns]}>
 				<div class={['product-details__column', so_o?.galleryColumn]}>
-					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
+					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
 				</div>
 				<div class={['product-details__column', so_o?.details]}>
 					{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}

@@ -5,7 +5,8 @@
 	 * ONE wide picture of a selected project set on a solid colour field, the picture running off the field's end and
 	 * foot like a print slid into a board. The window frame adds a hairline bar with the project's title in the marker
 	 * face; the plain frame leaves it out. A caption strip under a heavy rule, a sentence in the small text style,
-	 * closes the picture. The stacked layout runs the copy flush under the heading instead of stepping it in.
+	 * closes the picture. The full frame turns the order round: the picture runs edge to edge under the header and the
+	 * page's own ground steps up into it carrying the heading, with the copy beside its foot. The stacked layout runs the copy flush under the heading instead of stepping it in.
 	 * With no picture published, the field, its bar and its caption go with it (the editor still shows the empty slot in
 	 * Edit), and a solid bar under the copy, on the copy's columns and ending with them, keeps the
 	 * field's colour as the statement's counterweight.
@@ -103,10 +104,6 @@
 						{/if}
 					</div>
 				{/if}
-				{#if !showFigure}
-					<!-- The bare field: decoration only, after the words in reading order. -->
-					<div class="hero__board" aria-hidden="true"></div>
-				{/if}
 			</div>
 		{/if}
 		{#if showFigure}
@@ -131,11 +128,23 @@
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
-		background: var(--so-color-background);
-		color: var(--so-color-text);
+		/* The opening's own ground where the theme has one, else the page's. */
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.hero:where(.hero--tone-default) {
+		--so-surface-ink: var(--so-color-on-opening, var(--so-color-text));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-opening, var(--so-color-text)) 88%, var(--so-color-opening, var(--so-color-background)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-opening-action, var(--so-color-brand));
+		--so-surface-action-text: var(--so-color-on-opening-action, var(--so-color-on-brand));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--so-color-on-opening, var(--so-color-text)));
 	}
 	.hero:where(.hero--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.hero:where(.hero--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -157,6 +166,7 @@
 	   place until a maximum width narrows it. Its split is how many of twelve columns the copy steps in under the
 	   title from desktop up: the owner drags it, and the copy takes the rest. */
 	.hero__intro {
+		--hero-picture-rise: 100;
 		--hero-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -182,8 +192,7 @@
 		min-width: 0;
 	}
 
-	/* The marker: a square in the brand colour (lime on a dark band) and a mono label. The square sits level with the
-	   label's first line, so a label that wraps keeps it at its start rather than between its lines. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.hero__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -196,17 +205,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.hero__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.hero--tone-inverse) .hero__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 
 	.hero__heading {
 		max-width: 100%;
@@ -216,8 +214,8 @@
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
-		/* Pretty rather than balanced: the lines run long across the span and only a lone last word is avoided. */
-		text-wrap: pretty;
+		/* Balanced, so a short statement never ends on a word by itself. */
+		text-wrap: balance;
 		overflow-wrap: anywhere;
 	}
 	.hero__heading:where(.hero__heading--long) {
@@ -226,12 +224,6 @@
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
-	}
-	/* On a phone the lines are a few words each, so they are balanced, as hero.split's are. */
-	@media (max-width: 767.98px) {
-		.hero__heading {
-			text-wrap: balance;
-		}
 	}
 
 	.hero__lead {
@@ -242,7 +234,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		color: var(--so-color-muted);
+		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
 	:where(.hero--tone-inverse) .hero__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
@@ -260,6 +252,19 @@
 	:where(.hero__actions) :global(.hero__secondary) {
 		width: 100%;
 	}
+	/* On a phone the second action is a line of text under the first, so the opening has one button. */
+	@media (max-width: 767.98px) {
+		:where(.hero__actions) :global(.hero__secondary:where(.so-btn--secondary)) {
+			align-self: start;
+			width: fit-content;
+			min-height: 44px;
+			padding: 0;
+			border-color: transparent;
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.3em;
+		}
+	}
 
 	/* The Screenshot part: the field and its caption strip. Given a height or an aspect ratio, the bar and the caption
 	   keep theirs and the picture fills the rest, at the fit and focus chosen here. */
@@ -271,6 +276,7 @@
 		max-width: 100%;
 		min-height: 0;
 		object-fit: cover;
+		position: relative;
 	}
 
 	/* The Frame part: the solid field, in the theme's field colour where it has one, else the brand's (lime on a dark
@@ -285,7 +291,7 @@
 		padding-inline-start: var(--so-space-lg);
 		border-radius: 0;
 		background: var(--so-color-field, var(--so-color-brand));
-		color: var(--so-color-on-brand);
+		color: var(--so-color-on-field, var(--so-color-on-brand));
 		object-fit: inherit;
 		object-position: inherit;
 	}
@@ -294,7 +300,7 @@
 		color: var(--so-color-inverse);
 	}
 
-	/* The window's bar: a hairline under the project's title in the marker face, on the field. */
+	/* The window's bar: a hairline under the project's title in the label face, on the field. */
 	.hero__chrome {
 		flex: none;
 		padding-block-end: var(--so-space-sm);
@@ -331,12 +337,12 @@
 
 	/* The caption strip: the project's note under a heavy ink rule that runs the figure's full width, as every heavy
 	   rule in the theme does, the sentence in the small text style held to a readable measure by its end padding. The
-	   mono face stays with the frame's short label above the picture. */
+	   label face stays with the frame's short label above the picture. */
 	.hero__caption {
 		flex: none;
 		padding-block-start: var(--so-space-sm);
 		padding-inline-end: max(0px, calc(100% - 34em));
-		border-block-start: 2px solid var(--so-color-text);
+		border-block-start: var(--so-space-rule, 2px) solid var(--so-color-text);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -350,35 +356,6 @@
 	:where(.hero--tone-inverse) .hero__caption {
 		border-block-start-color: var(--so-color-on-inverse);
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
-	}
-
-	/* The bare field, with no picture published: a solid bar under the copy in the field's colour, on the copy's own
-	   columns and ending where the content does (never off the page, so it leads the eye back to the words), with one
-	   small square in the accent stepped down off its start (its end where the copy runs flush). On a phone it is a
-	   thin rule under the buttons, as hero.split's is. Decoration only. */
-	.hero__board {
-		--hero-field: var(--so-color-field, var(--so-color-brand));
-		position: relative;
-		block-size: var(--so-space-xs);
-		margin-block-start: var(--so-space-sm);
-		/* The square hangs below the bar; this keeps it inside the section rather than in the gap after it. */
-		margin-block-end: var(--so-space-sm);
-		background: var(--hero-field);
-	}
-	.hero__board::after {
-		content: '';
-		position: absolute;
-		inset-block-start: 100%;
-		inset-inline-start: 0;
-		inline-size: var(--so-space-sm);
-		block-size: var(--so-space-sm);
-		background: var(--so-color-accent);
-	}
-	:where(.hero--tone-inverse) .hero__board {
-		--hero-field: var(--so-color-accent);
-	}
-	:where(.hero--tone-inverse) .hero__board::after {
-		background: var(--so-color-on-inverse);
 	}
 
 	/* From tablet up the introduction and the picture sit on the site's grid, each across all of it and on a row of
@@ -431,18 +408,6 @@
 		:where(.hero--layout-centered) .hero__copy {
 			grid-column: 1 / -1;
 		}
-		.hero__board {
-			grid-column: var(--hero-step) / -1;
-			block-size: var(--so-space-2xl);
-			margin-block-end: var(--so-space-lg);
-		}
-		.hero__board::after {
-			inline-size: var(--so-space-lg);
-			block-size: var(--so-space-lg);
-		}
-		:where(.hero--layout-centered) .hero__board {
-			grid-column: 1 / -1;
-		}
 		/* Actions with no lead have nothing to step beside: they sit on the title's edge. */
 		.hero__copy:where(.hero__copy--actions) {
 			grid-column: 1 / -1;
@@ -490,21 +455,135 @@
 		.hero__copy {
 			grid-column: var(--hero-line) / -1;
 		}
-		.hero__board {
-			grid-column: var(--hero-line) / -1;
-		}
 		/* Flush at the start, as wide as it would be stepped in. */
 		.hero__copy:where(:first-child),
 		:where(.hero--layout-centered) .hero__copy,
-		:where(.hero--layout-centered) .hero__board {
-			grid-column: 1 / calc(var(--hero-columns) - var(--hero-span) + 1);
-		}
 		.hero__copy:where(.hero__copy--actions) {
 			grid-column: 1 / -1;
 		}
-		/* Under copy that runs flush, the square steps off the bar's end. */
-		:where(.hero--layout-centered) .hero__board::after {
-			inset-inline: auto 0;
+	}
+	/* Full: the picture edge to edge under the header, and the section's own ground stepping up into it with the heading.
+	   The heading's ground is the section's, so a longer one only climbs further up the picture. */
+	.hero:where(.hero--frame-full:not(.hero--bare)) {
+		padding-block-start: 0;
+	}
+	.hero__figure:where(.hero--frame-full *) {
+		order: -1;
+		grid-row: 1;
+		/* Out to both edges of the page without widening it. */
+		width: calc(100% + 2 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+		max-width: none;
+		margin-inline: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+	}
+	.hero__frame:where(.hero--frame-full *) {
+		padding: 0;
+		background: none;
+	}
+	:where(.hero--frame-full .hero__frame) :global(.hero__media) {
+		aspect-ratio: 5 / 4;
+	}
+	.hero__caption:where(.hero--frame-full *) {
+		position: absolute;
+		inset-block-start: var(--so-space-sm);
+		inset-inline-end: var(--so-space-sm);
+		padding: var(--so-space-2xs) var(--so-space-xs);
+		border: 0;
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.hero__inner:where(.hero--frame-full:not(.hero--bare) *) {
+		gap: 0;
+	}
+	.hero__intro:where(.hero--frame-full:not(.hero--bare) *) {
+		position: relative;
+		z-index: 1;
+		margin-block-start: calc(-3.5rem * var(--hero-picture-rise) / 100);
+	}
+	.hero__title:where(.hero--frame-full:not(.hero--bare) *) {
+		--hero-title-ground: var(--so-color-opening, var(--so-color-background));
+		padding-block-start: var(--so-space-lg);
+		padding-inline-end: var(--so-space-lg);
+		/* The ground runs off the page's start edge with it; drawn past the box, it never widens the page. */
+		border-image: linear-gradient(var(--hero-title-ground) 0 0) fill 0 / 0 / 0 0 0 100vmax;
+	}
+	.hero__title:where(:dir(rtl)):where(.hero--frame-full:not(.hero--bare) *) {
+		border-image-outset: 0 100vmax 0 0;
+	}
+	.hero__title:where(.hero--tone-muted *) {
+		--hero-title-ground: var(--so-color-surface-alt);
+	}
+	.hero__title:where(.hero--tone-inverse *) {
+		--hero-title-ground: var(--so-color-inverse);
+	}
+	@media (max-width: 767.98px) {
+		.hero__title:where(.hero--frame-full:not(.hero--bare) *) {
+			margin-inline-end: var(--so-space-2xl);
+			padding-inline-end: 0;
+		}
+	}
+	@media (min-width: 768px) {
+		.hero__intro:where(.hero--frame-full:not(.hero--bare) *) {
+			grid-row: 2;
+		}
+		:where(.hero--frame-full .hero__frame) :global(.hero__media) {
+			aspect-ratio: 2 / 1;
+		}
+		.hero__title:where(.hero--frame-full:not(.hero--bare) *) {
+			grid-column: 1 / -2;
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero__intro:where(.hero--frame-full:not(.hero--bare) *) {
+			--hero-rise: calc(var(--so-space-rise, 9rem) * var(--hero-picture-rise) / 100);
+			margin-block-start: calc(-1 * var(--hero-rise));
+		}
+		/* A third of the page's width, and no taller than 40rem on the widest screens. */
+		:where(.hero--frame-full .hero__frame) :global(.hero__media) {
+			aspect-ratio: 100 / 34;
+		}
+		/* The heading keeps its share of the columns and the copy stands beside it. */
+		.hero__title:where(.hero--frame-full.hero--layout-default:not(.hero--bare) *) {
+			grid-column: 1 / var(--hero-line);
+		}
+		/* Clear of the picture's foot, however tall the heading grows beside it. */
+		.hero__copy:where(.hero--frame-full.hero--layout-default:not(.hero--bare) *) {
+			grid-row: 1;
+			padding-block-start: calc(var(--hero-rise) + var(--so-space-lg));
+			padding-inline-start: var(--so-space-lg);
+		}
+		.hero__inset:where(.hero--frame-full.hero--layout-default:not(.hero--bare) *) {
+			grid-row: 1;
+		}
+		.hero__inset:where(.hero--frame-full *) {
+			z-index: -1;
+		}
+		/* With no picture the statement takes the page at its largest, and the copy stands on a solid step off the end edge. */
+		.hero__title:where(.hero--frame-full.hero--bare *) {
+			grid-column: 1 / -1;
+		}
+		.hero__copy:where(.hero--frame-full.hero--bare.hero--layout-default *):where(:not(:first-child)) {
+			--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
+			--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
+			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
+			--so-surface-ink-secondary: currentColor;
+			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+			--so-surface-action: initial;
+			--so-surface-action-text: initial;
+			--so-surface-action-hover: initial;
+			--hero-step-ground: var(--so-color-field, var(--so-color-brand));
+			padding: var(--so-space-2xl);
+			background: var(--hero-step-ground);
+			color: var(--so-color-on-field, var(--so-color-on-brand));
+			border-image: linear-gradient(var(--hero-step-ground) 0 0) fill 0 / 0 / 0 100vmax 0 0;
+		}
+		.hero__copy:where(.hero--frame-full.hero--bare.hero--layout-default *):where(:not(:first-child)):where(:dir(rtl)) {
+			border-image-outset: 0 0 0 100vmax;
+		}
+	}
+	@media (min-width: 1883px) {
+		:where(.hero--frame-full .hero__frame) :global(.hero__media) {
+			aspect-ratio: auto;
+			height: 40rem;
 		}
 	}
 </style>

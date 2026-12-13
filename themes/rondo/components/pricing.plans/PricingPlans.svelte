@@ -1,12 +1,13 @@
 <script>
 	/**
-	 * Pricing: ruled columns, one per plan, each opened by a heavy rule: a mono index, the name in display type, the
-	 * price large with its prefix and period small in the marker face and any note on what moves it on its own line in
+	 * Pricing: ruled columns, one per plan, each opened by a heavy rule: an index, the name in display type, the
+	 * price large with its prefix and period small in the label face and any note on what moves it on its own line in
 	 * small sentence-case text, a ruled check list and a button. The plan
 	 * with a badge is the recommended one: it alone stands on a solid ink field with a lime badge. No cards, no
 	 * shadows. From desktop the columns share their rows, so prices, lists and buttons line up across them.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
@@ -14,12 +15,13 @@
 		eyebrow = 'Packages',
 		heading = 'Three ways to start, one fee for each',
 		headingLevel = 'h2',
-		lead = 'Sample prices: replace them with your own. Every fee is agreed in writing before work begins, and nothing is added without your say-so.',
+		lead = 'Sample prices. Every fee is agreed in writing before work begins, and nothing is added without your say-so.',
 		plans = [],
 		variant_tone = 'default',
 		variant_opening = 'stepped',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -27,6 +29,8 @@
 		class: className = ''
 	} = $props();
 
+	/** One plan's picture opens them all on theirs. The editor then keeps an empty picture's place, to be filled. */
+	const pictured = $derived(plans.some((plan) => has(plan.image)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/**
 	 * Each plan's name sits one level below the section's heading (Heading 6 at most); with no heading shown, they
@@ -52,16 +56,19 @@
 			</div>
 		{/if}
 		{#if has(plans)}
-			<ul class={['pricing__grid', so_o?.grid]}>
+			<ul class={['pricing__grid', pictured && 'pricing__grid--pictured', so_o?.grid]}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
-					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+					<li class={['pricing__plan', featured && 'pricing__plan--featured', pictured && has(plan.image) && 'pricing__plan--pictured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+						{#if pictured && (so_editing === true || has(plan.image))}
+							<SoImage image={plan.image} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class={['pricing__image', so_o?.planImage, so_oi?.[plan.id]?.planImage]} />
+						{/if}
 						<div class="pricing__plan-head">
 							<div class="pricing__title-row">
 								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
 								{#if featured}<span data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</span>{/if}
 							</div>
-							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['pricing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p>{/if}
 						</div>
 						<p class="pricing__price-row">
 							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
@@ -127,17 +134,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.pricing__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.pricing--tone-inverse) .pricing__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.pricing__heading {
 		max-width: 14em;
 		font-family: var(--so-text-h2-family);
@@ -180,7 +176,7 @@
 		gap: var(--so-space-xl);
 		min-width: 0;
 		padding-block: var(--so-space-xl);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		color: inherit;
 		background: none;
 	}
@@ -278,7 +274,7 @@
 		opacity: 0.78;
 	}
 
-	/* The amount in display type; the words around it (from, per project, plus GST) small in the marker face on its
+	/* The amount in display type; the words around it (from, per project, plus GST) small in the label face on its
 	   baseline. */
 	.pricing__price-row {
 		display: flex;
@@ -297,7 +293,7 @@
 		overflow-wrap: break-word;
 	}
 	/* A note on the price (what moves it, what it includes) is a sentence: on its own line under the amount, in the
-	   small text style rather than the tracked marker face, so it reads while plans are compared. */
+	   small text style rather than the label face, so it reads while plans are compared. */
 	.pricing__price-note {
 		flex-basis: 100%;
 		min-width: 0;
@@ -372,6 +368,37 @@
 		}
 	}
 
+	/* Opened on pictures: no rule and no number over them, and the rows after the picture still line up. */
+	.pricing__plan:where(.pricing__grid--pictured > *) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.pricing__plan:where(.pricing__grid--pictured > .pricing__plan--featured) {
+		padding-block-start: var(--so-space-xl);
+	}
+	.pricing__title-row:where(.pricing__grid--pictured *)::before {
+		content: none;
+	}
+	:where(.pricing__plan) :global(.pricing__image) {
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+	}
+
+	/* On a tablet, two to a row, an odd last plan takes the whole row and stands beside its picture. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.pricing__plan:where(.pricing__plan--pictured:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: repeat(3, auto) 1fr;
+		}
+		:where(.pricing__plan--pictured:last-child:nth-child(odd)) :global(.pricing__image) {
+			grid-row: 1 / span 4;
+			align-self: start;
+		}
+	}
+
 	/* From desktop each plan is four rows of the grid (head, price, features, button), shared across the row. */
 	@media (min-width: 1024px) {
 		.pricing__grid {
@@ -381,12 +408,38 @@
 		.pricing__grid:where(:has(> :only-child)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* The recommended plan's field stands a step above its neighbours and a step below them; what is on it stays in
+		   line with theirs. */
+		.pricing__grid:where(:has(> .pricing__plan--featured)) {
+			margin-block: var(--so-space-lg);
+		}
+		.pricing__plan:where(.pricing__plan--featured) {
+			border-image: linear-gradient(var(--so-color-inverse) 0 0) fill 0 / 0 / var(--so-space-xl) 0;
+		}
+		:where(.pricing--tone-inverse) .pricing__plan:where(.pricing__plan--featured) {
+			border-image-source: linear-gradient(var(--so-color-brand) 0 0);
+		}
 		.pricing__plan {
 			grid-row: span 4;
 			grid-template-rows: subgrid;
 		}
 		.pricing__actions {
 			grid-row: 4;
+		}
+		.pricing__plan:where(.pricing__grid--pictured > *) {
+			grid-row: span 5;
+		}
+		.pricing__plan-head:where(.pricing__grid--pictured *) {
+			grid-row: 2;
+		}
+		.pricing__price-row:where(.pricing__grid--pictured *) {
+			grid-row: 3;
+		}
+		:where(.pricing__grid--pictured .pricing__plan) :global(.pricing__features) {
+			grid-row: 4;
+		}
+		.pricing__actions:where(.pricing__grid--pictured *) {
+			grid-row: 5;
 		}
 	}
 	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and

@@ -1,49 +1,254 @@
 {
-  "work-index": {
-    "props": {
-      "eyebrow": "Selected work",
-      "heading": "Identities and sites we would sign again",
-      "lead": "Each project has a short write-up: the problem, what we tried, what shipped."
-    },
-    "variants": {
-      "tone": "default"
-    }
-  },
-  "heading-only": {
-    "props": {
-      "eyebrow": "",
-      "heading": "Contact",
-      "lead": ""
-    }
-  },
-  "long-copy": {
-    "props": {
-      "eyebrow": "Frequently asked questions about working with a small brand and web studio on a fixed fee",
-      "heading": "Everything you need to know before you send us a brief, a budget and a rough deadline for the whole project",
-      "lead": "Most of what people ask us before they commission a brand or a website is answered below: how long it takes, what it costs, who does the work, what you need to supply and what happens after launch. If your question is not here, write to us."
-    }
-  },
-  "unbroken": {
-    "props": {
-      "eyebrow": "studio.example/journal/2026/brand-guidelines-that-people-actually-open",
-      "heading": "Pneumonoultramicroscopicsilicovolcanoconiosis-style-guidelines",
-      "lead": "Read brand-guidelines-that-people-actually-open-and-use-every-day-2026.pdf before the kickoff call."
-    }
-  },
-  "rtl": {
-    "lang": "ar",
-    "props": {
-      "eyebrow": "عن الاستوديو",
-      "heading": "ثلاثة مصممين وطاولة واحدة وبلا تسليمات بين الأيدي",
-      "lead": "من نحن، وكيف يسير المشروع، وما نحتاجه منك، بكلمات واضحة."
-    }
-  },
-  "cjk": {
-    "lang": "ja",
-    "props": {
-      "eyebrow": "スタジオについて",
-      "heading": "3人のデザイナー、1つのテーブル、引き継ぎなし",
-      "lead": "私たちについて、プロジェクトの進め方、お願いしたいことを、平易な言葉でお伝えします。"
-    }
-  }
+	"work-index": {
+		"props": {
+			"eyebrow": "Selected work",
+			"heading": "Identities and sites we would sign again",
+			"lead": "Each project has a short write-up: the problem, what we tried, what shipped."
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Contact",
+			"lead": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Frequently asked questions about working with a small brand and web studio on a fixed fee",
+			"heading": "Everything you need to know before you send us a brief, a budget and a rough deadline for the whole project",
+			"lead": "Most of what people ask us before they commission a brand or a website is answered below: how long it takes, what it costs, who does the work, what you need to supply and what happens after launch. If your question is not here, write to us."
+		}
+	},
+	"unbroken": {
+		"props": {
+			"eyebrow": "studio.example/journal/2026/brand-guidelines-that-people-actually-open",
+			"heading": "Pneumonoultramicroscopicsilicovolcanoconiosis-style-guidelines",
+			"lead": "Read brand-guidelines-that-people-actually-open-and-use-every-day-2026.pdf before the kickoff call."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "عن الاستوديو",
+			"heading": "ثلاثة مصممين وطاولة واحدة وبلا تسليمات بين الأيدي",
+			"lead": "من نحن، وكيف يسير المشروع، وما نحتاجه منك، بكلمات واضحة."
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "スタジオについて",
+			"heading": "3人のデザイナー、1つのテーブル、引き継ぎなし",
+			"lead": "私たちについて、プロジェクトの進め方、お願いしたいことを、平易な言葉でお伝えします。"
+		}
+	},
+	"stepped-picture": {
+		"props": {
+			"eyebrow": "The studio",
+			"heading": "Two people who argue with the brief first",
+			"lead": "Who we are, how a project runs and what we need from you, in plain words.",
+			"image": {
+				"assetId": "@media:fs-process",
+				"alt": "Sketches, colour chips and tracing paper layered on a desk"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "brand"
+		}
+	},
+	"side-picture": {
+		"props": {
+			"eyebrow": "The studio",
+			"heading": "One designer, close to the work",
+			"lead": "Who we are, how a project runs and what we need from you, in plain words.",
+			"image": {
+				"assetId": "@media:ar-desk",
+				"alt": "A desk with printed proofs, a ruler and pencils"
+			}
+		},
+		"variants": {
+			"layout": "side",
+			"tone": "default"
+		}
+	},
+	"cover-picture": {
+		"props": {
+			"eyebrow": "The studio",
+			"heading": "A crew of three, on location",
+			"lead": "Who we are, how a project runs and what we need from you, in plain words.",
+			"image": {
+				"assetId": "@media:fc-reel",
+				"alt": "A film crew in silhouette on a shingle beach"
+			}
+		},
+		"variants": {
+			"layout": "cover",
+			"tone": "default"
+		}
+	},
+	"above-picture": {
+		"props": {
+			"eyebrow": "The studio",
+			"heading": "Planned at one table, on paper",
+			"lead": "Who we are, how a project runs and what we need from you, in plain words.",
+			"image": {
+				"assetId": "@media:gd-planning",
+				"alt": "A planner’s table with a timeline and fabric swatches"
+			}
+		},
+		"variants": {
+			"layout": "above",
+			"tone": "default"
+		}
+	},
+	"split-picture": {
+		"props": {
+			"eyebrow": "The studio",
+			"heading": "How we work",
+			"lead": "Who we are, how a project runs and what we need from you, in plain words.",
+			"image": {
+				"assetId": "@media:gm-workshop",
+				"alt": "A workshop table with channel maps and sticky notes"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default"
+		}
+	},
+	"block-brand": {
+		"props": {
+			"eyebrow": "About",
+			"heading": "We write things down",
+			"lead": "Who we are, how a project runs and what we need from you, in plain words."
+		},
+		"variants": {
+			"layout": "block",
+			"tone": "brand"
+		}
+	},
+	"split-least": {
+		"props": {
+			"eyebrow": "The studio",
+			"heading": "Two people who argue with the brief first",
+			"lead": "Who we are, how a project runs and what we need from you, in plain words.",
+			"image": {
+				"assetId": "@media:fs-process",
+				"alt": "Sketches, colour chips and tracing paper layered on a desk"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"eyebrow": "The studio",
+			"heading": "Two people who argue with the brief first",
+			"lead": "Who we are, how a project runs and what we need from you, in plain words.",
+			"image": {
+				"assetId": "@media:fs-process",
+				"alt": "Sketches, colour chips and tracing paper layered on a desk"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"side-least": {
+		"props": {
+			"eyebrow": "The studio",
+			"heading": "One designer, close to the work",
+			"lead": "Who we are, how a project runs and what we need from you, in plain words.",
+			"image": {
+				"assetId": "@media:ar-desk",
+				"alt": "A desk with printed proofs, a ruler and pencils"
+			}
+		},
+		"variants": {
+			"layout": "side",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sideCopyShare": 5
+				}
+			}
+		}
+	},
+	"side-most": {
+		"props": {
+			"eyebrow": "The studio",
+			"heading": "One designer, close to the work",
+			"lead": "Who we are, how a project runs and what we need from you, in plain words.",
+			"image": {
+				"assetId": "@media:ar-desk",
+				"alt": "A desk with printed proofs, a ruler and pencils"
+			}
+		},
+		"variants": {
+			"layout": "side",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sideCopyShare": 8
+				}
+			}
+		}
+	},
+	"rain-plan": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Elodie Marsh",
+			"lead": "I plan your wedding and run it on the day.",
+			"image": {
+				"assetId": "@media:gd-doors",
+				"alt": "A planner at the open green doors of a village hall"
+			},
+			"phoneImage": {
+				"assetId": "@media:gd-doors-tall",
+				"alt": "A planner at the open green doors of a village hall"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "named"
+		}
+	},
+	"name-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Wilhelmina Featherstonehaugh",
+			"lead": "I plan your wedding and run it on the day.",
+			"image": null
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "named"
+		}
+	}
 }

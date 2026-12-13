@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample packages and prices: replace them with your own. Every package starts with the same conversation, and fees are agreed in writing before any work begins.",
+			"default": "Sample packages and prices. Every package starts with the same conversation, and fees are agreed in writing before any work begins.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

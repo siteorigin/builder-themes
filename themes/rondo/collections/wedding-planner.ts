@@ -1,16 +1,17 @@
 /**
  * The collection layouts of the Gathered Days kit: one celebration's page, and the celebrations index.
  *
- * A celebration opens with its kind in the marker face, the example note on its own line in plain small text, its
- * title at display size, and a ruled row of facts (setting, season, scope, guests). The cover runs the page's width;
- * below it a rail of a portrait and a square detail stands at the start beside the text, so a landscape, a portrait and
- * a square sit together; the gallery takes the entry's gallery field
- * (squares, portraits and landscapes alike). Every part reads a field and vanishes when the field is empty.
+ * A celebration opens on its pictures, the cover and a portrait edge to edge, then its kind, the example note on its own
+ * line, its title at display size, and a ruled row of facts (setting, season, scope, guests). Then a picture from among
+ * the guests, from edge to edge, a line from the day and the text; the detail joined to a field with one piece of the
+ * planning; and a last picture with how the day closed. Without the planning, the detail stands beside the text. The
+ * gallery takes the entry's gallery field (squares, portraits and landscapes alike). Every part reads a field and
+ * vanishes when the field is empty.
  */
 import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
-import { OPENING_RULE, ROW_LINK, WIDTH, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, WIDTH, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowTitle } from './parts';
 
 const FACTS = [
   ['setting', 'Setting'],
@@ -23,13 +24,13 @@ const celebration = collectionLayout(
   {
     id: 'wedding-planner-celebration',
     name: 'Celebration',
-    description: 'A celebration: its kind, an example note, the title at display size, a ruled row of setting, season, scope and guests, the cover across the page, a portrait and a square detail beside the text, supplier credits, a gallery, an enquiry row and the next and previous celebrations.',
+    description: 'A celebration: its cover and a portrait edge to edge, then its kind, an example note, the title at display size, a ruled row of setting, season, scope and guests, a picture from among the guests, a line from the day and the text, a detail joined to one piece of the planning, a last picture with how the day closed, supplier credits, a gallery, an enquiry row and the next and previous celebrations.',
     tags: ['celebration', 'wedding', 'event', 'case study', 'planner'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    // The kind is a short label in the marker face; the example note is a sentence, so it sits on its own line in plain text.
+    // The kind is a short label in the label face; the example note is a sentence, so it sits on its own line in plain text.
     const meta = b.el('meta', 'div', { name: 'Kind and example note', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
       b.text('kind', 'p', { $entry: 'categories' }, { name: 'Kind of celebration', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
       b.text('example-note', 'p', { $entry: 'field.exampleNote' }, { name: 'Example note', when: { $entry: 'field.exampleNote' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
@@ -56,7 +57,7 @@ const celebration = collectionLayout(
       },
       FACTS.map(([field, label]) => fact(field, label))
     );
-    const opening = b.el('opening', 'header', { name: 'Opening', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+    const opening = b.el('opening', 'header', { name: 'Opening', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('opening-column', 'div', { name: 'Opening column', styles: { base: { layout: 'stack', gap: tok('space.xl'), ...WIDTH } } }, [
         b.el('heading-group', 'div', { name: 'Heading', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [
           meta,
@@ -67,32 +68,64 @@ const celebration = collectionLayout(
       ])
     ]);
 
-    const cover = b.el('cover', 'div', { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { base: { paddingInline: tok('container.gutter') } } }, [
-      b.el('cover-frame', 'div', { name: 'Cover frame', styles: { base: { ...WIDTH } } }, [
+    // Two pictures edge to edge under the header, the cover two thirds of the page and the portrait the rest, the same
+    // height; either alone takes the whole width.
+    const cover = b.el('cover', 'div', { name: 'Pictures', collapseEmpty: true, styles: { base: { layout: 'row', gap: '0' }, phone: { layout: 'stack' } } }, [
+      b.el('cover-frame', 'div', { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { base: { minWidth: '0', customCss: 'flex: 2 1 0' }, phone: { customCss: 'flex: none' } } }, [
         b.image('cover-image', { $entry: 'featuredImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '3 / 2', objectFit: 'cover' } })
+      ]),
+      b.el('portrait', 'div', { name: 'Portrait', when: { $entry: 'field.portrait' }, styles: { base: { minWidth: '0', customCss: 'flex: 1 1 0' }, phone: { hidden: true } } }, [
+        b.image('portrait-image', { $entry: 'field.portrait' }, { name: 'Portrait picture', styles: { width: 'fill', aspectRatio: '3 / 4', objectFit: 'cover' } })
       ])
     ]);
 
-    // The pictures' rail at the start, beside the text: the portrait, then the square detail under it, each the rail's
-    // full width, so the rail is as full as the text beside it and three shapes (the cover's landscape, a portrait, a
-    // square) sit on one page. The entry has no captions for them, so they carry none. On a phone the two sit side by
-    // side above the text. Padded above only: the solid enquiry panel owns the gap at the end. The text keeps to the end
-    // of the row, under the excerpt's step, so a celebration with no pictures yet still reads as a stepped column rather
-    // than a left half beside nothing.
+    // A picture from edge to edge, tall on a phone, so the people in it stay people.
+    const wide = (id: string, field: string, name: string) =>
+      b.el(id, 'div', { name, when: { $entry: `field.${field}` } }, [
+        b.image(`${id}-image`, { $entry: `field.${field}` }, { name, styles: { base: { width: 'fill', aspectRatio: '2 / 1', objectFit: 'cover' }, phone: { aspectRatio: '4 / 5' } } })
+      ]);
+    // The line the day is remembered by, in display type, a step in from the start; the text follows under the excerpt's step.
+    const line = b.el('line', 'div', { name: 'A line from the day', when: { $entry: 'field.arrivalLine' }, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('line-column', 'div', { name: 'A line from the day (content)', styles: { base: { ...WIDTH } } }, [
+        b.text('line-text', 'p', { $entry: 'field.arrivalLine' }, { name: 'Line', styles: { base: { textStyle: tok('text.h1'), maxWidth: '18em', textWrap: 'balance' } } })
+      ])
+    ]);
+    // Square, and as tall as the field beside it when its words run longer.
+    const square = { base: { width: 'fill', aspectRatio: '1 / 1', objectFit: 'cover', minHeight: '100%' } } as const;
+    const planning = b.el('planning', 'div', { name: 'Planning', when: { $entry: 'field.planningLine' }, styles: { base: { layout: 'grid', gridTemplate: '1fr 2fr', gap: '0', marginBlockStart: tok('space.3xl') }, phone: { gridTemplate: '1fr', marginBlockStart: tok('space.2xl') } } }, [
+      b.el('planning-pictures', 'div', { name: 'Detail', collapseEmpty: true, styles: { base: { layout: 'row', gap: '0', minWidth: '0' } } }, [
+        b.el('planning-detail', 'div', { name: 'Detail', when: { $entry: 'field.detail' }, styles: { base: { minWidth: '0', customCss: 'flex: 1 1 0' } } }, [
+          b.image('planning-detail-image', { $entry: 'field.detail' }, { name: 'Detail picture', styles: square })
+        ]),
+        // The opening shows one picture on a phone; its second comes here, beside the detail.
+        b.el('planning-portrait', 'div', { name: 'Portrait on a phone', when: { $entry: 'field.portrait' }, styles: { base: { hidden: true, minWidth: '0', customCss: 'flex: 1 1 0' }, phone: { hidden: false } } }, [
+          b.image('planning-portrait-image', { $entry: 'field.portrait' }, { name: 'Portrait picture', styles: square })
+        ])
+      ]),
+      b.el('planning-field', 'div', { name: 'Planning field', styles: { base: { layout: 'stack', justify: 'center', gap: tok('space.md'), minWidth: '0', paddingBlock: tok('space.2xl'), paddingInline: tok('space.3xl'), background: tok('color.field'), color: tok('color.on-field') }, tablet: { paddingInline: tok('space.xl') }, phone: { paddingInline: tok('container.gutter') } } }, [
+        b.text('planning-line', 'h2', { $entry: 'field.planningLine' }, { name: 'Planning line', styles: { base: { textStyle: tok('text.h2'), color: 'inherit', textWrap: 'balance' } } }),
+        b.text('planning-text', 'p', { $entry: 'field.planningText' }, { name: 'Planning text', when: { $entry: 'field.planningText' }, styles: { base: { textStyle: tok('text.lead'), color: 'inherit', maxWidth: '32em' } } })
+      ])
+    ]);
+    const closing = b.el('closing', 'div', { name: 'Close of the day', when: { $entry: 'field.closingText' }, styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('closing-column', 'div', { name: 'Close of the day (content)', styles: { base: { ...WIDTH } } }, [
+        b.text('closing-text', 'p', { $entry: 'field.closingText' }, { name: 'Close of the day', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
+      ])
+    ]);
+
+    // Without a piece of planning, the detail in a rail at the start, beside the text. The text keeps to the end of the row, under the excerpt's
+    // step, so a celebration with no pictures yet still reads as a stepped column rather than a half beside nothing.
     const rail = b.el(
       'pictures',
       'div',
       {
         name: 'Pictures',
         collapseEmpty: true,
-        styles: { base: { layout: 'stack', gap: tok('space.lg'), width: '34%', flexShrink: 0 }, phone: { layout: 'grid', gridTemplate: '1fr 1fr', gap: tok('space.md'), align: 'start', width: 'fill' } }
+        styles: { base: { layout: 'stack', gap: tok('space.lg'), width: '34%', flexShrink: 0 }, phone: { width: 'fill' } }
       },
       [
-        b.el('portrait', 'div', { name: 'Portrait', when: { $entry: 'field.portrait' } }, [
-          b.image('portrait-image', { $entry: 'field.portrait' }, { name: 'Portrait picture', styles: { width: 'fill' } })
-        ]),
-        b.el('detail', 'div', { name: 'Detail', when: { $entry: 'field.detail' } }, [
-          b.image('detail-image', { $entry: 'field.detail' }, { name: 'Detail picture', styles: { width: 'fill', aspectRatio: '1 / 1', objectFit: 'cover' } })
+        b.el('detail', 'div', { name: 'Detail', when: { $entry: 'field.detail' }, unless: { $entry: 'field.planningLine' } }, [
+          b.image('detail-image', { $entry: 'field.detail' }, { name: 'Detail picture', styles: { width: 'fill', aspectRatio: '3 / 4', objectFit: 'cover' } })
         ])
       ]
     );
@@ -125,40 +158,41 @@ const celebration = collectionLayout(
       b.place('media.gallery', { eyebrow: 'More pictures', heading: 'The rest of the day', lead: '', images: { $entry: 'field.gallery' } }, { variant: { tone: 'muted' } })
     ]);
 
-    const enquire = enquiryRow(b, 'Planning something like this?', 'Enquire about your date', pageLink('enquire'), true);
-    const nav = entryNav(b, 'Next celebration', 'Previous celebration', { label: 'All celebrations', link: collectionLink('celebrations') });
+    const enquire = enquiryRow(b, 'Where are you imagining the table?', 'Enquire about your date', pageLink('enquire'), 'field');
+    const nav = entryNav(b, 'Next celebration', 'Previous celebration', { label: 'All celebrations', link: collectionLink('celebrations') }, 'pair');
 
-    return [b.el('article', 'article', { name: 'Celebration' }, [opening, cover, story, gallery, enquire, nav])];
+    return [b.el('article', 'article', { name: 'Celebration' }, [cover, opening, wide('arrival', 'arrivalImage', 'Among the guests'), line, story, planning, wide('close-of-day', 'closingImage', 'Close of the day'), closing, gallery, enquire, nav])];
   }
 );
 
 /**
- * The celebrations index: a stepped lead (the Builder sets the collection's name as the page's h1 above it), then a
- * ruled list, each celebration a row with its picture, kind, its own example note while it has one, title, excerpt,
- * facts and a cue, the whole row one link to its page. The picture steps in from one side; on a phone it
- * sits above the words.
+ * The celebrations index: a stepped lead (the Builder sets the collection's name as the page's h1 above it), then tall
+ * pictures three to a line from edge to edge, each over its title, kind, excerpt and its own example note while it has
+ * one, the whole card one link to its page. A phone mounts each picture in two album corners, its words centred under it.
  */
 const celebrations = collectionLayout(
   {
     id: 'wedding-planner-celebrations',
     name: 'Celebrations index',
-    description: 'The index of celebrations: a stepped lead, then a ruled list of rows, each with its cover, kind, example note, title, excerpt, and setting, season and scope; the whole row is one link to the celebration.',
+    description: 'The index of celebrations: a stepped lead, then tall pictures three to a line, each over its title, kind, excerpt and example note; the whole card is one link to the celebration.',
     tags: ['celebrations', 'index', 'wedding', 'planner'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
-    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0' } } }, [
-      b.text('row-kind', 'p', { $item: 'categories' }, { name: 'Kind', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-      // The celebration's own note while it is an example, as on its page: a real one, its note cleared, shows none.
-      b.text('row-example-note', 'p', { $item: 'field.exampleNote' }, { name: 'Example note', when: { $item: 'field.exampleNote' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), flexGrow: 1, minWidth: '0', paddingInlineStart: tok('container.gutter'), paddingInlineEnd: tok('space.md') }, tablet: { paddingInline: tok('space.sm') }, phone: { align: 'center', textAlign: 'center', paddingInline: tok('container.gutter') } } }, [
       rowTitle(b, 'row-title', 'h2', 'text.h2'),
-      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
-      rowFacts(b, 'row-facts', [rowFact(b, 'row-fact-setting', 'Setting', 'field.setting'), rowFact(b, 'row-fact-season', 'Season', 'field.season'), rowFact(b, 'row-fact-scope', 'Scope', 'field.scope')]),
-      rowCue(b, 'row-link', 'Read the celebration')
+      b.text('row-kind', 'p', { $item: 'categories' }, { name: 'Kind', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { flexGrow: 1, maxWidth: tok('container.reading') } }),
+      // The celebration's own note while it is an example, as on its page: a real one, its note cleared, shows none.
+      b.text('row-example-note', 'p', { $item: 'field.exampleNote' }, { name: 'Example note', when: { $item: 'field.exampleNote' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
     ]);
-    const picture = b.el('row-picture', 'div', { name: 'Picture', when: { $item: 'cardImage' }, styles: { base: { width: '42%', flexShrink: 0 }, phone: { width: 'fill' } } }, [
-      b.image('row-image', { $item: 'cardImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '3 / 2', objectFit: 'cover' } })
+    // The cover, cropped tall (square on a phone, where it is held into the page by two green album corners, cut out of the picture): the place is
+    // what tells one celebration from another. Its portrait when it has no cover.
+    const tall = { base: { width: 'fill', aspectRatio: '3 / 4', objectFit: 'cover' }, phone: { aspectRatio: '1 / 1', clipPath: 'polygon(16% 0, 100% 0, 100% 84%, 84% 100%, 0 100%, 0 16%)' } } as const;
+    const picture = b.el('row-picture', 'div', { name: 'Picture', collapseEmpty: true, styles: { phone: { background: tok('color.brand'), customCss: 'margin-inline: var(--so-container-gutter)' } } }, [
+      b.image('row-portrait', { $item: 'field.portrait' }, { name: 'Portrait', when: { $item: 'field.portrait' }, unless: { $item: 'cardImage' }, styles: tall }),
+      b.image('row-image', { $item: 'cardImage' }, { name: 'Cover', when: { $item: 'cardImage' }, styles: tall })
     ]);
     const row = b.el(
       'row',
@@ -167,16 +201,15 @@ const celebrations = collectionLayout(
         name: 'Celebration',
         ...ROW_LINK,
         styles: {
-          base: { layout: 'row', align: 'start', gap: tok('space.xl'), paddingBlock: tok('space.xl'), borderBlockEnd: tok('border.default') },
-          phone: { layout: 'stack', gap: tok('space.md') }
+          base: { layout: 'stack', gap: tok('space.md'), minWidth: '0' }
         }
       },
       [picture, words]
     );
     return [
       archiveLead(b, 'Weddings, elopements and gatherings: where each was held, when, and how much of it was planned.'),
-      archiveList(b, 'Celebrations on this page', row),
-      archiveClose(b, 'Planning something like these?', 'Enquire about your date', pageLink('enquire'))
+      archiveList(b, 'Celebrations on this page', row, { base: { layout: 'grid', columns: 3, columnGap: tok('space.2xs'), rowGap: tok('space.2xl') }, phone: { columns: 1, rowGap: tok('space.2xl') } }, true),
+      archiveClose(b, 'Save us a dance.', 'Enquire about your date', pageLink('enquire'), 'line')
     ];
   }
 );

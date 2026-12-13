@@ -343,15 +343,26 @@
 			"label": "Step title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"minHeight"
 			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Open step",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},

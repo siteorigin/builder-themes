@@ -100,7 +100,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	/* The marker: a square and a mono label. */
+	/* The eyebrow: a short line in the display face over the heading. */
 	.map-section__eyebrow {
 		display: inline-flex;
 		align-items: start;
@@ -112,17 +112,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-	}
-	.map-section__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.map-section--tone-inverse) .map-section__eyebrow::before {
-		background: var(--so-color-accent);
 	}
 	.map-section__heading {
 		font-family: var(--so-text-h2-family);
@@ -149,7 +138,7 @@
 		opacity: 0.8;
 	}
 
-	/* The runtime's frame, drawn square with a heavy edge, its show control set at the foot in the marker face with a
+	/* The runtime's frame, drawn square with a heavy edge, its show control set at the foot in the label face with a
 	   square mark. These rules outweigh the runtime's own scoped ones. */
 	/* design-lint-allow selector-weight: the runtime frame styles itself with a scoped class; Rondo draws it over them */
 	.map-section__inner :global(.so-map__frame) {
@@ -193,7 +182,7 @@
 		text-wrap: balance;
 	}
 
-	/* The address line under the frame: a hairline above it, the marker face for the place and the link. */
+	/* The address line under the frame: a hairline above it, the label face for the place and the link. */
 	/* design-lint-allow selector-weight: outweighs the runtime's address line */
 	.map-section__inner :global(.so-map__links) {
 		padding-block-start: var(--so-space-xs);

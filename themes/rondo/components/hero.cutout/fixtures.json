@@ -1,0 +1,203 @@
+{
+	"one-button": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One picture, everywhere it goes",
+			"lead": "We make the poster, the phone version and the side of the bus, and tell you what each of them did.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gm-pears",
+				"alt": "One printed picture shown in several places"
+			}
+		}
+	},
+	"brand": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One picture, everywhere it goes",
+			"lead": "We make the poster, the phone version and the side of the bus, and tell you what each of them did.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gm-pears",
+				"alt": "One printed picture shown in several places"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"dark": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One picture, everywhere it goes",
+			"lead": "We make the poster, the phone version and the side of the bus, and tell you what each of them did.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gm-pears",
+				"alt": "One printed picture shown in several places"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-text": {
+		"props": {
+			"eyebrow": "Surveyors and repairers",
+			"heading": "Accommodation, conservation and responsibility: rooms, records and repairs for the whole of one old building by the water",
+			"lead": "We make the poster, the phone version and the side of the bus, and tell you what each of them did. We make the poster, the phone version and the side of the bus, and tell you what each of them did.",
+			"primaryLabel": "Ask about the whole building at once",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gm-pears",
+				"alt": "One printed picture shown in several places"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One picture, everywhere it goes",
+			"lead": "We make the poster, the phone version and the side of the bus, and tell you what each of them did.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"narrow-copy": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One picture, everywhere it goes",
+			"lead": "We make the poster, the phone version and the side of the bus, and tell you what each of them did.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gm-pears",
+				"alt": "One printed picture shown in several places"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 3
+				}
+			}
+		}
+	},
+	"wide-copy": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One picture, everywhere it goes",
+			"lead": "We make the poster, the phone version and the side of the bus, and tell you what each of them did.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gm-pears",
+				"alt": "One printed picture shown in several places"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "",
+			"heading": "هوية وتغليف وموقع يبدو كل منها من عائلة واحدة",
+			"lead": "نصمم هوية العلامة الصغيرة كاملة، من أول رسم للشعار إلى آخر صفحة في الموقع.",
+			"primaryLabel": "ابدأ مشروعًا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "شاهد الأعمال",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gm-pears",
+				"alt": "One printed picture shown in several places"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"lang": "ar"
+	}
+}

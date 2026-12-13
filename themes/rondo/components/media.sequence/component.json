@@ -1,0 +1,402 @@
+{
+	"componentId": "media.sequence",
+	"contractVersion": 1,
+	"name": "Sequence",
+	"description": "Pictures cut edge to edge in the order they happen, each beside a time and a line of text on a solid block, the sides changing at every cut. Use for the shots of a film, the hours of a day or the stages of a piece of work. Works best with three to six wide pictures.",
+	"category": "media",
+	"tags": [
+		"sequence",
+		"film",
+		"stills",
+		"shots",
+		"storyboard",
+		"timeline",
+		"day",
+		"hours",
+		"pictures",
+		"story",
+		"gallery"
+	],
+	"icon": "film",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "One morning, in order",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true,
+			"group": "Text"
+		},
+		"frames": {
+			"type": "list",
+			"label": "Pictures",
+			"itemLabel": "Picture",
+			"fields": {
+				"time": {
+					"type": "string",
+					"label": "Time",
+					"default": "",
+					"description": "When it happens, as short as 0:40 or 06:15. Leave it empty for no time."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "",
+					"description": "An optional name over the text, such as the film or the piece of work."
+				},
+				"caption": {
+					"type": "string",
+					"label": "Text",
+					"default": "What is happening here, in a few words.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the title leads, such as a project page. The whole row can be clicked."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"time": "06:15",
+					"caption": "The shutters go up and the first light reaches the bench.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"time": "07:40",
+					"caption": "Tools out, kettle on, nobody talking yet.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"time": "09:05",
+					"caption": "The first piece leaves the workshop.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "caption",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"frames.time",
+		"frames.title",
+		"frames.caption",
+		"frames.image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-frame",
+							"list": "frames",
+							"children": [
+								{
+									"kind": "element",
+									"id": "frame",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "time",
+											"tag": "p",
+											"text": {
+												"$item": "time"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "title",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "caption",
+											"tag": "p",
+											"text": {
+												"$item": "caption"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture row",
+			"list": "frames",
+			"styleControls": [
+				"minHeight"
+			],
+			"variables": {
+				"pictureWidthAdjust": {
+					"css": "--sequence-picture-adjust",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How much wider or narrower each picture is beside its words, in hundredths of the row. Each row keeps its own cut.",
+					"min": -10,
+					"max": 10,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": -8,
+							"label": "Wider words"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wider picture"
+						}
+					]
+				}
+			}
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Text block",
+			"list": "frames",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Time",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"list": "frames",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"emphasis": {
+			"label": "Large line",
+			"prop": "variant_emphasis",
+			"default": "time",
+			"options": {
+				"time": {
+					"label": "The time"
+				},
+				"text": {
+					"label": "The text"
+				}
+			}
+		}
+	},
+	"examples": []
+}

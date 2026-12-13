@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Stat: one figure in display type under a heavy ink rule, its unit beside it in the marker face, what it counts below
+	 * Stat: one figure in display type under a heavy ink rule, its unit beside it in the label face, what it counts below
 	 * it and a footnote at the foot saying where the number comes from. No card chrome on paper; the muted and dark tones
 	 * are solid fields. The label comes first in the source, so a screen reader hears what is counted before the number;
 	 * the figure is moved above it on screen.
@@ -43,7 +43,7 @@
 		gap: var(--so-space-lg);
 		width: 100%;
 		padding-block: var(--so-space-md) var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
 		background: none;
 		color: var(--so-color-text);

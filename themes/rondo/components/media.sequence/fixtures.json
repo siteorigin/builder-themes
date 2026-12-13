@@ -1,0 +1,131 @@
+{
+	"photo": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One crossing",
+			"lead": "",
+			"frames": [
+				{
+					"id": "a",
+					"time": "0:00",
+					"caption": "Engine idling. Nobody talks.",
+					"image": {
+						"assetId": "@media:fc-ferry",
+						"alt": "A deckhand in a yellow coat coiling rope on a small ferry in mist"
+					}
+				},
+				{
+					"id": "b",
+					"time": "7:40",
+					"caption": "The heater ticks; rain on the glass.",
+					"image": {
+						"assetId": "@media:fc-ferry-still",
+						"alt": "Wet passenger benches and a thermos in early light"
+					}
+				},
+				{
+					"id": "c",
+					"time": "21:15",
+					"caption": "A lane above the harbour, gulls.",
+					"image": {
+						"assetId": "@media:fc-set",
+						"alt": "A cinema camera and a reflector in a lane"
+					}
+				}
+			]
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"heading": "One working day",
+			"frames": [
+				{
+					"id": "a",
+					"time": "06:15",
+					"caption": "The shutters go up and the first light reaches the bench.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"time": "12:30",
+					"caption": "Lunch on the step, whatever the weather, with the door open.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "Everything that happens before the doors open to the public",
+			"lead": "A long introduction that has to keep to a comfortable measure whatever the width of the page it stands on.",
+			"frames": [
+				{
+					"id": "a",
+					"time": "Wednesday",
+					"caption": "A caption that runs on well past the length anyone planned for it, so the block has to grow and the picture beside it has to keep filling its height without a gap.",
+					"image": {
+						"assetId": "@media:fc-kiln",
+						"alt": "A potter’s hands lifting a glowing bowl from a kiln"
+					}
+				},
+				{
+					"id": "b",
+					"time": "",
+					"caption": "No time on this one.",
+					"image": {
+						"assetId": "@media:fc-kiln-still",
+						"alt": "Unglazed bowls on workshop shelves"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"sound": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One crossing",
+			"lead": "",
+			"frames": [
+				{
+					"id": "a",
+					"time": "0:00",
+					"caption": "Engine idling. Nobody talks.",
+					"image": {
+						"assetId": "@media:fc-ferry",
+						"alt": "A deckhand in a yellow coat coiling rope on a small ferry in mist"
+					}
+				},
+				{
+					"id": "b",
+					"time": "7:40",
+					"caption": "The heater ticks; rain on the glass.",
+					"image": {
+						"assetId": "@media:fc-ferry-still",
+						"alt": "Wet passenger benches and a thermos in early light"
+					}
+				},
+				{
+					"id": "c",
+					"time": "21:15",
+					"caption": "A lane above the harbour, gulls.",
+					"image": {
+						"assetId": "@media:fc-set",
+						"alt": "A cinema camera and a reflector in a lane"
+					}
+				}
+			]
+		},
+		"variants": {
+			"emphasis": "text"
+		}
+	}
+}

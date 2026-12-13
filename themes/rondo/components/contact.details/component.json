@@ -365,7 +365,33 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns"
-			]
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--contact-label-split",
+					"kind": "number",
+					"label": "Label width",
+					"description": "How many of eleven parts of each row the label takes beside its value, from tablet up; the value takes the rest.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 2,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Original"
+						},
+						{
+							"value": 3,
+							"label": "Wide label"
+						},
+						{
+							"value": 5,
+							"label": "Widest label"
+						}
+					]
+				}
+			}
 		},
 		"method": {
 			"nodeId": "method",

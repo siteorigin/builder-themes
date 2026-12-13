@@ -1,0 +1,375 @@
+{
+	"componentId": "media.variants",
+	"contractVersion": 1,
+	"name": "Variants",
+	"description": "Show a series in one fixed frame. Choose a name to change the picture, with a sentence each for what changes and what stays. Use matching front views for book covers, packaging or screens.",
+	"category": "media",
+	"tags": [
+		"variants",
+		"series",
+		"portfolio",
+		"comparison",
+		"artwork",
+		"packaging",
+		"gallery"
+	],
+	"icon": "layers",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Saltmarsh Press",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			]
+		},
+		"items": {
+			"type": "list",
+			"label": "Variants",
+			"itemLabel": "Variant",
+			"titleField": "label",
+			"max": 6,
+			"description": "Use pictures with the same crop, ideally two units wide by three high. The first picture opens the series.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": "New variant",
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Artwork",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "essays",
+					"label": "Essays",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "notes",
+					"label": "Field notes",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "memoir",
+					"label": "The memoir",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"sampleDefault": true
+		},
+		"changes": {
+			"type": "string",
+			"label": "What changes",
+			"default": "Change one letter and the colour behind it.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"stays": {
+			"type": "string",
+			"label": "What stays",
+			"default": "Keep the cobalt, the lime and the trim size.",
+			"multiline": true,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"items.label",
+		"items.image",
+		"changes",
+		"stays"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "sheet",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "repeat",
+							"id": "md-variants",
+							"list": "items",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-label",
+									"tag": "p",
+									"text": {
+										"$item": "label"
+									},
+									"when": {
+										"$item": "image"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "rules",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "changes",
+									"tag": "p",
+									"text": {
+										"$prop": "changes"
+									},
+									"when": {
+										"$prop": "changes"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "stays",
+									"tag": "p",
+									"text": {
+										"$prop": "stays"
+									},
+									"when": {
+										"$prop": "stays"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"background",
+				"color"
+			]
+		},
+		"sheet": {
+			"nodeId": "sheet",
+			"label": "Composition",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"artworkSize": {
+					"css": "--variants-size",
+					"kind": "number",
+					"label": "Artwork size",
+					"description": "How large the artwork stands between the heading and the rules, from tablet up, in hundredths of its own size.",
+					"min": 70,
+					"max": 110,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 110,
+							"label": "Large"
+						}
+					]
+				}
+			}
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"choices": {
+			"nodeId": "choices",
+			"label": "Choices",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Name",
+			"list": "items",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"minHeight",
+				"paddingBlock"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Shared frame",
+			"styleControls": [
+				"aspectRatio",
+				"background"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Artwork",
+			"list": "items",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			]
+		},
+		"rules": {
+			"nodeId": "rules",
+			"label": "Design rules",
+			"styleControls": [
+				"maxWidth",
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"changes": {
+			"nodeId": "changes",
+			"label": "What changes",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"stays": {
+			"nodeId": "stays",
+			"label": "What stays",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "brand",
+			"options": {
+				"brand": {
+					"label": "Brand"
+				},
+				"default": {
+					"label": "Default"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A tea blender’s tin colours",
+			"props": {
+				"heading": "Tern & Co.",
+				"items": [
+					{
+						"id": "blue",
+						"label": "Blue tin",
+						"image": {
+							"assetId": "@media:ar-tern-blue",
+							"alt": "Black tern on pale blue"
+						}
+					},
+					{
+						"id": "cream",
+						"label": "Cream tin",
+						"image": {
+							"assetId": "@media:ar-tern-cream",
+							"alt": "Black tern on cream"
+						}
+					},
+					{
+						"id": "red",
+						"label": "Red tin",
+						"image": {
+							"assetId": "@media:ar-tern-red",
+							"alt": "Black tern on red"
+						}
+					}
+				],
+				"changes": "Change an ink and a word.",
+				"stays": "Keep the bird, the name and the slant."
+			}
+		}
+	]
+}

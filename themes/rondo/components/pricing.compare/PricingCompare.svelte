@@ -2,7 +2,7 @@
 	/**
 	 * Pricing comparison: two to four plans compared feature by feature, as a ruled table. From tablet up the plans are
 	 * columns beside the features, each opened by a heavy rule with its name and price in display type and its period in
-	 * the marker face; the recommended one is the page's solid field, ink from its name down to its button. On a phone
+	 * the label face; the recommended one is the page's solid field, ink from its name down to its button. On a phone
 	 * each feature stacks its plans' values under it, each labelled with its plan, and only the recommended plan keeps
 	 * its field and flag.
 	 */
@@ -14,7 +14,7 @@
 		eyebrow = 'Compare packages',
 		heading = 'What each package includes',
 		headingLevel = 'h2',
-		lead = 'Sample packages and prices: replace them with your own. Every package starts with the same conversation, and fees are agreed in writing before any work begins.',
+		lead = 'Sample packages and prices. Every package starts with the same conversation, and fees are agreed in writing before any work begins.',
 		planOne = { name: 'Identity sprint', price: '$4,000', period: 'From, fixed fee', actionLabel: '', actionLink: null },
 		planTwo = { name: 'Brand system', price: '$9,500', period: 'Fixed fee', actionLabel: '', actionLink: null },
 		planThree = { name: 'Brand and site', price: 'Custom', period: 'Quoted after a call', actionLabel: '', actionLink: null },
@@ -167,17 +167,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.compare__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.compare--tone-inverse) .compare__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.compare__heading {
 		max-width: 14em;
 		font-family: var(--so-text-h2-family);
@@ -259,7 +248,7 @@
 		flex-direction: column;
 		padding-block: var(--so-space-md);
 		padding-inline: 0;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		font-weight: inherit;
 		text-align: start;
 	}

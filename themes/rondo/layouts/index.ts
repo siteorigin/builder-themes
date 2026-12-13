@@ -8,7 +8,12 @@
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { toRichText } from '@shared/richtext';
+import type { RichTextBlock } from '@shared/richtext';
 import { defaultItems } from '../defaults';
+
+/** A heading inside a body of text, one level under the section's own. A text line starting with # stays plain text. */
+const subheading = (text: string): RichTextBlock => ({ type: 'h3', spans: [{ text }] });
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
@@ -55,19 +60,19 @@ export const RONDO_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'team', name: 'Team', description: 'An introduction, the people and a call to action.', category: 'team', tags: ['team', 'people', 'staff', 'who we are'] }, (b) => [intro(b), b.place('team.grid'), b.place('cta.banner', ctaLinks)]),
   pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [intro(b), b.place('blog.posts', { heading: '', count: 6 })]),
-  pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal'] }, (b) => [
+  pageLayout({ id: 'legal', name: 'Policy', description: 'A quiet reading page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal'] }, (b) => [
     intro(b),
     b.place('content.text', {
       eyebrow: '',
-      heading: '',
+      heading: 'What we keep, and why',
       body: [
-        '## Who we are',
-        'Say who runs this website and how to reach you about this policy.',
-        '## What we collect',
-        'List what the site collects (messages sent through its forms, for example) and why.',
-        '## How long we keep it',
-        'Say how long you keep each kind of information, and how someone can ask you to remove theirs.'
-      ].join('\n\n')
+        subheading('Who we are'),
+        ...toRichText('This website is run by the business named in its header. Questions about this policy reach us through the contact page.'),
+        subheading('What we collect'),
+        ...toRichText('When you send us a message we receive your name, your address for a reply and whatever you write. We use them to answer you, and for nothing else.'),
+        subheading('How long we keep it'),
+        ...toRichText('We keep a message for as long as the conversation or the work it leads to needs it. Ask us at any time and we will tell you what we hold, correct it or delete it.')
+      ]
     }, { variant: { layout: 'stacked' } })
   ])
 ];

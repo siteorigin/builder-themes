@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Compact video: one video with an optional caption, sized to its column, a YouTube or Vimeo video or an MP4 or
-	 * WebM video file. Plain on paper, a strong-edged square box as Card, a solid ink field as Dark, with a mono caption.
+	 * WebM video file. Plain on paper, a strong-edged square box as Card, a solid ink field as Dark, with a caption.
 	 * Rondo theme code component (a block).
 	 *
 	 * The player (../runtime/VideoPlayer.svelte) shows a hosted video's Play button, naming the video and its host over

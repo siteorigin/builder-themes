@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Compact map: one place on an OpenStreetMap or Google Maps map with an optional caption, sized to its column.
-	 * Plain on paper, a strong-edged square box as Card, a solid ink field as Dark, with a mono caption.
+	 * Plain on paper, a strong-edged square box as Card, a solid ink field as Dark, with a caption.
 	 * Rondo theme code component (a block).
 	 *
 	 * The map (../runtime/MapFrame.svelte) loads from its provider only when a visitor presses Show map; the address and

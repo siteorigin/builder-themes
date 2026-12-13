@@ -2,7 +2,7 @@
 	/**
 	 * Price list: items grouped under their category, each category opened by a heavy rule with its name in display type
 	 * in a rail at the start and its items beside it as ruled rows: the name and price in display type, a short
-	 * description and mono badges (GF, Vegan, 45 min) beneath. Or two columns that read down the first, then the second.
+	 * description and badges (GF, Vegan, 45 min) beneath. Or two columns that read down the first, then the second.
 	 */
 	import { has } from '../runtime/util.js';
 
@@ -10,7 +10,7 @@
 		eyebrow = 'Price list',
 		heading = 'What each piece of work costs',
 		headingLevel = 'h2',
-		lead = 'Sample prices: replace them with your own. Book one piece of work or the whole project, and every price is agreed in writing before work begins.',
+		lead = 'Sample prices. Book one piece of work or the whole project, and every price is agreed in writing before work begins.',
 		items,
 		note = '',
 		variant_tone = 'default',
@@ -68,7 +68,7 @@
 			</div>
 		{/if}
 		{#if has(groups)}
-			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single']}>
+			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', variant_layout === 'default' && so_o?.groups]}>
 				{#each groups as group (group.key)}
 					<div class="menu__group">
 						{#if has(group.label)}
@@ -145,17 +145,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 	}
-	.menu__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.85em;
-		height: 0.85em;
-		margin-block-start: calc((1lh - 0.85em) / 2);
-		background: var(--so-color-brand);
-	}
-	:where(.menu--tone-inverse) .menu__eyebrow::before {
-		background: var(--so-color-accent);
-	}
 	.menu__heading {
 		max-width: 14em;
 		font-family: var(--so-text-h2-family);
@@ -184,6 +173,7 @@
 
 	/* Each category opens on a heavy rule, its name over its items on a phone. */
 	.menu__groups {
+		--menu-category-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -194,7 +184,7 @@
 		gap: var(--so-space-md);
 		min-width: 0;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.menu__category {
 		font-family: var(--so-text-h2-family);
@@ -270,7 +260,7 @@
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
-	/* Badges in the marker face: small square labels. */
+	/* Badges in the label face: small square labels. */
 	.menu__badges {
 		display: flex;
 		flex-wrap: wrap;
@@ -307,7 +297,7 @@
 		/* Each category in a rail at the start, its items beside it: a price is never a page's width from its name. */
 		:where(.menu--layout-default) .menu__group {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--menu-category-split) / 12) minmax(0, 1fr);
 			gap: var(--so-space-2xl);
 		}
 		:where(.menu--layout-default) .menu__items {

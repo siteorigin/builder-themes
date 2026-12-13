@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample prices: replace them with your own. Pay month to month, or for the year in one go.",
+			"default": "Sample prices. Pay month to month, or for the year in one go.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -670,6 +670,14 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"maxWidth"
 			],
 			"list": "plans"
 		},
