@@ -146,7 +146,11 @@ export function intercom(b: ContentBuilder): string[] {
       ])
     ]),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', heading: 'Nobody in? Leave a message', lead: '', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+    b.place('contact.form', {
+      eyebrow: '', heading: 'Nobody in? Leave a message', lead: '',
+      privacyNotice: ['We use your contact details only to reply to your message.'],
+      endpoint: '', accessKey: ''
+    }, { variant: { tone: 'muted' } })
   ];
 }
 
@@ -191,7 +195,10 @@ export function bookends(b: ContentBuilder): string[] {
 /** A newsletter sign-up as the letter slot in a front door: the brass, the dark behind it, and the one field in the gap. */
 export function letterSlot(b: ContentBuilder): string[] {
   // Not connected to any form service until the author connects it.
-  const signup = b.place('block.signup', { heading: '', lead: '', endpoint: '', accessKey: '' }, {
+  const signup = b.place('block.signup', {
+    heading: '', lead: '', endpoint: '', accessKey: '',
+    privacyNotice: ['Your address is for these letters only. You can unsubscribe at any time.']
+  }, {
     variant: { tone: 'inverse' },
     overrides: {
       root: { base: { border: '0.75rem solid var(--so-color-accent)', radius: '0px', shadow: 'none', maxWidth: 'none' } },

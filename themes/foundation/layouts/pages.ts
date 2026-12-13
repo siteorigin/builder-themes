@@ -251,7 +251,11 @@ export function contactPage(b: ContentBuilder): string[] {
       ])
     ]),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', heading: 'Or put it in writing here', lead: '', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+    b.place('contact.form', {
+      eyebrow: '', heading: 'Or put it in writing here', lead: '',
+      privacyNotice: ['We use your contact details only to reply to your message.'],
+      endpoint: '', accessKey: ''
+    }, { variant: { tone: 'muted' } })
   ];
 }
 

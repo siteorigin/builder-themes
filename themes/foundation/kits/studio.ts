@@ -320,7 +320,10 @@ export const STUDIO_KIT: SiteKit = siteKit(
             { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
             { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' }
           ],
-          submitLabel: 'Request a visit'
+          formName: 'studio-visit',
+          submitLabel: 'Request a visit',
+          privacyNotice: ['We use your details to discuss the room and arrange a visit with you.'],
+          successMessage: 'Thank you. We’ll email within two working days to agree on a time.'
         }, {
           overrides: {
             root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') }, phone: { paddingBlockStart: tok('space.lg') } },

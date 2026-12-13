@@ -119,9 +119,13 @@ const WRITTEN_ON = {
       textStyle: tok('text.lead'),
       background: 'transparent',
       radius: '0px',
-      paddingInline: '0px',
+      paddingInlineStart: '0px',
       paddingBlock: '0px',
-      customCss: 'border-width: 0; line-height: 2.5rem; min-height: 2.5rem; background-image: linear-gradient(to top, color-mix(in srgb, var(--so-color-text) 55%, transparent) 1px, transparent 1px); background-size: 100% 2.5rem'
+      // Each line is a full touch target. The rule follows the line height when the reader enlarges the type.
+      border: '0px solid transparent',
+      lineHeight: 'max(44px, 2.25em)',
+      minHeight: '1lh',
+      customCss: 'background-image: linear-gradient(to top, color-mix(in srgb, var(--so-color-text) 55%, transparent) 1px, transparent 1px); background-size: 100% 1lh'
     }
   }
 };
@@ -206,7 +210,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             ], { start: 'space.md', end: 'space.xl' }),
             row(b, 'next-note', 'The next note', [], [
               b.text('next-title', 'h2', 'A new note, now and then', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
-              b.text('next-text', 'p', 'We write when a project teaches us something. No spam, and you can leave at any time.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
+              b.text('next-text', 'p', 'We write when a project teaches us something worth trying at home.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
             ], { start: 'space.lg', end: 'space.sm' }),
             // Not connected to any form service until the author connects it.
             b.el('your-address', 'div', { name: 'Your address', styles: ANSWERED }, [
@@ -216,9 +220,11 @@ export const JOURNAL_KIT: SiteKit = siteKit(
                 lead: '',
                 fields: [{ label: 'Where shall we send it?', name: 'email', type: 'email', required: true, placeholder: '' }],
                 submitLabel: 'Send me the next one',
+                privacyNotice: ['We use your email only for these notes. You can unsubscribe at any time.'],
+                successMessage: 'Thank you. The next note will come to your inbox.',
                 endpoint: '',
                 accessKey: ''
-              }, { overrides: { ...WRITTEN_ON, oneRow: { base: { border: '0px solid transparent', radius: '0px', background: 'transparent', paddingBlock: '0px', paddingInline: '0px', columnGap: tok('space.md') } } } })
+              }, { overrides: WRITTEN_ON })
             ])
           ])
         ])
@@ -279,7 +285,10 @@ export const JOURNAL_KIT: SiteKit = siteKit(
                   { label: 'What should it say?', name: 'message', type: 'textarea', required: true, placeholder: '' },
                   { label: 'Where can we tell you it is mended?', name: 'email', type: 'email', required: true, placeholder: '' }
                 ],
+                formName: 'corrections',
                 submitLabel: 'Send the correction',
+                privacyNotice: ['We use your email to follow up on the correction. It stays off the page and off our mailing list.'],
+                successMessage: 'Thank you for reading so closely. We’ll check the note and write back.',
                 endpoint: '',
                 accessKey: ''
               }, { overrides: WRITTEN_ON }),

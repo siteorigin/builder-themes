@@ -95,7 +95,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
     id: 'business',
     name: 'Business',
     description:
-      'For a small service business, written as an interior design studio: Home opens on a card model of a room across the whole page, follows one corner of it from card to the finished kitchen and gives a price list, About shows the team at work round the model, and Contact gives the address, what to bring and an FAQ.',
+      'A small service business shown through an interior design studio. Follow a kitchen from a card model to the finished room, compare fees, meet the team and request a first call beside a drawing of the worktop.',
     siteTypes: ['business'],
     tags: ['small business', 'services', 'interior design', 'architect', 'home renovation', 'decorator', 'consultancy', 'local business', 'agency', 'team'],
     sampleSiteName: 'Millbrook Interiors',
@@ -220,24 +220,48 @@ export const BUSINESS_KIT: SiteKit = siteKit(
             b.text('door-hours', 'p', 'Monday to Friday, 9am to 5pm', { name: 'Hours', styles: { base: { textStyle: tok('text.lead') } } })
           ])
         ]),
-        // The first thing to tell them: a worktop from above comes in from the edge of the page, its corner already cut back
-        // from where it was drawn.
-        b.el('hip', 'section', { name: 'The corner', styles: { base: { background: tok('color.background'), color: tok('color.text'), overflow: 'hidden', layout: 'grid', gridTemplate: 'minmax(0, 11fr) minmax(0, 9fr)', align: 'stretch', paddingBlockEnd: tok('space.section') }, phone: { layout: 'stack', gap: '0px', paddingBlockEnd: tok('space.2xl') } } }, [
-          b.el('hip-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', justify: 'end', gap: tok('space.lg'), paddingBlockStart: tok('space.section'), paddingInlineStart: 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))', paddingInlineEnd: tok('space.2xl') }, phone: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), gap: tok('space.md') } } }, [
-            b.text('hip-title', 'h2', 'Where do you catch your hip?', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), maxWidth: '7em', customCss: 'font-size: clamp(3rem, 7vw, 6.5rem); line-height: 1; text-wrap: balance' } } }),
-            b.text('hip-text', 'p', 'Here it was the corner of the worktop, so we cut it back in card. Tell us the first thing you would change.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } } })
-          ]),
-          b.el('worktop', 'div', { name: 'Worktop from above', styles: { base: { layout: 'stack', gap: '0px' }, phone: { paddingInlineStart: '22%', customCss: 'order: -1' } } }, [
-            b.el('drawn-corner', 'div', { name: 'The corner as it was drawn', styles: { base: { minHeight: '28rem', layout: 'stack', borderInlineStart: '3px dashed var(--so-color-brand)', borderBlockEnd: '3px dashed var(--so-color-brand)', customCss: 'flex: 1 1 auto' }, phone: { minHeight: '13rem' } } }, [
-              b.el('cut-corner', 'div', { name: 'The corner as it was cut', styles: { base: { layout: 'row', justify: 'end', align: 'start', gap: tok('space.2xl'), background: tok('color.brand'), radius: '0px 0px 0px 16rem', paddingBlockStart: '4rem', paddingInlineEnd: '3rem', customCss: 'flex: 1 1 auto' }, phone: { radius: '0px 0px 0px 8rem', paddingBlockStart: '2.25rem', paddingInlineEnd: '1.25rem' } } }, [
-                b.el('hob', 'div', { name: 'Hob', styles: { base: { width: '9.5rem', height: '9.5rem', radius: '0.75rem', border: LINE, background: 'radial-gradient(circle, transparent calc(1.4rem - 1px), var(--so-color-mat-soft) 1.4rem calc(1.4rem + 3px), transparent calc(1.4rem + 4px)) 0 0 / 50% 50%', customCss: 'flex: none' }, tablet: { hidden: true }, phone: { hidden: true } } }, []),
-                b.el('sink', 'div', { name: 'Sink', styles: { base: { layout: 'stack', align: 'center', width: '13rem', height: '9.5rem', radius: '1.25rem', border: LINE, background: 'radial-gradient(circle at 50% 62%, var(--so-color-mat-soft) 0.4rem, transparent calc(0.4rem + 1px))', customCss: 'flex: none' }, tablet: { width: '11rem' }, phone: { width: '8.5rem', height: '5.5rem', radius: '0.75rem' } } }, [
+        // The question and the place to answer it face the worktop. Its corner is already cut back from the pencil line.
+        b.el('hip', 'div', { name: 'The corner and the first call', styles: {
+          base: { layout: 'grid', gridTemplate: 'minmax(0, 11fr) minmax(0, 9fr)', align: 'start', paddingBlockEnd: tok('space.2xl') },
+          phone: { layout: 'stack', align: 'stretch', gap: '0px', paddingBlockEnd: '0px' }
+        } }, [
+          b.place('contact.form', {
+            eyebrow: '',
+            heading: 'Where do you catch your hip?',
+            lead: 'Here it was the corner of the worktop. Tell us what gets in your way and we’ll email within two working days to arrange a free first call.',
+            formName: 'first-call',
+            fields: [
+              { label: 'What would you change first?', name: 'message', type: 'textarea', required: true, placeholder: '' },
+              { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' }
+            ],
+            privacyNotice: ['We use your details only to reply about this project. You can leave your home address out.'],
+            submitLabel: 'Arrange a first call',
+            successMessage: 'Thank you. We’ll email you to find a good time for the call.'
+          }, {
+            anchor: 'first-call',
+            overrides: {
+              root: {
+                base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: '0px', paddingInlineStart: 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))', paddingInlineEnd: tok('space.2xl') },
+                tablet: { paddingInlineEnd: tok('space.lg') },
+                phone: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl') }
+              },
+              container: { base: { gridTemplate: 'minmax(0, 1fr)', rowGap: tok('space.xl') } },
+              heading: { base: { textStyle: tok('text.display'), maxWidth: '7em' } },
+              lead: { base: { color: tok('color.text'), maxWidth: '28em' } }
+            }
+          }),
+          b.el('worktop', 'div', { name: 'Worktop from above', styles: { base: { layout: 'stack', gap: '0px' }, phone: { paddingInlineStart: '22%', order: -1 } } }, [
+            b.el('drawn-corner', 'div', { name: 'The corner as it was drawn', styles: { base: { minHeight: '28rem', layout: 'stack', borderInlineStart: '3px dashed var(--so-color-mat-strong)', borderBlockEnd: '3px dashed var(--so-color-mat-strong)', flexGrow: 1 }, phone: { minHeight: '13rem' } } }, [
+              b.el('cut-corner', 'div', { name: 'The corner as it was cut', styles: { base: { layout: 'row', justify: 'end', align: 'start', gap: 'min(var(--so-space-2xl), 4vw)', background: tok('color.mat-strong'), radiusEndStart: 'min(16rem, 50%)', paddingBlockStart: '4rem', paddingInlineEnd: tok('space.2xl'), flexGrow: 1 }, phone: { radiusEndStart: '8rem', paddingBlockStart: '2.25rem', paddingInlineEnd: 'min(1.25rem, 6vw)' } } }, [
+                b.el('hob', 'div', { name: 'Hob', styles: { base: { width: 'min(9.5rem, 14vw)', aspectRatio: '1/1', radius: '0.75rem', border: LINE, background: 'radial-gradient(circle closest-side, transparent calc(60% - 1px), var(--so-color-mat-soft) 60% calc(60% + 3px), transparent calc(60% + 4px)) 0 0 / 50% 50%', flexShrink: 0 }, tablet: { hidden: true }, phone: { hidden: true } } }, []),
+                b.el('sink', 'div', { name: 'Sink', styles: { base: { layout: 'stack', align: 'center', width: 'min(13rem, 18vw)', height: 'min(9.5rem, 14vw)', radius: '1.25rem', border: LINE, background: 'radial-gradient(circle at 50% 62%, var(--so-color-mat-soft) 0.4rem, transparent calc(0.4rem + 1px))', flexShrink: 0 }, tablet: { width: 'min(11rem, 28vw)' }, phone: { width: 'min(8.5rem, 50vw)', height: 'min(5.5rem, 27vw)', radius: '0.75rem' } } }, [
                   b.el('tap', 'div', { name: 'Tap', styles: { base: { width: '0.75rem', height: '3.75rem', radius: '0px 0px 0.375rem 0.375rem', background: tok('color.mat-soft'), marginBlockStart: '-1.5rem' }, phone: { width: '0.5rem', height: '2.25rem', marginBlockStart: '-1rem' } } }, [])
                 ])
               ])
             ]),
             // Three stools drawn up to it, half under the worktop.
-            b.el('stools', 'div', { name: 'Stools', styles: { base: { layout: 'row', justify: 'end', gap: tok('space.xl'), paddingInlineEnd: '3rem' }, tablet: { gap: tok('space.md'), paddingInlineEnd: tok('space.md') }, phone: { gap: tok('space.sm'), paddingInlineEnd: '1.25rem' } } }, [1, 2, 3].map((n) =>
+            b.el('stools', 'div', { name: 'Stools', styles: { base: { layout: 'row', justify: 'end', gap: tok('space.xl'), paddingInlineEnd: tok('space.2xl') }, tablet: { gap: tok('space.md'), paddingInlineEnd: tok('space.md') }, phone: { gap: tok('space.sm'), paddingInlineEnd: 'min(1.25rem, 6vw)' } } }, [1, 2, 3].map((n) =>
               b.el(`stool-${n}`, 'div', { name: 'Stool', styles: { base: { width: '5.5rem', height: '3.25rem', radius: '0px 0px 2.75rem 2.75rem', background: tok('color.mat-soft') }, tablet: { width: '4.5rem', height: '2.75rem' }, phone: { width: '3.25rem', height: '2rem' } } }, [])))
           ])
         ]),
