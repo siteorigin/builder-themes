@@ -36,6 +36,13 @@
 		variant_layout = 'split',
 		slot_gallery = undefined,
 		slot_details = undefined,
+		imageShape = 'square',
+		imageFit = 'cover',
+		thumbnailPosition = 'below',
+		showCompareAt = true,
+		quantityLabel = '',
+		descriptionPosition = 'after',
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -44,6 +51,8 @@
 	} = $props();
 
 	const shop = productDetails(() => ({ product }));
+	const pictured = $derived(!!(shop.variant?.image || shop.product?.images?.nodes?.length || shop.product?.featuredImage));
+	const gallery = $derived(variant_content === 'built-in' ? pictured : !!slot_gallery || so_editing);
 </script>
 
 <section
@@ -53,6 +62,9 @@
 		`product-details--tone-${variant_tone}`,
 		`product-details--content-${variant_content}`,
 		`product-details--layout-${variant_layout}`,
+		variant_layout !== 'stacked' && 'product-details--beside',
+		variant_content === 'built-in' && `product-details--shape-${imageShape}`,
+		variant_content === 'built-in' && `product-details--fit-${imageFit}`,
 		so_o?.root,
 		className
 	]}
@@ -62,23 +74,26 @@
 		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if shop.product}
 			<div class={['product-details__columns', so_o?.columns]}>
-				<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
-					{#if variant_content === 'built-in'}
-						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
-					{:else}
-						{@render slot_gallery?.()}
-					{/if}
-				</div>
+				{#if gallery}
+					<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
+						{#if variant_content === 'built-in'}
+							<ShopGallery {showThumbnails} beside={thumbnailPosition === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
+						{:else}
+							{@render slot_gallery?.()}
+						{/if}
+					</div>
+				{/if}
 				<div class={['product-details__column', 'product-details__details', so_o?.details]}>
 					{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
 					<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
+					{#if showDescription && descriptionPosition === 'before'}<ShopDescription class={so_o?.description} />{/if}
 					{#if variant_content !== 'blocks'}
-						<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={so_o?.price} />
+						<ShopPrice {showCompareAt} money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={so_o?.price} />
 						<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
-						<ShopPurchase {showQuantity} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+						<ShopPurchase {showQuantity} quantityLabel={quantityLabel?.trim()} buttonLabel={buttonLabel?.trim()} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
 					{/if}
 					{@render slot_details?.()}
-					{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
+					{#if showDescription && descriptionPosition === 'after'}<ShopDescription class={so_o?.description} />{/if}
 				</div>
 			</div>
 		{/if}
@@ -112,16 +127,19 @@
 		--product-split: 6;
 	}
 	@media (min-width: 768px) {
-		:where(.product-details--layout-split .product-details__columns) {
+		:where(.product-details--beside .product-details__columns) {
 			display: flex;
 		}
-		:where(.product-details--layout-split .product-details__columns > .product-details__gallery-column) {
+		:where(.product-details--beside .product-details__columns > .product-details__gallery-column) {
 			flex: var(--product-split) 1 0;
 			min-width: 0;
 		}
-		:where(.product-details--layout-split .product-details__columns > .product-details__details) {
+		:where(.product-details--beside .product-details__columns > .product-details__details) {
 			flex: calc(12 - var(--product-split)) 1 0;
 			min-width: 0;
+		}
+		:where(.product-details--layout-reversed .product-details__gallery-column) {
+			order: 1;
 		}
 	}
 </style>
