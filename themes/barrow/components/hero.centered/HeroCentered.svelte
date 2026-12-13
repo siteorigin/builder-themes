@@ -15,8 +15,8 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		note = '',
-		first = { assetId: null, alt: '' },
-		last = { assetId: null, alt: '' },
+		first = { src: null, alt: '' },
+		last = { src: null, alt: '' },
 		slot_products = undefined,
 		variant_height = 'default',
 		variant_tone = 'default',
@@ -27,6 +27,7 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_eager = false,
 		class: className = ''
 	} = $props();
 
@@ -34,7 +35,7 @@
 	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
 	const hasActions = $derived(primary || secondary);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
-	const pictured = $derived(!!first?.src || !!last?.src);
+	const pictured = $derived(has(first) || has(last));
 	const empty = $derived(!pictured && !hasContent && !slot_products);
 </script>
 
@@ -44,10 +45,10 @@
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 	{#if hasContent || pictured}
-		<div class={['hero__stage', first?.src && 'hero__stage--first', last?.src && 'hero__stage--last', !hasContent && 'hero__stage--pictures', so_o?.stage]}>
-			{#if first?.src}
+		<div class={['hero__stage', has(first) && 'hero__stage--first', has(last) && 'hero__stage--last', !hasContent && 'hero__stage--pictures', so_o?.stage]}>
+			{#if has(first)}
 				<div class="hero__frame hero__frame--first">
-					<SoImage image={first} frame={so_px?.first} sizes="auto, (min-width: 54rem) 30vw, 100vw" class={['hero__photo', so_o?.first]} />
+					<SoImage image={first} eager={so_eager} frame={so_px?.first} sizes="auto, (min-width: 54rem) 30vw, 100vw" class={['hero__photo', so_o?.first]} />
 				</div>
 			{/if}
 			{#if hasContent}
@@ -77,9 +78,9 @@
 					</div>
 				</div>
 			{/if}
-			{#if last?.src}
+			{#if has(last)}
 				<div class="hero__frame hero__frame--last">
-					<SoImage image={last} frame={so_px?.last} sizes="auto, (min-width: 54rem) 30vw, 100vw" class={['hero__photo', so_o?.last]} />
+					<SoImage image={last} eager={so_eager && !has(first)} frame={so_px?.last} sizes="auto, (min-width: 54rem) 30vw, 100vw" class={['hero__photo', so_o?.last]} />
 				</div>
 			{/if}
 		</div>

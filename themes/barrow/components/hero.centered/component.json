@@ -161,7 +161,9 @@
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
-		"note"
+		"note",
+		"first",
+		"last"
 	],
 	"parts": {
 		"root": {

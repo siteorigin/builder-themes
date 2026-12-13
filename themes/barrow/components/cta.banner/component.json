@@ -178,7 +178,8 @@
 		"heading",
 		"lead",
 		"primaryLabel",
-		"secondaryLabel"
+		"secondaryLabel",
+		"image"
 	],
 	"outline": {
 		"root": {

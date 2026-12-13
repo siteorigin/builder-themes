@@ -330,7 +330,8 @@
 		"contactHeading",
 		"links.label",
 		"contact.label",
-		"legal.label"
+		"legal.label",
+		"topPicture"
 	],
 	"parts": {
 		"root": {

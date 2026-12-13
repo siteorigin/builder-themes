@@ -17,7 +17,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { assetId: null, alt: '' },
+		image = { src: null, alt: '' },
 		phoneOrder = 'picture',
 		wholePicture = false,
 		mat = 'var(--so-color-surface-alt)',
@@ -42,7 +42,7 @@
 	const hasActions = $derived(primary || secondary);
 	// A second route is a text link. When it is the only route it takes the button's place.
 	const secondaryAppearance = $derived(primary ? 'text' : 'primary');
-	const ticket = $derived(image?.src && variant_layout !== 'stage' && variant_layout !== 'bays' && has(pictureLabel) && has(pictureLink));
+	const ticket = $derived(has(image) && variant_layout !== 'stage' && variant_layout !== 'bays' && has(pictureLabel) && has(pictureLink));
 	// What stands beside the copy from desktop up: the wall's shelf where it has one, else the picture.
 	const shelfBeside = $derived(variant_layout === 'wall' && !!slot_products);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
@@ -56,7 +56,7 @@
 		`hero--layout-${variant_layout}`,
 		`hero--height-${variant_height}`,
 		`hero--phone-${phoneOrder}`,
-		!image?.src && 'hero--no-picture',
+		!has(image) && 'hero--no-picture',
 		!hasContent && 'hero--no-copy',
 		so_o?.root,
 		className

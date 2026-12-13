@@ -150,7 +150,8 @@
 		"heading",
 		"lead",
 		"artist",
-		"transcript"
+		"transcript",
+		"cover"
 	],
 	"parts": {
 		"root": {

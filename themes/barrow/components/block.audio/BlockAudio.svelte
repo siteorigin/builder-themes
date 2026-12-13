@@ -11,7 +11,7 @@
 	let {
 		title = '',
 		artist = '',
-		cover = { assetId: null, alt: '' },
+		cover = { src: null, alt: '' },
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
@@ -39,13 +39,13 @@
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
 	// Only a library recording has a file name to save it under; the link downloads it rather than opening it.
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
-	const empty = $derived(!src && !hasCaption && !hasTranscript && !cover?.src);
+	const empty = $derived(!src && !hasCaption && !hasTranscript && !has(cover));
 </script>
 
 <figure class={['so-audio-block', `so-audio-block--tone-${variant_tone}`, empty && 'so-audio-block--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if cover?.src || hasCaption}
+	{#if has(cover) || hasCaption}
 		<figcaption class={['so-audio-block__track', variant_art === 'wide' && 'so-audio-block__track--wide']}>
-			{#if cover?.src}
+			{#if has(cover)}
 				<div class="so-audio-block__sleeve">
 					<SoImage image={cover} frame={so_px?.cover} sizes={variant_art === 'wide' ? 'auto, (min-width: 48rem) 44rem, 100vw' : 'auto, 10rem'} class={['so-audio-block__cover', so_o?.cover]} />
 				</div>

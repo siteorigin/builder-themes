@@ -13,7 +13,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { assetId: null, alt: '' },
+		image = { src: null, alt: '' },
 		pictureSide = 'start',
 		wholePicture = false,
 		mat = 'var(--so-color-surface-alt)',
@@ -39,8 +39,8 @@
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, `cta--width-${variant_width}`, !hasActions && !hasCopy && 'cta--empty', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['cta__inner', image?.src && 'cta__inner--pictured', pictureSide === 'end' && 'cta__inner--end', so_o?.container]}>
-		{#if image?.src}
+	<div class={['cta__inner', has(image) && 'cta__inner--pictured', pictureSide === 'end' && 'cta__inner--end', so_o?.container]}>
+		{#if has(image)}
 			<div class="cta__frame" style:--cta-mat={wholePicture ? mat : undefined} style:--cta-fit={wholePicture ? 'contain' : undefined}>
 				<SoImage {image} sizes="auto, (min-width: 52rem) 50vw, 100vw" frame={so_px?.media} class={['cta__image', so_o?.media]} />
 			</div>

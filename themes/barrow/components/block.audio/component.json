@@ -99,7 +99,8 @@
 	},
 	"copyFields": [
 		"artist",
-		"transcript"
+		"transcript",
+		"cover"
 	],
 	"parts": {
 		"root": {

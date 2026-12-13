@@ -25,7 +25,7 @@
 		copyright = `© ${new Date().getFullYear()} Site name.`,
 		legal = [],
 		social = [],
-		topPicture = { assetId: null, alt: '' },
+		topPicture = { src: null, alt: '' },
 		slot_newsletter = undefined,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -74,7 +74,7 @@
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && 'footer--columns', groups > 1 && `footer--groups-${groups}`, so_o?.root, className]} id={so_id} data-search-ignore>
-	{#if topPicture?.src}
+	{#if has(topPicture)}
 		<div class={['footer__strip', so_o?.strip]}>
 			<SoImage image={topPicture} sizes="100vw" frame={so_px?.topPicture} class={['footer__strip-picture', so_o?.topPicture]} />
 		</div>
