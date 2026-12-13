@@ -283,7 +283,7 @@
 		position: absolute;
 		inset: 0;
 	}
-	:where(.folio__row:dir(rtl)) .folio__arrow {
+	:where(:global([dir='rtl']) .folio__row) .folio__arrow {
 		display: inline-block;
 		transform: scaleX(-1);
 	}

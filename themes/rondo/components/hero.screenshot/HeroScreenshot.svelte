@@ -513,7 +513,7 @@
 		/* The ground runs off the page's start edge with it; drawn past the box, it never widens the page. */
 		border-image: linear-gradient(var(--hero-title-ground) 0 0) fill 0 / 0 / 0 0 0 100vmax;
 	}
-	.hero__title:where(:dir(rtl)):where(.hero--frame-full:not(.hero--bare) *) {
+	.hero__title:where(:global([dir='rtl'] *)):where(.hero--frame-full:not(.hero--bare) *) {
 		border-image-outset: 0 100vmax 0 0;
 	}
 	.hero__title:where(.hero--tone-muted *) {
@@ -583,7 +583,7 @@
 			color: var(--so-color-on-field, var(--so-color-on-brand));
 			border-image: linear-gradient(var(--hero-step-ground) 0 0) fill 0 / 0 / 0 100vmax 0 0;
 		}
-		.hero__copy:where(.hero--frame-full.hero--bare.hero--layout-default *):where(:not(:first-child)):where(:dir(rtl)) {
+		.hero__copy:where(.hero--frame-full.hero--bare.hero--layout-default *):where(:not(:first-child)):where(:global([dir='rtl'] *)) {
 			border-image-outset: 0 0 0 100vmax;
 		}
 	}

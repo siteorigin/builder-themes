@@ -182,7 +182,7 @@
 	:where(.product-feature--panel.product-feature--layout-featured .product-feature__card) :global(.shop-card__frame) {
 		padding-block-end: min(6cqi, var(--so-space-step, var(--so-space-2xl)));
 	}
-	:where(.product-feature--panel.product-feature--layout-card:dir(rtl) .product-feature__card) :global(.shop-card__frame)::before {
+	:where(:global([dir='rtl']) .product-feature--panel.product-feature--layout-card .product-feature__card) :global(.shop-card__frame)::before {
 		transform: scaleX(-1);
 	}
 	.product-feature__note {

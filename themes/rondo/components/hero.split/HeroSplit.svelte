@@ -150,7 +150,7 @@
 	.hero:where(.hero--tone-default:is(.hero--layout-cover, .hero--layout-column):not(.hero--bare)) {
 		background: linear-gradient(var(--hero-ground) 0 0) 0 0 / 100% calc(100% - var(--so-space-section)) no-repeat var(--so-color-background);
 	}
-	.hero:where(:dir(rtl)) {
+	.hero:where(:global([dir='rtl'] *)) {
 		--hero-bleed-start: 0 100vmax 0 0;
 		--hero-bleed-end: 0 0 0 100vmax;
 	}
@@ -464,7 +464,7 @@
 				calc(100% - var(--hero-riser)) var(--hero-rise)
 			);
 		}
-		.hero__copy:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *):where(:dir(rtl))::before {
+		.hero__copy:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *):where(:global([dir='rtl'] *))::before {
 			transform: scaleX(-1);
 		}
 	}

@@ -215,7 +215,7 @@
 		object-fit: contain;
 		object-position: 0 100%;
 	}
-	:where(.marks--layout-standing .marks__figure:dir(rtl)) :global(.marks__picture) {
+	:where(:global([dir='rtl']) .marks--layout-standing .marks__figure) :global(.marks__picture) {
 		object-position: 100% 100%;
 	}
 	:where(.marks--layout-standing .marks__container:not(.marks__container--stair)) :global(.marks__picture) {

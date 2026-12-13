@@ -128,13 +128,15 @@ p { text-wrap: pretty; }
 .so-js .so-choice-off:not(#so-print) { display: none !important; }
 /* The tight Latin display settings crowd connected and full-width scripts. Keep the chosen sizes, including
    the full-size eyebrow, and give tall glyphs and diacritics room on the next line. */
-:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) {
+/* Exported selectors can infer :dir() from the language. Use the explicit direction for geometry,
+   including a header or footer that stays in its own language above a translated page. */
+:root:is([dir='rtl'], :dir(rtl), :lang(zh), :lang(ja), :lang(ko)) {
   ${TEXT_STYLES.map((t) => `--so-text-${t}-tracking: 0;`).join(' ')}
   --so-text-display-line-height: 1.2; --so-text-poster-line-height: 1.2; --so-text-stat-line-height: 1.2;
   --so-text-h1-line-height: 1.25; --so-text-h2-line-height: 1.25; --so-text-subhead-line-height: 1.25;
   --so-text-h3-line-height: 1.3; --so-text-h4-line-height: 1.35; --so-text-button-line-height: 1.4;
 }
-:root:dir(rtl) { ${TEXT_STYLES.map((t) => `--so-text-${t}-transform: none;`).join(' ')} }
+:root:is([dir='rtl'], :dir(rtl)) { ${TEXT_STYLES.map((t) => `--so-text-${t}-transform: none;`).join(' ')} }
 /* Headings in Chinese, Japanese and Korean break only where a line may; Korean keeps its words whole. */
 :is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, h5, h6) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, h4, h5, h6, p) { word-break: keep-all; }
@@ -258,7 +260,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: var(--so-viewer-nav-gap); }
 .so-viewer__step { flex: none; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
-.so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
+[dir='rtl'] .so-viewer__step svg { transform: scaleX(-1); }
 .so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 @media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
 
@@ -370,7 +372,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* The nudge is movement, so it stays still for a visitor who asks for reduced motion; the colour change still shows. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:where(:not(:disabled, [aria-disabled='true'])):hover::after { inset-inline-start: 3px; } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
-.so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
+[dir='rtl'] .so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *))::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-surface-action, var(--so-surface-ink, var(--so-color-field-action))); --so-btn-fg: var(--so-surface-action-text, var(--so-surface-ink-text, var(--so-color-on-field-action))); --so-btn-bg-hover: var(--so-surface-action-hover, var(--so-surface-ink-hover, color-mix(in srgb, var(--so-color-field-action) 88%, var(--so-color-field)))); }
 @media (hover: hover) { :is(a, button).so-btn--light:where(:not(:disabled, [aria-disabled='true'])):hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); } }
@@ -574,7 +576,7 @@ section.so-not-found .so-not-found__links { border-block-start: var(--so-space-r
     white-space: nowrap;
     user-select: none;
   }
-  .so-not-found:dir(rtl)::after {
+  [dir='rtl'] .so-not-found::after {
     clip-path: polygon(0 0, 33.33% 0, 33.33% var(--rise), 66.67% var(--rise), 66.67% calc(2 * var(--rise)), 100% calc(2 * var(--rise)), 100% 100%, 0 100%);
   }
 }

@@ -107,7 +107,7 @@
 		background-color: var(--intro-ground);
 		color: var(--so-color-text);
 	}
-	.intro:where(:dir(rtl)) {
+	.intro:where(:global([dir='rtl'] *)) {
 		--intro-bleed: 0 100vmax 0 0;
 	}
 	/* A band with a ground of its own ends in a step: its far half, under the lead, runs lower than the near one. The cut
@@ -117,7 +117,7 @@
 		padding-block-end: calc(var(--so-space-2xl) + var(--intro-drop));
 		clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% calc(100% - var(--intro-drop)), 0 calc(100% - var(--intro-drop)));
 	}
-	.intro:where(:dir(rtl)):where(:not(.intro--tone-default).intro--layout-default:not(.intro--pictured)) {
+	.intro:where(:global([dir='rtl'] *)):where(:not(.intro--tone-default).intro--layout-default:not(.intro--pictured)) {
 		clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--intro-drop)), 50% calc(100% - var(--intro-drop)), 50% 100%, 0 100%);
 	}
 	.intro:where(.intro--tone-muted) {
@@ -334,7 +334,7 @@
 		border-image: linear-gradient(var(--intro-block) 0 0) fill 0 / 0 / 0 100vmax 0 0;
 		color: var(--so-color-on-inverse);
 	}
-	.intro__lead:where(.intro--layout-block *):where(:dir(rtl)) {
+	.intro__lead:where(.intro--layout-block *):where(:global([dir='rtl'] *)) {
 		border-image-outset: 0 0 0 100vmax;
 	}
 	.intro__lead:where(.intro--layout-block.intro--tone-inverse *) {

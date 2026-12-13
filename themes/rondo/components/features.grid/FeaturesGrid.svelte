@@ -344,7 +344,7 @@
 			:where(.features__card--linked:hover:has(:global(a.features__link))) .features__title {
 				translate: var(--so-space-xs) 0;
 			}
-			:where(.features__card--linked:hover:has(:global(a.features__link))) .features__title:where(:dir(rtl)) {
+			:where(.features__card--linked:hover:has(:global(a.features__link))) .features__title:where(:global([dir='rtl'] *)) {
 				translate: calc(-1 * var(--so-space-xs)) 0;
 			}
 			:where(.features--layout-two-columns .features__card:hover) .features__title,

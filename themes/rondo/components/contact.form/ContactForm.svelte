@@ -1308,7 +1308,7 @@
 	.so-form__control:where([type='email'], [type='tel'], [type='url']) {
 		direction: ltr;
 	}
-	:where(.so-form__field:dir(rtl)) .so-form__control:where([type='email'], [type='tel'], [type='url']) {
+	:where(:global([dir='rtl']) .so-form__field) .so-form__control:where([type='email'], [type='tel'], [type='url']) {
 		/* The control's own direction is left to right, so its end is the right, where the page's text starts. */
 		text-align: end;
 	}
@@ -1815,7 +1815,7 @@
 			padding-inline: var(--so-space-2xl) 0;
 			border-image: linear-gradient(var(--form-field) 0 0) fill 0 / 0 / 0 100vmax 0 0;
 		}
-		.so-form__rail:where(.so-form--layout-form-first *):where(:dir(rtl)) {
+		.so-form__rail:where(.so-form--layout-form-first *):where(:global([dir='rtl'] *)) {
 			border-image-outset: 0 0 0 100vmax;
 		}
 		.so-form__body:where(.so-form--layout-form-first *) {
@@ -1853,7 +1853,7 @@
 			/* Off the page's end edge. */
 			border-image: linear-gradient(var(--so-color-background) 0 0) fill 0 / 0 / 0 100vmax 0 0;
 		}
-		.so-form__body:where(.so-form--layout-panel *):where(:dir(rtl)) {
+		.so-form__body:where(.so-form--layout-panel *):where(:global([dir='rtl'] *)) {
 			border-image-outset: 0 0 0 100vmax;
 		}
 
@@ -2248,7 +2248,7 @@
 		color: var(--so-form-ink);
 		border-image: linear-gradient(var(--so-form-field) 0 0) fill 0 / 0 / 0 0 0 100vmax;
 	}
-	.so-form__field--opening:where(:dir(rtl)) {
+	.so-form__field--opening:where(:global([dir='rtl'] *)) {
 		border-image-outset: 0 100vmax 0 0;
 	}
 	:where(.so-form__field--opening) .so-form__required {
@@ -2524,7 +2524,7 @@
 		.so-form__route:where(.so-form--layout-marks *):where(:last-child:not(:first-child)) {
 			margin-block-start: auto;
 		}
-		.so-form__direct:where(.so-form--layout-marks *):where(:dir(rtl)) {
+		.so-form__direct:where(.so-form--layout-marks *):where(:global([dir='rtl'] *)) {
 			border-image-outset: 0 0 0 100vmax;
 		}
 	}

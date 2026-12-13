@@ -825,7 +825,7 @@
 		margin-inline-start: var(--so-space-2xs);
 		vertical-align: -0.125em;
 	}
-	.so-header__notice-arrow:where(:dir(rtl)) {
+	.so-header__notice-arrow:where(:global([dir='rtl'] *):not(:global([dir='rtl'] [dir='ltr'] *))) {
 		scale: -1 1;
 	}
 	/* Long, or on a phone, the link takes a row of its own under the words, 44 px tall, and the dot goes. */
@@ -1690,7 +1690,7 @@
 			:where(.so-header__notice-action:hover) .so-header__notice-arrow {
 				translate: 2px 0;
 			}
-			:where(.so-header__notice-action:hover) .so-header__notice-arrow:where(:dir(rtl)) {
+			:where(.so-header__notice-action:hover) .so-header__notice-arrow:where(:global([dir='rtl'] *):not(:global([dir='rtl'] [dir='ltr'] *))) {
 				translate: -2px 0;
 			}
 		}

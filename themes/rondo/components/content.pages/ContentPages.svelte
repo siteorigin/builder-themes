@@ -270,7 +270,7 @@
 		font-size: var(--so-text-h3-size);
 		line-height: 1;
 	}
-	:where(.page-list__card:dir(rtl))::after {
+	:where(:global([dir='rtl']) .page-list__card)::after {
 		scale: -1 1;
 	}
 	:where(.page-list__card) :global(.page-list__title) {
@@ -362,8 +362,8 @@
 		.page-list__card:where(:hover)::after {
 			translate: var(--so-space-xs) 0;
 		}
-		:where(.page-list__card:hover:dir(rtl)) .page-list__name,
-		.page-list__card:where(:hover:dir(rtl))::after {
+		:where(:global([dir='rtl']) .page-list__card:hover) .page-list__name,
+		.page-list__card:where(:global([dir='rtl'] *):hover)::after {
 			translate: calc(-1 * var(--so-space-xs)) 0;
 		}
 	}

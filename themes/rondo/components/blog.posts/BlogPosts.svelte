@@ -473,7 +473,7 @@
 	.posts__arrow::before {
 		content: '→';
 	}
-	.posts__arrow:where(:dir(rtl))::before {
+	.posts__arrow:where(:global([dir='rtl'] *))::before {
 		content: '←';
 	}
 	.posts__text {
@@ -561,7 +561,7 @@
 	.posts__cue::before {
 		content: '→';
 	}
-	.posts__cue:where(:dir(rtl))::before {
+	.posts__cue:where(:global([dir='rtl'] *))::before {
 		content: '←';
 	}
 	:where(.posts--tone-inverse) .posts__cue {
@@ -657,13 +657,13 @@
 		:where(.posts__card:hover) .posts__arrow {
 			translate: var(--so-space-2xs) 0;
 		}
-		:where(.posts__card:hover) .posts__arrow:where(:dir(rtl)) {
+		:where(.posts__card:hover) .posts__arrow:where(:global([dir='rtl'] *)) {
 			translate: calc(var(--so-space-2xs) * -1) 0;
 		}
 		:where(.posts__card:hover) .posts__cue {
 			translate: var(--so-space-xs) 0;
 		}
-		:where(.posts__card:hover) .posts__cue:where(:dir(rtl)) {
+		:where(.posts__card:hover) .posts__cue:where(:global([dir='rtl'] *)) {
 			translate: calc(var(--so-space-xs) * -1) 0;
 		}
 	}
@@ -672,13 +672,13 @@
 		:where(.posts__card:has(a:focus-visible)) .posts__arrow {
 			translate: var(--so-space-2xs) 0;
 		}
-		:where(.posts__card:has(a:focus-visible)) .posts__arrow:where(:dir(rtl)) {
+		:where(.posts__card:has(a:focus-visible)) .posts__arrow:where(:global([dir='rtl'] *)) {
 			translate: calc(var(--so-space-2xs) * -1) 0;
 		}
 		:where(.posts__card:has(a:focus-visible)) .posts__cue {
 			translate: var(--so-space-xs) 0;
 		}
-		:where(.posts__card:has(a:focus-visible)) .posts__cue:where(:dir(rtl)) {
+		:where(.posts__card:has(a:focus-visible)) .posts__cue:where(:global([dir='rtl'] *)) {
 			translate: calc(var(--so-space-xs) * -1) 0;
 		}
 	}
@@ -789,18 +789,18 @@
 		}
 		/* Image left and Image right keep their side of the screen whichever way the text runs; Alternating starts where reading starts. */
 		.posts__card--flip,
-		:where(.posts--layout-image-right) .posts__card--side:where(:dir(ltr)),
-		:where(.posts--layout-image-left) .posts__card--side:where(:dir(rtl)) {
+		:where(.posts--layout-image-right) .posts__card--side:where(:not(:global([dir='rtl'] *))),
+		:where(.posts--layout-image-left) .posts__card--side:where(:global([dir='rtl'] *)) {
 			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-xl)) * (40 + var(--posts-picture-adjust)) / 100);
 		}
 		:where(.posts__card--flip) .posts__media,
-		:where(.posts--layout-image-right .posts__card--side:dir(ltr)) .posts__media,
-		:where(.posts--layout-image-left .posts__card--side:dir(rtl)) .posts__media {
+		:where(.posts--layout-image-right .posts__card--side:not(:global([dir='rtl'] *))) .posts__media,
+		:where(:global([dir='rtl']) .posts--layout-image-left .posts__card--side) .posts__media {
 			grid-area: 1 / 2;
 		}
 		:where(.posts__card--flip) .posts__body,
-		:where(.posts--layout-image-right .posts__card--side:dir(ltr)) .posts__body,
-		:where(.posts--layout-image-left .posts__card--side:dir(rtl)) .posts__body {
+		:where(.posts--layout-image-right .posts__card--side:not(:global([dir='rtl'] *))) .posts__body,
+		:where(:global([dir='rtl']) .posts--layout-image-left .posts__card--side) .posts__body {
 			grid-area: 1 / 1;
 		}
 		/* Alternating is the theme's wide project spreads: the picture two thirds of a wide page (half of a narrower one) and the words

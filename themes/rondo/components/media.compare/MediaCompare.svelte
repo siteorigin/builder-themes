@@ -279,7 +279,7 @@
 			z-index: 1;
 			clip-path: inset(0 calc(100% - var(--proof-cut)) 0 0);
 		}
-		:where(:global(.so-js) .proof--reveal) .proof__frame--first:where(:dir(rtl)) {
+		:where(:global(.so-js) .proof--reveal) .proof__frame--first:where(:global([dir='rtl'] *)) {
 			clip-path: inset(0 0 0 calc(100% - var(--proof-cut)));
 		}
 		:where(:global(.so-js) .proof--reveal) .proof__slider {

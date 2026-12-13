@@ -502,7 +502,7 @@
 		width: 1.125rem;
 		height: 1.125rem;
 	}
-	.so-search__arrow:where(:dir(rtl)) {
+	.so-search__arrow:where(:global([dir='rtl'] *)) {
 		transform: scaleX(-1);
 	}
 	/* Under 24rem the label gives way to an arrow in a square button, and stays its name for screen readers. */

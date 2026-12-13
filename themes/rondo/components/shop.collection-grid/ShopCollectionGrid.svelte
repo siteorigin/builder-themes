@@ -192,7 +192,7 @@
 		height: 1em;
 		justify-self: end;
 	}
-	.collection-grid__arrow:where(:dir(rtl)) {
+	.collection-grid__arrow:where(:global([dir='rtl'] *)) {
 		transform: scaleX(-1);
 	}
 	:where(.collection-grid:not(.collection-grid--editing)) .collection-grid__title::after {

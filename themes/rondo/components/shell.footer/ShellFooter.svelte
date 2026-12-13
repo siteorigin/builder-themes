@@ -442,7 +442,7 @@
 		font-size: clamp(var(--so-text-h3-size), calc(170cqi / var(--footer-name-em)), var(--so-text-display-size));
 		line-height: var(--so-text-display-line-height);
 	}
-	.footer__name:where(:dir(rtl), .footer__name--cjk) {
+	.footer__name:where(:global([dir='rtl'] *):not(:global([dir='rtl'] [dir='ltr'] *)), .footer__name--cjk) {
 		line-height: 1.18;
 		text-indent: 0;
 	}

@@ -339,7 +339,7 @@
 		background: var(--so-color-inverse);
 		pointer-events: none;
 	}
-	.gallery__link:where(:dir(rtl)) {
+	.gallery__link:where(:global([dir='rtl'] *)) {
 		transform: scaleX(-1);
 	}
 	:where(.gallery__item:focus-within) .gallery__link {

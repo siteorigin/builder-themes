@@ -230,7 +230,7 @@
 		background: var(--fold-ink);
 		clip-path: polygon(0 var(--fold-lean), 100% 0, 100% 100%, 0 100%);
 	}
-	.fold__sheet:where(:dir(rtl)) {
+	.fold__sheet:where(:global([dir='rtl'] *)) {
 		clip-path: polygon(0 0, 100% var(--fold-lean), 100% 100%, 0 100%);
 	}
 	:where(.fold__sheet) :global(.fold__media) {
@@ -248,7 +248,7 @@
 		color: var(--fold-field-ink);
 		clip-path: polygon(0 var(--fold-lean), 100% 0, 0 calc(var(--fold-lean) * 2.2));
 	}
-	.fold__flap:where(:dir(rtl)) {
+	.fold__flap:where(:global([dir='rtl'] *)) {
 		clip-path: polygon(100% var(--fold-lean), 0 0, 100% calc(var(--fold-lean) * 2.2));
 	}
 	.fold__mark {
@@ -305,13 +305,13 @@
 		.fold__sheet {
 			clip-path: polygon(var(--fold-lean) 0, 100% 0, 100% 100%, 0 100%);
 		}
-		.fold__sheet:where(:dir(rtl)) {
+		.fold__sheet:where(:global([dir='rtl'] *)) {
 			clip-path: polygon(0 0, calc(100% - var(--fold-lean)) 0, 100% 100%, 0 100%);
 		}
 		.fold__flap {
 			clip-path: polygon(var(--fold-lean) 0, calc(var(--fold-lean) * 2.2) 0, 0 100%);
 		}
-		.fold__flap:where(:dir(rtl)) {
+		.fold__flap:where(:global([dir='rtl'] *)) {
 			clip-path: polygon(calc(100% - var(--fold-lean)) 0, calc(100% - var(--fold-lean) * 2.2) 0, 100% 100%);
 		}
 		.fold__mark {

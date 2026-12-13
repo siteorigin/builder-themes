@@ -134,7 +134,7 @@
 		color: var(--so-color-on-field, var(--so-color-on-brand));
 		text-align: start;
 	}
-	.cta__panel:where(:dir(rtl)) {
+	.cta__panel:where(:global([dir='rtl'] *)) {
 		clip-path: polygon(0 0, 50% 0, 50% var(--cta-step), 100% var(--cta-step), 100% 100%, 0 100%);
 	}
 	:where(.cta--tone-muted) .cta__panel {

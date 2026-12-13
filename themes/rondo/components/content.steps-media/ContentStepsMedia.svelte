@@ -356,7 +356,7 @@
 		:where(.tour:not(.tour--static) .tour__step:not(.tour__step--open):hover) .tour__label {
 			translate: var(--so-space-xs) 0;
 		}
-		:where(.tour:not(.tour--static) .tour__step:not(.tour__step--open):hover) .tour__label:where(:dir(rtl)) {
+		:where(.tour:not(.tour--static) .tour__step:not(.tour__step--open):hover) .tour__label:where(:global([dir='rtl'] *)) {
 			translate: calc(-1 * var(--so-space-xs)) 0;
 		}
 	}

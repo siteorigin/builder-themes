@@ -293,7 +293,7 @@
 		:where(.cutout__figure) :global(.cutout__media) {
 			object-position: 0 0;
 		}
-		:where(.cutout__figure) :global(.cutout__media:where(:dir(rtl))) {
+		:where(.cutout__figure) :global(.cutout__media:where([dir='rtl'] *)) {
 			object-position: 100% 0;
 		}
 		.cutout__copy:where(.cutout--bare *) {

@@ -961,7 +961,7 @@
 	.so-form__control:where([type='email'], [type='tel'], [type='url']) {
 		direction: ltr;
 	}
-	:where(.so-form__field:dir(rtl)) .so-form__control:where([type='email'], [type='tel'], [type='url']) {
+	:where(:global([dir='rtl']) .so-form__field) .so-form__control:where([type='email'], [type='tel'], [type='url']) {
 		/* The control's own direction is left to right, so its end is the right, where the page's text starts. */
 		text-align: end;
 	}

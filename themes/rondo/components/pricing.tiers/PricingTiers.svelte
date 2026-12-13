@@ -225,7 +225,7 @@
 		border-inline-end: var(--so-space-rule, 2px) solid currentColor;
 		transform: translateY(-0.15rem) rotate(var(--tiers-turn, 45deg));
 	}
-	.tiers__mark:where(:dir(rtl)) {
+	.tiers__mark:where(:global([dir='rtl'] *)) {
 		--tiers-turn: -45deg;
 	}
 	.tiers__mark:where([open] > * > *) {

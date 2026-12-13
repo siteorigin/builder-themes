@@ -481,7 +481,7 @@
 			transform: translateX(var(--logos-shift, -50%));
 		}
 	}
-	.logos__track:where(:dir(rtl)) {
+	.logos__track:where(:global([dir='rtl'] *)) {
 		--logos-shift: 50%;
 	}
 </style>

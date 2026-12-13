@@ -310,7 +310,7 @@
 			padding-inline-start: var(--so-space-xl);
 			border-image-outset: 0 100vmax 0 0;
 		}
-		.hero__ask:where(:dir(rtl)):where(.hero--tone-brand *) {
+		.hero__ask:where(:global([dir='rtl'] *)):where(.hero--tone-brand *) {
 			border-image-outset: 0 0 0 100vmax;
 		}
 	}

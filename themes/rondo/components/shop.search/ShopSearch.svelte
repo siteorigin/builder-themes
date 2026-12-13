@@ -222,7 +222,7 @@
 		inline-size: 1.5rem;
 		block-size: 1.5rem;
 	}
-	.shop-search__arrow:where(:dir(rtl)) {
+	.shop-search__arrow:where(:global([dir='rtl'] *)) {
 		transform: scaleX(-1);
 	}
 	.shop-search__hint {

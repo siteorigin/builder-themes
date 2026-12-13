@@ -348,7 +348,7 @@
 		background: var(--so-color-inverse);
 		pointer-events: none;
 	}
-	.carousel__action:where(:dir(rtl)) {
+	.carousel__action:where(:global([dir='rtl'] *)) {
 		transform: scaleX(-1);
 	}
 	@media (hover: hover) {
