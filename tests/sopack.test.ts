@@ -478,7 +478,7 @@ describe('the release record', () => {
     expect(() => firstSizes((s) => [{ ...s[0], height: 401 }, s[1]])).toThrow('at the smaller sizes 640×401, 1280×800;');
     expect(() => firstSizes((s) => [null, s[1]])).toThrow('at the smaller sizes null, 1280×800;');
     // Where the Builder keeps that width, as the file the list gives, and the picture's size it lists.
-    expect(() => firstSizes((s) => [{ ...s[0], file: s[1].file }, s[1]])).toThrow(`${listed[0].sizes[1].file} is not where the 640-pixel ${shown} is kept.`);
+    expect(() => firstSizes((s) => [{ ...s[0], file: s[1].file }, s[1]])).toThrow(`${listed[0].sizes[1].file} is not where the 640-pixel cover of business/home on a desktop is kept.`);
     expect(() => firstSizes((s) => [{ ...s[0], size: s[0].size + 1 }, s[1]])).toThrow(`${listed[0].sizes[0].file} is not the file covers.json lists.`);
     expect(() => firstSizes((s) => [{ ...s[0], sha256: '0'.repeat(64) }, s[1]])).toThrow(`${listed[0].sizes[0].file} is not the file covers.json lists.`);
     // A width whose file is not there, a link to its bytes, one byte changed, too heavy, or drawn at another size.

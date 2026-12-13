@@ -517,7 +517,8 @@ describe('the index', () => {
     const listed = second.read.index.themes[0].releases[0];
     expect(listed.archive).toEqual(first.read.index.themes[0].releases[0].archive);
     expect(listed.offers.covers).toEqual(first.read.index.themes[0].releases[0].offers.covers);
-    expect(listed.offers.renders).toEqual(rebuilt.release.offers.renders);
+    // At their full size alone, as the release was first listed.
+    expect(listed.offers.renders).toEqual(rebuilt.release.offers.renders!.map(({ sizes: _sizes, ...r }) => r));
   });
 
   /** `s`'s next release: a kit of its own (`shop`), and without journal. */
