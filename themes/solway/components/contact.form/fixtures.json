@@ -533,7 +533,8 @@
 				}
 			],
 			"submitLabel": "إرسال"
-		}
+		},
+		"lang": "ar"
 	},
 	"narrow-intro": {
 		"overrides": {
@@ -834,6 +835,478 @@
 		"variants": {
 			"layout": "questions",
 			"tone": "inverse"
+		}
+	},
+	"maximum": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional. Add it if you would rather we called."
+				},
+				{
+					"id": "item-4",
+					"label": "How would you like to meet?",
+					"name": "format",
+					"type": "choice",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "In person",
+							"value": "in-person"
+						},
+						{
+							"id": "choice-2",
+							"label": "Online",
+							"value": "online"
+						},
+						{
+							"id": "choice-3",
+							"label": "No preference",
+							"value": "no-preference"
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"label": "Anything we should know?",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": "",
+					"hint": ""
+				},
+				{
+					"id": "field-1",
+					"label": "A single choice",
+					"name": "single-choice",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "field-2",
+					"label": "Any number of choices",
+					"name": "multiple-choice",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "field-3",
+					"label": "A dropdown",
+					"name": "dropdown",
+					"type": "select",
+					"required": false,
+					"placeholder": "Pick one",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "field-4",
+					"label": "A file",
+					"name": "file",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,.docx",
+					"hint": "PDF or Word, up to 5 MB"
+				},
+				{
+					"id": "field-5",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				},
+				{
+					"id": "field-6",
+					"label": "A checkbox the visitor must tick",
+					"name": "required-checkbox",
+					"type": "checkbox",
+					"required": true
+				},
+				{
+					"id": "field-7",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "card"
+		}
+	},
+	"one-field": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				}
+			],
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"note": ""
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"netlify": {
+		"props": {
+			"provider": "netlify",
+			"formName": "appointments",
+			"fields": [
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to reply about a visit."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "questions",
+			"tone": "muted"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"fields": [],
+			"endpoint": "https://forms.example.com/f/sample",
+			"accessKey": "",
+			"formName": "",
+			"turnstileSiteKey": "",
+			"submitLabel": "",
+			"successMessage": "",
+			"errorMessage": "",
+			"note": "",
+			"offlineMessage": "",
+			"offlinePhone": "",
+			"offlineEmail": "",
+			"redirect": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"hidden-only": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-7",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
+			]
+		}
+	},
+	"missing-labels": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-2",
+					"label": "",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "Email address",
+					"hint": ""
+				},
+				{
+					"id": "item-3",
+					"label": "",
+					"name": "telephone-number",
+					"type": "tel",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional. Add it if you would rather we called."
+				},
+				{
+					"id": "item-5",
+					"label": "",
+					"name": "",
+					"type": "textarea",
+					"required": false,
+					"placeholder": "",
+					"hint": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-send": {
+		"props": {
+			"provider": "netlify",
+			"formName": "appointments",
+			"fields": [
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to reply about a visit."
+						}
+					]
+				}
+			],
+			"submitLabel": "Please send me the timetable for next month and the dates of the drop-in sessions"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"questions-no-answers": {
+		"props": {
+			"endpoint": "",
+			"submitLabel": "Send enquiry",
+			"offlinePhone": "01632 960 214",
+			"offlineEmail": "hello@practice.example",
+			"fields": [
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "questions",
+			"tone": "opening"
+		}
+	},
+	"offline-opening": {
+		"props": {
+			"endpoint": "",
+			"submitLabel": "Send enquiry",
+			"offlinePhone": "01632 960 214",
+			"offlineEmail": "hello@practice.example"
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"editing-the-questions": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "A single choice",
+					"name": "single-choice",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "field-2",
+					"label": "Any number of choices",
+					"name": "multiple-choice",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "field-3",
+					"label": "A dropdown",
+					"name": "dropdown",
+					"type": "select",
+					"required": false,
+					"placeholder": "Pick one",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "field-4",
+					"label": "A file",
+					"name": "file",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,.docx",
+					"hint": "PDF or Word, up to 5 MB"
+				},
+				{
+					"id": "field-5",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				},
+				{
+					"id": "field-6",
+					"label": "A checkbox the visitor must tick",
+					"name": "required-checkbox",
+					"type": "checkbox",
+					"required": true
+				},
+				{
+					"id": "field-7",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
+			],
+			"note": "A star marks a required answer."
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "questions"
 		}
 	}
 }

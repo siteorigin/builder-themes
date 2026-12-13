@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Ask a question",
+			"default": "Request a reply",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Leave your email address and we will reply within one working day. Nothing is sent to anyone else.",
+			"default": "Leave your email address and we’ll get in touch about an appointment.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -198,7 +198,8 @@
 				}
 			],
 			"max": 12,
-			"titleField": "label"
+			"titleField": "label",
+			"description": "Ask only what you need for a reply. Use a clear label for every field and keep private details out of this form."
 		},
 		"provider": {
 			"type": "enum",
@@ -277,7 +278,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Explain how you’ll use the answers. Include a link to your privacy policy if you have one. The notice appears above the send button.",
 			"group": "Messages"
 		},
 		"redirect": {
@@ -405,6 +406,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Send button",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Beside a single field when it fits"
+				},
+				"stack": {
+					"label": "Below the fields"
 				}
 			}
 		}

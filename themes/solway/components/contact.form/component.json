@@ -68,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us what you would like help with and the best way to reach you. We reply within one working day.",
+			"default": "Tell us when you’d like to come in and how best to reach you. We’ll get in touch to agree a time.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -276,7 +276,8 @@
 				}
 			],
 			"max": 12,
-			"titleField": "label"
+			"titleField": "label",
+			"description": "Ask only what you need for a reply. Use a clear label for every field and keep private details out of this form."
 		},
 		"provider": {
 			"type": "enum",
@@ -353,7 +354,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note above the fields",
-			"default": "Please do not include medical history or other sensitive details here. We will ask for what we need when we meet.",
+			"default": "Leave out medical history and other private details. We can talk about those at your appointment.",
 			"multiline": true,
 			"group": "Messages",
 			"sampleDefault": true,
@@ -364,16 +365,16 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Explain how you’ll use the answers. Include a link to your privacy policy if you have one. The notice appears above the send button.",
 			"group": "Messages"
 		},
 		"offlineMessage": {
 			"type": "string",
 			"label": "Notice while it cannot send",
-			"default": "Online enquiries are not switched on yet, so this form cannot send. Please call or email instead.",
+			"default": "Online enquiries are unavailable. Please call or email to arrange a visit.",
 			"multiline": true,
 			"group": "Messages",
-			"description": "Shown above the fields until the form is connected to a form service, with the phone number and email address below, so visitors know to ask another way before they start typing. Empty: the not-connected message of the site’s visitor text, in the page’s language."
+			"description": "Shown with the phone number and email address until the form can send. Leave blank to use the site’s message in the page language."
 		},
 		"offlinePhone": {
 			"type": "string",
@@ -595,7 +596,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
