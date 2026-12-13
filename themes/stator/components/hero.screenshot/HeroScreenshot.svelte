@@ -165,16 +165,17 @@
 		gap: var(--so-space-lg);
 		min-width: 0;
 	}
+	/* Both groups are columns of words, so the heading and the lead can each be given a width of their own. */
 	.hero__title {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
-		align-content: start;
 		min-width: 0;
 	}
 	.hero__copy {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-lg);
-		align-content: start;
 		min-width: 0;
 	}
 	.hero__eyebrow {
@@ -266,7 +267,7 @@
 	}
 	:where(.hero--layout-centered) .hero__title,
 	:where(.hero--layout-centered) .hero__copy {
-		justify-items: center;
+		align-items: center;
 	}
 	:where(.hero--layout-centered) .hero__heading {
 		max-width: 14em;
@@ -423,7 +424,7 @@
 		}
 		.hero__actions {
 			align-items: stretch;
-			justify-self: stretch;
+			align-self: stretch;
 		}
 		/* Centred, the copy would shrink to its widest line and the buttons with it. */
 		:where(.hero--layout-centered) .hero__copy {

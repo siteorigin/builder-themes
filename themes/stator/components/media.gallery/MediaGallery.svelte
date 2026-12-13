@@ -411,7 +411,7 @@
 	.gallery__caption:where(.gallery--arrangement-trail *) {
 		--stop: 2.5rem;
 		position: relative;
-		padding: calc(var(--stop) + var(--so-space-lg)) 0 0;
+		padding: 0;
 		border: 0;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -419,6 +419,10 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		color: inherit;
+	}
+	/* The words keep the stop's room themselves, so no padding on the caption brings them under it. */
+	.gallery__caption-text:where(.gallery--arrangement-trail *) {
+		padding-block-start: calc(var(--stop) + var(--so-space-lg));
 	}
 	.gallery__caption:where(.gallery--arrangement-trail *)::before {
 		content: counter(stop) / '';

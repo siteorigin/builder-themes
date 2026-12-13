@@ -92,14 +92,16 @@
 				</div>
 			{/if}
 			<div class={['example__body', checks && 'example__body--checked', so_o?.body]}>
-				<div class={['example__input-column', so_o?.inputColumn]}>
+				<!-- The divider on the canvas stands between these two parts. Beside a check three columns share the row by another
+				     setting (Brief and draft balance), so they are not offered to it there. -->
+				<div class={['example__input-column', !checks && so_o?.inputColumn]}>
 					<div class={['example__input', so_o?.inputPanel]}>
 						{#if has(inputLabel)}<p data-so-text={so_text?.('inputLabel')} class={['example__label', so_o?.inputLabel]}>{inputLabel}</p>{/if}
 						<!-- dir="auto": an example in another language reads in its own direction. -->
 						<p dir="auto" data-so-text={so_text?.('input')} class={['example__input-text', so_o?.input]}>{input}</p>
 					</div>
 				</div>
-				<div class={['example__output-column', so_o?.outputColumn]}>
+				<div class={['example__output-column', !checks && so_o?.outputColumn]}>
 					<div class={['example__output', so_o?.outputPanel]}>
 						{#if has(outputLabel)}<p data-so-text={so_text?.('outputLabel')} class={['example__label', so_o?.outputLabel]}>{outputLabel}</p>{/if}
 						<div class={['example__clip', capped && 'example__clip--capped']} style="--example-cap: {limit}">

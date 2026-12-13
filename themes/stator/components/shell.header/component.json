@@ -318,7 +318,8 @@
 			"nodeId": "navList",
 			"label": "Navigation list",
 			"styleControls": [
-				"columnGap"
+				"columnGap",
+				"rowGap"
 			]
 		}
 	}

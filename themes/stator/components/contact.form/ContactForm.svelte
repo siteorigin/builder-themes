@@ -1737,9 +1737,20 @@
 	}
 
 	@media (min-width: 1024px) {
-		/* Line up the lead with the answer below it. */
+		/* Line up the lead with the answer below it: the two rows share the page's columns, and the form, whose width is
+		   set on the panel, is what sizes the first. Nothing else in that column may widen it. */
+		.so-form__inner:where(:has(> .so-form__intro--paired + .so-form__panel--reply)) {
+			--form-pad: 0px;
+			container-type: inline-size;
+			grid-template-columns: auto minmax(0, 1fr);
+			column-gap: var(--form-gap);
+		}
+		.so-form__inner:where(:is(.so-form--tone-inverse, .so-form--tone-stage) *) {
+			--form-pad: var(--so-space-lg);
+		}
 		.so-form__intro--paired {
-			grid-template-columns: minmax(0, calc((100% - var(--form-gap)) * 8 / 12)) minmax(0, 1fr);
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
 			column-gap: var(--form-gap);
 			align-items: center;
 		}
@@ -1748,13 +1759,26 @@
 		}
 		:where(.so-form__intro--paired) .so-form__heading {
 			grid-column: 1;
+			justify-self: stretch;
+			contain: inline-size;
+			margin-inline-end: calc(var(--form-pad) / -3);
 		}
 		:where(.so-form__intro--paired) .so-form__lead {
-			padding-inline-start: var(--form-gap);
+			padding-inline-start: calc(var(--form-gap) + var(--form-pad) / 3);
 		}
 		.so-form__panel--reply {
 			grid-template-columns: minmax(0, calc((100% - var(--form-gap)) * var(--form-work) / 12)) minmax(0, 1fr);
 			padding-block-start: var(--so-space-2xl);
+		}
+		.so-form__panel--reply:where(.so-form__intro--paired + *) {
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+		}
+		.so-form__form:where(.so-form__intro--paired + .so-form__panel--reply > *) {
+			inline-size: calc((100cqi - 2 * var(--form-pad) - var(--form-gap)) * var(--form-work) / 12);
+		}
+		.so-form__messages:where(.so-form__intro--paired + .so-form__panel--reply > *) {
+			contain: inline-size;
 		}
 		.so-form__reply {
 			grid-area: 1 / 2 / 3 / 3;
