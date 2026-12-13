@@ -1,12 +1,30 @@
 {
 	"no-thumbnails": {
-		"props": {
-			"showThumbnails": false
+		"variants": {
+			"thumbnails": "none"
 		}
 	},
-	"beside-without-thumbnails": {
+	"beside": {
 		"props": {
-			"showThumbnails": false
+			"pictureShape": "square",
+			"pictureFit": "cover"
+		},
+		"variants": {
+			"thumbnails": "beside"
+		}
+	},
+	"portrait": {
+		"props": {
+			"pictureShape": "portrait"
+		},
+		"variants": {
+			"thumbnails": "below"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"pictureShape": "landscape"
 		},
 		"variants": {
 			"thumbnails": "beside"

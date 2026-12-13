@@ -3,5 +3,16 @@
 		"props": {
 			"showCompareAt": false
 		}
+	},
+	"regular-price": {
+		"props": {
+			"showCompareAt": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"showCompareAt": true
+		}
 	}
 }

@@ -1,13 +1,37 @@
 {
 	"own-labels": {
 		"props": {
-			"quantityLabel": "A quantity label",
-			"buttonLabel": "A button label"
+			"quantityLabel": "Number of team licences",
+			"buttonLabel": "Add to basket"
 		}
 	},
 	"no-quantity": {
 		"props": {
 			"showQuantity": false
+		}
+	},
+	"long-label": {
+		"props": {
+			"buttonLabel": "Add the complete set of planning and handover templates to the basket"
+		}
+	},
+	"stacked": {
+		"props": {
+			"quantityLabel": " ",
+			"buttonLabel": " "
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quantityLabel": "الكمية",
+			"buttonLabel": "أضف إلى السلة"
+		},
+		"variants": {
+			"layout": "row"
 		}
 	}
 }

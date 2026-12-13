@@ -1,10 +1,5 @@
 <script>
-	/**
-	 * Add to cart, plain: the stock of the options chosen in the Product details section around it, a quantity (unless
-	 * it is turned off) and the button that adds them to the cart, with the site's own words wherever a label is left
-	 * empty. Outside that section it tells the editor where it belongs and shows visitors nothing. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
-	 */
+	/** Stock, quantity and an action that follows the availability of the current selection. */
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import ShopPurchase from '../runtime/ShopPurchase.svelte';
 	import { productAround } from '../runtime/shop.svelte.js';
@@ -13,6 +8,7 @@
 		showQuantity = true,
 		quantityLabel = '',
 		buttonLabel = '',
+		variant_layout = 'row',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -21,9 +17,17 @@
 	const shop = productAround();
 </script>
 
-<div class={['product-purchase', so_o?.root, className]} id={so_id}>
+<div class={['product-purchase', `product-purchase--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
 	{#if shop}
-		<ShopPurchase {showQuantity} {quantityLabel} {buttonLabel} rootClass={so_o?.purchase} quantityClass={so_o?.quantity} buttonClass={so_o?.button} stockClass={so_o?.stock} />
+		<ShopPurchase
+			{showQuantity}
+			quantityLabel={quantityLabel?.trim()}
+			buttonLabel={buttonLabel?.trim()}
+			rootClass={so_o?.purchase}
+			quantityClass={so_o?.quantity}
+			buttonClass={so_o?.button}
+			stockClass={so_o?.stock}
+		/>
 	{:else}
 		<ShopHint needs="Product details" />
 	{/if}
@@ -33,6 +37,7 @@
 	/* design-lint-allow-component selector-weight: the runtime's shop pieces carry a scoped class of their own (a class and Svelte's hash), so restyling a piece's part takes this component's class beside the part's: it is not a copy of the theme's rule, and a placement's part classes still arrive after it */
 	.product-purchase {
 		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	/* Purchase: a mono stock line, a joined quantity stepper, one primary action. */
 	.product-purchase :global(.shop-buy) {
@@ -55,8 +60,8 @@
 		align-items: stretch;
 	}
 	.product-purchase :global(.shop-buy__quantity) {
-		overflow: hidden;
-		border: 1px solid color-mix(in srgb, var(--so-color-text) 40%, var(--so-color-border));
+		overflow: clip;
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 55%, var(--so-color-border));
 		border-radius: var(--so-radius-button);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
@@ -69,28 +74,16 @@
 	}
 	.product-purchase :global(.shop-buy__quantity button:focus-visible),
 	.product-purchase :global(.shop-buy__quantity input:focus-visible) {
-		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline: 2px solid var(--so-color-focus);
 		outline-offset: -3px;
 	}
-	/* On a dark band the quiet text is a softer shade of the band's own text; the controls keep their light surfaces. */
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-options__legend),
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-buy__stock),
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-buy__result),
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-price__was),
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-filters__sort > label),
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-filters__legend),
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-filters__price label),
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-filters__count),
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-filters__option > span) {
+	.product-purchase :global(.shop-buy__button:disabled) {
+		cursor: default;
+		box-shadow: none;
+	}
+	.product-purchase:where(.product-purchase--layout-stacked) :global(.shop-buy__button) { flex-basis: 100%; }
+	:where(:global([class*='--tone-inverse'])) .product-purchase :global(.shop-buy__stock),
+	:where(:global([class*='--tone-inverse'])) .product-purchase :global(.shop-buy__result) {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 76%, transparent);
-	}
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-options__chosen) {
-		color: var(--so-color-on-inverse);
-	}
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-filters__group) {
-		border-color: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
-	}
-	:where([class*='--tone-inverse']) .product-purchase :global(.shop-filters__wrong) {
-		color: var(--so-color-error-on-inverse);
 	}
 </style>

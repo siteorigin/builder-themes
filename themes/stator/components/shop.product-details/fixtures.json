@@ -3,15 +3,21 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to basket"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "split",
+			"content": "built-in"
 		}
 	},
 	"dropdowns-and-no-extras": {
 		"props": {
 			"optionStyle": "dropdowns",
-			"showThumbnails": false,
+			"thumbnails": "none",
+			"descriptionPosition": "none",
 			"showQuantity": false,
-			"showDescription": false
+			"showCompareAt": false
 		}
 	},
 	"details-after-controls": {
@@ -20,7 +26,7 @@
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A sentence of your own after the built-in controls, such as how an order is sent."
+					"text": "The download link arrives by email after checkout."
 				}
 			]
 		}
@@ -35,9 +41,17 @@
 					"component": "shop.product-gallery",
 					"variants": {
 						"thumbnails": "beside"
+					},
+					"props": {
+						"pictureFit": "contain",
+						"pictureShape": "square"
 					}
 				}
 			]
+		},
+		"props": {
+			"pictureShape": "portrait",
+			"showCompareAt": false
 		}
 	},
 	"own-blocks": {
@@ -63,7 +77,7 @@
 				{
 					"component": "shop.purchase",
 					"props": {
-						"buttonLabel": "A button label"
+						"buttonLabel": "Add to basket"
 					}
 				}
 			]
@@ -82,7 +96,7 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to basket"
 		},
 		"overrides": {
 			"description": {
@@ -93,6 +107,237 @@
 					}
 				}
 			}
+		}
+	},
+	"no-image": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "samples",
+				"handle": "item-1",
+				"id": "gid://shopify/Product/1002"
+			},
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-image-blocks": {
+		"variants": {
+			"content": "blocks"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery"
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price"
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "dropdowns"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add to basket"
+					}
+				}
+			]
+		},
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "samples",
+				"handle": "item-1",
+				"id": "gid://shopify/Product/1002"
+			},
+			"showVendor": true
+		}
+	},
+	"no-image-stacked": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "samples",
+				"handle": "item-1",
+				"id": "gid://shopify/Product/1002"
+			},
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		}
+	},
+	"sold-out": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "samples",
+				"handle": "item-2",
+				"id": "gid://shopify/Product/1003"
+			},
+			"showQuantity": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty-gallery": {
+		"variants": {
+			"content": "own-gallery",
+			"tone": "muted"
+		}
+	},
+	"empty-details": {
+		"variants": {
+			"content": "blocks",
+			"tone": "inverse"
+		}
+	},
+	"long-title": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "samples",
+				"handle": "item-3",
+				"id": "gid://shopify/Product/1004"
+			},
+			"buttonLabel": "Add the complete product development bundle to the shopping basket",
+			"descriptionPosition": "before",
+			"pictureFit": "cover",
+			"pictureShape": "portrait",
+			"pinGallery": false
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"galleryShare": 8
+				}
+			}
+		}
+	},
+	"large-picture": {
+		"props": {
+			"pictureShape": "square",
+			"pictureFit": "cover",
+			"optionStyle": "dropdowns",
+			"thumbnails": "beside"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"galleryShare": 8
+				}
+			}
+		}
+	},
+	"stacked": {
+		"props": {
+			"descriptionPosition": "before",
+			"showVendor": true,
+			"showCompareAt": false,
+			"thumbnails": "beside"
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"narrow-gallery": {
+		"props": {
+			"pictureShape": "portrait",
+			"thumbnails": "beside",
+			"showVendor": true,
+			"optionStyle": "swatches"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"galleryShare": 4
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quantityLabel": "العدد",
+			"buttonLabel": "أضف إلى السلة",
+			"pictureFit": "contain",
+			"thumbnails": "beside"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"custom-gallery": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "samples",
+				"handle": "item-1",
+				"id": "gid://shopify/Product/1002"
+			},
+			"showVendor": true
+		},
+		"variants": {
+			"content": "own-gallery"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "This edition comes as a download. It includes both printable and editable files."
+				}
+			]
+		}
+	},
+	"all-options": {
+		"variants": {
+			"content": "blocks",
+			"tone": "inverse"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"variants": {
+						"thumbnails": "beside"
+					},
+					"props": {
+						"pictureShape": "square"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price"
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "swatches"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"variants": {
+						"layout": "stacked"
+					}
+				}
+			]
 		}
 	}
 }

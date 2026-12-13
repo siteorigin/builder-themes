@@ -2,7 +2,7 @@
 	"componentId": "shop.product-details",
 	"contractVersion": 1,
 	"name": "Product details",
-	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns.",
+	"description": "A product with a gallery, price, options and purchase controls. Choose a built-in layout or add your own gallery and details. Empty slots fall back to the built-in controls on the published page.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -20,7 +20,7 @@
 			"label": "Product",
 			"bindingKind": "product",
 			"default": null,
-			"description": "Empty: the product the page’s address names."
+			"description": "Leave empty to use the product named by the page address."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -54,6 +54,132 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
+		"showVendor": {
+			"type": "boolean",
+			"label": "Show vendor",
+			"default": false
+		},
+		"descriptionPosition": {
+			"type": "enum",
+			"label": "Product description",
+			"default": "after",
+			"options": [
+				{
+					"value": "before",
+					"label": "Below the title"
+				},
+				{
+					"value": "after",
+					"label": "After the details"
+				},
+				{
+					"value": "none",
+					"label": "Hide description"
+				}
+			]
+		},
+		"pinGallery": {
+			"type": "boolean",
+			"label": "Keep gallery in view",
+			"default": true,
+			"description": "Keep the gallery beside the options while scrolling, only when it fits below the header.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					}
+				}
+			],
+			"group": "Gallery"
+		},
+		"thumbnails": {
+			"type": "enum",
+			"label": "Thumbnails",
+			"default": "below",
+			"options": [
+				{
+					"value": "below",
+					"label": "Below"
+				},
+				{
+					"value": "beside",
+					"label": "Beside"
+				},
+				{
+					"value": "none",
+					"label": "Hide thumbnails"
+				}
+			],
+			"description": "Beside moves below in narrow columns.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			],
+			"group": "Gallery"
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape · 4:3"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait · 4:5"
+				}
+			],
+			"description": "Use the same frame for every picture.",
+			"group": "Gallery",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
+		"pictureFit": {
+			"type": "enum",
+			"default": "contain",
+			"label": "Picture fit",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Keep the whole product in view or crop around the centre of the picture.",
+			"group": "Gallery",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
 		"optionStyle": {
 			"type": "enum",
 			"label": "Options as",
@@ -72,64 +198,144 @@
 					"label": "Swatches"
 				}
 			],
-			"group": "Built-in arrangement"
+			"group": "Buying controls",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "own-gallery"
+					}
+				}
+			]
 		},
-		"showVendor": {
+		"showCompareAt": {
 			"type": "boolean",
-			"label": "Show vendor",
-			"default": false
-		},
-		"showThumbnails": {
-			"type": "boolean",
-			"label": "Show thumbnails",
+			"label": "Show the regular price on sale",
 			"default": true,
-			"group": "Built-in arrangement"
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "own-gallery"
+					}
+				}
+			],
+			"group": "Buying controls"
 		},
 		"showQuantity": {
 			"type": "boolean",
 			"label": "Show quantity",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Buying controls",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "own-gallery"
+					}
+				}
+			]
 		},
-		"showDescription": {
-			"type": "boolean",
-			"label": "Show description",
-			"default": true
+		"quantityLabel": {
+			"type": "string",
+			"label": "Quantity label",
+			"default": "",
+			"description": "The name read by screen readers. Leave empty to use the site’s wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 72,
+			"group": "Buying controls"
 		},
 		"buttonLabel": {
 			"type": "string",
-			"label": "Add to cart label",
+			"label": "Button label",
 			"default": "",
-			"group": "Built-in arrangement",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave empty to use the site’s wording.",
+			"maxLength": 72,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "own-gallery"
+					}
+				}
+			],
+			"group": "Buying controls"
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave empty to use the site’s wording."
 		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave empty to use the site’s wording."
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave empty to use the site’s wording."
 		},
 		"retryLabel": {
 			"type": "string",
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave empty to use the site’s wording.",
+			"maxLength": 72
 		}
 	},
 	"parts": {
@@ -196,6 +402,13 @@
 				"aspectRatio",
 				"radius",
 				"background"
+			]
+		},
+		"thumbnails": {
+			"nodeId": "thumbnails",
+			"label": "Thumbnails",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"thumbnail": {
@@ -273,6 +486,22 @@
 				"gap"
 			]
 		},
+		"stock": {
+			"nodeId": "stock",
+			"label": "Stock",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"quantity": {
+			"nodeId": "quantity",
+			"label": "Quantity",
+			"styleControls": [
+				"border",
+				"radius"
+			]
+		},
 		"button": {
 			"nodeId": "button",
 			"label": "Add to cart button",
@@ -315,11 +544,11 @@
 	"slots": {
 		"gallery": {
 			"label": "Gallery column",
-			"description": "Shown with your own gallery or your own blocks."
+			"description": "Add a Product gallery or your own content. Choose Your own gallery or Your own blocks to show it."
 		},
 		"details": {
 			"label": "Details column",
-			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
+			"description": "Add blocks below the buying controls. With Your own blocks, anything placed here replaces the price, options and purchase controls."
 		}
 	},
 	"variantAxes": {
