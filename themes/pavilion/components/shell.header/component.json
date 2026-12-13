@@ -193,6 +193,28 @@
 			"default": true
 		}
 	},
+	"shownWhen": {
+		"noticeTag": {
+			"has": [
+				"notice"
+			]
+		},
+		"noticeLabel": {
+			"has": [
+				"notice",
+				"noticeLink"
+			]
+		},
+		"ctaLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"action"
+				]
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

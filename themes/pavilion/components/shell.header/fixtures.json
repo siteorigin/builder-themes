@@ -684,5 +684,620 @@
 				}
 			}
 		}
+	},
+	"blank-identity": {
+		"props": {
+			"siteName": "",
+			"logo": {
+				"assetId": null,
+				"alt": ""
+			},
+			"links": [],
+			"ctaLabel": "Visit",
+			"ctaLink": {
+				"type": "none",
+				"target": ""
+			},
+			"noticeTag": "Today",
+			"notice": "",
+			"noticeLabel": "See times",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"cleared-menu-items": {
+		"props": {
+			"links": [
+				{
+					"id": "n0",
+					"label": "What’s on",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-0"
+					},
+					"sub": false
+				},
+				{
+					"id": "n2",
+					"label": "  ",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-2"
+					},
+					"sub": false
+				},
+				{
+					"id": "n1",
+					"label": "Bring a friend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-1"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-3"
+					},
+					"sub": false
+				},
+				{
+					"id": "blank",
+					"label": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": true
+				}
+			]
+		}
+	},
+	"wide-logo-and-name": {
+		"props": {
+			"siteName": "MillbrookCommunityWorkshop",
+			"logo": {
+				"assetId": "@media:charity-hands",
+				"alt": "Hands passing a box of vegetables"
+			},
+			"logoSize": "large",
+			"showSiteName": true,
+			"links": [
+				{
+					"id": "n0",
+					"label": "What’s on",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-0"
+					},
+					"sub": false
+				},
+				{
+					"id": "n1",
+					"label": "Bring a friend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-1"
+					},
+					"sub": true
+				},
+				{
+					"id": "n2",
+					"label": "Our hall",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-2"
+					},
+					"sub": false
+				},
+				{
+					"id": "n3",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-3"
+					},
+					"sub": false
+				}
+			],
+			"ctaLabel": "See visiting hours",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"notice": "Meet by the garden gate.",
+			"noticeTag": "CommunityWorkshopSaturdayMorning",
+			"noticeLabel": "Map",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.org/directions"
+			}
+		}
+	},
+	"logo-alone": {
+		"props": {
+			"siteName": "Open Hands",
+			"logo": {
+				"assetId": "@media:charity-hands",
+				"alt": "Hands passing a box of vegetables"
+			},
+			"logoSize": "small",
+			"showSiteName": false,
+			"links": [
+				{
+					"id": "n0",
+					"label": "What’s on",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-0"
+					},
+					"sub": false
+				},
+				{
+					"id": "n1",
+					"label": "Bring a friend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-1"
+					},
+					"sub": true
+				},
+				{
+					"id": "n2",
+					"label": "Our hall",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-2"
+					},
+					"sub": false
+				},
+				{
+					"id": "n3",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-3"
+					},
+					"sub": false
+				}
+			]
+		}
+	},
+	"maximum-menu": {
+		"props": {
+			"links": [
+				{
+					"id": "page-0",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-0"
+					},
+					"sub": false
+				},
+				{
+					"id": "page-1",
+					"label": "Visit / Opening times",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-1"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-2",
+					"label": "Visit / Food table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-2"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-3",
+					"label": "Visit / Shared lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-3"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-4",
+					"label": "Visit / Family mornings",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-4"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-5",
+					"label": "Visit / Travel",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-5"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-6",
+					"label": "Visit / Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-6"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-7",
+					"label": "Visit / Access",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-7"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-8",
+					"label": "Volunteer",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-8"
+					},
+					"sub": false
+				},
+				{
+					"id": "page-9",
+					"label": "Volunteer / Opening times",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-9"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-10",
+					"label": "Volunteer / Food table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-10"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-11",
+					"label": "Volunteer / Shared lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-11"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-12",
+					"label": "Volunteer / Family mornings",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-12"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-13",
+					"label": "Volunteer / Travel",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-13"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-14",
+					"label": "Volunteer / Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-14"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-15",
+					"label": "Volunteer / Access",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-15"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-16",
+					"label": "About us",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-16"
+					},
+					"sub": false
+				},
+				{
+					"id": "page-17",
+					"label": "About us / Opening times",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-17"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-18",
+					"label": "About us / Food table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-18"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-19",
+					"label": "About us / Shared lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-19"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-20",
+					"label": "About us / Family mornings",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-20"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-21",
+					"label": "About us / Travel",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-21"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-22",
+					"label": "About us / Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-22"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-23",
+					"label": "About us / Access",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-23"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-24",
+					"label": "Get in touch",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-24"
+					},
+					"sub": false
+				},
+				{
+					"id": "page-25",
+					"label": "Get in touch / Opening times",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-25"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-26",
+					"label": "Get in touch / Food table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-26"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-27",
+					"label": "Get in touch / Shared lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-27"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-28",
+					"label": "Get in touch / Family mornings",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-28"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-29",
+					"label": "Get in touch / Travel",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-29"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-30",
+					"label": "Get in touch / Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-30"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-31",
+					"label": "Get in touch / Access",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-31"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-32",
+					"label": "Our neighbourhood",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-32"
+					},
+					"sub": false
+				},
+				{
+					"id": "page-33",
+					"label": "Our neighbourhood / Opening times",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-33"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-34",
+					"label": "Our neighbourhood / Food table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-34"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-35",
+					"label": "Our neighbourhood / Shared lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-35"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-36",
+					"label": "Our neighbourhood / Family mornings",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-36"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-37",
+					"label": "Our neighbourhood / Travel",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-37"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-38",
+					"label": "Our neighbourhood / Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-38"
+					},
+					"sub": true
+				},
+				{
+					"id": "page-39",
+					"label": "Our neighbourhood / Access",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-39"
+					},
+					"sub": true
+				}
+			],
+			"ctaLabel": "Join us",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"arabic-menu": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مركز الحي",
+			"logo": {
+				"assetId": "@media:charity-hands",
+				"alt": "Hands passing a box of vegetables"
+			},
+			"links": [
+				{
+					"id": "n0",
+					"label": "الزيارات",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-0"
+					},
+					"sub": false
+				},
+				{
+					"id": "n1",
+					"label": "مواعيد العمل",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-1"
+					},
+					"sub": true
+				},
+				{
+					"id": "n2",
+					"label": "الحديقة",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-2"
+					},
+					"sub": false
+				},
+				{
+					"id": "n3",
+					"label": "اتصل بنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-3"
+					},
+					"sub": false
+				}
+			],
+			"notice": "طاولة الغداء مفتوحة للجميع",
+			"noticeTag": "الأربعاء",
+			"noticeLabel": "مواعيد الغداء",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"ctaLabel": "خطط لزيارتك",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"surface": "inverse"
+		}
 	}
 }
