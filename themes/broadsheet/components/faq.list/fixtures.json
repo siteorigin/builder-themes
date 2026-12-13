@@ -15,7 +15,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Issues are posted in the first week of March, June, September and December, and travel by air to readers abroad. Subscribe before the twentieth of the month before, and the next one is yours; after that, your first is the one that follows. The current issue opens online the day you join, along with the whole archive."
+									"text": "Issues are posted in the first week of March, June, September and December, and travel by air to readers abroad. Subscribe by the twentieth of the previous month for the next issue. If you join later, we’ll send the one after that. The current issue opens online the day you join, along with the whole archive."
 								}
 							]
 						},
@@ -134,7 +134,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We do. Send a page about the city and the argument, and we reply within six weeks."
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
 								}
 							]
 						}
@@ -458,7 +458,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Issues are posted in the first week of March, June, September and December, and travel by air to readers abroad. Subscribe before the twentieth of the month before, and the next one is yours; after that, your first is the one that follows. The current issue opens online the day you join, along with the whole archive."
+									"text": "Issues are posted in the first week of March, June, September and December, and travel by air to readers abroad. Subscribe by the twentieth of the previous month for the next issue. If you join later, we’ll send the one after that. The current issue opens online the day you join, along with the whole archive."
 								}
 							]
 						},
@@ -577,7 +577,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We do. Send a page about the city and the argument, and we reply within six weeks."
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
 								}
 							]
 						}
@@ -615,6 +615,2607 @@
 					"var:noticeScale": 70
 				}
 			}
+		}
+	},
+	"thirty": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Volume 1. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Volume 2. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Volume 3. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Volume 4. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Volume 5. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Volume 6. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Volume 7. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Volume 8. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"question": "Volume 9. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"question": "Volume 10. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"question": "Volume 11. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-12",
+					"question": "Volume 12. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-13",
+					"question": "Volume 13. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-14",
+					"question": "Volume 14. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-15",
+					"question": "Volume 15. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-16",
+					"question": "Volume 16. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-17",
+					"question": "Volume 17. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-18",
+					"question": "Volume 18. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-19",
+					"question": "Volume 19. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-20",
+					"question": "Volume 20. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-21",
+					"question": "Volume 21. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-22",
+					"question": "Volume 22. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-23",
+					"question": "Volume 23. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-24",
+					"question": "Volume 24. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-25",
+					"question": "Volume 25. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-26",
+					"question": "Volume 26. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-27",
+					"question": "Volume 27. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-28",
+					"question": "Volume 28. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-29",
+					"question": "Volume 29. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-30",
+					"question": "Volume 30. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "beside"
+		}
+	},
+	"thirty-notice": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Volume 1. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Volume 2. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Volume 3. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Volume 4. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Volume 5. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Volume 6. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Volume 7. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Volume 8. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"question": "Volume 9. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"question": "Volume 10. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"question": "Volume 11. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-12",
+					"question": "Volume 12. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-13",
+					"question": "Volume 13. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-14",
+					"question": "Volume 14. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-15",
+					"question": "Volume 15. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-16",
+					"question": "Volume 16. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-17",
+					"question": "Volume 17. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-18",
+					"question": "Volume 18. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-19",
+					"question": "Volume 19. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-20",
+					"question": "Volume 20. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-21",
+					"question": "Volume 21. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-22",
+					"question": "Volume 22. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-23",
+					"question": "Volume 23. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-24",
+					"question": "Volume 24. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-25",
+					"question": "Volume 25. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-26",
+					"question": "Volume 26. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-27",
+					"question": "Volume 27. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-28",
+					"question": "Volume 28. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-29",
+					"question": "Volume 29. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-30",
+					"question": "Volume 30. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "notice"
+		}
+	},
+	"one-question": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"gaps": {
+		"props": {
+			"items": [
+				{
+					"question": "",
+					"answer": [],
+					"id": "item-1"
+				},
+				{
+					"id": "item-2",
+					"question": "Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "",
+					"answer": [],
+					"id": "item-3"
+				},
+				{
+					"id": "item-4",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"no-answers": {
+		"props": {
+			"items": [
+				{
+					"question": "When will my first issue arrive?",
+					"answer": [],
+					"id": "item-1"
+				},
+				{
+					"question": "Can I read the archive without the print edition?",
+					"answer": [],
+					"id": "item-2"
+				},
+				{
+					"question": "Do you post abroad?",
+					"answer": [],
+					"id": "item-3"
+				},
+				{
+					"question": "How do I cancel?",
+					"answer": [],
+					"id": "item-4"
+				},
+				{
+					"question": "Do you take pitches from new writers?",
+					"answer": [],
+					"id": "item-5"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "beside"
+		}
+	},
+	"missing-answers": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "When will the March issue arrive?",
+					"answer": [],
+					"id": "item-2"
+				},
+				{
+					"id": "item-3",
+					"question": "Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"blank-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"question": "",
+					"answer": [],
+					"id": "item-1"
+				},
+				{
+					"question": "",
+					"answer": [],
+					"id": "item-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"items": [
+				{
+					"question": "متى يصل العدد الأول؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نرسل العدد في الأسبوع الأول من شهر مارس."
+								}
+							]
+						}
+					],
+					"id": "item-1"
+				},
+				{
+					"question": "هل يشمل السعر التوصيل؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نعم، السعر يشمل البريد المحلي."
+								}
+							]
+						}
+					],
+					"id": "item-2"
+				},
+				{
+					"question": "هل يمكنني قراءة الأعداد السابقة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "الأرشيف مفتوح لجميع المشتركين."
+								}
+							]
+						}
+					],
+					"id": "item-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		},
+		"lang": "ar"
+	},
+	"rtl-notice": {
+		"props": {
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"items": [
+				{
+					"question": "متى يصل العدد الأول؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نرسل العدد في الأسبوع الأول من شهر مارس."
+								}
+							]
+						}
+					],
+					"id": "item-1"
+				},
+				{
+					"question": "هل يشمل السعر التوصيل؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نعم، السعر يشمل البريد المحلي."
+								}
+							]
+						}
+					],
+					"id": "item-2"
+				},
+				{
+					"question": "هل يمكنني قراءة الأعداد السابقة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "الأرشيف مفتوح لجميع المشتركين."
+								}
+							]
+						}
+					],
+					"id": "item-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "notice"
+		},
+		"lang": "ar"
+	},
+	"rtl-default": {
+		"props": {
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"items": [
+				{
+					"question": "متى يصل العدد الأول؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نرسل العدد في الأسبوع الأول من شهر مارس."
+								}
+							]
+						}
+					],
+					"id": "item-1"
+				},
+				{
+					"question": "هل يشمل السعر التوصيل؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نعم، السعر يشمل البريد المحلي."
+								}
+							]
+						}
+					],
+					"id": "item-2"
+				},
+				{
+					"question": "هل يمكنني قراءة الأعداد السابقة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "الأرشيف مفتوح لجميع المشتركين."
+								}
+							]
+						}
+					],
+					"id": "item-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より",
+			"items": [
+				{
+					"question": "初回の配送はいつですか。",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "三月の第一週に発送します。"
+								}
+							]
+						}
+					],
+					"id": "item-1"
+				},
+				{
+					"question": "送料は含まれていますか。",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "国内の送料を含みます。"
+								}
+							]
+						}
+					],
+					"id": "item-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"lang": "ja"
+	},
+	"unbroken": {
+		"props": {
+			"items": [
+				{
+					"question": "Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+								}
+							]
+						}
+					],
+					"id": "item-1"
+				},
+				{
+					"id": "item-2",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		}
+	},
+	"intro-only": {
+		"props": {
+			"items": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "beside"
+		}
+	},
+	"long-answer": {
+		"props": {
+			"items": [
+				{
+					"question": "Can I get every back issue in print?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Out on the platform with the two people who keep it open all night."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An invitation to see what happens after the gates close."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For a few hours each evening the library becomes the warmest place on the street."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Out on the platform with the two people who keep it open all night."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An invitation to see what happens after the gates close."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For a few hours each evening the library becomes the warmest place on the street."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Out on the platform with the two people who keep it open all night."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An invitation to see what happens after the gates close."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For a few hours each evening the library becomes the warmest place on the street."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Out on the platform with the two people who keep it open all night."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An invitation to see what happens after the gates close."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For a few hours each evening the library becomes the warmest place on the street."
+								}
+							]
+						}
+					],
+					"id": "item-1"
+				},
+				{
+					"id": "item-2",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"no-head": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"notice-no-head": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "notice"
+		}
+	},
+	"beside-no-head": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "beside"
+		}
+	},
+	"all": {
+		"props": {
+			"opening": "all",
+			"oneAtATime": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"first": {
+		"props": {
+			"opening": "first",
+			"oneAtATime": false
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		}
+	},
+	"accordion": {
+		"props": {
+			"opening": "closed",
+			"oneAtATime": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"accordion-first": {
+		"props": {
+			"opening": "first",
+			"oneAtATime": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		}
+	},
+	"search": {
+		"props": {
+			"searchable": true
+		}
+	},
+	"search-notice": {
+		"props": {
+			"searchable": true
+		},
+		"variants": {
+			"layout": "notice",
+			"tone": "muted"
+		}
+	},
+	"search-first": {
+		"props": {
+			"opening": "first",
+			"oneAtATime": true,
+			"searchable": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		}
+	},
+	"search-many": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Volume 1. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Volume 2. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Volume 3. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Volume 4. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Volume 5. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Volume 6. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Volume 7. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Volume 8. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"question": "Volume 9. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"question": "Volume 10. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"question": "Volume 11. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-12",
+					"question": "Volume 12. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-13",
+					"question": "Volume 13. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-14",
+					"question": "Volume 14. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-15",
+					"question": "Volume 15. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-16",
+					"question": "Volume 16. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-17",
+					"question": "Volume 17. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-18",
+					"question": "Volume 18. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-19",
+					"question": "Volume 19. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-20",
+					"question": "Volume 20. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-21",
+					"question": "Volume 21. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-22",
+					"question": "Volume 22. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-23",
+					"question": "Volume 23. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-24",
+					"question": "Volume 24. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-25",
+					"question": "Volume 25. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-26",
+					"question": "Volume 26. When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-27",
+					"question": "Volume 27. Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-28",
+					"question": "Volume 28. Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-29",
+					"question": "Volume 29. How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-30",
+					"question": "Volume 30. Do you take pitches from new writers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
+								}
+							]
+						}
+					]
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "beside"
+		}
+	},
+	"search-long": {
+		"props": {
+			"items": [
+				{
+					"question": "Can I get every back issue in print?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Out on the platform with the two people who keep it open all night."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An invitation to see what happens after the gates close."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For a few hours each evening the library becomes the warmest place on the street."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Out on the platform with the two people who keep it open all night."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An invitation to see what happens after the gates close."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For a few hours each evening the library becomes the warmest place on the street."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Out on the platform with the two people who keep it open all night."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An invitation to see what happens after the gates close."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For a few hours each evening the library becomes the warmest place on the street."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A ticket booth, a folding chair and the man who has been collecting fares here for nearly fifty years."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Out on the platform with the two people who keep it open all night."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An invitation to see what happens after the gates close."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For a few hours each evening the library becomes the warmest place on the street."
+								}
+							]
+						}
+					],
+					"id": "item-1"
+				},
+				{
+					"id": "item-2",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				}
+			],
+			"searchable": true,
+			"searchLabel": "Look for information about the new issue, postal rates and renewing from another country"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"search-rtl": {
+		"props": {
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"items": [
+				{
+					"question": "متى يصل العدد الأول؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نرسل العدد في الأسبوع الأول من شهر مارس."
+								}
+							]
+						}
+					],
+					"id": "item-1"
+				},
+				{
+					"question": "هل يشمل السعر التوصيل؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نعم، السعر يشمل البريد المحلي."
+								}
+							]
+						}
+					],
+					"id": "item-2"
+				},
+				{
+					"question": "هل يمكنني قراءة الأعداد السابقة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "الأرشيف مفتوح لجميع المشتركين."
+								}
+							]
+						}
+					],
+					"id": "item-3"
+				}
+			],
+			"searchable": true,
+			"searchLabel": "البحث في الأسئلة"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		},
+		"lang": "ar"
+	},
+	"search-one": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"search-japanese": {
+		"props": {
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より",
+			"items": [
+				{
+					"question": "初回の配送はいつですか。",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "三月の第一週に発送します。"
+								}
+							]
+						}
+					],
+					"id": "item-1"
+				},
+				{
+					"question": "送料は含まれていますか。",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "国内の送料を含みます。"
+								}
+							]
+						}
+					],
+					"id": "item-2"
+				}
+			],
+			"searchable": true,
+			"searchLabel": "質問と回答を検索"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"lang": "ja"
+	},
+	"search-index": {
+		"props": {
+			"searchable": true,
+			"items": [
+				{
+					"question": "Who stocks back issues?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Try the station café or the main library."
+								}
+							]
+						}
+					],
+					"id": "item-1"
+				},
+				{
+					"question": "Do you post abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. We send to"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Denmark"
+									}
+								],
+								[
+									{
+										"text": "Sweden"
+									}
+								]
+							]
+						}
+					],
+					"id": "item-2"
+				},
+				{
+					"question": "When does the next edition ship?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "On the first Tuesday in September."
+								}
+							]
+						}
+					],
+					"id": "item-3"
+				}
+			],
+			"searchLabel": ""
+		}
+	},
+	"accordion-gap": {
+		"props": {
+			"items": [
+				{
+					"question": "",
+					"answer": [],
+					"id": "item-1"
+				},
+				{
+					"id": "item-2",
+					"question": "Can I read the archive without the print edition?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "",
+					"answer": [],
+					"id": "item-3"
+				},
+				{
+					"id": "item-4",
+					"question": "When will my first issue arrive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
+								}
+							]
+						}
+					]
+				}
+			],
+			"oneAtATime": true,
+			"opening": "first"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
 		}
 	}
 }

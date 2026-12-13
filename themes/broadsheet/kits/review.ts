@@ -324,15 +324,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           lead: 'A copy costs $22 at the bookshop. Two reading rooms also keep the latest issue on the desk.',
           searchLabel: 'Shop or street'
         }, { anchor: 'stockists', overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } }),
-        b.place('faq.list', {
-          items: defaultItems('faq.list', 'items', (item) =>
-            item.question === 'When will my first issue arrive?'
-              ? { answer: [{ type: 'p', spans: [{ text: 'Issues are posted in the first week of March, June, September and December. Subscribe on or before the twentieth of the month before, and the next one is yours; after that, your first is the one that follows, and you can read the current issue online the day you join.' }] }] }
-              : /pitch/i.test(String(item.question))
-                ? { answer: [{ type: 'p', spans: [{ text: 'We do. Send three hundred words about the place and the person at its centre, and say why you are the one to write it. We reply to every pitch within three weeks.' }] }] }
-                : {}
-          )
-        }, { variant: { tone: 'muted', layout: 'notice' } })
+        b.place('faq.list', {}, { variant: { tone: 'muted', layout: 'notice' } })
       ]),
       kitPage({ key: 'letters', title: 'Letters', route: '/letters/', description: 'Write to the editors of {siteName} and read the latest letters and replies.' }, (b) => [
         // The page is a postcard to the editors: the letter on its ruled lines, and across the rule the current issue's

@@ -80,6 +80,19 @@ const seminarChoices = defaultItems('content.schedule', 'items', () => ({})).map
   value: String(date)
 }));
 
+// The Questions page also covers delivery problems, gifts, permissions and corrections.
+const readerQuestions = [
+  ...defaultItems('faq.list', 'items', () => ({})),
+  ...[
+    ['My copy hasn’t arrived. What should I do?', 'Give it ten working days after the posting date. Then contact subscriptions with the issue number and your postcode so we can trace it or send a replacement.'],
+    ['Can I change my delivery address?', 'Yes. Send the subscriptions desk both addresses by the twentieth of the month before the next issue.'],
+    ['Can I give a gift subscription?', 'Yes. We can send the first copy to you to wrap, then post the rest of the year’s issues directly to the reader.'],
+    ['Where can I get a single issue?', 'Ask at your local independent bookshop. For an older number, write to us with the cover title or the name of an essay.'],
+    ['May I reprint a photograph or a map?', 'Write to the letters desk with the issue, page number and intended use. We’ll put you in touch with the photographer or cartographer.'],
+    ['How do I report a mistake?', 'Send the passage and a source to the letters desk. We check it with the author and print any correction with the online piece and in the next issue.']
+  ].map(([question, text]) => ({ question, answer: [{ type: 'p', spans: [{ text }] }] }))
+];
+
 export const BROADSHEET_LAYOUTS: PageLayout[] = [
   // The page starters the Builder asks every theme for by name.
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title as a section front, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
@@ -100,8 +113,8 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
     b.place('pricing.plans', title),
     b.place('faq.list', {}, { variant: { tone: 'muted', layout: 'beside' } })
   ]),
-  pageLayout({ id: 'faq', name: 'Questions', description: 'The questions readers ask beside the page’s title, and where to write with any other.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [
-    b.place('faq.list', { ...title, lead: '' }, { variant: { layout: 'beside' } }),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'Searchable answers about subscriptions, delivery and permissions, followed by the desks that can help.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [
+    b.place('faq.list', { ...title, lead: '', searchable: true, opening: 'first', items: readerQuestions }, { variant: { layout: 'beside' } }),
     b.place('contact.details', { eyebrow: '', heading: 'If yours is not here', lead: 'Write to the desk it belongs to, and an editor will answer.' }, { variant: { tone: 'muted', layout: 'desks' } })
   ]),
 
