@@ -1,8 +1,8 @@
 {
 	"componentId": "block.testimonial",
 	"contractVersion": 1,
-	"name": "Testimonial card",
-	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Community quote",
+	"description": "A single signed quote for a column or a slot. Add a portrait or initials, the source and a short disclosure when needed.",
 	"category": "social-proof",
 	"tags": [
 		"testimonial",
@@ -20,19 +20,18 @@
 			"label": "Quote",
 			"default": "A short quote from a parent, volunteer or member, in their own words.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Use the speaker’s own words with their permission. Remove the quote to hide the whole block."
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Name",
-			"sampleDefault": true
+			"default": ""
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "How they take part",
-			"sampleDefault": true
+			"default": ""
 		},
 		"portrait": {
 			"type": "image",
@@ -45,16 +44,15 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "NM",
+			"default": "",
 			"description": "Shown in place of the portrait when there is none.",
-			"sampleDefault": true,
 			"maxLength": 8
 		},
 		"sourceLabel": {
 			"type": "string",
 			"label": "Source link label",
 			"default": "",
-			"description": "Where the quote first appeared, such as a review or a case study."
+			"description": "Where the quote first appeared. Without a destination this stays plain text."
 		},
 		"sourceLink": {
 			"type": "link",
@@ -67,9 +65,9 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample quote: replace it with a person’s own words, used with their permission.",
+			"default": "",
 			"multiline": true,
-			"sampleDefault": true
+			"description": "Mention a relevant connection or how the quote was collected, if needed."
 		}
 	},
 	"copyFields": [
@@ -81,6 +79,36 @@
 		"disclosure",
 		"portrait"
 	],
+	"shownWhen": {
+		"initials": {
+			"has": [
+				"quote"
+			],
+			"lacks": [
+				"portrait"
+			]
+		},
+		"name": {
+			"has": [
+				"quote"
+			]
+		},
+		"role": {
+			"has": [
+				"quote"
+			]
+		},
+		"sourceLabel": {
+			"has": [
+				"quote"
+			]
+		},
+		"disclosure": {
+			"has": [
+				"quote"
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -109,7 +137,18 @@
 					"children": [
 						{
 							"kind": "text",
-							"id": "md-name",
+							"id": "initials",
+							"tag": "span",
+							"text": {
+								"$prop": "initials"
+							},
+							"unless": {
+								"$prop": "portrait"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "name",
 							"tag": "p",
 							"text": {
 								"$prop": "name"
@@ -117,10 +156,21 @@
 						},
 						{
 							"kind": "text",
-							"id": "md-role",
+							"id": "role",
 							"tag": "p",
 							"text": {
 								"$prop": "role"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "citation",
+							"tag": "span",
+							"text": {
+								"$prop": "sourceLabel"
+							},
+							"unless": {
+								"$prop": "sourceLink"
 							}
 						},
 						{
@@ -134,12 +184,12 @@
 							},
 							"appearance": "text",
 							"when": {
-								"$prop": "sourceLabel"
+								"$prop": "sourceLink"
 							}
 						},
 						{
 							"kind": "text",
-							"id": "md-disclosure",
+							"id": "disclosure",
 							"tag": "p",
 							"text": {
 								"$prop": "disclosure"
@@ -147,7 +197,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "quote"
+			}
 		}
 	},
 	"parts": {
@@ -188,22 +241,68 @@
 				"gap"
 			]
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Portrait frame",
+			"styleControls": [
+				"width",
+				"radius",
+				"aspectRatio",
+				"border"
+			]
+		},
+		"initials": {
+			"nodeId": "initials",
+			"label": "Initials",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"portrait": {
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
-				"width",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing",
-				"aspectRatio"
+				"transitionEasing"
 			]
 		},
 		"source": {
 			"nodeId": "source",
-			"label": "Source link"
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -249,5 +348,8 @@
 				"disclosure": "Quoted with permission."
 			}
 		}
+	],
+	"clippedPictures": [
+		"portrait"
 	]
 }
