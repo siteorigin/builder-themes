@@ -15,7 +15,7 @@
 		heading = 'Branchkit commands',
 		headingLevel = 'h2',
 		lead = 'Choose a command to see what it prints. The examples use one sample repository.',
-		items = [],
+		items,
 		indexLabel = 'Choose a command',
 		initialCommand = 1,
 		navigation = 'auto',

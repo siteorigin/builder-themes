@@ -15,7 +15,7 @@
 		heading = 'Integrations',
 		headingLevel = 'h2',
 		lead = 'Find out what you can bring into Taskline and where you can send work.',
-		items = [],
+		items,
 		showMarks = true,
 		showAvailability = true,
 		controls = 'both',

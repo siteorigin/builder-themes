@@ -16,7 +16,7 @@
 		heading = 'What’s new in Taskline',
 		headingLevel = 'h2',
 		lead = 'Follow changes to the board, your inbox and the weekly summary.',
-		items = [],
+		items,
 		showFilter = true,
 		showImages = true,
 		pinVersions = true,
