@@ -1,5 +1,6 @@
 /** Ready-to-insert arrangements, grouped with their components in the editor. */
 import type { Pattern } from '@catalogue/content';
+import { beforeAndAfter, catalogue, finishesBoard, mounts, onTheWall, papers, plan, roomBand, testStrip, twoFrames, walkThrough } from '../layouts/studies';
 import { pageLink, pattern } from '@catalogue/content-dsl';
 import {
   askAboutSite, contact, estuary, featuredProject, gallery, invitation, meadow,
@@ -11,6 +12,10 @@ export const MULLION_PATTERNS: Pattern[] = [
     id: 'featured-project', name: 'Featured project', category: 'hero', tags: ['hero', 'opening', 'featured', 'project', 'portfolio'],
     description: 'One project to the window’s edge, a short title and an invitation to enquire.'
   }, (b) => [featuredProject(b)]),
+  pattern({
+    id: 'test-strip', name: 'Printer’s test strip', category: 'hero', tags: ['photographer', 'darkroom', 'exposures', 'portrait'],
+    description: 'The same photograph from pale to dark, with the chosen exposure marked.'
+  }, (b) => [testStrip(b)]),
   pattern({
     id: 'statement-opener', name: 'Statement', category: 'hero', tags: ['hero', 'statement', 'text only'],
     description: 'A text opening with the practice name, a short statement and one action.'
@@ -46,6 +51,46 @@ export const MULLION_PATTERNS: Pattern[] = [
       ['ac-tide-1', 'Wading Birds, Low Tide'], ['ac-garden-1', 'Night Garden I'], ['ac-weather-2', 'Wind in the Grass']
     ]) }, { variant: { layout: 'grid', fit: 'contain', tone: 'muted' } })
   ]),
+  pattern({
+    id: 'two-frames', name: 'Two moments', category: 'media', tags: ['photographer', 'pair', 'story', 'diptych'],
+    description: 'The pose and the moment afterwards, shown whole at the same height.'
+  }, (b) => [twoFrames(b)]),
+  pattern({
+    id: 'before-after', name: 'Before and after', category: 'media', tags: ['before and after', 'interior', 'renovation', 'pair'],
+    description: 'Two views of the same wall, each with its own caption and a shared project label.'
+  }, (b) => [beforeAndAfter(b)]),
+  pattern({
+    id: 'room-band', name: 'A room with its samples', category: 'media', tags: ['interior design', 'room', 'finishes', 'palette'],
+    description: 'A kitchen and three close views of the surfaces in it, in one band.'
+  }, (b) => [roomBand(b)]),
+  pattern({
+    id: 'finishes-board', name: 'Finishes board', category: 'media', tags: ['interiors', 'finishes', 'materials', 'paint', 'swatches'],
+    description: 'Show how much of a room each colour covers, then name the surface it goes on.'
+  }, (b) => [finishesBoard(b)]),
+  pattern({
+    id: 'annotated-plan', name: 'Annotated floor plan', category: 'media', tags: ['architect', 'plan', 'drawing', 'zoom', 'detail'],
+    description: 'Three enlargements with notes. Move the guide on the drawing by choosing a detail.'
+  }, (b) => [plan(b)]),
+  pattern({
+    id: 'work-on-wall', name: 'Artwork above a table', category: 'media', tags: ['print', 'artist', 'wall', 'scale', 'furniture'],
+    description: 'A print at scale, with its size, medium, availability, price and enquiry link.'
+  }, (b) => [onTheWall(b)]),
+  pattern({
+    id: 'available-prints', name: 'Available prints', category: 'media', tags: ['artist', 'work', 'catalogue', 'available', 'price'],
+    description: 'Three works in a list with dimensions, medium and unframed price beside each.'
+  }, (b) => [catalogue(b)]),
+  pattern({
+    id: 'mounts', name: 'Try a mount', category: 'media', tags: ['framing', 'mount', 'border', 'size', 'print'],
+    description: 'Try three borders on a print and see how large the frame will be.'
+  }, (b) => [mounts(b)]),
+  pattern({
+    id: 'paper-sizes', name: 'Sizes and prices', category: 'conversion', tags: ['print', 'edition', 'sizes', 'price', 'compare'],
+    description: 'Three prints at the same scale, each with its price, sheet size and title.'
+  }, (b) => [papers(b)]),
+  pattern({
+    id: 'walk-through', name: 'Printable walk-through', category: 'content', tags: ['architect', 'plan', 'checklist', 'prepare', 'print'],
+    description: 'Try a floor plan at home. Tick off steps on screen or print a fresh copy.'
+  }, (b) => [walkThrough(b)]),
   pattern({
     id: 'text-with-facts', name: 'Text beside facts', category: 'content', tags: ['project', 'facts', 'details', 'notes'],
     description: 'The story of a project beside a record of its status, date, site and materials.'

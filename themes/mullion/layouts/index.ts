@@ -1,6 +1,7 @@
 /** Page starters for Add page. The Builder also uses the first six IDs directly. */
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage, type ContentBuilder } from '@catalogue/content-dsl';
+import { STUDIO_LAYOUTS } from './studies';
 import { NO_LINK, paragraph } from '../kits/common';
 import {
   askAboutSite, contact, estuary, featuredProject, gallery, invitation, meadow, muted,
@@ -105,6 +106,7 @@ export const MULLION_LAYOUTS: PageLayout[] = [
     b.place('media.gallery', { images: meadow }, { variant: { layout: 'sequence', fit: 'contain' } }),
     projectNotes(b), askAboutSite(b)
   ]),
+  ...STUDIO_LAYOUTS,
   pageLayout({
     id: 'process', name: 'Process', category: 'services', tags: ['process', 'how we work', 'steps', 'interior design'],
     description: 'A room in progress followed by the stages of the job and an invitation to arrange a visit.'
