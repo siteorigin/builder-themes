@@ -74,7 +74,7 @@ const SPECIMEN: Record<string, string> = {
   'text.h2': 'A section heading that may wrap',
   'text.h3': 'A card or question heading',
   'text.lead': 'A lead paragraph sets up the section in a sentence or two, at a size that reads before the body does.',
-  'text.body': 'Body text carries the detail. It has to stay comfortable over a few lines, at a measure of sixty to seventy characters, in every language the site is written in.',
+  'text.body': 'Body text carries the detail. It has to stay comfortable over a few lines, at a measure set by its role and its face, in every language the site is written in.',
   'text.small': 'Small print: a caption, a footnote, a date.',
   'text.eyebrow': 'Eyebrow label',
   'text.stat': '1,284',

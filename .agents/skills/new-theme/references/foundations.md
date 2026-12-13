@@ -38,7 +38,7 @@ Decisions in `themes/<id>/REVIEW.md` (`review-template.md`), each written as rol
 | Relation | The map says | Default |
 |---|---|---|
 | **Rhythm** | the tier for items within a section, for section to section, and for the one major break (after the hero), each gap made by one of them and measured from the type, not the box; a row or band a rule or ground change closes has the same space on both sides | DESIGN.md §3.3 |
-| **Measure** | the width of each text role in characters (prose, a standfirst, a list of titles, a form, a caption) and the container each sits in | prose 45 to 70 characters (§3.1) |
+| **Measure** | the width of each text role in characters (prose, a standfirst, a list of titles, a form, a caption) and the container each sits in | prose 65 to 90 characters (target 76), a lead 45 to 75, section copy 40 to 65, card text 25 to 50 (§3.1) |
 | **Pairing** | how a heading's measure relates to the text beneath it, in a hero and in a section's opening | a standfirst at least half its heading's measure |
 | **Type by role** | the size of each role (body, small print, labels, captions) and the step between neighbors | §3.1 |
 | **Lines and edges** | where a hairline is drawn and which edges the header, sections and footer share | House taste (§2), Alignment (§4) |
