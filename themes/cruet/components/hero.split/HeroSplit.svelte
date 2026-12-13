@@ -1046,16 +1046,16 @@
 		position: relative;
 		text-align: center;
 	}
-	:where(.hero--tall .hero__figure) > :global(.hero__media--phone) {
+	:where(.hero--tall .hero__figure) :global(.hero__media--phone) {
 		display: none;
 	}
 	/* On a phone the table stands upright: the picture keeps its own shape and the words its bare middle, and the ways
 	   into the menus follow on linen. Longer words make the opening taller, and the picture grows with them. */
 	@media (max-width: 639.98px) {
-		:where(.hero--tall .hero__figure) > :global(.hero__media--phone) {
+		:where(.hero--tall .hero__figure) :global(.hero__media--phone) {
 			display: block;
 		}
-		:where(.hero--tall .hero__figure) > :global(.hero__media:where(:not(.hero__media--phone))) {
+		:where(.hero--tall .hero__figure) :global(.hero__media:where(:not(.hero__media--phone))) {
 			display: none;
 		}
 		:where(.hero--layout-banquet.hero--picture.hero--tall) .hero__container {
@@ -1070,7 +1070,7 @@
 			grid-area: 1 / 1;
 			overflow: clip;
 		}
-		:where(.hero--tall .hero__figure) > :global(.hero__media--phone) {
+		:where(.hero--tall .hero__figure) :global(.hero__media--phone) {
 			position: absolute;
 			inset: 0;
 			inline-size: 100%;

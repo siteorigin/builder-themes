@@ -257,7 +257,7 @@
 	:where(.page-list__card--picture) > .page-list__text {
 		grid-column: 2;
 	}
-	:where(.page-list__card) > :global(.page-list__image) {
+	:where(.page-list__card) :global(.page-list__image) {
 		grid-column: 1;
 		grid-row: 1 / span 2;
 		display: block;
@@ -270,7 +270,7 @@
 		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
 	}
-	:where(.page-list--tone-inverse .page-list__card) > :global(.page-list__image) {
+	:where(.page-list--tone-inverse .page-list__card) :global(.page-list__image) {
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
 	}
