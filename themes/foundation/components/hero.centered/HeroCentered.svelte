@@ -11,15 +11,16 @@
 		heading = 'Designed for living in, not just for photographs',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'We plan homes and small workplaces around the way you use them, with fixed fees and drawings your builder can price.',
+		lead = 'We plan rooms around the people who use them, from the first cup of coffee at the kitchen table to the last light out.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'The first call is free; the first visit has a fixed fee.',
+		note = 'The first call is free. We agree a fee before we visit.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -28,12 +29,16 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// Edit keeps the label selectable while its destination is being chosen. A missing action leaves no row behind.
+	const primary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primary || secondary);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
 </script>
 
 <section
 	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
+	hidden={!so_editing && !hasContent && !so_px?.root}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
@@ -52,11 +57,11 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if primary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{#if secondary}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
 				{/if}
@@ -212,5 +217,12 @@
 		.hero__lead {
 			margin-block-start: var(--so-space-md);
 		}
+	}
+
+	/* Keep a single line of copy or a row of actions centred in its own right. */
+	.hero__lead:where(:first-child),
+	.hero__actions:where(:first-child),
+	.hero__note:where(:first-child) {
+		margin-block-start: 0;
 	}
 </style>

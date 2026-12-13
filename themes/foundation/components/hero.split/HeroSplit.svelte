@@ -24,6 +24,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -33,14 +34,14 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
-	// The only action on the hero is its primary one, whichever field the owner filled: a primary with no destination
-	// yet is left out of the published site, so it does not count.
-	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
+	// Edit keeps the label selectable while its destination is being chosen. A missing action leaves no row behind.
+	const primary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primary || secondary);
 	/** A sentence for a heading steps down a size, so it holds to three or four lines beside the picture. */
 	const longHeading = $derived(String(heading ?? '').length > 34);
 	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
-	const pictured = $derived(Boolean(image?.src || so_text));
+	const pictured = $derived(has(image) || so_editing);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 </script>
 
@@ -54,6 +55,7 @@
 		so_o?.root,
 		className
 	]}
+	hidden={!so_editing && !hasContent && !pictured}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
@@ -71,11 +73,11 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if primary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{#if secondary}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
 				{/if}
@@ -127,6 +129,10 @@
 	/* The Container part: the copy and the picture, a column on a phone. Its row gap spaces them stacked at every size;
 	   from tablet up its column gap is the site grid's gutter. Its split is how many of twelve columns the copy takes
 	   beside the picture from desktop up: the owner drags it between the two. */
+	/* An image on its own reaches both edges of the section even on a phone. */
+	.hero:where(:has(.hero__figure:only-child)) {
+		padding-block-start: 0;
+	}
 	.hero__inner:where(:has(> .hero__figure)) {
 		/* For a placement that leaves room only where there is a picture. */
 		--hero-pictured: 1;
@@ -215,13 +221,14 @@
 	}
 
 	/* On the surround's deeper colour the second button's edge is drawn a step stronger. */
-	:where(.hero--tone-muted .hero__actions) :global(.hero__secondary) {
+	:where(.hero--tone-muted .hero__actions) :global(.hero__secondary:where(.so-btn--secondary)) {
 		border-color: color-mix(in srgb, currentColor 62%, transparent);
 	}
 
 	/* The Image container part: the picture's side of the page. Stacked, it is as wide as the screen and ends the section. */
 	.hero__figure {
 		display: grid;
+		min-width: 0;
 		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 		width: calc(100% + 2 * var(--hero-bleed));
 		max-width: none;
@@ -363,7 +370,7 @@
 	:where(.hero--grounded.hero--tone-default) .hero__lead {
 		color: color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-mat, var(--so-color-surface-alt)));
 	}
-	:where(.hero--grounded.hero--tone-default .hero__actions) :global(.hero__secondary) {
+	:where(.hero--grounded.hero--tone-default .hero__actions) :global(.hero__secondary:where(.so-btn--secondary)) {
 		border-color: color-mix(in srgb, currentColor 62%, transparent);
 	}
 	@media (min-width: 1024px) {
@@ -395,5 +402,11 @@
 			grid-area: 3 / var(--hero-line) / 4 / -1;
 			margin-block-start: var(--so-space-sm);
 		}
+	}
+
+	/* Keep a single line of copy or a row of actions centred in its own right. */
+	.hero__lead:where(:first-child),
+	.hero__actions:where(:first-child) {
+		margin-block-start: 0;
 	}
 </style>

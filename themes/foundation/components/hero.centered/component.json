@@ -81,7 +81,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "We plan homes and small workplaces around the way you use them, with fixed fees and drawings your builder can price.",
+			"default": "We plan rooms around the people who use them, from the first cup of coffee at the kitchen table to the last light out.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -99,7 +99,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose where the button goes. It appears on the site once it has both a label and a destination."
 		},
 		"secondaryLabel": {
 			"type": "string",
@@ -114,13 +115,14 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination for the second action. If you leave out the first action, this becomes the main button."
 		},
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "The first call is free; the first visit has a fixed fee.",
-			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
+			"default": "The first call is free. We agree a fee before we visit.",
+			"description": "Use this line for a fee, opening hours or who the offer is for. Clear it to leave it out.",
 			"group": "Actions",
 			"sampleDefault": true
 		}

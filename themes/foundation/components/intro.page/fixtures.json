@@ -1,0 +1,93 @@
+{
+  "studio": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Three people at one table",
+      "lead": "We bring plans, cloth and material samples. You bring the questions about your room."
+    }
+  },
+  "breadcrumbs": {
+    "props": {
+      "showBreadcrumbs": true,
+      "eyebrow": "Room by room",
+      "heading": "The kitchen",
+      "lead": "A plan for a busy morning, a long lunch and a quiet supper."
+    },
+    "variants": { "tone": "default" }
+  },
+  "title-only": {
+    "props": { "eyebrow": "", "heading": "Visiting the studio", "lead": "" }
+  },
+  "eyebrow-only": {
+    "props": { "eyebrow": "The workshop", "heading": "", "lead": "" }
+  },
+  "lead-only": {
+    "props": { "eyebrow": "", "heading": "", "lead": "We take on a small number of rooms each season." },
+    "variants": { "tone": "inverse" }
+  },
+  "empty": {
+    "props": { "eyebrow": "", "heading": "", "lead": "" }
+  },
+  "trail-only": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "showBreadcrumbs": true },
+    "variants": { "tone": "inverse" }
+  },
+  "long-copy": {
+    "props": {
+      "showBreadcrumbs": true,
+      "eyebrow": "Notes from the workshop and the houses we visit in Millbrook",
+      "heading": "How we plan a kitchen when the only place to sit down together is the end of the counter",
+      "lead": "Three ways to use the space under a window, with working drawings, a list of materials and notes from the joiner about where to leave room for the heating pipes."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "unbroken": {
+    "props": {
+      "heading": "FernwoodArchitecturalRestorationPartnership",
+      "eyebrow": "Projects",
+      "lead": "Details and drawings are available from fernwoodarchitecturalrestoration@example.com."
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "زيارة الاستوديو",
+      "heading": "ثلاثة مصممين حول طاولة واحدة",
+      "lead": "أحضر مخططًا أو صورة للغرفة وسنفكر معًا في مكان الأثاث.",
+      "showBreadcrumbs": true
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": { "eyebrow": "設計室", "heading": "家族が集まる食卓を中心に", "lead": "朝の光が届く場所に、いつもの椅子を置いてみる。" },
+    "variants": { "tone": "default" }
+  },
+  "inside-page": {
+    "props": { "eyebrow": "Second floor", "heading": "The room above the stairs", "headingLevel": "h2", "lead": "" },
+    "variants": { "tone": "muted" },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Millbrook", "heading": "Our studio", "lead": "" },
+        "variants": { "tone": "inverse" }
+      }
+    ]
+  },
+  "inset": {
+    "props": { "eyebrow": "Open studio", "heading": "Make yourself at home", "showBreadcrumbs": true },
+    "overrides": {
+      "container": { "base": { "maxWidth": "52rem" } },
+      "content": { "base": { "maxWidth": "28rem", "gap": { "token": "space.md" } } }
+    }
+  },
+  "custom-ink": {
+    "props": { "eyebrow": "Step one", "heading": "A first visit", "lead": "We start with the room as it is." },
+    "variants": { "tone": "default" },
+    "overrides": {
+      "root": { "base": { "background": { "token": "color.inverse" }, "color": { "token": "color.on-inverse" } } },
+      "eyebrow": { "base": { "color": { "token": "color.accent" } } },
+      "lead": { "base": { "color": { "token": "color.on-inverse" } } }
+    }
+  }
+}

@@ -86,7 +86,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+			"default": "Take one set of plans to your builder. It includes elevations, a list of finishes and a price for each fitting.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -104,7 +104,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose where the button goes. It appears on the site once it has both a label and a destination."
 		},
 		"secondaryLabel": {
 			"type": "string",
@@ -119,7 +120,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination for the second action. If you leave out the first action, this becomes the main button."
 		},
 		"image": {
 			"type": "image",
@@ -128,13 +130,13 @@
 				"assetId": null,
 				"alt": "A floor plan laid out with fabric, timber and stone samples for one room"
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "Use a wide screenshot, sample page or photograph. Set the image focus where the detail matters most for a narrower phone crop.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
 			"label": "Window title",
-			"default": "Sample project",
+			"default": "Living room · Materials",
 			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty for a bar with only its dots.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -142,8 +144,8 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A sample picture. Show your own work here, and say what it is.",
-			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
+			"default": "Oak, linen and stone laid out beside the floor plan to see how the colours work together.",
+			"description": "Explain one detail the picture helps a visitor understand. In a plain frame this line moves above the picture on wider screens.",
 			"group": "Picture",
 			"sampleDefault": true
 		}

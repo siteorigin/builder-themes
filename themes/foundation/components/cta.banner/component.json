@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A two-hour visit, a written summary and honest budget guidance, for a fixed $350. We reply within two working days.",
+			"default": "For $350 we spend two hours with you at home and send you a written plan of what to change and what to budget.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -84,7 +84,8 @@
 				"type": "email",
 				"target": "hello@example.com"
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Replace the sample email address or choose a page. Clear the destination to leave the button off the site."
 		},
 		"secondaryLabel": {
 			"type": "string",
@@ -100,7 +101,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose where the text link goes. It needs both a label and a destination."
 		}
 	},
 	"copyFields": [

@@ -14,18 +14,19 @@
 		heading = 'Every room drawn, specified and priced before work begins',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.',
+		lead = 'Take one set of plans to your builder. It includes elevations, a list of finishes and a price for each fitting.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: 'A floor plan laid out with fabric, timber and stone samples for one room' },
-		frameTitle = 'Sample project',
-		caption = 'A sample picture. Show your own work here, and say what it is.',
+		frameTitle = 'Living room · Materials',
+		caption = 'Oak, linen and stone laid out beside the floor plan to see how the colours work together.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -35,10 +36,13 @@
 	} = $props();
 
 	const hasTitle = $derived(has(eyebrow) || has(heading));
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// Edit keeps the label selectable while its destination is being chosen. A missing action leaves no row behind.
+	const primary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primary || secondary);
 	const hasCopy = $derived(has(lead) || hasActions);
 	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
-	const pictured = $derived(Boolean(image?.src || so_text));
+	const pictured = $derived(has(image) || so_editing);
 	// A phone's frame is 4:3, so a picture wider than that is cropped to its height and needs a wider copy to stay sharp.
 	const phoneWidth = $derived(Math.round(Math.max(1, (image?.width / image?.height) * 0.75 || 1) * 100));
 </script>
@@ -50,10 +54,10 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
-		!pictured && 'hero--words',
 		so_o?.root,
 		className
 	]}
+	hidden={!so_editing && !hasTitle && !hasCopy && !pictured}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
@@ -77,11 +81,11 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
-								{#if has(primaryLabel)}
+								{#if primary}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
-								{#if has(secondaryLabel)}
-									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+								{#if secondary}
+									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 								{/if}
 							</div>
 						{/if}
@@ -131,7 +135,7 @@
 	   nothing. Its row gap spaces them stacked at every size; from tablet up its column gap is the site grid's gutter. */
 	.hero__inner {
 		display: flex;
-		flex-direction: column;
+		flex-wrap: wrap;
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
@@ -144,6 +148,8 @@
 	   copy from desktop up: the owner drags it between the two. */
 	.hero__intro {
 		--hero-split: 7;
+		flex-basis: 100%;
+		min-width: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
@@ -232,24 +238,26 @@
 		width: 100%;
 	}
 
-	/* The Screenshot part: the window and its caption. Given a height or an aspect ratio, the window's bar and the
-	   caption keep theirs and the picture fills the rest, at the fit and focus chosen here. */
+	/* The window shares its rows with the figure. Reserve room for the full title, some picture and the caption
+	   even when a wide crop meets a narrow screen or enlarged type. Without a crop, the picture sets the height. */
 	.hero__figure {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-sm);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: min-content minmax(6rem, 1fr);
+		row-gap: var(--so-space-sm);
+		min-width: 0;
 		width: 100%;
 		max-width: 100%;
-		min-height: 0;
 		object-fit: cover;
 	}
 
 	/* A light window, whatever the section's tone: the picture of the product sits on the page it would sit on. */
 	.hero__frame {
-		display: flex;
-		flex: 1 1 auto;
-		flex-direction: column;
-		min-height: 0;
+		grid-row: 1 / 3;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: subgrid;
+		row-gap: 0;
 		object-fit: inherit;
 		object-position: inherit;
 		overflow: clip;
@@ -261,7 +269,11 @@
 	}
 
 	/* With no window round it the picture is a stage: the width of the page, in the theme's picture corners and edge. */
+	.hero__figure:where(.hero--frame-plain *) {
+		grid-template-rows: minmax(6rem, 1fr);
+	}
 	.hero__frame:where(.hero--frame-plain *) {
+		grid-row: -2 / -1;
 		border: var(--so-border-mat, 1px solid transparent);
 		border-radius: var(--so-radius-frame, var(--so-radius-lg));
 		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
@@ -270,11 +282,11 @@
 	/* The window's bar: the dots at the start, the title centred, an empty column of the dots' width at the end. */
 	.hero__chrome {
 		display: grid;
-		flex: none;
-		grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
+		grid-template-columns: min(2.25rem, 15%) minmax(0, 1fr) min(2.25rem, 15%);
 		align-items: center;
 		gap: var(--so-space-xs);
 		min-height: 40px;
+		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-space-sm);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 10%, transparent);
 		background: color-mix(in srgb, currentColor 3%, transparent);
@@ -291,7 +303,9 @@
 		background: color-mix(in srgb, currentColor 16%, transparent);
 	}
 	.hero__frame-title {
-		overflow: hidden;
+		min-width: 0;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -300,12 +314,11 @@
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
 		text-align: center;
-		white-space: nowrap;
-		text-overflow: ellipsis;
 	}
 
 	:where(.hero__frame) :global(.hero__media) {
-		flex: 1 1 auto;
+		grid-row: -2 / -1;
+		height: 100%;
 		width: 100%;
 		min-height: 0;
 		aspect-ratio: 4 / 3;
@@ -313,13 +326,12 @@
 		object-position: inherit;
 	}
 	/* A faint tint until the screenshot loads; an unset one keeps the theme's own ground and ink. */
-	:where(.hero__frame) :global(.hero__media:where(:not(.so-img--placeholder))) {
+	:where(.hero__frame) :global(.hero__media):where(:not(:global(.so-img--placeholder))) {
 		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 
 	.hero__caption {
 		text-wrap: pretty;
-		flex: none;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -334,16 +346,14 @@
 		row-gap: var(--so-space-lg);
 	}
 	@media (min-width: 768px) {
-		.hero__inner:where(.hero--frame-plain *) {
-			row-gap: var(--so-space-xl);
-		}
-		.hero__figure:where(.hero--frame-plain *) {
-			flex-direction: column-reverse;
+		.hero__figure:where(.hero--frame-plain *):where(:has(figcaption)) {
+			grid-template-rows: auto minmax(6rem, 1fr);
 		}
 	}
 	:where(.hero--frame-plain) .hero__caption {
 		max-width: 76ch;
 		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
 		line-height: var(--so-text-body-line-height);
 	}
 	:where(.hero--tone-inverse) .hero__caption {
@@ -384,9 +394,8 @@
 			justify-content: center;
 		}
 		.hero__chrome {
-			grid-template-columns: 3.5rem minmax(0, 1fr) 3.5rem;
-			gap: var(--so-space-md);
-			padding-inline: var(--so-space-md);
+			grid-template-columns: min(3.5rem, 16%) minmax(0, 1fr) min(3.5rem, 16%);
+			gap: var(--so-space-sm);
 		}
 		.hero__dots {
 			gap: var(--so-space-xs);
@@ -437,7 +446,7 @@
 	}
 
 	/* With no picture the introduction is the whole section, with a section's room above and below it. */
-	.hero:where(.hero--words) {
+	.hero:where(:not(:has(.hero__figure))) {
 		padding-block: var(--so-space-section);
 	}
 </style>

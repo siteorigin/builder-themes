@@ -100,7 +100,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose where the button goes. It appears on the site once it has both a label and a destination."
 		},
 		"secondaryLabel": {
 			"type": "string",
@@ -115,7 +116,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination for the second action. If you leave out the first action, this becomes the main button."
 		},
 		"image": {
 			"type": "image",
@@ -124,7 +126,8 @@
 				"assetId": null,
 				"alt": "A calm, light-filled studio workspace"
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "Choose a picture with room to crop on both sides. Set its focus on the detail to keep in view. Without a picture, the words have the full width."
 		}
 	},
 	"copyFields": [

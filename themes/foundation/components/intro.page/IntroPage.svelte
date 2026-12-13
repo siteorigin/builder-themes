@@ -10,12 +10,13 @@
 
 	let {
 		eyebrow = 'About us',
-		heading = 'A small team with a long view',
+		heading = 'Meet the people who plan your rooms',
 		headingLevel = 'h1',
-		lead = 'Learn how we work, what we value and the people behind every project.',
+		lead = 'The designer who measures your kitchen also draws the plans and meets the joiner on site.',
 		variant_tone = 'muted',
 		showBreadcrumbs = false,
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -34,7 +35,11 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section
+	class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]}
+	hidden={!so_editing && !steps.length && !has(eyebrow) && !has(heading) && !has(lead)}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
 	<div class={['intro__inner', so_o?.container]}>
 		<div class={['intro__content', so_o?.content]}>
 			{#if steps.length}
@@ -90,12 +95,12 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 780px;
+		max-width: min(100%, 49rem);
 	}
 
 	/* The breadcrumb: small and quiet above the eyebrow, each step a link back up, wrapping between steps on a phone. */
 	.intro__breadcrumb {
-		margin-block-end: var(--so-space-sm);
+		margin-block-end: var(--so-space-2xs);
 		font-size: var(--so-text-small-size);
 		line-height: 1.5;
 	}
@@ -116,6 +121,9 @@
 		overflow-wrap: anywhere;
 	}
 	.intro__crumb-link {
+		min-width: 44px;
+		min-height: 44px;
+		align-content: center;
 		color: var(--so-color-muted);
 		text-decoration: underline;
 		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
@@ -157,9 +165,11 @@
 		text-transform: var(--so-text-h1-transform, none);
 	}
 
-	.intro__lead {
+	.intro__lead:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-xs);
-		max-width: 640px;
+	}
+	.intro__lead {
+		max-width: 36em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -173,17 +183,8 @@
 		opacity: 0.78;
 	}
 
-	/* At phone width a step's link is a fingertip wide and tall however short its name (WCAG 2.5.5's 44 px). */
-	@media (max-width: 767.98px) {
-		.intro__crumb-link {
-			min-width: 44px;
-			min-height: 44px;
-			align-content: center;
-		}
-	}
-
 	@media (min-width: 1024px) {
-		.intro__lead {
+		.intro__lead:where(:not(:first-child)) {
 			margin-block-start: var(--so-space-md);
 		}
 	}

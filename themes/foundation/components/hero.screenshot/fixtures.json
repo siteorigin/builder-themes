@@ -275,5 +275,271 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": ""
+    }
+  },
+  "unlinked": {
+    "props": {
+      "eyebrow": "",
+      "heading": "An afternoon in the studio",
+      "lead": "",
+      "primaryLabel": "Arrange a visit",
+      "secondaryLabel": "Find the studio",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": "",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "unlinked-first": {
+    "props": {
+      "primaryLabel": "Book online",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Ask for an appointment",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "second-action-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "View the room plans",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": "",
+      "secondaryLink": { "type": "url", "target": "https://example.com/plans" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "actions-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Visit us",
+      "secondaryLabel": "Explore the gallery",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": "",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "words-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "The October workshop",
+      "lead": "Bring a drawing or a photograph. We’ll work through the plan together and send you home with a sketch.",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": ""
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-labels": {
+    "props": {
+      "heading": "Book a first visit",
+      "primaryLabel": "Choose a time for a first conversation in the studio",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See what happens after we’ve measured the room",
+      "secondaryLink": { "type": "url", "target": "https://example.com/steps" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "quiet": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "Come to the workshop on Thursday for an open evening.",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": ""
+    },
+    "variants": { "tone": "default" }
+  },
+  "image-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      },
+      "caption": "",
+      "frameTitle": ""
+    },
+    "variants": { "tone": "default" }
+  },
+  "portrait": {
+    "props": {
+      "image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" },
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "no-image": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" },
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "default" }
+  },
+  "muted-actions": {
+    "props": {
+      "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "rtl-muted": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "ملف التصميم",
+      "heading": "كل غرفة مرسومة ومحددة ومسعّرة قبل بدء العمل",
+      "lead": "مخططات الأرضيات والواجهات وجدول التشطيبات وقائمة مشتريات بأسعارها، في مكان واحد لتتفق أنت والمقاول والميزانية منذ البداية.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "شاهد ملفاً نموذجياً",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+      "frameTitle": "ملف تصميم نموذجي · غرفة المعيشة",
+      "caption": "صفحات من ملف نموذجي. المشروع المعروض للتوضيح فقط."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "heading-entrance": {
+    "props": {
+      "heading": "Colour, cloth and a quiet corner",
+      "headingEntrance": "words",
+      "image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+    }
+  },
+  "long-title": {
+    "props": {
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "frameTitle": "Kitchen and dining room · Working drawings with revisions from the site visit on the first Monday in September",
+      "caption": "The joinery runs under both windows. The small panel at the end conceals the meter."
+    },
+    "variants": { "tone": "inverse", "layout": "centered" }
+  },
+  "empty-frame-title": {
+    "props": { "frameTitle": "", "image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" } },
+    "variants": { "tone": "muted" }
+  },
+  "plain-centered": {
+    "props": {
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      },
+      "caption": "The dining room at dawn, midday, late afternoon and dusk."
+    },
+    "variants": { "tone": "inverse", "layout": "centered", "frame": "plain" }
+  },
+  "caption-no-image": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "A room at dawn",
+      "frameTitle": "North bedroom"
+    }
+  },
+  "unbroken-title": {
+    "props": {
+      "image": { "assetId": "@media:desk", "alt": "An open notebook and a blue pen on a white desk by a window" },
+      "frameTitle": "WorkspaceAtHomeRemodellingChecklistAndBudgetVersionNovember2026",
+      "caption": "The revised list after our second visit."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "plain-rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "ملف التصميم",
+      "heading": "كل غرفة مرسومة ومحددة ومسعّرة قبل بدء العمل",
+      "lead": "مخططات الأرضيات والواجهات وجدول التشطيبات وقائمة مشتريات بأسعارها، في مكان واحد لتتفق أنت والمقاول والميزانية منذ البداية.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "شاهد ملفاً نموذجياً",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "مخطط أرضية مع عينات من القماش والخشب والحجر لغرفة واحدة" },
+      "frameTitle": "ملف تصميم نموذجي · غرفة المعيشة",
+      "caption": "صفحات من ملف نموذجي. المشروع المعروض للتوضيح فقط."
+    },
+    "variants": { "frame": "plain", "layout": "centered", "tone": "muted" }
+  },
+  "long-title-cropped": {
+    "props": {
+      "frameTitle": "Ground floor · Floor plan and finishes after the second round of revisions",
+      "caption": "Two ways to bring daylight into a kitchen at the back of a narrow house. The skylight stays in the same place in both drawings.",
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" }
+    },
+    "overrides": { "figure": { "base": { "aspectRatio": "2/1", "width": "28rem" } } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "plain-cropped": {
+    "props": {
+      "caption": "The new kitchen has work space on both sides of the stove and a low window so a child can see into the yard.",
+      "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    },
+    "variants": { "frame": "plain" },
+    "overrides": { "figure": { "base": { "aspectRatio": "2/1", "width": "18rem" } } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "plain-no-caption": {
+    "props": { "caption": "", "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" } },
+    "variants": { "frame": "plain" },
+    "overrides": { "figure": { "base": { "aspectRatio": "16/9" } } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
   }
 }

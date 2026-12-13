@@ -103,5 +103,122 @@
       "secondaryLabel": "料金プランを見る",
       "secondaryLink": { "type": "url", "target": "https://example.com/pricing" }
     }
+  },
+  "empty": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "primaryLabel": "", "secondaryLabel": "" }
+  },
+  "unlinked": {
+    "props": {
+      "eyebrow": "",
+      "heading": "An afternoon in the studio",
+      "lead": "",
+      "primaryLabel": "Arrange a visit",
+      "secondaryLabel": "Find the studio",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "unlinked-first": {
+    "props": {
+      "primaryLabel": "Book online",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Ask for an appointment",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "second-action-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "View the room plans",
+      "secondaryLink": { "type": "url", "target": "https://example.com/plans" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "actions-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Visit us",
+      "secondaryLabel": "Explore the gallery",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "words-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "The October workshop",
+      "lead": "Bring a drawing or a photograph. We’ll work through the plan together and send you home with a sketch.",
+      "primaryLabel": "",
+      "secondaryLabel": ""
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-labels": {
+    "props": {
+      "heading": "Book a first visit",
+      "primaryLabel": "Choose a time for a first conversation in the studio",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See what happens after we’ve measured the room",
+      "secondaryLink": { "type": "url", "target": "https://example.com/steps" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "quiet": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "Come to the workshop on Thursday for an open evening.",
+      "primaryLabel": "",
+      "secondaryLabel": ""
+    },
+    "variants": { "tone": "default" }
+  },
+  "muted-start": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "layout": "start", "tone": "muted" }
+  },
+  "rtl-start-dark": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استشارات",
+      "heading": "أحضر لنا الغرفة التي لا تعمل كما ينبغي",
+      "lead": "زيارة لمدة ساعتين، وملخص مكتوب، وإرشاد صادق بشأن الميزانية، مقابل رسم ثابت قدره ٣٥٠ دولارًا.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "اطّلع على باقاتنا",
+      "secondaryLink": { "type": "url", "target": "https://example.com/pricing" }
+    },
+    "variants": { "layout": "start", "tone": "inverse" }
+  },
+  "start-without-action": {
+    "props": {
+      "eyebrow": "",
+      "heading": "We open again in the spring",
+      "lead": "We’ll be back in the workshop in April.",
+      "primaryLabel": "",
+      "secondaryLabel": ""
+    },
+    "variants": { "layout": "start" }
+  },
+  "paired": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "muted" },
+    "after": [ { "component": "intro.page", "props": { "heading": "What to bring" }, "variants": { "tone": "muted" } } ]
   }
 }

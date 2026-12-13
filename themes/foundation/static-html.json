@@ -1,23 +1,23 @@
 {
 	"hero.centered": {
 		"check": "static",
-		"shipped": "d5ad284aff59c4aefc0ba231de8d75e1421d6251ca97f32704bb8f7bc908b105",
-		"unmarked": "f541fead19bdb923b4cf07652ef0aa02cb0442a08ac2c02599d803558f3ec155"
+		"shipped": "f496394a27c19c3503e92e89283eecf44c2e64c34694cc05fd7d80a136677fc4",
+		"unmarked": "8014dcb4fd8f5fb97977fd26c7e573dcd679e26dc8733a6577cc1ba2986d804f"
 	},
 	"hero.split": {
 		"check": "static",
-		"shipped": "2bf240e70eac8bc06c24b345298c41f013f03aed9bc93a179c3354bab6bbe896",
-		"unmarked": "4503dc9fcb66908c26d1a9263475632f94d810ca7ae04eb42224a23eea8110b9"
+		"shipped": "773e1907f10113b84ffbd4b0e8b623c62130a28925abfdd4219d57cf2d4483d0",
+		"unmarked": "de7e3dd0ab3062517b46f4d8bc0da3567f9428cfe6a40c8b059a6275307a9553"
 	},
 	"hero.screenshot": {
 		"check": "static",
-		"shipped": "a56e47e92d726f8fd468739250b7d5866e87dfb779dedfe0c02fd6e94a43b7cf",
-		"unmarked": "abfaf3b6075784ed6249293cbb43a67ef9e2270d39a7226f04d2574039306440"
+		"shipped": "cad39796ee688c3d828848a41015661d2990d5f9b957503e156013c4b4761f74",
+		"unmarked": "9d29e540c7e461c8ce9cedf67923ee918f91447e3dd61d7d92154cab5174566b"
 	},
 	"intro.page": {
 		"check": "static",
-		"shipped": "55d30303887d510cc5f0246cdf5ee79e1aba865babc278c29265ab396ff731ac",
-		"unmarked": "208a4b427150b1100dfd6bf03380dbcd3b806c285a76877af0ef680bf18a96c3"
+		"shipped": "e80dd3cbac52aa180395ef7f2cd8da05016769190d5c460ff09e7bcec6ecd604",
+		"unmarked": "5f4b5316c586d3e6532b89c58e28b1fb40c466bd755bafb1c338975a793d8135"
 	},
 	"content.text": {
 		"check": "static",
@@ -71,8 +71,8 @@
 	},
 	"cta.banner": {
 		"check": "static",
-		"shipped": "1972e30bfe6d3aedf6a10bf3ae09a5b4f29d75543a6ab76a8b1b7ec89888bcdb",
-		"unmarked": "449008d75a3cb365a7a289f8e0807681bf5c9b1c4b1af518b39a23a2f9447ec9"
+		"shipped": "ae4653b4f9e7ff68e61cdaeb6b0eab8c3923ca65bdc0f1abaf4a8b39918b5631",
+		"unmarked": "c88b9a70cc4336450373f4827ce58b9ab984cb6f6bca34055f7d097e0ad57e73"
 	},
 	"contact.details": {
 		"check": "static",

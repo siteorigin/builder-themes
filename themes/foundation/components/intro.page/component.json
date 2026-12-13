@@ -23,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A small team with a long view",
+			"default": "Meet the people who plan your rooms",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "Learn how we work, what we value and the people behind every project.",
+			"default": "The designer who measures your kitchen also draws the plans and meets the joiner on site.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -69,7 +69,7 @@
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Show the path from Home through the parent pages, for example Home / Projects / Mill House. Home itself has no trail."
 		}
 	},
 	"copyFields": [

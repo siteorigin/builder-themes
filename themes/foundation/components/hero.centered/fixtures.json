@@ -1,12 +1,16 @@
 {
   "studio": {
     "props": {
+      "primaryLabel": "Arrange a first call",
+      "secondaryLabel": "See our work",
       "primaryLink": { "type": "url", "target": "https://example.com/contact" },
       "secondaryLink": { "type": "url", "target": "https://example.com/work" }
     }
   },
   "studio-start": {
     "props": {
+      "primaryLabel": "Arrange a first call",
+      "secondaryLabel": "See our work",
       "primaryLink": { "type": "url", "target": "https://example.com/contact" },
       "secondaryLink": { "type": "url", "target": "https://example.com/work" }
     },
@@ -136,5 +140,131 @@
       "secondaryLink": { "type": "url", "target": "https://example.com/work" },
       "note": "すべてのプロジェクトは無料相談から始まります。料金は着手前に確定します。"
     }
+  },
+  "empty": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "primaryLabel": "", "secondaryLabel": "", "note": "" }
+  },
+  "unlinked": {
+    "props": {
+      "eyebrow": "",
+      "heading": "An afternoon in the studio",
+      "lead": "",
+      "primaryLabel": "Arrange a visit",
+      "secondaryLabel": "Find the studio",
+      "note": "",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "unlinked-first": {
+    "props": {
+      "primaryLabel": "Book online",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Ask for an appointment",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "second-action-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "View the room plans",
+      "note": "",
+      "secondaryLink": { "type": "url", "target": "https://example.com/plans" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "actions-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Visit us",
+      "secondaryLabel": "Explore the gallery",
+      "note": "",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "words-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "The October workshop",
+      "lead": "Bring a drawing or a photograph. We’ll work through the plan together and send you home with a sketch.",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "note": ""
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-labels": {
+    "props": {
+      "heading": "Book a first visit",
+      "primaryLabel": "Choose a time for a first conversation in the studio",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See what happens after we’ve measured the room",
+      "secondaryLink": { "type": "url", "target": "https://example.com/steps" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "quiet": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "Come to the workshop on Thursday for an open evening.",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "note": ""
+    },
+    "variants": { "tone": "default" }
+  },
+  "muted-start": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "layout": "start", "tone": "muted" }
+  },
+  "rtl-start-dark": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مصمَّمة للعيش فيها، لا للتصوير فقط",
+      "lead": "نخطط المنازل وأماكن العمل الصغيرة حول طريقة استخدامك لها، بأتعاب ثابتة ومواد صادقة ورسومات يستطيع المقاول تسعيرها.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "شاهد أحدث المشاريع",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "note": "يبدأ كل مشروع باستشارة مجانية، ونتفق على الأتعاب الثابتة قبل بدء العمل."
+    },
+    "variants": { "layout": "start", "tone": "inverse" }
+  },
+  "note-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "note": "We’re fully booked until the end of March."
+    },
+    "variants": { "tone": "brand" }
+  },
+  "brand-start": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "brand", "layout": "start" }
+  },
+  "heading-entrance": {
+    "props": { "headingEntrance": "words", "heading": "A place for all the family" }
   }
 }

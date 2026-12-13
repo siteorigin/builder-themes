@@ -11,7 +11,7 @@
 		eyebrow = 'Consultations',
 		heading = 'Bring us the room that isn’t working',
 		headingLevel = 'h2',
-		lead = 'A two-hour visit, a written summary and honest budget guidance, for a fixed $350. We reply within two working days.',
+		lead = 'For $350 we spend two hours with you at home and send you a written plan of what to change and what to budget.',
 		primaryLabel = 'Book a consultation',
 		primaryLink = { href: 'mailto:hello@example.com' },
 		secondaryLabel = '',
@@ -19,6 +19,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -28,11 +29,15 @@
 	} = $props();
 
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// Edit keeps the label selectable while its destination is being chosen. A missing action leaves no row behind.
+	const primary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primary || secondary);
 </script>
 
 <section
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
+	hidden={!so_editing && !hasCopy && !hasActions && !so_px?.panel}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
@@ -49,10 +54,10 @@
 			{/if}
 			{#if hasActions}
 				<div class={['cta__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
+					{#if primary}
 						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="light" class={['cta__primary', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
-					{#if has(secondaryLabel)}
+					{#if secondary}
 						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__secondary', so_o?.link]}>{secondaryLabel}</SoLink>
 					{/if}
 				</div>
@@ -134,6 +139,8 @@
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-sm);
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	.cta__eyebrow {
@@ -161,9 +168,11 @@
 		text-transform: var(--so-text-h1-transform, none);
 	}
 
+	.cta__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-sm);
+	}
 	.cta__lead {
 		text-wrap: balance;
-		margin-block-start: var(--so-space-xs);
 		max-width: 28em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -179,9 +188,11 @@
 	/* Stacked full width on a phone; from tablet up, a row. */
 	.cta__actions {
 		display: flex;
+		min-width: 0;
+		max-width: 100%;
 		flex-direction: column;
 		align-items: stretch;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 	}
 	:where(.cta__actions) :global(.cta__primary) {
 		width: 100%;
@@ -247,7 +258,6 @@
 			align-content: center;
 			align-items: center;
 			justify-content: space-between;
-			padding-inline: var(--so-space-3xl);
 		}
 		:where(.cta--layout-start) .cta__copy {
 			flex-grow: 1;

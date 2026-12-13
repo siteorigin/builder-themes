@@ -440,5 +440,215 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "primaryLabel": "", "secondaryLabel": "", "image": { "assetId": null, "alt": "" } }
+  },
+  "unlinked": {
+    "props": {
+      "eyebrow": "",
+      "heading": "An afternoon in the studio",
+      "lead": "",
+      "primaryLabel": "Arrange a visit",
+      "secondaryLabel": "Find the studio",
+      "image": { "assetId": null, "alt": "" },
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "unlinked-first": {
+    "props": {
+      "primaryLabel": "Book online",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Ask for an appointment",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "second-action-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "View the room plans",
+      "image": { "assetId": null, "alt": "" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/plans" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "actions-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Visit us",
+      "secondaryLabel": "Explore the gallery",
+      "image": { "assetId": null, "alt": "" },
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "words-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "The October workshop",
+      "lead": "Bring a drawing or a photograph. We’ll work through the plan together and send you home with a sketch.",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-labels": {
+    "props": {
+      "heading": "Book a first visit",
+      "primaryLabel": "Choose a time for a first conversation in the studio",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See what happens after we’ve measured the room",
+      "secondaryLink": { "type": "url", "target": "https://example.com/steps" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "quiet": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "Come to the workshop on Thursday for an open evening.",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "default" }
+  },
+  "image-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      }
+    },
+    "variants": { "tone": "default" }
+  },
+  "portrait": {
+    "props": {
+      "image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" },
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "no-image": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" },
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "default" }
+  },
+  "muted-actions": {
+    "props": {
+      "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "rtl-muted": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مساحات هادئة ومدروسة للحياة اليومية",
+      "lead": "نصمّم منازل وأماكن عمل صغيرة مريحة للعيش والعمل، بخطط واضحة ومواد صادقة ومن دون مفاجآت.",
+      "primaryLabel": "ابدأ مشروعاً",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "عن الاستوديو",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "heading-entrance": {
+    "props": {
+      "heading": "Colour, cloth and a quiet corner",
+      "headingEntrance": "words",
+      "image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+    }
+  },
+  "no-image-media-start": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" },
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "inverse", "layout": "media-start" }
+  },
+  "image-only-start": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": "@media:bedroom", "alt": "A quiet bedroom with soft morning light" }
+    },
+    "variants": { "layout": "media-start" }
+  },
+  "rtl-picture-first": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مساحات هادئة ومدروسة للحياة اليومية",
+      "lead": "نصمّم منازل وأماكن عمل صغيرة مريحة للعيش والعمل، بخطط واضحة ومواد صادقة ومن دون مفاجآت.",
+      "primaryLabel": "ابدأ مشروعاً",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "عن الاستوديو",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": "@media:hero", "alt": "غرفة معيشة مشرقة بأثاث من خشب البلوط" }
+    },
+    "variants": { "tone": "inverse", "layout": "media-start" }
+  },
+  "long-word": {
+    "lang": "de",
+    "props": {
+      "heading": "Sommerausstellungseröffnung",
+      "lead": "Die Ausstellung bleibt bis zum letzten Sonntag im September geöffnet.",
+      "image": { "assetId": "@media:door", "alt": "A dark green front door standing ajar at dusk, warm light on the steps" }
+    },
+    "variants": { "layout": "media-start" }
+  },
+  "two-heroes": {
+    "props": {
+      "heading": "The house in the morning",
+      "image": {
+        "assetId": "@media:corner-morning",
+        "alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+      }
+    },
+    "after": [
+      {
+        "component": "hero.split",
+        "props": {
+          "eyebrow": "After sunset",
+          "heading": "The same corner, twelve hours later",
+          "image": {
+            "assetId": "@media:corner-night",
+            "alt": "The same table and chair at night, under one lit globe lamp, with a glass of wine"
+          }
+        },
+        "variants": { "layout": "media-start" }
+      }
+    ]
   }
 }
