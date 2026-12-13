@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"description": "A portrait grid or a ruled directory of names, roles and short bios. Link a name to a profile or hide portraits for a text directory.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -10,14 +10,17 @@
 		"staff",
 		"about",
 		"founders",
-		"employees"
+		"employees",
+		"directory",
+		"roster"
 	],
 	"icon": "users",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Team"
+			"default": "Sample team",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
@@ -60,9 +63,24 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample team: replace these entries with the people on your own team, their roles and what they work on.",
+			"default": "A change to the board starts with a conversation and ends in the release notes.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"showPortraits": {
+			"type": "boolean",
+			"label": "Show portraits",
+			"default": true,
+			"description": "Show initials where a portrait is missing. Turn off to keep just names, roles and bios.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": false
+				}
+			]
 		},
 		"people": {
 			"type": "list",
@@ -75,7 +93,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "A portrait with the face near the top. The grid crops to a tall frame and the directory uses a square."
 				},
 				"name": {
 					"type": "string",
@@ -112,9 +131,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Sample name",
+					"name": "Maya Chen",
 					"role": "Product",
-					"bio": "A sentence or two about what they work on and how they like to work.",
+					"bio": "Talks to teams that use the board and picks the next problem to solve.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +145,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Sample name",
+					"name": "Tom Bell",
 					"role": "Engineering",
-					"bio": "A sentence or two about what they work on and how they like to work.",
+					"bio": "Builds the board and keeps it in sync when two people move a task at once.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,9 +159,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Sample name",
+					"name": "Lena Ortiz",
 					"role": "Design",
-					"bio": "A sentence or two about what they work on and how they like to work.",
+					"bio": "Sketches how a new feature could work and tries it out with a team.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -154,9 +173,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Sample name",
+					"name": "Priya Nair",
 					"role": "Customer support",
-					"bio": "A sentence or two about what they work on and how they like to work.",
+					"bio": "Answers questions about the changes and writes the release notes.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -263,7 +282,7 @@
 										},
 										{
 											"kind": "text",
-											"id": "md-role",
+											"id": "role",
 											"tag": "p",
 											"text": {
 												"$item": "role"
@@ -271,7 +290,7 @@
 										},
 										{
 											"kind": "text",
-											"id": "md-bio",
+											"id": "bio",
 											"tag": "p",
 											"text": {
 												"$item": "bio"
@@ -311,6 +330,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -331,7 +358,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "Roster",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
@@ -343,7 +370,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Person",
 			"styleControls": [
 				"background",
 				"border",
@@ -372,7 +399,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectPosition"
 			],
 			"list": "people"
 		},
@@ -385,11 +413,22 @@
 			],
 			"list": "people"
 		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
 		"bio": {
 			"nodeId": "bio",
 			"label": "Bio",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"textStyle",
+				"color"
 			],
 			"list": "people"
 		}
@@ -410,6 +449,231 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"grid": {
+					"label": "Portrait grid"
+				},
+				"directory": {
+					"label": "Directory"
+				}
+			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"team",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"team__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"team__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"team__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"team__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"team__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.7
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"team__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"team__member"
+								],
+								"part": "card",
+								"each": "people",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"team__identity"
+										],
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"team__name"
+												],
+												"part": "name",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "name",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"team__role"
+												],
+												"part": "role",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "role"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"team__bio-cell"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"team__bio"
+												],
+												"part": "bio",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.7
+													}
+												},
+												"text": {
+													"field": "bio"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
