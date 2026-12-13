@@ -312,6 +312,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'How {siteName} is paid: by you alone, at fixed fees agreed in writing before any work begins.' }, (b) => [
         // The whole arrangement as one sentence a planner would say across the table; the schedule and a sum come after it.
+        // A phone opens on the schedule itself, which is short enough there to be the whole answer.
         b.place('intro.page', { eyebrow: '', heading: 'How we are paid', lead: 'By you, and by no one else. The amounts on this page are examples.' }, { variant: { layout: 'compact' } }),
         b.place('content.text', {
           eyebrow: '',
@@ -320,7 +321,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             { type: 'p', spans: [{ text: 'Our first conversation ' }, { text: 'costs nothing', strong: true }, { text: '. A financial plan is ' }, { text: 'from £1,800', strong: true }, { text: ', paid once. Putting it in place is ' }, { text: '£400 for each recommendation', strong: true }, { text: ' you choose to take up. Ongoing advice is ' }, { text: '£1,200 a\u00a0year', strong: true }, { text: ', and you can stop at any time.' }] },
             { type: 'p', spans: [{ text: 'Every fee is fixed, and you see it ahead of any work. No product provider pays us anything, so nothing we recommend changes what we earn.' }] }
           ]
-        }, { variant: { layout: 'statement' }, name: 'The fees in a sentence', overrides: { root: { base: { paddingBlockStart: tok('space.md') } } } }),
+        }, { variant: { layout: 'statement' }, name: 'The fees in a sentence', overrides: { root: { base: { paddingBlockStart: tok('space.md') }, phone: { hidden: true } } } }),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'What each fee covers',
@@ -334,14 +335,22 @@ export const PLANNER_KIT: SiteKit = siteKit(
           noteLabel: 'Not included in our fees',
           note: 'Platform and fund charges are paid to those providers, not to us. We show them as amounts, not only percentages, in your plan and in every review.'
         }, muted),
-        b.place('content.text', {
+        b.place('data.table', {
           eyebrow: '',
           heading: 'What one couple might pay',
-          body: [
-            { type: 'p', spans: [{ text: 'They ask for a plan, take up two of its recommendations and stay with us: £1,800 + 2\u00a0×\u00a0£400 + £1,200 makes ' }, { text: '£3,800 in the first year', strong: true }, { text: '. Each year after, they pay for advice alone: ' }, { text: '£1,200', strong: true }, { text: '.' }] },
-            { type: 'p', spans: [{ text: 'An example. Platform and fund charges are on top of these, paid to those providers, and shown as amounts before you agree to anything.' }] }
-          ]
-        }, { variant: { tone: 'inverse', layout: 'statement' }, name: 'A worked example' }),
+          lead: 'They ask for a plan, take up two of its recommendations and stay with us.',
+          caption: '',
+          levelColumn: '',
+          rowHeaders: true,
+          totals: true,
+          table: table([{ label: 'What they ask for' }, { label: 'Fee', align: 'end' }], [
+            ['Their financial plan', '£1,800'],
+            ['Two recommendations put in place', '£800'],
+            ['A year of advice', '£1,200'],
+            ['The first year', '£3,800']
+          ]),
+          note: 'Each year after, they pay £1,200 for advice alone. An example: platform and fund charges are on top of these, paid to those providers, and shown as amounts before you agree to anything.'
+        }, { variant: { tone: 'inverse', measure: 'reading' }, name: 'A worked example' }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',

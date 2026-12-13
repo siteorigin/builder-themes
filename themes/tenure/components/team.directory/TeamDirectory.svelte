@@ -199,7 +199,7 @@
 					<li class={['dir__person', together && !shown.includes(person) && 'dir__person--quiet', so_o?.person]} hidden={!together && !shown.includes(person)}>
 						<div class={['dir__portrait', so_o?.portrait]}>
 							{#if has(person.portrait)}
-								<SoImage image={person.portrait} sizes={plates ? '(min-width: 768px) 88px, 80px' : together ? '(min-width: 1024px) 34vw, 50vw' : '(min-width: 1024px) 280px, (min-width: 560px) 45vw, 96px'} class="dir__image" fallbackAlt={person.name} />
+								<SoImage image={person.portrait} sizes={plates ? '(min-width: 768px) 88px, 80px' : together ? '(min-width: 1024px) 34vw, (min-width: 560px) 50vw, 60vw' : '(min-width: 1024px) 280px, (min-width: 560px) 45vw, 96px'} class="dir__image" fallbackAlt={person.name} />
 							{:else}
 								<span class="dir__initials" aria-hidden="true">{initials(person.name)}</span>
 							{/if}
@@ -639,8 +639,49 @@
 		}
 	}
 	@media (max-width: 559.98px) {
+		/* On a phone the picture stands on its side: the portraits touch down the page's edge, and each person has the
+		   rest of the line, so no name is broken and no words are squeezed under half a screen. */
 		.dir__people:where(.dir--together .dir__people) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.dir__person:where(.dir--together .dir__person) {
+			grid-template-columns: 40% minmax(0, 1fr);
+			align-items: stretch;
+		}
+		.dir__portrait:where(.dir--together .dir__portrait) {
+			aspect-ratio: 1;
+			height: 100%;
+			width: 100%;
+		}
+		.dir__words:where(.dir--together .dir__words) {
+			align-self: center;
+			padding-block: var(--so-space-sm);
+			padding-inline: var(--so-space-md) var(--so-container-gutter);
+		}
+		/* The choice of area on one line with its name, close over the faces it picks out. */
+		.dir__filter:where(.dir--together .dir__filter) {
+			flex-wrap: nowrap;
+			gap: var(--so-space-md);
+			margin-block-end: var(--so-space-md);
+			padding-block: 0;
+			border-block: 0;
+		}
+		.dir__filter-label:where(.dir--together .dir__filter-label) {
+			flex: none;
+			max-width: 45%;
+		}
+		.dir__select-wrap:where(.dir--together .dir__select-wrap) {
+			flex: 1 1 0;
+			order: 0;
+			min-width: 0;
+		}
+		.dir__count:where(.dir--together .dir__count) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 	}
 	@media (min-width: 1024px) {

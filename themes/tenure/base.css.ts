@@ -479,6 +479,8 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* On a phone an archive's title keeps close to what it names, rather than standing in a band of its own. */
+@media (max-width: 767.98px) { .so-archive.so-archive:has(+ section) { padding-block: var(--so-space-lg) var(--so-space-md); } }
 /* An archive whose first section stands on the deep ground begins on it: the title joins the section below rather than
    keeping a pale band to itself. */
 .so-archive:has(+ section[class*='--tone-inverse']) { padding-block: var(--so-space-xl) 0; background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }

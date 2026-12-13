@@ -325,6 +325,87 @@
 		letter-spacing: var(--so-text-small-tracking);
 	}
 
+	/* Phones: a bill. Each fee's name and its price share a line, the figures down the end edge, and what it covers runs
+	   on beneath them, so every fee is in sight before any is explained. */
+	@media (max-width: 767.98px) {
+		.pricing__inner {
+			gap: var(--so-space-lg);
+		}
+		.pricing__note {
+			margin-block-start: 0;
+		}
+		.pricing__plan:where(.pricing--layout-default .pricing__plan) {
+			grid-template-columns: minmax(min-content, 1fr) auto fit-content(58%);
+			align-items: baseline;
+			gap: var(--so-space-2xs) var(--so-space-xs);
+			padding-block: var(--so-space-md) calc(var(--so-space-md) + var(--so-space-2xs));
+		}
+		:where(.pricing--layout-default) .pricing__service,
+		:where(.pricing--layout-default) .pricing__price-row {
+			display: contents;
+		}
+		:where(.pricing--layout-default) .pricing__name {
+			order: -1;
+			grid-column: 1;
+			padding-inline-end: var(--so-space-2xs);
+			overflow-wrap: break-word;
+			hyphens: auto;
+		}
+		:where(.pricing--layout-default) .pricing__prefix {
+			order: -1;
+			grid-column: 2;
+			overflow-wrap: break-word;
+		}
+		:where(.pricing--layout-default) .pricing__fee {
+			order: -1;
+			grid-column: 3;
+			overflow-wrap: break-word;
+			text-align: end;
+		}
+		:where(.pricing--layout-default) .pricing__price {
+			font-size: var(--so-text-h3-size);
+		}
+		:where(.pricing--layout-default) .pricing__badge {
+			order: -2;
+			grid-column: 1 / -1;
+			margin-block-end: 0;
+		}
+		:where(.pricing--layout-default) :is(.pricing__description, .pricing__price-note, .pricing__detail) {
+			grid-column: 1 / -1;
+			margin-block-start: 0;
+		}
+		:where(.pricing--layout-default) :is(.pricing__prefix, .pricing__fee, .pricing__price-note) {
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+		}
+		:where(.pricing--layout-default) .pricing__detail {
+			gap: var(--so-space-sm);
+		}
+		/* What is included runs on as words, parted by a point, rather than a column of ticks. */
+		:where(.pricing--layout-default .pricing__detail) :global(ul.pricing__features),
+		:where(.pricing--layout-default .pricing__detail) :global(.pricing__features ul) {
+			display: block;
+			padding: 0;
+			list-style: none;
+		}
+		:where(.pricing--layout-default .pricing__detail) :global(.pricing__features li) {
+			display: inline;
+			padding: 0;
+		}
+		:where(.pricing--layout-default .pricing__detail) :global(.pricing__features li::before) {
+			content: none;
+		}
+		:where(.pricing--layout-default .pricing__detail) :global(.pricing__features li::after) {
+			content: none;
+		}
+		:where(.pricing--layout-default .pricing__detail) :global(.pricing__features li:where(:not(:last-child))::after) {
+			content: ' · ';
+			position: static;
+			border: 0;
+			transform: none;
+		}
+	}
+
 	/* Phones: the primary action spans the row. */
 	@media (max-width: 767.98px) {
 		:where(.pricing__detail) :global(.pricing__action) {

@@ -390,6 +390,16 @@
 		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll td.so-table__cell) {
 			min-inline-size: 10em;
 		}
+		/* A name and its amount fit a phone as they are: the name has what the amount leaves. */
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll th.so-table__row-head:where(:has(+ td:last-child))) {
+			inline-size: 72%;
+			max-inline-size: none;
+		}
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll th.so-table__row-head + td.so-table__cell:where(:last-child)) {
+			min-inline-size: 0;
+		}
 		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
 		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll caption.so-table__caption) {
 			max-inline-size: 80vw;
