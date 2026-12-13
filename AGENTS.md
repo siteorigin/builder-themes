@@ -75,9 +75,8 @@ themes/
 shared/                 build-time helpers shared between themes (never Svelte components)
 scaffold/components/    the plain templates a new theme starts from: Foundation's contracts, rendered plainly
 catalogue/featured.json   the designs the Builder leads with, in order
-catalogue/ratings.json    internal priorities for the theme gallery on the web
+catalogue/editorial.json  each published theme's rating (editorial priority) and launch date, for the signed index
 catalogue/site/           the Cloudflare Worker that serves the gallery and the readable catalogue
-catalogue/debuts.json     when themes and kits first appeared, for releases the index no longer lists
 catalogue/revoked.json    withdrawn releases
 scripts/                build, capture, showcase, foundations, new-theme, new-component, builder (try and check in the Builder)
 tests/
@@ -308,9 +307,13 @@ same version is left as it is, and another release at that version, or an older 
 saw a version remembers its digest and refuses an index that names it again as anything else, so a version is never
 overwritten: release the next one); revocations come only from `catalogue/revoked.json`, a reviewed change (a release no longer listed is
 named by its manifest digest), and are never dropped; the sequence always rises. A release the index already lists at the same digest gains the content counts and
-full-length captures it lacks (re-indexed), and keeps everything else as first published. Each theme and kit carries
-when it first appeared (`firstPublishedAt`, `kitDebuts`): kept from the published index, else from
-`catalogue/debuts.json` (reviewed dates of releases the index no longer lists), else the earliest release offering it.
+full-length captures it lacks (re-indexed), and keeps everything else as first published. Each theme carries its
+`rating` and its launch date (`firstPublishedAt`) from `catalogue/editorial.json`, and each kit when it first appeared
+(`kitDebuts`): a kit the theme launched with shares the launch date, and one a later release added keeps that
+release's date (kept from the published index, else the earliest release offering it). A theme with no entry keeps
+what the published index says. A publish and a renewal both apply the file, so re-rating the catalogue or moving a
+launch date reaches the Builder at the next renewal, with no theme release; a launch date at the very instant a later
+release added a kit is refused, since the kit would then be taken for a launch kit.
 `catalogue/featured.json` is the order the Builder’s gallery leads with; a publish applies it and stops on a design no listed
 release offers, and a renewal applies it too (leaving such a design out), so a change to it reaches the catalogue at
 the next renewal or a dispatch of the workflow with no run, with no theme release. `npm run catalogue:upload`
@@ -325,12 +328,12 @@ weekly renewal never moves), so the bucket holds each theme's current release an
 environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry.
 
 The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
-The bucket serves everything else. The gallery shows each theme's newest listed, unrevoked release. Add an entry to
-`catalogue/ratings.json` when moving a theme to `PUBLISHED_THEMES`. Each theme ID has one internal score from 0 to 10.
-Higher scores come first, using the full decimal value. Ties keep catalogue order and themes without scores appear
-last. Visitors see the order only. The scores are compiled into the Worker, so changing them takes a Worker deploy
-(`npx wrangler deploy` from `catalogue/site/`) and needs no theme release. Builder support is tracked in
-[siteorigin/builder#5566](https://github.com/siteorigin/builder/issues/5566).
+The bucket serves everything else. The gallery shows each theme's newest listed, unrevoked release, ordered by the
+signed index's `rating`, as the Builder orders by it: one source for both. Add an entry to `catalogue/editorial.json`
+when moving a theme to `PUBLISHED_THEMES`: its `rating`, one internal score from 0 to 10 (higher first, by the full
+decimal value; ties keep catalogue order and unrated themes come last; visitors see the order only, never the score),
+and its `launchedAt`, an instant in UTC (`2026-12-12T04:32:15Z`) that dates it under the Builder's Newest order.
+`tests/catalogue-site.test.ts` holds every published theme, and no other, to both.
 
 `/release` (`.claude/skills/release/`) runs a release from `develop`'s head: it checks the commit, the `theme-release`
 environment, the key ID the pinned Builder trusts and the versions against the live catalogue, runs the full checks,
