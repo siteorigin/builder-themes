@@ -1,0 +1,1096 @@
+{
+	"documents": {
+		"variants": {
+			"layout": "default",
+			"density": "default",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "Quotations",
+			"heading": "Can we quote this drawing?",
+			"lead": "Use the worksheet to prepare for a conversation with the shop.",
+			"note": "We will agree how to exchange drawings on the call.",
+			"items": [
+				{
+					"id": "check-1",
+					"title": "The part and revision",
+					"detail": "Check the title block against the drawing you want us to use.",
+					"linkLabel": "Drawing requirements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/drawings"
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "Quantity",
+					"detail": "What do you need first and how often will you be back?",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "Material",
+					"detail": "Use the grade on the drawing or tell us if there is scope to suggest an alternative.",
+					"linkLabel": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					}
+				}
+			]
+		}
+	},
+	"sheet": {
+		"variants": {
+			"layout": "sheet",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Quotations",
+			"heading": "Can we quote this drawing?",
+			"lead": "Use the worksheet to prepare for a conversation with the shop.",
+			"note": "We will agree how to exchange drawings on the call.",
+			"items": [
+				{
+					"id": "check-1",
+					"title": "The part and revision",
+					"detail": "Check the title block against the drawing you want us to use.",
+					"linkLabel": "Drawing requirements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/drawings"
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "Quantity",
+					"detail": "What do you need first and how often will you be back?",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "Material",
+					"detail": "Use the grade on the drawing or tell us if there is scope to suggest an alternative.",
+					"linkLabel": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					}
+				}
+			],
+			"headingLevel": "h1",
+			"progressLabel": "Items checked",
+			"barColor": {
+				"token": "color.brand"
+			}
+		}
+	},
+	"tight": {
+		"variants": {
+			"density": "compact",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Quotations",
+			"heading": "Can we quote this drawing?",
+			"lead": "Use the worksheet to prepare for a conversation with the shop.",
+			"note": "We will agree how to exchange drawings on the call.",
+			"items": [
+				{
+					"id": "check-1",
+					"title": "The part and revision",
+					"detail": "Check the title block against the drawing you want us to use.",
+					"linkLabel": "Drawing requirements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/drawings"
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "Quantity",
+					"detail": "What do you need first and how often will you be back?",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "Material",
+					"detail": "Use the grade on the drawing or tell us if there is scope to suggest an alternative.",
+					"linkLabel": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					}
+				}
+			],
+			"pinIntro": false,
+			"resetLabel": ""
+		}
+	},
+	"one": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One thing to bring",
+			"lead": "",
+			"items": [
+				{
+					"id": "check-1",
+					"title": "The original enquiry",
+					"detail": "A short brief, a letter or a note of what the customer asked for.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "",
+			"printLabel": "",
+			"resetLabel": "",
+			"showProgress": false
+		}
+	},
+	"no-counter": {
+		"props": {
+			"showProgress": false,
+			"items": [
+				{
+					"id": "check-1",
+					"title": "The part and revision",
+					"detail": "Check the title block against the drawing you want us to use.",
+					"linkLabel": "Drawing requirements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/drawings"
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "Quantity",
+					"detail": "What do you need first and how often will you be back?",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "Material",
+					"detail": "Use the grade on the drawing or tell us if there is scope to suggest an alternative.",
+					"linkLabel": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					}
+				}
+			]
+		}
+	},
+	"no-buttons": {
+		"props": {
+			"resetLabel": "",
+			"printLabel": "",
+			"progressLabel": ""
+		}
+	},
+	"counter-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"resetLabel": "",
+			"printLabel": "",
+			"items": [
+				{
+					"id": "check-1",
+					"title": "The part and revision",
+					"detail": "Check the title block against the drawing you want us to use.",
+					"linkLabel": "Drawing requirements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/drawings"
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "Quantity",
+					"detail": "What do you need first and how often will you be back?",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "Material",
+					"detail": "Use the grade on the drawing or tell us if there is scope to suggest an alternative.",
+					"linkLabel": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					}
+				}
+			]
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"id": "check-1",
+					"title": "Bring a sample",
+					"detail": "",
+					"linkLabel": "Read the guide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "",
+					"detail": "A name or a number is often enough.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "What should we ask first?",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					}
+				},
+				{
+					"id": "check-4",
+					"title": "",
+					"detail": "",
+					"linkLabel": "About the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		}
+	},
+	"no-list": {
+		"props": {
+			"items": [],
+			"note": "",
+			"heading": "A first conversation",
+			"lead": "We will agree what to bring when we set a date."
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"bare": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"printLabel": "",
+			"resetLabel": "",
+			"showProgress": false,
+			"note": "",
+			"items": [
+				{
+					"id": "check-1",
+					"title": "The part and revision",
+					"detail": "Check the title block against the drawing you want us to use.",
+					"linkLabel": "Drawing requirements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/drawings"
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "Quantity",
+					"detail": "What do you need first and how often will you be back?",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "Material",
+					"detail": "Use the grade on the drawing or tell us if there is scope to suggest an alternative.",
+					"linkLabel": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					}
+				}
+			]
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "Werkzeugmaschinenkomponenten",
+			"lead": "The record of who spoke to the client, who agreed the fee and who checked the last revision of the drawing",
+			"items": [
+				{
+					"id": "check-1",
+					"title": "Donaudampfschifffahrtsgesellschaftskapitän",
+					"detail": "The record of who spoke to the client, who agreed the fee and who checked the last revision of the drawing",
+					"linkLabel": "Anfragebearbeitungscheckliste",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "The record of who spoke to the client, who agreed the fee and who checked the last revision of the drawing",
+					"detail": "RFQ/3052962983874561234567123761AB958276590110945789071234567890",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "Allocation",
+					"detail": "",
+					"linkLabel": "Terms of the agreement",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"progressLabel": "Bearbeitungsfortschrittsanzeige",
+			"printLabel": "Print the complete preparation sheet with all the records for your first visit",
+			"resetLabel": "Remove every tick from the preparation sheet",
+			"pinIntro": false
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:share": 3
+				}
+			}
+		}
+	},
+	"full-register": {
+		"props": {
+			"items": [
+				{
+					"id": "check-1",
+					"title": "Project name",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "Who is coming",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "Who makes the decision",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-4",
+					"title": "Customer reference",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-5",
+					"title": "First enquiry",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-6",
+					"title": "Proposal",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-7",
+					"title": "Working agreement",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-8",
+					"title": "Drawings",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-9",
+					"title": "Revisions",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-10",
+					"title": "Purchase order",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-11",
+					"title": "Original estimate",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-12",
+					"title": "Revised estimate",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-13",
+					"title": "Questions about the fee",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-14",
+					"title": "Start date",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-15",
+					"title": "Delivery date",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-16",
+					"title": "Number of batches",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-17",
+					"title": "Packing list",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-18",
+					"title": "Terms of delivery",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-19",
+					"title": "Dispatch note",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-20",
+					"title": "Handover notes",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-21",
+					"title": "Invoice",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-22",
+					"title": "Changes since the job",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-23",
+					"title": "One open question",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-24",
+					"title": "Review date",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"density": "compact",
+			"tone": "muted"
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:spacing": 0.5
+				}
+			}
+		}
+	},
+	"large-register": {
+		"props": {
+			"items": [
+				{
+					"id": "check-1",
+					"title": "Project name",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "Who is coming",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "Who makes the decision",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-4",
+					"title": "Customer reference",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-5",
+					"title": "First enquiry",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-6",
+					"title": "Proposal",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-7",
+					"title": "Working agreement",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-8",
+					"title": "Drawings",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-9",
+					"title": "Revisions",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-10",
+					"title": "Purchase order",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-11",
+					"title": "Original estimate",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-12",
+					"title": "Revised estimate",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-13",
+					"title": "Questions about the fee",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-14",
+					"title": "Start date",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-15",
+					"title": "Delivery date",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-16",
+					"title": "Number of batches",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-17",
+					"title": "Packing list",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-18",
+					"title": "Terms of delivery",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-19",
+					"title": "Dispatch note",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-20",
+					"title": "Handover notes",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-21",
+					"title": "Invoice",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-22",
+					"title": "Changes since the job",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-23",
+					"title": "One open question",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-24",
+					"title": "Review date",
+					"detail": "Check this against the job notes and bring an example if you have one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"barColor": {
+				"token": "color.on-inverse"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:share": 6
+				}
+			},
+			"body": {
+				"base": {
+					"var:spacing": 1.5
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "sheet"
+		},
+		"props": {
+			"eyebrow": "قبل الموعد",
+			"heading": "ما الذي تحضره إلى الاجتماع؟",
+			"lead": "اختر مثالاً لمشروع أنجزه الفريق في الشهر الماضي.",
+			"progressLabel": "المهام المكتملة",
+			"printLabel": "اطبع الصفحة",
+			"resetLabel": "امسح العلامات",
+			"items": [
+				{
+					"id": "check-1",
+					"title": "الطلب الأول",
+					"detail": "أحضر نسخة من رسالة العميل.",
+					"linkLabel": "اقرأ الدليل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "التقدير الأولي",
+					"detail": "أحضر العرض الأول وأي تعديلات عليه.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "الفاتورة النهائية",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "احذف الأسماء والتفاصيل الشخصية من النسخ."
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "初回の打ち合わせ",
+			"heading": "お持ちいただくもの",
+			"lead": "最近の仕事をひとつ選んでください。",
+			"items": [
+				{
+					"id": "check-1",
+					"title": "最初のご依頼",
+					"detail": "お客様からいただいたご要望の分かるもの。",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "見積書",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "最終の請求書",
+					"detail": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "個人情報は省いてください。",
+			"resetLabel": "チェックを外す",
+			"printLabel": "印刷する",
+			"progressLabel": "確認済み"
+		}
+	},
+	"two-lists": {
+		"props": {
+			"eyebrow": "Quotations",
+			"heading": "Can we quote this drawing?",
+			"lead": "Use the worksheet to prepare for a conversation with the shop.",
+			"note": "We will agree how to exchange drawings on the call.",
+			"items": [
+				{
+					"id": "check-1",
+					"title": "The part and revision",
+					"detail": "Check the title block against the drawing you want us to use.",
+					"linkLabel": "Drawing requirements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/drawings"
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "Quantity",
+					"detail": "What do you need first and how often will you be back?",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "Material",
+					"detail": "Use the grade on the drawing or tell us if there is scope to suggest an alternative.",
+					"linkLabel": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					}
+				}
+			]
+		},
+		"after": [
+			{
+				"component": "content.checklist",
+				"props": {
+					"eyebrow": "Quotations",
+					"heading": "Before the first delivery",
+					"lead": "",
+					"note": "",
+					"items": [
+						{
+							"id": "check-1",
+							"title": "Delivery address",
+							"detail": "",
+							"linkLabel": "",
+							"link": {
+								"type": "none",
+								"target": ""
+							}
+						},
+						{
+							"id": "check-2",
+							"title": "Purchase order number",
+							"detail": "",
+							"linkLabel": "",
+							"link": {
+								"type": "none",
+								"target": ""
+							}
+						}
+					]
+				},
+				"variants": {
+					"tone": "inverse",
+					"density": "compact"
+				}
+			}
+		]
+	}
+}
