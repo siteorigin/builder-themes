@@ -170,7 +170,28 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   // The soft ground marks a closing notice; the dark ground is the footer's.
   pattern({ id: 'closing-notice', name: 'Closing notice', description: 'A subscription notice on the soft ground, to end a page.', category: 'conversion', tags: ['cta', 'subscribe', 'notice', 'closing'] }, (b) => [b.place('cta.banner', subscribe, muted)]),
 
-  // Pictures.
+  // Recordings and pictures.
+  pattern({ id: 'oral-history', name: 'From the sound archive', description: 'A recorded interview with chapter times, a speed control and the transcript open beneath it.', category: 'media', tags: ['audio', 'oral history', 'talk', 'recording', 'episode', 'transcript'] }, (b) => [
+    b.place('media.audio', {
+      eyebrow: 'Oral history',
+      heading: 'The ferry before the bridge',
+      lead: 'In the autumn of 1996 we took a tape recorder to the landing stage and spent a morning with the last ferry master.',
+      title: 'The six o’clock crossing',
+      artist: 'John Hale in conversation with Alice Reed',
+      showSpeed: true,
+      chapters: [
+        { start: '0:00', label: 'The first bell of the morning' },
+        { start: '3:18', label: 'Taking the sheep to market' },
+        { start: '7:42', label: 'A year of building the bridge' }
+      ],
+      openTranscript: true,
+      transcriptLabel: 'Opening transcript',
+      transcript: [
+        { type: 'p', spans: [{ text: 'Alice Reed: I can see a bell on the other bank. How do I call you from this side?' }] },
+        { type: 'p', spans: [{ text: 'John Hale: See that bit of string hanging down by the post? Pull it. That rings in my kitchen.' }] }
+      ]
+    })
+  ]),
   pattern({ id: 'contact-sheet', name: 'Contact sheet', description: 'Six uncut photographs on square mats, with captions and a credit under each. Open any picture to browse the set.', category: 'media', tags: ['pictures', 'photographs', 'photography', 'prints', 'gallery'] }, (b) => [
     b.place('media.gallery', {
       heading: 'Orchard Street, after midnight',

@@ -2,7 +2,7 @@
 	"componentId": "block.audio",
 	"contractVersion": 1,
 	"name": "Compact audio",
-	"description": "One recording in the browser’s own audio player that fills the width it is given, with its title, an artist or subtitle, an optional transcript and an optional download link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A recording with a short credit, playback speed and transcript. Use beside a story or in a column. Only library files can be offered as downloads.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -22,7 +22,8 @@
 		"voiceover",
 		"compact",
 		"block",
-		"column"
+		"column",
+		"playback speed"
 	],
 	"icon": "audio-lines",
 	"insertAs": "element",
@@ -51,6 +52,27 @@
 			},
 			"description": "A recording from Assets (MP3, M4A, Ogg, Opus or WAV), or the https:// address of one on the web. The player loads only its length until a visitor presses Play."
 		},
+		"showSpeed": {
+			"type": "boolean",
+			"label": "Offer playback speeds",
+			"default": false,
+			"description": "Let visitors choose from three-quarter speed up to twice as fast."
+		},
+		"speedLabel": {
+			"type": "string",
+			"label": "Speed label",
+			"default": "Playback speed",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showSpeed",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 60
+		},
 		"transcript": {
 			"type": "richtext",
 			"label": "Transcript",
@@ -64,6 +86,11 @@
 			"default": "Transcript",
 			"maxLength": 60
 		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with transcript open",
+			"default": false
+		},
 		"showDownload": {
 			"type": "boolean",
 			"label": "Offer a download",
@@ -74,10 +101,20 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
+		"title",
 		"artist",
 		"transcript"
 	],

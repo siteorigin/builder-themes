@@ -437,8 +437,8 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'audio-talk',
     componentId: 'media.audio',
     keywords: ['audio', 'podcast', 'episode', 'talk', 'lecture', 'sermon', 'interview', 'recording', 'listen'],
-    description: "One recording under a heading, with its title and who made it. The recording is the author's own: choose one from Assets or leave it empty and ask for one. Add a transcript only from words the author gives you",
-    props: { heading: 'Listen to the October talk', lead: 'Recorded in the library hall, with questions from the floor.', title: 'The river trade before the railway', artist: 'Local history society' }
+    description: "One recording under a heading, with its title and who made it. The recording is the author's own: choose one from Assets or leave it empty and ask for one. Use only the author’s words for the transcript. Offer playback speed on long recordings. Add chapter titles and start times (m:ss or h:mm:ss) when supplied",
+    props: { heading: 'Listen to the October talk', lead: 'Recorded in the library hall, with questions from the floor.', title: 'The river trade before the railway', artist: 'Local history society', showSpeed: true }
   },
   {
     id: 'map-visit',
