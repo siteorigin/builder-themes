@@ -1,0 +1,682 @@
+{
+	"componentId": "content.guide",
+	"contractVersion": 1,
+	"name": "Indexed guide",
+	"description": "Set a policy, handbook or client guide in numbered sections. A linked table of contents follows changes to the headings and appears with two or more titles. Readers can jump back to the index at the end.",
+	"category": "content",
+	"tags": [
+		"policy",
+		"privacy",
+		"terms",
+		"guide",
+		"document",
+		"handbook",
+		"index",
+		"contents",
+		"legal",
+		"article",
+		"anchors"
+	],
+	"icon": "file-text",
+	"properties": {
+		"sections": {
+			"type": "list",
+			"label": "Sections",
+			"itemLabel": "Section",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "What to bring",
+					"maxLength": 200,
+					"sampleDefault": true,
+					"description": "The index uses the same title. Leave it empty for a paragraph without a number."
+				},
+				"body": {
+					"type": "richtext",
+					"label": "Text",
+					"codeForm": "blocks",
+					"sampleDefault": true,
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring one example of a recent job."
+								}
+							]
+						}
+					]
+				}
+			},
+			"default": [
+				{
+					"id": "section-1",
+					"title": "Choosing a job to follow",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a recent example of work that went from one team to another. Pick a job you remember well enough to describe without opening a file."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "Who to bring",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Invite the person who first spoke to the customer and the person who finished the work. If someone else handed the job over, bring them too."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-3",
+					"title": "What to leave out",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Keep names, addresses and account details out of your notes. We can follow the work just as well with a job number."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-4",
+					"title": "What you take home",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We put the handovers on one sheet and mark any steps the team wants to try differently. You take a copy away before you leave."
+								}
+							]
+						}
+					]
+				}
+			],
+			"max": 24,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Section heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Each title has the same heading level. Use Heading 2 for a document below a page title."
+		},
+		"note": {
+			"type": "string",
+			"label": "Document note",
+			"default": "",
+			"maxLength": 220,
+			"description": "A date, document reference or byline above the first section."
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number the sections",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "reading"
+					},
+					"value": false
+				}
+			]
+		},
+		"indexLabel": {
+			"type": "string",
+			"label": "Contents label",
+			"default": "Contents",
+			"maxLength": 110,
+			"group": "Contents",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "reading"
+					}
+				}
+			]
+		},
+		"pinIndex": {
+			"type": "boolean",
+			"label": "Keep contents in view",
+			"default": true,
+			"description": "Keep up to six links beside the document as you read on a large screen.",
+			"group": "Contents",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		},
+		"backLabel": {
+			"type": "string",
+			"label": "Return link",
+			"default": "Back to contents",
+			"maxLength": 110,
+			"description": "Leave empty to hide the link at the end of the document.",
+			"group": "Contents",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "reading"
+					}
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"sections.title",
+		"sections.body",
+		"note",
+		"indexLabel",
+		"backLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "document",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								},
+								{
+									"kind": "repeat",
+									"id": "md-sections",
+									"list": "sections",
+									"children": [
+										{
+											"kind": "element",
+											"id": "section",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "rich",
+													"id": "body",
+													"text": {
+														"$item": "body"
+													},
+													"when": {
+														"$item": "body"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			],
+			"variables": {
+				"share": {
+					"css": "--guide-share",
+					"kind": "number",
+					"label": "Contents width",
+					"description": "How much of the twelve-column grid to give the index beside the document.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "A third"
+						},
+						{
+							"value": 5,
+							"label": "Wide"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"index": {
+			"nodeId": "index",
+			"label": "Contents",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingInline"
+			]
+		},
+		"indexLabel": {
+			"nodeId": "indexLabel",
+			"label": "Contents label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"jump": {
+			"nodeId": "jump",
+			"label": "Contents links",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock"
+			]
+		},
+		"document": {
+			"nodeId": "document",
+			"label": "Document",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingInline"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Document note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"section": {
+			"nodeId": "section",
+			"label": "Section row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color"
+			],
+			"list": "sections"
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Section heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"gap"
+			],
+			"list": "sections"
+		},
+		"number": {
+			"nodeId": "number",
+			"label": "Section number",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "sections"
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Section text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "sections"
+		},
+		"back": {
+			"nodeId": "back",
+			"label": "Return link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Contents and document",
+			"part": "container",
+			"variable": "share",
+			"between": [
+				"index",
+				"document"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Contents beside"
+				},
+				"above": {
+					"label": "Contents above"
+				},
+				"reading": {
+					"label": "Document alone"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"guide",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"guide__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "nav",
+						"classes": [
+							"guide__index"
+						],
+						"part": "index",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"guide__label"
+								],
+								"part": "indexLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "indexLabel"
+								}
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"guide__jump"
+								],
+								"part": "jump",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"field": "title"
+								},
+								"each": "sections"
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"guide__document"
+						],
+						"part": "document",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"guide__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"guide__section"
+								],
+								"part": "section",
+								"children": [
+									{
+										"tag": "h2",
+										"classes": [
+											"guide__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "title",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"guide__body"
+										],
+										"part": "body",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "body",
+											"rich": true
+										}
+									}
+								],
+								"each": "sections"
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"guide__back"
+								],
+								"part": "back",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "backLabel"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "An engineering practice prepares visitors for a design meeting.",
+			"props": {
+				"indexLabel": "Visiting the drawing office",
+				"sections": [
+					{
+						"title": "Who to bring",
+						"body": "Bring the person who designed the part and the person who assembles it."
+					},
+					{
+						"title": "Working from a drawing",
+						"body": "Mark the revision you want to discuss."
+					},
+					{
+						"title": "After the meeting",
+						"body": "We send you a note of each decision and the next drawing to review."
+					}
+				]
+			}
+		}
+	]
+}
