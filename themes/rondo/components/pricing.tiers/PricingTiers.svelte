@@ -40,7 +40,7 @@
 			<div class={['tiers__cake', so_o?.cake]}>
 				{#each tiers as tier, i (tier.id)}
 					<details class={['tiers__tier', so_o?.tier, so_oi?.[tier.id]?.tier]} style:--tiers-depth={depth(i)}>
-						<summary class="tiers__summary">
+						<summary class={['tiers__summary', so_o?.summary, so_oi?.[tier.id]?.summary]}>
 							<span data-so-text={so_text?.('tiers.name', tier.id)} class={['tiers__name', so_o?.name, so_oi?.[tier.id]?.name]}>{tier.name}</span>
 							<span class="tiers__cost">
 								{#if has(tier.pricePrefix)}<span data-so-text={so_text?.('tiers.pricePrefix', tier.id)} class="tiers__prefix">{tier.pricePrefix}</span>{/if}

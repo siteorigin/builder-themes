@@ -267,7 +267,8 @@
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock"
 			]
 		},
 		"eyebrow": {

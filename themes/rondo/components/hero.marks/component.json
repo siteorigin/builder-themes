@@ -367,12 +367,12 @@
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Marks and picture",
+			"label": "Picture and marks",
 			"part": "container",
 			"variable": "pictureShare",
 			"between": [
-				"words",
-				"figure"
+				"figure",
+				"words"
 			],
 			"of": 12,
 			"sizing": "space"

@@ -270,6 +270,18 @@
 				"gap"
 			]
 		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Words and buttons",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"copySide": {
+			"nodeId": "copySide",
+			"label": "Copy column",
+			"styleControls": []
+		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
 			"label": "Eyebrow",
@@ -365,7 +377,7 @@
 			"part": "container",
 			"variable": "copyShare",
 			"between": [
-				"content",
+				"copySide",
 				"figure"
 			],
 			"of": 12,

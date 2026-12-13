@@ -600,7 +600,8 @@
 			"nodeId": "picture",
 			"label": "Picture",
 			"styleControls": [
-				"minHeight"
+				"minHeight",
+				"aspectRatio"
 			]
 		},
 		"intro": {

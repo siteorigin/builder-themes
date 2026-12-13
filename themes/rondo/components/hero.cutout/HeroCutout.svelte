@@ -69,7 +69,7 @@
 				</div>
 			{/if}
 			{#if has(lead) || hasActions}
-				<div class="cutout__copy">
+				<div class={['cutout__copy', so_o?.copy]}>
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cutout__lead', so_o?.lead]}>{lead}</p>{/if}
 					{#if hasActions}
 						<div class={['cutout__actions', so_o?.actions]}>
@@ -80,6 +80,8 @@
 				</div>
 			{/if}
 		</div>
+		<!-- In the editor, the column the words and buttons stand on, unpainted: the divider is measured between it and the picture. -->
+		{#if so_editing === true && showPicture && (has(lead) || hasActions)}<div class={['cutout__side', so_o?.copySide]} aria-hidden="true"></div>{/if}
 		{#if showPicture}
 			<figure class={['cutout__figure', so_o?.figure]}>
 				<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 80vw, 170vw" frame={so_px?.media} class={['cutout__media', so_o?.media]} />
@@ -228,6 +230,9 @@
 		border-radius: 0;
 	}
 
+	.cutout__side {
+		display: none;
+	}
 	/* With no picture there is nothing to fill the screen for. */
 	.cutout:where(.cutout--bare) {
 		min-height: 0;
@@ -265,6 +270,12 @@
 			grid-row: 2;
 			justify-content: end;
 			padding-block: var(--so-space-lg) var(--so-space-xl);
+		}
+		.cutout__side {
+			display: block;
+			grid-column: 1 / span var(--cutout-span);
+			grid-row: 2;
+			pointer-events: none;
 		}
 		.cutout__figure {
 			grid-column: calc(var(--cutout-span) + 1) / -1;

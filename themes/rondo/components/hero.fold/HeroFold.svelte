@@ -287,7 +287,12 @@
 			grid-column: calc(var(--fold-span) + 1) / -1;
 			grid-row: 1;
 			min-height: 34rem;
-			margin-inline: calc(-1 * var(--fold-lean)) calc(-1 * var(--fold-edge));
+			margin-inline: 0;
+		}
+		/* The figure keeps to its columns, beside the copy's; the sheet itself reaches under the copy and off the page. */
+		.fold__sheet,
+		.fold__flap {
+			inset-inline: calc(-1 * var(--fold-lean)) calc(-1 * var(--fold-edge));
 		}
 		.fold__sheet {
 			clip-path: polygon(var(--fold-lean) 0, 100% 0, 100% 100%, 0 100%);

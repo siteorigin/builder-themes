@@ -465,6 +465,16 @@
 				"color"
 			]
 		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Closed tier",
+			"list": "tiers",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"name": {
 			"nodeId": "name",
 			"label": "Name",
