@@ -1,31 +1,162 @@
 {
-	"long-copy": {
+	"walking-group": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"address": "1 Example Street, A Much Longer Town Name, Example County, AB1 2CD",
-			"latitude": "0",
-			"longitude": "0",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"eyebrow": "Walking group",
+			"heading": "Where we meet",
+			"lead": "We set off at half past ten on Saturday. Look for the group with the green sketchbooks.",
+			"provider": "openstreetmap",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"title": "Big Ben",
+			"address": "Westminster, London",
+			"caption": "We’ll be outside at the Westminster end of the bridge."
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"centered": {
+		"props": {
+			"eyebrow": "Walking group",
+			"heading": "Where we meet",
+			"lead": "We set off at half past ten on Saturday. Look for the group with the green sketchbooks.",
+			"provider": "google",
+			"title": "Big Ben",
+			"address": "Westminster, London",
+			"caption": "Bring a pencil for our first sketch."
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {
+			"eyebrow": "Walking group",
+			"heading": "Where we meet",
+			"lead": "We set off at half past ten on Saturday. Look for the group with the green sketchbooks.",
+			"provider": "openstreetmap",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"title": "Big Ben",
+			"address": "Westminster, London",
+			"caption": "We’ll be outside at the Westminster end of the bridge."
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"google-maps": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
+			"eyebrow": "Walking group",
+			"heading": "Where we meet",
+			"lead": "We set off at half past ten on Saturday. Look for the group with the green sketchbooks.",
 			"provider": "google",
-			"address": "1 Example Street, Example Town",
-			"title": "A title for the map"
+			"title": "Big Ben",
+			"address": "Westminster, London",
+			"caption": "Bring a pencil for our first sketch."
+		}
+	},
+	"coordinates": {
+		"props": {
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"heading": ""
+		}
+	},
+	"address-only": {
+		"props": {
+			"provider": "google",
+			"address": "Westminster, London"
+		}
+	},
+	"google-pin": {
+		"props": {
+			"provider": "google",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"title": "Big Ben"
 		}
 	},
 	"no-place": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"address": "",
-			"latitude": "",
-			"longitude": ""
+			"title": "Big Ben",
+			"caption": "We’ll be outside at the Westminster end of the bridge."
+		}
+	},
+	"rtl": {
+		"props": {
+			"provider": "openstreetmap",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"title": "برج الساعة",
+			"address": "وستمنستر، لندن",
+			"caption": "نجتمع عند بداية الجسر.",
+			"heading": "أين نلتقي؟"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Walking group",
+			"heading": "Where we meet",
+			"lead": "We set off at half past ten on Saturday. Look for the group with the green sketchbooks.",
+			"provider": "openstreetmap",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"title": "The meeting point for our Saturday sketch walk along the Thames, just across the road from the clock tower at the Palace of Westminster",
+			"address": "Elizabeth Tower, Palace of Westminster, Westminster, London SW1A 0AA, United Kingdom",
+			"caption": "We’ll be outside at the Westminster end of the bridge."
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		}
+	},
+	"no-introduction": {
+		"props": {
+			"provider": "openstreetmap",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"title": "Big Ben",
+			"address": "Westminster, London",
+			"caption": "We’ll be outside at the Westminster end of the bridge.",
+			"heading": ""
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Walking group",
+			"heading": "Where we meet",
+			"lead": "We set off at half past ten on Saturday. Look for the group with the green sketchbooks.",
+			"provider": "openstreetmap",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"title": "Big Ben",
+			"address": "Westminster, London",
+			"caption": "We’ll be outside at the Westminster end of the bridge."
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			},
+			"frame": {
+				"base": {
+					"maxWidth": "32rem"
+				}
+			}
 		}
 	}
 }

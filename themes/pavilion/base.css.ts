@@ -204,6 +204,12 @@ ${SURFACES}
 :not(.so-btn) > .so-link__icon--end { margin-inline-start: 0.35em; }
 /* A whole card as one link: it keeps the card's own layout and colours (any rule on the card wins). */
 :where(.so-card-link) { display: block; color: inherit; text-decoration: none; }
+/* Compound actions may paint just the mark or label inside the link or button on hover.
+   The action sets the optional colour. Only children that ask for it change. */
+@media (hover: hover) {
+  :where(a[href], button:enabled):hover { --pavilion-action-fill: var(--pavilion-action-hover); }
+}
+
 /* A thumbnail that opens full size (a gallery photo): a badge in its corner says so, on touch screens too. */
 .so-action--image { position: relative; cursor: zoom-in; }
 .so-action--image::after {
@@ -512,7 +518,7 @@ const NOT_FOUND = `.so-not-found.so-not-found { position: relative; overflow: cl
 [dir='rtl'] .so-not-found::after { transform: scaleX(-1) rotate(7deg); }
 `;
 
-/** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
-export const PAVILION_BASE_CSS = `/* Foundation theme base styles */
+/** Pavilion base stylesheet: reset, document defaults and shared primitive styles. */
+export const PAVILION_BASE_CSS = `/* Pavilion theme base styles */
 ${SHARED_BASE_CSS}
 ${NOT_FOUND}`;
