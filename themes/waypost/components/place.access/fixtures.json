@@ -1,0 +1,907 @@
+{
+	"guide": {
+		"props": {
+			"heading": "Access guide",
+			"lead": "From the parking spaces to the breakfast room, here is what you’ll find along the way.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "From the car park",
+					"measure": "35 m",
+					"text": "A gravel path crosses the garden. It narrows at the wooden gate.",
+					"alternative": "For a shorter route, ask us to open the courtyard for drop-off.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-2",
+					"name": "At the front door",
+					"measure": "2 steps",
+					"text": "Two stone steps lead into the hall. The door opens inwards.",
+					"alternative": "The side entrance has a ramp. Ring the bell at the gate.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-3",
+					"name": "Inside the house",
+					"measure": "82 cm",
+					"text": "The narrowest doorway on the ground floor is between the hall and the breakfast room.",
+					"alternative": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				}
+			],
+			"note": "Please ask if you need another measurement or a photograph before you visit."
+		}
+	},
+	"pictures": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive."
+		}
+	},
+	"walk": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive."
+		},
+		"variants": {
+			"layout": "walk",
+			"tone": "muted"
+		}
+	},
+	"compact": {
+		"props": {
+			"heading": "Access guide",
+			"lead": "From the parking spaces to the breakfast room, here is what you’ll find along the way.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "From the car park",
+					"measure": "35 m",
+					"text": "A gravel path crosses the garden. It narrows at the wooden gate.",
+					"alternative": "For a shorter route, ask us to open the courtyard for drop-off.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-2",
+					"name": "At the front door",
+					"measure": "2 steps",
+					"text": "Two stone steps lead into the hall. The door opens inwards.",
+					"alternative": "The side entrance has a ramp. Ring the bell at the gate.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-3",
+					"name": "Inside the house",
+					"measure": "82 cm",
+					"text": "The narrowest doorway on the ground floor is between the hall and the breakfast room.",
+					"alternative": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				}
+			],
+			"note": "Please ask if you need another measurement or a photograph before you visit."
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"single": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "gate",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				}
+			],
+			"note": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "كيفية الوصول إلى البيت",
+			"eyebrow": "قبل الزيارة",
+			"lead": "الطريق من الموقف إلى باب الحديقة.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "باب الحديقة",
+					"measure": "٩٤ سم",
+					"text": "بوابة بين الأشجار تؤدي إلى ممر من الحصى.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "ممر في الحديقة"
+					},
+					"caption": "الطريق إلى البيت"
+				},
+				{
+					"id": "steps",
+					"name": "المدخل",
+					"measure": "درجتان",
+					"text": "درجتان عند الباب.",
+					"alternative": "يمكن دخول البيت من الباب الجانبي."
+				}
+			],
+			"note": ""
+		},
+		"lang": "ar"
+	},
+	"maximum": {
+		"props": {
+			"heading": "Access guide",
+			"lead": "From the parking spaces to the breakfast room, here is what you’ll find along the way.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "item-2",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "item-5",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "item-8",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "item-11",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				}
+			],
+			"note": "Please ask if you need another measurement or a photograph before you visit."
+		}
+	},
+	"on-muted": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"missing-photo": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive."
+		}
+	},
+	"just-headings": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "one",
+					"name": "At the gate"
+				},
+				{
+					"id": "two",
+					"name": "Crossing the courtyard"
+				}
+			],
+			"note": ""
+		}
+	},
+	"no-name": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "gate",
+					"name": " ",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				}
+			],
+			"note": ""
+		}
+	},
+	"no-lines": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive.",
+			"openPictures": false,
+			"showMarks": false
+		}
+	},
+	"rule-colour": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive.",
+			"customLine": true,
+			"lineColour": {
+				"token": "color.accent"
+			},
+			"showMarks": true
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "VerylingeringunbrokensentenceVerylingeringunbrokensentenceVerylingeringunbrokensentence",
+					"measure": "Between 89 and 102 centimetres at the lowest point",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "VerylingeringunbrokensentenceVerylingeringunbrokensentenceVerylingeringunbrokensentence"
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "VerylingeringunbrokensentenceVerylingeringunbrokensentenceVerylin",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-map",
+						"alt": "Map of the valley"
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				},
+				{
+					"id": "panorama",
+					"name": "The house from the lawn",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "A long stone house across the lawn"
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive."
+		}
+	},
+	"long-walk": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "VerylingeringunbrokensentenceVerylingeringunbrokensentenceVerylingeringunbrokensentence",
+					"measure": "Between 89 and 102 centimetres at the lowest point",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "VerylingeringunbrokensentenceVerylingeringunbrokensentenceVerylingeringunbrokensentence"
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "VerylingeringunbrokensentenceVerylingeringunbrokensentenceVerylin",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-map",
+						"alt": "Map of the valley"
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				},
+				{
+					"id": "panorama",
+					"name": "The house from the lawn",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "A long stone house across the lawn"
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive."
+		},
+		"variants": {
+			"layout": "walk"
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"narrow-picture": {
+		"props": {
+			"heading": "Across the garden",
+			"eyebrow": "Access guide",
+			"lead": "A shorter route runs through the side gate.",
+			"items": [
+				{
+					"id": "gate",
+					"name": "The gate to the walled garden",
+					"measure": "94 cm",
+					"text": "A gravel path between clipped hedges. This is the opening when the gate is fully back.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "A gravel path between hedges in the walled garden"
+					},
+					"caption": "Looking back towards the house."
+				},
+				{
+					"id": "room",
+					"name": "The garden door",
+					"measure": "1 step",
+					"text": "A stone step down to the terrace.",
+					"alternative": "Use the door in the hall to reach the bedroom on one level.",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "A double bed with doors open onto the terrace"
+					}
+				},
+				{
+					"id": "terrace",
+					"name": "The terrace",
+					"text": "A table and two chairs stand on the paving below the window.",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small table on the stone terrace."
+					}
+				}
+			],
+			"note": "We can move the furniture before you arrive."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 2
+				}
+			}
+		}
+	},
+	"after": {
+		"props": {
+			"heading": "Access guide",
+			"lead": "From the parking spaces to the breakfast room, here is what you’ll find along the way.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "From the car park",
+					"measure": "35 m",
+					"text": "A gravel path crosses the garden. It narrows at the wooden gate.",
+					"alternative": "For a shorter route, ask us to open the courtyard for drop-off.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-2",
+					"name": "At the front door",
+					"measure": "2 steps",
+					"text": "Two stone steps lead into the hall. The door opens inwards.",
+					"alternative": "The side entrance has a ramp. Ring the bell at the gate.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-3",
+					"name": "Inside the house",
+					"measure": "82 cm",
+					"text": "The narrowest doorway on the ground floor is between the hall and the breakfast room.",
+					"alternative": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				}
+			],
+			"note": ""
+		},
+		"slots": {
+			"notes": [
+				{
+					"kind": "link",
+					"label": "Ask for a measurement",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					},
+					"appearance": "secondary"
+				}
+			]
+		}
+	},
+	"no-guide": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		},
+		"slots": {
+			"notes": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Contact the house about access."
+				}
+			]
+		}
+	}
+}

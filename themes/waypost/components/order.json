@@ -33,6 +33,7 @@
 	"trip.route",
 	"area.guide",
 	"place.arrival",
+	"place.access",
 	"content.text",
 	"stats.row",
 	"testimonials.grid",
