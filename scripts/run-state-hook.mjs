@@ -72,7 +72,9 @@ const base = input.cwd || process.cwd();
 // A shell command may reach another checkout by naming it (`git -C <dir>`, an absolute path): its run counts too.
 const named = [];
 if (typeof input.tool_input?.command === 'string') {
-  const words = input.tool_input.command.split(/[\s;&|()<>'"`=]+/).filter(Boolean);
+  // Words as the shell splits them, quotes keeping spaces in.
+  const words = [];
+  for (const m of input.tool_input.command.matchAll(/'([^']*)'|"((?:[^"\\]|\\.)*)"|([^\s;&|()<>'"`=]+)/g)) words.push(m[1] ?? m[2] ?? m[3]);
   words.forEach((w, k) => {
     if (w.startsWith('/') || w.startsWith('~/')) named.push(resolve(base, w.replace(/^~/, process.env.HOME ?? '~')));
     else if (words[k - 1] === '-C') named.push(resolve(base, w));

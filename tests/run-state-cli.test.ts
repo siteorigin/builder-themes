@@ -568,6 +568,32 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
   });
 
+  it('reads the scaffold from where the step began, and holds Gate B to the foundations Gate A2 approved', () => {
+    const file = join(dir, '.git/new-theme', T, 'state.json');
+    const saved = readFileSync(file, 'utf8');
+    const put = (over: Partial<RunState>) => writeFileSync(file, JSON.stringify({ ...JSON.parse(saved), ...over }));
+    try {
+      // A round before the scaffold can't make itself eligible for the theme's files by adding the scaffold's marker.
+      const scaffoldCommit = sh('git', ['log', '--format=%H', '--diff-filter=A', '--', `themes/${T}/index.ts`]).trim().split('\n').at(-1)!;
+      put({ step: 'apply', stepCommit: sh('git', ['rev-parse', `${scaffoldCommit}^`]).trim() });
+      expect(denied(edit(`themes/${T}/components.ts`))).toBe(true);
+      put({ step: 'apply', stepCommit: sh('git', ['rev-parse', 'HEAD']).trim() });
+      expect(denied(edit(`themes/${T}/components.ts`))).toBe(false);
+      // A foundation file changed after Gate A2 approved them stops Gate B, whatever the round's findings named.
+      const head = sh('git', ['rev-parse', 'HEAD']).trim();
+      const approvals = { ...JSON.parse(saved).approvals, A2: { ...JSON.parse(saved).approvals.A2, commit: head } };
+      put({ step: 'gate-B', stepCommit: head, approvals });
+      expect(cli('packet', T).out).not.toMatch(/foundations changed since Gate A2/);
+      write(`themes/${T}/base.css.ts`, 'export const BASE_CSS = "p { line-height: 1.7 }";\n');
+      const after = commit('a line-height correction');
+      put({ step: 'gate-B', stepCommit: after, approvals });
+      expect(cli('packet', T).out).toMatch(/foundations changed since Gate A2 approved them \(themes\/quill\/base\.css\.ts\)/);
+      sh('git', ['reset', '-q', '--hard', 'HEAD~1']);
+    } finally {
+      writeFileSync(file, saved);
+    }
+  });
+
   it('refuses git and shell commands that would bring in other run-state code or carry the state off', () => {
     const branch = sh('git', ['rev-parse', '--abbrev-ref', 'HEAD']).trim();
     sh('git', ['checkout', '-q', '-b', 'old-tooling']);
@@ -581,6 +607,12 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash('git switch -'))).toBe(true);
     expect(denied(bash('git stash branch recover'))).toBe(true);
     expect(denied(bash('git -C scripts -C .. reset --hard old-tooling'))).toBe(true);
+    expect(denied(bash(`git checkout 'old-tooling^{tree}' shared/run-state-tree.ts`))).toBe(true);
+    expect(denied(bash(`printf '%s\\n' themes/${T}/BRIEF.md | git checkout --pathspec-from-file -`))).toBe(false);
+    sh('git', ['update-ref', 'refs/remotes/origin/remote-tooling', 'old-tooling']);
+    expect(denied(bash('git switch remote-tooling'))).toBe(true);
+    expect(denied(bash('git checkout remote-tooling'))).toBe(true);
+    sh('git', ['update-ref', '-d', 'refs/remotes/origin/remote-tooling']);
     sh('git', ['stash', 'drop', '-q']);
     // A deleted tracked file is a path, not a revision.
     rmSync(join(dir, `themes/${T}/BRIEF.md`));

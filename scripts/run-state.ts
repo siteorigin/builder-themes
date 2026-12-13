@@ -370,6 +370,9 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
     if (packetInputs(root, s, gate).digest !== p.inputs || (pool && !pool.equals(readFileSync(poolFile))) || packetFileProblems(root, theme, p).length) {
       refuse('The packet\'s inputs or file changed while checking; build the packet again.');
     }
+    // The checkout is still the one the packet showed: committed, on the run's line.
+    const moved = [...positionProblems(root, s), ...dirtyPaths(root).slice(0, 3).map((f) => `${f} has uncommitted changes`)];
+    if (moved.length) refuse(['The checkout changed while checking:', ...moved.map((m) => `- ${m}`)]);
     r.consumed = true;
     let to: Step;
     if (r.answer === 'Approve') {

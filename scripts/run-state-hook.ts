@@ -54,7 +54,7 @@ export async function run(input: HookInput, root: string, theme: string): Promis
   const state = io.loadState(root, theme);
   if (!state) throw new Error(`.tmp/new-theme/active names ${theme}, which has no run state`);
   const event = input.hook_event_name ?? '';
-  const scaffolded = existsSync(join(root, 'themes', theme, 'index.ts'));
+  const scaffolded = io.scaffoldedAt(root, state);
   const may = (rel: string) => rs.mayChange({ theme, step: state.step, scaffolded }, rel);
 
   if (event === 'SessionStart' || event === 'UserPromptSubmit') {
@@ -581,7 +581,7 @@ export function bashProblem(
       }
       const sub = args[i];
       // `-` is the previous checkout, for checkout and switch as for cd.
-      const rest = args.slice(i + 1).map((x) => (x === '-' && (sub === 'checkout' || sub === 'switch') ? '@{-1}' : x));
+      const rest = args.slice(i + 1).map((x, k, all) => (x === '-' && (sub === 'checkout' || sub === 'switch') && all[k - 1] !== '--pathspec-from-file' ? '@{-1}' : x));
       // Only this checkout's own repository: the Builder submodule or another clone keeps its own history.
       if (topLevel(gitDir) !== realRoot) continue;
       if (sub === 'add' || sub === 'rm' || sub === 'mv') staged = true;
@@ -616,15 +616,16 @@ export function bashProblem(
           return realPath(expand(at < 0 ? path : parts.slice(0, at).join('/') || '.', base));
         };
         const specs = dd >= 0 ? rest.slice(dd + 1) : plain;
-        /** Whether Git reads a word as a commit rather than a path. */
-        const isRevision = (word: string): boolean => {
+        const resolves = (rev: string): boolean => {
           try {
-            io.git(gitDir, ['rev-parse', '--verify', '--quiet', `${word}^{commit}`]);
+            io.git(gitDir, ['rev-parse', '--verify', '--quiet', rev]);
             return true;
           } catch {
             return false;
           }
         };
+        /** Whether Git reads a word as a tree-ish rather than a path. */
+        const isRevision = (word: string): boolean => resolves(`${word}^{tree}`);
         // Where the files come from, and whether the command moves the whole tree.
         let source: string | undefined;
         let sweeps = (sub === 'reset' && flags.some((f) => ['--hard', '--merge', '--keep'].includes(f))) || (sub === 'stash' && !['list', 'show', 'branch'].includes(plain[0] ?? ''));
@@ -650,6 +651,11 @@ export function bashProblem(
           } else if (dd >= 0) {
             source = before[0];
             pathspecs = specs;
+          } else if (before.length === 1 && sub !== 'reset' && !isRevision(before[0]) && !existsSync(expand(before[0], gitDir)) && resolves(`refs/remotes/origin/${before[0]}^{commit}`)) {
+            // A branch only the remote has: Git creates it there and switches to it.
+            source = `origin/${before[0]}`;
+            pathspecs = [];
+            sweeps = true;
           } else if (before.length && isRevision(before[0])) {
             // A revision first: the rest are paths, or with none the whole tree moves to it.
             source = before[0];

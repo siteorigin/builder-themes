@@ -98,7 +98,8 @@ At a gate:
    preview missing or serving another revision, a score older than a change to the theme, a missing or
    failed process audit, and a value left open in the usage map or the brief. Once A2 has approved the
    foundations, it also fails on a token whose value changed with no Decisions row, changed since then,
-   naming that token. It fails on a synthesis that measured a site outside the pool approved at A1. An
+   naming that token, and at B on any foundation file (tokens, fonts, base CSS, contrast) changed since
+   A2 approved it: a round that changes the foundations names A2, so A2 reopens. It fails on a synthesis that measured a site outside the pool approved at A1. An
    answer counts only for the packet it was asked about.
 3. Run the [process audit](references/codex.md#process-audit-each-gate) on the inputs digest the
    packet prints, record it, and build the packet again. A process failure blocks the gate like any

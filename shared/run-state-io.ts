@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import {
+  FOUNDATION_FILES,
   STEPS,
   changedDecisions,
   changedTokens,
@@ -268,9 +269,23 @@ export function positionProblems(root: string, state: RunState): string[] {
   return out;
 }
 
+/**
+ * Whether the theme was scaffolded when the step began: read from that commit, so a step can't make itself eligible
+ * for the theme's paths by adding the file that marks a scaffold.
+ */
+export function scaffoldedAt(root: string, state: RunState): boolean {
+  if (state.step === 'scaffold') return true;
+  try {
+    git(root, ['cat-file', '-e', `${state.stepCommit}:themes/${state.theme}/index.ts`]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Every path changed since the step began, committed or not, that the step may not change. */
 export function stepViolations(root: string, state: RunState): string[] {
-  const scaffolded = existsSync(join(root, 'themes', state.theme, 'index.ts'));
+  const scaffolded = scaffoldedAt(root, state);
   const paths = new Set([...committedPathsSince(root, state.stepCommit), ...dirtyPaths(root)]);
   return [...paths].flatMap((p) => {
     const r = mayChange({ theme: state.theme, step: state.step, scaffolded }, p);
@@ -468,6 +483,11 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
   const changedFiles = git(root, ['diff', '--name-status', base, 'HEAD', '--', t]).trim();
   const dec = changedDecisions(readAt(root, base, `${t}/REVIEW.md`), review);
   const a2 = state.approvals.A2?.commit;
+  if (gate === 'B' && a2) {
+    // The foundations Gate B shows are the ones Gate A2 approved: a round that changes them reopens A2.
+    const moved = git(root, ['diff', '--name-only', a2, 'HEAD', '--', ...FOUNDATION_FILES.map((f) => `:(glob)${f.replace(/^T/, t)}`)]).trim();
+    if (moved) failures.push(`the foundations changed since Gate A2 approved them (${moved.split('\n').slice(0, 3).join(', ')}): name A2 in a round's findings so it reopens`);
+  }
   if (gate !== 'A1' && a2) {
     // Once Gate A2 has approved the foundations, every token whose value changes has a Decisions row, changed in the
     // same range, that names it: a value is settled in the usage map first, then applied. Before then the foundations

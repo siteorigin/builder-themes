@@ -159,7 +159,7 @@ interface StepDef {
 }
 
 /** The files that carry the theme's values: they change at the foundations, or in a round's `apply`, never elsewhere. */
-const FOUNDATION_FILES = ['T/tokens.ts', 'T/fonts.ts', 'T/fonts/**', 'T/base.css.ts', 'T/contrast.ts'];
+export const FOUNDATION_FILES = ['T/tokens.ts', 'T/fonts.ts', 'T/fonts/**', 'T/base.css.ts', 'T/contrast.ts'];
 const RECORDS = ['T/BRIEF.md', 'T/REVIEW.md'];
 
 export const STEPS: Record<Step, StepDef> = {
