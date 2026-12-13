@@ -548,8 +548,13 @@
 		object-fit: contain;
 		object-position: center;
 	}
-	:where(.contact__method) :global(a.contact__value:where(:hover, :focus-visible)) {
+	:where(.contact__method) :global(a.contact__value:where(:focus-visible)) {
 		text-decoration-thickness: 0.11em;
+	}
+	@media (hover: hover) {
+		:where(.contact__method) :global(a.contact__value:where(:hover)) {
+			text-decoration-thickness: 0.11em;
+		}
 	}
 
 	:where(.contact--layout-list .contact__method) :global(.contact__value) {

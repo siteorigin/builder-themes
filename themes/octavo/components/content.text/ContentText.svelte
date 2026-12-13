@@ -614,7 +614,7 @@
 		margin-inline-start: 0.4em;
 		background-color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.text--signed .text__content) :global(.text__body:not(:has(> p:last-child)))::after {
+	:where(.text--signed .text__content) :global(.text__body:where(:not(:has(> p:last-child))))::after {
 		content: '';
 		display: block;
 		inline-size: 0.48em;

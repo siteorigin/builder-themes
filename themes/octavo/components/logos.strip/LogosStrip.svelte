@@ -169,8 +169,10 @@
 		text-underline-offset: 0.18em;
 		text-decoration-thickness: max(1px, 0.05em);
 	}
-	:where(.logos__item) :global(a.logos__entry:hover) {
-		text-decoration-thickness: 0.1em;
+	@media (hover: hover) {
+		:where(.logos__item) :global(a.logos__entry:where(:hover)) {
+			text-decoration-thickness: 0.1em;
+		}
 	}
 	:where(.logos__item:has(:global(a))) .logos__mark {
 		border-block-end: 1px solid currentColor;

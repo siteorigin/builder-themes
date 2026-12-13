@@ -174,8 +174,10 @@
 		text-decoration-thickness: max(1px, 0.05em);
 		text-underline-offset: 0.18em;
 	}
-	:where(:global(a.byline__credit:hover)) .byline__name {
-		text-decoration-thickness: 0.1em;
+	@media (hover: hover) {
+		:where(:global(a.byline__credit:hover)) .byline__name {
+			text-decoration-thickness: 0.1em;
+		}
 	}
 	.byline__role,
 	.byline__note,
