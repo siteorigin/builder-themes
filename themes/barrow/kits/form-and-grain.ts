@@ -81,9 +81,34 @@ const STANDING: Standing[][] = [
 /** How many centimetres of floor each half shows, so both are at one scale. */
 const FLOOR = 310;
 
+/** The whole shop on one floor at one scale, each piece the way to its own page: all of it in full, or only the piece named. */
+const floor = (b: ContentBuilder, only?: string) => {
+  const half = (pieces: Standing[], i: number) =>
+    b.el(`floor-${i}`, 'div', { name: i ? 'Low pieces' : 'Tall pieces', styles: { base: { layout: 'row', customCss: 'align-items: flex-end; justify-content: space-between; flex-wrap: nowrap; border-style: solid; border-width: 0 0 2px 0' }, desktop: { customCss: i ? 'padding-inline-start: 3%' : 'padding-inline-end: 3%' } } }, pieces.map((piece) => {
+      const self = piece.handle === only;
+      const faint = only !== undefined && !self;
+      const picture = b.image(`stands-${piece.picture}`, sampleImage(`form-piece-${piece.picture}`, self ? `${piece.title}, ${piece.size}` : piece.title), { name: piece.title, styles: { base: { width: 'fill', customCss: 'height: auto' } } });
+      const states = faint ? { 'base:hover': { opacity: '1' }, 'base:focus': { opacity: '1' } } : only === undefined ? { 'base:hover': { opacity: '0.72' } } : {};
+      const styles = { base: { layout: 'block', customCss: `flex: 0 0 ${((piece.wide / FLOOR) * 100).toFixed(2)}%`, ...(faint ? { opacity: '0.42' } : {}) }, ...states } as never;
+      return b.el(`piece-${piece.picture}`, 'div', { name: piece.title, styles, ...(self ? {} : { link: productRoute(piece.handle) as never, ariaLabel: `${piece.title}, ${piece.size}` }) }, [picture]);
+    }));
+  return b.el('floor', 'div', { name: 'The floor', styles: { base: { layout: 'grid', customCss: 'grid-template-columns: minmax(0, 1fr); gap: 2rem 0px; align-items: end' }, desktop: { customCss: 'grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)' } } }, STANDING.map(half));
+};
+
+/** The floor as a section: its heading, the pieces, and what is said under them. */
+const floorSection = (b: ContentBuilder, what: { heading: string; only?: string; foot: string[] }) =>
+  b.el('standing', 'section', { name: what.heading, styles: { base: { background: tok('color.surface-alt'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('standing-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('standing-heading', 'h2', what.heading, { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
+      floor(b, what.only),
+      b.el('standing-foot', 'div', { name: 'Under the floor', styles: { base: { layout: 'row', wrap: true, width: 'fill', justify: 'space-between', columnGap: tok('space.xl'), rowGap: tok('space.sm') } } }, what.foot)
+    ])
+  ]);
+const footText = (b: ContentBuilder, text: string) => b.text('standing-size', 'p', text, { name: 'Its size', styles: { textStyle: tok('text.lead'), maxWidth: '34rem' } });
+
 /**
- * How big is it? The whole shop on one floor at one scale, with the piece the page sells in full and the rest of the
- * shop faint beside it, each of them the way to its own page; then the piece that comes next along the floor.
+ * How big is it? The piece the page sells in full and the rest of the shop faint beside it; then the piece that comes
+ * next along the floor.
  */
 const standing = (b: ContentBuilder, handle: string): string[] => {
   const all = STANDING.flat();
@@ -91,26 +116,22 @@ const standing = (b: ContentBuilder, handle: string): string[] => {
   const here = all[at];
   const next = all[(at + 1) % all.length];
   if (!here) return [];
-  const half = (pieces: Standing[], i: number) =>
-    b.el(`floor-${i}`, 'div', { name: i ? 'Low pieces' : 'Tall pieces', styles: { base: { layout: 'row', customCss: 'align-items: flex-end; justify-content: space-between; flex-wrap: nowrap; border-style: solid; border-width: 0 0 2px 0' }, desktop: { customCss: i ? 'padding-inline-start: 3%' : 'padding-inline-end: 3%' } } }, pieces.map((piece) => {
-      const self = piece.handle === handle;
-      const picture = b.image(`stands-${piece.picture}`, sampleImage(`form-piece-${piece.picture}`, self ? `${piece.title}, ${piece.size}` : piece.title), { name: piece.title, styles: { base: { width: 'fill', customCss: 'height: auto' } } });
-      const styles = { base: { layout: 'block', customCss: `flex: 0 0 ${((piece.wide / FLOOR) * 100).toFixed(2)}%`, ...(self ? {} : { opacity: '0.42' }) }, ...(self ? {} : { 'base:hover': { opacity: '1' }, 'base:focus': { opacity: '1' } }) } as never;
-      return b.el(`piece-${piece.picture}`, 'div', { name: piece.title, styles, ...(self ? {} : { link: productRoute(piece.handle) as never, ariaLabel: piece.title }) }, [picture]);
-    }));
   return [
-    b.el('standing', 'section', { name: 'How big is it?', styles: { base: { background: tok('color.surface-alt'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
-      b.el('standing-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-        b.text('standing-heading', 'h2', 'How big is it?', { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
-        b.el('floor', 'div', { name: 'The floor', styles: { base: { layout: 'grid', customCss: 'grid-template-columns: minmax(0, 1fr); gap: 2rem 0px; align-items: end' }, desktop: { customCss: 'grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)' } } }, STANDING.map(half)),
-        b.el('standing-foot', 'div', { name: 'Under the floor', styles: { base: { layout: 'row', wrap: true, width: 'fill', justify: 'space-between', columnGap: tok('space.xl'), rowGap: tok('space.sm') } } }, [
-          b.text('standing-size', 'p', `${here.title}: ${here.size}, beside everything else we sell at the same scale.`, { name: 'Its size', styles: { textStyle: tok('text.lead'), maxWidth: '34rem' } }),
-          b.link('standing-next', productRoute(next.handle) as never, `Next along: ${next.title}`, 'text', { name: 'Next piece', icon: 'arrow-right', iconPosition: 'end' })
-        ])
-      ])
-    ])
+    floorSection(b, {
+      heading: 'How big is it?',
+      only: handle,
+      foot: [
+        footText(b, `${here.title}: ${here.size}, beside everything else we sell at the same scale.`),
+        b.link('standing-next', productRoute(next.handle) as never, `Next along: ${next.title}`, 'text', { name: 'Next piece', icon: 'arrow-right', iconPosition: 'end' })
+      ]
+    })
   ];
 };
+
+/** Words that stand on a picture whose ground stays pale in every look: dark there, the page's own ink under it on a phone. */
+/** The same on a picture that stays dim. */
+const ON_DIM = { base: { color: '#ffffff' }, phone: { color: tok('color.text') } };
+const ON_PALE = { base: { color: '#2a1710' }, phone: { color: tok('color.text') } };
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
 const LOOK: ProductLook = { layout: 'bay', after: standing };
@@ -122,8 +143,8 @@ export const FORM_AND_GRAIN_SHOP = {
     { handle: 'textiles', title: 'Textiles', description: 'Wool and linen for sofas and beds.', image: img('form-throw', 'An oat wool throw, folded'), products: ['wool-throw', 'linen-cushion'] }
   ],
   products: [
-    { handle: 'oak-stool', title: 'Oak stool', vendor: 'Form & Grain', price: '180.00', description: 'A round stool with turned legs, for a hallway, a bathroom or a spare seat at the table.', images: [img('form-stool', 'A round oak stool with turned legs')], options: [{ name: 'Finish', values: ['Natural oak', 'Smoked oak'] }] },
     { handle: 'tall-shelving', title: 'Tall shelving unit', vendor: 'Form & Grain', price: '520.00', description: 'A narrow, tall oak shelving unit for books and ceramics. It takes up very little floor.', images: [img('form-shelf', 'A tall narrow oak shelving unit holding a few ceramics')] },
+    { handle: 'oak-stool', title: 'Oak stool', vendor: 'Form & Grain', price: '180.00', description: 'A round stool with turned legs, for a hallway, a bathroom or a spare seat at the table.', images: [img('form-stool', 'A round oak stool with turned legs')], options: [{ name: 'Finish', values: ['Natural oak', 'Smoked oak'] }] },
     { handle: 'floor-lamp', title: 'Floor lamp', vendor: 'Form & Grain', price: '260.00', description: 'A slim oak stem with a linen shade that gives a soft, even light.', images: [img('form-lamp', 'A tall slim oak and linen floor lamp')], options: [{ name: 'Shade', values: ['Oat linen', 'Chalk linen'] }] },
     { handle: 'stoneware-vase', title: 'Stoneware vase', vendor: 'Form & Grain', price: '72.00', description: 'A tall, hand-thrown vase with a matt speckled glaze. Watertight, but made for stems and branches.', images: [img('form-vase', 'A tall matt stoneware vase with a speckled pale glaze')] },
     { handle: 'oak-coffee-table', title: 'Oak coffee table', vendor: 'Form & Grain', price: '640.00', description: 'A low, wide coffee table in solid oak with deep square legs and a hand-finished top.\n\nSolid oak, oiled by hand. Expect the grain and small knots to vary from table to table.', images: [img('form-table', 'A wide low oak coffee table, seen at an angle'), img('form-material', 'Oak grain beside a stoneware glaze and linen weave')], options: [{ name: 'Finish', values: ['Natural oak', 'Smoked oak'] }] },
@@ -135,7 +156,8 @@ export const FORM_AND_GRAIN_SHOP = {
   ]
 };
 
-const STOOL_ROOM = sampleImage('form-hero', 'A turned oak stool seen close, a low speckled stoneware bowl on its seat, against a burnt-orange wall with a shaft of late light across it');
+/** The shop window: the first three pieces on one floor, against one wall, in one light. */
+const WINDOW = sampleImage('form-window', 'The tall oak shelving, the turned oak stool with a stoneware bowl on it and the floor lamp standing together on one pale floor, against a burnt-orange wall');
 
 /** What each piece in a room is called and how large it stands, the first thing to know before it goes in one. */
 const PIECES = {
@@ -172,54 +194,47 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
     shopSamples: FORM_AND_GRAIN_SHOP,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Furniture, ceramics and textiles for the home, from {siteName}.' }, (b) => [
-        // The title across the page, then three pieces in bays as tall as the screen allows, each with its name and price. The wide
-        // bay shows the stool up close, many times the size of the shelf and the lamp beside it.
+        // The title across the page, then the shop window: three pieces in one room, each with its name and price under it.
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Furniture with good posture',
-          lead: 'Solid oak shelving, lamps and stools, drawn with space around them.',
+          lead: 'Solid oak shelving, stools and lamps.',
           primaryLabel: 'Shop furniture',
           primaryLink: collectionRoute('furniture'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: STOOL_ROOM
-        }, { variant: { tone: 'muted', layout: 'bays' }, slots: { products: [bays(b, { image: STOOL_ROOM, product: 'oak-stool', position: '50% 100%' })] } }),
-        // A reference to plan a room with: the sizes and materials a homeware shop is asked about, each row a route to
-        // the piece or category it describes, first on a phone, with the materials photograph beside it.
-        b.place('layout.split', {}, {
-          variant: { tone: 'muted', divider: 'none', sticky: 'flow', side: 'start' },
-          overrides: { container: { base: { 'var:primaryShare': 7 } } },
-          slots: {
-            primary: [
-              b.place('block.facts', {
-                heading: 'Sizes and materials',
-                headingLevel: 'h2',
-                items: [
-                  { label: 'Oak stool', value: '35\u00a0cm across, 46\u00a0cm high', link: productRoute('oak-stool') },
-                  { label: 'Oak coffee table', value: '120\u00a0cm wide, 60\u00a0cm deep, 32\u00a0cm high', link: productRoute('oak-coffee-table') },
-                  { label: 'Tall shelving unit', value: '40\u00a0cm wide, 30\u00a0cm deep, 190\u00a0cm high', link: productRoute('tall-shelving') },
-                  { label: 'Oak', value: 'Solid and hand-oiled, natural or smoked', link: collectionRoute('furniture') },
-                  { label: 'Stoneware', value: 'Hand-thrown, with a speckled glaze', link: collectionRoute('decor') },
-                  { label: 'Linen and wool', value: 'Washed soft, for sofas and beds', link: collectionRoute('textiles') }
-                ]
-              }, { overrides: { heading: { base: { textStyle: { token: 'text.h2' } } } } })
-            ],
-            secondary: [
-              b.place('block.feature', {
-                icon: 'layers',
-                image: sampleImage('form-material', 'Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface'),
-                title: 'Oak, stoneware and linen',
-                headingLevel: 'h3',
-                badge: '',
-                description: 'How to clean, oil and wash each of them.',
-                linkLabel: 'Materials and care',
-                link: pageLink('materials-and-care')
-              }, { overrides: { image: { base: { aspectRatio: '16/9' } } } })
-            ]
+          image: WINDOW
+        }, { variant: { tone: 'muted', layout: 'bays' }, slots: { products: [bays(b, { image: WINDOW, product: 'tall-shelving, oak-stool, floor-lamp', position: '50% 55%' })] } }),
+        // The sizes, seen: the whole shop standing on one floor, each piece the way to its own page.
+        floorSection(b, {
+          heading: 'All ten, at one scale',
+          foot: [
+            footText(b, 'The shelving is 190\u00a0cm high and the table is 32. Every size is on the piece’s own page.'),
+            b.link('standing-care', pageLink('materials-and-care') as never, 'Materials and care', 'text', { name: 'Materials and care', icon: 'arrow-right', iconPosition: 'end' })
+          ]
+        }),
+        // The way into the rooms: the table is real and the rest of the room is still tape on the floor.
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Start from the table',
+          headingLevel: 'h2',
+          lead: 'Tape the rest on the floor first. The sofa, the lamp and the stool all take their place from it.',
+          primaryLabel: 'See three rooms',
+          primaryLink: pageLink('rooms'),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('form-taped', 'An oak coffee table on bare boards seen from above, with a sofa, a lamp and a stool marked out around it in orange tape')
+        }, {
+          variant: { tone: 'default', layout: 'stage', height: 'story' },
+          overrides: {
+            container: { base: { minHeight: '34rem' }, desktop: { align: 'start', minHeight: 'clamp(36rem, 50vw, 58rem)' }, phone: { minHeight: 'auto' } },
+            content: { base: { paddingBlock: tok('space.2xl'), maxWidth: '26rem' }, phone: { paddingBlock: tok('space.md') } },
+            heading: ON_PALE,
+            lead: ON_PALE,
+            figure: { base: { 'var:stageInset': 0, 'var:stageFade': 0 }, phone: { aspectRatio: '3/2' } },
+            media: { base: { objectPosition: '60% 50%' } }
           }
         }),
-        // The way into the rest of the shop: the rooms the pieces stand in, then every category.
-        b.place('content.media', { eyebrow: '', heading: 'Start from the table', body: ['Its height sets the sofa, the lamp and what goes on the shelf. See three rooms put together around our ten pieces.'], points: [], image: ROOM, actionLabel: 'See the rooms', actionLink: pageLink('rooms'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
         b.place('shop.product-grid', { heading: 'From the workshop', lead: '', linkLabel: 'All ten pieces', link: SHOP_LINK, source: 'manual', pageSize: 8, showBadge: true }, { variant: { layout: 'default', tone: 'muted' } }),
         signupBand(b, { heading: 'Notes from the workshop', lead: 'A short email when something new is made. Nothing else.' })
       ]),
@@ -429,16 +444,29 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             beside: [messageForm(b, { direct: 'hello@formandgrain.example', heading: '', lead: '', topic: { label: 'What is it about?', options: ['A piece and its size', 'A finish or a material', 'An order', 'A visit'] }, message: 'The piece, the space, and your question' })]
           }
         }),
-        b.place('content.media', {
+        // What to send with the question, inside the doorway it has to pass: the tape is the line across the page.
+        b.place('hero.split', {
           eyebrow: '',
-          heading: 'Three things to measure first',
-          body: ['The space itself, the gap you want around the piece, and the narrowest door on the way in.'],
-          points: [{ text: 'A coffee table wants about 40\u00a0cm to the sofa' }, { text: 'A shelf needs a wall that takes a fixing' }, { text: 'A lamp needs a socket within reach' }],
-          image: ROOM,
-          actionLabel: '',
-          linkLabel: 'How to choose a coffee table',
-          link: collectionLink('guides')
-        }, { variant: { layout: 'default' } })
+          heading: 'Measure the narrowest door',
+          headingLevel: 'h2',
+          lead: 'Then the space itself, and the gap around it. A coffee table wants about 40\u00a0cm to the sofa, and a lamp wants a socket within reach.',
+          primaryLabel: 'How to choose a coffee table',
+          primaryLink: collectionLink('guides'),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('form-doorway', 'Two hands holding a yellow steel tape measure tight across an old painted doorway')
+        }, {
+          variant: { tone: 'default', layout: 'stage', height: 'story' },
+          overrides: {
+            container: { base: { minHeight: '34rem' }, desktop: { align: 'end', minHeight: 'clamp(36rem, 50vw, 58rem)' }, phone: { minHeight: 'auto' } },
+            content: { base: { paddingBlock: tok('space.2xl'), marginInline: 'auto', maxWidth: '40rem', textAlign: 'center' }, phone: { paddingBlock: tok('space.md'), textAlign: 'start' } },
+            heading: ON_DIM,
+            lead: ON_DIM,
+            actions: { base: { justify: 'center' }, phone: { justify: 'flex-start' } },
+            figure: { base: { 'var:stageInset': 0, 'var:stageFade': 0 }, phone: { aspectRatio: '3/2' } },
+            media: { base: { objectPosition: '50% 30%' } }
+          }
+        })
       ])
     ],
     collections: [

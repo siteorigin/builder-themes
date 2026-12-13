@@ -137,7 +137,7 @@
 			"label": "Product it shows",
 			"default": "",
 			"group": "Campaign picture",
-			"description": "The last part of that product's address, such as oak-stool. The picture shows only while that product stands in that place, so it is never sold under another's name."
+			"description": "The last part of that product's address, such as oak-stool. The picture shows only while that product stands in that place, so it is never sold under another's name. In Tall bays, three of them with commas between run the picture across all three places, as one shop window."
 		},
 		"fullRows": {
 			"type": "boolean",

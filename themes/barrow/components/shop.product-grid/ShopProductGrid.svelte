@@ -93,6 +93,12 @@
 	const summary = $derived(!settled ? '' : count === 0 ? (narrowed ? emptyMessage || text().browseNone : '') : count === 1 && !grid.hasMore ? text().browseOne : fill(text().browseMany, { count: grid.hasMore ? `${count}+` : count }));
 	// The campaign picture belongs to one product: it shows in that product's wide bay, its double place on a Shelf or
 	// at the head of One first, and nowhere else.
+	// Named for all three of the tall bays, it runs across them as one shop window, while exactly those three stand there
+	// in that order.
+	const windowed = $derived.by(() => {
+		const named = pictureProduct.split(',').map((handle) => handle.trim()).filter(Boolean);
+		return variant_layout === 'bays' && has(picture) && named.length === 3 && count === 3 && named.every((handle, i) => grid.products[i]?.handle === handle);
+	});
 	const staged = (product, i) => has(picture) && product.handle === pictureProduct.trim() && (variant_layout === 'shelf' || (variant_layout === 'bays' && i % 3 === 0) || (variant_layout === 'lead' && i === 0));
 	// The pictured product is not among the Shelf's: the others share its room, so the row has no hole.
 	const unstaged = $derived(variant_layout === 'shelf' && has(picture) && !grid.products.some(staged));
@@ -145,9 +151,9 @@
 				{/if}
 				<ShopNote status={grid.status} empty={!grid.products.length && !narrowed} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if grid.products.length}
-					<ul class={['product-grid__grid', preview && !shelf && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', !preview && whole === 2 && 'product-grid__grid--pair', !preview && whole === 4 && 'product-grid__grid--four', unstaged && 'product-grid__grid--unstaged', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+					<ul class={['product-grid__grid', preview && !shelf && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', !preview && whole === 2 && 'product-grid__grid--pair', !preview && whole === 4 && 'product-grid__grid--four', unstaged && 'product-grid__grid--unstaged', windowed && 'product-grid__grid--window', so_o?.grid]} aria-busy={grid.status === 'loading'}>
 						{#each grid.products as product, i (product.id)}
-							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4', variant_layout === 'shelf' && staged(product, i) && 'product-grid__item--staged', leading(i)]}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} />{#if staged(product, i)}<div class="product-grid__staged"><SoImage image={picture} sizes="(min-width: 768px) 60vw, 100vw" class={['product-grid__picture', so_o?.picture]} /></div>{/if}</li>
+							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4', variant_layout === 'shelf' && staged(product, i) && 'product-grid__item--staged', leading(i)]}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} />{#if staged(product, i) || (windowed && i === 0)}<div class="product-grid__staged"><SoImage image={picture} sizes={windowed ? '100vw' : '(min-width: 768px) 60vw, 100vw'} class={['product-grid__picture', so_o?.picture]} /></div>{/if}</li>
 						{/each}
 					</ul>
 				{/if}
@@ -350,18 +356,18 @@
 		flex: 1 0 auto;
 		grid-template-columns: none;
 		grid-auto-flow: column;
-		/* Two whole products on a phone, and the edge of the next one's picture, never of its price. */
-		grid-auto-columns: minmax(min((100% - var(--so-space-md) - 2 * var(--so-space-shelf-gap, 2px)) / 2, 13rem), 1fr);
+		/* Two whole products on a phone and a third of the next, enough of it to read as more to come. */
+		grid-auto-columns: minmax(min((100% - 2 * var(--so-space-shelf-gap, 2px)) / 2.34, 13rem), 1fr);
 		gap: var(--so-space-shelf-gap, 2px);
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x proximity;
 		scrollbar-width: none;
 	}
-	/* Four whole products on a tablet, and the same edge of the fifth. */
+	/* Four whole products on a tablet, and the same third of the fifth. */
 	@media (min-width: 768px) {
 		.product-grid__grid:where(.product-grid--layout-shelf *) {
-			grid-auto-columns: minmax(calc((100% - var(--so-space-md) - 4 * var(--so-space-shelf-gap, 2px)) / 4), 1fr);
+			grid-auto-columns: minmax(calc((100% - 4 * var(--so-space-shelf-gap, 2px)) / 4.34), 1fr);
 		}
 	}
 	/* Three are the whole shelf on a phone too: side by side, nothing to scroll for. */
@@ -521,6 +527,50 @@
 		}
 		.product-grid__item:where(.product-grid--layout-bays *):where(:only-child) {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* One picture across all three bays, a shop window: three equal places at every width with no gap between them, each
+	   name and price under its own third, and a press on any third opens the piece that stands in it. */
+	.product-grid__grid:where(.product-grid__grid--window) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0;
+	}
+	.product-grid__item:where(.product-grid__grid--window *):where(:nth-child(n)) {
+		grid-column: auto;
+		--shelf-picture-height: calc(72vw * var(--product-bay-height-scale) / 100);
+	}
+	.product-grid__item:where(.product-grid__grid--window *):where(:first-child) {
+		z-index: 1;
+	}
+	.product-grid__staged:where(.product-grid__grid--window *) {
+		inset-inline-end: -200%;
+		border: 0;
+		outline: 0;
+	}
+	.product-grid__item:where(.product-grid__grid--window *):where(:has(:global(.shop-card__link:focus-visible)))::after {
+		content: '';
+		position: absolute;
+		z-index: 2;
+		inset: 0 0 auto;
+		height: var(--shelf-picture-height);
+		border: 4px solid var(--so-color-inverse);
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: -2px;
+		pointer-events: none;
+	}
+	@media (max-width: 767.98px) {
+		:where(.product-grid__grid--window .product-grid__item) > :global(.shop-card) {
+			--shop-card-inset: var(--so-space-xs);
+		}
+		:where(.product-grid__grid--window .product-grid__item:first-child) > :global(.shop-card) {
+			--shop-card-inset: var(--so-container-gutter);
+		}
+	}
+	/* Its height follows the page's width, so nothing that stands in the window is ever cut at the head or the foot. */
+	@media (min-width: 768px) {
+		.product-grid__item:where(.product-grid__grid--window *):where(:nth-child(n)) {
+			--shelf-picture-height: calc(38vw * var(--product-bay-height-scale) / 100);
 		}
 	}
 

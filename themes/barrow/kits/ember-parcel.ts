@@ -163,18 +163,26 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { icon: 'timer', image: sampleImage('ember-grinder-wide', 'A compact hand coffee grinder in brushed steel and walnut'), title: 'What to brew it with', description: 'A dripper, a hand grinder and a mug worth having on the counter.', linkLabel: 'Brewing gear', link: collectionRoute('brewing-gear') }
           ]
         }, { variant: { cards: 'pictures' } }),
-        // Provenance last, tied to a coffee on the shelf: the farm photograph is Lantern's own second picture.
+        // Provenance last, tied to a coffee on the shelf: the beans themselves, drying the way the words say.
         b.place('hero.split', {
           eyebrow: '',
-          heading: 'Where Lantern grows',
+          heading: 'Dried with the fruit on',
           headingLevel: 'h2',
-          lead: 'Huila, in Colombia. It is honey processed: the beans dry with some of the fruit still on them, for a rounder, sweeter cup than a washed coffee.',
+          lead: 'Lantern is honey processed in Huila, Colombia. Some of the cherry stays on while the beans dry, for a rounder, sweeter cup than a washed coffee.',
           primaryLabel: 'Shop Lantern',
           primaryLink: productRoute('lantern-honey'),
-          secondaryLabel: 'Producer stories',
-          secondaryLink: collectionLink('producers'),
-          image: sampleImage('ember-farm', 'Sloping shaded coffee terraces with green hills and low cloud')
-        }, { variant: { tone: 'inverse', height: 'story' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('ember-drying', 'Two hands turning amber coffee beans that are drying with some of their fruit still on them')
+        }, {
+          variant: { tone: 'inverse', layout: 'stage', height: 'story' },
+          overrides: {
+            container: { desktop: { minHeight: 'clamp(34rem, 46vw, 54rem)' } },
+            content: { base: { maxWidth: '30rem' } },
+            figure: { base: { 'var:stageInset': 0 }, phone: { aspectRatio: '3/2' } },
+            media: { base: { objectPosition: '70% 50%' } }
+          }
+        }),
         signupBand(b, { heading: 'New coffees, by email', lead: 'A short note when a new coffee is on the shelf.' })
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every coffee and tool at {siteName}.' }, (b) => wallListing(b, { title: 'The whole shelf', lead: 'Six coffees, and the three things to brew them with.', all: true, after: HELP })),

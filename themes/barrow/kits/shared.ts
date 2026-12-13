@@ -360,7 +360,8 @@ export function shelf(b: ContentBuilder, across: number, pageSize = across, { to
 
 /**
  * Three products in tall bays for an opening's Products area: the store's first ones until the owner chooses. The wide
- * bay shows `picture`, the product named in its setting, for as long as that product stands in it.
+ * bay shows `picture`, the product named in its setting, for as long as that product stands in it; with all three named,
+ * in order and with commas between, the picture runs across the three as one shop window.
  */
 export function bays(b: ContentBuilder, picture: { image: ReturnType<typeof sampleImage>; product: string; position?: string }): string {
   return b.place(
