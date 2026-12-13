@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-filters",
 	"contractVersion": 1,
 	"name": "Collection filters",
-	"description": "Sorting and Shopify’s own filters, with their counts, for the Product grid section it is in.",
+	"description": "Add this to the Filters slot of a Product grid that shows a Shopify collection. Show the order menu, the store’s filters with their counts, or both.",
 	"category": "commerce",
 	"tags": [
 		"shop",

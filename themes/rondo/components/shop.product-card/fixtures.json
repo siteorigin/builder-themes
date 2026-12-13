@@ -1,0 +1,24 @@
+{
+	"print": {
+		"props": { "panelColor": { "token": "color.brand" }, "showBadge": true, "showVendor": true, "quickAdd": true, "quickAddLabel": "Choose a size" },
+		"variants": { "layout": "featured", "tone": "default" },
+		"slots": { "note": [ { "kind": "text", "tag": "p", "text": "Packed flat between two sheets of board. The print fits a standard A3 frame." } ] }
+	},
+	"with-note": {
+		"props": { "panelColor": { "token": "color.accent" }, "quickAdd": true, "quickAddLabel": "Add this edition to my basket" },
+		"variants": { "layout": "card", "tone": "inverse" },
+		"slots": {
+			"note": [ { "kind": "text", "tag": "p", "text": "Printed in two passes on uncoated paper.", "styles": { "textStyle": { "token": "text.lead" } } } ]
+		}
+	},
+	"on-paper": {
+		"props": { "showPanel": false, "showBadge": false, "quickAdd": false, "emptyMessage": "Choose a print to see its details." },
+		"variants": { "layout": "card", "tone": "muted" },
+		"overrides": { "card": { "base": { "maxWidth": "18rem" } }, "cardImage": { "base": { "aspectRatio": "1 / 1" } } }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": { "quickAdd": true, "quickAddLabel": "أضف إلى السلة", "panelColor": { "token": "color.text" } },
+		"variants": { "layout": "featured", "tone": "muted" }
+	}
+}
