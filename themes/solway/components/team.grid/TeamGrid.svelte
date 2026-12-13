@@ -28,6 +28,8 @@
 		focusLabel = 'Sees people for',
 		daysLabel = 'Days',
 		people,
+		showPortraits = true,
+		variant_content = 'full',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -45,10 +47,11 @@
 	 * the section's heading cleared it takes that heading's level itself, so the outline skips none either way. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	/** A portrait is shown when something names it: its own description, or else the person's name. */
-	const pictures = (person) => has(person?.portrait) && (has(person.portrait?.alt) || has(person.name));
+	const pictures = (person) => showPortraits && has(person?.portrait) && (has(person.portrait?.alt) || has(person.name));
 	/** A person with something to show: a name, a role, words, a detail or a portrait. */
-	const usable = (person) =>
-		has(person?.name) || has(person?.role) || has(person?.bio) || has(person?.credentials) || has(person?.focus) || has(person?.days) || pictures(person);
+	const hasBio = (person) => variant_content === 'full' && (has(person?.bio) || has(person?.credentials));
+	const hasFacts = (person) => variant_content !== 'names' && (has(person?.focus) || has(person?.days));
+	const usable = (person) => has(person?.name) || has(person?.role) || hasBio(person) || hasFacts(person) || pictures(person);
 	/** The people a visitor sees; in the editor's Edit every entry stays, so an empty one can be filled. The count and
 	 * the portrait classes are taken from this one list. */
 	const shown = $derived((Array.isArray(people) ? people : []).filter((person) => so_editing || usable(person)));
@@ -61,25 +64,33 @@
 	/** Only the grid's people are cards, each on paper of its own; the other layouts stand on the section's ground. */
 	const framed = $derived(variant_layout === 'default');
 	/** One person's profile with a portrait and details to give: the visit card crosses the portrait's foot. */
-	const solo = $derived(profile && shown.length === 1 && pictures(shown[0]) && (has(shown[0].focus) || has(shown[0].days)));
+	const solo = $derived(profile && shown.length === 1 && pictures(shown[0]) && hasFacts(shown[0]));
 </script>
 
 {#snippet visit(person, facts, named)}
 	{#if facts}
-		<dl class="team__facts">
+		<div class="team__facts">
 			{#if has(person.focus)}
-				<div class="team__fact team__fact--focus">
-					<dt class="team__fact-label">{focusLabel}</dt>
-					<dd data-so-text={so_text?.('people.focus', person.id)} class="team__fact-value">{person.focus}</dd>
-				</div>
+				{#if has(focusLabel)}
+					<dl class="team__fact">
+						<dt class="team__fact-label" data-so-text={so_text?.('focusLabel')}>{focusLabel}</dt>
+						<dd data-so-text={so_text?.('people.focus', person.id)} class="team__fact-value">{person.focus}</dd>
+					</dl>
+				{:else}
+					<p data-so-text={so_text?.('people.focus', person.id)} class="team__fact">{person.focus}</p>
+				{/if}
 			{/if}
 			{#if has(person.days)}
-				<div class="team__fact team__fact--days">
-					<dt class="team__fact-label">{daysLabel}</dt>
-					<dd data-so-text={so_text?.('people.days', person.id)} class="team__fact-value">{person.days}</dd>
-				</div>
+				{#if has(daysLabel)}
+					<dl class="team__fact">
+						<dt class="team__fact-label" data-so-text={so_text?.('daysLabel')}>{daysLabel}</dt>
+						<dd data-so-text={so_text?.('people.days', person.id)} class="team__fact-value">{person.days}</dd>
+					</dl>
+				{:else}
+					<p data-so-text={so_text?.('people.days', person.id)} class="team__fact">{person.days}</p>
+				{/if}
 			{/if}
-		</dl>
+		</div>
 	{/if}
 	{#if named}
 		<!-- Named by its own words, then the person's name, so a list of links says where each one goes. -->
@@ -110,40 +121,40 @@
 					{#if shown.includes(person)}
 						{@const named = has(person.link) && has(person.linkLabel) && has(person.name)}
 						{@const nameLinked = has(person.link) && !has(person.linkLabel) && has(person.name)}
-						{@const facts = has(person.focus) || has(person.days)}
+						{@const facts = hasFacts(person)}
 						{@const footed = facts || named}
 						<li class={['team__member', framed && 'so-surface', pictures(person) ? 'team__member--pictured' : 'team__member--unpictured', (named || nameLinked) && !profile && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 							{#if pictures(person)}
-								<div class={['team__figure', variant_layout === 'centered' && so_o?.portraitFrame, so_oi?.[person.id]?.portraitFrame]}>
+								<div class={['team__figure', variant_layout === 'centered' && so_o?.portraitFrame, variant_layout === 'centered' && so_oi?.[person.id]?.portraitFrame]}>
 									<!-- A portrait with no description of its own is named by the person's name. -->
 									<SoImage image={has(person.portrait?.alt) || !has(person.name) ? person.portrait : { ...person.portrait, alt: person.name }} sizes={profile ? 'auto, (min-width: 768px) 24rem, 9rem' : 'auto, (min-width: 768px) 24rem, 100vw'} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 								</div>
 							{/if}
 							<!-- The name and the words, one block in a card so a short bio stays under its name. -->
 							<div class="team__copy">
-							<div class="team__head">
-								{#if has(person.name)}
-								<svelte:element this={itemHeading} id={`${uid}-${person.id}-name`} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-									{#if nameLinked}
-										<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link team__link--name">{person.name}</SoLink>
-									{:else}
-										<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+								<div class="team__head">
+									{#if has(person.name)}
+										<svelte:element this={itemHeading} id={`${uid}-${person.id}-name`} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+											{#if nameLinked}
+												<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link team__link--name">{person.name}</SoLink>
+											{:else}
+												<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+											{/if}
+										</svelte:element>
 									{/if}
-								</svelte:element>
+									{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
+								</div>
+								{#if profile && footed && !solo}
+									<div class={['team__visit', profile && facts && 'so-surface', so_o?.visit, so_oi?.[person.id]?.visit]}>
+										{@render visit(person, facts, named)}
+									</div>
 								{/if}
-								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
-							</div>
-							{#if profile && footed && !solo}
-								<div class={['team__visit', profile && facts && 'so-surface', so_o?.visit, so_oi?.[person.id]?.visit]}>
-									{@render visit(person, facts, named)}
-								</div>
-							{/if}
-							{#if has(person.bio) || has(person.credentials)}
-								<div class="team__body">
-									{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
-									{#if has(person.credentials)}<p data-so-text={so_text?.('people.credentials', person.id)} class={['team__credentials', so_o?.credentials, so_oi?.[person.id]?.credentials]}>{person.credentials}</p>{/if}
-								</div>
-							{/if}
+								{#if hasBio(person)}
+									<div class="team__body">
+										{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
+										{#if has(person.credentials)}<p data-so-text={so_text?.('people.credentials', person.id)} class={['team__credentials', so_o?.credentials, so_oi?.[person.id]?.credentials]}>{person.credentials}</p>{/if}
+									</div>
+								{/if}
 							</div>
 							{#if footed && (!profile || solo)}
 								<div class={['team__visit', profile && facts && 'so-surface', so_o?.visit, so_oi?.[person.id]?.visit]}>
@@ -173,6 +184,11 @@
 	.team:where(.team--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
+	.team:where(.team--tone-opening) {
+		background: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+
 	.team:where(.team--tone-inverse) {
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -187,7 +203,7 @@
 		max-inline-size: var(--so-container-content);
 		margin-inline: auto;
 	}
-/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
+	/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
 	.team__intro {
 		display: flex;
 		flex-direction: column;
@@ -261,7 +277,7 @@
 	}
 	.team__credentials {
 		max-inline-size: 27em;
-		padding-block-start: var(--so-space-sm);
+		padding-block-start: var(--so-space-xs);
 		border-block-start: 1px solid var(--so-color-border);
 		color: var(--so-color-muted);
 		font-size: var(--so-text-small-size);
@@ -283,13 +299,16 @@
 	   layout so it sits as close to the foot's edge as the details do. */
 	:where(.team__visit) :global(.team__link--way) {
 		justify-self: start;
+		max-inline-size: 100%;
+		min-inline-size: min(100%, 44px);
+		min-block-size: 44px;
 		padding-block: max(0px, calc((2.75rem - 1lh) / 2));
 		margin-block: min(0px, calc((1lh - 2.75rem) / 2));
 	}
 	/* With no link label the name is the link: underlined at rest, as a link in the text is, so it is found. */
 	:where(.team__name) :global(.team__link--name) {
 		display: inline-block;
-		min-inline-size: 44px;
+		min-inline-size: min(100%, 44px);
 		min-block-size: 44px;
 		max-inline-size: 100%;
 		padding-block: max(0px, calc((44px - 1lh) / 2));
@@ -306,6 +325,7 @@
 	   words, the foot's details, its link), so in a row each of them starts on one line. The cards' own
 	   end margin is the gap between rows; the grid gives the last one back, so the section ends on its own rhythm. */
 	.team__grid {
+		--team-round-portrait: 1;
 		--team-solo-split: 5;
 		--team-visit-overlap-scale: 1;
 		display: grid;
@@ -384,8 +404,8 @@
 	.team__body {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
-		padding: var(--so-space-sm) var(--so-space-lg) var(--so-space-lg);
+		gap: var(--so-space-xs);
+		padding: var(--so-space-xs) var(--so-space-lg) var(--so-space-lg);
 		min-inline-size: 0;
 	}
 	/* With nothing under the name, the name's block closes the words. */
@@ -400,7 +420,7 @@
 		grid-row: 3 / span 2;
 		display: grid;
 		grid-template-rows: subgrid;
-		row-gap: var(--so-space-sm);
+		row-gap: var(--so-space-xs);
 		align-content: start;
 		padding: var(--so-space-md) var(--so-space-lg);
 		border-block-start: 1px solid var(--so-color-border);
@@ -415,7 +435,7 @@
 	.team__facts {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 	}
 		/* Numbered rows only where the foot is a shared subgrid; anywhere else the details simply stack. */
 	:where(.team--layout-default:not(.team--portraits-some) .team__visit) :global(.team__link--way) {
@@ -556,7 +576,7 @@
 		grid-column: 1 / -1;
 		grid-row: 3;
 		grid-template-rows: none;
-		padding: var(--so-space-sm) var(--so-space-md);
+		padding: var(--so-space-xs) var(--so-space-md);
 	}
 	:where(.team--layout-default.team--portraits-some .team__visit) :global(.team__link--way) {
 		grid-row: auto;
@@ -606,7 +626,7 @@
 			grid-column: 1 / -1;
 			grid-row: auto;
 			grid-template-rows: none;
-			padding: var(--so-space-sm) var(--so-space-md);
+			padding: var(--so-space-xs) var(--so-space-md);
 		}
 		:where(.team--layout-default .team__visit) :global(.team__link--way) {
 			grid-row: auto;
@@ -632,7 +652,7 @@
 		display: grid;
 		grid-row: auto;
 		grid-template-rows: none;
-		grid-template-columns: 9rem minmax(0, 1fr);
+		grid-template-columns: min(34%, 9rem) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		row-gap: var(--so-space-md);
 		align-items: start;
@@ -685,7 +705,7 @@
 	.team__facts:where(.team--layout-profile *) {
 		flex-direction: row;
 		flex-wrap: wrap;
-		gap: var(--so-space-sm) var(--so-space-lg);
+		gap: var(--so-space-xs) var(--so-space-lg);
 	}
 	.team__fact:where(.team--layout-profile *) {
 		flex: 1 1 12rem;
@@ -734,7 +754,7 @@
 		}
 		.team__head:where(.team--layout-profile *) {
 			align-self: start;
-			padding-block-start: var(--so-space-sm);
+			padding-block-start: var(--so-space-xs);
 		}
 		/* With no portrait the name stands in the portrait's column, the words beside it. */
 		.team__head:where(.team--layout-profile .team__member--unpictured *) {
@@ -795,7 +815,7 @@
 			grid-column: 1;
 			grid-row: 1 / -1;
 			height: 100%;
-			padding-block-end: var(--so-space-xl);
+			padding-block-end: var(--so-space-lg);
 		}
 		:where(.team--solo .team__figure) :global(.team__portrait) {
 			height: 100%;
@@ -809,7 +829,7 @@
 		.team__visit:where(.team--solo *) {
 			grid-column: 2;
 			grid-row: 3;
-			margin-block-start: var(--so-space-sm);
+			margin-block-start: var(--so-space-xs);
 			margin-inline: calc(-1 * var(--so-space-2xl) - var(--so-space-3xl) * var(--team-visit-overlap-scale)) 0;
 		}
 	}
@@ -834,7 +854,7 @@
 		padding: 0;
 	}
 	.team__body:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
-		padding-block-start: var(--so-space-sm);
+		padding-block-start: var(--so-space-xs);
 	}
 	.team__visit:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
 		grid-template-rows: none;
@@ -872,7 +892,7 @@
 	@container team (min-width: 54rem) {
 		.team__member:where(.team--layout-roster *) {
 			grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 18rem);
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-space-lg);
 		}
 		.team__member:where(.team--layout-roster.team--portraits-none *) {
 			grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
@@ -897,7 +917,7 @@
 		border-radius: var(--so-radius-lg);
 	}
 	@container team (min-width: 34rem) {
-		:where(.team--layout-open) .team__grid {
+		:where(.team--layout-open:not(.team--count-1)) .team__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: start;
 		}
@@ -920,14 +940,17 @@
 	@container team (min-width: 54rem) {
 		:where(.team--layout-open:not(.team--count-2, .team--count-1)) .team__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-space-lg);
 		}
 		.team__member:where(.team--layout-open .team__member--pictured:nth-child(3n + 2)) {
-			margin-block-start: var(--so-space-3xl);
+			margin-block-start: min(7cqi, var(--so-space-3xl));
 		}
 		:where(.team--layout-open .team__member:nth-child(3n + 2) .team__figure) :global(.team__portrait) {
 			aspect-ratio: 5 / 7;
 		}
+	}
+	:where(.team--layout-open.team--count-1) .team__grid {
+		grid-template-columns: minmax(0, 28rem);
 	}
 	/* Centred: round portraits, everything about a person set down the middle beneath, up to three across. */
 	.team__intro:where(.team--layout-centered *) {
@@ -935,7 +958,7 @@
 		text-align: center;
 	}
 	.team__grid:where(.team--layout-centered *) {
-		gap: var(--so-space-2xl) var(--so-space-xl);
+		gap: var(--so-space-2xl) var(--so-space-lg);
 	}
 	.team__member:where(.team--layout-centered *) {
 		align-content: start;
@@ -945,7 +968,7 @@
 	}
 	.team__figure:where(.team--layout-centered *) {
 		inline-size: 100%;
-		max-width: 16rem;
+		max-width: calc(16rem * var(--team-round-portrait));
 	}
 	:where(.team--layout-centered .team__figure) :global(.team__portrait) {
 		aspect-ratio: 1;
@@ -968,6 +991,29 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
+	:where(.team--tone-opening) .team__eyebrow {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
+	:where(.team--tone-opening) .team__lead,
+	:where(.team--tone-opening:not(.team--layout-default)) :is(.team__role, .team__bio, .team__credentials),
+	:where(.team--tone-opening:not(.team--layout-default, .team--layout-profile)) .team__fact-label {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	:where(.team--tone-opening:not(.team--layout-default)) .team__credentials {
+		border-color: color-mix(in srgb, currentColor 26%, transparent);
+	}
+	/* A missing portrait leaves the roster words the full width, even in a directory that has other photos. */
+	.team__member:where(.team--layout-roster .team__member--unpictured) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	@container team (min-width: 54rem) {
+		.team__member:where(.team--layout-roster .team__member--unpictured) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+		}
+		.team__copy:where(.team--layout-roster *:last-child) {
+			grid-column-end: -1;
+		}
+	}
 	/* On a dark ground the cards and the profile's panel stay white; the open profile keeps the section's own ink. */
 	:where(.team--tone-inverse.team--layout-profile) .team__role,
 	:where(.team--tone-inverse.team--layout-profile) :is(.team__bio, .team__credentials) {
