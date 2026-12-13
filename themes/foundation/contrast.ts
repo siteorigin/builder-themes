@@ -15,6 +15,9 @@ import type { ContrastPair } from '@shared/contrast';
 /** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
 const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
 
+/** In a dark section the form lifts the fields just above the panel, including the area under the border. */
+const darkField = { mix: ['color.on-inverse', 7, 'color.inverse'] as [string, number, string] };
+
 const grounds: Array<[token: string, label: string]> = [
   ['color.background', 'the page'],
   ['color.surface', 'cards and panels'],
@@ -48,6 +51,17 @@ export const FOUNDATION_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'mat-field-edge', use: 'Edges of fields on the picture surround', fg: 'color.text', bg: 'color.mat', opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 },
   { id: 'mat-brand', use: 'Brand-colored labels on the picture surround', fg: 'color.brand', bg: 'color.mat', state: 'rest', group: 'brand-text', fixable: false },
   { id: 'mat-focus', use: 'Keyboard focus outline on the picture surround', fg: 'color.focus', bg: 'color.mat', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  // The Business strips and invitation use the soft surround as a ground. The worktop is drawn in the same two
+  // colours in every look. Notebook rules are optional decoration and may be transparent.
+  { id: 'mat-soft-text', use: 'Text on the soft picture surround', fg: 'color.text', bg: 'color.mat-soft', state: 'rest', group: 'text' },
+  { id: 'mat-soft-brand', use: 'Links and actions on the soft picture surround', fg: 'color.brand', bg: 'color.mat-soft', state: 'rest', group: 'brand-text', fixable: false },
+  { id: 'mat-soft-focus', use: 'Keyboard focus outline on the soft picture surround', fg: 'color.focus', bg: 'color.mat-soft', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'mat-drawing', use: 'Details on the worktop drawing', fg: 'color.mat-soft', bg: 'color.mat-strong', state: 'rest', group: 'drawing', fixable: false, min: 3 },
+  // The concertina's shaded folds are a step darker than the accent behind the other stages (patterns/drawn.ts).
+  { id: 'fold-text', use: 'Text on the shaded folds of the process pattern', fg: 'color.inverse', bg: { mix: ['color.accent', 90, 'color.inverse'] }, state: 'rest', group: 'fold', fixable: false },
+  { id: 'dark-field-text', use: 'Answers in fields on dark sections', fg: 'color.on-inverse', bg: darkField, state: 'rest', group: 'dark-text' },
+  { id: 'dark-field-edge', use: 'Edges of fields in dark sections', fg: 'color.on-inverse', bg: darkField, opacity: 0.45, state: 'rest', group: 'field-edge', fixable: false, min: 3 },
+  { id: 'dark-field-error-edge', use: 'Error outline against the field in dark sections', fg: 'color.error-on-inverse', bg: darkField, state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },
