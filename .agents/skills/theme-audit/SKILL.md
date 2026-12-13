@@ -45,8 +45,8 @@ npx playwright install chromium
 
 Read [AGENTS](../../../AGENTS.md#commands) and the relevant brief and owner decisions.
 For a change, follow [the affected checks](../../../docs/CREATION.md#choose-the-checks), including
-`npm run lint:design -- --theme <id>`, selected tests through `sx test <files>` and `sx verify`
-where supported. Keep verification outside the global design review's visual rounds.
+`npm run lint:design -- --theme <id>`, the selected tests (`npx vitest run <files>`), `npm run typecheck`
+and `npm run build:fast`. Keep verification outside the global design review's visual rounds.
 
 ### 2. Automated Interactive Click-Audit
 

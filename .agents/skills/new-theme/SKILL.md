@@ -81,7 +81,7 @@ leave the design approval intact.
 
 ## 2. Scaffold
 
-- Follow [setup](../../../AGENTS.md#commands). Check spotexec availability and use the
+- Follow [setup](../../../AGENTS.md#commands) and use the
   [affected checks](../../../docs/CREATION.md#choose-the-checks) throughout. Note the separate
   [Builder checkout](../../../docs/BUILDER.md) needed for real project checks. If missing, record the
   unverified steps while continuing independent work.

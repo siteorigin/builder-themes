@@ -194,7 +194,7 @@ two methods. Verify the [active area](research/README.md#which-small-boxes-actua
 ## Step 9: Tests
 
 - Use [the repository checks](CREATION.md#choose-the-checks). Select affected tests against the merge
-  base, then run `sx test <files>` and `sx verify` where supported. Cover the manifest, portability,
+  base, then run them (`npx vitest run <files>`), `npm run typecheck` and `npm run build:fast`. Cover the manifest, portability,
   default content and every kit the change affects. Within the global design review run these at its
   verification stage.
 - A new component has its entry in `themes/<theme>/components/order.json`, in catalogue order.

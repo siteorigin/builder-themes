@@ -122,13 +122,12 @@ ids=$(npx tsx --tsconfig tsconfig.json scripts/published-themes.ts --unreleased 
 With `[]` there is nothing to release: every published theme's version is in the catalogue. Say so and stop; a theme
 that changed without a new version is the one case to point out (its version needs raising, through a pull request).
 
-**The suite, the type check and the fast build**, through spotexec when `spotexec supported -q` prints `true` (the
-`spotexec` skill: each in the background with a log and an exit file; exit 125 is spotexec failing, so run that one
-again once, then locally), otherwise here, each in the background with a log in `.tmp/release/` and an exit file:
+**The suite, the type check and the fast build**, here (this project does not use spotexec), each in the
+background with a log in `.tmp/release/` and an exit file:
 
 ```bash
-sx test-all                 # npm test
-sx verify                   # npm run typecheck and npm run build:fast
+npm test                                   # the whole suite
+npm run typecheck && npm run build:fast
 ```
 
 Keep `.tmp/release/` logs out of a shell glob: in zsh `rm -f dir/*` on an empty folder stops the whole command line.

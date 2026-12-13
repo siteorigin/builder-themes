@@ -314,18 +314,16 @@ broken contrast pair, a dead control or a missing journey.
 ## Choose the checks
 
 Follow [the repository commands](../AGENTS.md#commands). Run design lint on the theme, select the affected
-tests locally, then run those files and the type check and fast build through spotexec where supported.
+tests, then run those files, the type check and the fast build, all locally.
 Here is an example selection for a change to a component's grid, fixtures and editor controls. Use the actual
 merge base and changed set for your branch.
 
 ```sh
-spotexec supported
 npx vitest list --filesOnly --changed "$(git merge-base HEAD origin/develop)"
-sx test tests/site-grid.test.ts tests/style-controls.test.ts tests/capture.test.ts tests/portability.test.ts
-sx verify
+npx vitest run tests/site-grid.test.ts tests/style-controls.test.ts tests/capture.test.ts tests/portability.test.ts
+npm run typecheck && npm run build:fast
 ```
 
-Where spotexec is unavailable use `npx vitest run <files>`, `npm run typecheck` and `npm run build:fast`.
 Leave the full suite to PR CI and the post-merge check. Choose additional evidence by what changed.
 
 | Change | Useful tests under [tests/](../tests/) |
