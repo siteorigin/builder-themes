@@ -1,12 +1,11 @@
 /**
- * The Willow Counselling kit (solway-therapist): the site of a solo counsellor in Redland, Bristol. Home follows the
- * visitor's questions in order (who is this for, what do you help with, who will I meet, what happens first, where and
- * how much, what else might I ask, how do I start); Approach carries the one long reading page; Fees holds the fees
- * and practical arrangements; Contact is a gentle enquiry that asks for no medical history. Areas of support is a
- * collection with an archive and a detail page each. Everything is fictional and illustrative.
+ * The Willow Counselling kit (solway-therapist) follows the questions a visitor to a solo practice might ask.
+ * Approach is a long reading page. First call walks through the conversation and two ways to meet. Fees covers
+ * practical arrangements. Contact keeps the urgent contacts ahead of the form and asks for no medical history.
+ * Areas of support is a collection with an archive and a page per area. The practice is fictional.
  *
  * Held once, in therapist-content.ts: the fees, session length, contact details, FAQ and the four areas, so the pages
- * and the collection entries never disagree. The header carries one action ("Send an enquiry") and a phone number; a
+ * and the collection entries never disagree. The header carries one action ("Enquire") and a phone number; a
  * solo practice has no team page, so the practitioner is introduced on Home and in a profile on About.
  */
 import type { SiteKit } from '@catalogue/content';
@@ -30,18 +29,21 @@ import {
   PHONE_TEXT,
   PRACTITIONER,
   SESSION_LENGTH,
+  URGENT_HELP,
   areaEntry,
   areaEntryId
 } from './therapist-content';
 
 const NONE = { type: 'none', target: '' };
+const FIRST_CALL = pageLink('first-call');
+const FIRST_SESSION = { ...FIRST_CALL, anchor: 'session' };
 
 export const THERAPIST_KIT: SiteKit = siteKit(
   {
     id: 'solway-therapist',
     name: 'Willow Counselling',
     description:
-      'For a solo counsellor, psychotherapist or small therapy practice: leads with “Say as much or as little as you like.” between two faces, then the practitioner, areas of support and the first session, a fees and practical-information page and an introductory-call enquiry form.',
+      'A solo counselling practice with a personal introduction, areas of support, a guide to the free first call, session fees and a short enquiry form.',
     siteTypes: ['business'],
     tags: ['counsellor', 'counselling', 'therapist', 'psychotherapy', 'mental health', 'therapy practice', 'solo practitioner', 'introductory call', 'fees'],
     variation: 'sage-practice',
@@ -72,7 +74,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             ],
             points: [
               { text: 'The same person every week, in the same quiet room' },
-              { text: 'No set number of sessions; we look at how it is going as we go' },
+              { text: 'We decide together how often to meet' },
               { text: 'No jargon, and no pressure to say more than you want to' }
             ],
             image: sampleImage('therapist-listening'),
@@ -146,8 +148,8 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                 note: ''
               }
             ],
-            actionLabel: 'Arrange a first call with me',
-            actionLink: pageLink('contact'),
+            actionLabel: 'What happens on the first call?',
+            actionLink: FIRST_CALL,
             actionStyle: 'text'
           },
           { variant: { layout: 'phrase' } }
@@ -173,16 +175,16 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             },
             {
               eyebrow: 'Online',
-              title: 'By video, from wherever you are',
-              text: 'Sessions by secure video call, from home or anywhere private. You will need a quiet space, a device with a camera and sound, and a steady connection. I send the link before each session.',
+              title: 'By video, from a private space',
+              text: 'Sessions by video call, from home or anywhere private. You will need a quiet space, a device with a camera and sound, and a steady connection. I send the link before each session.',
               suits: 'People who live further away, travel less easily or prefer home',
               duration: SESSION_LENGTH,
               fee: FEE_ONLINE,
               format: 'By video, anywhere private',
               image: sampleImage('therapist-online'),
               side: 'auto',
-              linkLabel: 'Ask about online sessions',
-              link: pageLink('contact')
+              linkLabel: 'Your first session',
+              link: FIRST_SESSION
             }
           ]
         }, { variant: { tone: 'muted' } }),
@@ -192,13 +194,13 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           heading: 'Before our first conversation',
           actionLabel: 'Ask me a question',
           actionLink: pageLink('contact'),
-          items: FAQ_ITEMS.map((f) => ({ question: f.question, answer: f.answer }))
+          items: FAQ_ITEMS
         }),
         // 7. The one action, with the call and email beside it.
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Whenever you are ready',
-          lead: 'Tell me a little about what brings you here, or ask me anything first.',
+          lead: 'A line or two is enough. I reply within two working days.',
           primaryLabel: 'Would you like to arrange a first call?',
           primaryLink: pageLink('contact'),
           facts: [],
@@ -207,6 +209,98 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           altLink: PHONE_LINK
         }, { variant: { tone: 'default', layout: 'quiet' } })
       ]),
+
+      kitPage(
+        {
+          key: 'first-call',
+          title: 'First call',
+          route: '/first-call/',
+          description: 'What to write, what I ask on a free introductory call and how a first session works in Redland or by video.'
+        },
+        (b) => [
+          b.place('content.letter', {
+            heading: 'What do I write?',
+            headingLevel: 'h1',
+            opening: 'If you’ve opened an email three times and closed it again, you can borrow this line.',
+            turn: '“Could we find a time to talk?”',
+            closing: 'That’s enough. Add your name and a way for me to reply. We can leave the rest for the call.',
+            signature: PRACTITIONER.split(' ')[0],
+            actionLabel: 'Write to me',
+            actionLink: pageLink('contact')
+          }, { variant: { tone: 'opening', position: 'center' } }),
+          b.place('content.steps', {
+            eyebrow: 'The first call',
+            heading: `${CALL_TIME} on the phone`,
+            lead: 'The call is free. It’s a chance to hear my voice, ask a question or two and see how you feel about talking to me.',
+            steps: [
+              {
+                icon: 'mail',
+                when: 'Before',
+                title: 'We agree a time',
+                description: 'I reply within two working days. Let me know if you’d prefer an email, or if there’s a good time to ring.',
+                note: 'You can ask me to leave no voicemail.'
+              },
+              {
+                icon: 'phone',
+                when: 'On the call',
+                title: 'I start us off',
+                description: 'I’ll ask how you’d like me to address you and what made you get in touch. It’s fine to say you’re unsure.',
+                note: 'You can ask about fees, privacy or how I work.'
+              },
+              {
+                icon: 'calendar',
+                when: 'After',
+                title: 'Take your time',
+                description: 'We can agree a date for a session, or you can get back to me later. You can also leave it there.',
+                note: 'I only hold a time once we’ve both agreed to it.'
+              }
+            ]
+          }, { variant: { layout: 'row', notes: 'plain' } }),
+          b.place('tabs.showcase', {
+            eyebrow: 'If you decide to meet',
+            heading: 'Your first session',
+            lead: `I’ll keep ${SESSION_LENGTH} for you. We’ll start by talking about privacy and how I keep notes, wherever we meet.`,
+            tabs: [
+              {
+                label: 'In Redland',
+                icon: 'map-pin',
+                heading: 'The door on the left',
+                image: sampleImage('therapist-room'),
+                copy: [
+                  `The room is at ${ADDRESS_ONE_LINE}. Go through the arch and take the door on the left. There’s a bell beside it.`,
+                  'The entrance and room are on one level. If it would help to have me meet you at the arch, ask when we agree a time.',
+                  `An in-person session is ${FEE_IN_PERSON}.`
+                ],
+                actionLabel: 'Travel and access',
+                actionLink: { ...pageLink('fees'), anchor: 'practical' }
+              },
+              {
+                label: 'By video',
+                icon: 'video',
+                heading: 'Somewhere you can talk',
+                image: sampleImage('therapist-online'),
+                copy: [
+                  'I’ll send a link ahead of time. Find a place where you can speak privately and a spot to put down your phone or laptop.',
+                  'We’ll agree what to do if the connection drops. If finding a private space is difficult, we can talk about another time or the room in Redland.',
+                  `A video session is ${FEE_ONLINE}.`
+                ],
+                actionLabel: 'Fees and payment',
+                actionLink: pageLink('fees')
+              }
+            ]
+          }, { variant: { layout: 'media-first', tone: 'muted' }, anchor: 'session' }),
+          b.place('cta.banner', {
+            eyebrow: '',
+            heading: 'A question before you write?',
+            lead: 'You can ring me or leave a message with a time to call back. I won’t ask you to tell your story on the phone.',
+            primaryLabel: `Call ${PHONE_TEXT}`,
+            primaryLink: PHONE_LINK,
+            secondaryLabel: 'Send an enquiry',
+            secondaryLink: pageLink('contact'),
+            facts: []
+          }, { variant: { layout: 'quiet', tone: 'default' } })
+        ]
+      ),
 
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How counselling with {siteName} works: conversation first, at your pace, with practical ideas when you want them.' }, (b) => [
         // The page practises what it says: eight lines are the short version, and each opens on as much more as you want.
@@ -218,7 +312,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           structuredData: false,
           items: [
             {
-              question: 'Mostly we talk, and my only job is to listen.',
+              question: 'You talk. Mostly, I listen.',
               answer: [
                 'Counselling is, above all, a conversation with someone whose only job in that session is to listen to you. I will not tell you what to do. I will ask questions, reflect back what I hear and sometimes say what I notice, and you can tell me when I have got it wrong.',
                 'My way of working is integrative: mainly talking and listening, with ideas borrowed from other approaches when they help. If you would like something practical, such as a way of slowing down a racing mind, we can try it. If you would rather simply talk, that is fine too. I will always say if I think something is outside what I can help with.'
@@ -232,8 +326,10 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             },
             {
               question: 'Come for a few weeks, or much longer.',
+              linkLabel: 'See the fees',
+              link: pageLink('fees'),
               answer: [
-                `Most people meet weekly or fortnightly for ${SESSION_LENGTH}, at the same time each time. Some come for a few weeks to think through one situation; others stay much longer. We agree how it is going every so often, and you can end at any point, with or without a reason.`
+                `Most people meet weekly or fortnightly for ${SESSION_LENGTH}, at the same time each time. Some come for a few weeks to think through one situation; others stay much longer. We check in about how it’s going, and you can end at any point, with or without a reason.`
               ]
             },
             {
@@ -245,25 +341,27 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             {
               question: 'Tell me when something is not working.',
               answer: [
-                'To come when you can, to tell me when something is not working, and to let me know if your circumstances change. Counselling can stir things up before it settles them, and if a session leaves you feeling raw you can always tell me at the next one.'
+                'It can be hard to tell someone they’ve misunderstood you. You can stop me, ask me to explain a question or bring it up the next time we meet. We can change the pace, too.'
               ]
             },
             {
-              question: 'What you tell me stays with me, unless someone is at serious risk.',
+              question: 'I explain privacy and its limits before we start.',
               answer: [
                 'What you tell me stays with me. I keep short, secure notes so that I can remember where we left off, and you can ask to see them. The usual limits apply: I would only share something without your agreement if I believed you or someone else were at serious risk of harm, or if the law required it, and I would tell you first wherever I could. I also take my own work to supervision, without any identifying details.'
               ]
             },
             {
               question: 'I am not a doctor or an emergency service.',
+              linkLabel: 'Urgent contacts',
+              link: URGENT_HELP,
               answer: [
-                'It is not a diagnosis, a medical treatment or an emergency service. I cannot prescribe or advise about medication, and I will suggest you speak to your GP if I think that would help. If you are worried about your immediate safety, please use the urgent contacts on the [Contact page](/contact/).'
+                'It is not a diagnosis, a medical treatment or an emergency service. I cannot prescribe or advise about medication, and I will suggest you speak to your GP if I think that would help. If you need help now, please use the urgent contacts below.'
               ]
             },
             {
               question: 'Stop whenever you want to.',
               answer: [
-                'When it is time to finish, we will take a session or two to look back at what has changed and what you want to keep hold of. You are always welcome to get in touch again later.'
+                'You decide when to finish. If you’d like a final session, we can look back at what has changed and what you want to keep hold of. You’re welcome to get in touch again later.'
               ]
             }
           ]
@@ -306,8 +404,8 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                 focus: 'Adults with anxiety and worry, low mood, stress and burnout, or a life change or loss',
                 days: 'Monday to Thursday, and Friday until 2pm, in Redland or online',
                 credentials: '',
-                linkLabel: 'Ask about an introductory call',
-                link: pageLink('contact')
+                linkLabel: 'About the first call',
+                link: FIRST_CALL
               }
             ]
           },
@@ -321,7 +419,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             body: [
               'Sessions take place in a calm, daylit room on the ground floor of a converted coach house in Redland. It is kept simple on purpose: two comfortable chairs, a small table with water and tissues, a few plants and a window onto a garden.',
               'The room is step-free from the street, and there is a waiting area where you will not meet other clients. If you have any access needs, tell me and I will do what I can to meet them.',
-              `It is at ${ADDRESS_LINES.join(', ')}, a short walk from Redland station and several bus routes. There is on-street parking nearby, free after 6pm.`
+              `It is at ${ADDRESS_LINES.join(', ')}, a short walk from Redland station and several bus routes. There is on-street parking nearby. Check the signs for times and charges.`
             ],
             points: [],
             image: sampleImage('therapist-room'),
@@ -367,8 +465,8 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                 qualifier: '',
                 price: 'Free',
                 tags: '',
-                linkLabel: 'Request a call',
-                link: pageLink('contact')
+                linkLabel: 'How the call works',
+                link: FIRST_CALL
               },
               {
                 category: 'Sessions',
@@ -385,7 +483,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               {
                 category: 'Sessions',
                 name: 'Online',
-                description: 'One to one, by secure video call.',
+                description: 'One to one, by video call.',
                 duration: SESSION_LENGTH,
                 qualifier: '',
                 unit: 'per session',
@@ -412,7 +510,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                       items: [
                         { icon: 'map-pin', label: 'Address', value: ADDRESS_ONE_LINE, link: NONE },
                         { icon: 'footprints', label: 'Getting here', value: 'A short walk from Redland station; several bus routes stop nearby.', link: NONE },
-                        { icon: 'car', label: 'Parking', value: 'On-street parking nearby, free after 6pm.', link: NONE },
+                        { icon: 'car', label: 'Parking', value: 'On-street parking nearby. Check the signs for times and charges.', link: NONE },
                         { icon: 'accessibility', label: 'Access', value: 'Step-free from the street, with a waiting area. Tell me if you need anything else.', link: NONE },
                         { icon: 'clock', label: 'Session times', value: `${HOURS[0].day}, ${HOURS[0].time}; ${HOURS[1].day}, ${HOURS[1].time}. Online sessions can sometimes be arranged outside these times.`, link: NONE }
                       ]
@@ -455,9 +553,9 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Contact',
           heading: 'Request an introductory call',
-          lead: 'Tell me a little about what you are looking for, or simply ask a question. You do not need to explain everything now.',
+          lead: 'Tell me how to reach you or simply ask a question. Please keep anything private for our conversation.',
           facts: [
-            { icon: 'clock', label: CALL_TIME.charAt(0).toUpperCase() + CALL_TIME.slice(1) },
+            { icon: 'clock', label: CALL_TIME },
             { icon: 'banknote', label: 'It is free' },
             { icon: 'mail', label: 'I reply within two working days' }
           ],
@@ -470,6 +568,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         // enquiry to find it, and on a phone each number is one tap. That this practice is not an emergency service is
         // said in the FAQ; here the numbers alone, kept compact so the form is still near the top.
         b.place('layout.section', {}, {
+          anchor: 'urgent-help',
           slots: {
             content: [
               b.place('block.facts', {
@@ -492,7 +591,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           fields: [
             { label: 'Name', name: 'name', type: 'text', required: true },
             { label: 'Email', name: 'email', type: 'email', required: true },
-            { label: 'Phone', name: 'phone', type: 'tel', required: false, hint: 'Optional. Add it if you would rather I called.' },
+            { label: 'Phone', name: 'phone', type: 'tel', required: false, hint: 'Optional. Leave it blank if you prefer email.' },
             {
               label: 'How would you like to meet?',
               name: 'format',
@@ -504,8 +603,8 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                 { label: 'Not sure yet', value: 'not-sure' }
               ]
             },
-            { label: 'When are you usually free for a short call?', name: 'times', type: 'text', required: false, hint: 'Optional. For example, weekday evenings.' },
-            { label: 'Anything you would like me to know first?', name: 'message', type: 'textarea', required: false, hint: 'Optional. A sentence or two is plenty.' }
+            { label: 'When are you usually free for a short call?', name: 'times', type: 'text', required: false, hint: 'For example, Tuesday mornings. Tell me here if you’d prefer no voicemail.' },
+            { label: 'A question for me?', name: 'message', type: 'textarea', required: false, hint: 'A sentence or two is plenty. You can leave this blank.' }
           ],
           submitLabel: 'Send enquiry',
           successMessage: 'Thank you. Your enquiry has been sent, and I will reply within two working days.',
@@ -513,17 +612,21 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           note: 'Please do not include medical history or other sensitive details here. We can talk about what you want to share when we speak.',
           privacyNotice: 'I use your details only to reply to your enquiry. I do not add you to any mailing list.'
         }, { anchor: 'request' }),
-        // The conventional route stays on the page, beside the form's own, for anyone who would rather ring.
+        // Keep the direct routes available even after the owner connects the form.
         b.place(
           'contact.details',
           {
             heading: 'Where and when we would meet',
             lead: 'In the room in Redland, or online from wherever you are private and comfortable.',
             items: [
-              { icon: 'map-pin', label: 'Address', value: ADDRESS_LINES.join(', '), link: NONE }
+              { icon: 'map-pin', label: 'Address', value: ADDRESS_ONE_LINE, link: { ...pageLink('fees'), anchor: 'practical' } },
+              { icon: 'phone', label: 'Phone', value: PHONE_TEXT, link: PHONE_LINK },
+              { icon: 'mail', label: 'Email', value: EMAIL_TEXT, link: EMAIL_LINK }
             ],
             hoursLabel: 'Session times',
-            hours: HOURS
+            hours: HOURS,
+            directionsLabel: 'The room and video appointments',
+            directionsLink: FIRST_SESSION
           },
           { variant: { tone: 'muted' } }
         ),
@@ -552,7 +655,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
     ]
   },
   {
-    // One appointment action and the phone number, in a calm opaque bar; four links keep a solo practice's menu short.
+    // A short menu, with a direct route to the first conversation.
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
@@ -560,6 +663,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           { label: 'Approach', link: pageLink('approach'), sub: false },
           { label: 'Areas of support', link: collectionLink('support'), sub: false },
           { label: 'About', link: pageLink('about'), sub: false },
+          { label: 'First call', link: FIRST_CALL, sub: false },
           { label: 'Fees', link: pageLink('fees'), sub: false }
         ],
         ctaLabel: 'Enquire',
@@ -576,11 +680,12 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           { label: 'Approach', link: pageLink('approach'), column: '1' },
           { label: 'Areas of support', link: collectionLink('support'), column: '1' },
           { label: 'About', link: pageLink('about'), column: '1' },
+          { label: 'First call', link: FIRST_CALL, column: '1' },
           { label: 'Fees and practical information', link: pageLink('fees'), column: '1' },
           { label: 'Contact', link: pageLink('contact'), column: '1' }
         ],
         contact: [
-          { label: ADDRESS_LINES.join('\n'), link: NONE },
+          { label: ADDRESS_LINES.join('\n'), link: { ...pageLink('fees'), anchor: 'practical' } },
           { label: PHONE_TEXT, link: PHONE_LINK },
           { label: EMAIL_TEXT, link: EMAIL_LINK }
         ],

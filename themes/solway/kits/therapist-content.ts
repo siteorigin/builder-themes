@@ -35,10 +35,14 @@ export const NOTICE = '48 hours';
 /** One sentence the Home summary, the FAQ and each area's detail page share. */
 export const FEE_SENTENCE = `${FEE_IN_PERSON} in person, ${FEE_ONLINE} online, for a 50-minute session. The introductory call is free.`;
 
-/** The six questions, in the order people ask them. Answers are plain lines; a line starting "- " is a list item. */
-export const FAQ_ITEMS: Array<{ question: string; answer: string[] }> = [
+export const URGENT_HELP = { ...pageLink('contact'), anchor: 'urgent-help' };
+
+/** Common questions, each with an optional next step after the answer. */
+export const FAQ_ITEMS: Array<{ question: string; answer: string[]; linkLabel?: string; link?: LinkValue }> = [
   {
     question: 'Do I need to know what is wrong before I get in touch?',
+    linkLabel: 'What to write',
+    link: pageLink('first-call'),
     answer: [
       'No. Many people begin with “I just feel stuck” or “something isn’t right”, and that is a perfectly good place to start. You do not need a diagnosis, a referral or a neat description.',
       'Counselling here is a conversation. I do not diagnose or assess for conditions; if something would be better looked at by your GP or another professional, I will say so.'
@@ -61,19 +65,23 @@ export const FAQ_ITEMS: Array<{ question: string; answer: string[] }> = [
   {
     question: 'Can we meet online instead?',
     answer: [
-      'Yes. Online sessions are by secure video call and are the same length as sessions in the room. You will need a private space, a steady connection and a device with a camera and sound.',
+      'Yes. Online sessions are by video call and are the same length as sessions in the room. You will need a private space, a steady connection and a device with a camera and sound.',
       `Online sessions are ${FEE_ONLINE}. Some people begin online and come in later, or the other way round; just say.`
     ]
   },
   {
     question: 'What if I need to change or cancel a session?',
+    linkLabel: 'Call to rearrange',
+    link: PHONE_LINK,
     answer: [
-      `Please give ${NOTICE} where you can, and we will find another time. Sessions cancelled with less notice are charged at the full fee, because the time is held for you.`,
+      `Please give ${NOTICE}’ notice where you can, and we will find another time. Sessions cancelled with less notice are charged at the full fee, because the time is held for you.`,
       'Life is not always predictable, so if something unexpected comes up, tell me and we will talk it over.'
     ]
   },
   {
     question: 'Can you help if I am in crisis?',
+    linkLabel: 'Urgent contacts',
+    link: URGENT_HELP,
     answer: [
       'I am not an emergency or crisis service, and I cannot reply to messages straight away. If you are worried about your immediate safety, call 999, or call NHS 111 to speak to someone about urgent help.',
       'Samaritans are free to call at any time on 116 123. When things feel steadier, I would be glad to hear from you.'
