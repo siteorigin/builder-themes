@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image, a heading, rich text and an optional action.",
+	"description": "A row of service tabs with a heading, text, photo and optional action for each job. Choose the starting tab and which side the picture takes.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -89,7 +89,8 @@
 					"type": "string",
 					"label": "Tab label",
 					"default": "Tab",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 56
 				},
 				"icon": {
 					"type": "icon",
@@ -122,7 +123,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"actionLink": {
 					"type": "link",
@@ -221,6 +223,15 @@
 			"min": 2,
 			"max": 6,
 			"sampleDefault": true
+		},
+		"openAt": {
+			"type": "number",
+			"label": "Open at tab",
+			"default": 1,
+			"min": 1,
+			"max": 6,
+			"group": "Tabs",
+			"description": "The first tab is 1. If you choose a higher number than the number of tabs, the last opens."
 		}
 	},
 	"copyFields": [
@@ -454,14 +465,16 @@
 			"label": "Panel",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "tabs"
 		},
 		"panelCopy": {
 			"nodeId": "panelCopy",
 			"label": "Panel text",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"list": "tabs"
 		},
 		"panelAction": {
 			"nodeId": "panelAction",
@@ -482,15 +495,32 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
+		},
+		"panelTitle": {
+			"nodeId": "panelTitle",
+			"label": "Panel heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "tabs"
 		}
 	},
 	"variantAxes": {
@@ -509,7 +539,23 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Picture position",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "After the text"
+				},
+				"media-first": {
+					"label": "Before the text"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"image"
+	]
 }
