@@ -1,84 +1,133 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "The associations, registers and regional offices where you can look up details of the work we do",
 			"logos": [
 				{
 					"id": "item-1",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"name": "The Association of Independent Planners for Family Businesses and Partnerships",
+					"reference": "Register reference",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "Professional register",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-1"
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Public directory",
+					"reference": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-2"
 					}
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Professional development",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "Consumer enquiries",
+					"reference": "Register reference",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-4"
 					}
 				},
 				{
 					"id": "item-6",
-					"name": "Sixth logo",
+					"name": "Community work",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-5"
 					}
 				},
 				{
 					"id": "item-7",
-					"name": "Seventh logo",
+					"name": "Annual review",
+					"reference": "Register reference",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-8",
-					"name": "Eighth logo",
+					"name": "Partner firms",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-7"
 					}
 				}
 			]
 		}
 	},
 	"one-item": {
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		},
 		"props": {
 			"logos": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Public register",
+					"reference": "Entry reference",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lookup"
 					}
 				}
 			]
@@ -104,70 +153,110 @@
 	},
 	"narrow-heading": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "The associations, registers and regional offices where you can look up details of the work we do",
 			"logos": [
 				{
 					"id": "item-1",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"name": "The Association of Independent Planners for Family Businesses and Partnerships",
+					"reference": "Register reference",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "Professional register",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-1"
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Public directory",
+					"reference": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-2"
 					}
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Professional development",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "Consumer enquiries",
+					"reference": "Register reference",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-4"
 					}
 				},
 				{
 					"id": "item-6",
-					"name": "Sixth logo",
+					"name": "Community work",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-5"
 					}
 				},
 				{
 					"id": "item-7",
-					"name": "Seventh logo",
+					"name": "Annual review",
+					"reference": "Register reference",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-8",
-					"name": "Eighth logo",
+					"name": "Partner firms",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-7"
 					}
 				}
 			]
@@ -182,70 +271,110 @@
 	},
 	"wide-heading-one-line": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "The associations, registers and regional offices where you can look up details of the work we do",
 			"logos": [
 				{
 					"id": "item-1",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"name": "The Association of Independent Planners for Family Businesses and Partnerships",
+					"reference": "Register reference",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "Professional register",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-1"
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Public directory",
+					"reference": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-2"
 					}
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Professional development",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "Consumer enquiries",
+					"reference": "Register reference",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-4"
 					}
 				},
 				{
 					"id": "item-6",
-					"name": "Sixth logo",
+					"name": "Community work",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-5"
 					}
 				},
 				{
 					"id": "item-7",
-					"name": "Seventh logo",
+					"name": "Annual review",
+					"reference": "Register reference",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-8",
-					"name": "Eighth logo",
+					"name": "Partner firms",
+					"reference": "",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-7"
 					}
 				}
 			]
@@ -259,6 +388,781 @@
 					"var:headingShare": 5
 				}
 			}
+		}
+	},
+	"register": {
+		"variants": {
+			"tone": "muted",
+			"layout": "register"
+		},
+		"props": {
+			"logos": [
+				{
+					"id": "item-2",
+					"name": "Professional register",
+					"reference": "Member directory",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Public directory",
+					"reference": "Member directory",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Professional development",
+					"reference": "Member directory",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Consumer enquiries",
+					"reference": "Member directory",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-4"
+					}
+				}
+			]
+		}
+	},
+	"twelve": {
+		"variants": {
+			"layout": "register",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "The associations, registers and regional offices where you can look up details of the work we do",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "The Association of Independent Planners for Family Businesses and Partnerships",
+					"reference": "Register reference",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Professional register",
+					"reference": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Public directory",
+					"reference": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Professional development",
+					"reference": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Consumer enquiries",
+					"reference": "Register reference",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-4"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Community work",
+					"reference": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-5"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Annual review",
+					"reference": "Register reference",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Partner firms",
+					"reference": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-7"
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Adviser directory",
+					"reference": "Register reference",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-8"
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "Local offices",
+					"reference": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Code of practice",
+					"reference": "Register reference",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-10"
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Member firms",
+					"reference": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-11"
+					}
+				}
+			]
+		}
+	},
+	"marks": {
+		"variants": {
+			"layout": "register"
+		},
+		"props": {
+			"heading": "Where to begin",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "First steps",
+					"reference": "Visitor information",
+					"logo": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/information"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "At work",
+					"reference": "The business register",
+					"logo": {
+						"assetId": "@media:shoes-work",
+						"alt": "Dark leather work boots worn pale at the toes and dusted with sawdust, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Retirement",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:shoes-walking",
+						"alt": "Tan leather walking boots with ochre laces and mud on the welt, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "At home",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:shoes-slippers",
+						"alt": "Oatmeal felt slippers with a moss green lining, softened by wear, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"pictures-only": {
+		"variants": {
+			"layout": "ticker",
+			"tone": "default"
+		},
+		"props": {
+			"heading": "",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "First steps",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/information"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "At work",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:shoes-work",
+						"alt": "Dark leather work boots worn pale at the toes and dusted with sawdust, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Retirement",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:shoes-walking",
+						"alt": "Tan leather walking boots with ochre laces and mud on the welt, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "At home",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:shoes-slippers",
+						"alt": "Oatmeal felt slippers with a moss green lining, softened by wear, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"names-as-well": {
+		"variants": {
+			"layout": "wrap",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Where to begin",
+			"showNames": true,
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "First steps",
+					"reference": "Visitor information",
+					"logo": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/information"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "At work",
+					"reference": "The business register",
+					"logo": {
+						"assetId": "@media:shoes-work",
+						"alt": "Dark leather work boots worn pale at the toes and dusted with sawdust, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Retirement",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:shoes-walking",
+						"alt": "Tan leather walking boots with ochre laces and mud on the welt, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "At home",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:shoes-slippers",
+						"alt": "Oatmeal felt slippers with a moss green lining, softened by wear, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"unfinished": {
+		"variants": {
+			"layout": "register"
+		},
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "",
+					"reference": "Reference without a name",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/record"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "   ",
+					"reference": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:shoes-work",
+						"alt": "",
+						"decorative": true
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/missing-name"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:shoes-school",
+						"alt": "First steps"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/school"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Member directory",
+					"reference": "Head office",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					}
+				}
+			]
+		}
+	},
+	"mixed-marks": {
+		"variants": {
+			"layout": "wrap",
+			"tone": "muted"
+		},
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "First steps",
+					"reference": "Visitor information",
+					"logo": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/information"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "At work",
+					"reference": "The business register",
+					"logo": {
+						"assetId": "@media:shoes-work",
+						"alt": "Dark leather work boots worn pale at the toes and dusted with sawdust, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Community work",
+					"reference": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-5"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Annual review",
+					"reference": "Register reference",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-tall": {
+		"variants": {
+			"layout": "register"
+		},
+		"props": {
+			"showNames": false,
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "The chair",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-wide": {
+		"variants": {
+			"layout": "ticker"
+		},
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "The practice",
+					"reference": "",
+					"logo": {
+						"assetId": "@media:four-mandates",
+						"alt": "Four cloth-bound volumes, each thicker than the last, between brass bookends on a dark wooden shelf with a pair of folded spectacles"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "The Association of Independent Planners for Family Businesses and Partnerships",
+					"reference": "Register reference",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Professional register",
+					"reference": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Public directory",
+					"reference": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Professional development",
+					"reference": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Consumer enquiries",
+					"reference": "Register reference",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example-4"
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "register",
+			"tone": "default"
+		},
+		"props": {
+			"heading": "الأدلة المهنية",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "سجل الاستشاريين",
+					"reference": "مرجع القيد",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/record"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "سجل المنشآت",
+					"reference": "REF – 007",
+					"logo": {
+						"assetId": "@media:shoes-work",
+						"alt": "Dark leather work boots worn pale at the toes and dusted with sawdust, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/company"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "دليل المكاتب المحلية",
+					"reference": "مدخل رقم ١٢",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"arabic-line": {
+		"lang": "ar",
+		"variants": {
+			"layout": "ticker",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "الأدلة المهنية",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "سجل الاستشاريين",
+					"reference": "مرجع القيد",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/record"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "سجل المنشآت",
+					"reference": "REF – 007",
+					"logo": {
+						"assetId": "@media:shoes-work",
+						"alt": "Dark leather work boots worn pale at the toes and dusted with sawdust, seen from above with the toes pointing ahead"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/company"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "دليل المكاتب المحلية",
+					"reference": "مدخل رقم ١٢",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showNames": true
 		}
 	}
 }
