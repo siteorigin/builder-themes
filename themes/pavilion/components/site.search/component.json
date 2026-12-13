@@ -148,8 +148,7 @@
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead",
-		"topics.term"
+		"lead"
 	],
 	"shownWhen": {
 		"topics.term": {
