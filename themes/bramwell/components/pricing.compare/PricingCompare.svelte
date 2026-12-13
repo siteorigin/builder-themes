@@ -28,6 +28,9 @@
 		note = 'Fees exclude taxes. Each engagement is confirmed in writing before work begins.',
 		variant_tone = 'default',
 		variant_highlight = 'two',
+		variant_layout = 'default',
+		variant_values = 'icons',
+		so_editing = false,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -37,103 +40,127 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
+	const headingId = `${uid}-title`;
+	const hasAction = (plan) => has(plan?.actionLabel) && (has(plan?.actionLink) || so_editing);
+	const hasPlan = (plan) => has(plan?.name) || has(plan?.price) || has(plan?.period) || hasAction(plan);
+	const label = (plan) => [plan.name, plan.price, plan.period, plan.actionLabel].find(has);
+	const yes = $derived(has(includedLabel) ? includedLabel : 'Included');
+	const no = $derived(has(excludedLabel) ? excludedLabel : 'Not included');
+	const rows = $derived(Array.isArray(features) ? features.filter((row) => has(row.feature) || has(row.detail)) : []);
+
 	/** The plans compared, each with the key its features' values go by (`one`, and `oneNote` for its note). */
 	const plans = $derived(
 		[
-			{ ...planOne, key: 'one' },
-			{ ...planTwo, key: 'two' },
+			hasPlan(planOne) && { ...planOne, key: 'one' },
+			hasPlan(planTwo) && { ...planTwo, key: 'two' },
 			has(planThree?.name) && { ...planThree, key: 'three' },
 			has(planFour?.name) && { ...planFour, key: 'four' }
 		].filter(Boolean)
 	);
-	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));
+	const actions = $derived(plans.some(hasAction));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** The recommended plan's column, set on the dark ground (white on a dark section, through so-surface). */
 	const flat = (plan) => plan.key === variant_highlight;
 	const lift = (plan) => (flat(plan) ? ['compare__lift', variant_tone === 'inverse' && 'so-surface'] : []);
 </script>
 
+{#if hasIntro || has(plans) || has(note) || so_editing}
 <section
-	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, plans.length > 3 && 'compare--wide', so_o?.root, className]}
+	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, (plans.length > 3 || variant_layout === 'wide') && 'compare--wide', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['compare__inner', !hasIntro && 'compare__inner--bare', so_o?.container]}>
 		<div class={['compare__split', so_o?.split]}>
-		{#if hasIntro}
-			<div class={['compare__rail', so_o?.rail]}>
-			<div class={['compare__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="compare__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-			</div>
-		{/if}
-		<div class={['compare__body', so_o?.body]}>
-			<table class="compare__table">
-				<thead>
-					<tr class={['compare__plans', so_o?.plans]}>
-						<td class="compare__corner"></td>
-						{#each plans as plan (plan.key)}
-							<th scope="col" class={['compare__plan', ...lift(plan), so_o?.plan]}>
-								{#if flat(plan) && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
-								{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
-								{#if has(plan.price)}<p class={['compare__price', so_o?.price]}>{plan.price}</p>{/if}
-								{#if has(plan.period)}<p class="compare__period">{plan.period}</p>{/if}
-							</th>
-						{/each}
-					</tr>
-				</thead>
-				{#if has(features)}
-					<tbody>
-						{#each features as row, r (row.id)}
-							<tr class="compare__row">
-								<th scope="row" class="compare__feature">
-									<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</p>
-									{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</p>{/if}
-								</th>
-								{#each plans as plan (plan.key)}
-									{@const value = row[plan.key]}
-									{@const valueNote = row[`${plan.key}Note`]}
-									<td class={['compare__cell', ...lift(plan), flat(plan) && !actions && r === features.length - 1 && 'compare__cell--last', so_o?.cell]}>
-										<!-- On a phone the table stacks, and each value is labelled with its plan's name. -->
-										{#if has(plan.name)}<span class="compare__cell-plan" aria-hidden="true">{plan.name}</span>{/if}
-										<span class="compare__value">
-											{#if value === 'included'}
-												<SoIcon name="check" label={has(includedLabel) ? includedLabel : 'Included'} class="compare__yes" />
-											{:else if value === 'excluded'}
-												<SoIcon name="minus" label={has(excludedLabel) ? excludedLabel : 'Not included'} class="compare__no" />
-											{/if}
-											{#if has(valueNote)}<span class="compare__value-note">{valueNote}</span>{/if}
-										</span>
-									</td>
-								{/each}
-							</tr>
-						{/each}
-					</tbody>
-				{/if}
-				{#if actions}
-					<tfoot>
-						<tr class="compare__actions">
-							<td class="compare__corner"></td>
-							{#each plans as plan (plan.key)}
-								<td class={['compare__action-cell', ...lift(plan), flat(plan) && 'compare__cell--last']}>
-									{#if has(plan.actionLabel)}
-										{#if has(plan.name)}<span class="compare__cell-plan" aria-hidden="true">{plan.name}</span>{/if}
-										<SoLink link={plan.actionLink} appearance={flat(plan) ? 'primary' : 'secondary'} class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
-									{/if}
-								</td>
-							{/each}
-						</tr>
-					</tfoot>
-				{/if}
-			</table>
-			{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
-		</div>
+			{#if hasIntro}
+				<div class={['compare__rail', so_o?.rail]}>
+					<div class={['compare__intro', so_o?.intro]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="compare__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} id={headingId} data-so-text={so_text?.('heading')} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				</div>
+			{/if}
+			{#if has(plans) || has(note)}
+				<div class={['compare__body', so_o?.body]}>
+					{#if has(plans)}
+						<table class="compare__table" aria-labelledby={has(heading) ? headingId : undefined}>
+							<thead>
+								<tr class={['compare__plans', so_o?.plans]}>
+									<td class="compare__corner"></td>
+									{#each plans as plan (plan.key)}
+										<th scope="col" class={['compare__plan', ...lift(plan), so_o?.plan]}>
+											<div class="compare__summary">
+												{#if flat(plan) && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
+												{#if has(plan.name)}<p class={['compare__plan-name', so_o?.planName]}>{plan.name}</p>{/if}
+												{#if has(plan.price)}<p class={['compare__price', so_o?.price]}><bdi>{plan.price}</bdi></p>{/if}
+												{#if has(plan.period)}<p class="compare__period">{plan.period}</p>{/if}
+											</div>
+										</th>
+									{/each}
+								</tr>
+							</thead>
+							{#if has(rows)}
+								<tbody>
+									{#each features as row (row.id)}
+										{#if rows.includes(row)}
+											<tr class="compare__row">
+												<th scope="row" class="compare__feature">
+													{#if has(row.feature)}<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</p>{/if}
+													{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class={['compare__detail', so_o?.detail, so_oi?.[row.id]?.detail]}>{row.detail}</p>{/if}
+												</th>
+												{#each plans as plan (plan.key)}
+													{@const value = row[plan.key]}
+													{@const valueNote = row[`${plan.key}Note`]}
+													<td class={['compare__cell', ...lift(plan), flat(plan) && !actions && row === rows.at(-1) && 'compare__cell--last', so_o?.cell]}>
+														<!-- On a phone the table stacks, and each value is labelled with its plan's name. -->
+														<span class="compare__cell-plan" aria-hidden="true">{label(plan)}</span>
+														<span class={['compare__value', variant_values === 'words' && 'compare__value--words']}>
+															{#if value === 'included' || value === 'excluded'}
+																{@const included = value === 'included'}
+																{#if variant_values === 'words'}
+																	<span>{included ? yes : no}</span>
+																{:else if included}
+																	<SoIcon name="check" label={yes} class="compare__yes" />
+																{:else}
+																	<SoIcon name="minus" label={no} class="compare__no" />
+																{/if}
+															{/if}
+															{#if has(valueNote)}<span class="compare__value-note">{valueNote}</span>{/if}
+														</span>
+													</td>
+												{/each}
+											</tr>
+										{/if}
+									{/each}
+								</tbody>
+							{/if}
+							{#if actions}
+								<tfoot>
+									<tr class="compare__actions">
+										<td class="compare__corner"></td>
+										{#each plans as plan (plan.key)}
+											<td class={['compare__action-cell', ...lift(plan), flat(plan) && 'compare__cell--last']}>
+												{#if hasAction(plan)}
+													<span class="compare__cell-plan" aria-hidden="true">{label(plan)}</span>
+													<SoLink link={plan.actionLink} appearance={flat(plan) ? 'primary' : 'secondary'} class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
+												{/if}
+											</td>
+										{/each}
+									</tr>
+								</tfoot>
+							{/if}
+						</table>
+					{/if}
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
+				</div>
+			{/if}
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens, at no specificity. */
@@ -219,6 +246,11 @@
 	.compare__body {
 		min-width: 0;
 	}
+	@media (min-width: 768px) {
+		.compare__body {
+			container: comparison / inline-size;
+		}
+	}
 
 	/* On a phone the table is laid out as blocks: each plan's heading, then each feature with its values. */
 	.compare__table {
@@ -246,6 +278,9 @@
 		border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 		font-weight: inherit;
 		text-align: start;
+	}
+	.compare__summary {
+		container: plan / inline-size;
 	}
 	.compare__flag {
 		margin-block-end: var(--so-space-xs);
@@ -359,6 +394,9 @@
 	:where(.compare--tone-inverse .compare__value) :global(.compare__no) {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
+	.compare__value:where(.compare__value--words) {
+		flex-direction: column;
+	}
 	.compare__value-note {
 		min-width: 0;
 	}
@@ -414,8 +452,8 @@
 		color: var(--so-color-brand);
 	}
 
-	/* From a tablet: the features take the first column and the plans share the rest, as a real table. */
-	@media (min-width: 768px) {
+	/* Only spread the columns across the page once the table itself has room for them. */
+	@container comparison (min-width: 36rem) {
 		.compare__table {
 			display: table;
 			table-layout: fixed;
@@ -543,10 +581,39 @@
 		:where(:not(.compare--wide) > .compare__inner:not(.compare__inner--bare)) .compare__body {
 			flex: calc(12 - var(--compare-heading-share)) 1 0;
 		}
-		/* A narrow comparison brings its plans' names down a little, so a long one holds its column. */
-		.compare__plan-name:where(:not(.compare--wide) > .compare__inner:not(.compare__inner--bare) .compare__plan-name) {
-			/* design-lint-allow literal-font-size: the heading's own size, capped by the comparison's share of the window */
-			font-size: min(var(--so-text-h3-size), calc((12 - var(--compare-heading-share)) * 0.33vw));
+	}
+
+	/* A heading rail, a narrow container or four plans can all leave a narrow measure. Keep the
+	   amounts on their own line, with the row labels a little closer to the column edges. */
+	@container comparison (min-width: 36rem) and (max-width: 59.99rem) {
+		.compare__corner {
+			width: 24%;
+		}
+		.compare__plan,
+		.compare__cell,
+		.compare__action-cell {
+			padding-inline: var(--so-space-sm);
+		}
+		:where(.compare__action-cell) :global(.compare__action) {
+			padding-inline: var(--so-space-sm);
+		}
+	}
+	@container plan (max-width: 13rem) {
+		.compare__plan-name {
+			font-size: var(--so-text-lead-size);
+		}
+	}
+	@container plan (max-width: 10rem) {
+		.compare__price {
+			font-size: var(--so-text-h3-size);
+		}
+	}
+	@container plan (max-width: 7rem) {
+		.compare__plan-name {
+			font-size: var(--so-text-body-size);
+		}
+		.compare__price {
+			font-size: var(--so-text-lead-size);
 		}
 	}
 </style>

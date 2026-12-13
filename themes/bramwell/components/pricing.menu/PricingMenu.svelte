@@ -14,11 +14,13 @@
 		eyebrow = 'Fees',
 		heading = 'Services and fees',
 		headingLevel = 'h2',
-		lead = 'Each engagement is priced before it begins. These are the usual shapes of work and what they cost.',
+		lead = 'These examples show how we price a review, regular advice or a longer project. We confirm your fee in writing before work begins.',
 		items,
 		note = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_density = 'default',
+		so_editing = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -53,57 +55,59 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+{#if hasIntro || has(groups) || has(note) || so_editing}
 <section
-	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
+	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, `menu--density-${variant_density}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', !hasIntro && 'menu__inner--bare', so_o?.container]}>
 		<div class={['menu__split', so_o?.split]}>
-		{#if hasIntro}
-			<div class={['menu__rail', so_o?.rail]}>
-			<div class={['menu__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-			</div>
-		{/if}
-		{#if groups.length || has(note)}
-			<div class={['menu__body', so_o?.body]}>
-				{#if groups.length}
-					<div class={['menu__groups', so_o?.groups]}>
-						{#each groups as group (group.key)}
-							<div class="menu__group">
-								{#if has(group.label)}
-									<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
-								{/if}
-								<ul class="menu__items">
-									{#each group.items as item (item.id)}
-										<li class={['menu__item', so_o?.item]}>
-											{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-											<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-											{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
-											{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
-											{#if has(badges(item.tags))}
-												<ul class="menu__badges">
-													{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
-												</ul>
-											{/if}
-										</li>
-									{/each}
-								</ul>
-							</div>
-						{/each}
-					</div>
-				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
-			</div>
-		{/if}
+			{#if hasIntro}
+				<div class={['menu__rail', so_o?.rail]}>
+				<div class={['menu__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+				</div>
+			{/if}
+			{#if groups.length || has(note)}
+				<div class={['menu__body', so_o?.body]}>
+					{#if groups.length}
+						<div class={['menu__groups', so_o?.groups]}>
+							{#each groups as group (group.key)}
+								<div class="menu__group">
+									{#if has(group.label)}
+										<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
+									{/if}
+									<ul role="list" class="menu__items">
+										{#each group.items as item (item.id)}
+											<li class={['menu__item', so_o?.item]}>
+												{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
+												<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+												{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
+												{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
+												{#if has(badges(item.tags))}
+													<ul role="list" class="menu__badges">
+														{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
+													</ul>
+												{/if}
+											</li>
+										{/each}
+									</ul>
+								</div>
+							{/each}
+						</div>
+					{/if}
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
+				</div>
+			{/if}
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens, at no specificity. */
@@ -187,6 +191,7 @@
 	}
 
 	.menu__body {
+		container: fees / inline-size;
 		min-width: 0;
 	}
 	/* Categories stacked, or in two columns (the Columns layout) where the column has room for them. */
@@ -198,8 +203,8 @@
 	:where(.menu--layout-columns) .menu__groups {
 		column-gap: var(--so-space-lg);
 	}
-	@media (min-width: 768px) {
-		:where(.menu--layout-columns) .menu__groups {
+	@container fees (min-width: 38rem) {
+		:where(.menu--layout-columns) .menu__groups:where(:has(> :nth-child(2))) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: start;
 		}
@@ -233,6 +238,9 @@
 		padding-block: var(--so-space-md);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 	}
+	:where(.menu--density-compact) .menu__item {
+		padding-block: var(--so-space-sm);
+	}
 	.menu__item:where(:first-child) {
 		border-block-start: 0;
 	}
@@ -243,6 +251,9 @@
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-button-weight);
 		letter-spacing: var(--so-text-body-tracking);
+	}
+	.menu__name:where(:not(:has(+ .menu__price))) {
+		grid-column: 1 / -1;
 	}
 	.menu__price {
 		grid-column: 2;

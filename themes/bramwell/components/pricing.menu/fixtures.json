@@ -45,6 +45,11 @@
 					"tags": "Fixed fee"
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"density": "default"
 		}
 	},
 	"one-category": {
@@ -75,6 +80,10 @@
 					"tags": ""
 				}
 			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
 		}
 	},
 	"no-categories": {
@@ -255,6 +264,11 @@
 					"tags": ""
 				}
 			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"density": "compact",
+			"layout": "columns"
 		}
 	},
 	"no-prices": {
@@ -461,6 +475,897 @@
 					"var:headingShare": 6
 				}
 			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "الخدمات",
+			"heading": "رسوم الاستشارات",
+			"lead": "نكتب نطاق العمل والسعر قبل البدء.",
+			"items": [
+				{
+					"id": "row-1",
+					"category": "المراجعة",
+					"name": "مكالمة أولى",
+					"price": "€120–€150",
+					"description": "نستمع إلى احتياجات الفريق.",
+					"tags": "عن بعد، 45 دقيقة"
+				},
+				{
+					"id": "row-2",
+					"category": "المراجعة",
+					"name": "زيارة الموقع",
+					"price": "€550",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-3",
+					"category": "التخطيط",
+					"name": "خطة عمل",
+					"price": "حسب الطلب",
+					"description": "نحدد الخطوات والأشخاص المسؤولين.",
+					"tags": "في المكتب، يوم واحد"
+				}
+			]
+		}
+	},
+	"long-labels": {
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "row-1",
+					"category": "Consultations",
+					"name": "Written advice after a complex initial meeting",
+					"price": "From £1,200 including travel",
+					"description": "Ask for a written quote before booking.",
+					"tags": "INPERSONMEETINGWITHANEXTRALONGREFERENCE, Includes written follow-up"
+				},
+				{
+					"id": "row-2",
+					"category": "Workshops",
+					"name": "Handover and induction session for the incoming team",
+					"price": "",
+					"description": "",
+					"tags": "Half day, In person"
+				},
+				{
+					"id": "row-3",
+					"category": "",
+					"name": "",
+					"price": "",
+					"description": "",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"note-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": "For a written estimate, send the scope of the work before our first call."
+		}
+	},
+	"maximum-items": {
+		"variants": {
+			"layout": "columns",
+			"density": "compact"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "row-0",
+					"category": "Bookkeeping",
+					"name": "Initial meeting",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-1",
+					"category": "Bookkeeping",
+					"name": "Document review",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-2",
+					"category": "Bookkeeping",
+					"name": "Visit to your office",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-3",
+					"category": "Bookkeeping",
+					"name": "Interviews",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-4",
+					"category": "Bookkeeping",
+					"name": "Written findings",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-5",
+					"category": "Bookkeeping",
+					"name": "Working session",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-6",
+					"category": "Bookkeeping",
+					"name": "Staff briefing",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-7",
+					"category": "Bookkeeping",
+					"name": "Second visit",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-8",
+					"category": "Bookkeeping",
+					"name": "Follow-up call",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-9",
+					"category": "Bookkeeping",
+					"name": "Close-out report",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-10",
+					"category": "Annual accounts",
+					"name": "Initial meeting",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-11",
+					"category": "Annual accounts",
+					"name": "Document review",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-12",
+					"category": "Annual accounts",
+					"name": "Visit to your office",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-13",
+					"category": "Annual accounts",
+					"name": "Interviews",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-14",
+					"category": "Annual accounts",
+					"name": "Written findings",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-15",
+					"category": "Annual accounts",
+					"name": "Working session",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-16",
+					"category": "Annual accounts",
+					"name": "Staff briefing",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-17",
+					"category": "Annual accounts",
+					"name": "Second visit",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-18",
+					"category": "Annual accounts",
+					"name": "Follow-up call",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-19",
+					"category": "Annual accounts",
+					"name": "Close-out report",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-20",
+					"category": "Payroll",
+					"name": "Initial meeting",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-21",
+					"category": "Payroll",
+					"name": "Document review",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-22",
+					"category": "Payroll",
+					"name": "Visit to your office",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-23",
+					"category": "Payroll",
+					"name": "Interviews",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-24",
+					"category": "Payroll",
+					"name": "Written findings",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-25",
+					"category": "Payroll",
+					"name": "Working session",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-26",
+					"category": "Payroll",
+					"name": "Staff briefing",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-27",
+					"category": "Payroll",
+					"name": "Second visit",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-28",
+					"category": "Payroll",
+					"name": "Follow-up call",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-29",
+					"category": "Payroll",
+					"name": "Close-out report",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-30",
+					"category": "Management reports",
+					"name": "Initial meeting",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-31",
+					"category": "Management reports",
+					"name": "Document review",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-32",
+					"category": "Management reports",
+					"name": "Visit to your office",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-33",
+					"category": "Management reports",
+					"name": "Interviews",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-34",
+					"category": "Management reports",
+					"name": "Written findings",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-35",
+					"category": "Management reports",
+					"name": "Working session",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-36",
+					"category": "Management reports",
+					"name": "Staff briefing",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-37",
+					"category": "Management reports",
+					"name": "Second visit",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-38",
+					"category": "Management reports",
+					"name": "Follow-up call",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-39",
+					"category": "Management reports",
+					"name": "Close-out report",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-40",
+					"category": "Cash planning",
+					"name": "Initial meeting",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-41",
+					"category": "Cash planning",
+					"name": "Document review",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-42",
+					"category": "Cash planning",
+					"name": "Visit to your office",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-43",
+					"category": "Cash planning",
+					"name": "Interviews",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-44",
+					"category": "Cash planning",
+					"name": "Written findings",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-45",
+					"category": "Cash planning",
+					"name": "Working session",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-46",
+					"category": "Cash planning",
+					"name": "Staff briefing",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-47",
+					"category": "Cash planning",
+					"name": "Second visit",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-48",
+					"category": "Cash planning",
+					"name": "Follow-up call",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-49",
+					"category": "Cash planning",
+					"name": "Close-out report",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-50",
+					"category": "Budgeting",
+					"name": "Initial meeting",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-51",
+					"category": "Budgeting",
+					"name": "Document review",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-52",
+					"category": "Budgeting",
+					"name": "Visit to your office",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-53",
+					"category": "Budgeting",
+					"name": "Interviews",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-54",
+					"category": "Budgeting",
+					"name": "Written findings",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-55",
+					"category": "Budgeting",
+					"name": "Working session",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-56",
+					"category": "Budgeting",
+					"name": "Staff briefing",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-57",
+					"category": "Budgeting",
+					"name": "Second visit",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-58",
+					"category": "Budgeting",
+					"name": "Follow-up call",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-59",
+					"category": "Budgeting",
+					"name": "Close-out report",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-60",
+					"category": "Reporting systems",
+					"name": "Initial meeting",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-61",
+					"category": "Reporting systems",
+					"name": "Document review",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-62",
+					"category": "Reporting systems",
+					"name": "Visit to your office",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-63",
+					"category": "Reporting systems",
+					"name": "Interviews",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-64",
+					"category": "Reporting systems",
+					"name": "Written findings",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-65",
+					"category": "Reporting systems",
+					"name": "Working session",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-66",
+					"category": "Reporting systems",
+					"name": "Staff briefing",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-67",
+					"category": "Reporting systems",
+					"name": "Second visit",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-68",
+					"category": "Reporting systems",
+					"name": "Follow-up call",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-69",
+					"category": "Reporting systems",
+					"name": "Close-out report",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-70",
+					"category": "Internal controls",
+					"name": "Initial meeting",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-71",
+					"category": "Internal controls",
+					"name": "Document review",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-72",
+					"category": "Internal controls",
+					"name": "Visit to your office",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-73",
+					"category": "Internal controls",
+					"name": "Interviews",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-74",
+					"category": "Internal controls",
+					"name": "Written findings",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-75",
+					"category": "Internal controls",
+					"name": "Working session",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-76",
+					"category": "Internal controls",
+					"name": "Staff briefing",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-77",
+					"category": "Internal controls",
+					"name": "Second visit",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-78",
+					"category": "Internal controls",
+					"name": "Follow-up call",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-79",
+					"category": "Internal controls",
+					"name": "Close-out report",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-80",
+					"category": "Record keeping",
+					"name": "Initial meeting",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-81",
+					"category": "Record keeping",
+					"name": "Document review",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-82",
+					"category": "Record keeping",
+					"name": "Visit to your office",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-83",
+					"category": "Record keeping",
+					"name": "Interviews",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-84",
+					"category": "Record keeping",
+					"name": "Written findings",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-85",
+					"category": "Record keeping",
+					"name": "Working session",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-86",
+					"category": "Record keeping",
+					"name": "Staff briefing",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-87",
+					"category": "Record keeping",
+					"name": "Second visit",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-88",
+					"category": "Record keeping",
+					"name": "Follow-up call",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-89",
+					"category": "Record keeping",
+					"name": "Close-out report",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-90",
+					"category": "Handover",
+					"name": "Initial meeting",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-91",
+					"category": "Handover",
+					"name": "Document review",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-92",
+					"category": "Handover",
+					"name": "Visit to your office",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-93",
+					"category": "Handover",
+					"name": "Interviews",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-94",
+					"category": "Handover",
+					"name": "Written findings",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-95",
+					"category": "Handover",
+					"name": "Working session",
+					"price": "By agreement",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-96",
+					"category": "Handover",
+					"name": "Staff briefing",
+					"price": "Per file",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-97",
+					"category": "Handover",
+					"name": "Second visit",
+					"price": "Per visit",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-98",
+					"category": "Handover",
+					"name": "Follow-up call",
+					"price": "Per interview",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "row-99",
+					"category": "Handover",
+					"name": "Close-out report",
+					"price": "Fixed fee",
+					"description": "",
+					"tags": ""
+				}
+			]
 		}
 	}
 }

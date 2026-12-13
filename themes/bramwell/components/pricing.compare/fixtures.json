@@ -77,6 +77,10 @@
 					"target": ""
 				}
 			}
+		},
+		"variants": {
+			"tone": "muted",
+			"highlight": "one"
 		}
 	},
 	"four-plans": {
@@ -158,6 +162,10 @@
 					"fourNote": ""
 				}
 			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"highlight": "four"
 		}
 	},
 	"no-actions": {
@@ -192,6 +200,10 @@
 					"target": ""
 				}
 			}
+		},
+		"variants": {
+			"values": "words",
+			"highlight": "none"
 		}
 	},
 	"one-feature": {
@@ -212,6 +224,12 @@
 				}
 			],
 			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"values": "icons",
+			"layout": "default",
+			"highlight": "two"
 		}
 	},
 	"many-features": {
@@ -754,6 +772,683 @@
 					"var:headingShare": 5
 				}
 			}
+		}
+	},
+	"wide-comparison": {
+		"variants": {
+			"layout": "wide",
+			"highlight": "three",
+			"values": "words",
+			"tone": "inverse"
+		},
+		"props": {
+			"highlightLabel": "For continuing work",
+			"includedLabel": "Part of the fee",
+			"excludedLabel": "Outside scope"
+		}
+	},
+	"empty-headings": {
+		"variants": {
+			"tone": "muted",
+			"values": "words"
+		},
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"planOne": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "",
+				"price": "By arrangement",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Working session",
+				"price": "Fixed",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "none",
+					"feature": "",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "written",
+					"feature": "Written findings",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "visit",
+					"feature": "Site visit",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"no-features": {
+		"props": {
+			"features": [],
+			"includedLabel": "",
+			"excludedLabel": ""
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"planOne": {
+				"name": "Business review",
+				"price": "$1,800",
+				"period": "fixed fee",
+				"actionLabel": "Discuss a review",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Quarterly advisory",
+				"price": "$2,400",
+				"period": "per quarter",
+				"actionLabel": "Discuss advisory",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"note": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"values": "words"
+		}
+	},
+	"one-plan": {
+		"props": {
+			"planTwo": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Written findings and priorities",
+					"detail": "A plain-language report you can act on",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Time with a partner",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Two sessions",
+					"two": "text",
+					"twoNote": "One session each quarter",
+					"three": "text",
+					"threeNote": "A weekly call",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		},
+		"variants": {
+			"highlight": "one"
+		}
+	},
+	"maximum-features": {
+		"props": {
+			"features": [
+				{
+					"id": "feature-0",
+					"feature": "First call",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-1",
+					"feature": "Meeting agenda",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-2",
+					"feature": "A named adviser",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-3",
+					"feature": "Site visit",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-4",
+					"feature": "Review of estimates",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-5",
+					"feature": "Review of job sheets",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-6",
+					"feature": "Invoice checks",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-7",
+					"feature": "Customer interviews",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-8",
+					"feature": "Staff interviews",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-9",
+					"feature": "Process map",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-10",
+					"feature": "A list of delays",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-11",
+					"feature": "Time estimates",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-12",
+					"feature": "Priority list",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-13",
+					"feature": "Owner for each decision",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-14",
+					"feature": "Written findings",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-15",
+					"feature": "Feedback meeting",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-16",
+					"feature": "A one-page plan",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-17",
+					"feature": "Team briefing",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-18",
+					"feature": "Staff workshop",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-19",
+					"feature": "Review of the first job",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-20",
+					"feature": "Follow-up call",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-21",
+					"feature": "Monthly reports",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-22",
+					"feature": "Management accounts review",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-23",
+					"feature": "Quarterly review",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-24",
+					"feature": "A second site",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-25",
+					"feature": "Meetings with advisers",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-26",
+					"feature": "Annual plan",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-27",
+					"feature": "Next-year budget",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-28",
+					"feature": "Handover notes",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "feature-29",
+					"feature": "Final meeting",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"values": "words",
+			"highlight": "one",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "قارن الخدمات",
+			"eyebrow": "الرسوم",
+			"lead": "نتفق على خطة العمل قبل الاجتماع الأول.",
+			"highlightLabel": "للزيارات",
+			"includedLabel": "مشمول",
+			"excludedLabel": "غير مشمول",
+			"planOne": {
+				"name": "مراجعة",
+				"price": "€850",
+				"period": "للزيارة",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "دعم مستمر",
+				"price": "€1,200",
+				"period": "كل شهر",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "visit",
+					"feature": "زيارة الموقع",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "follow",
+					"feature": "جلسة متابعة",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			],
+			"note": "يمكنك طلب عرض مكتوب."
 		}
 	}
 }
