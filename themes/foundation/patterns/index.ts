@@ -22,7 +22,7 @@ export const FOUNDATION_PATTERNS: Pattern[] = [
   // Proof.
   pattern({ id: 'testimonial-band', name: 'Testimonial band', description: 'One thing a client said, under a pair of quotation marks as large as a door.', category: 'social-proof', tags: ['testimonials', 'reviews', 'quotes'] }, marks),
   pattern({ id: 'team-and-story', name: 'Team and story', description: 'The people who do the work as lengths of cloth, woven together.', category: 'social-proof', tags: ['team', 'people', 'about'] }, weave),
-  pattern({ id: 'numbers-and-logos', name: 'Numbers and logos', description: 'An arrow out and back: what clients came for, their names in the bend, and what they came back for.', category: 'social-proof', tags: ['stats', 'logos', 'proof'] }, uTurn),
+  pattern({ id: 'numbers-and-logos', name: 'Numbers and logos', description: 'Two milestones on a returning arrow, with space for client names in the bend.', category: 'social-proof', tags: ['stats', 'logos', 'proof'] }, uTurn),
 
   // Conversion.
   pattern({ id: 'pricing-and-questions', name: 'Pricing and questions', description: 'Each package drawn inside the larger one that contains it, then the questions people ask about them.', category: 'conversion', tags: ['pricing', 'plans', 'faq'] }, nested),
