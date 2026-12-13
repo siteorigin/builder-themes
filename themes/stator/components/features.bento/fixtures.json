@@ -1039,11 +1039,6 @@
 					}
 				}
 			},
-			"panelPicture": {
-				"base": {
-					"aspectRatio": "1/1"
-				}
-			},
 			"card": {
 				"base": {
 					"paddingBlock": {
@@ -1057,6 +1052,11 @@
 			"grid": {
 				"base": {
 					"var:featuredShare": 8
+				}
+			},
+			"featuredImage": {
+				"base": {
+					"aspectRatio": "1/1"
 				}
 			}
 		}

@@ -219,7 +219,7 @@
 		"overrides": {
 			"columns": {
 				"base": {
-					"galleryShare": 8
+					"var:galleryShare": 8
 				}
 			}
 		}
@@ -237,7 +237,7 @@
 		"overrides": {
 			"columns": {
 				"base": {
-					"galleryShare": 8
+					"var:galleryShare": 8
 				}
 			}
 		}
@@ -264,7 +264,7 @@
 		"overrides": {
 			"columns": {
 				"base": {
-					"galleryShare": 4
+					"var:galleryShare": 4
 				}
 			}
 		}
