@@ -1,9 +1,5 @@
 <script>
-	/**
-	 * Contact details, plain: an eyebrow, a heading, supporting copy and an optional action, then the ways to get in
-	 * touch, each with its icon, a label and its value, the value a link where it has one (an email address, a phone
-	 * number, a map). It keeps the contract and carries no design: redesign it in the theme's own language.
-	 */
+	/** A ruled list, a compact call card or a full-width phone sign. The card places an optional booking link immediately after its main contact. */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -12,8 +8,11 @@
 		eyebrow = '',
 		heading = 'How to reach us',
 		headingLevel = 'h2',
-		lead = 'Calling is the quickest way to reach us. If we miss you, leave a message.',
+		lead = 'Tell us the nearest town and a little about the job. If we miss your call, leave a number we can reach you on.',
 		items,
+		emphasis = 'phone',
+		showIcons = true,
+		so_editing,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -27,21 +26,32 @@
 		class: className = ''
 	} = $props();
 
-	/** On the call card the button sits in the list, straight after the phone, so the number is reached first and the request next. */
-	const actionLast = $derived(variant_layout === 'desk');
-	/** The first phone number leads the list. */
-	const primary = $derived(items?.find((item) => /^tel:/i.test(item.link?.href ?? ''))?.id);
-	/** The row the card's button follows: the phone, or the first row when there is none. */
-	const leadId = $derived(primary ?? items?.[0]?.id);
+	const methods = $derived((items ?? []).filter((item) => has(item.value)));
+	const phone = $derived(methods.find((item) => /^tel:/i.test(item.link?.href ?? '')));
+	const primary = $derived(emphasis === 'phone' ? phone?.id : emphasis === 'first' ? methods[0]?.id : undefined);
+	const secondaryCount = $derived(Math.max(1, methods.length - (primary ? 1 : 0)));
+	const leadId = $derived(primary ?? methods[0]?.id);
+	const action = $derived(has(actionLabel) && (so_editing || actionLink?.href));
+	const onCard = $derived(variant_layout === 'desk' && has(methods));
+
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
+{#snippet booking()}
+	<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', variant_layout === 'desk' && 'contact__action--card', so_o?.action]}>{actionLabel}</SoLink>
+{/snippet}
 
 <section
 	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
-	tabindex={so_id && actionLast ? -1 : undefined}
+	tabindex={so_id ? -1 : undefined}
 >
 	<div class={['contact__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || (has(actionLabel) && !actionLast)}
+		{#if has(eyebrow) || has(heading) || has(lead) || (action && !onCard)}
 			<div class={['contact__content', so_o?.content]}>
 				{#if has(eyebrow) || has(heading) || has(lead)}
 					<div class={['contact__intro', so_o?.intro]}>
@@ -52,29 +62,28 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if has(actionLabel) && !actionLast}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
-				{/if}
+				{#if action && !onCard}{@render booking()}{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<ul class={['contact__list', so_o?.list]}>
+		{#if has(methods)}
+			<ul role="list" style:--contact-count={secondaryCount} class={['contact__list', so_o?.list]}>
 				{#each items as item (item.id)}
-					<li class={['contact__method', item.id === primary && 'contact__method--primary', so_o?.method, so_oi?.[item.id]?.method]}>
-						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
-						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
-					</li>
-					{#if actionLast && has(actionLabel) && item.id === leadId}
-						<li class="contact__method contact__method--action">
-							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', 'contact__action--card', so_o?.action]}>{actionLabel}</SoLink>
+					{#if has(item.value)}
+						<li class={['contact__method', item.id === primary && 'contact__method--primary', so_o?.method, so_oi?.[item.id]?.method]}>
+							{#if showIcons && has(item.icon) && variant_layout !== 'sign'}
+								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+							{/if}
+							{#if has(item.label)}
+								<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>
+							{/if}
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={['contact__value', so_o?.value, so_oi?.[item.id]?.value]} dir={/^(tel|mailto):/i.test(item.link?.href ?? '') ? 'ltr' : 'auto'}>{@render prose(item.value)}</SoLink>
 						</li>
+						{#if onCard && action && item.id === leadId}
+							<li class="contact__method contact__method--action">{@render booking()}</li>
+						{/if}
 					{/if}
 				{/each}
 			</ul>
-		{/if}
-		{#if has(actionLabel) && actionLast && !has(items)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', 'contact__action--card', so_o?.action]}>{actionLabel}</SoLink>
 		{/if}
 	</div>
 </section>
@@ -106,7 +115,8 @@
 		--contact-rule: color-mix(in srgb, currentColor 26%, transparent);
 		--contact-quiet: color-mix(in srgb, currentColor 80%, transparent);
 		--contact-field: color-mix(in srgb, currentColor 8%, transparent);
-	}	/* The opening sign's ground, for a section that opens its page. */
+	}
+	/* The opening sign for a section that opens its page. */
 	:where(.contact--tone-brand) {
 		background-color: var(--so-color-sign, var(--so-color-brand));
 		color: var(--so-color-on-sign, var(--so-color-on-brand));
@@ -166,7 +176,8 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
-	}	/* As a page's title the heading takes the page title's size. */
+	}
+	/* Heading 1 uses the page title scale. */
 	.contact__heading:where(h1) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
@@ -180,8 +191,9 @@
 
 	.contact__content { display: grid; align-content: start; gap: var(--so-space-lg); min-width: 0; }
 	/* How to reach us, ruled: an icon at the start edge, the label over its value. The phone number leads. */
-	.contact__list { display: grid; margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--contact-rule); min-width: 0; }
+	.contact__list { --contact-scale: 100; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--contact-rule); min-width: 0; }
 	.contact__method {
+		min-width: 0;
 		display: grid;
 		grid-template-columns: 2.75rem minmax(0, 1fr);
 		column-gap: var(--so-space-md);
@@ -228,7 +240,7 @@
 		overflow-wrap: anywhere;
 	}
 	:where(.contact__method) :global(a.contact__value) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; }
-	/* The phone number is the way most people call: set large and filled, a tap target the width of the row. */
+	/* Emphasise one method without changing reading or tab order. */
 	.contact__method--primary { padding-block: var(--so-space-lg); }
 	:where(.contact__method--primary) .contact__icon {
 		background: var(--so-surface-ink, var(--so-color-brand));
@@ -246,6 +258,8 @@
 	}
 	/* A linked value is a tap target the size of its whole row. */
 	:where(.contact__method) :global(a.contact__value)::after { content: ''; position: absolute; inset: 0; }
+	:where(.contact__method) :global(a.contact__value:where(:focus-visible)) { outline: none; }
+	.contact__method:where(:has(:global(a.contact__value:focus-visible))) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; border-radius: var(--so-radius-sm); }
 	@media (hover: hover) {
 		:where(.contact__method) :global(a.contact__value:where(:hover)) { text-decoration-color: currentColor; }
 	}
@@ -292,6 +306,8 @@
 		:where(.contact--layout-desk) .contact__method--primary { padding-block: var(--so-space-xs) var(--so-space-sm); }
 		:where(.contact--layout-desk .contact__method) :global(.contact__value) { min-height: 1.5rem; }
 	}
+	.contact__method:where(:not(:has(.contact__icon))) { grid-template-columns: minmax(0, 1fr); }
+	.contact__method:where(:has(:global(a.contact__value))) { min-height: 2.75rem; }
 	/* The card's button follows the phone, the width of the card, with no rule of its own. */
 	:where(.contact--layout-desk) .contact__method--action { display: block; padding-block: 0 var(--so-space-sm); border-block-start: 0; }
 	:where(.contact--layout-desk) :global(.contact__action--card) { display: flex; width: 100%; min-height: 2.75rem; justify-content: center; }
@@ -302,12 +318,15 @@
 	:where(.contact--layout-sign) .contact__inner { gap: var(--so-space-lg); }
 	:where(.contact--layout-sign) .contact__list { border-block-end: 0; }
 	:where(.contact--layout-sign) .contact__method { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-	:where(.contact--layout-sign) .contact__icon { display: none; }
 	:where(.contact--layout-sign .contact__method) :global(.contact__value) { font-size: var(--so-text-body-size); }
 	:where(.contact--layout-sign) .contact__method--primary { border-block-start: 0; padding-block: 0 var(--so-space-lg); }
-	:where(.contact--layout-sign) .contact__method--primary:where(:not(:last-child)) { border-block-end: 0; }
+	:where(.contact--layout-sign) .contact__method--primary { row-gap: var(--so-space-sm); }
+	:where(.contact--layout-sign .contact__method--primary) :global(a.contact__value) { text-decoration: none; }
+	@media (hover: hover) {
+		:where(.contact--layout-sign .contact__method--primary) :global(a.contact__value:where(:hover)) { text-decoration: underline; text-decoration-thickness: 0.035em; text-underline-offset: 0.07em; }
+	}
 	:where(.contact--layout-sign .contact__method--primary) :global(.contact__value) {
-		font-size: calc(var(--so-text-display-size) * 1.04);
+		font-size: min(13cqi, calc(var(--so-text-display-size) * 1.04 * var(--contact-scale) / 100));
 		line-height: 1;
 		letter-spacing: var(--so-text-display-tracking);
 		font-variant-numeric: tabular-nums;
@@ -316,13 +335,13 @@
 	}
 
 	/* From a tablet's width the details under the number share one row. */
-	@media (min-width: 640px) and (max-width: 1023.98px) {
-		:where(.contact--layout-sign) .contact__list { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); column-gap: var(--so-grid-gutter); }
+	@container (min-width: 40rem) {
+		:where(.contact--layout-sign) .contact__list { grid-template-columns: repeat(min(2, var(--contact-count)), minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
 		:where(.contact--layout-sign) .contact__method--primary { grid-column: 1 / -1; }
 	}
-	@container (min-width: 40rem) { :where(.contact--layout-sign .contact__method--primary) :global(.contact__value) { font-size: calc(var(--so-text-display-size) * 1.4); } }
+	@container (min-width: 40rem) { :where(.contact--layout-sign .contact__method--primary) :global(.contact__value) { font-size: min(12cqi, calc(var(--so-text-display-size) * 1.4 * var(--contact-scale) / 100)); } }
 	@container (min-width: 60rem) {
-		:where(.contact--layout-sign .contact__method--primary) :global(.contact__value) { font-size: calc(var(--so-text-display-size) * 1.75); }
+		:where(.contact--layout-sign .contact__method--primary) :global(.contact__value) { font-size: min(12cqi, calc(var(--so-text-display-size) * 1.75 * var(--contact-scale) / 100)); }
 		.contact__inner {
 			--contact-columns: max(2, var(--so-grid-columns));
 			--contact-line: calc(round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-split) / 12)), 1) + 1);
@@ -339,7 +358,7 @@
 		:where(.contact--layout-sign) .contact__content, :where(.contact--layout-sign) .contact__list { grid-column: 1 / -1; }
 		:where(.contact--layout-sign) .contact__intro { grid-template-columns: calc((100% - var(--so-space-xl)) * var(--contact-sign-split) / 12) minmax(0, 1fr); column-gap: var(--so-space-xl); align-items: end; max-width: none; }
 		:where(.contact--layout-sign .contact__intro) > .contact__eyebrow { grid-column: 1 / -1; }
-		:where(.contact--layout-sign) .contact__list { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: var(--so-grid-gutter); }
+		:where(.contact--layout-sign) .contact__list { grid-template-columns: repeat(min(4, var(--contact-count)), minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
 		:where(.contact--layout-sign) .contact__method--primary { grid-column: 1 / -1; }
 	}
 	@media (forced-colors: active) { .contact__eyebrow::before { background: Highlight; } }

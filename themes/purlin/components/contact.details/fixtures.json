@@ -189,5 +189,544 @@
 				}
 			}
 		}
+	},
+	"call-card": {
+		"props": {
+			"actionLabel": "Check availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Call us",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Service area",
+					"value": "Harbour Bay, Millbrook, Eastside and North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "accent"
+		}
+	},
+	"card-cleared": {
+		"props": {
+			"actionLabel": "Check availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Call us",
+					"value": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Service area",
+					"value": "Harbour Bay, Millbrook, Eastside and North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "inverse"
+		}
+	},
+	"card-no-rows": {
+		"props": {
+			"actionLabel": "Check availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [],
+			"lead": ""
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "muted"
+		}
+	},
+	"no-icons": {
+		"props": {
+			"actionLabel": "Check availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"showIcons": false,
+			"emphasis": "none"
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"no-label": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"label": "",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Service area",
+					"value": "Harbour Bay, Millbrook, Eastside and North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Get in touch",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "brand"
+		}
+	},
+	"no-destination": {
+		"props": {
+			"actionLabel": "Check availability",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Call us",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Service area",
+					"value": "Harbour Bay, Millbrook, Eastside and North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "default"
+		}
+	},
+	"email-first": {
+		"props": {
+			"actionLabel": "Check availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"emphasis": "first",
+			"items": [
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Service area",
+					"value": "Harbour Bay, Millbrook, Eastside and North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Call us",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"sign": {
+		"props": {
+			"actionLabel": "Check availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"headingLevel": "h1",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Call us",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Service area",
+					"value": "Harbour Bay, Millbrook, Eastside and North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sign",
+			"tone": "brand"
+		}
+	},
+	"small-sign": {
+		"props": {
+			"heading": "Weekday bookings",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Call us",
+					"value": "+1 (555) 010-0142 ext. 202",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Service area",
+					"value": "Harbour Bay, Millbrook, Eastside and North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sign",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:signSize": 65
+				}
+			}
+		}
+	},
+	"big-sign": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Call us",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sign",
+			"tone": "accent"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:signSize": 115
+				}
+			}
+		}
+	},
+	"no-phone": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Service area",
+					"value": "Harbour Bay, Millbrook, Eastside and North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Write to us",
+			"lead": "Send a message with your nearest town and a short description of the job."
+		},
+		"variants": {
+			"layout": "sign",
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ساعات العمل",
+			"heading": "اتصل بنا",
+			"lead": "أخبرنا بما تحتاجه.",
+			"actionLabel": "اطلب موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+1 (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "البريد الإلكتروني",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "أيام الأسبوع",
+					"value": "٧:٣٠–١٧:٠٠",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "accent"
+		}
 	}
 }
