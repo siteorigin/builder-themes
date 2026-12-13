@@ -184,7 +184,7 @@
 		min-width: 0;
 		display: flex;
 		gap: var(--so-space-md);
-		align-items: baseline;
+		align-items: flex-start;
 		padding-block: var(--so-space-md);
 		min-height: 2.75rem;
 		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
@@ -257,30 +257,42 @@
 	@supports selector(:has(*)) {
 		@media screen {
 			.booking__radio {
-				flex: none;
+				/* Let even a small mark keep a 44px hit area, in addition to its full-row label. */
+				--mark: 1.25rem;
+				border-radius: var(--so-radius-pill);
+				--edge: calc(var(--mark) / 2 - 22px);
 				appearance: none;
+				flex: none;
+				display: grid;
+				place-items: center;
+				width: 44px;
+				height: 44px;
+				margin-inline: var(--edge);
+				margin-block: max(var(--edge), 0.8rem - 22px) var(--edge);
+				border: 0;
+				padding: 0;
+				background: transparent;
 				color: inherit;
-				inline-size: 1.25rem;
+				cursor: pointer;
+			}
+			.booking__radio::before {
+				content: '';
+				grid-area: 1 / 1;
+				box-sizing: border-box;
+				width: var(--mark);
 				aspect-ratio: 1;
 				border: 2px solid currentColor;
 				border-radius: var(--so-radius-pill);
-				margin: 0;
-				padding: 0;
-				cursor: pointer;
-				display: grid;
-				place-items: center;
-				transform: translateY(0.15rem);
 			}
-			.booking__radio:where(:checked)::before {
+			.booking__radio:where(:checked)::after {
 				content: '';
-				inline-size: 60%;
-				aspect-ratio: 1;
-				border-radius: var(--so-radius-pill);
+				grid-area: 1 / 1;
 				border: 0.3rem solid currentColor;
+				border-radius: var(--so-radius-pill);
 			}
 			.booking__radio:where(:focus-visible) {
 				outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
-				outline-offset: 3px;
+				outline-offset: calc(var(--edge) + 3px);
 			}
 			:where(.booking__routes[data-choose]) .booking__choice {
 				cursor: pointer;
@@ -322,7 +334,7 @@
 					align-items: center;
 				}
 				:where(.booking__routes[data-choose]) .booking__radio {
-					transform: none;
+					margin-block: var(--edge);
 				}
 				:where(.booking__routes[data-choose]) .booking__panel {
 					grid-column: 2;

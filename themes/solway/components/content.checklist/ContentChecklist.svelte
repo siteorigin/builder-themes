@@ -46,7 +46,7 @@
 		{/if}
 		<div class={['checklist__body', so_o?.body]}>
 			{#if shown.length}
-				<ul class={['checklist__list', so_o?.list]}>
+				<ul role="list" class={['checklist__list', so_o?.list]}>
 					{#each items as item (item.id)}
 						{#if shown.includes(item)}
 							<li class="checklist__item">
@@ -172,24 +172,38 @@
 
 	/* A square on the ruled sheet. The tick is a stroke, so it remains visible in print and forced colours. */
 	.checklist__box {
+		/* Let even a small mark keep a 44px hit area, in addition to its full-row label. */
+		--mark: calc(var(--checklist-box) * 1px);
+		border-radius: var(--so-radius-md);
+		--edge: calc(var(--mark) / 2 - 22px);
 		appearance: none;
 		flex: none;
 		display: grid;
 		place-items: center;
-		width: calc(var(--checklist-box) * 1px);
-		aspect-ratio: 1;
-		margin: max(0px, (1.55rem - var(--checklist-box) * 1px) / 2) 0 0;
+		width: 44px;
+		height: 44px;
+		margin-inline: var(--edge);
+		margin-block: max(var(--edge), 0.8rem - 22px) var(--edge);
+		border: 0;
 		padding: 0;
 		background: transparent;
 		color: inherit;
-		border: 2px solid currentColor;
-		border-radius: var(--so-radius-sm);
 		cursor: pointer;
+	}
+	.checklist__box::before {
+		content: '';
+		grid-area: 1 / 1;
+		box-sizing: border-box;
+		width: var(--mark);
+		aspect-ratio: 1;
+		border: 2px solid currentColor;
+		border-radius: min(var(--so-radius-sm), 0.375rem);
 	}
 	.checklist__box:where(:checked)::after {
 		content: '';
-		width: 28%;
-		height: 60%;
+		grid-area: 1 / 1;
+		width: calc(var(--mark) * 0.25);
+		height: calc(var(--mark) * 0.53);
 		/* The tick points the same way in either reading direction. */
 		direction: ltr;
 		border-inline-end: 0.18rem solid currentColor;
@@ -198,7 +212,7 @@
 	}
 	.checklist__box:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
-		outline-offset: 3px;
+		outline-offset: calc(var(--edge) + 3px);
 	}
 	.checklist__copy {
 		min-width: 0;

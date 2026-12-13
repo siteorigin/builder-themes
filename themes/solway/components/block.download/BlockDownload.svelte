@@ -37,7 +37,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['download__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if shown.length}
-		<ul class={['download__list', so_o?.list]}>
+		<ul role="list" class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				{#if shown.includes(item)}
 					<li class="download__item">
