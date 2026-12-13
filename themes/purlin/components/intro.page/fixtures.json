@@ -2166,5 +2166,709 @@
 				}
 			}
 		}
+	},
+	"unlinked-button": {
+		"props": {
+			"actionLabel": "Ask about the job",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"choices": [
+				{
+					"id": "empty",
+					"label": "",
+					"note": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "detail",
+					"label": "",
+					"note": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "help",
+					"label": "Help with a leak",
+					"note": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"everything-cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"choices": [
+				{
+					"id": "empty",
+					"label": "",
+					"note": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "painted"
+		}
+	},
+	"one-detail": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"choices": [
+				{
+					"id": "hours",
+					"label": "Weekdays",
+					"note": "7:30 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"one-sign": {
+		"props": {
+			"heading": "Regular cleaning",
+			"lead": "",
+			"choices": [
+				{
+					"id": "help",
+					"label": "Weekly visits",
+					"note": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:clearday-floor",
+				"alt": "An empty office with a freshly mopped floor"
+			}
+		},
+		"variants": {
+			"layout": "signs",
+			"tone": "muted"
+		}
+	},
+	"one-panel": {
+		"props": {
+			"heading": "Maintenance",
+			"lead": "",
+			"choices": [
+				{
+					"id": "help",
+					"label": "Electrical repairs",
+					"note": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels",
+			"tone": "inverse"
+		}
+	},
+	"long-address": {
+		"props": {
+			"eyebrow": "Harbour Plumbing",
+			"heading": "A visit to your home",
+			"lead": "Tell us what you need and when we can reach you.",
+			"actionLabel": "Arrange a visit for a bathroom or kitchen estimate",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visits"
+			},
+			"choices": [
+				{
+					"id": "hours",
+					"label": "Weekdays",
+					"note": "7:30 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "addr",
+					"link": {
+						"type": "email",
+						"target": "repairsandmaintenance@harbourplumbing.example"
+					},
+					"label": "repairsandmaintenance@harbourplumbing.example",
+					"note": "Use a short description of the problem"
+				}
+			],
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"layout": "board"
+		}
+	},
+	"choice-name-only": {
+		"props": {
+			"choices": [
+				{
+					"id": "help",
+					"label": "Help with a leak",
+					"note": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					}
+				},
+				{
+					"id": "hours",
+					"label": "Weekdays",
+					"note": "7:30 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "detail",
+					"label": "",
+					"note": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:harbour-van",
+				"alt": "The load space of a plumber’s van"
+			}
+		},
+		"variants": {
+			"layout": "van"
+		}
+	},
+	"six-long": {
+		"props": {
+			"heading": "Home plumbing",
+			"lead": "",
+			"choices": [
+				{
+					"id": "service-0",
+					"label": "Bathroom pipework and fittings",
+					"note": "Water and waste connections for a refit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "service-1",
+					"label": "Outdoor taps and drainage",
+					"note": "Taps and outdoor sinks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "service-2",
+					"label": "A new kitchen",
+					"note": "Supply and waste",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "service-3",
+					"label": "Pipework for a loft extension",
+					"note": "Hot and cold water",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "service-4",
+					"label": "Replacement pipework and drainage for older homes",
+					"note": "Copper or plastic, including the joints under the floor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "service-5",
+					"label": "ResidentialEmergencyPlumbingRepairs",
+					"note": "Leaking pipes and dripping taps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels"
+		}
+	},
+	"more-than-six": {
+		"props": {
+			"heading": "Repairs",
+			"choices": [
+				{
+					"id": "service-0",
+					"label": "Bathroom pipework and fittings",
+					"note": "Water and waste connections for a refit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "service-1",
+					"label": "Outdoor taps and drainage",
+					"note": "Taps and outdoor sinks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "service-2",
+					"label": "A new kitchen",
+					"note": "Supply and waste",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "service-3",
+					"label": "Pipework for a loft extension",
+					"note": "Hot and cold water",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "service-4",
+					"label": "Replacement pipework and drainage for older homes",
+					"note": "Copper or plastic, including the joints under the floor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "service-5",
+					"label": "ResidentialEmergencyPlumbingRepairs",
+					"note": "Leaking pipes and dripping taps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				},
+				{
+					"id": "help",
+					"label": "Help with a leak",
+					"note": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					}
+				},
+				{
+					"id": "hours",
+					"label": "Weekdays",
+					"note": "7:30 to 17:00",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:harbour-van",
+				"alt": "The load space of a plumber’s van"
+			}
+		},
+		"variants": {
+			"layout": "ground"
+		}
+	},
+	"signs-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أوقات العمل",
+			"lead": "اتصل بنا لحجز موعد لمعاينة المنزل.",
+			"eyebrow": "الميناء",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"choices": [
+				{
+					"id": "week",
+					"label": "أيام العمل",
+					"note": "٧:٣٠ – ١٧:٠٠",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "weekend",
+					"label": "نهاية الأسبوع",
+					"note": "مغلق",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:clearday-floor",
+				"alt": "An empty office with a freshly mopped floor"
+			}
+		},
+		"variants": {
+			"layout": "signs",
+			"tone": "inverse"
+		}
+	},
+	"ground-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أوقات العمل",
+			"lead": "اتصل بنا لحجز موعد لمعاينة المنزل.",
+			"eyebrow": "الميناء",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"choices": [
+				{
+					"id": "week",
+					"label": "أيام العمل",
+					"note": "٧:٣٠ – ١٧:٠٠",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "weekend",
+					"label": "نهاية الأسبوع",
+					"note": "مغلق",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:fieldline-ground",
+				"alt": "A garden cut down through the ground"
+			}
+		},
+		"variants": {
+			"layout": "ground",
+			"tone": "inverse"
+		}
+	},
+	"van-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أوقات العمل",
+			"lead": "اتصل بنا لحجز موعد لمعاينة المنزل.",
+			"eyebrow": "الميناء",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"choices": [
+				{
+					"id": "week",
+					"label": "أيام العمل",
+					"note": "٧:٣٠ – ١٧:٠٠",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "weekend",
+					"label": "نهاية الأسبوع",
+					"note": "مغلق",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:harbour-van",
+				"alt": "The load space of a plumber’s van"
+			}
+		},
+		"variants": {
+			"layout": "van",
+			"tone": "inverse"
+		}
+	},
+	"painted-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أوقات العمل",
+			"lead": "اتصل بنا لحجز موعد لمعاينة المنزل.",
+			"eyebrow": "الميناء",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"choices": [
+				{
+					"id": "week",
+					"label": "أيام العمل",
+					"note": "٧:٣٠ – ١٧:٠٠",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "weekend",
+					"label": "نهاية الأسبوع",
+					"note": "مغلق",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:westside-keys",
+				"alt": "A hand posting a key into a steel box"
+			}
+		},
+		"variants": {
+			"layout": "painted",
+			"tone": "inverse"
+		}
+	},
+	"panels-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أوقات العمل",
+			"lead": "اتصل بنا لحجز موعد لمعاينة المنزل.",
+			"eyebrow": "الميناء",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"choices": [
+				{
+					"id": "week",
+					"label": "أيام العمل",
+					"note": "٧:٣٠ – ١٧:٠٠",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "weekend",
+					"label": "نهاية الأسبوع",
+					"note": "مغلق",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels",
+			"tone": "brand"
+		}
+	},
+	"painted-default": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location and hours",
+			"lead": "When we are open, and where the keys go when we are not.",
+			"image": {
+				"assetId": "@media:westside-keys",
+				"alt": "A hand posting a key into a steel box"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Monday to Friday",
+					"note": "7:30 to 17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Saturday",
+					"note": "8:00 to 12:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Sunday",
+					"note": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Call the workshop",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "painted",
+			"tone": "default"
+		}
+	},
+	"painted-muted": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location and hours",
+			"lead": "When we are open, and where the keys go when we are not.",
+			"image": {
+				"assetId": "@media:westside-keys",
+				"alt": "A hand posting a key into a steel box"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Monday to Friday",
+					"note": "7:30 to 17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Saturday",
+					"note": "8:00 to 12:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Sunday",
+					"note": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Call the workshop",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "painted",
+			"tone": "muted"
+		}
+	},
+	"painted-inverse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Location and hours",
+			"lead": "When we are open, and where the keys go when we are not.",
+			"image": {
+				"assetId": "@media:westside-keys",
+				"alt": "A hand posting a key into a steel box"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Monday to Friday",
+					"note": "7:30 to 17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Saturday",
+					"note": "8:00 to 12:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Sunday",
+					"note": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Call the workshop",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "painted",
+			"tone": "inverse"
+		}
 	}
 }
