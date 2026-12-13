@@ -101,6 +101,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"shape": "square"
 		}
 	},
 	"one-item": {
@@ -123,6 +127,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "muted",
+			"shape": "wide"
 		}
 	},
 	"empty": {
@@ -183,6 +191,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"shape": "default"
 		}
 	},
 	"wide-linen": {
@@ -241,6 +253,237 @@
 		"variants": {
 			"tone": "muted",
 			"shape": "wide"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"shape": "square"
+		},
+		"props": {
+			"eyebrow": "في المكتب",
+			"heading": "كيف نبدأ؟",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "أول لقاء",
+					"title": "نتحدّث عن أهداف الأسرة",
+					"text": "نرحّب بكم يوم الثلاثاء من الساعة 14:00–16:30.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "مقعدان بجانب النافذة"
+					},
+					"side": "start",
+					"linkLabel": "حجز موعد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "بعد اللقاء",
+					"title": "نرسل إليكم الخطوات التالية",
+					"text": "نكتب لكم ملخّصاً لما اتّفقنا عليه."
+				}
+			]
+		}
+	},
+	"some-pictures": {
+		"variants": {
+			"tone": "default",
+			"shape": "square"
+		},
+		"props": {
+			"showNumbers": false,
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Retirement",
+					"title": "When you can stop, and what you can spend",
+					"text": "We work out the income you need, where it will come from and how long it lasts, then test the plan against a bad decade as well as a good one.",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Family",
+					"title": "Helping children and grandchildren, fairly",
+					"text": "Gifts, school fees and a first home, arranged so that what you give today does not leave you short tomorrow.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Legacy",
+					"title": "What you leave, and how it is passed on",
+					"text": "With your solicitor, we plan wills, trusts and gifts so more of what you built reaches the people you choose.",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"wide-with-portrait": {
+		"variants": {
+			"tone": "muted",
+			"shape": "wide"
+		},
+		"props": {
+			"heading": "Who you will meet",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Planning",
+					"title": "Your first conversation",
+					"text": "Tell us what brought you here and what you would like to know.",
+					"image": {
+						"assetId": "@media:principal-at-window",
+						"alt": "An adviser by the office window"
+					},
+					"side": "start",
+					"linkLabel": "Talk to us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"words-alone": {
+		"variants": {
+			"tone": "default",
+			"shape": "wide"
+		},
+		"props": {
+			"showNumbers": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "What happens at the first meeting?",
+					"text": "Bring your questions. There is no paperwork to prepare."
+				}
+			]
+		}
+	},
+	"full-with-pictures": {
+		"variants": {
+			"tone": "inverse",
+			"shape": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Retirement",
+					"title": "When you can stop, and what you can spend",
+					"text": "We work out the income you need, where it will come from and how long it lasts, then test the plan against a bad decade as well as a good one.",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Family",
+					"title": "Helping children and grandchildren, fairly",
+					"text": "Gifts, school fees and a first home, arranged so that what you give today does not leave you short tomorrow.",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Legacy",
+					"title": "What you leave, and how it is passed on",
+					"text": "With your solicitor, we plan wills, trusts and gifts so more of what you built reaches the people you choose.",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "A new home",
+					"title": "Before you move",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": "Children’s bicycles by the front door"
+					},
+					"side": "start"
+				},
+				{
+					"id": "item-5",
+					"eyebrow": "At work",
+					"title": "Leaving the business",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "Timber stacked beside a workbench"
+					},
+					"side": "end"
+				},
+				{
+					"id": "item-6",
+					"eyebrow": "The annual meeting",
+					"title": "What has changed since we last met?",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A notebook and two chairs at the table"
+					},
+					"side": "start"
+				}
+			]
 		}
 	}
 }
