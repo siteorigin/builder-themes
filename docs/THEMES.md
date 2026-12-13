@@ -210,8 +210,8 @@ Published, MIT-0. Brief: `themes/tenure/BRIEF.md`.
     each a way in.
   - Private office (Graphite): type alone, what one family has to keep track of, then "One office for all of it."
   - Insurance broker (Spruce): "When sick pay stops": pay as a line that drops, and a span of cover across the gap.
-  - Wills and estates practice (Oxford ink): "The violin goes to Ruth." over the violin, then two choices: planning
-    ahead, or after a death.
+  - Wills and estates practice (Oxford ink): "The violin goes to Ruth.", under a line saying what the practice does and
+    over the violin itself, then two choices: planning ahead, or after a death.
 - **Looks:** its own (oxblood); Claret (garnet on cream); Spruce (grey-green and sage); Graphite (dark, with brass);
   Oxford ink (lilac-grey and aubergine). The theme's own is no kit's.
 - **Its own components:** openings `hero.routes`, `hero.holdings`, `hero.year`, `hero.jobs`, `hero.lines` and
@@ -250,7 +250,7 @@ Published, MIT-0. Brief: `themes/bramwell/BRIEF.md`.
   - Consultant (the default; the theme's own look): staff queueing with papers at a door marked Owner, then the same
     door with one person at it.
   - Accountant (Ledger): a biscuit tin bursting with receipts, on yellow.
-  - Law firm (Paper): a pinned note, "Ring Helen about the lease", then the three solicitors by name.
+  - Law firm (Paper): a note on a fridge, "Ring Helen about the lease", then the three solicitors by name.
   - Recruitment (Signal): two doors that fill the opening, "I'm hiring" and "I'm looking".
   - Engineering (Charcoal): one part, half dimensioned drawing and half machined metal, on pale paper.
   - Financial adviser (Evergreen): a couple carrying a canoe above an example plan that steps down from 58 to 75.
@@ -321,7 +321,9 @@ Published, MIT-0. Brief: `themes/barrow/BRIEF.md`.
 - **Audience:** small shops with a connected Shopify store: clothing, homeware, skin care, coffee and packaged goods.
 - **Mood:** direct, confident and current: large photographs, and a flat, quiet interface around them.
 - **Signature:** the campaign and the shelf: one photograph joined to priced products in the first screen, showing what
-  the shelf sells. Each product page then opens on the one fact its trade sells by.
+  the shelf sells. Each product page then opens on the one fact its trade sells by. Until a store is connected the
+  campaign stands without its shelf, a category goes on to one thing worth knowing about what it sells, and a product
+  page keeps its picture, facts and answers.
 - **Fonts:** Manrope for everything, its weight set by the look. Warm goods is set in DM Sans and Cool goods in
   Archivo capitals. Prices are tabular.
 - **Colour:** a white shop floor, a campaign ground of its own and one deep action colour: mineral green in Neutral.
@@ -442,12 +444,14 @@ Published, MIT-0. Brief: `themes/solway/BRIEF.md`.
 - **Motion:** a short, brisk lift on entrance.
 - **Kits:**
   - Willow Counselling (therapist, the default; Sage Practice): "Say as much or as little as you like." between two
-    faces in profile (`hero.between`). About and Fees open on one of them (`hero.quiet`); About has `content.letter`.
+    faces in profile, over the counsellor's portrait and name (`hero.between`). About and Fees open on one of the faces
+    (`hero.quiet`); About has `content.letter`.
   - Move Well Practice (physiotherapist; Morning Light): "Show me how you get up." under three drawings of someone
     rising from a chair (`hero.movement`), then a spine to choose from (`features.places`). Inside: `hero.watching`,
     `hero.harder`, `pricing.walk` and `pricing.visits`.
-  - Parkside Dental (Clear Clinic): "Raise a hand, and we stop." around a raised hand (`hero.hand`). Inside:
-    `hero.hands`, `content.pause`, and `content.signal` on every treatment.
+  - Parkside Dental (Clear Clinic): "Raise a hand, and we stop." around a raised hand, with the address, the step-free
+    entrance and the length of a first visit under it (`hero.hand`). Inside: `hero.hands`, `content.pause`, and
+    `content.signal` on every treatment.
   - Open Form Studio (yoga and Pilates; First Light): "Resting counts as joining in." above and below someone lying
     flat, on dark plum (`hero.sentence`). Inside: `pricing.pass`, and `content.rest` on every class.
   - Steady Strength (personal trainer; Track Day): "Strong enough for the shopping." beside a kettlebell of groceries
@@ -580,10 +584,10 @@ Published, MIT-0. Brief: `themes/waypost/BRIEF.md`.
   log stacked like storeys, from the ground up.
 - **Moves by family:**
   - `shell`: a header in the look's own colour with one full-height action; a dark footer hung from one rule.
-  - `hero`, `intro`: ten arrangements of panorama, panel, facts and map; an inner title with its summary beside it, on
-    a key column or in a ruled line.
+  - `hero`, `intro`: ten arrangements of panorama, panel, facts and map; a town's homes priced where they stand, or in a
+    row under an ordinary photograph; an inner title with its summary beside it, on a key column or in a ruled line.
   - `listing`: rooms, tours and homes compared on up to four labelled facts, with status in words and a price with its
-    basis.
+    basis; homes for sale as low rows, three to a screen.
   - `trip`, `area`, `floorplan`: a tour's stops numbered on its own map; nearby places with their distances; plans at
     their natural ratio.
   - `media`: a large first picture over a ruled mosaic, or beside its heading on a panel of colour.
