@@ -25,6 +25,14 @@ export const BROADSHEET_MEDIA: PackMediaSource[] = [
   // The Crossings cover's bridge at five round spans over its own reflection, cut out of nothing, for the Review's Home to stand on the
   // cover's red.
   { ...picture('crossings-bridge', 'The Crossings bridge', 'A drawing of a stone bridge of five round arches, its reflection broken into stripes by the river'), src: fileURLToPath(new URL('./crossings-bridge.png', import.meta.url)) },
+  // The Review's essays, a plate each in the issue's one red on the page's own paper, counted from the text: nine bridges,
+  // four libraries at a quarter to ten, eleven nights of a month, the seven positions of an opening.
+  { ...picture('essay-river', 'The willow bank', 'A drawing of a riverbank woven in willow between stakes, the weave torn away toward one end by the flood'), src: fileURLToPath(new URL('./essay-river.png', import.meta.url)) },
+  { ...picture('essay-nine', 'Nine bridges', 'Drawings of nine different bridges, three by three, among them a rail truss, a stone bridge and a swing bridge standing open'), src: fileURLToPath(new URL('./essay-nine.png', import.meta.url)) },
+  { ...picture('essay-reading', 'Four reading rooms', 'A drawing of four library buildings side by side, readers in their lit windows and every clock at a quarter to ten'), src: fileURLToPath(new URL('./essay-reading.png', import.meta.url)) },
+  { ...picture('essay-eleven', 'Eleven nights', 'Eleven upright strips of night sky: across them the moon fills and empties while the gap in a bridge closes'), src: fileURLToPath(new URL('./essay-eleven.png', import.meta.url)) },
+  { ...picture('essay-swing', 'The swing bridge turning', 'A drawing from above of a swing bridge at seven positions of one opening, a boat waiting beside it'), src: fileURLToPath(new URL('./essay-swing.png', import.meta.url)) },
+  { ...picture('essay-walk', 'The walk', 'A street plan on which the blocks around one walk are solid and all the rest are outlines'), src: fileURLToPath(new URL('./essay-walk.png', import.meta.url)) },
   picture('year-in-print', 'A year in print', 'Four issues fanned out, the newest, Thresholds, on top'),
   picture('gift', 'A year as a gift', 'The Crossings issue with a gift card tucked against it'),
   picture('tote', 'The tote', 'A natural canvas tote printed with the words The Review'),

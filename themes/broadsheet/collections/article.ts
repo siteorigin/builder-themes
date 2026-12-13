@@ -112,17 +112,17 @@ export const ESSAY_LAYOUT = collectionLayout(
   {
     id: 'essay',
     name: 'Essay',
-    description: 'A title page: the headline, its writer in large italic and the standfirst on the page’s axis, then the text under a red first letter with the collection’s Pull quote in the margin on a wide screen. It ends as a printed piece does, with a mark, a note about the essay, the issue’s cover and the next piece.',
+    description: 'A title page: the headline, its writer in large italic and the standfirst on the page’s axis, then its picture across the page and the text under a red first letter with the collection’s Pull quote in the margin on a wide screen. It ends as a printed piece does, with a mark, a note about the essay, the issue’s cover and the next piece.',
     tags: ['essay', 'long read', 'feature', 'magazine', 'pull quote'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => {
-    const opening = b.el('opening', 'header', { name: 'Title page', styles: { base: { ...PAGE, paddingBlockStart: tok('space.section'), paddingBlockEnd: tok('space.2xl'), textAlign: 'center' } } }, [
-      b.el('opening-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, align: 'center', gap: tok('space.lg') } } }, [
+    const opening = b.el('opening', 'header', { name: 'Title page', styles: { base: { ...PAGE, paddingBlockStart: tok('space.section'), paddingBlockEnd: tok('space.2xl'), textAlign: 'center' }, phone: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl') } } }, [
+      b.el('opening-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, align: 'center', gap: tok('space.lg') }, phone: { gap: tok('space.md') } } }, [
         b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.display'), maxWidth: '62rem', customCss: 'text-wrap: balance' } } }),
         b.text('author', 'p', { $entry: 'author' }, { name: 'Writer', when: { $entry: 'author' }, styles: { base: { textStyle: tok('text.story'), customCss: 'font-style: italic; font-weight: 400' } } }),
-        b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Standfirst', when: { $entry: 'excerpt' }, styles: { base: { textStyle: tok('text.lead'), maxWidth: '36rem', paddingBlockStart: tok('space.lg'), customCss: 'text-wrap: pretty' } } })
+        b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Standfirst', when: { $entry: 'excerpt' }, styles: { base: { textStyle: tok('text.lead'), maxWidth: '36rem', paddingBlockStart: tok('space.lg'), customCss: 'text-wrap: pretty' }, phone: { paddingBlockStart: tok('space.xs') } } })
       ])
     ]);
     // The line lifted from the piece stands in the margin beside the text that says it. A narrower page has
@@ -147,10 +147,14 @@ export const ESSAY_LAYOUT = collectionLayout(
       b.place('content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { variant: { initial: 'large' }, overrides: { root: { base: { paddingBlock: '0', paddingInline: '0' } } } }),
       end
     ]);
+    // The essay's plate runs the width of the page between its title and its first line, whole: its edges are the paper's.
+    const drawn = b.el('plate', 'div', { name: 'Featured picture', when: { $entry: 'featuredImage' }, styles: { base: { paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockEnd: tok('space.xl') } } }, [
+      b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', styles: { width: 'fill', maxWidth: '120rem', height: 'auto', maxHeight: '85vh', objectFit: 'cover', marginInline: 'auto' } })
+    ]);
     const spread = b.el('spread', 'div', { name: 'Essay', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [
       b.el('spread-columns', 'div', { name: 'Columns', styles: { base: { layout: 'grid', customCss: 'grid-template-columns: minmax(13rem, 1fr) minmax(0, var(--so-container-reading)) minmax(0, 1fr)', columnGap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { layout: 'stack', gap: tok('space.2xl'), maxWidth: READING }, phone: { layout: 'stack', gap: tok('space.xl'), maxWidth: READING } } }, [quote, words])
     ]);
-    return [b.el('article', 'article', { name: 'Essay' }, [opening, plate(b), spread])];
+    return [b.el('article', 'article', { name: 'Essay' }, [opening, drawn, spread])];
   }
 );
 
@@ -227,18 +231,21 @@ export const REPORT_LAYOUT = collectionLayout(
         b.text(`${id}-label`, 'p', label, { name: 'Label', styles: SMALL }),
         b.text(`${id}-value`, 'p', { $entry: field }, { name: label, styles: { textStyle: tok('text.small'), customCss: 'text-wrap: pretty' } })
       ]);
-    const margin = b.el('margin', 'aside', { name: 'How to check it', styles: { base: { layout: 'stack', gap: tok('space.lg'), paddingBlockStart: tok('space.xs') }, tablet: { layout: 'grid', columns: 2 }, phone: { layout: 'grid', columns: 2, gap: tok('space.md') } } }, [
+    const margin = b.el('margin', 'aside', { name: 'How to check it', styles: { base: { layout: 'stack', gap: tok('space.lg'), paddingBlockStart: tok('space.xs'), customCss: 'grid-column: 1; grid-row: 1' }, tablet: { layout: 'grid', columns: 2, paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default'), customCss: 'grid-column: auto; grid-row: auto' }, phone: { layout: 'grid', columns: 2, gap: tok('space.md'), paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default'), customCss: 'grid-column: auto; grid-row: auto' } } }, [
       fact('written', 'Written by', 'author'),
       fact('checked', 'Checked by', 'field.checkedBy'),
       fact('published', 'Published', 'publishedAt'),
       fact('source', 'Source', 'field.source', { phone: { customCss: 'grid-column: 1 / -1' } }),
       b.link('tables', { $entry: 'field.tables' }, 'See the tables', 'link', { name: 'Tables', when: { $entry: 'field.tables' }, styles: { customCss: TAP_TARGET } })
     ]);
-    const main = b.el('main', 'div', { name: 'Report', styles: { base: { layout: 'stack', gap: tok('space.xl'), minWidth: '0', maxWidth: '48rem' } } }, [
+    const main = b.el('main', 'div', { name: 'Report', styles: { base: { layout: 'stack', gap: tok('space.xl'), minWidth: '0', maxWidth: '48rem', customCss: 'grid-column: 2; grid-row: 1' }, tablet: { customCss: 'grid-column: auto; grid-row: auto' }, phone: { customCss: 'grid-column: auto; grid-row: auto' } } }, [
       b.text('summary', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { base: { textStyle: tok('text.h3'), customCss: 'font-weight: 400; text-wrap: pretty' } } }),
       b.place('content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { variant: { initial: 'plain' }, overrides: { root: { base: { paddingBlock: '0', paddingInline: '0' } }, body: { base: { maxWidth: 'none', marginInline: '0' } } } }),
-      b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small') } }),
-      b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true }, [neighbours(b)])
+      b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small') } })
+    ]);
+    // The next report is the page's last word, after who to ask about this one.
+    const next = b.el('onward', 'div', { name: 'Next report', styles: { base: { customCss: 'grid-column: 2; grid-row: 2' }, tablet: { customCss: 'grid-column: auto; grid-row: auto' }, phone: { customCss: 'grid-column: auto; grid-row: auto' } } }, [
+      onward(b, { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, { paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') })
     ]);
     // A picture is the finding drawn, so it leads: the width of the page and whole, because what it shows is measured
     // across it. The figure comes straight after.
@@ -249,7 +256,7 @@ export const REPORT_LAYOUT = collectionLayout(
       drawn,
       opening,
       b.el('findings', 'div', { name: 'Findings', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [
-        b.el('findings-columns', 'div', { name: 'Columns', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 3fr) minmax(0, 9fr)', columnGap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { layout: 'stack', gap: tok('space.2xl') }, phone: { layout: 'stack', gap: tok('space.xl') } } }, [margin, main])
+        b.el('findings-columns', 'div', { name: 'Columns', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 3fr) minmax(0, 9fr)', columnGap: tok('space.2xl'), rowGap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { layout: 'stack', gap: tok('space.2xl') }, phone: { layout: 'stack', gap: tok('space.xl') } } }, [main, margin, next])
       ])
     ])];
   }

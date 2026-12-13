@@ -13,7 +13,7 @@ import type { GraphNode, LinkValue } from '@shared/types';
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
 import { signupSection } from '../layouts';
 
@@ -117,6 +117,9 @@ function proofSection(b: ContentBuilder): string {
   ]);
 }
 
+/** The essays' plates are twice as wide as they are tall, and are drawn to be seen whole. */
+const PLATES: NonNullable<Parameters<ContentBuilder['place']>[2]>['overrides'] = { cardImage: { base: { aspectRatio: '2/1' } } };
+
 /** Under the postcard, what a letter adds after its signature: the three other desks, in one sentence. */
 function postscript(b: ContentBuilder): string {
   const size = (css: string) => ({ base: { textStyle: tok('text.h2'), customCss: css }, phone: { textStyle: tok('text.h3'), customCss: css } });
@@ -164,7 +167,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'cover' } }),
         // The issue's contents by department, newest first, on the same ground. Each section opens with one line, the
         // department's name, so its entries do not repeat it.
-        b.place('blog.posts', { collection: ESSAYS, category: 'essays', tag: CURRENT_ISSUE, showCategories: false, heading: 'Essays', lead: '', count: 2, columns: '2' }, { variant: { layout: 'grid' } }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'essays', tag: CURRENT_ISSUE, showCategories: false, heading: 'Essays', lead: '', count: 2, columns: '2' }, { variant: { layout: 'grid' }, overrides: PLATES }),
         // The issue as a reader holds it, as a magazine's front page shows the current number: its cover, with its number,
         // season, title and the pieces inside beside it, the title leading to the issue's pieces (REVIEW.md D60).
         b.place('blog.issues', {
@@ -197,8 +200,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
           alternativeLink: { type: 'email', target: 'letters@example.com' },
           align: 'center'
         }, { tone: 'muted' }),
-        b.place('blog.posts', { collection: ESSAYS, category: 'dispatches', tag: CURRENT_ISSUE, showCategories: false, heading: 'Dispatches', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
-        b.place('blog.posts', { collection: ESSAYS, category: 'reviews', tag: CURRENT_ISSUE, showCategories: false, heading: 'Reviews', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'dispatches', tag: CURRENT_ISSUE, showCategories: false, heading: 'Dispatches', lead: '', count: 2 }, { variant: { layout: 'standard' }, overrides: PLATES }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'reviews', tag: CURRENT_ISSUE, showCategories: false, heading: 'Reviews', lead: '', count: 2 }, { variant: { layout: 'standard' }, overrides: PLATES }),
         b.place('cta.banner', {
           heading: 'Every essay online, and the paperbacks if you want them',
           lead: 'Online from $6 a month, with every essay the day it is published. In print for $80 a year: four sewn paperbacks, posted in the first week of each season. Cancel any time.',
@@ -362,6 +365,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         entries: [
           {
             title: 'What the river keeps, and the people who take it back by hand',
+            featuredImage: sampleRef('essay-river'),
             terms: { categories: ['lead'], tags: ['issue-14', 'rivers'] },
             publishedAt: '2026-12-06',
             draft: false,
@@ -382,6 +386,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           },
           {
             title: 'Nine Bridges',
+            featuredImage: sampleRef('essay-nine'),
             terms: { categories: ['essays'], tags: ['issue-14', 'bridges', 'night-work'] },
             publishedAt: '2026-12-05',
             draft: false,
@@ -398,6 +403,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           },
           {
             title: 'Reading Rooms',
+            featuredImage: sampleRef('essay-reading'),
             terms: { categories: ['essays'], tags: ['issue-14', 'libraries', 'night-work'] },
             publishedAt: '2026-12-04',
             draft: false,
@@ -414,6 +420,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           },
           {
             title: 'Eleven nights on the Orchard Street bridge',
+            featuredImage: sampleRef('essay-eleven'),
             terms: { categories: ['dispatches'], tags: ['issue-14', 'bridges', 'night-work'] },
             publishedAt: '2026-12-03',
             draft: false,
@@ -427,6 +434,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           },
           {
             title: 'At the swing bridge, waiting for the tide',
+            featuredImage: sampleRef('essay-swing'),
             terms: { categories: ['dispatches'], tags: ['issue-14', 'bridges', 'rivers'] },
             publishedAt: '2026-12-02',
             draft: false,
@@ -440,6 +448,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           },
           {
             title: 'A city you can walk across',
+            featuredImage: sampleRef('essay-walk'),
             terms: { categories: ['reviews'], tags: ['issue-14', 'books'] },
             publishedAt: '2026-12-01',
             draft: false,

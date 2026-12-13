@@ -297,6 +297,9 @@ describe("Broadsheet's content", () => {
     const covers = (key: string) => JSON.stringify(review.pages.find((p) => p.key === key)).match(/@media:[\w-]+/g) ?? [];
     expect(covers('letters')).toEqual(['@media:issue-14-cover']);
     expect(covers('subscribe')).toEqual(['@media:issue-12-cover', '@media:issue-13-cover', '@media:issue-14-cover']);
+    // Each of its essays opens on a plate of its own.
+    const plates = (review.collections ?? []).flatMap((c) => c.entries ?? []).map((e) => e.featuredImage);
+    expect(plates).toEqual(['@media:essay-river', '@media:essay-nine', '@media:essay-reading', '@media:essay-eleven', '@media:essay-swing', '@media:essay-walk']);
     // The Newsletter's five sun prints: the letterhead on its Home, the sea holly on About, and the letters the others were made for.
     const newsletter = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'newsletter')!;
     const prints = (value: unknown) => JSON.stringify(value).match(/@media:[\w-]+/g) ?? [];
@@ -309,10 +312,10 @@ describe("Broadsheet's content", () => {
     const { pages: _pages, collections: _collections, ...newsletterRest } = newsletter;
     // and the review cases that show a picture component filled in (the gallery's covers, REVIEW.md D62).
     const fixtures = readdirSync('themes/broadsheet/components').flatMap((id) => (existsSync(`themes/broadsheet/components/${id}/fixtures.json`) ? readFileSync(`themes/broadsheet/components/${id}/fixtures.json`, 'utf8').match(/@media:[\w-]+/g) ?? [] : []));
-    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...prints(newsletter), ...prints(institute), ...fixtures])].sort());
-    // Every essay ends on the cover of the issue it ran in.
+    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...plates, ...prints(newsletter), ...prints(institute), ...fixtures])].sort());
+    // Every essay opens on its own plate and ends on the cover of the issue it ran in.
     const { shopSamples: _shop, pages, collections: essays, ...rest } = review;
-    expect(essays!.flatMap((c) => c.entries ?? []).map((e) => prints(e))).toEqual(Array(6).fill(['@media:issue-14-cover']));
+    expect(essays!.flatMap((c) => c.entries ?? []).map((e) => [...prints(e)].sort())).toEqual(plates.map((plate) => [plate, '@media:issue-14-cover'].sort()));
     const elsewhere = JSON.stringify([rest, pages.filter((p) => !['home', 'letters', 'subscribe'].includes(p.key)), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => !['review', 'newsletter', 'institute'].includes(k.id)), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
