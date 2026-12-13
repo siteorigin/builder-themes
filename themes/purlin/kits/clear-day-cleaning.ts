@@ -158,36 +158,27 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'commercial-cleaning', title: 'Commercial cleaning', route: '/commercial-cleaning/', description: 'Office, shop and studio cleaning in Brightwater and nearby, on a schedule that suits the workplace.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Commercial cleaning', heading: 'Cleaning for small workplaces', image: sampleImage('clearday-office'), lead: 'Offices, shops and studios, cleaned on a schedule that fits how you work.', choices: [
+        // The floor is still wet: a folding sign for each kind of workplace.
+        b.place('intro.page', { eyebrow: '', heading: 'Cleaning for small workplaces', image: sampleImage('clearday-floor'), lead: 'Offices, shops and studios, cleaned on a schedule that fits how you work.', choices: [
             { label: 'Offices', note: 'Desks, floors and kitchens', link: { type: 'none', target: '' } },
             { label: 'Shops and studios', note: 'Before or after you open', link: { type: 'none', target: '' } },
             { label: 'Shared areas', note: 'Stairs, halls and entrances', link: { type: 'none', target: '' } }
-          ] }, { variant: { layout: 'photo-first' } }),
+          ] }, { variant: { layout: 'signs' } }),
         b.place('content.media', {
-          eyebrow: 'Checklist',
+          eyebrow: '',
           heading: 'What a workplace clean covers',
           body: ['We agree the list with you for each workplace. This is where most start.'],
           points: points('Floors vacuumed and mopped', 'Desks and shared surfaces wiped', 'Kitchen or kitchenette cleaned', 'Toilets cleaned and restocked with your supplies', 'Bins emptied'),
-          image: sampleImage('clearday-team'),
+          image: sampleImage('clearday-office'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: '',
           link: NO_LINK
         }, { variant: { tone: 'muted', layout: 'media-end' } }),
-        b.place('content.steps', {
-          eyebrow: 'Quotes',
-          heading: 'How a workplace quote works',
-          lead: 'Three steps, and you know where things stand at each one.',
-          steps: [
-            { icon: 'clipboard-list', title: 'You send the details', description: 'The type of workplace, its rough size and how often you need cleaning.' },
-            { icon: 'map-pin', title: 'We may visit', description: 'For bigger workplaces we look round before we quote.' },
-            { icon: 'mail', title: 'You get a quote', description: 'With the list of what we clean and when.' }
-          ]
-        }),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Need your workplace cleaned?',
-          lead: 'Send the details and we will quote for it.',
+          lead: 'Tell us the type of workplace, its rough size and how often. For bigger ones we look round first. The quote lists what we clean and when.',
           primaryLabel: 'Get a cleaning quote',
           primaryLink: pageLink('contact')
         })

@@ -65,6 +65,7 @@ export const PURLIN_MEDIA: PackMediaSource[] = [
   cutout('clearday-wipe', 'One clean sweep', 'A blue-gloved hand drawing a steel squeegee through the suds on a window'),
   photo('clearday-hero', 'Clear Day hero', 'A cleaner in yellow gloves drawing a squeegee across a soapy shop window'),
   photo('clearday-kitchen', 'Clean kitchen', 'A spotless kitchen worktop with a folded cloth and a spray bottle with a plain unlabelled white label, morning light'),
+  photo('clearday-floor', 'Mopped office floor', 'An empty office at dusk with the chairs up on the desks and a freshly mopped floor shining'),
   photo('clearday-office', 'Clean office', 'A tidy empty open office with clear desks, a vacuum cleaner parked by a window, daylight'),
   photo('clearday-bathroom', 'Clean bathroom', 'A shining white bathroom with folded towels and a clear glass screen, soft daylight'),
   photo('clearday-team', 'Cleaning kit', 'A caddy of cleaning cloths and brushes in a neat row on a worktop, plain unlabelled bottles,'),

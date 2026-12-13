@@ -940,5 +940,483 @@
 				}
 			}
 		}
+	},
+	"signs": {
+		"props": {
+			"heading": "Cleaning for small workplaces",
+			"lead": "Cleaned while you are out.",
+			"image": {
+				"assetId": "@media:clearday-floor",
+				"alt": "An empty office with a freshly mopped floor"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Offices",
+					"note": "Desks, floors and kitchens",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Shops and studios",
+					"note": "Before or after you open",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Shared areas",
+					"note": "Stairs, halls and entrances",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "signs"
+		}
+	},
+	"signs-long": {
+		"props": {
+			"heading": "Evening and early morning cleaning for small workplaces around Brightwater",
+			"lead": "Cleaned while you are out.",
+			"image": {
+				"assetId": "@media:clearday-floor",
+				"alt": "An empty office with a freshly mopped floor"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Open-plan offices and meeting rooms",
+					"note": "Desks, floors, shared kitchens, glass partitions and every bin",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Shops and studios",
+					"note": "Before or after you open",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Shared areas",
+					"note": "Stairs, halls and entrances",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"label": "Workshops",
+					"note": "Swept",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "signs"
+		}
+	},
+	"signs-five-plain": {
+		"props": {
+			"heading": "Cleaning for small workplaces",
+			"lead": "Cleaned while you are out.",
+			"choices": [
+				{
+					"id": "a",
+					"label": "Offices",
+					"note": "Desks, floors and kitchens",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Shops and studios",
+					"note": "Before or after you open",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Shared areas",
+					"note": "Stairs, halls and entrances",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"label": "Workshops",
+					"note": "Swept",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "e",
+					"label": "Halls",
+					"note": "After events",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "signs"
+		}
+	},
+	"signs-low": {
+		"props": {
+			"heading": "Cleaning for small workplaces",
+			"lead": "Cleaned while you are out.",
+			"image": {
+				"assetId": "@media:clearday-floor",
+				"alt": "An empty office with a freshly mopped floor"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Offices",
+					"note": "Desks, floors and kitchens",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Shops and studios",
+					"note": "Before or after you open",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Shared areas",
+					"note": "Stairs, halls and entrances",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "signs"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:signScale": 80
+				}
+			}
+		}
+	},
+	"signs-tall": {
+		"props": {
+			"heading": "Cleaning for small workplaces",
+			"lead": "Cleaned while you are out.",
+			"image": {
+				"assetId": "@media:clearday-floor",
+				"alt": "An empty office with a freshly mopped floor"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Offices",
+					"note": "Desks, floors and kitchens",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Shops and studios",
+					"note": "Before or after you open",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Shared areas",
+					"note": "Stairs, halls and entrances",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "signs"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:signScale": 140
+				}
+			}
+		}
+	},
+	"panels": {
+		"props": {
+			"heading": "Commercial electrical services",
+			"lead": "Work for shops and offices.",
+			"choices": [
+				{
+					"id": "a",
+					"label": "Office and shop wiring",
+					"note": "Sockets, data points and cable tray",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Lighting upgrades",
+					"note": "LED panels and downlights",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "c",
+					"label": "Distribution boards",
+					"note": "Replaced, added to and labelled",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels"
+		}
+	},
+	"panels-long": {
+		"props": {
+			"heading": "Commercial electrical services",
+			"lead": "Work for shops and offices.",
+			"choices": [
+				{
+					"id": "a",
+					"label": "Wiring for offices, shops and other small premises",
+					"note": "Sockets, data points, cable tray and everything behind the ceiling",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Lighting upgrades",
+					"note": "LED panels and downlights",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "c",
+					"label": "Distribution boards",
+					"note": "Replaced, added to and labelled",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"label": "Testing",
+					"note": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels"
+		}
+	},
+	"panels-five": {
+		"props": {
+			"heading": "Commercial electrical services",
+			"lead": "Work for shops and offices.",
+			"choices": [
+				{
+					"id": "a",
+					"label": "Office and shop wiring",
+					"note": "Sockets, data points and cable tray",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Lighting upgrades",
+					"note": "LED panels and downlights",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "c",
+					"label": "Distribution boards",
+					"note": "Replaced, added to and labelled",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"label": "Testing",
+					"note": "Reports",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "e",
+					"label": "Outside lights",
+					"note": "Signs and car parks",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels"
+		}
+	},
+	"panels-flat": {
+		"props": {
+			"heading": "Commercial electrical services",
+			"lead": "Work for shops and offices.",
+			"choices": [
+				{
+					"id": "a",
+					"label": "Office and shop wiring",
+					"note": "Sockets, data points and cable tray",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Lighting upgrades",
+					"note": "LED panels and downlights",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "c",
+					"label": "Distribution boards",
+					"note": "Replaced, added to and labelled",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:ceilingTilt": 0
+				}
+			}
+		}
+	},
+	"panels-steep": {
+		"props": {
+			"heading": "Commercial electrical services",
+			"lead": "Work for shops and offices.",
+			"choices": [
+				{
+					"id": "a",
+					"label": "Office and shop wiring",
+					"note": "Sockets, data points and cable tray",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Lighting upgrades",
+					"note": "LED panels and downlights",
+					"link": {
+						"type": "url",
+						"target": "/contact/"
+					}
+				},
+				{
+					"id": "c",
+					"label": "Distribution boards",
+					"note": "Replaced, added to and labelled",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:ceilingTilt": 36
+				}
+			}
+		}
 	}
 }

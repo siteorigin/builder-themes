@@ -366,6 +366,26 @@
 							"label": "High"
 						}
 					]
+				},
+				"signScale": {
+					"css": "--intro-sign",
+					"kind": "number",
+					"label": "Sign height",
+					"description": "How tall the folding signs stand on the floor, in percent. Only the layout with signs has it.",
+					"min": 80,
+					"max": 140,
+					"step": 5,
+					"default": 100
+				},
+				"ceilingTilt": {
+					"css": "--intro-tilt",
+					"kind": "number",
+					"label": "Ceiling tilt",
+					"description": "How steeply the ceiling of lit panels runs away overhead, in degrees, from the width of a laptop. At 0 it is flat. Only the layout with lit panels has it.",
+					"min": 0,
+					"max": 36,
+					"step": 2,
+					"default": 14
 				}
 			}
 		},
@@ -622,6 +642,12 @@
 				},
 				"across": {
 					"label": "Whole picture across, under"
+				},
+				"signs": {
+					"label": "Signs on a wet floor"
+				},
+				"panels": {
+					"label": "Lit ceiling panels"
 				}
 			}
 		},

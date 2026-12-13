@@ -39,7 +39,7 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	// These layouts run the photograph across the page; the others stand it beside the title from desktop up.
-	const sizes = $derived(['stacked', 'across', 'photo-first', 'plate', 'centered'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
+	const sizes = $derived(['stacked', 'across', 'photo-first', 'plate', 'centered', 'signs'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	// The layouts that stand the words beside a picture, or beside the choices, share the width between two sides.
 	const split = $derived(
@@ -48,7 +48,7 @@
 			: has(image) && { default: 'end', framed: 'end', 'media-start': 'start', whole: 'whole' }[variant_layout]
 	);
 	// These two show the picture at its own shape.
-	const sizable = $derived(!['whole', 'across'].includes(variant_layout));
+	const sizable = $derived(!['whole', 'across', 'signs', 'panels'].includes(variant_layout));
 	// The canvas also supplies a class for picking an unstyled part.
 	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 	// The breadcrumb's name and Home's, in the language of the page.
@@ -163,6 +163,8 @@
 		--intro-whole-split: 4;
 		--intro-board-split: 6;
 		--intro-plate-lift: 0;
+		--intro-sign: 100;
+		--intro-tilt: 14;
 		/* From the content's edge to the screen's: the page gutter, and whatever is left over on a wide screen. */
 		--intro-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
 		display: grid;
@@ -403,5 +405,82 @@
 	@media (max-width: 1023.98px) {
 		:where(.intro--layout-centered) .intro__content { justify-items: center; text-align: center; justify-self: center; }
 	}
+	/*
+	 * Signs on the floor: the photograph is a floor just mopped, and each choice is a folding sign standing on it. On a
+	 * phone they stand one behind another, the nearest the widest.
+	 */
+	.intro__figure:where(.intro--layout-signs *) { grid-area: 2 / 1 / auto / -1; margin-inline: calc(-1 * var(--intro-edge)); aspect-ratio: auto; }
+	.intro__content:where(.intro--layout-signs *) { padding-block: var(--so-space-lg); }
+	.intro__choices:where(.intro--layout-signs *, .intro--layout-signs :has(> :nth-child(n))) { z-index: 1; grid-area: 2 / 1 / auto / -1; grid-template-columns: minmax(0, 1fr); align-content: end; justify-items: center; row-gap: var(--so-space-md); padding-block: clamp(7rem, 40cqi, 14rem) var(--so-space-lg); background: none; color: var(--so-color-on-accent, var(--so-color-text)); }
+	.intro__choices:where(.intro--layout-signs .intro__inner:not(.intro__inner--pictured) *) { padding-block-start: var(--so-space-md); }
+	.intro__choice:where(.intro--layout-signs *, .intro--layout-signs :nth-child(n)) { isolation: isolate; align-self: end; align-content: center; width: calc(100% - 9% * (var(--intro-count) - var(--intro-nth, 1))); min-width: 70%; min-height: calc(7.5rem * var(--intro-sign) / 100); margin: 0; padding-block: 2.5rem var(--so-space-md); padding-inline: 13%; border: 0; }
+	.intro__choice:where(.intro--layout-signs :nth-child(2)) { --intro-nth: 2; }
+	.intro__choice:where(.intro--layout-signs :nth-child(3)) { --intro-nth: 3; }
+	.intro__choice:where(.intro--layout-signs :nth-child(4)) { --intro-nth: 4; }
+	.intro__choice:where(.intro--layout-signs :nth-child(n + 5)) { --intro-nth: var(--intro-count); }
+	/* The sheet in front, with its two feet, and the one it leans on behind it. */
+	:where(.intro--layout-signs) .intro__choice::before, :where(.intro--layout-signs) .intro__choice::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+	:where(.intro--layout-signs) .intro__choice::before { background: var(--so-color-accent); clip-path: polygon(8% 0, 92% 0, 93% 0.3rem, 100% 100%, 90% 100%, 89.4% calc(100% - 0.6rem), 10.6% calc(100% - 0.6rem), 10% 100%, 0 100%, 7% 0.3rem); }
+	:where(.intro--layout-signs) .intro__choice::after { z-index: -2; inset-inline: 3% -3%; inset-block: 0.2rem 0.6rem; background: color-mix(in srgb, var(--so-color-accent) 58%, var(--so-color-inverse)); clip-path: polygon(8% 0, 90% 0, 100% 100%, 90% 100%, 89.4% calc(100% - 0.6rem), 0 calc(100% - 0.6rem)); }
+	.intro__choices:where(.intro--layout-signs *) { filter: drop-shadow(0 0.5rem 0.4rem color-mix(in srgb, var(--so-color-inverse) 45%, transparent)); }
+	.intro__choice-copy:where(.intro--layout-signs *, .intro--layout-signs :has(> :nth-child(3):last-child) *) { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+	/* The hole it is carried by. */
+	.intro__choice-copy:where(.intro--layout-signs *, .intro--layout-signs .intro__choice:not(:has(a)) *)::before { position: absolute; inset-block-start: 0.8rem; inset-inline: calc(50% - 1.75rem) auto; width: 3.5rem; height: 0.9rem; margin: 0; border-radius: 0.45rem; opacity: 1; background: color-mix(in srgb, var(--so-color-accent) 40%, var(--so-color-inverse)); }
+	.intro__choice-note:where(.intro--layout-signs *) { grid-column: 1; color: inherit; }
+	:where(.intro--layout-signs .intro__choice) :global(.intro__choice-name) { font-size: calc(1.1 * var(--so-text-h3-size)); }
+	@media (min-width: 768px) {
+		.intro__choices:where(.intro--layout-signs *, .intro--layout-signs :has(> :nth-child(n))) { grid-template-columns: repeat(min(var(--intro-count), 4), minmax(0, 1fr)); column-gap: clamp(1rem, 4cqi, 4rem); padding-block: clamp(9rem, 17cqi, 18rem) var(--so-space-xl); }
+		.intro__choices:where(.intro--layout-signs :has(> :nth-child(5))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		:where(.intro--layout-signs .intro__choice) :global(.intro__choice-name) { font-size: clamp(1.1 * var(--so-text-h3-size), 2.5cqi, 1.6 * var(--so-text-h3-size)); }
+		.intro__choice-note:where(.intro--layout-signs *) { font-size: var(--so-text-body-size); line-height: 1.35; }
+		.intro__choice:where(.intro--layout-signs *, .intro--layout-signs :nth-child(n)) { width: 100%; min-height: calc(15cqi * var(--intro-sign) / 100); padding-block: 3rem var(--so-space-lg); }
+	}
+	@media (min-width: 1024px) {
+		.intro__inner:where(.intro--layout-signs *, .intro--layout-signs .intro__inner--pictured) { grid-template-rows: auto auto; }
+		.intro__content:where(.intro--layout-signs *, .intro--layout-signs .intro__inner--pictured *) { grid-column: 1 / -1; max-width: none; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--so-space-xl); align-items: end; padding-block: var(--so-space-xl) var(--so-space-lg); padding-inline-end: 0; }
+		:where(.intro--layout-signs .intro__content) > * { grid-column: 1 / -1; }
+		:where(.intro--layout-signs .intro__content) > .intro__heading { grid-column: 1; font-size: calc(1.2 * var(--so-text-h1-size)); }
+		:where(.intro--layout-signs .intro__content) > .intro__lead { grid-column: 2; }
+		.intro__choices:where(.intro--layout-signs *) { grid-area: 2 / 1 / auto / -1; }
+	}
+
+	/*
+	 * Lit panels: an office ceiling seen from below, a grid of dark tiles with a panel alight for each choice, its name
+	 * printed on the light. From a laptop up it runs away overhead and the title stands in the room under it.
+	 */
+	.intro:where(.intro--layout-panels) { overflow: clip; }
+	.intro__figure:where(.intro--layout-panels *) { display: none; }
+	.intro__choices:where(.intro--layout-panels *, .intro--layout-panels :has(> :nth-child(n))) { --intro-tile: calc((100cqi - 2 * var(--so-container-gutter)) / 4); position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); gap: calc(var(--intro-tile) / 3); margin-inline: 0; padding: calc(var(--intro-tile) / 3) 0 calc(var(--intro-tile) / 2); background: none; color: inherit; }
+	:where(.intro--layout-panels) .intro__choices::before { content: ''; position: absolute; z-index: -1; inset-block: 0; inset-inline: calc(-12 * var(--intro-tile)); background: linear-gradient(to right, color-mix(in srgb, currentColor 20%, transparent) 2px, transparent 0) 0 0 / var(--intro-tile) 100%, linear-gradient(color-mix(in srgb, currentColor 20%, transparent) 2px, transparent 0) 0 0 / 100% var(--intro-tile), color-mix(in srgb, currentColor 5%, transparent); mask-image: linear-gradient(currentColor 60%, transparent); }
+	.intro__choice:where(.intro--layout-panels *, .intro--layout-panels :nth-child(n)) { --intro-light: color-mix(in srgb, var(--so-color-accent) 9%, white); align-content: center; min-height: var(--intro-tile); margin: 0; padding: var(--so-space-sm) var(--so-space-md); border: 0; background: radial-gradient(closest-side, white 40%, var(--intro-light)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--so-color-inverse) 60%, white), 0 0 3.5rem color-mix(in srgb, var(--so-color-accent) 45%, transparent); color: var(--so-color-inverse); }
+	.intro__choice-copy:where(.intro--layout-panels *, .intro--layout-panels :has(> :nth-child(3):last-child) *) { grid-template-columns: minmax(0, 1fr); }
+	.intro__choice-copy:where(.intro--layout-panels *, .intro--layout-panels .intro__choice:not(:has(a)) *)::before { display: none; }
+	.intro__choice-note:where(.intro--layout-panels *) { grid-column: 1; }
+	:where(.intro--layout-panels .intro__choice) :global(.intro__choice-name) { font-size: calc(1.1 * var(--so-text-h3-size)); }
+	@media (min-width: 768px) {
+		.intro__choices:where(.intro--layout-panels *, .intro--layout-panels :has(> :nth-child(n))) { --intro-per: min(var(--intro-count), 4); --intro-tile: calc((min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter)) / (4 * var(--intro-per) - 1)); grid-template-columns: repeat(var(--intro-per), minmax(0, 1fr)); gap: var(--intro-tile); padding: var(--intro-tile) 0; }
+		.intro__choices:where(.intro--layout-panels :has(> :nth-child(5))) { --intro-per: 3; }
+		.intro__choices:where(.intro--layout-signs .intro__inner:not(.intro__inner--pictured) *) { padding-block-start: var(--so-space-md); }
+	}
+	/* Four across a tablet would be too narrow for their names. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.intro__choices:where(.intro--layout-panels :has(> :nth-child(4):last-child)) { --intro-per: 2; }
+		.intro__choices:where(.intro--layout-signs :has(> :nth-child(4):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (min-width: 768px) {
+		.intro__choice:where(.intro--layout-panels *, .intro--layout-panels :nth-child(n)) { align-items: center; min-height: calc(2 * var(--intro-tile)); padding: var(--so-space-sm) var(--so-space-lg); }
+		.intro__choice-copy:where(.intro--layout-panels *) { row-gap: var(--so-space-xs); }
+		:where(.intro--layout-panels .intro__choice) :global(.intro__choice-name) { font-size: clamp(var(--so-text-h3-size), 2.6cqi, 1.6 * var(--so-text-h3-size)); }
+		.intro__choice-note:where(.intro--layout-panels *) { font-size: var(--so-text-body-size); }
+	}
+	@media (min-width: 1024px) {
+		.intro__inner:where(.intro--layout-panels *) { grid-template-rows: auto auto; }
+		.intro__choices:where(.intro--layout-panels *) { grid-row: 1; transform: perspective(70rem) rotateX(calc(-1deg * var(--intro-tilt))); transform-origin: 50% 0; padding-block-start: calc(var(--intro-tile) / 2); }
+		.intro__content:where(.intro--layout-panels *, .intro--layout-panels .intro__inner--pictured *) { grid-row: 2; grid-column: 1 / -1; max-width: none; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--so-space-xl); align-items: end; padding-block: var(--so-space-sm) var(--so-space-xl); }
+		:where(.intro--layout-panels .intro__content) > * { grid-column: 1 / -1; }
+		:where(.intro--layout-panels .intro__content) > .intro__heading { grid-column: 1; font-size: calc(1.3 * var(--so-text-h1-size)); }
+		:where(.intro--layout-panels .intro__content) > .intro__lead { grid-column: 2; }
+	}
+	@media (forced-colors: active) { .intro__choice:where(:is(.intro--layout-signs, .intro--layout-panels) *) { border: 1px solid CanvasText; } }
 	@media (forced-colors: active) { .intro__eyebrow::before, .intro__choice-copy::before { background: Highlight; } }
 </style>

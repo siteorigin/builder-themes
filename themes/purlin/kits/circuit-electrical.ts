@@ -142,37 +142,25 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'commercial', title: 'Commercial services', route: '/commercial/', description: 'Electrical work for shops and offices: fit-out wiring, lighting upgrades and distribution boards.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'For your business', heading: 'Commercial electrical services', lead: 'Work for shops, offices and small premises, planned around how you use them.', choices: [
-            { label: 'Shops and offices', note: 'And other small premises', link: { type: 'none', target: '' } },
-            { label: 'Around your hours', note: 'Work when the premises are quiet', link: { type: 'none', target: '' } },
-            { label: 'Power off by agreement', note: 'You hear early when it has to be', link: { type: 'none', target: '' } }
-          ] }, { variant: { layout: 'board' } }),
-        b.place('features.bento', {
+        // An office ceiling with a panel alight for each thing the firm does in one.
+        b.place('intro.page', { eyebrow: '', heading: 'Commercial electrical services', lead: 'Work for shops, offices and small premises, planned around how you use them.', choices: [
+            { label: 'Office and shop wiring', note: 'Sockets, data points and cable tray', link: pageLink('contact') },
+            { label: 'Lighting upgrades', note: 'LED panels, downlights and the wiring behind', link: pageLink('contact') },
+            { label: 'Distribution boards', note: 'Replaced or added to, and labelled', link: pageLink('contact') }
+          ] }, { variant: { layout: 'panels' } }),
+        b.place('content.media', {
           eyebrow: '',
-          heading: 'What we do for businesses',
-          lead: '',
-          featured: { title: 'Office and shop wiring', description: 'Sockets, data points and cable tray laid out around how the space is used.', image: sampleImage('circuit-office'), linkLabel: 'Ask about wiring', link: pageLink('contact') },
-          items: [
-            { title: 'Lighting upgrades', description: 'Replace old fittings with LED panels and downlights, and the wiring behind them.', image: sampleImage('circuit-ceiling'), linkLabel: 'Ask about lighting', link: pageLink('contact') },
-            { title: 'Distribution board upgrades', description: 'Replace or add to the boards that feed your circuits, and label them clearly.', image: sampleImage('circuit-panel'), linkLabel: 'Ask about a board', link: pageLink('contact') }
-          ]
-        }),
-        b.place('content.text', {
-          eyebrow: 'Working with businesses',
-          heading: 'Planned around your day',
-          body: ['Tell us when the premises are quiet, and when you are open. We plan the work to fit, and say so early if something needs the power off.', 'We quote each job after we have seen it.']
-        }, { variant: { tone: 'muted' } }),
-        b.place('content.steps', {
-          eyebrow: 'How a job runs',
-          heading: 'What happens for a business',
-          lead: '',
-          steps: [
-            { icon: 'phone', title: 'Tell us the job', description: 'Say what the premises are and what you need.' },
-            { icon: 'clipboard-list', title: 'We visit and quote', description: 'We see the site and quote the work.' },
-            { icon: 'zap', title: 'We do the work', description: 'We plan it around your opening hours.' },
-            { icon: 'circle-check', title: 'We test and hand over', description: 'We test it and show you what changed.' }
-          ]
-        }, { variant: { layout: 'split' } }),
+          heading: 'We start when you close',
+          body: ['Tell us when the premises are quiet, and when you are open. We see the site first, quote the work in writing and plan it to fit.'],
+          points: [
+            { text: 'Work done while the premises are quiet' },
+            { text: 'Power off only by agreement, and you hear early' },
+            { text: 'Tested, then we show you what changed' }
+          ],
+          image: sampleImage('circuit-hero'),
+          actionLabel: '',
+          actionLink: NO_LINK
+        }, { variant: { tone: 'muted', layout: 'media-end' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Planning work for your business?', lead: 'Tell us about the premises and what you need.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact'), secondaryLabel: `Call ${PHONE}`, secondaryLink: TEL })
       ]),
 
