@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Pricing comparison",
-	"description": "A ruled comparison of up to four levels of service: each plan’s name, fee and period over an ink rule, a row for each thing included, each a check, a dash or a short note, the recommended plan’s column on the other ground. Not plan cards, and there is no checkout.",
+	"description": "Compare up to four services, with a fee and terms for each. A ruled table opens out into separate entries on a narrow page. Readers can pick out differences, including exceptions in the small print.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -23,14 +23,16 @@
 			"label": "Eyebrow",
 			"default": "Levels of service",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What each level of service includes",
+			"default": "Compare our planning services",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,10 +70,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every client has a written plan and a named planner. The levels differ in how often we meet and who else we work with.",
+			"default": "Each service starts with a written plan. Choose how often you want to meet and who should join us.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"planOne": {
 			"type": "object",
@@ -80,25 +83,29 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan one",
-					"sampleDefault": true
+					"default": "Plan only",
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$20",
-					"sampleDefault": true
+					"default": "£1,800",
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
-					"sampleDefault": true
+					"default": "once",
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -119,7 +126,7 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the name to leave this column out. The button needs both words and a link.",
 			"group": "Plans"
 		},
 		"planTwo": {
@@ -129,24 +136,29 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan two",
-					"sampleDefault": true
+					"default": "Ongoing advice",
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$40",
-					"sampleDefault": true
+					"default": "£1,200",
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month"
+					"default": "a year",
+					"maxLength": 96,
+					"sampleDefault": true
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -167,7 +179,7 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the name to leave this column out. The button needs both words and a link.",
 			"group": "Plans"
 		},
 		"planThree": {
@@ -177,24 +189,29 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan three",
-					"sampleDefault": true
+					"default": "Private office",
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Custom"
+					"default": "From £4,800",
+					"maxLength": 64,
+					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
-					"sampleDefault": true
+					"default": "a year",
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -215,7 +232,7 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Clear the name to leave this column out. The button needs both words and a link.",
 			"group": "Plans"
 		},
 		"planFour": {
@@ -225,22 +242,26 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": ""
+					"default": "",
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -261,15 +282,26 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Clear the name to leave this column out. The button needs both words and a link.",
 			"group": "Plans"
 		},
 		"highlightLabel": {
 			"type": "string",
-			"label": "Recommended label",
-			"default": "Recommended",
-			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"label": "Highlight label",
+			"default": "Annual review",
+			"description": "A short description above the highlighted plan. Clear to keep just the tinted column.",
+			"group": "Plans",
+			"maxLength": 64,
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "highlight",
+						"equals": "none"
+					}
+				}
+			]
 		},
 		"features": {
 			"type": "list",
@@ -279,19 +311,20 @@
 				"feature": {
 					"type": "string",
 					"label": "Feature",
-					"default": "What is included",
+					"default": "",
 					"required": true,
-					"sampleDefault": true
+					"maxLength": 160
 				},
 				"detail": {
 					"type": "string",
 					"label": "Detail",
-					"default": ""
+					"default": "",
+					"maxLength": 360
 				},
 				"one": {
 					"type": "enum",
 					"label": "First plan",
-					"default": "included",
+					"default": "text",
 					"options": [
 						{
 							"value": "included",
@@ -310,12 +343,13 @@
 				"oneNote": {
 					"type": "string",
 					"label": "First plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 240
 				},
 				"two": {
 					"type": "enum",
 					"label": "Second plan",
-					"default": "included",
+					"default": "text",
 					"options": [
 						{
 							"value": "included",
@@ -334,12 +368,13 @@
 				"twoNote": {
 					"type": "string",
 					"label": "Second plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 240
 				},
 				"three": {
 					"type": "enum",
 					"label": "Third plan",
-					"default": "included",
+					"default": "text",
 					"options": [
 						{
 							"value": "included",
@@ -358,7 +393,8 @@
 				"threeNote": {
 					"type": "string",
 					"label": "Third plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 240
 				},
 				"four": {
 					"type": "enum",
@@ -382,7 +418,8 @@
 				"fourNote": {
 					"type": "string",
 					"label": "Fourth plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 240
 				}
 			},
 			"default": [
@@ -467,21 +504,24 @@
 			],
 			"max": 30,
 			"titleField": "feature",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Choose what each plan includes. Use Note only for different terms or a separate fee. A row without a name or detail is left out."
 		},
 		"includedLabel": {
 			"type": "string",
 			"label": "Included, for screen readers",
 			"default": "Included",
 			"description": "What screen readers say for a check.",
-			"group": "Labels"
+			"group": "Labels",
+			"maxLength": 96
 		},
 		"excludedLabel": {
 			"type": "string",
 			"label": "Not included, for screen readers",
 			"default": "Not included",
 			"description": "What screen readers say for a dash.",
-			"group": "Labels"
+			"group": "Labels",
+			"maxLength": 96
 		},
 		"note": {
 			"type": "string",
@@ -490,7 +530,22 @@
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 980
+		},
+		"words": {
+			"label": "Use words in place of ticks and dashes",
+			"group": "Features",
+			"type": "boolean",
+			"default": false
+		},
+		"differencesLabel": {
+			"label": "Differences filter",
+			"group": "Features",
+			"type": "string",
+			"default": "Show differences only",
+			"description": "Clear to hide the filter. It appears when the plans share some features and differ on others.",
+			"maxLength": 96
 		}
 	},
 	"copyFields": [
@@ -500,7 +555,6 @@
 		"note"
 	],
 	"outline": {
-		"buttonsOnly": true,
 		"root": {
 			"kind": "element",
 			"id": "root",
@@ -508,114 +562,357 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-actions",
+					"id": "intro",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "element",
-							"id": "md-planOne",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "link",
-									"id": "md-planOne-action",
-									"link": {
-										"$prop": "planOne",
-										"field": "actionLink"
-									},
-									"label": {
-										"$prop": "planOne",
-										"field": "actionLabel"
-									},
-									"appearance": "secondary",
-									"when": {
-										"$prop": "planOne",
-										"field": "actionLabel"
-									}
-								}
-							]
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
 						},
 						{
-							"kind": "element",
-							"id": "md-planTwo",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "link",
-									"id": "md-planTwo-action",
-									"link": {
-										"$prop": "planTwo",
-										"field": "actionLink"
-									},
-									"label": {
-										"$prop": "planTwo",
-										"field": "actionLabel"
-									},
-									"appearance": "secondary",
-									"when": {
-										"$prop": "planTwo",
-										"field": "actionLabel"
-									}
-								}
-							]
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
 						},
 						{
-							"kind": "element",
-							"id": "md-planThree",
-							"tag": "div",
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "planOne",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"id": "planOne-name",
+							"text": {
+								"$prop": "planOne",
+								"field": "name"
+							},
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							},
+							"itemHeading": true
+						},
+						{
+							"kind": "text",
+							"tag": "p",
+							"id": "planOne-price",
+							"text": {
+								"$prop": "planOne",
+								"field": "price"
+							},
+							"when": {
+								"$prop": "planOne",
+								"field": "price"
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "p",
+							"id": "planOne-period",
+							"text": {
+								"$prop": "planOne",
+								"field": "period"
+							},
+							"when": {
+								"$prop": "planOne",
+								"field": "period"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "planOne-action",
+							"link": {
+								"$prop": "planOne",
+								"field": "actionLink"
+							},
+							"label": {
+								"$prop": "planOne",
+								"field": "actionLabel"
+							},
+							"when": {
+								"$prop": "planOne",
+								"field": "actionLink"
+							},
+							"appearance": "secondary"
+						}
+					],
+					"when": {
+						"$prop": "planOne",
+						"field": "name"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "planTwo",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"id": "planTwo-name",
+							"text": {
+								"$prop": "planTwo",
+								"field": "name"
+							},
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							},
+							"itemHeading": true
+						},
+						{
+							"kind": "text",
+							"tag": "p",
+							"id": "planTwo-price",
+							"text": {
+								"$prop": "planTwo",
+								"field": "price"
+							},
+							"when": {
+								"$prop": "planTwo",
+								"field": "price"
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "p",
+							"id": "planTwo-period",
+							"text": {
+								"$prop": "planTwo",
+								"field": "period"
+							},
+							"when": {
+								"$prop": "planTwo",
+								"field": "period"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "planTwo-action",
+							"link": {
+								"$prop": "planTwo",
+								"field": "actionLink"
+							},
+							"label": {
+								"$prop": "planTwo",
+								"field": "actionLabel"
+							},
+							"when": {
+								"$prop": "planTwo",
+								"field": "actionLink"
+							},
+							"appearance": "secondary"
+						}
+					],
+					"when": {
+						"$prop": "planTwo",
+						"field": "name"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "planThree",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"id": "planThree-name",
+							"text": {
+								"$prop": "planThree",
+								"field": "name"
+							},
 							"when": {
 								"$prop": "planThree",
 								"field": "name"
 							},
-							"children": [
-								{
-									"kind": "link",
-									"id": "md-planThree-action",
-									"link": {
-										"$prop": "planThree",
-										"field": "actionLink"
-									},
-									"label": {
-										"$prop": "planThree",
-										"field": "actionLabel"
-									},
-									"appearance": "secondary",
-									"when": {
-										"$prop": "planThree",
-										"field": "actionLabel"
-									}
-								}
-							]
+							"itemHeading": true
 						},
 						{
-							"kind": "element",
-							"id": "md-planFour",
-							"tag": "div",
+							"kind": "text",
+							"tag": "p",
+							"id": "planThree-price",
+							"text": {
+								"$prop": "planThree",
+								"field": "price"
+							},
+							"when": {
+								"$prop": "planThree",
+								"field": "price"
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "p",
+							"id": "planThree-period",
+							"text": {
+								"$prop": "planThree",
+								"field": "period"
+							},
+							"when": {
+								"$prop": "planThree",
+								"field": "period"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "planThree-action",
+							"link": {
+								"$prop": "planThree",
+								"field": "actionLink"
+							},
+							"label": {
+								"$prop": "planThree",
+								"field": "actionLabel"
+							},
+							"when": {
+								"$prop": "planThree",
+								"field": "actionLink"
+							},
+							"appearance": "secondary"
+						}
+					],
+					"when": {
+						"$prop": "planThree",
+						"field": "name"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "planFour",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"id": "planFour-name",
+							"text": {
+								"$prop": "planFour",
+								"field": "name"
+							},
 							"when": {
 								"$prop": "planFour",
 								"field": "name"
 							},
-							"children": [
-								{
-									"kind": "link",
-									"id": "md-planFour-action",
-									"link": {
-										"$prop": "planFour",
-										"field": "actionLink"
-									},
-									"label": {
-										"$prop": "planFour",
-										"field": "actionLabel"
-									},
-									"appearance": "secondary",
-									"when": {
-										"$prop": "planFour",
-										"field": "actionLabel"
-									}
-								}
-							]
+							"itemHeading": true
+						},
+						{
+							"kind": "text",
+							"tag": "p",
+							"id": "planFour-price",
+							"text": {
+								"$prop": "planFour",
+								"field": "price"
+							},
+							"when": {
+								"$prop": "planFour",
+								"field": "price"
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "p",
+							"id": "planFour-period",
+							"text": {
+								"$prop": "planFour",
+								"field": "period"
+							},
+							"when": {
+								"$prop": "planFour",
+								"field": "period"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "planFour-action",
+							"link": {
+								"$prop": "planFour",
+								"field": "actionLink"
+							},
+							"label": {
+								"$prop": "planFour",
+								"field": "actionLabel"
+							},
+							"when": {
+								"$prop": "planFour",
+								"field": "actionLink"
+							},
+							"appearance": "secondary"
+						}
+					],
+					"when": {
+						"$prop": "planFour",
+						"field": "name"
+					}
+				},
+				{
+					"kind": "repeat",
+					"id": "md-features",
+					"list": "features",
+					"children": [
+						{
+							"kind": "text",
+							"id": "feature",
+							"tag": "p",
+							"text": {
+								"$item": "feature"
+							},
+							"when": {
+								"$item": "feature"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "detail",
+							"tag": "p",
+							"text": {
+								"$item": "detail"
+							},
+							"when": {
+								"$item": "detail"
+							}
 						}
 					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
 				}
 			]
 		}
@@ -681,7 +978,7 @@
 		},
 		"mobilePlan": {
 			"nodeId": "mobilePlan",
-			"label": "Plan on a phone",
+			"label": "Separate entry",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -694,8 +991,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "features"
+			]
 		},
 		"cell": {
 			"nodeId": "cell",
@@ -724,7 +1020,7 @@
 		},
 		"mobileAction": {
 			"nodeId": "mobileAction",
-			"label": "Plan button on a phone",
+			"label": "Separate entry button",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -738,6 +1034,55 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"flag": {
+			"nodeId": "flag",
+			"label": "Highlight label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Fee period",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Feature detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"valueNote": {
+			"nodeId": "valueNote",
+			"label": "Terms",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -755,11 +1100,14 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
 		"highlight": {
-			"label": "Recommended plan",
+			"label": "Highlighted plan",
 			"prop": "variant_highlight",
 			"default": "two",
 			"options": {
@@ -779,7 +1127,156 @@
 					"label": "Fourth plan"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "table",
+			"options": {
+				"table": {
+					"label": "Comparison table"
+				},
+				"services": {
+					"label": "By plan"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"compare",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"compare__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"compare__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"compare__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"compare__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"compare__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"compare__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.small"
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
+	}
 }
