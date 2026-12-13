@@ -198,7 +198,7 @@
 	}
 	:where(.carousel__inner) :global(.so-carousel__step) {
 		border-radius: var(--so-radius-sm);
-		border-color: var(--carousel-rule);
+		border-color: color-mix(in srgb, currentColor 58%, transparent);
 	}
 
 	@media (min-width: 768px) {
