@@ -2,7 +2,7 @@
 	"componentId": "contact.locations",
 	"contractVersion": 1,
 	"name": "Practice locations",
-	"description": "Compare entrances, opening hours and access at different sites. Give each place its own picture, directions and contact link. Use full rows, paired locations or a short directory.",
+	"description": "Give each location its own picture, entrance, hours and contact links. Use full rows, a side-by-side comparison or a short directory. For a locations page, try the larger headline with the lead beside it.",
 	"category": "conversion",
 	"tags": [
 		"locations",
@@ -280,7 +280,7 @@
 			"nodeId": "intro",
 			"label": "Introduction",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"eyebrow": {
@@ -502,6 +502,19 @@
 				},
 				"directory": {
 					"label": "Short directory"
+				}
+			}
+		},
+		"intro": {
+			"label": "Introduction",
+			"prop": "variant_intro",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Stacked"
+				},
+				"headline": {
+					"label": "Headline and lead"
 				}
 			}
 		}

@@ -158,6 +158,12 @@
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, max(19rem, 50% - var(--so-grid-gutter))), 1fr));
 		column-gap: var(--so-grid-gutter);
 	}
+	/* With three tasks keep them together on one line when each has enough space.
+	   Two tasks can still share the row. The list also works in a single narrow column. */
+	:where(.checklist--layout-thirds) .checklist__list {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, max(18rem, (100% - 2 * var(--so-grid-gutter)) / 3)), 1fr));
+		column-gap: var(--so-grid-gutter);
+	}
 	.checklist__item {
 		break-inside: avoid;
 	}

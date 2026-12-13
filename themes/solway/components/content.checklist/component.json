@@ -318,6 +318,9 @@
 				},
 				"across": {
 					"label": "Two columns"
+				},
+				"thirds": {
+					"label": "Three columns"
 				}
 			}
 		}

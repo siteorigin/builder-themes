@@ -19,6 +19,7 @@
 		showIcons = true,
 		variant_tone = 'default',
 		variant_layout = 'rows',
+		variant_intro = 'stacked',
 		so_text,
 		so_editing,
 		so_oi,
@@ -50,7 +51,7 @@
 >
 	<div class={['locations__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['locations__intro', so_o?.intro]}>
+			<div class={['locations__intro', variant_intro === 'headline' && 'locations__intro--headline', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['locations__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['locations__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -159,6 +160,14 @@
 		text-transform: var(--so-text-h2-transform, none);
 		max-width: var(--so-container-reading);
 		text-wrap: balance;
+	}
+	:where(.locations__intro--headline) .locations__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
 	.locations__lead {
 		font-family: var(--so-text-lead-family);
@@ -290,6 +299,18 @@
 
 	/* Keep two sites together when comparing. An unpaired last site takes a full row. */
 	@container (min-width: 44rem) {
+		.locations__intro:where(.locations__intro--headline:has(.locations__heading):has(.locations__lead)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: first baseline;
+		}
+		:where(.locations__intro--headline) .locations__eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(.locations__intro--headline:has(.locations__heading)) .locations__lead {
+			margin-block-start: 0;
+		}
 		.locations__list:where([data-pair]) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
