@@ -344,7 +344,8 @@ export const SALON_KIT: SiteKit = siteKit(
           lead: 'That’s where we start, even if the answer is “as little as possible”. We’ll sit down at the mirror with you before we turn on the taps.',
           actionLabel: 'Meet the stylists',
           actionLink: collectionLink('stylists'),
-          image: sampleImage('salon-hero')
+          image: sampleImage('salon-hero'),
+          plateSide: 'end'
         }, { variant: { layout: 'plate' } }),
         b.place('content.checklist', {
           eyebrow: 'Before you come',

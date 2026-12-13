@@ -193,6 +193,67 @@
 			},
 			"group": "Media",
 			"description": "A portrait of the practitioner or a picture of the space. Left empty, the section is a tinted panel of copy."
+		},
+		"plateSide": {
+			"type": "enum",
+			"label": "Visit card position",
+			"default": "end",
+			"group": "Media",
+			"options": [
+				{
+					"value": "start",
+					"label": "Start of picture"
+				},
+				{
+					"value": "end",
+					"label": "End of picture"
+				}
+			],
+			"description": "On wide screens, put the card on the quieter side of the picture. Start follows the reading direction. Needs a picture and at least one fact.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "plate"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "strip"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "rows"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "plain"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "heavy"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "caption"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [

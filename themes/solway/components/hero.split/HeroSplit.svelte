@@ -35,6 +35,7 @@
 		showIcons = true,
 		facts,
 		image = { src: null, alt: '' },
+		plateSide = 'end',
 		variant_tone = 'opening',
 		variant_layout = 'default',
 		variant_frame = 'portrait',
@@ -64,6 +65,8 @@
 	const carded = $derived(variant_facts === 'card' && shownFacts.length > 0);
 	// On the card, and over a picture with no edge, the second action is a quiet text link beside the one button.
 	const quiet = $derived(carded || variant_layout === 'scene');
+	// With no words or facts to stand beside it, let the picture fill the width.
+	const pictureOnly = $derived(pictured && !hasCopy && !shownFacts.length && !acts);
 	// Card over picture puts the words on the card itself; it needs both a card and a picture to hang it from.
 	const plated = $derived(variant_layout === 'plate' && carded && pictured);
 	// A full-width headline sets its lead apart, in the column beside the picture.
@@ -92,11 +95,12 @@
 		'hero',
 		'so-section',
 		`hero--tone-${variant_tone}`,
-		`hero--layout-${variant_layout}`,
+		`hero--layout-${pictureOnly ? 'panorama' : variant_layout}`,
 		`hero--frame-${variant_frame}`,
 		`hero--facts-${variant_facts}`,
 		carded && 'hero--carded',
 		plated && 'hero--plated',
+		plated && plateSide === 'start' && 'hero--plate-start',
 		!pictured && 'hero--bare',
 		!pictured && !shownFacts.length && 'hero--plain',
 		!so_editing && 'hero--rise',
@@ -111,7 +115,7 @@
 		{#if pictured}
 			<figure class={['hero__figure', so_o?.figure]}>
 				<!-- Beside the words the picture takes up to about half the screen from desktop up; below, and in the wide layouts, all of it. -->
-				<SoImage {image} eager={so_eager} sizes={['panorama', 'plate'].includes(variant_layout) ? '100vw' : variant_layout === 'scene' ? '(min-width: 1024px) 75vw, 100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes={pictureOnly || ['panorama', 'plate'].includes(variant_layout) ? '100vw' : variant_layout === 'scene' ? '(min-width: 1024px) 75vw, 100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</figure>
 		{/if}
 		{#if captioned}
@@ -834,6 +838,15 @@
 			margin-inline: calc(-1 * var(--hero-edge)) 0;
 			border-radius: 0;
 			border-end-end-radius: var(--so-radius-lg);
+		}
+		.hero__card:where(.hero--plate-start .hero__card) {
+			grid-column: 1 / span round(max(1, var(--hero-columns) / 2), 1);
+		}
+		.hero__figure:where(.hero--plate-start .hero__figure) {
+			grid-column: span round(max(1, var(--hero-columns) * 9 / 12), 1) / -1;
+			margin-inline: 0 calc(-1 * var(--hero-edge));
+			border-end-end-radius: 0;
+			border-end-start-radius: var(--so-radius-lg);
 		}
 	}
 

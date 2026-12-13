@@ -1514,5 +1514,154 @@
 			],
 			"showIcons": false
 		}
+	},
+	"plate-opposite": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"plateSide": "start"
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"plate-opposite-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "استشارات نفسية",
+			"heading": "استشارات للبالغين الذين يحتاجون إلى مساحة للتفكير",
+			"lead": "جلسات فردية هادئة في غرفة مريحة، أو عبر الإنترنت إذا كان ذلك أنسب لك. ابدأ بمكالمة تعارف قصيرة.",
+			"primaryLabel": "اطلب مكالمة تعارف",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "ريدلاند، بريستول"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "جلسات مدتها 50 دقيقة"
+				},
+				{
+					"id": "fact-3",
+					"icon": "video",
+					"label": "حضورياً أو عبر الإنترنت"
+				}
+			],
+			"plateSide": "start"
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"plate-wide": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call the salon",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:salon-interior",
+				"alt": "Two chairs in front of arched mirrors in the salon"
+			},
+			"plateSide": "start",
+			"heading": "How would you like to wear your hair?",
+			"eyebrow": "The salon",
+			"lead": "We’ll agree the length together, at the mirror.",
+			"facts": [
+				{
+					"id": "m1",
+					"icon": "clock",
+					"label": "One hour for a cut and finish"
+				}
+			]
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"plate-no-picture": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"plateSide": "start"
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"picture-only-default": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:salon-hero",
+				"alt": "A stylist cutting hair beside a salon window"
+			},
+			"facts": []
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"picture-only-plate": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:salon-hero",
+				"alt": "A stylist cutting hair beside a salon window"
+			},
+			"facts": []
+		},
+		"variants": {
+			"layout": "plate"
+		}
 	}
 }

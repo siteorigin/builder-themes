@@ -35,6 +35,7 @@
 		actionLink = null,
 		actionOn = 'always',
 		image = { src: null, alt: '' },
+		plateSide = 'start',
 		showBreadcrumbs = false,
 		variant_tone = 'opening',
 		variant_layout = 'default',
@@ -68,8 +69,9 @@
 	const hasCopy = $derived(has(lead) || noted || (!carded && acts) || phones);
 	const pictured = $derived(has(image));
 	// Words on the card needs a picture to lie over; without one the title keeps the ground.
-	const plated = $derived(variant_layout === 'plate' && pictured);
-	const hasContent = $derived(steps.length > 0 || hasTitle || hasCopy || carded || pictured);
+	const hasWords = $derived(steps.length > 0 || hasTitle || hasCopy || carded);
+	const plated = $derived(pictured && (variant_layout === 'plate' || !hasWords));
+	const hasContent = $derived(hasWords || pictured);
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -123,11 +125,12 @@
 		'intro',
 		'so-section',
 		`intro--tone-${variant_tone}`,
-		`intro--layout-${variant_layout}`,
+		`intro--layout-${plated ? 'plate' : variant_layout}`,
 		carded && 'intro--carded',
 		pictured && 'intro--pictured',
-		pictured && image.width < image.height && 'intro--portrait',
+		pictured && hasWords && image.width < image.height && 'intro--portrait',
 		plated && 'intro--plated',
+		plated && plateSide === 'end' && 'intro--plate-end',
 		!pictured && !has(lead) && !carded && !noted && 'intro--title-only',
 		so_o?.root,
 		className
@@ -162,10 +165,10 @@
 				{/if}
 				{#if pictured}
 					<figure class={['intro__figure', so_o?.figure]}>
-						<SoImage {image} eager={so_eager} sizes={['centered', 'plate'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['intro__media', so_o?.media]} />
+						<SoImage {image} eager={so_eager} sizes={plated || variant_layout === 'centered' ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['intro__media', so_o?.media]} />
 					</figure>
 				{/if}
-				{#if carded || plated}
+				{#if carded || (plated && hasWords)}
 					<!-- The visit card: a light surface of its own (so-surface), whatever the panel's tone. -->
 					<div class={['intro__card', 'so-surface', so_o?.card]}>
 						{#if plated}
@@ -882,6 +885,15 @@
 			margin-block-start: var(--intro-pad);
 			margin-inline-start: 0;
 			gap: var(--so-space-md);
+		}
+		.intro__card:where(.intro--plate-end .intro__card) {
+			grid-column: span var(--c6) / -1;
+		}
+		.intro__figure:where(.intro--plate-end.intro--portrait .intro__figure) {
+			grid-column: 1 / span var(--c8);
+			margin-inline: calc(-1 * var(--intro-edge)) 0;
+			border-end-start-radius: 0;
+			border-end-end-radius: var(--so-radius-lg);
 		}
 		.intro__words:where(.intro--plated .intro__words) {
 			padding: 0;

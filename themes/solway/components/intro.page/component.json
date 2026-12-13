@@ -142,7 +142,33 @@
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "A short trail above the title, linking back to Home and any parent pages. Hidden on Home."
+		},
+		"plateSide": {
+			"type": "enum",
+			"label": "Visit card position",
+			"default": "start",
+			"group": "Media",
+			"options": [
+				{
+					"value": "start",
+					"label": "Start of picture"
+				},
+				{
+					"value": "end",
+					"label": "End of picture"
+				}
+			],
+			"description": "On wide screens, put the card on the quieter side of the picture. Start follows the reading direction.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "plate"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [

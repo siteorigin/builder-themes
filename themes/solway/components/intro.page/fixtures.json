@@ -1322,5 +1322,169 @@
 			},
 			"showIcons": false
 		}
+	},
+	"plate-opposite": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"plateSide": "end"
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"plate-opposite-rtl": {
+		"props": {
+			"eyebrow": "معلومات عملية",
+			"heading": "ماذا تتوقع في موعدك الأول",
+			"lead": "دليل قصير للزيارة الأولى: مدتها وما تحضره معك وما يحدث في النهاية.",
+			"actionLabel": "اطّلع على الرسوم",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "٤٥ دقيقة"
+				},
+				{
+					"id": "f2",
+					"icon": "map-pin",
+					"label": "مدخل بلا درج"
+				}
+			],
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"plateSide": "end"
+		},
+		"variants": {
+			"layout": "plate"
+		},
+		"lang": "ar"
+	},
+	"plate-wide": {
+		"props": {
+			"eyebrow": "The salon",
+			"heading": "How would you like to wear your hair?",
+			"lead": "We’ll agree the length together, at the mirror.",
+			"facts": [
+				{
+					"id": "m1",
+					"icon": "clock",
+					"label": "One hour for a cut and finish"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:salon-hero",
+				"alt": "A stylist cutting hair beside a salon window"
+			},
+			"plateSide": "end"
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"plate-no-picture": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"plateSide": "end"
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"picture-only-default": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:salon-hero",
+				"alt": "A stylist cutting hair beside a salon window"
+			},
+			"facts": []
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"picture-only-plate": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:salon-hero",
+				"alt": "A stylist cutting hair beside a salon window"
+			},
+			"facts": []
+		},
+		"variants": {
+			"layout": "plate"
+		}
 	}
 }
