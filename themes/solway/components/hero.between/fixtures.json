@@ -1,0 +1,54 @@
+{
+	"whole": {
+		"props": {
+			"title": "Counselling with Eleanor Marsh",
+			"lead": "For adults, one to one, in Redland or online.",
+			"note": "15 minutes",
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "Say as much, or as little, as you would like to on any particular day, and start wherever you want.",
+			"title": "Counselling and psychotherapy with a practitioner who has a much longer name",
+			"lead": "A longer line about who it is for, which runs over a few lines and has to share the space between the two faces.",
+			"note": "A short call of about fifteen minutes, with no charge",
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"title": ""
+		}
+	},
+	"every-size": {
+		"props": {
+			"primaryLabel": "Request a free first call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:space": 0.8
+				}
+			},
+			"words": {
+				"base": {
+					"gap": "3rem",
+					"paddingBlock": "7rem"
+				}
+			}
+		}
+	}
+}

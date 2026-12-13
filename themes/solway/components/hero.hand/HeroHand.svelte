@@ -1,0 +1,229 @@
+<script>
+	/**
+	 * An opening that stops: a very large raised hand stands in the middle of the sentence that says what raising it does.
+	 * The first half of the sentence is at its one side and the second at the other, with who this is under the first and
+	 * the way to ask under the second. The hand is drawn in the theme's colours, so it needs no picture. On a phone the
+	 * sentence stands down one side and the hand rises beside it.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		before = 'Raise a hand,',
+		after = 'and we stop.',
+		headingLevel = 'h1',
+		title = 'Say who you are and where',
+		lead = '',
+		primaryLabel = '',
+		primaryLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
+		variant_tone = 'opening',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const primary = $derived(has(primaryLabel) && has(primaryLink));
+	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	// A longer sentence is set smaller, and on a phone the hand comes up under it.
+	const long = $derived(`${before ?? ''} ${after ?? ''}`.length > 36);
+</script>
+
+<section class={['hand', 'so-section', `hand--tone-${variant_tone}`, long && 'hand--long', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['hand__inner', 'so-container', so_o?.container]}>
+		{#if has(before) || has(after)}
+			<svelte:element this={headingLevel} class={['hand__heading', so_o?.heading]}>
+				<span data-so-text={so_text?.('before')} class="hand__before">{before}</span>
+				<span data-so-text={so_text?.('after')} class="hand__after">{after}</span>
+			</svelte:element>
+		{/if}
+		<svg class={['hand__drawing', so_o?.drawing]} viewBox="0 0 220 296" fill="none" aria-hidden="true">
+			<!-- Four fingers and a thumb, each one round-ended stroke, over the palm and the arm. -->
+			<g stroke="currentColor" stroke-linecap="round" stroke-width="33">
+				<path d="M69 160 60 64" />
+				<path d="M105 155V36" />
+				<path d="M141 160 149 56" />
+				<path d="M175 178 190 98" />
+				<path d="M72 232Q44 214 22 168" />
+			</g>
+			<path d="M52.500 160H192L186 214Q180 252 154 262V300H82V264Q58 248 55 214Z" fill="currentColor" />
+			<!-- The sleeve runs on far past the drawing, so the arm reaches the section's edge whatever space the owner leaves. -->
+			<path class="hand__crease" d="M76 196Q112 172 160 186M78 218Q108 204 116 250" stroke-width="4" stroke-linecap="round" />
+			<path class="hand__cuff" d="M72 290H164V3000H72Z" />
+		</svg>
+		<div class={['hand__who', so_o?.who]}>
+			{#if has(title)}<p data-so-text={so_text?.('title')} class={['hand__title', so_o?.title]}>{title}</p>{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hand__lead', so_o?.lead]}>{lead}</p>{/if}
+		</div>
+		{#if primary || secondary}
+			<div class={['hand__actions', so_o?.actions]}>
+				{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
+				{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={so_o?.secondaryAction}>{secondaryLabel}</SoLink>{/if}
+			</div>
+		{/if}
+	</div>
+</section>
+
+<style>
+	.hand {
+		container-type: inline-size;
+		padding-block: var(--so-space-xl);
+		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		color: var(--so-color-on-opening, var(--so-color-text));
+		overflow: clip;
+	}
+	.hand:where(.hand--tone-default) {
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.hand__inner {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: 'words hand' 'who who' 'actions actions';
+		row-gap: var(--so-space-md);
+	}
+	.hand__heading {
+		z-index: 1;
+		grid-area: words;
+		display: grid;
+		align-content: start;
+		font-family: var(--so-text-display-family);
+		font-size: clamp(var(--so-text-h1-size), 14.5cqi, calc(var(--so-text-display-size) * 2));
+		line-height: 1.04;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	:is(.hand__before, .hand__after) {
+		overflow-wrap: break-word;
+	}
+	.hand__drawing {
+		--hand-scale: 1;
+		grid-area: hand;
+		align-self: end;
+		display: block;
+		width: calc(68cqi * var(--hand-scale));
+		max-width: none;
+		height: auto;
+		margin-inline: -24cqi -12cqi;
+		overflow: visible;
+		color: var(--so-color-brand);
+	}
+	.hand__crease {
+		stroke: var(--so-color-on-brand);
+	}
+	.hand__cuff {
+		fill: var(--so-color-on-brand);
+	}
+
+	/* Below the hand on a phone, on the page's own ground, which the sleeve runs into. */
+	.hand__who {
+		z-index: 1;
+		grid-area: who;
+		display: grid;
+		gap: var(--so-space-2xs);
+	}
+	.hand__title {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.hand__lead {
+		max-width: 26em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	.hand__actions {
+		z-index: 1;
+		grid-area: actions;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs) var(--so-space-lg);
+	}
+	@container (max-width: 767.98px) {
+		.hand__inner::after {
+			content: '';
+			position: absolute;
+			/* It runs on far past the words, so it reaches the section's foot whatever space the owner leaves. */
+			inset: 0 calc(-1 * var(--so-container-gutter)) -100rem;
+			grid-area: 2 / 1 / 4 / -1;
+			background: var(--so-color-background);
+		}
+		.hand__who,
+		.hand__actions {
+			--so-surface-ink: initial;
+			--so-surface-ink-text: initial;
+			--so-surface-ink-hover: initial;
+			--so-surface-ink-secondary: initial;
+			--so-surface-ink-secondary-edge: initial;
+			color: var(--so-color-text);
+		}
+		.hand__who {
+			padding-block-start: var(--so-space-md);
+		}
+		.hand__drawing {
+			margin-block-end: calc(-1 * var(--so-space-md));
+		}
+		.hand__inner:where(.hand--long *) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'words' 'hand' 'who' 'actions';
+		}
+		.hand__inner:where(.hand--long *)::after {
+			grid-area: 3 / 1 / 5 / -1;
+		}
+		.hand__heading:where(.hand--long *) {
+			font-size: clamp(var(--so-text-h1-size), 10.5cqi, calc(var(--so-text-display-size) * 1.6));
+		}
+		.hand__drawing:where(.hand--long *) {
+			justify-self: end;
+			width: calc(56cqi * var(--hand-scale));
+			margin-inline: 0;
+		}
+	}
+	@container (min-width: 768px) {
+		.hand__inner {
+			/* The words keep their width, and the hand gives way to them. */
+			grid-template-columns: minmax(min-content, 1fr) minmax(0, auto) minmax(min-content, 1fr);
+			grid-template-areas: 'before hand after' 'who hand actions';
+			grid-template-rows: 1fr auto;
+			column-gap: min(3cqi, 2.5rem);
+		}
+		/* The sentence's two halves are laid on the grid themselves, one at each side of the hand. */
+		.hand__heading {
+			display: contents;
+		}
+		.hand__before,
+		.hand__after {
+			align-self: center;
+			font-size: clamp(var(--so-text-h2-size), 7.6cqi, calc(var(--so-text-display-size) * 1.67));
+		}
+		:is(.hand__before, .hand__after):where(.hand--long *) {
+			font-size: clamp(var(--so-text-h2-size), 5cqi, calc(var(--so-text-display-size) * 1.13));
+		}
+		.hand__before {
+			grid-area: before;
+		}
+		.hand__after {
+			grid-area: after;
+		}
+		.hand__drawing {
+			align-self: center;
+			width: calc(min(38cqi, 31rem) * var(--hand-scale));
+			max-width: 100%;
+			margin-inline: 0;
+		}
+		.hand__who,
+		.hand__actions {
+			align-content: start;
+			align-self: end;
+		}
+	}
+</style>

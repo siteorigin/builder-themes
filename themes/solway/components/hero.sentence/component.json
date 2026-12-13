@@ -1,0 +1,381 @@
+{
+	"componentId": "hero.sentence",
+	"contractVersion": 1,
+	"name": "Opening with a picture in the sentence",
+	"description": "An opening that is one very large sentence with a picture as part of it. Object: a thing cut out from its background stands in front of the last words. Lying: someone seen from above lies between the two halves of the sentence. Use when one picture and one sentence say what the place is like.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"banner",
+		"sentence",
+		"cut-out",
+		"object",
+		"headline",
+		"from above"
+	],
+	"icon": "quote",
+	"properties": {
+		"before": {
+			"type": "string",
+			"label": "First half of the sentence",
+			"default": "Say it in one sentence,",
+			"sampleDefault": true
+		},
+		"after": {
+			"type": "string",
+			"label": "Second half of the sentence",
+			"default": "with a picture in it.",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"title": {
+			"type": "string",
+			"label": "Who you are",
+			"default": "",
+			"description": "What the business is and where, in a line."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Object: a picture with a transparent background. Lying: a wide picture taken from straight above, with plain floor around the person."
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"before",
+		"after",
+		"title",
+		"lead",
+		"image",
+		"primaryLabel",
+		"secondaryLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "before"
+					},
+					"when": {
+						"$prop": "before"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "after",
+					"tag": "p",
+					"text": {
+						"$prop": "after"
+					},
+					"when": {
+						"$prop": "after"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "foot",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "title",
+							"tag": "p",
+							"text": {
+								"$prop": "title"
+							},
+							"when": {
+								"$prop": "title"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "actions",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "primaryLink"
+									},
+									"label": {
+										"$prop": "primaryLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "primaryLabel"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "secondaryAction",
+									"link": {
+										"$prop": "secondaryLink"
+									},
+									"label": {
+										"$prop": "secondaryLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "secondaryLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Sentence",
+			"styleControls": [
+				"color"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture",
+			"styleControls": [],
+			"variables": {
+				"scale": {
+					"css": "--sentence-scale",
+					"kind": "number",
+					"label": "Picture size",
+					"description": "How large the picture is, against the original.",
+					"min": 0.6,
+					"max": 1.3,
+					"step": 0.05,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.8,
+							"label": "Smaller"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						},
+						{
+							"value": 1.15,
+							"label": "Larger"
+						}
+					]
+				}
+			}
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Text and actions",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Who you are",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "object",
+			"options": {
+				"object": {
+					"label": "Object"
+				},
+				"lying": {
+					"label": "Lying"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Opening"
+				},
+				"default": {
+					"label": "Page background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A bicycle repair shop",
+			"props": {
+				"before": "Ridden to work,",
+				"after": "fixed by five.",
+				"title": "Bicycle repairs on Station Road"
+			}
+		}
+	],
+	"fullListingOnly": true
+}

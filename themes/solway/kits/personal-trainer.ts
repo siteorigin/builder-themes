@@ -51,25 +51,17 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           description: 'Personal training and online coaching for adults who want to get stronger at their own pace.'
         },
         (b) => [
-          b.place(
-            'hero.split',
-            {
-              eyebrow: 'Personal training and coaching',
-              heading: 'Personal training to feel stronger and keep it up',
-              lead: 'One-to-one coaching for adults, built around your week and where you are starting from.',
-              primaryLabel: 'Request a consultation',
-              primaryLink: pageLink('contact'),
-              secondaryLabel: 'How coaching works',
-              secondaryLink: pageLink('coaching'),
-              facts: [
-                { icon: 'map-pin', label: 'Private studio in Calder Bridge' },
-                { icon: 'clock', label: '45 or 60 minute sessions' },
-                { icon: 'layers', label: 'Studio, outdoors or online' }
-              ],
-              image: sampleImage('trainer-track')
-            },
-            { variant: { frame: 'space', layout: 'headline', facts: 'heavy' } }
-          ),
+          b.place('hero.sentence', {
+            before: 'Strong enough',
+            after: 'for the shopping.',
+            title: 'Personal training in Calder Bridge',
+            lead: 'One to one, for adults, built around your week and where you are starting from.',
+            image: sampleImage('trainer-shopping'),
+            primaryLabel: 'Request a consultation',
+            primaryLink: pageLink('contact'),
+            secondaryLabel: 'How coaching works',
+            secondaryLink: pageLink('coaching')
+          }),
           // What a coach sells is a plan that builds, so the plan is drawn: Strength Block, a column a week.
           b.place(
             'content.progress',

@@ -425,27 +425,17 @@ export const DENTAL_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is an independent dental practice in Linden Green offering check-ups, hygiene visits and dental care for adults and children.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Check-ups and dental care for adults and children at {siteName}, Linden Green.' }, (b) => [
-        // 1. The practice, who it is for, where, and the one action: the dentist at full height,
-        //    the visit card across the picture's lower third.
-        b.place(
-          'hero.split',
-          {
-            eyebrow: 'Independent dental practice',
-            heading: 'Dental care for adults and children in Linden Green',
-            lead: 'A small practice beside Parkside Gardens. New patients start with a check-up, at a time we agree with you.',
-            primaryLabel: REQUEST,
-            primaryLink: pageLink('location'),
-            secondaryLabel: 'What a first visit involves',
-            secondaryLink: pageLink('new-patients'),
-            facts: rows('fact', [
-              { icon: 'map-pin', label: '2 Parkside Terrace' },
-              { icon: 'clock', label: '40-minute first visit, 20 for children' },
-              { icon: 'accessibility', label: 'Step-free entrance' }
-            ]),
-            image: sampleImage('dental-mirror')
-          },
-          { variant: { tone: 'default', layout: 'scene', facts: 'plain' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }
-        ),
+        // 1. The practice's own signal, at full size, in the middle of the sentence that explains it.
+        b.place('hero.hand', {
+          before: 'Raise a hand,',
+          after: 'and we stop.',
+          title: 'Dentists in Linden Green',
+          lead: 'For adults and children. New patients start with a check-up, at a time we agree with you.',
+          primaryLabel: REQUEST,
+          primaryLink: pageLink('location'),
+          secondaryLabel: 'What a first visit involves',
+          secondaryLink: pageLink('new-patients')
+        }),
         // 2. The people who will see you, straight after the opening.
         b.place('team.grid', {
           eyebrow: 'The team',

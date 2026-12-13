@@ -47,18 +47,15 @@ export const THERAPIST_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} offers one-to-one counselling for adults in Redland, Bristol, in person and online.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'One-to-one counselling for adults in Redland, Bristol, in person or online. Start with a short introductory call.' }, (b) => [
-        // 1. A person and a place, and the practical answers, on the first screen.
-        b.place('hero.split', {
-          eyebrow: '',
-          heading: 'Counselling with time to think',
-          lead: `I’m ${PRACTITIONER}. I see adults one to one, in Redland or online. Sessions are ${SESSION_LENGTH}, ${FEE_ONLINE} online or ${FEE_IN_PERSON} in person.`,
+        // 1. Two people and the space between them, where the client sets the pace.
+        b.place('hero.between', {
+          heading: 'Say as much or as little as you like.',
+          title: `Counselling with ${PRACTITIONER}`,
+          lead: `For adults, one to one, in Redland or online. Sessions are ${SESSION_LENGTH}, ${FEE_ONLINE} online or ${FEE_IN_PERSON} in person.`,
           primaryLabel: 'Request a free first call',
           primaryLink: pageLink('contact'),
-          secondaryLabel: '',
-          secondaryLink: { type: 'none', target: '' },
-          facts: [],
-          image: sampleImage('therapist-listening')
-        }, { variant: { layout: 'upright', frame: 'space' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+          note: ''
+        }),
         // 2. The practitioner and the way of working, in her own words, beside the room.
         b.place(
           'content.media',
@@ -74,7 +71,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               { text: 'No set number of sessions; we look at how it is going as we go' },
               { text: 'No jargon, and no pressure to say more than you want to' }
             ],
-            image: sampleImage('therapist-room'),
+            image: sampleImage('therapist-listening'),
             actionLabel: `More about ${PRACTITIONER.split(' ')[0]}`,
             actionLink: pageLink('about'),
             linkLabel: 'How I work',

@@ -181,23 +181,19 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
         },
         (b) => {
           const hero = b.place(
-            'hero.split',
+            'hero.sentence',
             {
-              eyebrow: 'Yoga and Pilates at Linton Yard',
-              heading: 'Small yoga and Pilates classes where beginners are welcome',
-              lead: 'Teachers explain as they go, and every class lists its level.',
+              before: 'Resting counts',
+              after: 'as joining in.',
+              title: 'Yoga and Pilates at Linton Yard',
+              lead: 'Small classes where beginners are welcome, and every class lists its level.',
+              image: sampleImage('studio-rest'),
               primaryLabel: 'Enquire about your first class',
               primaryLink: pageLink('book'),
               secondaryLabel: 'See the timetable',
-              secondaryLink: pageLink('timetable'),
-              facts: [
-                { icon: 'map-pin', label: 'Linton Yard' },
-                { icon: 'clock', label: '50 to 60 minute classes' },
-                { icon: 'users-round', label: 'Mats provided' }
-              ],
-              image: sampleImage('studio-reach')
+              secondaryLink: pageLink('timetable')
             },
-            { variant: { tone: 'inverse', frame: 'space', layout: 'scene', facts: 'plain' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }
+            { variant: { layout: 'lying', tone: 'inverse' } }
           );
           const newHere = b.place(
             'content.media',

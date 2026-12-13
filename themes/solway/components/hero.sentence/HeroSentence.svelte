@@ -1,0 +1,238 @@
+<script>
+	/**
+	 * One large sentence with a picture as a part of it. Object: a thing cut out from its background stands against the
+	 * last words, a little in front of them, on plain colour. Lying: someone seen from above, cut out too, lies across
+	 * the page, with the first half of the sentence over them and the second under; on a phone the same picture is turned
+	 * upright, so they lie the length of the screen. With no picture the sentence stands
+	 * alone.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		before = 'Say it in one sentence,',
+		after = 'with a picture in it.',
+		headingLevel = 'h1',
+		title = '',
+		lead = '',
+		image,
+		primaryLabel = '',
+		primaryLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
+		variant_layout = 'object',
+		variant_tone = 'opening',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_eager = false,
+		class: className = ''
+	} = $props();
+
+	const pictured = $derived(has(image));
+	const primary = $derived(has(primaryLabel) && has(primaryLink));
+	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const sizes = $derived(variant_layout === 'lying' ? '(min-width: 768px) 100vw, 160vw' : '(min-width: 768px) 42vw, 75vw');
+</script>
+
+<section class={['sentence', 'so-section', `sentence--layout-${variant_layout}`, `sentence--tone-${variant_tone}`, pictured && 'sentence--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['sentence__inner', 'so-container', so_o?.container]}>
+		{#if has(before) || has(after)}
+			<svelte:element this={headingLevel} class={['sentence__heading', so_o?.heading]}>
+				<span data-so-text={so_text?.('before')} class="sentence__before">{before}</span>
+				<span data-so-text={so_text?.('after')} class="sentence__after">{after}</span>
+			</svelte:element>
+		{/if}
+		{#if pictured}
+			<div class={['sentence__figure', so_o?.figure]}>
+				<SoImage {image} eager={so_eager} {sizes} class={['sentence__picture', so_o?.picture]} />
+			</div>
+		{/if}
+		<div class={['sentence__foot', so_o?.foot]}>
+			{#if has(title) || has(lead)}
+				<div class="sentence__who">
+					{#if has(title)}<p data-so-text={so_text?.('title')} class={['sentence__title', so_o?.title]}>{title}</p>{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['sentence__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if primary || secondary}
+				<div class={['sentence__actions', so_o?.actions]}>
+					{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
+					{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={so_o?.secondaryAction}>{secondaryLabel}</SoLink>{/if}
+				</div>
+			{/if}
+		</div>
+	</div>
+</section>
+
+<style>
+	.sentence {
+		container: opening / inline-size;
+		padding-block: var(--so-space-lg);
+		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		color: var(--so-color-on-opening, var(--so-color-text));
+		overflow: clip;
+	}
+	.sentence:where(.sentence--tone-default) {
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.sentence:where(.sentence--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.sentence__inner {
+		position: relative;
+		display: grid;
+		row-gap: var(--so-space-md);
+	}
+	.sentence__heading {
+		display: grid;
+		font-family: var(--so-text-display-family);
+		font-size: clamp(var(--so-text-h1-size), 13cqi, calc(var(--so-text-display-size) * 1.5));
+		line-height: 0.98;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.sentence__foot,
+	.sentence__who {
+		display: grid;
+		gap: var(--so-space-md);
+	}
+	.sentence__foot {
+		z-index: 1;
+	}
+	.sentence__who {
+		gap: var(--so-space-2xs);
+	}
+	.sentence__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+	}
+	.sentence__lead {
+		max-width: 30em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	.sentence__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs) var(--so-space-lg);
+	}
+
+	/* Object: cut out, it overlaps the foot of the sentence on a phone and the ends of its lines on a wide screen. */
+	.sentence__figure {
+		--sentence-scale: 1;
+	}
+	.sentence__figure:where(.sentence--layout-object .sentence__figure) {
+		justify-self: center;
+		width: calc(60cqi * var(--sentence-scale));
+		margin-block: -4cqi 0;
+	}
+	:where(.sentence__figure) :global(.sentence__picture) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	/* Lying: the picture is turned upright on a phone, its length the length of the figure. */
+	.sentence__heading:where(.sentence--layout-lying *) {
+		display: contents;
+	}
+	:is(.sentence__before, .sentence__after):where(.sentence--layout-lying *) {
+		z-index: 1;
+		font-family: var(--so-text-display-family);
+		font-size: clamp(var(--so-text-h1-size), 12cqi, calc(var(--so-text-display-size) * 1.76));
+		line-height: 1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-align: center;
+	}
+	.sentence__after:where(.sentence--layout-lying *) {
+		order: 2;
+	}
+	.sentence__foot:where(.sentence--layout-lying *) {
+		order: 3;
+	}
+	.sentence__figure:where(.sentence--layout-lying .sentence__figure) {
+		container-type: size;
+		position: relative;
+		order: 1;
+		height: calc(min(110cqi, 36rem) * var(--sentence-scale));
+		margin-block: -5cqi;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+	}
+	:where(.sentence--layout-lying) :global(.sentence__picture) {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 50%;
+		max-width: none;
+		object-fit: contain;
+		translate: -50% -50%;
+	}
+	@container opening (max-width: 767.98px) {
+		:where(.sentence--layout-lying) :global(.sentence__picture) {
+			width: 96cqh;
+			height: 100cqw;
+			rotate: 90deg;
+		}
+		.sentence__foot:where(.sentence--layout-lying *),
+		.sentence__who:where(.sentence--layout-lying *) {
+			justify-items: center;
+			text-align: center;
+		}
+		.sentence__actions:where(.sentence--layout-lying *) {
+			justify-content: center;
+		}
+	}
+	@container opening (min-width: 768px) {
+		.sentence__inner:where(.sentence--layout-object.sentence--pictured .sentence__inner) {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: center;
+			align-content: center;
+		}
+		.sentence__heading:where(.sentence--layout-object .sentence__heading) {
+			grid-area: 1 / 1;
+			align-self: end;
+			font-size: clamp(var(--so-text-h1-size), 8.8cqi, calc(var(--so-text-display-size) * 1.4));
+		}
+		.sentence__figure:where(.sentence--layout-object .sentence__figure) {
+			grid-area: 1 / 2 / 3 / 3;
+			width: calc(min(34cqi, 34rem) * var(--sentence-scale));
+			margin-block: 0;
+		}
+		.sentence__foot:where(.sentence--layout-object .sentence__foot) {
+			grid-area: 2 / 1;
+			align-self: start;
+			padding-block-start: var(--so-space-sm);
+		}
+		.sentence__inner:where(.sentence--layout-lying .sentence__inner) {
+			row-gap: 0;
+		}
+		.sentence__figure:where(.sentence--layout-lying .sentence__figure) {
+			height: calc(min(31cqi, 30rem) * var(--sentence-scale));
+			margin: 0;
+		}
+		:where(.sentence--layout-lying) :global(.sentence__picture) {
+			width: 100cqw;
+			height: 112cqh;
+		}
+		.sentence__foot:where(.sentence--layout-lying *) {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+			padding-block-start: var(--so-space-sm);
+		}
+		.sentence__lead:where(.sentence--layout-lying *) {
+			max-width: none;
+		}
+		:is(.sentence__before, .sentence__after):where(.sentence--layout-lying *) {
+			font-size: clamp(var(--so-text-h1-size), 7.2cqi, calc(var(--so-text-display-size) * 1.76));
+		}
+	}
+</style>

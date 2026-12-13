@@ -1,0 +1,73 @@
+{
+	"whole": {
+		"props": {
+			"title": "Dentists in Linden Green",
+			"lead": "For adults and children.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "What a first visit involves",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"long": {
+		"props": {
+			"before": "Raise a hand at any time,",
+			"after": "and whoever is with you will stop.",
+			"title": "A family dental practice with a longer name in Linden Green and Brookfield",
+			"lead": "A longer line about who it is for, which runs over a few lines on a phone and has to share the opening with the hand.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "What a first visit involves",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"sentence-only": {
+		"props": {
+			"title": ""
+		}
+	},
+	"every-size": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "What a first visit involves",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"container": {
+				"base": {
+					"columnGap": "6rem",
+					"rowGap": "3rem"
+				}
+			},
+			"drawing": {
+				"base": {
+					"var:scale": 0.7
+				}
+			}
+		}
+	}
+}
