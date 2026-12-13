@@ -606,7 +606,6 @@
 		color: inherit;
 	}
 	:where(.product-details__note[open]) .product-details__note-mark {
-		rotate: 45deg;
 		color: inherit;
 	}
 	@media (hover: hover) {
@@ -621,7 +620,7 @@
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-xs);
-		padding-block-end: var(--so-space-md);
+		padding-block: var(--so-space-xs) var(--so-space-md);
 		max-width: 34em;
 		color: var(--so-color-muted);
 	}

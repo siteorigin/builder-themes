@@ -25,7 +25,7 @@
 
 	const grid = gridAround();
 	const text = visitorText();
-	let root;
+	let root = $state();
 
 	/** Every value the store offers, with the name of its group and how many groups use the same name. */
 	const offered = $derived.by(() => {

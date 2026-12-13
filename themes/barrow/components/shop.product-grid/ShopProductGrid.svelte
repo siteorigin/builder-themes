@@ -111,7 +111,7 @@
 		const halves = rest % 3 === 2 ? 2 : rest % 3 === 1 && rest > 1 ? 4 : 0;
 		return [i > 0 && i >= count - halves && 'product-grid__item--half', i > 0 && i === count - 1 && rest % 2 === 1 && 'product-grid__item--alone-2'];
 	};
-	let body;
+	let body = $state();
 	/** Clear all through the filters' own button, which also forgets a price range it refused. */
 	async function clearFilters() {
 		const own = body?.querySelector('.collection-filters__runtime-clear');
