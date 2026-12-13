@@ -183,9 +183,9 @@
 												<SoImage image={original} {eager} class="unit__enlargement" />
 											</div>
 											<div class="unit__words">
-												<svelte:element this={level} class={['unit__subject', so_o?.subject, so_oi?.[d.id]?.subject]} data-so-text={so_text?.('details.title', d.id)}>{d.title}</svelte:element>
+												<svelte:element this={level} class={['unit__subject', so_o?.subject]} data-so-text={so_text?.('details.title', d.id)}>{d.title}</svelte:element>
 												{#if has(d.text)}
-													<p class={['unit__explanation', so_o?.explanation, so_oi?.[d.id]?.explanation]} data-so-text={so_text?.('details.text', d.id)}>{d.text}</p>
+													<p class={['unit__explanation', so_o?.explanation]} data-so-text={so_text?.('details.text', d.id)}>{d.text}</p>
 												{/if}
 											</div>
 										</div>
@@ -280,8 +280,8 @@
 										{#each items as item (item.id)}
 											{#if has(item.title) && groupOf(item) === group}
 												<li>
-													<p class={['unit__item', so_o?.itemTitle, so_oi?.[item.id]?.itemTitle]} data-so-text={so_text?.('items.title', item.id)}>{item.title}</p>
-													{#if has(item.description)}<p class={['unit__description', so_o?.itemText, so_oi?.[item.id]?.itemText]} data-so-text={so_text?.('items.description', item.id)}>{item.description}</p>{/if}
+													<p class={['unit__item', so_o?.itemTitle]} data-so-text={so_text?.('items.title', item.id)}>{item.title}</p>
+													{#if has(item.description)}<p class={['unit__description', so_o?.itemText]} data-so-text={so_text?.('items.description', item.id)}>{item.description}</p>{/if}
 												</li>
 											{/if}
 										{/each}

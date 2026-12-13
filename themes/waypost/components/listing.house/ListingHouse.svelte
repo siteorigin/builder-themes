@@ -80,10 +80,10 @@
 			<SoAction mode={openPhotos ? 'image' : 'none'} image={item.image} group={[uid, 'rooms']}>
 				<figure class="house__figure">
 					<div class="house__frame">
-						<SoImage image={item.image} eager={place === 0 && !has(image) && so_eager} {sizes} class={['house__photo', so_o?.photo, so_oi?.[item.id]?.photo]} />
+						<SoImage image={item.image} eager={place === 0 && !has(image) && so_eager} {sizes} class={['house__photo', so_o?.photo]} />
 					</div>
 					{#if has(item.caption)}
-						<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['house__caption', so_o?.caption, so_oi?.[item.id]?.caption]}>{item.caption}</figcaption>
+						<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['house__caption', so_o?.caption]}>{item.caption}</figcaption>
 					{/if}
 				</figure>
 			</SoAction>
@@ -172,8 +172,8 @@
 												{#each items as item (item.id)}
 													{#if has(item.title) && groupOf(item) === name}
 														<li>
-															<p class={['house__item', so_o?.itemTitle, so_oi?.[item.id]?.itemTitle]} data-so-text={so_text?.('items.title', item.id)}>{item.title}</p>
-															{#if has(item.description)}<p class={['house__description', so_o?.description, so_oi?.[item.id]?.description]} data-so-text={so_text?.('items.description', item.id)}>{item.description}</p>{/if}
+															<p class={['house__item', so_o?.itemTitle]} data-so-text={so_text?.('items.title', item.id)}>{item.title}</p>
+															{#if has(item.description)}<p class={['house__description', so_o?.description]} data-so-text={so_text?.('items.description', item.id)}>{item.description}</p>{/if}
 														</li>
 													{/if}
 												{/each}

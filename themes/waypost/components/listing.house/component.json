@@ -707,8 +707,7 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			],
-			"list": "images"
+			]
 		},
 		"caption": {
 			"nodeId": "caption",
@@ -716,8 +715,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "images"
+			]
 		},
 		"details": {
 			"nodeId": "details",
@@ -771,8 +769,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "items"
+			]
 		},
 		"description": {
 			"nodeId": "description",
@@ -780,8 +777,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "items"
+			]
 		},
 		"gallery": {
 			"nodeId": "gallery",

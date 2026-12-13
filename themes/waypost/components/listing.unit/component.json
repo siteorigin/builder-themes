@@ -829,8 +829,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "details"
+			]
 		},
 		"explanation": {
 			"nodeId": "explanation",
@@ -839,8 +838,7 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			],
-			"list": "details"
+			]
 		},
 		"decision": {
 			"nodeId": "decision",
@@ -1050,8 +1048,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "items"
+			]
 		},
 		"itemText": {
 			"nodeId": "itemText",
@@ -1059,8 +1056,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "items"
+			]
 		}
 	},
 	"handles": [
