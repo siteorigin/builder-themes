@@ -6,11 +6,13 @@
  * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
  */
 import type { PageLayout } from '@catalogue/content';
-import { pageLayout, pageLink } from '@catalogue/content-dsl';
+import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { toRichText } from '@shared/richtext';
 import type { RichTextBlock } from '@shared/richtext';
 import { defaultItems } from '../defaults';
+import { enquiryNotice } from '../work';
+import { STUDIO_LAYOUTS } from './studio';
 
 /** A heading inside a body of text, one level under the section's own. A text line starting with # stays plain text. */
 const subheading = (text: string): RichTextBlock => ({ type: 'h3', spans: [{ text }] });
@@ -28,38 +30,40 @@ const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: def
 
 export const RONDO_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on its own, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
-  pageLayout({ id: 'services', name: 'Services', description: 'An introduction, the services as a ruled list and a closing call to action.', category: 'services', tags: ['services', 'what we do', 'offer'] }, (b) => [
+  pageLayout({ id: 'services', name: 'Services', description: 'The services descend in solid steps beneath the introduction, followed by an invitation to get in touch.', category: 'services', tags: ['services', 'what we do', 'offer'] }, (b) => [
     intro(b),
-    b.place('features.grid'),
+    b.place('features.grid', { eyebrow: '' }, { variant: { layout: 'stair', opening: 'stepped' } }),
     b.place('cta.banner', ctaLinks)
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and the people.', category: 'about', tags: ['about', 'story', 'team', 'who we are'] }, (b) => [
     intro(b),
     // Its button and link would have nowhere to go from the About page itself.
-    b.place('content.media', { eyebrow: 'The studio', actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('content.media', { eyebrow: 'The studio', image: sampleImage('fs-wall'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('team.grid', {}, muted)
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, then a brief form with the email, reply time and next step on a solid field beside it.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry', 'brief'] }, (b) => [
     intro(b),
     // Not connected to any form service until the author connects it; the email beside it is the way in until then.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' })
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: enquiryNotice })
   ]),
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the packages side by side, and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'packages'] }, (b) => [
     intro(b),
     b.place('pricing.plans', { eyebrow: '', ...plans('pricing.plans') }),
     b.place('faq.list', { eyebrow: '', heading: 'Questions about pricing' }, muted)
   ]),
-  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' }, { variant: { display: 'first' } })]),
+
+  ...STUDIO_LAYOUTS,
 
   // Other kinds of page.
   pageLayout({ id: 'process', name: 'How we work', description: 'An introduction, the steps of the work, the questions people ask and a call to action.', category: 'services', tags: ['process', 'how it works', 'steps'] }, (b) => [
     intro(b),
-    b.place('content.steps'),
+    b.place('content.steps', {}, { variant: { opening: 'stepped' } }),
     b.place('faq.list', {}, muted),
     b.place('cta.banner', ctaLinks, dark)
   ]),
   pageLayout({ id: 'team', name: 'Team', description: 'An introduction, the people and a call to action.', category: 'team', tags: ['team', 'people', 'staff', 'who we are'] }, (b) => [intro(b), b.place('team.grid'), b.place('cta.banner', ctaLinks)]),
-  pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [intro(b), b.place('blog.posts', { heading: '', count: 6 })]),
+  pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [intro(b), b.place('blog.posts', { heading: '', count: 6, showDate: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read the note' }, { variant: { layout: 'featured' } })]),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A quiet reading page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal'] }, (b) => [
     intro(b),
     b.place('content.text', {

@@ -82,7 +82,7 @@ export const RONDO_PATTERNS: Pattern[] = [
       images: [
         { image: sampleImage('fs-kettle-cover'), caption: 'Bread bags and a cake box', action: 'image' },
         { image: sampleImage('fs-marrow-detail'), caption: 'Wayfinding signs', action: 'image' },
-        { image: sampleImage('fs-lowtide-detail'), caption: 'A bicycle workshop sign', action: 'image' },
+        { image: sampleImage('fs-lowtide-detail'), caption: 'A bicycle workshop shutter', action: 'image' },
         { image: sampleImage('fs-process'), caption: 'Sketches and colour tests', action: 'image' }
       ]
     }),

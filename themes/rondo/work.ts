@@ -22,14 +22,14 @@ export function markStair(b: ContentBuilder) {
   }, { variant: { layout: 'standing' }, overrides: { container: { base: { 'var:pictureShare': 5 } } } });
 }
 
-export function campaign(b: ContentBuilder, heading: string) {
+export function campaign(b: ContentBuilder, heading: string, anchor?: string) {
   return b.place('hero.cutout', {
     eyebrow: 'Campaigns',
     heading,
     lead: 'From the screen in your hand to the bus on the other side of the road. One pear, drawn to work at both sizes.',
     image: sampleImage('gm-pears'),
     primaryLabel: 'Plan a campaign',
-    primaryLink: pageLink('contact')
+    primaryLink: anchor ? { type: 'anchor', target: anchor } : pageLink('contact')
   }, { variant: { tone: 'brand', framing: 'whole' } });
 }
 
@@ -53,15 +53,16 @@ export function dance(b: ContentBuilder, heading: string) {
   });
 }
 
-export function register(b: ContentBuilder, heading: string, headingLevel = 'h2') {
+export function register(b: ContentBuilder, heading: string, headingLevel = 'h2', initialItem = 1) {
   return b.place('portfolio.index', {
     heading,
     headingLevel,
+    initialItem,
     items: [
       { title: 'Kettle & Fold', discipline: 'Packaging and lettering', date: '2026', image: sampleImage('fs-kettle-cover') },
       { title: 'Marrow Health Co-op', discipline: 'Wayfinding', date: '2025', image: sampleImage('fs-marrow-cover') },
       { title: 'Lowtide Cycles', discipline: 'Identity and signs', date: '2025', image: sampleImage('fs-lowtide-cover') },
-      { title: 'Orchard Row', discipline: 'Packaging', date: '2024', image: sampleImage('fs-orchard-cover') }
+      { title: 'Orchard Row', discipline: 'Print and signage', date: '2024', image: sampleImage('fs-orchard-cover') }
     ]
   });
 }
