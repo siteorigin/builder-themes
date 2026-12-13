@@ -38,9 +38,8 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
-  /* Stronger than on the dark ground: on Evening's light clay, 52% of the dark ink falls under 3:1; 60% holds 3.5:1 or
-     more on every variation's brand colour. */
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+  /* A field and an outline button need the same strength on a cover or brand colour. */
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 }`;
 
 
@@ -1064,6 +1063,8 @@ main:has(> .so-not-found) { display: flex; flex-direction: column; }
 .so-not-found.so-not-found {
   --so-surface-ink: var(--so-color-on-cover); --so-surface-ink-text: var(--so-color-cover);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-cover) 88%, var(--so-color-cover));
+  --so-surface-ink-secondary: currentColor;
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
   container-type: inline-size; overflow: clip; padding-block: var(--so-space-2xl) 0;
   background-color: var(--so-color-cover); color: var(--so-color-on-cover);
 }

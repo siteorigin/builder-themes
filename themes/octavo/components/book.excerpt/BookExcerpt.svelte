@@ -211,7 +211,7 @@
 		--so-surface-ink-text: var(--excerpt-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--excerpt-on-field) 86%, var(--excerpt-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 
 	.excerpt__inner {

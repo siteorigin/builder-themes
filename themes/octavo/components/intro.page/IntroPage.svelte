@@ -127,7 +127,7 @@
 		--so-surface-ink-text: var(--intro-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--intro-on-field) 86%, var(--intro-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 		--intro-quiet: currentColor;
 		padding-block: var(--so-space-section) var(--so-space-xl);
 	}

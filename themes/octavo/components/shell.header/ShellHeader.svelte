@@ -627,7 +627,7 @@
 		--so-surface-ink-text: var(--header-ground);
 		--so-surface-ink-hover: color-mix(in srgb, var(--header-ink) 86%, var(--header-ground));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	/* Stays at the top only when asked. The notice scrolls away first: the header is pinned that far above the window. */
 	.so-header:where(.so-header--sticky:not([data-tall])) {

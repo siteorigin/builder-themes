@@ -116,7 +116,7 @@
 		--so-surface-ink-text: var(--cta-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--cta-on-field) 86%, var(--cta-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	.cta__inner {
 		max-width: var(--so-container-content);

@@ -243,7 +243,7 @@
 		--so-surface-ink-text: var(--edition-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--edition-on-field) 86%, var(--edition-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	.edition__inner:where(.edition--layout-opening .edition__inner) {
 		display: grid;

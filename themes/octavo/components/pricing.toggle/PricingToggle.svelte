@@ -295,7 +295,7 @@
 		--so-surface-ink-text: var(--billing-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--billing-ink) 88%, var(--billing-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	.billing__badge {
 		font-family: var(--so-text-eyebrow-family);

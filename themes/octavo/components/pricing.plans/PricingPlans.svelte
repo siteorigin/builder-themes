@@ -217,7 +217,7 @@
 		--so-surface-ink-text: var(--pricing-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--pricing-ink) 88%, var(--pricing-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	.pricing__badge {
 		font-family: var(--so-text-eyebrow-family);

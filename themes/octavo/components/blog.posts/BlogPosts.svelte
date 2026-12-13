@@ -705,7 +705,7 @@
 		--so-surface-ink-text: var(--posts-cover);
 		--so-surface-ink-hover: color-mix(in srgb, var(--posts-on-cover) 86%, var(--posts-cover));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	:where(.posts--cover-first .posts__card--lead, .posts--cover-second .posts__card--lead, .posts--cover-third .posts__card--lead) > .posts__body {
 		padding: var(--so-space-md) var(--so-space-md) var(--so-space-lg);

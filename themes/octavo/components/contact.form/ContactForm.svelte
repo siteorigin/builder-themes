@@ -1082,7 +1082,7 @@
 		--so-surface-ink-text: var(--form-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--form-on-field) 86%, var(--form-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	:where(.so-form--layout-split) :is(.so-form__eyebrow, .so-form__lead) {
 		color: inherit;
@@ -1280,7 +1280,7 @@
 		--so-surface-ink-text: var(--form-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--form-on-field) 86%, var(--form-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 		grid-column: 1 / -1;
 		margin-inline: calc(-1 * var(--form-bleed));
 		padding: var(--so-space-lg) var(--form-bleed) var(--so-space-2xl);

@@ -159,7 +159,7 @@
 		--so-surface-ink-text: var(--hero-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--hero-on-field) 86%, var(--hero-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 		--hero-muted: var(--hero-on-field);
 		--hero-kicker: var(--hero-on-field);
 	}
