@@ -324,6 +324,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     description: 'A list of services and prices grouped by category; a restaurant’s menu works the same way, with each dish under its course',
     props: {
       heading: 'Prices for common jobs',
+      filterByCategory: true, filterLabel: 'Type of alteration',
       lead: 'Most alterations are ready in a week.',
       items: [
         { category: 'Trousers', name: 'Shorten hems', price: '$18', description: 'Plain or cuffed.', tags: '' },

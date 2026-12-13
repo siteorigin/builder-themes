@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Menu / price list",
-	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"description": "List rates, services, dishes or back issues by category. Give each a price, terms, a link and short labels. Add a category filter for longer lists.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -25,13 +25,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "What a subscription costs, and what comes with it",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 192
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,7 +72,32 @@
 			"label": "Supporting text",
 			"default": "Prices are in US dollars. Postage inside the US is included; abroad it is $24 a year, or $6 an issue.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 500
+		},
+		"filterByCategory": {
+			"type": "boolean",
+			"label": "Filter by category",
+			"default": false,
+			"description": "Add a selector when at least two categories are named. Uncategorised items appear under All.",
+			"group": "Browsing"
+		},
+		"filterLabel": {
+			"type": "string",
+			"label": "Filter label",
+			"default": "",
+			"maxLength": 72,
+			"description": "Leave blank for the site language.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "filterByCategory",
+						"equals": true
+					}
+				}
+			],
+			"group": "Browsing"
 		},
 		"items": {
 			"type": "list",
@@ -81,32 +108,53 @@
 					"type": "string",
 					"label": "Course or category",
 					"default": "",
-					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first.",
+					"maxLength": 96
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Item name",
+					"default": "Back issues",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 140
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+					"description": "Enter the amount with currency, or a short phrase such as “From $85” or “By quote”.",
+					"maxLength": 80
+				},
+				"period": {
+					"type": "string",
+					"label": "Unit or period",
+					"default": "",
+					"maxLength": 90,
+					"description": "Small words after the amount, such as “an issue”, “for two” or “a year”. Appears only with a price."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 480
 				},
 				"tags": {
 					"type": "string",
 					"label": "Badges",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas.",
+					"maxLength": 140
+				},
+				"link": {
+					"type": "link",
+					"label": "Item link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Optional. The name can open an order page, a booking form or an email."
 				}
 			},
 			"default": [
@@ -114,25 +162,40 @@
 					"id": "item-1",
 					"category": "Subscriptions",
 					"name": "Online",
-					"price": "$6 a month",
+					"price": "$6",
 					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
 				},
 				{
 					"id": "item-2",
 					"category": "Subscriptions",
 					"name": "Print and online",
-					"price": "$80 a year",
+					"price": "$80",
 					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
-					"tags": "Postage included in the US"
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-3",
 					"category": "Subscriptions",
 					"name": "Student",
-					"price": "$30 a year",
+					"price": "$30",
 					"description": "Online, with a current student email address. Renews at the student rate while you study.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-4",
@@ -140,23 +203,38 @@
 					"name": "The winter issue",
 					"price": "$22",
 					"description": "Issue 14, posted within three working days of your order.",
-					"tags": "In print now"
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				},
 				{
 					"id": "item-5",
 					"category": "Single issues",
 					"name": "Back issues",
-					"price": "$18 each",
+					"price": "$18",
 					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
 				},
 				{
 					"id": "item-6",
 					"category": "Libraries and schools",
 					"name": "Institutional subscription",
-					"price": "$300 a year",
+					"price": "$300",
 					"description": "Two printed copies of each issue, and online access for everyone on your network.",
-					"tags": "Invoiced"
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-7",
@@ -164,7 +242,12 @@
 					"name": "Classroom sets",
 					"price": "By quote",
 					"description": "Thirty copies of any issue, with a reading guide for teachers.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				}
 			],
 			"max": 100,
@@ -177,7 +260,8 @@
 			"default": "Libraries and schools can be invoiced. Every essay from an issue that is out of print is in the archive.",
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 600
 		}
 	},
 	"copyFields": [
@@ -243,7 +327,6 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
 				"rowGap"
 			],
 			"variables": {
@@ -307,6 +390,53 @@
 		"terms": {
 			"nodeId": "terms",
 			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"measure": {
+			"nodeId": "measure",
+			"label": "Section width",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Item descriptions",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Item labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"filterLabel": {
+			"nodeId": "filterLabel",
+			"label": "Filter label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"filterCount": {
+			"nodeId": "filterCount",
+			"label": "Result count",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Units and periods",
 			"styleControls": [
 				"textStyle",
 				"color"

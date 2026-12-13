@@ -300,6 +300,7 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
     b.place('pricing.menu', {
       ...title,
       lead: 'Every notice is marked as the sponsor’s. Prices are in US dollars.',
+      filterByCategory: true, filterLabel: 'Where your notice appears',
       items: [
         { category: 'In the letter', name: 'One letter', price: '$250', description: 'Your name at the top and a paragraph of up to 80 words near the end, with one link.', tags: '' },
         { category: 'In the letter', name: 'Four in a row', price: '$900', description: 'The same place in four letters, with a different paragraph each week if you like.', tags: 'Book four weeks ahead' },

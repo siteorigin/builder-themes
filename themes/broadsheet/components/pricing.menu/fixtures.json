@@ -12,25 +12,40 @@
 					"id": "item-1",
 					"category": "Subscriptions",
 					"name": "Online",
-					"price": "$6 a month",
+					"price": "$6",
 					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
 				},
 				{
 					"id": "item-2",
 					"category": "Subscriptions",
 					"name": "Print and online",
-					"price": "$80 a year",
+					"price": "$80",
 					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
-					"tags": "Postage included in the US"
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-3",
 					"category": "Subscriptions",
 					"name": "Student",
-					"price": "$30 a year",
+					"price": "$30",
 					"description": "Online, with a current student email address. Renews at the student rate while you study.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-4",
@@ -38,23 +53,38 @@
 					"name": "The winter issue",
 					"price": "$22",
 					"description": "Issue 14, posted within three working days of your order.",
-					"tags": "In print now"
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				},
 				{
 					"id": "item-5",
 					"category": "Single issues",
 					"name": "Back issues",
-					"price": "$18 each",
+					"price": "$18",
 					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
 				},
 				{
 					"id": "item-6",
 					"category": "Libraries and schools",
 					"name": "Institutional subscription",
-					"price": "$300 a year",
+					"price": "$300",
 					"description": "Two printed copies of each issue, and online access for everyone on your network.",
-					"tags": "Invoiced"
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-7",
@@ -62,15 +92,25 @@
 					"name": "Classroom sets",
 					"price": "By quote",
 					"description": "Thirty copies of any issue, with a reading guide for teachers.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				},
 				{
 					"id": "item-8",
 					"category": "Libraries, schools and other institutions that want the Review for their readers",
 					"name": "An institutional subscription for a university library with several campuses and a reading room open to the public",
-					"price": "From $300 a year, by quote above five sites",
+					"price": "From $300",
 					"description": "Two printed copies of each issue for each site, online access for everyone on your network and through your proxy, and the full index as a spreadsheet each season.",
-					"tags": "Invoiced, Network access, Index included"
+					"tags": "Invoiced, Network access, Index included",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year, by quote above five sites"
 				}
 			]
 		}
@@ -82,25 +122,40 @@
 					"id": "item-1",
 					"category": "",
 					"name": "Online",
-					"price": "$6 a month",
+					"price": "$6",
 					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
 				},
 				{
 					"id": "item-2",
 					"category": "",
 					"name": "Print and online",
-					"price": "$80 a year",
+					"price": "$80",
 					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
-					"tags": "Postage included in the US"
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-3",
 					"category": "",
 					"name": "Student",
-					"price": "$30 a year",
+					"price": "$30",
 					"description": "Online, with a current student email address. Renews at the student rate while you study.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-4",
@@ -108,7 +163,12 @@
 					"name": "The winter issue",
 					"price": "$22",
 					"description": "Issue 14, posted within three working days of your order.",
-					"tags": "In print now"
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				}
 			]
 		}
@@ -120,9 +180,14 @@
 					"id": "item-1",
 					"category": "Subscriptions",
 					"name": "Print and online",
-					"price": "$80 a year",
+					"price": "$80",
 					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
-					"tags": "Postage included in the US"
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				}
 			]
 		}
@@ -153,7 +218,12 @@
 					"name": "Cut and finish",
 					"price": "$48",
 					"description": "Wash, cut and a blow-dry.",
-					"tags": "45 min"
+					"tags": "45 min",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				},
 				{
 					"id": "item-2",
@@ -161,7 +231,12 @@
 					"name": "Clipper cut",
 					"price": "$28",
 					"description": "One grade all over, or a fade.",
-					"tags": "20 min"
+					"tags": "20 min",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				},
 				{
 					"id": "item-3",
@@ -169,7 +244,12 @@
 					"name": "Full colour",
 					"price": "From $95",
 					"description": "Root to tip, one shade.",
-					"tags": "2 hours, Patch test"
+					"tags": "2 hours, Patch test",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				},
 				{
 					"id": "item-4",
@@ -177,7 +257,12 @@
 					"name": "Highlights",
 					"price": "From $120",
 					"description": "Half or full head.",
-					"tags": "2 hours"
+					"tags": "2 hours",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				}
 			]
 		},
@@ -199,8 +284,11 @@
 		}
 	},
 	"sheet": {
-		"variant": {
+		"variants": {
 			"layout": "sheet"
+		},
+		"props": {
+			"filterByCategory": true
 		}
 	},
 	"split-least": {
@@ -210,25 +298,40 @@
 					"id": "item-1",
 					"category": "",
 					"name": "Online",
-					"price": "$6 a month",
+					"price": "$6",
 					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
 				},
 				{
 					"id": "item-2",
 					"category": "",
 					"name": "Print and online",
-					"price": "$80 a year",
+					"price": "$80",
 					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
-					"tags": "Postage included in the US"
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-3",
 					"category": "",
 					"name": "Student",
-					"price": "$30 a year",
+					"price": "$30",
 					"description": "Online, with a current student email address. Renews at the student rate while you study.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-4",
@@ -236,7 +339,12 @@
 					"name": "The winter issue",
 					"price": "$22",
 					"description": "Issue 14, posted within three working days of your order.",
-					"tags": "In print now"
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				}
 			]
 		},
@@ -255,25 +363,40 @@
 					"id": "item-1",
 					"category": "",
 					"name": "Online",
-					"price": "$6 a month",
+					"price": "$6",
 					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
 				},
 				{
 					"id": "item-2",
 					"category": "",
 					"name": "Print and online",
-					"price": "$80 a year",
+					"price": "$80",
 					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
-					"tags": "Postage included in the US"
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-3",
 					"category": "",
 					"name": "Student",
-					"price": "$30 a year",
+					"price": "$30",
 					"description": "Online, with a current student email address. Renews at the student rate while you study.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-4",
@@ -281,7 +404,12 @@
 					"name": "The winter issue",
 					"price": "$22",
 					"description": "Issue 14, posted within three working days of your order.",
-					"tags": "In print now"
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				}
 			]
 		},
@@ -300,25 +428,40 @@
 					"id": "item-1",
 					"category": "",
 					"name": "Online",
-					"price": "$6 a month",
+					"price": "$6",
 					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
 				},
 				{
 					"id": "item-2",
 					"category": "",
 					"name": "Print and online",
-					"price": "$80 a year",
+					"price": "$80",
 					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
-					"tags": "Postage included in the US"
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-3",
 					"category": "",
 					"name": "Student",
-					"price": "$30 a year",
+					"price": "$30",
 					"description": "Online, with a current student email address. Renews at the student rate while you study.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
 				},
 				{
 					"id": "item-4",
@@ -326,7 +469,12 @@
 					"name": "The winter issue",
 					"price": "$22",
 					"description": "Issue 14, posted within three working days of your order.",
-					"tags": "In print now"
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
 				}
 			]
 		},
@@ -364,5 +512,1798 @@
 				}
 			}
 		}
+	},
+	"category-index": {
+		"props": {
+			"filterByCategory": true,
+			"filterLabel": "Type of order"
+		}
+	},
+	"narrow-card": {
+		"props": {
+			"filterByCategory": true
+		},
+		"overrides": {
+			"measure": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			}
+		}
+	},
+	"narrow-sheet": {
+		"props": {
+			"filterByCategory": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "sheet"
+		},
+		"overrides": {
+			"measure": {
+				"base": {
+					"maxWidth": "25rem"
+				}
+			}
+		}
+	},
+	"narrow-terms": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Online",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Print and online",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Student",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-4",
+					"category": "",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "sheet"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:ratesShare": 10
+				}
+			},
+			"measure": {
+				"base": {
+					"maxWidth": "29rem"
+				}
+			}
+		}
+	},
+	"no-content": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"name": "",
+					"category": "",
+					"description": "",
+					"tags": "",
+					"period": "",
+					"price": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "",
+					"category": "Left blank",
+					"description": "",
+					"tags": " , 、، ，",
+					"period": "each",
+					"price": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/empty"
+					},
+					"id": "item-2"
+				}
+			],
+			"filterByCategory": true
+		}
+	},
+	"incomplete": {
+		"props": {
+			"filterByCategory": true,
+			"items": [
+				{
+					"name": "",
+					"category": "",
+					"description": "",
+					"tags": "",
+					"period": "",
+					"price": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "",
+					"category": "",
+					"description": "",
+					"tags": "",
+					"period": "an hour",
+					"price": "$0",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "On request",
+					"category": "",
+					"description": "",
+					"tags": "",
+					"period": "each",
+					"price": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/booking"
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "",
+					"category": "Members",
+					"description": "Free to members",
+					"tags": "",
+					"period": "",
+					"price": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-4"
+				},
+				{
+					"name": "",
+					"category": "  members  ",
+					"description": "",
+					"tags": ", Online , postal, ",
+					"period": "",
+					"price": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-5"
+				},
+				{
+					"name": "Non-members",
+					"category": "Other enquiries",
+					"description": "",
+					"tags": "",
+					"period": "",
+					"price": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "item-6"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Individual rates",
+					"name": "Online",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-0"
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-2",
+					"category": "  individual   rates ",
+					"name": "Print and online",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-1"
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-3",
+					"category": "INDIVIDUAL RATES",
+					"name": "Student",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-2"
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-4",
+					"category": "Single copies",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-3"
+					},
+					"period": ""
+				},
+				{
+					"id": "item-5",
+					"category": "Earlier issues",
+					"name": "Back issues",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-4"
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-6",
+					"category": "Institutions",
+					"name": "Institutional subscription",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read-5"
+					},
+					"period": "a year"
+				}
+			],
+			"filterByCategory": true,
+			"filterLabel": "Choose your rate"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"long-card": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Library study and research support",
+					"name": "Beeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+					"price": "Consultationsxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "Axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/study"
+					},
+					"period": "Eachhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+				},
+				{
+					"id": "item-2",
+					"category": "Subscriptions",
+					"name": "Student",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				}
+			],
+			"filterByCategory": true,
+			"filterLabel": "People with access through a library or a reading group"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "sheet"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Year 2000",
+					"name": "Volume 1",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-2",
+					"category": "Year 2000",
+					"name": "Volume 2",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-3",
+					"category": "Year 2000",
+					"name": "Volume 3",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-4",
+					"category": "Year 2000",
+					"name": "Volume 4",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-5",
+					"category": "Year 2001",
+					"name": "Volume 5",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-6",
+					"category": "Year 2001",
+					"name": "Volume 6",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-7",
+					"category": "Year 2001",
+					"name": "Volume 7",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-8",
+					"category": "Year 2001",
+					"name": "Volume 8",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-9",
+					"category": "Year 2002",
+					"name": "Volume 9",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-10",
+					"category": "Year 2002",
+					"name": "Volume 10",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-11",
+					"category": "Year 2002",
+					"name": "Volume 11",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-12",
+					"category": "Year 2002",
+					"name": "Volume 12",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-13",
+					"category": "Year 2003",
+					"name": "Volume 13",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-14",
+					"category": "Year 2003",
+					"name": "Volume 14",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-15",
+					"category": "Year 2003",
+					"name": "Volume 15",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-16",
+					"category": "Year 2003",
+					"name": "Volume 16",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-17",
+					"category": "Year 2004",
+					"name": "Volume 17",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-18",
+					"category": "Year 2004",
+					"name": "Volume 18",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-19",
+					"category": "Year 2004",
+					"name": "Volume 19",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-20",
+					"category": "Year 2004",
+					"name": "Volume 20",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-21",
+					"category": "Year 2005",
+					"name": "Volume 21",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-22",
+					"category": "Year 2005",
+					"name": "Volume 22",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-23",
+					"category": "Year 2005",
+					"name": "Volume 23",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-24",
+					"category": "Year 2005",
+					"name": "Volume 24",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-25",
+					"category": "Year 2006",
+					"name": "Volume 25",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-26",
+					"category": "Year 2006",
+					"name": "Volume 26",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-27",
+					"category": "Year 2006",
+					"name": "Volume 27",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-28",
+					"category": "Year 2006",
+					"name": "Volume 28",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-29",
+					"category": "Year 2007",
+					"name": "Volume 29",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-30",
+					"category": "Year 2007",
+					"name": "Volume 30",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-31",
+					"category": "Year 2007",
+					"name": "Volume 31",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-32",
+					"category": "Year 2007",
+					"name": "Volume 32",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-33",
+					"category": "Year 2008",
+					"name": "Volume 33",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-34",
+					"category": "Year 2008",
+					"name": "Volume 34",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-35",
+					"category": "Year 2008",
+					"name": "Volume 35",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-36",
+					"category": "Year 2008",
+					"name": "Volume 36",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-37",
+					"category": "Year 2009",
+					"name": "Volume 37",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-38",
+					"category": "Year 2009",
+					"name": "Volume 38",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-39",
+					"category": "Year 2009",
+					"name": "Volume 39",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-40",
+					"category": "Year 2009",
+					"name": "Volume 40",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-41",
+					"category": "Year 2010",
+					"name": "Volume 41",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-42",
+					"category": "Year 2010",
+					"name": "Volume 42",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-43",
+					"category": "Year 2010",
+					"name": "Volume 43",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-44",
+					"category": "Year 2010",
+					"name": "Volume 44",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-45",
+					"category": "Year 2011",
+					"name": "Volume 45",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-46",
+					"category": "Year 2011",
+					"name": "Volume 46",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-47",
+					"category": "Year 2011",
+					"name": "Volume 47",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-48",
+					"category": "Year 2011",
+					"name": "Volume 48",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-49",
+					"category": "Year 2012",
+					"name": "Volume 49",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-50",
+					"category": "Year 2012",
+					"name": "Volume 50",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-51",
+					"category": "Year 2012",
+					"name": "Volume 51",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-52",
+					"category": "Year 2012",
+					"name": "Volume 52",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-53",
+					"category": "Year 2013",
+					"name": "Volume 53",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-54",
+					"category": "Year 2013",
+					"name": "Volume 54",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-55",
+					"category": "Year 2013",
+					"name": "Volume 55",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-56",
+					"category": "Year 2013",
+					"name": "Volume 56",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-57",
+					"category": "Year 2014",
+					"name": "Volume 57",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-58",
+					"category": "Year 2014",
+					"name": "Volume 58",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-59",
+					"category": "Year 2014",
+					"name": "Volume 59",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-60",
+					"category": "Year 2014",
+					"name": "Volume 60",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-61",
+					"category": "Year 2015",
+					"name": "Volume 61",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-62",
+					"category": "Year 2015",
+					"name": "Volume 62",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-63",
+					"category": "Year 2015",
+					"name": "Volume 63",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-64",
+					"category": "Year 2015",
+					"name": "Volume 64",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-65",
+					"category": "Year 2016",
+					"name": "Volume 65",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-66",
+					"category": "Year 2016",
+					"name": "Volume 66",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-67",
+					"category": "Year 2016",
+					"name": "Volume 67",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-68",
+					"category": "Year 2016",
+					"name": "Volume 68",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-69",
+					"category": "Year 2017",
+					"name": "Volume 69",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-70",
+					"category": "Year 2017",
+					"name": "Volume 70",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-71",
+					"category": "Year 2017",
+					"name": "Volume 71",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-72",
+					"category": "Year 2017",
+					"name": "Volume 72",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-73",
+					"category": "Year 2018",
+					"name": "Volume 73",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-74",
+					"category": "Year 2018",
+					"name": "Volume 74",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-75",
+					"category": "Year 2018",
+					"name": "Volume 75",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-76",
+					"category": "Year 2018",
+					"name": "Volume 76",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-77",
+					"category": "Year 2019",
+					"name": "Volume 77",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-78",
+					"category": "Year 2019",
+					"name": "Volume 78",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-79",
+					"category": "Year 2019",
+					"name": "Volume 79",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-80",
+					"category": "Year 2019",
+					"name": "Volume 80",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-81",
+					"category": "Year 2020",
+					"name": "Volume 81",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-82",
+					"category": "Year 2020",
+					"name": "Volume 82",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-83",
+					"category": "Year 2020",
+					"name": "Volume 83",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-84",
+					"category": "Year 2020",
+					"name": "Volume 84",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-85",
+					"category": "Year 2021",
+					"name": "Volume 85",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-86",
+					"category": "Year 2021",
+					"name": "Volume 86",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-87",
+					"category": "Year 2021",
+					"name": "Volume 87",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-88",
+					"category": "Year 2021",
+					"name": "Volume 88",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-89",
+					"category": "Year 2022",
+					"name": "Volume 89",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-90",
+					"category": "Year 2022",
+					"name": "Volume 90",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-91",
+					"category": "Year 2022",
+					"name": "Volume 91",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-92",
+					"category": "Year 2022",
+					"name": "Volume 92",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-93",
+					"category": "Year 2023",
+					"name": "Volume 93",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-94",
+					"category": "Year 2023",
+					"name": "Volume 94",
+					"price": "$30",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-95",
+					"category": "Year 2023",
+					"name": "Volume 95",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-96",
+					"category": "Year 2023",
+					"name": "Volume 96",
+					"price": "$18",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "each"
+				},
+				{
+					"id": "item-97",
+					"category": "Year 2024",
+					"name": "Volume 97",
+					"price": "$300",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				},
+				{
+					"id": "item-98",
+					"category": "Year 2024",
+					"name": "Volume 98",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": ""
+				},
+				{
+					"id": "item-99",
+					"category": "Year 2024",
+					"name": "Volume 99",
+					"price": "$6",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a month"
+				},
+				{
+					"id": "item-100",
+					"category": "Year 2024",
+					"name": "Volume 100",
+					"price": "$80",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"period": "a year"
+				}
+			],
+			"filterByCategory": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"ar": {
+		"props": {
+			"filterByCategory": true,
+			"heading": "نهاية الخط",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"name": "نهاية الخط",
+					"category": "القراءة",
+					"description": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"tags": "فردي، ثنائي",
+					"period": "",
+					"price": "$12–$15",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "على ضفة النهر",
+					"category": "المحطة",
+					"description": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"tags": "فردي، ثنائي",
+					"period": "",
+					"price": "$12–$15",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "قاعات القراءة",
+					"category": "القراءة",
+					"description": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"tags": "فردي، ثنائي",
+					"period": "",
+					"price": "$12–$15",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"id": "item-3"
+				},
+				{
+					"name": "جسر المدينة",
+					"category": "المحطة",
+					"description": "رسومات للمدينة قبل إعادة بناء الجسر.",
+					"tags": "فردي، ثنائي",
+					"period": "",
+					"price": "$12–$15",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"ja": {
+		"props": {
+			"filterByCategory": true,
+			"heading": "市立図書館",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"name": "市立図書館",
+					"category": "印刷",
+					"description": "平日は午後十時まで開いています。",
+					"tags": "二人、週末",
+					"period": "",
+					"price": "$12–$15",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "最終電車",
+					"category": "ウェブ",
+					"description": "終電のあともホームは明るい。",
+					"tags": "二人、週末",
+					"period": "",
+					"price": "$12–$15",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"id": "item-2"
+				},
+				{
+					"name": "橋の上から",
+					"category": "印刷",
+					"description": "古い橋を渡ってみた。",
+					"tags": "二人、週末",
+					"period": "",
+					"price": "$12–$15",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"id": "item-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"lang": "ja"
 	}
 }
