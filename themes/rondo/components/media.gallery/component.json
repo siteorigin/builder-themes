@@ -157,6 +157,40 @@
 			"maxLength": 80,
 			"group": "Labels",
 			"description": "The words before a picture number when a link has neither a caption nor alternative text."
+		},
+		"columns": {
+			"type": "enum",
+			"label": "Sheet columns",
+			"default": "auto",
+			"description": "The most pictures in a row. Automatic balances the last row. A narrow gallery uses fewer columns.",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "2",
+					"label": "Two"
+				},
+				{
+					"value": "3",
+					"label": "Three"
+				},
+				{
+					"value": "4",
+					"label": "Four"
+				}
+			],
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "sheet"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [

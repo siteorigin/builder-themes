@@ -50,6 +50,8 @@
 	const marks = $derived(variant_layout !== 'large' && markStyle !== 'none');
 	const present = (item) => so_editing === true || has(item.title) || has(item.description) || (marks && has(item.image)) || (has(item.linkLabel) && has(item.link));
 	const count = $derived(items.filter(present).length);
+	// Five, six and nine services finish with a fuller last row on a three-column stair.
+	const thirds = $derived([3, 5, 6, 9].includes(count));
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -69,7 +71,7 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul data-count={count} hidden={!count} class={['features__grid', so_o?.grid]}>
+			<ul data-count={count} data-thirds={thirds || undefined} hidden={!count} class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
 					<li hidden={!present(item)} class={['features__card', has(item.linkLabel) && has(item.link) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if marks && (has(item.image) || has(item.icon))}
@@ -616,7 +618,7 @@
 		grid-template-columns: 2.25ch minmax(0, 1fr);
 	}
 	:where(.features--layout-stair) .features__grid {
-		--features-fall: calc(var(--so-space-2xl) * var(--features-stair) / 100);
+		--features-fall: 0px;
 		grid-template-columns: repeat(var(--features-count, 1), minmax(0, 1fr));
 		padding-block-end: calc(var(--features-fall) * (var(--features-count, 1) - 1));
 	}
@@ -634,7 +636,7 @@
 	@container service-stair (min-width: 36rem) {
 		:where(.features--layout-stair) .features__grid:where(:not([data-count='1'])) {
 			--features-count: 2;
-			--features-fall: calc(var(--so-space-xl) * var(--features-stair) / 100);
+			--features-fall: calc(min(var(--so-space-xl), var(--so-space-step, var(--so-space-xl))) * var(--features-stair) / 100);
 		}
 		:where(.features--layout-stair) .features__card {
 			padding-block-end: var(--so-space-xl);
@@ -645,11 +647,21 @@
 		}
 	}
 	@container service-stair (min-width: 46rem) {
-		:where(.features--layout-stair) .features__grid:where([data-count='3']) {
+		:where(.features--layout-stair) .features__grid:where([data-thirds]) {
 			--features-count: 3;
 		}
-		:where(.features--layout-stair) .features__card:where([data-count='3'] > :nth-child(3 of :not([hidden]))) {
+		:where(.features--layout-stair) .features__card:where([data-thirds] > :nth-child(3n + 1 of :not([hidden]))) {
+			--features-offset: 0;
+		}
+		:where(.features--layout-stair) .features__card:where([data-thirds] > :nth-child(3n + 2 of :not([hidden]))) {
+			--features-offset: 1;
+		}
+		:where(.features--layout-stair) .features__card:where([data-thirds] > :nth-child(3n of :not([hidden]))) {
 			--features-offset: 2;
+		}
+		/* In a run of three the same colour repeats directly underneath. Give the two jobs a boundary. */
+		:where(.features--layout-stair) .features__card:where([data-thirds] > :nth-child(n + 4 of :not([hidden]))) {
+			border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 		}
 		:where(.features--layout-stair) .features__card:where([data-count='1'] > *) {
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -666,15 +678,17 @@
 		}
 	}
 	@container service-stair (min-width: 60rem) {
-		:where(.features--layout-stair) .features__grid:where(:has(> :nth-child(4 of :not([hidden])))) {
+		:where(.features--layout-stair) .features__grid {
+			--features-fall: calc(var(--so-space-step, var(--so-space-2xl)) * var(--features-stair) / 100);
+		}
+		:where(.features--layout-stair) .features__grid:where(:not([data-thirds]):has(> :nth-child(4 of :not([hidden])))) {
 			--features-count: 4;
-			--features-fall: calc(var(--so-space-2xl) * var(--features-stair) / 100);
 			grid-auto-rows: minmax(22rem, auto);
 		}
-		:where(.features--layout-stair) .features__card:where(:nth-child(4n + 3 of :not([hidden]))) {
+		:where(.features--layout-stair) .features__card:where(:not([data-thirds]) > :nth-child(4n + 3 of :not([hidden]))) {
 			--features-offset: 2;
 		}
-		:where(.features--layout-stair) .features__card:where(:nth-child(4n + 4 of :not([hidden]))) {
+		:where(.features--layout-stair) .features__card:where(:not([data-thirds]) > :nth-child(4n + 4 of :not([hidden]))) {
 			--features-offset: 3;
 		}
 	}

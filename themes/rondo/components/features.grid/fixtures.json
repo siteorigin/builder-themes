@@ -1300,5 +1300,91 @@
       "markStyle": "auto",
       "showNumbers": false
     }
+  },
+  "six-steps": { "variants": { "layout": "stair" } },
+  "nine-steps": {
+    "variants": { "layout": "stair" },
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Brand strategy",
+          "description": "A half-day workshop and a one-page brief: who it is for, what it says and what you stop saying.",
+          "linkLabel": "Book a workshop",
+          "link": { "type": "url", "target": "https://example.com/services/1" }
+        },
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Identity design",
+          "description": "Logo, type, colour and a small set of rules, drawn on paper first and delivered as files you can use.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/services/2" }
+        },
+        {
+          "id": "item-3",
+          "icon": "palette",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Print and packaging",
+          "description": "Cards, stationery, labels and boxes, designed to the millimetre and proofed before anything is printed.",
+          "linkLabel": "Browse the print shelf",
+          "link": { "type": "url", "target": "https://example.com/services/3" }
+        },
+        {
+          "id": "item-4",
+          "icon": "app-window",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Websites",
+          "description": "Pages designed in the browser and built so you can edit the words and swap the pictures yourself.",
+          "linkLabel": "See the sites",
+          "link": { "type": "url", "target": "https://example.com/services/4" }
+        },
+        {
+          "id": "item-5",
+          "icon": "layout-grid",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design systems",
+          "description": "Type, colour and components set out once, so every new page and poster still looks like yours.",
+          "linkLabel": "Read the guide",
+          "link": { "type": "url", "target": "https://example.com/services/5" }
+        },
+        {
+          "id": "item-6",
+          "icon": "wrench",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Care and updates",
+          "description": "Small changes and new pages after launch, booked by the hour or as a monthly plan.",
+          "linkLabel": "Ask about support",
+          "link": { "type": "url", "target": "https://example.com/services/6" }
+        },
+        {
+          "id": "list-7",
+          "title": "Art direction",
+          "description": "The concept for a shoot, a shot list and a hand on set.",
+          "icon": "camera",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "list-8",
+          "title": "Lettering",
+          "description": "A few words drawn for an entrance, a book jacket or a full alphabet.",
+          "icon": "type",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "list-9",
+          "title": "Editorial",
+          "description": "Magazines and catalogues, from the first flatplan to a print-ready file.",
+          "icon": "book-open",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    }
   }
 }

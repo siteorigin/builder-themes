@@ -25,6 +25,7 @@
 		variant_layout = 'paired',
 		numbered = true,
 		stepped = true,
+		columns = 'auto',
 		pictureLabel = 'View project',
 		so_eager = false,
 		so_text,
@@ -41,6 +42,15 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** The pictures shown: every slot while the owner edits, so an empty one can be filled; only the filled ones otherwise. */
 	const shown = $derived(so_editing === true ? images : images.filter((item) => has(item.image)));
+	// Keep complete rows for four or eight prints. A long sheet can use an extra column to avoid
+	// leaving a single picture in its last row. An explicit choice never reserves an empty column.
+	const across = $derived.by(() => {
+		const count = shown.length;
+		if (columns !== 'auto') return Math.min(count, Number(columns));
+		if (count <= 2 || count === 4) return 2;
+		if (count >= 7 && (count % 4 === 0 || (count % 3 === 1 && count % 4 !== 1))) return 4;
+		return 3;
+	});
 	/**
 	 * What a picture that opens full size shows here: its smaller copies, so the full one loads only when opened. One
 	 * whose largest copy is still too small for a phone's frame (a 1024px original's is 480px) shows itself instead.
@@ -55,7 +65,10 @@
 		if (shown.length === 1 || (variant_layout === 'paired' && last && shown.length % 2 === 1)) {
 			return '(min-width: 1280px) 1200px, 100vw';
 		}
-		if (variant_layout === 'sheet' && shown.length > 2) return '(min-width: 1280px) 390px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
+		if (variant_layout === 'sheet') {
+			const width = across === 4 ? '25vw' : across === 3 ? '33vw' : '50vw';
+			return `auto, (min-width: 1180px) ${width}, (min-width: 640px) 50vw, 100vw`;
+		}
 		if (variant_layout === 'notes') return '(min-width: 1280px) 900px, (min-width: 768px) 75vw, 100vw';
 		return '(min-width: 1280px) 800px, (min-width: 1024px) 66vw, (min-width: 768px) 50vw, 100vw';
 	};
@@ -87,7 +100,7 @@
 			</div>
 		{/if}
 		{#if has(shown)}
-			<ul role="list" class={['gallery__grid', shown.length === 2 && 'gallery__grid--pair', so_o?.grid]}>
+			<ul role="list" class={['gallery__grid', so_o?.grid]} data-columns={variant_layout === 'sheet' ? across : undefined}>
 				{#each images ?? [] as item (item.id)}
 					{#if shown.includes(item)}
 						{@const linked = item.action === 'link' && has(item.link)}
@@ -142,6 +155,7 @@
 	}
 
 	.gallery__inner {
+		container: prints / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-3xl);
@@ -285,7 +299,7 @@
 	}
 
 	@media (min-width: 768px) {
-		.gallery__grid {
+		:where(.gallery--paired) .gallery__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.gallery--stepped) .gallery__item:where(:nth-child(even)) {
@@ -353,7 +367,7 @@
 		}
 	}
 	/* Sheet keeps every picture on one trim. A run of notes puts each one beside its caption. */
-	@media (min-width: 640px) {
+	@container prints (min-width: 33rem) {
 		:where(.gallery--sheet) .gallery__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -383,9 +397,14 @@
 			grid-area: 1 / 2;
 		}
 	}
-	@media (min-width: 1024px) {
-		:where(.gallery--sheet) .gallery__grid:where(:not(.gallery__grid--pair)) {
+	@container prints (min-width: 51rem) {
+		.gallery__grid:where([data-columns='3'], [data-columns='4']:has(> :nth-child(5))) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	@container prints (min-width: 64rem) {
+		.gallery__grid:where([data-columns='4']) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
 	@media print {
