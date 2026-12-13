@@ -236,5 +236,17 @@
 				}
 			]
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"rowGap": "32px"
+				}
+			}
+		}
 	}
 }

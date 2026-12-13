@@ -1,0 +1,100 @@
+{
+	"whole": {
+		"props": {
+			"heading": "Strong enough for what?",
+			"answers": [
+				{
+					"id": "answer-1",
+					"text": "Getting up off the floor."
+				},
+				{
+					"id": "answer-2",
+					"text": "Three flights, with the shopping."
+				},
+				{
+					"id": "answer-3",
+					"text": "Lifting something heavy."
+				},
+				{
+					"id": "answer-4",
+					"text": "Whatever you say."
+				}
+			],
+			"text": "It is the first thing I ask."
+		}
+	},
+	"long": {
+		"props": {
+			"answers": [
+				{
+					"id": "answer-1",
+					"text": "A longer answer that somebody gives"
+				},
+				{
+					"id": "answer-2",
+					"text": "One that runs to the end of its line and goes on to another"
+				},
+				{
+					"id": "answer-3",
+					"text": "A third"
+				},
+				{
+					"id": "answer-4",
+					"text": "Another long one at nearly the largest size"
+				},
+				{
+					"id": "answer-5",
+					"text": "Five"
+				},
+				{
+					"id": "answer-6",
+					"text": "A last answer that is far too long"
+				}
+			]
+		}
+	},
+	"two": {
+		"props": {
+			"answers": [
+				{
+					"id": "answer-1",
+					"text": "This."
+				},
+				{
+					"id": "answer-2",
+					"text": "And this."
+				}
+			]
+		}
+	},
+	"every-size": {
+		"props": {
+			"answers": [
+				{
+					"id": "answer-1",
+					"text": "One"
+				},
+				{
+					"id": "answer-2",
+					"text": "Two"
+				},
+				{
+					"id": "answer-3",
+					"text": "Three"
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			}
+		}
+	}
+}

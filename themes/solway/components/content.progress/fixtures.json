@@ -1,0 +1,122 @@
+{
+	"dark": {
+		"props": {
+			"eyebrow": "The plan",
+			"note": "The height of a column is how hard the week is.",
+			"actionLabel": "Read about the programme",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"steep-start": {
+		"props": {
+			"stages": [
+				{
+					"id": "a",
+					"when": "Weeks 1 to 3",
+					"title": "Start high",
+					"description": "The early weeks are already tall, so the heading keeps its own room above them.",
+					"weeks": 3,
+					"level": 9,
+					"easier": false
+				},
+				{
+					"id": "b",
+					"when": "Weeks 4 to 6",
+					"title": "Ease down",
+					"description": "",
+					"weeks": 3,
+					"level": 3,
+					"easier": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"chart-height-least": {
+		"props": {
+			"eyebrow": "The plan",
+			"note": "The height of a column is how hard the week is.",
+			"actionLabel": "Read about the programme",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:chartHeight": 20
+				}
+			}
+		}
+	},
+	"chart-height-most": {
+		"props": {
+			"eyebrow": "The plan",
+			"note": "The height of a column is how hard the week is.",
+			"actionLabel": "Read about the programme",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:chartHeight": 44
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"eyebrow": "The plan",
+			"note": "The height of a column is how hard the week is.",
+			"actionLabel": "Read about the programme",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"rowGap": "40px"
+				}
+			},
+			"foot": {
+				"base": {
+					"paddingInline": "120px",
+					"marginBlockStart": "80px"
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			},
+			"root": {
+				"base": {
+					"minHeight": "70rem"
+				}
+			}
+		}
+	}
+}

@@ -229,6 +229,14 @@
 				"gap"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",

@@ -288,6 +288,14 @@
 				"maxWidth"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -321,7 +329,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"variables": {
 				"pictureShare": {

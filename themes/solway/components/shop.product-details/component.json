@@ -152,7 +152,9 @@
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
-			"styleControls": [],
+			"styleControls": [
+				"rowGap"
+			],
 			"variables": {
 				"galleryShare": {
 					"css": "--product-split",
@@ -194,6 +196,13 @@
 				"aspectRatio",
 				"radius",
 				"background"
+			]
+		},
+		"thumbnails": {
+			"nodeId": "thumbnails",
+			"label": "Thumbnails",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"thumbnail": {
@@ -294,6 +303,16 @@
 			]
 		}
 	},
+	"slots": {
+		"gallery": {
+			"label": "Gallery column",
+			"description": "Shown with your own gallery or your own blocks."
+		},
+		"details": {
+			"label": "Details column",
+			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
+		}
+	},
 	"handles": [
 		{
 			"kind": "split",
@@ -308,16 +327,6 @@
 			"sizing": "space"
 		}
 	],
-	"slots": {
-		"gallery": {
-			"label": "Gallery column",
-			"description": "Shown with your own gallery or your own blocks."
-		},
-		"details": {
-			"label": "Details column",
-			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
-		}
-	},
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

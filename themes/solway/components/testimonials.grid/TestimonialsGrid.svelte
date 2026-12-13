@@ -55,7 +55,7 @@
 								item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
 							]}
 						>
-							<figure class="testimonials__figure">
+							<figure class={['testimonials__figure', so_o?.quoteBody]}>
 								<blockquote class="testimonials__blockquote">
 									<p
 										data-so-text={so_text?.('items.quote', item.id)}

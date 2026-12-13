@@ -6,21 +6,29 @@ const body = { token: 'font.body' };
 
 export const SOLWAY_TOKENS: TokenDef[] = [
   // Colors
-  { id: 'color.background', label: 'Background', group: 'color', value: '#f5f7f1' },
+  { id: 'color.background', label: 'Background', group: 'color', value: '#fbf9f3' },
   { id: 'color.surface', label: 'Cards and panels', group: 'color', value: '#ffffff' },
-  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#e8eee4' },
-  { id: 'color.text', label: 'Primary text', group: 'color', value: '#233c36' },
-  { id: 'color.muted', label: 'Muted text', group: 'color', value: '#4f6159' },
-  { id: 'color.brand', label: 'Brand', group: 'color', value: '#286354' },
-  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#1d4a3e' },
+  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#ebf1e5' },
+  { id: 'color.text', label: 'Primary text', group: 'color', value: '#1f372f' },
+  { id: 'color.muted', label: 'Muted text', group: 'color', value: '#4c5f56' },
+  { id: 'color.brand', label: 'Brand', group: 'color', value: '#205444' },
+  { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#163e32' },
   { id: 'color.on-brand', label: 'Text on brand color', group: 'color', value: '#ffffff' },
-  { id: 'color.accent', label: 'Accent', group: 'color', value: '#e2b7a8' },
-  { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#1b3a32' },
+  { id: 'color.accent', label: 'Accent', group: 'color', value: '#f0c9b4' },
+  { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#173a2f' },
   { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f1f4ec' },
-  { id: 'color.border', label: 'Border', group: 'color', value: '#ccd8cf' },
+  { id: 'color.border', label: 'Border', group: 'color', value: '#d2dccd' },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#2b55c9' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#a8231b' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff8a80' },
+  // The opening: the ground a page begins on (hero.split, intro.page) and its appointment panel ends on (cta.banner),
+  // with the ink, quieter ink and label colour that sit on it, and the visit card's own paper. Solway's own tokens, so
+  // components read them with a fallback; each look sets its own.
+  { id: 'color.opening', label: 'Opening ground', group: 'color', value: '#d1e0c9', description: 'The coloured ground a page opens on, and the closing appointment panel.' },
+  { id: 'color.on-opening', label: 'Text on the opening', group: 'color', value: '#1b3a30' },
+  { id: 'color.on-opening-muted', label: 'Quiet text on the opening', group: 'color', value: '#38534a' },
+  { id: 'color.opening-label', label: 'Labels on the opening', group: 'color', value: '#205444' },
+  { id: 'color.card', label: 'Visit card', group: 'color', value: '#ffffff', description: 'The paper of the visit card: where, how long, how, and the appointment action.' },
   // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,
   // until a site gives them colours of their own. On dark and brand grounds it always follows the text there.
   {
@@ -39,16 +47,16 @@ export const SOLWAY_TOKENS: TokenDef[] = [
   },
 
   // Font families
-  { id: 'font.body', label: 'Body font', group: 'font', value: "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" },
+  { id: 'font.body', label: 'Body font', group: 'font', value: "'Source Sans 3 Variable', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif" },
   { id: 'font.display', label: 'Display font', group: 'font', value: "'Lora Variable', 'Lora', Georgia, 'Times New Roman', serif" },
 
-  // Text styles. Lora carries the headings at a modest size and a medium weight; Inter carries everything a visitor
-  // acts on or reads closely. Body is 18px, a step above most sites, because the readers are often unwell, anxious or
+  // Text styles. Lora carries the headings at a medium weight, largest where a page opens; Source Sans 3 carries everything a
+  // visitor acts on or reads closely. Body is 18px, a step above most sites, because the readers are often unwell, anxious or
   // older. The eyebrow is sentence case in the brand colour: a quiet label, never a shout.
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.65rem + 2.4vw, 3.6rem)', lineHeight: '1.12', weight: 500, tracking: '-0.015em' } },
-  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.1rem, 1.6rem + 1.9vw, 3rem)', lineHeight: '1.15', weight: 500, tracking: '-0.012em' } },
-  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem)', lineHeight: '1.2', weight: 500, tracking: '-0.01em' } },
-  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.35rem, 1.2rem + 0.5vw, 1.65rem)', lineHeight: '1.25', weight: 500, tracking: '-0.005em' } },
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.2rem, 1.55rem + 2.75vw, 3.75rem)', lineHeight: '1.12', weight: 500, tracking: '-0.012em' } },
+  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.1rem, 1.6rem + 2vw, 3.2rem)', lineHeight: '1.14', weight: 500, tracking: '-0.01em' } },
+  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.8rem, 1.4rem + 1.5vw, 2.65rem)', lineHeight: '1.18', weight: 500, tracking: '-0.008em' } },
+  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.35rem, 1.22rem + 0.5vw, 1.625rem)', lineHeight: '1.25', weight: 500, tracking: '-0.003em' } },
   // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its
   // font, leading, spacing and case are the surrounding text's until a site sets its own.
   {
@@ -57,16 +65,16 @@ export const SOLWAY_TOKENS: TokenDef[] = [
     group: 'text',
     value: { family: 'inherit', size: '1.05em', lineHeight: 'inherit', weight: 600, tracking: 'inherit', transform: 'inherit' }
   },
-  { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem)', lineHeight: '1.6', weight: 400, tracking: '-0.005em' } },
-  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: 'clamp(1rem, 0.95rem + 0.2vw, 1.125rem)', lineHeight: '1.65', weight: 400, tracking: '0em' } },
-  { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
-  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.4', weight: 600, tracking: '0em', transform: 'none' } },
+  { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem)', lineHeight: '1.5', weight: 400, tracking: '0em' } },
+  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: 'clamp(1.0625rem, 1.02rem + 0.18vw, 1.125rem)', lineHeight: '1.65', weight: 400, tracking: '0em' } },
+  { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
+  { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '1.0625rem', lineHeight: '1.4', weight: 600, tracking: '0em', transform: 'none' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.1rem, 1.7rem + 1.6vw, 3rem)', lineHeight: '1.05', weight: 500, tracking: '-0.015em' } },
   {
     id: 'text.button',
     label: 'Button label',
     group: 'text',
-    value: { family: body, size: '1rem', lineHeight: '1.2', weight: 600, tracking: '0em', transform: 'none' },
+    value: { family: body, size: '1.0625rem', lineHeight: '1.2', weight: 600, tracking: '0em', transform: 'none' },
     description: "The label of every button the theme draws. Its size sets the button's size too: the padding is in em."
   },
 
@@ -79,7 +87,7 @@ export const SOLWAY_TOKENS: TokenDef[] = [
   { id: 'space.xl', label: 'XL', group: 'space', value: '32px' },
   { id: 'space.2xl', label: '2XL', group: 'space', value: '48px' },
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
-  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3rem, 2.1rem + 3.6vw, 6rem)' },
+  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3.5rem, 2.4rem + 4.6vw, 7rem)' },
 
   // Containers
   { id: 'container.reading', label: 'Reading width', group: 'container', value: '680px' },
@@ -97,6 +105,8 @@ export const SOLWAY_TOKENS: TokenDef[] = [
     value: '12',
     description: 'How many columns sections lay out on at desktop width. Sections use fewer on tablets and phones.'
   },
+  { id: 'space.picture-slant', label: 'Picture slant', group: 'space', value: '0px', description: 'How far the leading edge of the picture under a full-width headline leans. Nothing for an upright edge.' },
+  { id: 'space.card-inset', label: 'Visit card inset', group: 'space', value: 'clamp(1.25rem, 0.75rem + 1.6vw, 2rem)', description: 'The room inside the visit card, from its edge to its words.' },
   {
     id: 'grid.gutter',
     label: 'Grid gutter',
@@ -107,8 +117,8 @@ export const SOLWAY_TOKENS: TokenDef[] = [
 
   // Radii
   { id: 'radius.sm', label: 'Small', group: 'radius', value: '8px' },
-  { id: 'radius.md', label: 'Medium', group: 'radius', value: '14px' },
-  { id: 'radius.lg', label: 'Large', group: 'radius', value: '18px' },
+  { id: 'radius.md', label: 'Medium', group: 'radius', value: '16px' },
+  { id: 'radius.lg', label: 'Large', group: 'radius', value: '20px' },
   { id: 'radius.pill', label: 'Pill', group: 'radius', value: '999px' },
   {
     id: 'radius.button',
@@ -126,9 +136,11 @@ export const SOLWAY_TOKENS: TokenDef[] = [
   },
 
   // Borders and shadows
+  { id: 'border.card', label: 'Visit card border', group: 'border', value: '1px solid rgb(32 84 68 / 0.2)' },
+  { id: 'shadow.card', label: 'Visit card', group: 'shadow', value: '0 1px 2px rgb(27 58 48 / 0.05), 0 8px 20px -10px rgb(27 58 48 / 0.13), 0 24px 44px -24px rgb(27 58 48 / 0.22)' },
   { id: 'border.default', label: 'Standard border', group: 'border', value: '1px solid var(--so-color-border)' },
   { id: 'border.strong', label: 'Strong border', group: 'border', value: '1px solid var(--so-color-text)' },
-  { id: 'shadow.sm', label: 'Small', group: 'shadow', value: '0 1px 2px rgb(35 60 54 / 0.06), 0 1px 1px rgb(35 60 54 / 0.04)' },
-  { id: 'shadow.md', label: 'Medium', group: 'shadow', value: '0 10px 30px -12px rgb(35 60 54 / 0.18), 0 2px 6px rgb(35 60 54 / 0.05)' },
-  { id: 'shadow.lg', label: 'Large', group: 'shadow', value: '0 30px 60px -20px rgb(35 60 54 / 0.28), 0 8px 20px -8px rgb(35 60 54 / 0.12)' }
+  { id: 'shadow.sm', label: 'Small', group: 'shadow', value: '0 1px 2px rgb(27 58 48 / 0.06), 0 1px 1px rgb(27 58 48 / 0.04)' },
+  { id: 'shadow.md', label: 'Medium', group: 'shadow', value: '0 10px 30px -12px rgb(27 58 48 / 0.18), 0 2px 6px rgb(27 58 48 / 0.05)' },
+  { id: 'shadow.lg', label: 'Large', group: 'shadow', value: '0 30px 60px -20px rgb(27 58 48 / 0.28), 0 8px 20px -8px rgb(27 58 48 / 0.12)' }
 ];

@@ -77,5 +77,24 @@
 			"retryLabel": "Try once more",
 			"headingLevel": "h2"
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"showVendor": true,
+			"optionStyle": "swatches",
+			"buttonLabel": "A button label"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"rowGap": "80px"
+				}
+			},
+			"thumbnails": {
+				"base": {
+					"gap": "28px"
+				}
+			}
+		}
 	}
 }

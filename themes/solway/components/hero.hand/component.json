@@ -1,0 +1,435 @@
+{
+	"componentId": "hero.hand",
+	"contractVersion": 1,
+	"name": "Opening with a raised hand",
+	"description": "An opening for a place people may be nervous of: a very large drawn hand stands in the middle of the sentence that says what raising it does, with who you are under one half and the way to ask under the other. Use for a dentist, a clinic, a tattoo studio or a first lesson.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"banner",
+		"reassurance",
+		"nervous",
+		"dentist",
+		"stop",
+		"hand"
+	],
+	"icon": "hand",
+	"properties": {
+		"before": {
+			"type": "string",
+			"label": "First half of the sentence",
+			"default": "Raise a hand,",
+			"sampleDefault": true
+		},
+		"after": {
+			"type": "string",
+			"label": "Second half of the sentence",
+			"default": "and we stop.",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"title": {
+			"type": "string",
+			"label": "Who you are",
+			"default": "Say who you are and where",
+			"description": "What the business is and where, in a line.",
+			"sampleDefault": true
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"facts": {
+			"type": "list",
+			"label": "Practical facts",
+			"itemLabel": "Fact",
+			"group": "Practical details",
+			"description": "A few words each on where, how long and how to get in, along the foot of the opening. Leave the list empty and the line goes.",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "map-pin"
+				},
+				"label": {
+					"type": "string",
+					"label": "Text",
+					"default": "A practical fact",
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [],
+			"max": 4,
+			"min": 0,
+			"titleField": "label"
+		}
+	},
+	"copyFields": [
+		"before",
+		"after",
+		"title",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "before"
+					},
+					"when": {
+						"$prop": "before"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "after",
+					"tag": "p",
+					"text": {
+						"$prop": "after"
+					},
+					"when": {
+						"$prop": "after"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "who",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "title",
+							"tag": "p",
+							"text": {
+								"$prop": "title"
+							},
+							"when": {
+								"$prop": "title"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "facts",
+					"tag": "ul",
+					"when": {
+						"$prop": "facts"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-facts",
+							"list": "facts",
+							"children": [
+								{
+									"kind": "element",
+									"id": "fact",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-fact-label",
+											"tag": "span",
+											"text": {
+												"$item": "label"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "actions",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "primaryLink"
+							},
+							"label": {
+								"$prop": "primaryLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "primaryLabel"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "secondaryAction",
+							"link": {
+								"$prop": "secondaryLink"
+							},
+							"label": {
+								"$prop": "secondaryLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "secondaryLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"columnGap",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Sentence",
+			"styleControls": [
+				"color"
+			]
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Hand",
+			"styleControls": [
+				"color"
+			],
+			"variables": {
+				"scale": {
+					"css": "--hand-scale",
+					"kind": "number",
+					"label": "Hand size",
+					"description": "How large the hand is, against the original.",
+					"min": 0.6,
+					"max": 1.3,
+					"step": 0.05,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.8,
+							"label": "Smaller"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						},
+						{
+							"value": 1.15,
+							"label": "Larger"
+						}
+					]
+				}
+			}
+		},
+		"who": {
+			"nodeId": "who",
+			"label": "Who you are",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Who you are: name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Practical facts",
+			"styleControls": [
+				"gap",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"gap"
+			],
+			"list": "facts"
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Opening"
+				},
+				"default": {
+					"label": "Page background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A tattoo studio",
+			"props": {
+				"before": "Say stop,",
+				"after": "and I stop.",
+				"title": "Fine-line tattoos on Canal Street",
+				"lead": "One artist, by appointment."
+			}
+		}
+	],
+	"fullListingOnly": true
+}

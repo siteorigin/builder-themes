@@ -1,0 +1,415 @@
+{
+	"componentId": "features.locks",
+	"contractVersion": 1,
+	"name": "Appointments, as locks of hair",
+	"description": "Each kind of appointment begins with a lock of hair that comes in from the edge of the page: cut straight, opening into coloured strands, or plaited. Use on a salon’s or a barber’s home page for the few kinds of appointment they offer.",
+	"category": "content",
+	"tags": [
+		"salon",
+		"hair",
+		"cutting",
+		"colour",
+		"styling",
+		"services",
+		"barber"
+	],
+	"icon": "scissors",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What would you like to change?",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"suitsLabel": {
+			"type": "string",
+			"label": "Label for who it suits",
+			"default": "Good for"
+		},
+		"kinds": {
+			"type": "list",
+			"label": "Kinds of appointment",
+			"itemLabel": "Kind",
+			"fields": {
+				"question": {
+					"type": "string",
+					"label": "Question",
+					"default": "The shape?",
+					"description": "One or two words.",
+					"sampleDefault": true
+				},
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "Cutting",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "What it is",
+					"default": "Say plainly what this involves.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"suits": {
+					"type": "string",
+					"label": "Who it suits",
+					"default": "",
+					"multiline": true
+				},
+				"duration": {
+					"type": "string",
+					"label": "Length",
+					"default": ""
+				},
+				"format": {
+					"type": "string",
+					"label": "What happens",
+					"default": ""
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "kind-1",
+					"question": "The shape?",
+					"title": "Cutting",
+					"description": "Say plainly what this involves."
+				},
+				{
+					"id": "kind-2",
+					"question": "The colour?",
+					"title": "Colour",
+					"description": "Say plainly what this involves."
+				},
+				{
+					"id": "kind-3",
+					"question": "The finish?",
+					"title": "Styling",
+					"description": "Say plainly what this involves."
+				}
+			],
+			"sampleDefault": true,
+			"description": "The first is drawn as a cut lock, the second as a coloured one and the third as a plait; after that they start again."
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"suitsLabel",
+		"kinds.question",
+		"kinds.title",
+		"kinds.description",
+		"kinds.suits",
+		"kinds.duration",
+		"kinds.format",
+		"kinds.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"when": {
+						"$prop": "kinds"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "list-repeat",
+							"list": "kinds",
+							"children": [
+								{
+									"kind": "element",
+									"id": "kind",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "question",
+											"tag": "p",
+											"text": {
+												"$item": "question"
+											},
+											"when": {
+												"$item": "question"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "title",
+											"tag": "p",
+											"text": {
+												"$item": "title"
+											},
+											"when": {
+												"$item": "title"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "format",
+											"tag": "p",
+											"text": {
+												"$item": "format"
+											},
+											"when": {
+												"$item": "format"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "duration",
+											"tag": "p",
+											"text": {
+												"$item": "duration"
+											},
+											"when": {
+												"$item": "duration"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											},
+											"when": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "suits",
+											"tag": "p",
+											"text": {
+												"$item": "suits"
+											},
+											"when": {
+												"$item": "suits"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lock": {
+			"nodeId": "lock",
+			"label": "Lock of hair",
+			"styleControls": [
+				"color"
+			],
+			"list": "kinds"
+		},
+		"question": {
+			"nodeId": "question",
+			"label": "Question",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "kinds"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "kinds"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "kinds"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"opening": {
+					"label": "Opening colour"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A barber",
+			"props": {
+				"heading": "What are we doing?",
+				"kinds": [
+					{
+						"question": "The sides?",
+						"title": "Skin fade"
+					},
+					{
+						"question": "The beard?",
+						"title": "Beard trim"
+					}
+				]
+			}
+		}
+	],
+	"fullListingOnly": true
+}

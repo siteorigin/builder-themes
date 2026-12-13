@@ -389,6 +389,13 @@
 				"maxWidth"
 			]
 		},
+		"widget": {
+			"nodeId": "widget",
+			"label": "Tabs and panel",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"list": {
 			"nodeId": "list",
 			"label": "Tabs",
@@ -432,6 +439,20 @@
 					]
 				}
 			}
+		},
+		"panelCopy": {
+			"nodeId": "panelCopy",
+			"label": "Panel copy",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"panelText": {
+			"nodeId": "panelText",
+			"label": "Panel text",
+			"styleControls": [
+				"maxWidth"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",

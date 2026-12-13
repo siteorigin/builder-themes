@@ -75,7 +75,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	/* A picture runs to the card's edges at its top, on the theme's 3:2 for spaces and sessions. */
-	:where(.feature) > :global(.feature__image) {
+	:where(.feature) :global(.feature__image) {
 		align-self: stretch;
 		inline-size: calc(100% + 2 * var(--so-space-lg));
 		max-inline-size: none;
@@ -84,19 +84,13 @@
 		margin: calc(-1 * var(--so-space-lg)) calc(-1 * var(--so-space-lg)) var(--so-space-xs);
 		object-fit: cover;
 	}
-	/* The icon on the theme's accent-washed tile, the same mark as the practical facts wherever they are listed. */
+	/* A line icon in the brand colour, the same mark wherever practical facts are listed. */
 	:where(.feature) > :global(.feature__icon) {
-		box-sizing: content-box;
-		width: 1.25rem;
-		height: 1.25rem;
-		padding: 0.5rem;
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		color: var(--so-color-brand-strong);
+		width: 1.75rem;
+		height: 1.75rem;
+		color: var(--so-color-brand);
 	}
 	:where(.feature--tone-inverse) > :global(.feature__icon) {
-		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
 		color: var(--so-color-accent);
 	}
 	.feature__title {

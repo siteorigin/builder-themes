@@ -27,11 +27,15 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
+	const placed = $derived(has(address) || (has(latitude) && has(longitude)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+<!-- With no place yet the section is left out, unless its heading is the page's own title. -->
+{#if placed || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -49,6 +53,7 @@
 		<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.map-section) {

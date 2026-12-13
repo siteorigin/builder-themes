@@ -273,5 +273,113 @@
 				"alt": ""
 			}
 		}
+	},
+	"text-copy-least": {
+		"props": {
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:textShare": 5
+				}
+			}
+		}
+	},
+	"text-copy-most": {
+		"props": {
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:textShare": 8
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			}
+		},
+		"overrides": {
+			"extras": {
+				"base": {
+					"paddingBlock": "48px",
+					"paddingInline": "56px",
+					"rowGap": "32px",
+					"marginBlockStart": "0px"
+				}
+			},
+			"frame": {
+				"base": {
+					"minHeight": "44rem"
+				}
+			}
+		}
 	}
 }

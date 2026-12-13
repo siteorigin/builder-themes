@@ -1,0 +1,257 @@
+{
+	"componentId": "content.pause",
+	"contractVersion": 1,
+	"name": "A count that stops",
+	"description": "Shows what really happens when someone asks you to stop: a count set very large, the rest of its line left empty, and the words for what happens next on a pool of colour. Use where people may be nervous: a dentist, a clinic, a piercing studio or an injection.",
+	"category": "content",
+	"tags": [
+		"reassurance",
+		"nervous",
+		"stop",
+		"pause",
+		"consent",
+		"first visit"
+	],
+	"icon": "hand",
+	"properties": {
+		"lead": {
+			"type": "string",
+			"label": "What is happening",
+			"default": "The dentist starts counting your teeth.",
+			"sampleDefault": true
+		},
+		"count": {
+			"type": "string",
+			"label": "The count",
+			"default": "One. Two. Three.",
+			"description": "Set very large. A few short words, which then stop.",
+			"sampleDefault": true
+		},
+		"cue": {
+			"type": "string",
+			"label": "What you do",
+			"default": "You put your hand up.",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "What happens",
+			"default": "The counting stops.",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"text": {
+			"type": "string",
+			"label": "Text",
+			"default": "",
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"lead",
+		"count",
+		"cue",
+		"heading",
+		"text"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "count",
+					"tag": "p",
+					"text": {
+						"$prop": "count"
+					},
+					"when": {
+						"$prop": "count"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "cue",
+					"tag": "p",
+					"text": {
+						"$prop": "cue"
+					},
+					"when": {
+						"$prop": "cue"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "text",
+					"tag": "p",
+					"text": {
+						"$prop": "text"
+					},
+					"when": {
+						"$prop": "text"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "What is happening",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"count": {
+			"nodeId": "count",
+			"label": "Count",
+			"styleControls": [
+				"color"
+			]
+		},
+		"pool": {
+			"nodeId": "pool",
+			"label": "Pool of colour",
+			"styleControls": [
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			]
+		},
+		"cue": {
+			"nodeId": "cue",
+			"label": "What you do",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"opening": {
+					"label": "Opening colour"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A piercing studio",
+			"props": {
+				"lead": "I tell you before I begin.",
+				"count": "Breathe in. And",
+				"cue": "You shake your head.",
+				"heading": "I put it down."
+			}
+		}
+	],
+	"fullListingOnly": true
+}

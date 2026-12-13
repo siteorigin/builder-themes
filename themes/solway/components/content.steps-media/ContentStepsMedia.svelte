@@ -89,7 +89,7 @@
 										<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 									{/if}
 									{#if has(step.note)}
-										<p data-so-text={so_text?.('steps.note', step.id)} class="tour__note">{@render prose(step.note)}</p>
+										<p data-so-text={so_text?.('steps.note', step.id)} class={['tour__note', so_o?.stepNote, so_oi?.[step.id]?.stepNote]}>{@render prose(step.note)}</p>
 									{/if}
 								</div>
 							{/if}
@@ -211,6 +211,22 @@
 		width: 1px;
 		background: color-mix(in srgb, currentColor 24%, transparent);
 	}
+	/* A gap the owner opens between the steps is carried across: two empty rows with the list's own gap between them are as
+	   tall as that gap, and nothing at all without one. */
+	.tour__step:where(:not(:last-child)) {
+		row-gap: inherit;
+	}
+	.tour__step:where(:not(:last-child))::before {
+		content: '';
+		position: absolute;
+		inset-inline-start: calc(1.25rem - 0.5px);
+		inset-block-start: calc(100% - 3px);
+		display: grid;
+		grid-template-rows: 0 0;
+		row-gap: inherit;
+		width: 1px;
+		background: color-mix(in srgb, currentColor 24%, transparent);
+	}
 	.tour__trigger {
 		display: flex;
 		align-items: center;
@@ -316,6 +332,7 @@
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		object-position: 50% 25%;
 		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs) - 1px);
 	}
 	/* A step with no picture keeps the frame, quietly: the same 3:2, in the theme's tint. */

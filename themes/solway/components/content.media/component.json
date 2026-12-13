@@ -330,6 +330,30 @@
 							"label": "Widest picture"
 						}
 					]
+				},
+				"textShare": {
+					"css": "--media-text-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "With no picture: how many of twelve columns the copy takes beside the visit card, from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide card"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						}
+					]
 				}
 			}
 		},
@@ -354,6 +378,16 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"extras": {
+			"nodeId": "extras",
+			"label": "Points and actions",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap",
+				"marginBlockStart"
 			]
 		},
 		"points": {
@@ -389,7 +423,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"media": {

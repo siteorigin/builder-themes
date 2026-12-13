@@ -56,6 +56,7 @@
 		// A reminder for the author (Project health reads it); the header shows the notice until it is cleared.
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
+		arrangement = 'start',
 		sticky = true,
 		so_text,
 		so_o = undefined,
@@ -123,6 +124,8 @@
 	// logo shown alone names the link by its own alternative text.
 	const name = $derived(typeof siteName === 'string' ? siteName.trim() : '');
 	const nameShown = $derived(!!name && (showSiteName || !logo?.src));
+	// A name too long for a phone's bar at full size (a word over eight letters, or more than 18 characters) is set smaller there.
+	const nameLong = $derived(name.length > 18 || name.split(/\s+/).some((word) => word.length > 8));
 	const logoAlt = $derived(logo?.src && !logo.decorative && typeof logo.alt === 'string' ? logo.alt.trim() : '');
 
 	// The notice's words show it, so clearing them removes it; its link follows once it has a label and somewhere to go.
@@ -428,6 +431,8 @@
 		resized.observe(row);
 		const brand = row.querySelector('.so-header__brand');
 		if (brand) resized.observe(brand);
+		// The links too: a face that arrives late can push one onto a second line without changing the row's width.
+		if (nav) resized.observe(nav);
 		const changed = new MutationObserver(later);
 		changed.observe(row, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['src', 'hidden'] });
 		doc.fonts?.addEventListener?.('loadingdone', later);
@@ -529,7 +534,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', phoneIcon && 'so-header--phone-icon', phoneWords && 'so-header--phone-words', ctaLong && 'so-header--cta-long', ctaShort && 'so-header--cta-short', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, `so-header--links-${arrangement}`, sticky && 'so-header--sticky', compact && 'so-header--compact', phoneIcon && 'so-header--phone-icon', phoneWords && 'so-header--phone-words', ctaLong && 'so-header--cta-long', ctaShort && 'so-header--cta-short', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -546,8 +551,8 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
-			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
+			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
+			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', nameLong && 'so-header__name--long', so_o?.brand]}>{name}</span>{/if}
 		</a>
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
@@ -558,7 +563,7 @@
 		{#if phoneShown}
 			<SoLink link={phoneLink} appearance="plain" data-siteorigin-event={phoneLink.event} class={['so-header__phone', so_o?.phone]}>
 				<SoIcon name="phone" class="so-header__icon" />
-				<span data-so-text={so_text?.('phoneLabel')} class="so-header__phone-label">{phoneLabel}</span>
+				<span data-so-text={so_text?.('phoneLabel')} class="so-header__phone-label"><bdi>{phoneLabel}</bdi></span>
 			</SoLink>
 		{/if}
 		{#if ctaShown}
@@ -590,7 +595,7 @@
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
-					<ul class="so-header__list">
+					<ul class={['so-header__list', so_o?.navigation]}>
 						{#each groups as { item, children } (item.id)}
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
@@ -662,6 +667,18 @@
 	.so-header:where(.so-header--surface-subtle) {
 		background: var(--so-color-surface-alt);
 	}
+	.so-header:where(.so-header--surface-opening) {
+		--header-ground: var(--so-color-opening, var(--so-color-surface-alt));
+		--header-ink: var(--so-color-on-opening, var(--so-color-text));
+		--header-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
+		--header-line: color-mix(in srgb, var(--header-ink) 18%, transparent);
+		--so-surface-ink: var(--header-ink);
+		--so-surface-ink-text: var(--header-ground);
+		--so-surface-ink-hover: color-mix(in srgb, var(--header-ink) 88%, var(--header-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		background: var(--header-ground);
+	}
 	.so-header:where(.so-header--surface-inverse) {
 		--header-ink: var(--so-color-on-inverse);
 		--header-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
@@ -695,6 +712,10 @@
 	}
 	:where(.so-header--surface-subtle) .so-header__notice {
 		background: color-mix(in srgb, var(--so-color-brand) 12%, var(--so-color-surface-alt));
+	}
+	:where(.so-header--surface-opening) .so-header__notice {
+		background: color-mix(in srgb, var(--header-ink) 10%, var(--header-ground));
+		color: var(--header-ink);
 	}
 	:where(.so-header--surface-inverse) .so-header__notice {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
@@ -744,11 +765,11 @@
 	}
 	.so-header__name {
 		font-family: var(--so-font-display);
-		font-size: calc(var(--so-text-body-size) * 1.15);
-		line-height: 1.2;
+		font-size: calc(var(--so-text-body-size) * 1.4);
+		line-height: 1.15;
 		font-weight: var(--so-text-button-weight);
 		overflow-wrap: anywhere;
-		hyphens: auto;
+		hyphens: manual;
 	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		display: block;
@@ -994,13 +1015,24 @@
 		:where(.so-header__inner) :global(.so-header__cta) {
 			padding-inline: 0.85em;
 		}
-		/* A long name keeps to two lines beside the controls, ending in an ellipsis; the link still reads it whole. */
+		/* A name keeps to two lines beside the controls, three smaller ones when it is long, ending in an ellipsis; the link still reads it whole. */
 		.so-header__name {
 			display: -webkit-box;
 			-webkit-box-orient: vertical;
 			-webkit-line-clamp: 2;
 			line-clamp: 2;
 			overflow: hidden;
+		}
+		.so-header__name:where(.so-header__name--long) {
+			font-size: var(--so-text-small-size);
+			line-height: 1.2;
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+		}
+		@media (max-width: 359.98px) {
+			.so-header__name:where(.so-header__name--long) {
+				font-size: calc(var(--so-text-small-size) * 0.86);
+			}
 		}
 		/* What the bar leaves the action's words: the width less 5rem kept for the brand, each control the bar holds
 		   and its gap, and the button's own padding and edge. Past it the words end in an ellipsis, so the bar keeps one
@@ -1081,6 +1113,30 @@
 		.so-header__item:where(.so-header:not(.so-header--compact) .so-header__list > .so-header__item + .so-header__item) {
 			border-block-start: 0;
 		}
+		/* Where the links sit: after the brand, in the middle of the room between it and the controls, beside the controls,
+		   or on a ruled row of their own beneath. */
+		.so-header__list:where(.so-header--links-center:not(.so-header--compact) *) {
+			justify-content: center;
+		}
+		.so-header__list:where(.so-header--links-end:not(.so-header--compact) *) {
+			justify-content: flex-end;
+		}
+		.so-header__inner:where(.so-header--links-below:not(.so-header--compact) > *) {
+			flex-wrap: wrap;
+		}
+		.so-header__brand:where(.so-header--links-below:not(.so-header--compact) *) {
+			min-height: var(--header-bar);
+			margin-inline-end: auto;
+		}
+		.so-header__nav:where(.so-header--links-below:not(.so-header--compact) *) {
+			order: 9;
+			flex: 1 0 100%;
+			border-block-start: 1px solid var(--header-line);
+		}
+		.so-header__list:where(.so-header--links-below:not(.so-header--compact) *) {
+			column-gap: var(--so-space-md);
+			margin-inline-start: -0.6em;
+		}
 		.so-header__group:where(.so-header:not(.so-header--compact) *) {
 			flex-wrap: nowrap;
 		}
@@ -1129,6 +1185,29 @@
 			margin-block-end: 0;
 			line-height: 1.25;
 			white-space: normal;
+		}
+	}
+
+	/* From desktop an outlined action is a small visit card: the paper, edge and lift of the card the page opens on,
+	   hanging from the top of the page and a little past the header's foot. */
+	@media (min-width: 1024px) {
+		:where(.so-header:not(.so-header--compact) .so-header__inner) > :global(.so-header__cta:where(.so-btn--secondary)) {
+			--so-btn-bg: var(--so-color-card, var(--so-color-surface));
+			--so-btn-bg-hover: var(--so-color-card, var(--so-color-surface));
+			--so-btn-fg: var(--so-color-brand-strong);
+			/* Over the rule of a second row of links. */
+			position: relative;
+			z-index: 1;
+			align-self: flex-start;
+			min-height: calc(var(--header-bar) + var(--so-space-sm));
+			margin-block-end: calc(-1 * var(--so-space-sm));
+			padding: var(--so-space-sm) var(--so-space-lg);
+			border: var(--so-border-card, var(--so-border-default));
+			border-block-start: 0;
+			border-radius: 0 0 var(--so-radius-md) var(--so-radius-md);
+			background: var(--so-color-card, var(--so-color-surface));
+			color: var(--so-color-brand-strong);
+			box-shadow: var(--so-shadow-card, var(--so-shadow-md));
 		}
 	}
 

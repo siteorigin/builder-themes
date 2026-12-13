@@ -1,0 +1,288 @@
+{
+	"componentId": "hero.watching",
+	"contractVersion": 1,
+	"name": "Opening with two people and a question",
+	"description": "An opening that shows what a first visit is: someone sits and watches, someone else shows them a movement, in quick brush drawings, and the question stands between the two. Use for a physiotherapist’s first appointment, an osteopath, a singing or dance teacher.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"first appointment",
+		"assessment",
+		"physiotherapist",
+		"drawing",
+		"movement",
+		"teacher"
+	],
+	"icon": "eye",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "The question",
+			"default": "Can you show me?",
+			"description": "A few words, set large between the two people.",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"answer": {
+			"type": "string",
+			"label": "Under the question",
+			"default": "Only as far as you want to go.",
+			"sampleDefault": true
+		},
+		"title": {
+			"type": "string",
+			"label": "What this is",
+			"default": "Say how long a first visit is and what it costs",
+			"sampleDefault": true
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"answer",
+		"title",
+		"lead",
+		"primaryLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "answer",
+					"tag": "p",
+					"text": {
+						"$prop": "answer"
+					},
+					"when": {
+						"$prop": "answer"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "who",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "title",
+							"tag": "p",
+							"text": {
+								"$prop": "title"
+							},
+							"when": {
+								"$prop": "title"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "primaryLink"
+					},
+					"label": {
+						"$prop": "primaryLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "primaryLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Question",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"answer": {
+			"nodeId": "answer",
+			"label": "Under the question",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Drawings",
+			"styleControls": [
+				"color"
+			]
+		},
+		"who": {
+			"nodeId": "who",
+			"label": "What this is",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "What this is: title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Opening colour"
+				},
+				"default": {
+					"label": "Page background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A singing teacher",
+			"props": {
+				"heading": "Can you sing it to me?",
+				"answer": "The wrong notes are the useful ones.",
+				"title": "A first lesson lasts 40 minutes"
+			}
+		}
+	],
+	"fullListingOnly": true
+}

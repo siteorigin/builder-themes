@@ -1,0 +1,838 @@
+{
+	"linked": {
+		"props": {
+			"places": [
+				{
+					"id": "place-1",
+					"name": "Neck",
+					"detail": "Stiff from a desk, or hard to turn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder",
+					"detail": "Sore to lift or to lie on",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-3",
+					"name": "Lower back",
+					"detail": "Sudden, or there for a while",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-4",
+					"name": "Hip",
+					"detail": "Stiff first thing, sore on stairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-5",
+					"name": "Knee",
+					"detail": "After a twist, a run or a fall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-6",
+					"name": "Ankle",
+					"detail": "A sprain that has not settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			],
+			"others": [
+				{
+					"id": "other-1",
+					"name": "After an operation",
+					"detail": "Building back up, step by step",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-2",
+					"name": "Pain that has lasted",
+					"detail": "For months, or on and off for years",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			]
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"places": [
+				{
+					"id": "place-1",
+					"name": "Neck",
+					"detail": "Stiff from a desk, or hard to turn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder",
+					"detail": "Sore to lift or to lie on",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-3",
+					"name": "Lower back",
+					"detail": "Sudden, or there for a while",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-4",
+					"name": "Hip",
+					"detail": "Stiff first thing, sore on stairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-5",
+					"name": "Knee",
+					"detail": "After a twist, a run or a fall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-6",
+					"name": "Ankle",
+					"detail": "A sprain that has not settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			],
+			"others": [
+				{
+					"id": "other-1",
+					"name": "After an operation",
+					"detail": "Building back up, step by step",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-2",
+					"name": "Pain that has lasted",
+					"detail": "For months, or on and off for years",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			]
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"places": [
+				{
+					"id": "place-1",
+					"name": "Neck",
+					"detail": "Stiff from a desk, or hard to turn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder",
+					"detail": "Sore to lift or to lie on",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-3",
+					"name": "Lower back",
+					"detail": "Sudden, or there for a while",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-4",
+					"name": "Hip",
+					"detail": "Stiff first thing, sore on stairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-5",
+					"name": "Knee",
+					"detail": "After a twist, a run or a fall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-6",
+					"name": "Ankle",
+					"detail": "A sprain that has not settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			],
+			"others": [
+				{
+					"id": "other-1",
+					"name": "After an operation",
+					"detail": "Building back up, step by step",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-2",
+					"name": "Pain that has lasted",
+					"detail": "For months, or on and off for years",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			]
+		}
+	},
+	"long": {
+		"props": {
+			"places": [
+				{
+					"id": "place-1",
+					"name": "Neck and upper back",
+					"detail": "Pain, stiffness or weakness that has come on suddenly or crept up over some months and stops you doing what you would like",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder blade",
+					"detail": "Pain, stiffness or weakness that has come on suddenly or crept up over some months and stops you doing what you would like",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-3",
+					"name": "Elbow, wrist and hand",
+					"detail": "Pain, stiffness or weakness that has come on suddenly or crept up over some months and stops you doing what you would like",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-4",
+					"name": "Lower back",
+					"detail": "Pain, stiffness or weakness that has come on suddenly or crept up over some months and stops you doing what you would like",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-5",
+					"name": "Hip and groin",
+					"detail": "Pain, stiffness or weakness that has come on suddenly or crept up over some months and stops you doing what you would like",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-6",
+					"name": "Knee",
+					"detail": "Pain, stiffness or weakness that has come on suddenly or crept up over some months and stops you doing what you would like",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-7",
+					"name": "Physiotherapeutic rehabilitation",
+					"detail": "Pain, stiffness or weakness that has come on suddenly or crept up over some months and stops you doing what you would like",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-8",
+					"name": "Ankle and foot",
+					"detail": "Pain, stiffness or weakness that has come on suddenly or crept up over some months and stops you doing what you would like",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			],
+			"others": [
+				{
+					"id": "other-1",
+					"name": "Living with a long-term condition that affects movement",
+					"detail": "Pacing, strength and small changes that last",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-2",
+					"name": "Living with a long-term condition that affects movement",
+					"detail": "Pacing, strength and small changes that last",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-3",
+					"name": "Living with a long-term condition that affects movement",
+					"detail": "Pacing, strength and small changes that last",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-4",
+					"name": "Living with a long-term condition that affects movement",
+					"detail": "Pacing, strength and small changes that last",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-5",
+					"name": "Living with a long-term condition that affects movement",
+					"detail": "Pacing, strength and small changes that last",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			]
+		}
+	},
+	"two-places": {
+		"props": {
+			"places": [
+				{
+					"id": "place-1",
+					"name": "Neck",
+					"detail": "Stiff from a desk, or hard to turn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder",
+					"detail": "Sore to lift or to lie on",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			],
+			"others": []
+		}
+	},
+	"heading-least": {
+		"props": {
+			"places": [
+				{
+					"id": "place-1",
+					"name": "Neck",
+					"detail": "Stiff from a desk, or hard to turn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder",
+					"detail": "Sore to lift or to lie on",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-3",
+					"name": "Lower back",
+					"detail": "Sudden, or there for a while",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-4",
+					"name": "Hip",
+					"detail": "Stiff first thing, sore on stairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-5",
+					"name": "Knee",
+					"detail": "After a twist, a run or a fall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-6",
+					"name": "Ankle",
+					"detail": "A sprain that has not settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			],
+			"others": [
+				{
+					"id": "other-1",
+					"name": "After an operation",
+					"detail": "Building back up, step by step",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-2",
+					"name": "Pain that has lasted",
+					"detail": "For months, or on and off for years",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"heading-most": {
+		"props": {
+			"places": [
+				{
+					"id": "place-1",
+					"name": "Neck",
+					"detail": "Stiff from a desk, or hard to turn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder",
+					"detail": "Sore to lift or to lie on",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-3",
+					"name": "Lower back",
+					"detail": "Sudden, or there for a while",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-4",
+					"name": "Hip",
+					"detail": "Stiff first thing, sore on stairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-5",
+					"name": "Knee",
+					"detail": "After a twist, a run or a fall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-6",
+					"name": "Ankle",
+					"detail": "A sprain that has not settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			],
+			"others": [
+				{
+					"id": "other-1",
+					"name": "After an operation",
+					"detail": "Building back up, step by step",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-2",
+					"name": "Pain that has lasted",
+					"detail": "For months, or on and off for years",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"sway-least": {
+		"props": {
+			"places": [
+				{
+					"id": "place-1",
+					"name": "Neck",
+					"detail": "Stiff from a desk, or hard to turn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder",
+					"detail": "Sore to lift or to lie on",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-3",
+					"name": "Lower back",
+					"detail": "Sudden, or there for a while",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-4",
+					"name": "Hip",
+					"detail": "Stiff first thing, sore on stairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-5",
+					"name": "Knee",
+					"detail": "After a twist, a run or a fall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-6",
+					"name": "Ankle",
+					"detail": "A sprain that has not settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			],
+			"others": [
+				{
+					"id": "other-1",
+					"name": "After an operation",
+					"detail": "Building back up, step by step",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-2",
+					"name": "Pain that has lasted",
+					"detail": "For months, or on and off for years",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"spine": {
+				"base": {
+					"var:swayScale": 0
+				}
+			}
+		}
+	},
+	"sway-most": {
+		"props": {
+			"places": [
+				{
+					"id": "place-1",
+					"name": "Neck",
+					"detail": "Stiff from a desk, or hard to turn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder",
+					"detail": "Sore to lift or to lie on",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-3",
+					"name": "Lower back",
+					"detail": "Sudden, or there for a while",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-4",
+					"name": "Hip",
+					"detail": "Stiff first thing, sore on stairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-5",
+					"name": "Knee",
+					"detail": "After a twist, a run or a fall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-6",
+					"name": "Ankle",
+					"detail": "A sprain that has not settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			],
+			"others": [
+				{
+					"id": "other-1",
+					"name": "After an operation",
+					"detail": "Building back up, step by step",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-2",
+					"name": "Pain that has lasted",
+					"detail": "For months, or on and off for years",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"spine": {
+				"base": {
+					"var:swayScale": 1.5
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"places": [
+				{
+					"id": "place-1",
+					"name": "Neck",
+					"detail": "Stiff from a desk, or hard to turn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder",
+					"detail": "Sore to lift or to lie on",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-3",
+					"name": "Lower back",
+					"detail": "Sudden, or there for a while",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-4",
+					"name": "Hip",
+					"detail": "Stiff first thing, sore on stairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-5",
+					"name": "Knee",
+					"detail": "After a twist, a run or a fall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "place-6",
+					"name": "Ankle",
+					"detail": "A sprain that has not settled",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			],
+			"others": [
+				{
+					"id": "other-1",
+					"name": "After an operation",
+					"detail": "Building back up, step by step",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "other-2",
+					"name": "Pain that has lasted",
+					"detail": "For months, or on and off for years",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"placeRow": {
+				"base": {
+					"minHeight": "8rem"
+				}
+			},
+			"otherRow": {
+				"base": {
+					"paddingBlock": "36px"
+				}
+			}
+		}
+	}
+}

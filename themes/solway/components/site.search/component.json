@@ -199,6 +199,13 @@
 				"maxWidth"
 			]
 		},
+		"form": {
+			"nodeId": "form",
+			"label": "Search form",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"label": {
 			"nodeId": "label",
 			"label": "Search box label",
@@ -226,7 +233,10 @@
 			"label": "Search text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -241,6 +251,21 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"results": {
+			"nodeId": "results",
+			"label": "Results",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"result": {
+			"nodeId": "result",
+			"label": "Result",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
 			]
 		}
 	},

@@ -1,0 +1,273 @@
+{
+	"componentId": "hero.quiet",
+	"contractVersion": 1,
+	"name": "Opening with one person listening, or speaking",
+	"description": "One large face in profile at the edge of the page, listening or about to speak, with a short sentence in the quiet in front of them. Use on the inner pages of a counsellor, a mediator, a chaplain or a coach, where the home page shows both people.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"counsellor",
+		"therapy",
+		"listening",
+		"about",
+		"fees",
+		"profile",
+		"quiet"
+	],
+	"icon": "ear",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Mostly, I listen.",
+			"description": "A few short words.",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"title": {
+			"type": "string",
+			"label": "Title",
+			"default": "Say who you are, or what this page is for",
+			"sampleDefault": true
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"title",
+		"lead",
+		"primaryLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "who",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "title",
+							"tag": "p",
+							"text": {
+								"$prop": "title"
+							},
+							"when": {
+								"$prop": "title"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "primaryLink"
+					},
+					"label": {
+						"$prop": "primaryLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "primaryLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"face": {
+			"nodeId": "face",
+			"label": "Face",
+			"styleControls": [
+				"color"
+			]
+		},
+		"who": {
+			"nodeId": "who",
+			"label": "Title and text",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"face": {
+			"label": "Person",
+			"prop": "variant_face",
+			"default": "listening",
+			"options": {
+				"listening": {
+					"label": "Listening"
+				},
+				"speaking": {
+					"label": "About to speak"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Opening colour"
+				},
+				"default": {
+					"label": "Page background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A mediator",
+			"props": {
+				"heading": "I do not take sides.",
+				"title": "Family mediation in Alder Vale"
+			}
+		}
+	],
+	"fullListingOnly": true
+}

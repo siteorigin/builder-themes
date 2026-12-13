@@ -31,6 +31,7 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
@@ -38,9 +39,12 @@
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
 	// Only a library recording has a file name to save it under; the link downloads it rather than opening it.
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
+	const recorded = $derived(has(title) || has(artist) || !!src || has(transcript) || !!download);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+<!-- With no recording yet the section is left out, unless its heading is the page's own title. -->
+{#if recorded || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -55,7 +59,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['audio__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(title) || has(artist) || src || has(transcript) || download}
+		{#if recorded}
 			<figure class={['audio__recording', so_o?.card]}>
 				{#if has(title) || has(artist)}
 					<figcaption class="audio__caption">
@@ -79,6 +83,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.audio) {

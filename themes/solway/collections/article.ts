@@ -13,7 +13,7 @@ export const ARTICLE_LAYOUT = collectionLayout(
   {
     id: 'article',
     name: 'Article',
-    description: 'The category, title and summary in the soft inner-page panel with a way back to the index; the date, author and reading time, the featured picture and the text in one reading column; and links to the previous and next entries.',
+    description: 'The category, title and summary on the opening colour with a way back to the index; the date, author and reading time, the featured picture and the text in one reading column; and links to the previous and next entries.',
     tags: ['blog', 'post', 'news', 'article', 'journal', 'notes'],
     target: 'entry',
     kind: 'editorial'

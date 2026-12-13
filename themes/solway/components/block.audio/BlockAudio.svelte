@@ -28,6 +28,7 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
@@ -37,6 +38,8 @@
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
 </script>
 
+<!-- With nothing to play or show yet the block is left out of the page; in Edit it stays to be filled. -->
+{#if has(title) || has(artist) || src || has(transcript) || download || so_editing}
 <figure class={['audio-block', `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(title) || has(artist)}
 		<figcaption class="audio-block__caption">
@@ -57,6 +60,7 @@
 		<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class={['audio-block__download', so_o?.download]}>{has(downloadLabel) ? downloadLabel : 'Download'}</SoLink>
 	{/if}
 </figure>
+{/if}
 
 <style>
 	/* Each tone paints its ground; the card is a softly framed panel. */

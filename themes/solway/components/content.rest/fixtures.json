@@ -1,0 +1,27 @@
+{
+	"whole": {
+		"props": {
+			"text": "Let the next one go by, and join in again when you like."
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "There is no need to join in with everything we do, or with anything at all.",
+			"text": "A longer line about what happens if someone stops, which runs over a few lines on a phone and stays under the line."
+		}
+	},
+	"every-size": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,112 @@
+{
+	"whole": {
+		"props": {
+			"title": "Dentists in Linden Green",
+			"lead": "For adults and children.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "What a first visit involves",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "map-pin",
+					"label": "2 Parkside Terrace"
+				},
+				{
+					"id": "f2",
+					"icon": "clock",
+					"label": "About 40 minutes for a first visit"
+				},
+				{
+					"id": "f3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		}
+	},
+	"long": {
+		"props": {
+			"before": "Raise a hand at any time,",
+			"after": "and whoever is with you will stop.",
+			"title": "A family dental practice with a longer name in Linden Green and Brookfield",
+			"lead": "A longer line about who it is for, which runs over a few lines on a phone and has to share the opening with the hand.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "What a first visit involves",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "map-pin",
+					"label": "2 Parkside Terrace, Linden Green, beside the gardens"
+				},
+				{
+					"id": "f2",
+					"icon": "clock",
+					"label": "About 40 minutes for a first visit, or 20 for a child"
+				},
+				{
+					"id": "f3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				},
+				{
+					"id": "f4",
+					"icon": "car",
+					"label": "Street parking and the gardens car park"
+				}
+			]
+		}
+	},
+	"sentence-only": {
+		"props": {
+			"title": ""
+		}
+	},
+	"every-size": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "What a first visit involves",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"container": {
+				"base": {
+					"columnGap": "6rem",
+					"rowGap": "3rem"
+				}
+			},
+			"drawing": {
+				"base": {
+					"var:scale": 0.7
+				}
+			}
+		}
+	}
+}

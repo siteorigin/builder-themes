@@ -163,14 +163,16 @@
 				"transitionDuration",
 				"transitionEasing",
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"minHeight"
 			]
 		},
 		"icon": {
 			"nodeId": "icon",
 			"label": "Icon and rule",
 			"styleControls": [
-				"color"
+				"color",
+				"width"
 			]
 		},
 		"content": {

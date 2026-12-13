@@ -302,5 +302,44 @@
 			"note": "",
 			"items": []
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk, assess and plan."
+				},
+				{
+					"id": "item-2",
+					"value": "45",
+					"unit": "minutes",
+					"label": "Follow-up sessions",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to change a booking",
+					"context": "So someone else can have the time."
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"rowGap": "56px"
+				}
+			},
+			"figure": {
+				"base": {
+					"rowGap": "24px"
+				}
+			}
+		}
 	}
 }

@@ -41,7 +41,7 @@
 		legal = [],
 		social = [],
 		slot_newsletter = undefined,
-		variant_tone = 'default',
+		variant_tone = 'inverse',
 		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
@@ -81,7 +81,14 @@
 	const hasIdentity = $derived(has(siteName) || logoShown || has(tagline) || (Array.isArray(social) && social.some((item) => has(item?.link))));
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
+	// A name with a word too long for its column at full size is set smaller.
+	const nameLong = $derived(named && siteName.split(/[\s-]+/).some((word) => word.length > 12));
+	/** An email address: a mailto: link, or one word with an @ in it. */
+	const emailish = (value, link) => String(link?.href ?? '').startsWith('mailto:') || /^[^\s@]+@[^\s@]+$/.test(String(value ?? '').trim());
 </script>
+
+<!-- An email address may break after its @ and nowhere else; the text stays the same to copy or hear. -->
+{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}<span class={[part.length < 28 && 'footer__whole']}>{part}</span>{/each}{:else}{value}{/if}{/snippet}
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, !groupCount && 'footer--plain', so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
@@ -90,10 +97,10 @@
 				{#if hasIdentity}
 					<div class="footer__identity">
 						{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-						{#if named}<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>{/if}
-						{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+						{#if named}<p data-so-text={so_text?.('siteName')} class={['footer__name', nameLong && 'footer__name--long', logoShown && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>{/if}
+						{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 						{#if has(social)}
-							<ul class="footer__social">
+							<ul class={['footer__social', so_o?.social]}>
 								{#each social as item (item.id)}
 									{#if has(item.link)}
 										<li>
@@ -127,7 +134,7 @@
 						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 						<ul class="footer__contact">
 							{#each contactShown as item (item.id)}
-								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', 'footer__detail', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', 'footer__detail', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}><bdi>{@render address(item.label, item.link)}</bdi></SoLink></li>
 							{/each}
 						</ul>
 					</div>
@@ -139,7 +146,7 @@
 							{#each hoursShown as row (row.id)}
 								<div class="footer__hours-row">
 									{#if has(row.days)}<dt data-so-text={so_text?.('hours.days', row.id)}>{row.days}</dt>{/if}
-									{#if has(row.times)}<dd data-so-text={so_text?.('hours.times', row.id)}>{row.times}</dd>{/if}
+									{#if has(row.times)}<dd data-so-text={so_text?.('hours.times', row.id)}><bdi>{row.times}</bdi></dd>{/if}
 								</div>
 							{/each}
 						</dl>
@@ -149,7 +156,7 @@
 		{/if}
 		{@render slot_newsletter?.()}
 		{#if has(copyright) || policies.length}
-			<div class="footer__base">
+			<div class={['footer__base', so_o?.base]}>
 				{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
 				{#if policies.length}
 					<ul class="footer__legal">
@@ -166,7 +173,7 @@
 <style>
 	/* The tones. Soft is a tinted ground, Light the page's own with a hairline over it, Dark the site's dark ground. */
 	.footer {
-		padding-block: var(--so-space-3xl) var(--so-space-lg);
+		padding-block: var(--so-space-section) var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
@@ -191,6 +198,7 @@
 	/* The columns. A phone is one column; a tablet puts the identity across the top and the groups in two columns
 	   beneath it; a desktop sets the identity beside every group, each group an equal share. */
 	.footer__columns {
+		--footer-brand-share: 1.3;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl) var(--so-space-lg);
@@ -203,9 +211,12 @@
 	}
 	.footer__name {
 		font-family: var(--so-font-display);
-		font-size: calc(var(--so-text-body-size) * 1.15);
-		line-height: 1.25;
+		font-size: var(--so-text-h2-size);
+		line-height: 1.15;
 		font-weight: var(--so-text-button-weight);
+	}
+	.footer__name:where(.footer__name--long) {
+		font-size: var(--so-text-h3-size);
 	}
 	.footer__tagline {
 		max-width: 22em;
@@ -277,6 +288,10 @@
 		padding-block: var(--so-space-xs);
 		white-space: pre-line;
 		overflow-wrap: anywhere;
+	}
+	/* Not at a hyphen either, unless the part is too long for any column. */
+	.footer__whole {
+		white-space: nowrap;
 	}
 	:where(.footer__contact) :global(a.footer__detail) {
 		min-height: 44px;
@@ -379,12 +394,10 @@
 			grid-column: 1;
 			text-align: start;
 		}
+		/* The lists side by side under the identity: five columns would be too narrow for an email address. */
 		.footer__columns {
-			grid-template-columns: minmax(0, 1.3fr) repeat(var(--footer-groups, 1), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--footer-groups, 1), minmax(0, 1fr));
 			column-gap: var(--so-space-xl);
-		}
-		.footer__identity {
-			grid-column: auto;
 		}
 		/* One row: the identity and the one list of links, side by side. */
 		:where(.footer--layout-minimal) .footer__columns {
@@ -395,6 +408,22 @@
 			flex-direction: row;
 			flex-wrap: wrap;
 			column-gap: var(--so-space-md);
+		}
+	}
+	@media (min-width: 1280px) {
+		:where(.footer:not(.footer--layout-minimal)) .footer__columns {
+			grid-template-columns: calc((100% - var(--footer-groups, 1) * var(--so-space-xl)) * var(--footer-brand-share) / (var(--footer-brand-share) + var(--footer-groups, 1))) repeat(var(--footer-groups, 1), minmax(0, 1fr));
+		}
+	}
+	/* Beside the lists, or in a one-row footer beside its links, the identity takes one column. */
+	@media (min-width: 1024px) {
+		.footer__identity:where(.footer--layout-minimal .footer__identity) {
+			grid-column: auto;
+		}
+	}
+	@media (min-width: 1280px) {
+		.footer__identity {
+			grid-column: auto;
 		}
 	}
 	/* A one-row footer on a tablet: the links wrap in a row, too. */

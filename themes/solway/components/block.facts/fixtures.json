@@ -649,5 +649,71 @@
 				}
 			]
 		}
+	},
+	"every-spacing": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"gap": "48px"
+				}
+			}
+		}
 	}
 }

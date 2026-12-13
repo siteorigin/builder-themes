@@ -259,6 +259,15 @@
 			"label": "Files",
 			"styleControls": []
 		},
+		"fileRow": {
+			"nodeId": "fileRow",
+			"label": "File row",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
+				"columnGap"
+			]
+		},
 		"tile": {
 			"nodeId": "tile",
 			"label": "File tile",

@@ -417,6 +417,14 @@
 				"maxWidth"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -441,7 +449,33 @@
 			"styleControls": [
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns each picture takes beside its words, in the side by side layouts and for the featured layout’s first post.",
+					"min": 3,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",

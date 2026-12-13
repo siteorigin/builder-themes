@@ -4,7 +4,9 @@
 	 * a native disclosure (`details` and `summary`), the whole row the target, with a chevron that turns when it opens;
 	 * it opens with the keyboard and reads correctly without any script, and the answer is set at a comfortable
 	 * measure. Whether the rows are offered to search engines as questions and answers (`structuredData`) is the
-	 * placement's choice, which the Builder reads from it: the markup is the same either way. A question or an answer
+	 * placement's choice, which the Builder reads from it: the markup is the same either way. The Reading layout sets
+	 * each line as a large sentence with no rule between them, so the lines alone are the short version of the page and
+	 * each opens on the rest. A question or an answer
 	 * left empty leaves its entry out, and a list with none is left out of the page; the editor's Edit (so_editing) keeps them, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
@@ -18,6 +20,7 @@
 		items,
 		structuredData = true,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_editing,
 		so_oi,
@@ -44,7 +47,7 @@
 <!-- A list with no question to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
 {#if shown.length || so_editing}
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
@@ -93,6 +96,10 @@
 	.faq:where(.faq--tone-inverse) {
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.faq:where(.faq--tone-opening) {
+		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.faq__inner {
 		display: flex;
@@ -233,6 +240,65 @@
 	}
 	:where(.faq--tone-inverse) .faq__answer {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+
+	/* On the opening ground the quiet words take its own quiet ink, the chevron the text's. */
+	:is(.faq__lead, .faq__answer):where(.faq--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	.faq__eyebrow:where(.faq--tone-opening *) {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
+	.faq__chevron:where(.faq--tone-opening *) {
+		border-color: currentColor;
+	}
+	@media (hover: hover) {
+		.faq__question:where(.faq--tone-opening .faq__summary:hover .faq__question) {
+			color: inherit;
+			text-decoration: underline 1px;
+			text-underline-offset: 0.15em;
+		}
+	}
+
+	/* Reading: the lines are the page's largest words, one under the other as a paragraph is, and open in place. */
+	.faq__heading:where(h1.faq__heading) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.faq__heading:where(.faq--layout-reading *) {
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+	}
+	.faq__list:where(.faq--layout-reading *) {
+		border-block-start: 0;
+	}
+	.faq__item:where(.faq--layout-reading *) {
+		border-block-end: 0;
+	}
+	.faq__summary:where(.faq--layout-reading *) {
+		align-items: baseline;
+		padding-block: var(--so-space-xs);
+	}
+	.faq__question:where(.faq--layout-reading *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-wrap: pretty;
+	}
+	.faq__chevron:where(.faq--layout-reading *) {
+		inline-size: 0.7em;
+		block-size: 0.7em;
+	}
+	.faq__answer:where(.faq--layout-reading *) {
+		max-width: 36em;
+		padding-block: var(--so-space-xs) var(--so-space-lg);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
 	}
 
 	/* Where the browser can animate the answer's height it does, and only for visitors who accept motion. */

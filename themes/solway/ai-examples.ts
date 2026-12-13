@@ -14,86 +14,65 @@ const NO_IMAGE = { assetId: null, alt: '' };
 
 export const SOLWAY_EXAMPLES: AiExample[] = [
   {
-    id: 'hero-split-solo-practice',
-    componentId: 'hero.split',
-    keywords: ['home', 'homepage', 'hero', 'counselling', 'therapy', 'therapist', 'solo', 'practice', 'landing', 'opening', 'website'],
-    description: 'Home page opening for a solo practitioner: what is offered, the next step, and where, when and how long',
-    variant: 'default',
-    variants: { frame: 'portrait' },
+    id: 'hero-between-counsellor',
+    componentId: 'hero.between',
+    keywords: ['home', 'homepage', 'hero', 'counselling', 'counsellor', 'therapy', 'therapist', 'coach', 'solo', 'landing', 'opening', 'website'],
+    description: 'Home page opening for a counsellor or coach: one sentence between two drawn faces, then who they are and one action',
     props: {
-      eyebrow: 'Individual counselling',
-      heading: 'Counselling for adults who want space to think',
-      lead: 'Unhurried one-to-one sessions, in person or online, with a plan you agree together.',
+      heading: 'Say as much or as little as you like.',
+      title: 'Individual counselling',
+      lead: 'One-to-one sessions for adults who want space to think.',
       primaryLabel: 'Request an appointment',
-      primaryLink: '/contact/',
-      secondaryLabel: 'What to expect',
-      secondaryLink: '/first-visit/',
-      facts: [
-        { icon: 'map-pin', label: 'A quiet room, a short walk from the station' },
-        { icon: 'clock', label: 'Sessions of 50 minutes' },
-        { icon: 'video', label: 'In person or online' }
-      ],
-      image: NO_IMAGE
+      primaryLink: '/contact/'
     }
   },
   {
-    id: 'hero-split-clinic',
-    componentId: 'hero.split',
-    keywords: ['clinic', 'physio', 'physiotherapy', 'dental', 'dentist', 'health', 'practice', 'team', 'hero', 'opening', 'landing'],
-    description: 'Opening for a multi-practitioner clinic, its practical facts and actions in the visit card',
-    variant: 'muted',
+    id: 'hero-movement-physiotherapy',
+    componentId: 'hero.movement',
+    keywords: ['home', 'homepage', 'clinic', 'physio', 'physiotherapy', 'physiotherapist', 'osteopath', 'practice', 'hero', 'opening', 'landing', 'website'],
+    description: 'Home page opening for a physiotherapist or osteopath: one sentence in three parts under three drawings of someone getting up',
     props: {
-      eyebrow: 'Physiotherapy',
-      heading: 'Get back to doing what you enjoy',
-      lead: 'Assessment, hands-on treatment and exercise guidance from a small team who explain each step.',
+      first: 'Show me',
+      second: 'how you',
+      third: 'get up.',
+      title: 'Physiotherapy for adults',
+      lead: 'We start with the movement you find hard, then agree what to do about it together.',
       primaryLabel: 'Request an appointment',
-      primaryLink: '/contact/',
-      secondaryLabel: 'Our team',
-      secondaryLink: '/team/',
-      facts: [
-        { icon: 'map-pin', label: 'Step-free access, with parking nearby' },
-        { icon: 'clock', label: 'First appointment about an hour' },
-        { icon: 'users', label: 'Seen by one named physiotherapist' }
-      ],
-      image: NO_IMAGE
+      primaryLink: '/contact/'
     }
   },
   {
-    id: 'hero-split-studio-classes',
-    componentId: 'hero.split',
-    keywords: ['studio', 'yoga', 'pilates', 'class', 'classes', 'fitness', 'trainer', 'hero', 'opening', 'landing', 'wellbeing'],
-    description: 'Opening for a yoga or pilates studio that leads with the class and the first step for a newcomer',
-    variant: 'default',
-    variants: { frame: 'space', layout: 'media-start' },
+    id: 'hero-sentence-yoga',
+    componentId: 'hero.sentence',
+    keywords: ['home', 'homepage', 'studio', 'yoga', 'pilates', 'class', 'classes', 'hero', 'opening', 'landing', 'wellbeing', 'website'],
+    description: 'Home page opening for a yoga or Pilates studio: a sentence in two halves, for a wide picture of someone lying down, seen from above, between them',
+    variants: { layout: 'lying', tone: 'inverse' },
     props: {
-      eyebrow: 'Yoga and pilates',
-      heading: 'Find a class that suits you',
-      lead: 'Small groups, clear teaching and a friendly welcome, whether it is your first class or your five-hundredth.',
+      before: 'Resting counts',
+      after: 'as joining in.',
+      title: 'Yoga and Pilates classes',
+      lead: 'Choose a class by its level, or ask us where to begin.',
+      image: NO_IMAGE,
       primaryLabel: 'See the timetable',
       primaryLink: '/timetable/',
       secondaryLabel: 'Your first class',
-      secondaryLink: '/first-visit/',
-      facts: [
-        { icon: 'map-pin', label: 'Step-free studio, with a changing room' },
-        { icon: 'clock', label: 'Classes of 45 to 60 minutes' },
-        { icon: 'users', label: 'Small groups' }
-      ],
-      image: NO_IMAGE
+      secondaryLink: '/first-visit/'
     }
   },
   {
-    id: 'hero-centered-appointments',
-    componentId: 'hero.centered',
-    keywords: ['appointment', 'appointments', 'book', 'booking', 'request', 'contact', 'enquiry', 'centered', 'hero'],
-    description: 'A short, centred opening for a page whose one job is to ask for an appointment',
-    variant: 'muted',
+    id: 'hero-hand-dentist',
+    componentId: 'hero.hand',
+    keywords: ['home', 'homepage', 'dental', 'dentist', 'dentists', 'nervous', 'anxious', 'practice', 'hero', 'opening', 'landing', 'website'],
+    description: 'Home page opening for a dentist, or anywhere people are nervous: a sentence about raising a hand around a drawn one. It invites, and promises nothing the owner has not said',
     props: {
-      eyebrow: 'Appointments',
-      heading: 'Ask about an appointment',
-      lead: 'Tell us what you are hoping for and when suits you. We will reply to arrange a time.',
+      before: 'Hands up',
+      after: 'if you are nervous.',
+      title: 'Dental care for adults and children',
+      lead: 'Tell us when you ask for an appointment, and say what would help.',
       primaryLabel: 'Request an appointment',
       primaryLink: '/contact/',
-      note: 'The phone is answered during opening hours; messages are answered the next working day.'
+      secondaryLabel: 'What a first visit involves',
+      secondaryLink: '/first-visit/'
     }
   },
   {

@@ -214,6 +214,8 @@
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	.compare__plan-name {
+		/* A long name widens its column, and the table scrolls, rather than breaking inside a word. */
+		overflow-wrap: normal;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -231,11 +233,14 @@
 		color: var(--sx-quiet);
 		font-size: var(--so-text-small-size);
 	}
+	.compare__inner {
+		--compare-feature-width: 30;
+	}
 	.compare__feature {
 		position: sticky;
 		inset-inline-start: 0;
 		z-index: 1;
-		width: 30%;
+		width: calc(var(--compare-feature-width) * 1%);
 		min-width: 8rem;
 		padding: var(--so-space-md);
 		border-block-end: 1px solid var(--sx-rule);

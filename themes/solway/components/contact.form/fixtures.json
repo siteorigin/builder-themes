@@ -552,5 +552,288 @@
 				}
 			}
 		}
+	},
+	"layout-card-opening": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "opening"
+		}
+	},
+	"layout-centered-opening": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "opening"
+		}
+	},
+	"layout-card-default": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "default"
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "opening"
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"paddingBlock": "64px",
+					"paddingInline": "64px"
+				}
+			},
+			"form": {
+				"base": {
+					"rowGap": "40px"
+				}
+			},
+			"field": {
+				"base": {
+					"minHeight": "64px"
+				}
+			},
+			"centeredForm": {
+				"base": {
+					"maxWidth": "34rem"
+				}
+			}
+		}
+	},
+	"questions-unconnected": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "Tell us about your hair",
+			"fields": [
+				{
+					"id": "q1",
+					"label": "What is your hair like now?",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": "",
+					"hint": "Its length, and any colour in the last year."
+				},
+				{
+					"id": "q2",
+					"label": "What would you like done?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "c1",
+							"label": "A cut",
+							"value": "cut"
+						},
+						{
+							"id": "c2",
+							"label": "Colour",
+							"value": "colour"
+						},
+						{
+							"id": "c3",
+							"label": "Not sure yet",
+							"value": "not-sure"
+						}
+					]
+				},
+				{
+					"id": "q3",
+					"label": "When could you come in?",
+					"name": "when",
+					"type": "text",
+					"required": false,
+					"placeholder": "",
+					"hint": "Saturday mornings, say."
+				},
+				{
+					"id": "q4",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				},
+				{
+					"id": "q5",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				}
+			],
+			"offlinePhone": "01632 960 418",
+			"offlineEmail": "hello@example.com"
+		},
+		"variants": {
+			"layout": "questions",
+			"tone": "opening"
+		}
+	},
+	"questions-connected": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "Tell us about your hair",
+			"fields": [
+				{
+					"id": "q1",
+					"label": "What is your hair like now?",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": "",
+					"hint": "Its length, and any colour in the last year."
+				},
+				{
+					"id": "q2",
+					"label": "What would you like done?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "c1",
+							"label": "A cut",
+							"value": "cut"
+						},
+						{
+							"id": "c2",
+							"label": "Colour",
+							"value": "colour"
+						},
+						{
+							"id": "c3",
+							"label": "Not sure yet",
+							"value": "not-sure"
+						}
+					]
+				},
+				{
+					"id": "q3",
+					"label": "When could you come in?",
+					"name": "when",
+					"type": "text",
+					"required": false,
+					"placeholder": "",
+					"hint": "Saturday mornings, say."
+				},
+				{
+					"id": "q4",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				},
+				{
+					"id": "q5",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				}
+			],
+			"offlinePhone": "01632 960 418",
+			"offlineEmail": "hello@example.com",
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "questions",
+			"tone": "opening"
+		}
+	},
+	"questions-inverse": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "Tell us about your hair",
+			"fields": [
+				{
+					"id": "q1",
+					"label": "What is your hair like now?",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": "",
+					"hint": "Its length, and any colour in the last year."
+				},
+				{
+					"id": "q2",
+					"label": "What would you like done?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "c1",
+							"label": "A cut",
+							"value": "cut"
+						},
+						{
+							"id": "c2",
+							"label": "Colour",
+							"value": "colour"
+						},
+						{
+							"id": "c3",
+							"label": "Not sure yet",
+							"value": "not-sure"
+						}
+					]
+				},
+				{
+					"id": "q3",
+					"label": "When could you come in?",
+					"name": "when",
+					"type": "text",
+					"required": false,
+					"placeholder": "",
+					"hint": "Saturday mornings, say."
+				},
+				{
+					"id": "q4",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				},
+				{
+					"id": "q5",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				}
+			],
+			"offlinePhone": "01632 960 418",
+			"offlineEmail": "hello@example.com",
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "questions",
+			"tone": "inverse"
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Timetable",
-	"description": "A weekly timetable of sessions grouped by day, each with a time, title, details, place, level and format as plain words, and an optional link. A week layout sets each day as a column from desktop and a day-by-day list on phones; a list layout hangs the days in a rail. It shows only what the owner writes, never live capacity.",
+	"description": "A weekly timetable of sessions grouped by day, each with a time, title, details, place, level and format as plain words, and an optional link. A week layout sets each day as a column from desktop and a day-by-day list on phones; a list layout hangs the days in a rail; a board sets each session as a full-width line led by its starting time in large type. It shows only what the owner writes, never live capacity.",
 	"category": "content",
 	"tags": [
 		"timetable",
@@ -268,6 +268,12 @@
 			"titleField": "title",
 			"sampleDefault": true
 		},
+		"markedLevel": {
+			"type": "string",
+			"label": "Level to mark",
+			"default": "",
+			"description": "Sessions at this level, such as Beginner, sit on a tint so they are found at a glance. Type it as the sessions have it. Empty: none is marked."
+		},
 		"emptyLabel": {
 			"type": "string",
 			"label": "Empty day words",
@@ -417,8 +423,35 @@
 			"nodeId": "days",
 			"label": "Days",
 			"styleControls": [
-				"rowGap"
-			]
+				"rowGap",
+				"columnGap"
+			],
+			"variables": {
+				"classShare": {
+					"css": "--schedule-class-split",
+					"kind": "number",
+					"label": "Class name width",
+					"description": "How many of twelve columns the class names take beside their times in the Classes layout, from desktop up.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Original"
+						},
+						{
+							"value": 4,
+							"label": "Wider names"
+						},
+						{
+							"value": 5,
+							"label": "Widest names"
+						}
+					]
+				}
+			}
 		},
 		"day": {
 			"nodeId": "day",
@@ -428,6 +461,13 @@
 				"color"
 			]
 		},
+		"boardSessions": {
+			"nodeId": "boardSessions",
+			"label": "Sessions (Board)",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"item": {
 			"nodeId": "item",
 			"label": "Sessions",
@@ -435,7 +475,21 @@
 				"paddingBlock",
 				"paddingInline",
 				"radius",
-				"background"
+				"background",
+				"rowGap",
+				"columnGap"
+			]
+		},
+		"slot": {
+			"nodeId": "slot",
+			"label": "Session times (Classes)",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"radius",
+				"background",
+				"rowGap",
+				"minHeight"
 			]
 		},
 		"time": {
@@ -541,6 +595,12 @@
 				},
 				"list": {
 					"label": "List: days in a rail beside their sessions"
+				},
+				"board": {
+					"label": "Board: a wide line for each session, its time in large type"
+				},
+				"classes": {
+					"label": "Classes: each class named once, its times beside it by weekday"
 				}
 			}
 		}

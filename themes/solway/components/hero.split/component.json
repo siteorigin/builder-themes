@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "The opening for a service: a heading that names the service and who it is for and a lead, then the visit card, the practical facts of a visit (where, how long, how) and the appointment actions gathered in one white card that crosses onto the edge of the portrait or the picture of the space. With no picture the section is one quiet panel with the card beside the copy; the strip option sets the facts as a ruled line above the actions instead.",
+	"description": "The opening for a service: a coloured ground, a heading that names the service and who it is for, a portrait or a picture of the space, the practical facts of a visit (where, how long, how) and the appointment actions. The layouts set the words and the picture differently: picture last or first, full height, a panorama under centred words, a full-width headline, cut to a curve, off centre, a picture with no edge that the ground runs into, or the words on a card over a wide picture. The facts go on a visit card that crosses the picture, or straight on the ground: a ruled line, a ruled list, heavy type or a caption.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -317,7 +317,33 @@
 				"background",
 				"color",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"overlapScale": {
+					"css": "--hero-overlap-scale",
+					"kind": "number",
+					"label": "Visit card overlap",
+					"description": "How far the visit card hangs over the picture and below it, against the original.",
+					"min": 0,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 0.5,
+							"label": "Shallow"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -353,6 +379,54 @@
 						{
 							"value": 7,
 							"label": "Wide copy"
+						}
+					]
+				},
+				"sceneFade": {
+					"css": "--hero-scene-fade",
+					"kind": "number",
+					"label": "Scene fade width",
+					"description": "How wide the picture’s fade into the ground is in the Scene layout from desktop up, in hundredths of the opening’s width.",
+					"min": 12,
+					"max": 30,
+					"step": 1,
+					"default": 22,
+					"presets": [
+						{
+							"value": 16,
+							"label": "Narrow"
+						},
+						{
+							"value": 22,
+							"label": "Original"
+						},
+						{
+							"value": 28,
+							"label": "Wide"
+						}
+					]
+				},
+				"headlineCopyShare": {
+					"css": "--hero-headline-split",
+					"kind": "number",
+					"label": "Headline copy width",
+					"description": "How many of twelve columns the sentence and details take under the Headline layout’s heading, beside the picture.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide picture"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -403,7 +477,8 @@
 				"background",
 				"border",
 				"radius",
-				"shadow"
+				"shadow",
+				"minHeight"
 			]
 		},
 		"actions": {
@@ -484,7 +559,8 @@
 			"label": "Picture frame",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"minHeight"
 			]
 		},
 		"media": {
@@ -517,10 +593,13 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "opening",
 			"options": {
+				"opening": {
+					"label": "Opening ground"
+				},
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -536,10 +615,31 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Picture last on wide screens"
+					"label": "Picture last"
 				},
 				"media-start": {
-					"label": "Picture first on wide screens"
+					"label": "Picture first"
+				},
+				"upright": {
+					"label": "Full-height picture"
+				},
+				"panorama": {
+					"label": "Centred words over a wide picture"
+				},
+				"headline": {
+					"label": "Full-width headline"
+				},
+				"plate": {
+					"label": "Words on the visit card, over a wide picture (needs the visit card and a fact)"
+				},
+				"curve": {
+					"label": "Picture first, cut to a curve"
+				},
+				"offset": {
+					"label": "Picture off centre"
+				},
+				"scene": {
+					"label": "Picture without an edge, fading into the ground (suits a picture with a plain side)"
 				}
 			}
 		},
@@ -552,7 +652,7 @@
 					"label": "Portrait (4:5), for a practitioner"
 				},
 				"space": {
-					"label": "Landscape, for a room or a session"
+					"label": "Landscape, off the page's edge"
 				}
 			}
 		},
@@ -562,10 +662,22 @@
 			"default": "card",
 			"options": {
 				"card": {
-					"label": "Visit card over the picture's edge"
+					"label": "Visit card over the picture’s edge"
 				},
 				"strip": {
 					"label": "Ruled line above the actions"
+				},
+				"rows": {
+					"label": "Ruled list"
+				},
+				"plain": {
+					"label": "Plain lines with icons"
+				},
+				"heavy": {
+					"label": "Heavy lines of type"
+				},
+				"caption": {
+					"label": "Caption under the picture"
 				}
 			}
 		}

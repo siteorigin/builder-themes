@@ -1,0 +1,148 @@
+{
+	"whole": {
+		"props": {
+			"lead": "We look at your hair together first.",
+			"kinds": [
+				{
+					"id": "kind-1",
+					"question": "The shape?",
+					"title": "Cutting and styling",
+					"description": "Cuts for every length and texture.",
+					"suits": "A tidy-up or a change.",
+					"duration": "30 to 90 minutes",
+					"format": "Consultation, wash, cut and blow-dry",
+					"linkLabel": "See cutting prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"id": "kind-2",
+					"question": "The colour?",
+					"title": "Colour",
+					"description": "Balayage, highlights and gloss.",
+					"suits": "Covering regrowth.",
+					"duration": "30 minutes to 3 hours",
+					"format": "Consultation, colour and blow-dry",
+					"linkLabel": "See colour prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"id": "kind-3",
+					"question": "The finish?",
+					"title": "Occasion hair",
+					"description": "Plaits and pinned-up styles.",
+					"suits": "A party.",
+					"duration": "45 minutes",
+					"format": "Wash, dry and style",
+					"linkLabel": "See styling prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "A longer question about what somebody might like to have changed",
+			"kinds": [
+				{
+					"id": "kind-1",
+					"question": "A longer question here?",
+					"title": "An appointment with a much longer name than the rest",
+					"description": "A longer description that runs over a few lines on a phone and over two or three on a desk.",
+					"suits": "Somebody with a longer reason for coming in.",
+					"duration": "From 30 minutes to a whole afternoon",
+					"format": "Consultation, wash, cut, colour, treatment and blow-dry",
+					"linkLabel": "See every price in this part of the menu",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		}
+	},
+	"four-plain": {
+		"props": {
+			"kinds": [
+				{
+					"id": "kind-1",
+					"question": "",
+					"title": "Cuts",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "kind-2",
+					"question": "",
+					"title": "Colour",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "kind-3",
+					"question": "",
+					"title": "Plaits",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "kind-4",
+					"question": "",
+					"title": "Beards",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"every-size": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			}
+		}
+	}
+}

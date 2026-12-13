@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Fees and service menu",
-	"description": "A fees or service menu grouped by category: each service with its duration, its price with a qualifier before it such as from and a unit after it such as per session, a one-line description, badges and an optional booking link. Rows with no price show none.",
+	"description": "A fees or service menu grouped by category: each service with its duration, its price with a qualifier before it such as from and a unit after it such as per session, a one-line description, badges and an optional booking link. Rows with no price show none. The Figures layout leads with each price in very large type, for a short list of fees.",
 	"category": "conversion",
 	"tags": [
 		"fees",
@@ -357,6 +357,39 @@
 			"label": "Services",
 			"styleControls": [
 				"gap"
+			],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-share",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns a category’s name takes beside its services, in the standard layout from desktop up.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Original"
+						},
+						{
+							"value": 4,
+							"label": "Wide category"
+						},
+						{
+							"value": 5,
+							"label": "Widest category"
+						}
+					]
+				}
+			}
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Category group",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"category": {
@@ -429,6 +462,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"itemExtras": {
+			"nodeId": "itemExtras",
+			"label": "Badges and booking link",
+			"styleControls": [
+				"gap"
 			]
 		}
 	},
@@ -520,6 +560,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -536,6 +579,9 @@
 				},
 				"tight": {
 					"label": "Compact list"
+				},
+				"figures": {
+					"label": "Figures: the prices in the largest type"
 				}
 			}
 		}

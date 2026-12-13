@@ -1,0 +1,53 @@
+{
+	"whole": {
+		"props": {
+			"title": "Eleanor Marsh, counsellor",
+			"lead": "One to one with adults, in person and online.",
+			"primaryLabel": "Ask about a call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"speaking": {
+		"variants": {
+			"face": "speaking"
+		},
+		"props": {
+			"heading": "Fifty minutes, all yours.",
+			"title": "£65 in person, £60 online",
+			"primaryLabel": "How to pay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "A longer sentence that somebody wrote before they tried it out",
+			"title": "A longer title about who this is and what the page is for",
+			"lead": "A longer line that runs over a few lines on a phone and stays inside the colour.",
+			"primaryLabel": "Ask about an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"title": ""
+		}
+	},
+	"every-size": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "4rem"
+				}
+			}
+		}
+	}
+}

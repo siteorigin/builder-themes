@@ -1,0 +1,500 @@
+{
+	"componentId": "content.progress",
+	"contractVersion": 1,
+	"name": "A plan, drawn week by week",
+	"description": "A programme drawn as its own shape: one column for each week, rising as the work builds, with each stage's weeks and words under its columns. The heading stands in the space over the early weeks. On a phone the weeks run down the page and grow across it. Use for a training block, a course, a rehabilitation plan or anything that builds in stages.",
+	"category": "content",
+	"tags": [
+		"programme",
+		"plan",
+		"progress",
+		"weeks",
+		"stages",
+		"training",
+		"course",
+		"chart",
+		"timeline"
+	],
+	"icon": "chart-no-axes-column-increasing",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Twelve weeks, drawn",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Say who the plan is for and where it starts.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"stages": {
+			"type": "list",
+			"label": "Stages",
+			"itemLabel": "Stage",
+			"fields": {
+				"when": {
+					"type": "string",
+					"label": "When",
+					"default": "Weeks 1 to 4"
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Stage",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"weeks": {
+					"type": "number",
+					"label": "Number of weeks",
+					"default": 4,
+					"min": 1,
+					"max": 12,
+					"step": 1,
+					"description": "How many columns the stage takes."
+				},
+				"level": {
+					"type": "number",
+					"label": "Height by the end",
+					"default": 5,
+					"min": 1,
+					"max": 10,
+					"step": 1,
+					"description": "How hard the work is by the last week of this stage, from 1 to 10. Each week steps up from the stage before."
+				},
+				"easier": {
+					"type": "boolean",
+					"label": "An easier week",
+					"default": false,
+					"description": "Draws one lighter week in the middle of the stage."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"when": "Weeks 1 to 4",
+					"title": "Settle in",
+					"description": "Learn the movements at comfortable loads.",
+					"weeks": 4,
+					"level": 4,
+					"easier": false
+				},
+				{
+					"id": "item-2",
+					"when": "Weeks 5 to 10",
+					"title": "Build",
+					"description": "Small, written increases, with one easier week.",
+					"weeks": 6,
+					"level": 9,
+					"easier": true
+				},
+				{
+					"id": "item-3",
+					"when": "Weeks 11 and 12",
+					"title": "Review",
+					"description": "Hold steady, look back and decide what is next.",
+					"weeks": 2,
+					"level": 9,
+					"easier": false
+				}
+			],
+			"min": 1,
+			"max": 6,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"description": "A short line under the plan, such as what the height of a column means."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Actions"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"stages.when",
+		"stages.title",
+		"stages.description",
+		"note",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "md-stages",
+					"tag": "ol",
+					"when": {
+						"$prop": "stages"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-stage-items",
+							"list": "stages",
+							"children": [
+								{
+									"kind": "element",
+									"id": "stage",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "stageWhen",
+											"tag": "p",
+											"text": {
+												"$item": "when"
+											},
+											"when": {
+												"$item": "when"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "stageTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"when": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "stageText",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											},
+											"when": {
+												"$item": "description"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "foot",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "secondary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			],
+			"variables": {
+				"chartHeight": {
+					"css": "--progress-chart-height",
+					"kind": "number",
+					"label": "Chart height",
+					"description": "How tall the columns stand from desktop up, in rem.",
+					"min": 20,
+					"max": 44,
+					"step": 2,
+					"default": 34,
+					"presets": [
+						{
+							"value": 24,
+							"label": "Low"
+						},
+						{
+							"value": 34,
+							"label": "Original"
+						},
+						{
+							"value": 42,
+							"label": "Tall"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Stage",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "stages"
+		},
+		"stageTitle": {
+			"nodeId": "stageTitle",
+			"label": "Stage title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"stageText": {
+			"nodeId": "stageText",
+			"label": "Stage description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Foot",
+			"styleControls": [
+				"paddingInline",
+				"marginBlockStart"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "An eight-week beginners' running course",
+			"props": {
+				"heading": "From walking to five kilometres",
+				"lead": "Two group runs a week.",
+				"stages": [
+					{
+						"when": "Weeks 1 and 2",
+						"title": "Walk and jog",
+						"description": "One minute on, two minutes off.",
+						"weeks": 2,
+						"level": 2,
+						"easier": false
+					},
+					{
+						"when": "Weeks 3 to 6",
+						"title": "Longer runs",
+						"description": "The runs grow and the walks shrink.",
+						"weeks": 4,
+						"level": 7,
+						"easier": true
+					},
+					{
+						"when": "Weeks 7 and 8",
+						"title": "The distance",
+						"description": "Five kilometres, at a pace you can talk at.",
+						"weeks": 2,
+						"level": 9,
+						"easier": false
+					}
+				]
+			}
+		}
+	],
+	"fullListingOnly": true
+}

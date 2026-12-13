@@ -1,0 +1,49 @@
+{
+	"whole": {
+		"props": {
+			"note": "£58 new patient examination",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "Is this the first time you have been to see us?",
+			"lead": "A longer line about what the page helps with, which runs over a few lines on a phone.",
+			"large": "40 to 60 minutes",
+			"largeText": "for your first visit, with time to ask about anything",
+			"small": "20 minutes",
+			"smallText": "for a child, or two visits of ten",
+			"note": "A longer note about what a first visit costs",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"hands-only": {
+		"props": {
+			"lead": "",
+			"largeText": "",
+			"smallText": ""
+		}
+	},
+	"every-size": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "6rem"
+				}
+			},
+			"container": {
+				"base": {
+					"columnGap": "1rem"
+				}
+			}
+		}
+	}
+}

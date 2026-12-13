@@ -1,0 +1,380 @@
+{
+	"componentId": "pricing.walk",
+	"contractVersion": 1,
+	"name": "Fees, walked to their length",
+	"description": "A fee list that shows the time each fee buys: someone walks across the opening, and each fee stands on a line as long as the appointment. Use for a physiotherapist, a dog walker, a tutor, a guide or anyone who charges by the length of a visit.",
+	"category": "pricing",
+	"tags": [
+		"pricing",
+		"fees",
+		"appointments",
+		"length",
+		"minutes",
+		"physiotherapist",
+		"walking",
+		"drawing"
+	],
+	"icon": "footprints",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "£00 for your first 45 minutes.",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"minutesLabel": {
+			"type": "string",
+			"label": "Word for minutes",
+			"default": "minutes",
+			"description": "Follows each length."
+		},
+		"fees": {
+			"type": "list",
+			"label": "Fees",
+			"itemLabel": "Fee",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Appointment",
+					"sampleDefault": true
+				},
+				"minutes": {
+					"type": "string",
+					"label": "Minutes",
+					"default": "30",
+					"description": "A number. The line is drawn to this length.",
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Fee",
+					"default": "£00",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "What it is",
+					"default": "",
+					"multiline": true
+				},
+				"tag": {
+					"type": "string",
+					"label": "Tag",
+					"default": "",
+					"description": "A word or two, such as where it happens."
+				}
+			},
+			"default": [
+				{
+					"id": "fee-1",
+					"name": "First appointment",
+					"minutes": "45",
+					"price": "£00",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-2",
+					"name": "Follow-up appointment",
+					"minutes": "30",
+					"price": "£00",
+					"description": "",
+					"tag": ""
+				}
+			],
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the list",
+			"default": "",
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"minutesLabel",
+		"fees.name",
+		"fees.price",
+		"fees.description",
+		"fees.tag",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"when": {
+						"$prop": "fees"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "list-repeat",
+							"list": "fees",
+							"children": [
+								{
+									"kind": "element",
+									"id": "fee",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "name",
+											"tag": "p",
+											"text": {
+												"$item": "name"
+											},
+											"when": {
+												"$item": "name"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "price",
+											"tag": "p",
+											"text": {
+												"$item": "price"
+											},
+											"when": {
+												"$item": "price"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "minutes",
+											"tag": "p",
+											"text": {
+												"$item": "minutes"
+											},
+											"when": {
+												"$item": "minutes"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											},
+											"when": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "tag",
+											"tag": "p",
+											"text": {
+												"$item": "tag"
+											},
+											"when": {
+												"$item": "tag"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Drawings",
+			"styleControls": [
+				"color"
+			]
+		},
+		"line": {
+			"nodeId": "line",
+			"label": "Line",
+			"styleControls": [
+				"background"
+			],
+			"list": "fees"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "fees"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Fee",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "fees"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Opening colour"
+				},
+				"default": {
+					"label": "Page background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A dog walker",
+			"props": {
+				"heading": "£12 for an hour in the woods.",
+				"fees": [
+					{
+						"name": "Round the block",
+						"minutes": "20",
+						"price": "£6"
+					},
+					{
+						"name": "The woods",
+						"minutes": "60",
+						"price": "£12"
+					}
+				]
+			}
+		}
+	],
+	"fullListingOnly": true
+}

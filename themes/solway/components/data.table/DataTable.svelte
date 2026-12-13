@@ -145,4 +145,10 @@
 		padding: var(--so-space-sm);
 		margin: calc(var(--so-space-sm) * -1);
 	}
+	/* The first column names the row: wide enough from a tablet up that a short name keeps to one line. */
+	@media (min-width: 768px) {
+		:where(.data-table__inner) :global(.so-table__row-head) {
+			min-width: 13rem;
+		}
+	}
 </style>

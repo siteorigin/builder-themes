@@ -699,5 +699,16 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"reading-lines": {
+		"props": {
+			"heading": "How I work",
+			"headingLevel": "h1",
+			"lead": "The short version is the lines below. Open any of them for the rest."
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "opening"
+		}
 	}
 }

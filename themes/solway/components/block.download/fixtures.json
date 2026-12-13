@@ -204,5 +204,54 @@
 				}
 			]
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"heading": "Forms to fill in",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "New client form",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Fill this in before your first visit.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Fees and cancellations",
+					"format": "PDF",
+					"size": "96 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Exercise sheet",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "A simple routine for the week after your appointment.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"fileRow": {
+				"base": {
+					"paddingBlock": "28px",
+					"minHeight": "112px",
+					"columnGap": "40px"
+				}
+			}
+		}
 	}
 }

@@ -242,6 +242,13 @@
 				"transitionEasing"
 			]
 		},
+		"slideBody": {
+			"nodeId": "slideBody",
+			"label": "Picture and caption",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",

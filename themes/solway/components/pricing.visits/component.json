@@ -1,0 +1,465 @@
+{
+	"componentId": "pricing.visits",
+	"contractVersion": 1,
+	"name": "First visit and after, drawn to length",
+	"description": "A first visit and each one after as two blocks as wide as they are long in minutes, with the time in large words, its name, price and a line about it. On a phone the height carries the minutes. Use for a first and a follow-up appointment, or a short and a full lesson.",
+	"category": "pricing",
+	"tags": [
+		"appointments",
+		"visits",
+		"duration",
+		"fees",
+		"sessions",
+		"length"
+	],
+	"icon": "clock",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The time you will have",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"firstTitle": {
+			"type": "string",
+			"label": "First visit: name",
+			"default": "First visit",
+			"sampleDefault": true
+		},
+		"firstMinutes": {
+			"type": "string",
+			"label": "First visit: length in minutes",
+			"default": "45",
+			"sampleDefault": true,
+			"description": "A number such as 45, which sets how wide the block is. Empty leaves it out."
+		},
+		"firstPrice": {
+			"type": "string",
+			"label": "First visit: price",
+			"default": "£65",
+			"sampleDefault": true
+		},
+		"firstNote": {
+			"type": "string",
+			"label": "First visit: a line about it",
+			"default": "Time to talk, be examined and agree a plan.",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"nextTitle": {
+			"type": "string",
+			"label": "Later visits: name",
+			"default": "Each one after",
+			"sampleDefault": true
+		},
+		"nextMinutes": {
+			"type": "string",
+			"label": "Later visits: length in minutes",
+			"default": "30",
+			"sampleDefault": true,
+			"description": "A number such as 45, which sets how wide the block is. Empty leaves it out."
+		},
+		"nextPrice": {
+			"type": "string",
+			"label": "Later visits: price",
+			"default": "£50",
+			"sampleDefault": true
+		},
+		"nextNote": {
+			"type": "string",
+			"label": "Later visits: a line about it",
+			"default": "In person or by video.",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"unit": {
+			"type": "string",
+			"label": "The word for minutes",
+			"default": "minutes"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action",
+			"default": ""
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"firstTitle",
+		"firstMinutes",
+		"firstPrice",
+		"firstNote",
+		"nextTitle",
+		"nextMinutes",
+		"nextPrice",
+		"nextNote",
+		"unit",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "element",
+							"id": "first",
+							"tag": "li",
+							"when": {
+								"$prop": "firstMinutes"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "firstTitle",
+									"tag": "p",
+									"text": {
+										"$prop": "firstTitle"
+									},
+									"when": {
+										"$prop": "firstTitle"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "firstMinutes",
+									"tag": "p",
+									"text": {
+										"$prop": "firstMinutes"
+									},
+									"when": {
+										"$prop": "firstMinutes"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "firstPrice",
+									"tag": "p",
+									"text": {
+										"$prop": "firstPrice"
+									},
+									"when": {
+										"$prop": "firstPrice"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "firstNote",
+									"tag": "p",
+									"text": {
+										"$prop": "firstNote"
+									},
+									"when": {
+										"$prop": "firstNote"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "next",
+							"tag": "li",
+							"when": {
+								"$prop": "nextMinutes"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "nextTitle",
+									"tag": "p",
+									"text": {
+										"$prop": "nextTitle"
+									},
+									"when": {
+										"$prop": "nextTitle"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "nextMinutes",
+									"tag": "p",
+									"text": {
+										"$prop": "nextMinutes"
+									},
+									"when": {
+										"$prop": "nextMinutes"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "nextPrice",
+									"tag": "p",
+									"text": {
+										"$prop": "nextPrice"
+									},
+									"when": {
+										"$prop": "nextPrice"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "nextNote",
+									"tag": "p",
+									"text": {
+										"$prop": "nextNote"
+									},
+									"when": {
+										"$prop": "nextNote"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Visits",
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			]
+		},
+		"visit": {
+			"nodeId": "visit",
+			"label": "Visit",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"radius",
+				"minHeight",
+				"rowGap"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Length",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Visit names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Lines about them",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Two lengths of piano lesson",
+			"props": {
+				"heading": "Half an hour, or an hour",
+				"firstTitle": "A short lesson",
+				"firstMinutes": "30",
+				"firstPrice": "£22",
+				"firstNote": "Best for under tens.",
+				"nextTitle": "A full lesson",
+				"nextMinutes": "60",
+				"nextPrice": "£40",
+				"nextNote": "Room for theory as well as pieces."
+			}
+		}
+	],
+	"fullListingOnly": true
+}

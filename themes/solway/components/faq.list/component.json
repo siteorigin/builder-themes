@@ -392,8 +392,24 @@
 				"muted": {
 					"label": "Soft background"
 				},
+				"opening": {
+					"label": "Opening ground"
+				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside a list"
+				},
+				"reading": {
+					"label": "Large sentences that open"
 				}
 			}
 		}

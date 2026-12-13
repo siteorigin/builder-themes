@@ -832,5 +832,360 @@
 			"social": [],
 			"copyright": ""
 		}
+	},
+	"brand-least": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "What to expect",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/expect"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "Frequently asked questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/faq"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h1",
+					"days": "Monday to Friday",
+					"times": "9am to 6pm"
+				},
+				{
+					"id": "h2",
+					"days": "Saturday",
+					"times": "By appointment"
+				},
+				{
+					"id": "h3",
+					"days": "Sunday",
+					"times": "Closed"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Willow Counselling on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ig"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Willow Counselling on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fb"
+					}
+				}
+			],
+			"linksHeading": "The practice",
+			"links2Heading": "Good to know"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 1
+				}
+			}
+		}
+	},
+	"brand-most": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "What to expect",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/expect"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "Frequently asked questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/faq"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h1",
+					"days": "Monday to Friday",
+					"times": "9am to 6pm"
+				},
+				{
+					"id": "h2",
+					"days": "Saturday",
+					"times": "By appointment"
+				},
+				{
+					"id": "h3",
+					"days": "Sunday",
+					"times": "Closed"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Willow Counselling on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ig"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Willow Counselling on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fb"
+					}
+				}
+			],
+			"linksHeading": "The practice",
+			"links2Heading": "Good to know"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 2
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"links": [
+				{
+					"id": "l0",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "What to expect",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/expect"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "Frequently asked questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/faq"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"hours": [
+				{
+					"id": "h1",
+					"days": "Monday to Friday",
+					"times": "9am to 6pm"
+				},
+				{
+					"id": "h2",
+					"days": "Saturday",
+					"times": "By appointment"
+				},
+				{
+					"id": "h3",
+					"days": "Sunday",
+					"times": "Closed"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Willow Counselling on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ig"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Willow Counselling on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fb"
+					}
+				}
+			],
+			"linksHeading": "The practice",
+			"links2Heading": "Good to know"
+		},
+		"overrides": {
+			"tagline": {
+				"base": {
+					"maxWidth": "12em"
+				}
+			},
+			"social": {
+				"base": {
+					"gap": "24px"
+				}
+			},
+			"base": {
+				"base": {
+					"paddingBlock": "40px"
+				}
+			}
+		}
 	}
 }

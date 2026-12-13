@@ -1,0 +1,173 @@
+{
+	"thing": {
+		"props": {
+			"before": "Strong enough",
+			"after": "for the shopping.",
+			"title": "Personal training in Calder Bridge",
+			"lead": "One to one, for adults.",
+			"image": {
+				"assetId": "@media:trainer-shopping",
+				"alt": "A worn black kettlebell packed with leeks, carrots, a loaf and a lemon"
+			},
+			"primaryLabel": "Request a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "How coaching works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"person": {
+		"variants": {
+			"layout": "lying",
+			"tone": "inverse"
+		},
+		"props": {
+			"before": "Resting counts",
+			"after": "as joining in.",
+			"title": "Yoga and Pilates at Linton Yard",
+			"lead": "Small classes where beginners are welcome.",
+			"image": {
+				"assetId": "@media:studio-rest",
+				"alt": "An older man in pale lilac lying at rest, seen from straight above"
+			},
+			"primaryLabel": "Request a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "How coaching works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"long-thing": {
+		"props": {
+			"before": "A much longer first half of a sentence",
+			"after": "that goes on into a longer second half.",
+			"title": "A business with a much longer name in Calder Bridge and Brookfield",
+			"lead": "A longer line about who it is for, which runs over a few lines on a phone.",
+			"image": {
+				"assetId": "@media:trainer-shopping",
+				"alt": "A worn black kettlebell packed with leeks, carrots, a loaf and a lemon"
+			},
+			"primaryLabel": "Request a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "How coaching works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"long-person": {
+		"variants": {
+			"layout": "lying",
+			"tone": "inverse"
+		},
+		"props": {
+			"before": "A much longer first half of a sentence",
+			"after": "that goes on into a second half.",
+			"title": "A studio with a much longer name at Linton Yard",
+			"lead": "A longer line about who it is for, which runs over a few lines on a phone.",
+			"image": {
+				"assetId": "@media:studio-rest",
+				"alt": "An older man in pale lilac lying at rest, seen from straight above"
+			},
+			"primaryLabel": "Request a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "How coaching works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"no-picture": {
+		"props": {
+			"title": "Personal training in Calder Bridge",
+			"primaryLabel": "Request a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "How coaching works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"no-person": {
+		"variants": {
+			"layout": "lying",
+			"tone": "inverse"
+		},
+		"props": {
+			"title": "Yoga and Pilates at Linton Yard",
+			"primaryLabel": "Request a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "How coaching works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"every-size": {
+		"props": {
+			"title": "Who this is",
+			"image": {
+				"assetId": "@media:trainer-shopping",
+				"alt": "A worn black kettlebell packed with leeks, carrots, a loaf and a lemon"
+			},
+			"primaryLabel": "Request a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"secondaryLabel": "How coaching works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			},
+			"figure": {
+				"base": {
+					"var:scale": 0.7
+				}
+			},
+			"foot": {
+				"base": {
+					"gap": "3rem"
+				}
+			}
+		}
+	}
+}

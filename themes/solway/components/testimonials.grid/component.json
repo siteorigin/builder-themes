@@ -456,7 +456,8 @@
 			"nodeId": "grid",
 			"label": "Quotes",
 			"styleControls": [
-				"gap"
+				"gap",
+				"maxWidth"
 			]
 		},
 		"card": {
@@ -535,6 +536,13 @@
 				"radius"
 			],
 			"list": "items"
+		},
+		"quoteBody": {
+			"nodeId": "quoteBody",
+			"label": "Quote and name",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"variantAxes": {

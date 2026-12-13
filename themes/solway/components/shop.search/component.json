@@ -184,6 +184,14 @@
 				"maxWidth"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -199,6 +207,13 @@
 			"styleControls": [
 				"textStyle",
 				"color",
+				"maxWidth"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Search form",
+			"styleControls": [
 				"maxWidth"
 			]
 		},
