@@ -68,15 +68,16 @@ export const ALDER_THREAD_SHOP = {
     { handle: 'knitwear', title: 'Knitwear', description: 'Merino and lambswool, made to layer.', image: img('alder-sweater', 'An oat merino crew-neck sweater'), products: ['merino-crew', 'lambswool-scarf', 'ribbed-beanie'] },
     { handle: 'accessories', title: 'Accessories', description: 'Bags, belts and the small things.', image: img('alder-tote', 'A natural canvas tote bag with leather handles'), products: ['canvas-tote', 'leather-belt', 'lambswool-scarf', 'ribbed-beanie'] }
   ],
+  // What the person in the opening is wearing comes first, so the first row of the shelf is that outfit, piece by piece.
   products: [
-    { handle: 'field-overshirt', title: 'Field overshirt', vendor: 'Alder Thread', price: '148.00', description: 'A cotton-twill overshirt with a washed finish and four flap pockets. Cut to layer over a knit.\n\nMade from heavyweight cotton that softens with each wash.', images: [img('alder-overshirt', 'An olive cotton-twill field overshirt with four flap pockets, laid flat'), img('alder-worn', 'The olive field overshirt worn open over an oat merino crew neck'), img('alder-fabric', 'Close view of olive herringbone cotton twill')], options: [{ name: 'Size', values: ['XS', 'S', 'M', 'L', 'XL'] }, { name: 'Colour', values: ['Olive', 'Sand'] }] },
-    { handle: 'linen-shirt', title: 'Linen shirt', vendor: 'Alder Thread', price: '98.00', description: 'A pale linen shirt that is cool in summer and layers well in autumn.', images: [img('alder-shirt', 'A pale blue-grey linen shirt, laid flat')], options: [{ name: 'Size', values: ['S', 'M', 'L', 'XL'] }] },
     { handle: 'lambswool-scarf', title: 'Lambswool scarf', vendor: 'Alder Thread', price: '68.00', description: 'A soft lambswool scarf in rust, wide enough to wrap twice.', images: [img('alder-scarf', 'A rust-coloured lambswool scarf, looped with its fringed ends hanging')] },
-    { handle: 'merino-crew', title: 'Merino crew sweater', vendor: 'Alder Thread', price: '96.00', compareAtPrice: '128.00', description: 'A fine merino crew-neck in oat. Warm without bulk, and easy to layer.', images: [img('alder-sweater', 'An oat merino wool crew-neck sweater, neatly folded')], options: [{ name: 'Size', values: ['S', 'M', 'L', 'XL'] }] },
+    { handle: 'field-overshirt', title: 'Field overshirt', vendor: 'Alder Thread', price: '148.00', description: 'A cotton-twill overshirt with a washed finish and four flap pockets. Cut to layer over a knit.\n\nMade from heavyweight cotton that softens with each wash.', images: [img('alder-overshirt', 'An olive cotton-twill field overshirt with four flap pockets, laid flat'), img('alder-worn', 'The olive field overshirt worn open over an oat merino crew neck'), img('alder-fabric', 'Close view of olive herringbone cotton twill')], options: [{ name: 'Size', values: ['XS', 'S', 'M', 'L', 'XL'] }, { name: 'Colour', values: ['Olive', 'Sand'] }] },
     { handle: 'ribbed-beanie', title: 'Ribbed beanie', vendor: 'Alder Thread', price: '38.00', description: 'A ribbed wool beanie in charcoal with a deep cuff.', images: [img('alder-beanie', 'A charcoal ribbed wool beanie with a folded cuff')] },
+    { handle: 'merino-crew', title: 'Merino crew sweater', vendor: 'Alder Thread', price: '96.00', compareAtPrice: '128.00', description: 'A fine merino crew-neck in oat. Warm without bulk, and easy to layer.', images: [img('alder-sweater', 'An oat merino wool crew-neck sweater, neatly folded')], options: [{ name: 'Size', values: ['S', 'M', 'L', 'XL'] }] },
     { handle: 'straight-chino', title: 'Straight chino', vendor: 'Alder Thread', price: '112.00', description: 'Straight-leg cotton chinos in sand, with a mid rise and room through the thigh.', images: [img('alder-chino', 'Sand cotton straight-leg chino trousers, folded')], options: [{ name: 'Waist', values: ['28', '30', '32', '34', '36'] }] },
-    { handle: 'canvas-tote', title: 'Canvas tote', vendor: 'Alder Thread', price: '54.00', description: 'A heavy natural canvas tote with leather handles, cross-stitched where they take the weight.', images: [img('alder-tote', 'A natural canvas tote bag with two tan leather handles, standing upright')] },
+    { handle: 'linen-shirt', title: 'Linen shirt', vendor: 'Alder Thread', price: '98.00', description: 'A pale linen shirt that is cool in summer and layers well in autumn.', images: [img('alder-shirt', 'A pale blue-grey linen shirt, laid flat')], options: [{ name: 'Size', values: ['S', 'M', 'L', 'XL'] }] },
     { handle: 'heavyweight-tee', title: 'Heavyweight tee', vendor: 'Alder Thread', price: '42.00', description: 'A dense cotton tee that keeps its shape wash after wash.', images: [img('alder-tee', 'A heavyweight off-white cotton t-shirt, laid flat')], options: [{ name: 'Size', values: ['S', 'M', 'L', 'XL'] }] },
+    { handle: 'canvas-tote', title: 'Canvas tote', vendor: 'Alder Thread', price: '54.00', description: 'A heavy natural canvas tote with leather handles, cross-stitched where they take the weight.', images: [img('alder-tote', 'A natural canvas tote bag with two tan leather handles, standing upright')] },
     { handle: 'leather-belt', title: 'Leather belt', vendor: 'Alder Thread', price: '72.00', description: 'A leather belt with a brushed-metal buckle.', available: false, images: [img('alder-belt', 'A brown leather belt coiled beside its brushed-metal buckle')], options: [{ name: 'Size', values: ['S', 'M', 'L'] }] }
   ]
 };
@@ -96,9 +97,9 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Everyday clothes in natural fibres',
-          lead: 'A cotton-twill overshirt, with merino and lambswool knits.',
-          primaryLabel: 'Shop workwear',
-          primaryLink: collectionRoute('workwear'),
+          lead: 'Cotton twill, linen, merino and lambswool.',
+          primaryLabel: 'Shop all clothes',
+          primaryLink: SHOP_LINK,
           secondaryLabel: '',
           secondaryLink: NO_LINK,
           image: sampleImage('alder-wind', 'A person in an olive field overshirt and charcoal beanie walking into the wind, a rust lambswool scarf streaming straight out behind them across a charcoal ground')
@@ -107,38 +108,47 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           variant: { tone: 'inverse', layout: 'stage' },
           overrides: {
             container: { base: { minHeight: '30rem' }, desktop: { align: 'end', minHeight: 'clamp(38rem, 50vw, 54rem)' }, phone: { minHeight: 'auto' } },
-            content: { base: { paddingBlock: tok('space.xl') }, tablet: { paddingBlock: '14.5rem 1.5rem' }, phone: { paddingBlock: tok('space.lg') } },
+            content: { base: { paddingBlock: tok('space.xl') }, tablet: { paddingBlock: '14.5rem 1.5rem' }, phone: { paddingBlock: tok('space.md') } },
             lead: { base: { maxWidth: 'none' } },
-            figure: { base: { 'var:stageInset': 0, 'var:stageFade': 0 }, phone: { aspectRatio: '1/1' } },
+            figure: { base: { 'var:stageInset': 0, 'var:stageFade': 0 }, phone: { aspectRatio: '5/4' } },
             media: { base: { objectPosition: '100% 30%' } }
           }
         }),
-        // Five pieces, the shirt worn and twice as wide on a green wall, so the row has one place to look first.
-        shelf(b, 6, 5, { picture: { image: sampleImage('alder-shirt-worn', 'The pale blue linen shirt worn with its sleeves rolled, tucked into sand chinos, against an olive green wall'), product: 'linen-shirt', position: '70% 30%' } }),
-        b.place('shop.collection-grid', { heading: 'Departments', lead: '' }, { variant: { layout: 'board' } }),
-        // The cloth, close enough to see the weave, edge to edge: the shop's second campaign.
+        // The outfit above, piece by piece, then the rest: the linen shirt worn, at twice the width, leads the second row.
+        shelf(b, 5, 9, { showBadge: true, picture: { image: sampleImage('alder-shirt-worn', 'The pale blue linen shirt worn with its sleeves rolled, tucked into sand chinos, against an olive green wall'), product: 'linen-shirt', position: '70% 30%' } }),
+        // What the cloth weighs, shown and not said: the overshirt against a T-shirt, on a wall the words share.
         b.place('hero.split', {
-          eyebrow: 'The cloth',
+          eyebrow: '',
           heading: 'Twill with a real weight to it',
           headingLevel: 'h2',
-          lead: 'The field overshirt is cut from a washed cotton twill that softens with each wash, and the knitwear from merino and lambswool that keep their shape.',
+          lead: 'The field overshirt, against our heavyweight tee.',
           primaryLabel: 'See the field overshirt',
           primaryLink: productRoute('field-overshirt'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('alder-fabric', 'Close view of olive herringbone cotton twill beside oat merino knit')
-        }, { variant: { tone: 'inverse', layout: 'media-start', height: 'story' }, overrides: { container: { base: { 'var:copyShare': 4 } } } }),
-        // Buying help on the page's ground, before the sign-up: the two questions a clothes shop is
-        // asked before an order, each a route to its answer.
-        b.place('features.grid', {
-          eyebrow: '',
-          heading: 'Before you order',
-          lead: '',
-          items: [
-            { icon: 'ruler', image: { assetId: null, alt: '' }, title: 'Size and care', description: 'Chest, length and sleeve for every size of the overshirt and shirts, and how to wash cotton, linen and wool.', linkLabel: 'Size and care guide', link: pageLink('size-and-care') },
-            { icon: 'truck', image: { assetId: null, alt: '' }, title: 'Delivery and returns', description: 'How delivery works, and how to send back something that does not fit.', linkLabel: 'How it works', link: pageLink('delivery-and-returns') }
-          ]
-        }, { variant: { layout: 'routes' } }),
+          image: sampleImage('alder-weight', 'A wooden pole hung from a rope at its middle, tipped low by an olive field overshirt at one end and high with a white T-shirt at the other')
+        }, {
+          variant: { tone: 'default', layout: 'stage', height: 'story' },
+          overrides: {
+            container: { base: { minHeight: '36rem' }, desktop: { align: 'start', minHeight: 'clamp(38rem, 50vw, 58rem)' }, phone: { minHeight: 'auto' } },
+            content: { base: { paddingBlock: tok('space.xl') }, tablet: { paddingBlock: '1.25rem 20rem' }, phone: { paddingBlock: tok('space.md') } },
+            heading: { tablet: { textStyle: tok('text.h3') } },
+            figure: { base: { 'var:stageInset': 0, 'var:stageFade': 0 }, phone: { aspectRatio: '5/3' } },
+            media: { base: { objectPosition: '50% 50%' } }
+          }
+        }),
+        b.place('shop.collection-grid', { heading: 'Departments', lead: '' }, { variant: { layout: 'board' } }),
+        // The one question that stops an order of clothes, with the answer a shopper already owns.
+        b.el('fit', 'section', { name: 'Will it fit?', styles: { base: { background: tok('color.background'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+          b.el('fit-columns', 'div', { name: 'Columns', styles: { base: { layout: 'grid', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', customCss: 'grid-template-columns: minmax(0, 1fr); align-items: end' }, desktop: { customCss: 'grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end' } } }, [
+            b.text('fit-question', 'h2', 'Will it fit?', { name: 'Question', styles: { textStyle: tok('text.display'), customCss: 'font-size: clamp(3.25rem, 9vw, 9rem); line-height: 0.95' } }),
+            b.el('fit-answer', 'div', { name: 'Answer', styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start' } } }, [
+              b.text('fit-how', 'p', 'Lay a shirt you already like out flat and measure across the chest. Then find that number in our chart. If we get it wrong, send it back.', { name: 'How to check', styles: { textStyle: tok('text.lead') } }),
+              b.link('fit-chart', pageLink('size-and-care') as never, 'Find your size', 'text', { name: 'Size chart link', icon: 'arrow-right', iconPosition: 'end' }),
+              b.link('fit-returns', pageLink('delivery-and-returns') as never, 'How returns work', 'text', { name: 'Returns link', icon: 'arrow-right', iconPosition: 'end' })
+            ])
+          ])
+        ]),
         signupBand(b, { heading: 'New arrivals, by email', lead: 'A short note when something new is in the shop. No more than that.' })
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => coverListing(b, { title: 'All clothes', lead: 'Workwear, knitwear and the things that go with them.', all: true })),

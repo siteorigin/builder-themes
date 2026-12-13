@@ -203,10 +203,12 @@
 
 	/* The Image container part: its width, height and aspect ratio are the picture's, which fills it and runs to the
 	   screen's edge, square and flat. On stage, how far in it starts and how much of the ground's fade
-	   lies over it are the owner's to set, 100 being as drawn. */
+	   lies over it are the owner's to set, 100 being as drawn.
+	   So is the picture's place on a phone's Product wall: before the products at 0, after them at 1. */
 	.hero__figure {
 		--hero-stage-inset: 100;
 		--hero-stage-fade: 100;
+		--hero-picture-last: 0;
 		order: -1;
 		width: 100%;
 		max-width: 100%;
@@ -239,12 +241,18 @@
 		padding-block: var(--so-space-xl) var(--so-space-sm);
 	}
 	.hero__figure:where(.hero--layout-wall *) {
-		order: 0;
+		order: calc(var(--hero-picture-last) * 2);
 		aspect-ratio: 16 / 9;
 	}
 	.hero__products:where(.hero--layout-wall *) {
 		order: 1;
 		margin-block-start: calc(-1 * var(--so-space-md));
+	}
+	/* After the products on a phone, the picture closes the same gap they do. */
+	@media (max-width: 767.98px) {
+		.hero__figure:where(.hero--layout-wall *) {
+			margin-block-start: calc(-1 * var(--so-space-md) * var(--hero-picture-last));
+		}
 	}
 
 	/* Over tall bays: the title runs across the band, and under it the products stand in their bays. The opening's own

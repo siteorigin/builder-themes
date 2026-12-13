@@ -121,4 +121,5 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("ember-roast-line", "ember-roast-line.png", "Green to dark", "Fourteen coffee beans in a row, each roasted a little further than the one before, from raw green to very dark brown"),
   photo("alder-wind", "alder-wind.jpg", "Scarf in the wind", "A person in an olive field overshirt and charcoal beanie walking into the wind, a rust lambswool scarf streaming straight out behind them across a charcoal ground"),
   photo("ember-last-drop", "ember-last-drop.jpg", "The last of the cup", "A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper"),
+  photo("alder-weight", "alder-weight.jpg", "Overshirt against T-shirt", "A wooden pole hung from a rope at its middle, tipped low by an olive field overshirt at one end and high with a white T-shirt at the other"),
 ];

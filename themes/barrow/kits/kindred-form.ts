@@ -121,7 +121,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           secondaryLink: NO_LINK,
           image: sampleImage('kindred-hero', 'An amber serum bottle, a cream jar and a pale green pump bottle of cleanser on a wet glass shelf against a pale blue wall')
-        }, { variant: { tone: 'muted', layout: 'media-start', height: 'screen' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '12/11' } }, media: { base: { objectPosition: '50% 70%' }, phone: { objectPosition: '50% 25%' } } }, slots: { products: [shelf(b, 3, 3, { tone: 'plain' })] } }),
+        }, { variant: { tone: 'muted', layout: 'media-start', height: 'screen' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '50% 70%' }, phone: { objectPosition: '50% 25%' } } }, slots: { products: [shelf(b, 3, 3, { tone: 'plain' })] } }),
         // What is in each product, one ingredient to a line and each line a route to the product that has it, beside the
         // cream and the gel themselves. The routine has a page of its own.
         b.place('hero.split', {

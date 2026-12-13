@@ -328,6 +328,26 @@
 							"label": "Full"
 						}
 					]
+				},
+				"pictureLast": {
+					"css": "--hero-picture-last",
+					"kind": "number",
+					"label": "Picture’s place on a phone",
+					"description": "Product wall: whether the picture stands before the products on a phone (0) or after them (1), so the products are met first.",
+					"min": 0,
+					"max": 1,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Before the products"
+						},
+						{
+							"value": 1,
+							"label": "After the products"
+						}
+					]
 				}
 			}
 		},

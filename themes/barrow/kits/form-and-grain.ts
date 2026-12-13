@@ -124,7 +124,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Furniture with good posture',
-          lead: 'Solid oak shelving, lamps and stools, drawn to stand in a room with space around them.',
+          lead: 'Solid oak shelving, lamps and stools, drawn with space around them.',
           primaryLabel: 'Shop furniture',
           primaryLink: collectionRoute('furniture'),
           secondaryLabel: '',
