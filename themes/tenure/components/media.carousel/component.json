@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"description": "A row of photographs, with room for captions and credits. Show one to three at a time. Each can open full size or lead to a page.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -23,12 +23,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +68,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 720
 		},
 		"slides": {
 			"type": "list",
@@ -84,7 +87,35 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"multiline": true,
+					"maxLength": 520
+				},
+				"credit": {
+					"label": "Credit",
+					"type": "string",
+					"default": "",
+					"description": "A name, date or short source below the caption.",
+					"maxLength": 160
+				},
+				"action": {
+					"type": "enum",
+					"label": "When clicked",
+					"default": "link",
+					"options": [
+						{
+							"value": "none",
+							"label": "Nothing"
+						},
+						{
+							"value": "image",
+							"label": "Show full image"
+						},
+						{
+							"value": "link",
+							"label": "Follow link"
+						}
+					]
 				},
 				"link": {
 					"type": "link",
@@ -92,17 +123,45 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Choose Follow link above and add a destination. The caption or image description names the link."
 				}
 			},
 			"default": [],
 			"max": 24,
-			"titleField": "caption"
+			"titleField": "caption",
+			"description": "Choose several pictures at once. Give each a description or caption, especially when linking to another page."
+		},
+		"imageEntrance": {
+			"type": "enum",
+			"label": "Image entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "settle",
+					"label": "Settle in"
+				}
+			],
+			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
+		},
+		"numbered": {
+			"label": "Number the prints",
+			"group": "Captions",
+			"type": "boolean",
+			"default": false,
+			"description": "Show a running plate number below each picture."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"heading",
+		"lead",
+		"slides.caption",
+		"slides.credit"
 	],
 	"outline": {
 		"root": {
@@ -169,8 +228,25 @@
 													"text": {
 														"$item": "caption"
 													}
+												},
+												{
+													"kind": "text",
+													"id": "credit",
+													"tag": "span",
+													"text": {
+														"$item": "credit"
+													},
+													"when": {
+														"$item": "credit"
+													}
 												}
-											]
+											],
+											"when": {
+												"$item": "image"
+											},
+											"action": {
+												"$item": "action"
+											}
 										}
 									]
 								}
@@ -214,8 +290,40 @@
 							"label": "Tighter"
 						},
 						{
+							"value": 100,
+							"label": "Site gutter"
+						},
+						{
 							"value": 125,
 							"label": "Wider"
+						}
+					]
+				},
+				"mat": {
+					"css": "--carousel-mount",
+					"label": "Mat width (%)",
+					"kind": "number",
+					"description": "The border of paper around a mounted picture, as a percentage of the normal width.",
+					"min": 0,
+					"max": 200,
+					"default": 100,
+					"step": 10,
+					"presets": [
+						{
+							"value": 0,
+							"label": "None"
+						},
+						{
+							"value": 50,
+							"label": "Fine"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 170,
+							"label": "Wide"
 						}
 					]
 				}
@@ -251,26 +359,24 @@
 			"nodeId": "slide",
 			"label": "Slide",
 			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "slides"
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture and caption",
+			"styleControls": [
 				"background",
 				"border",
 				"radius",
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
-			]
-		},
-		"figure": {
-			"nodeId": "figure",
-			"label": "Picture and caption",
-			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "slides"
 		},
 		"image": {
 			"nodeId": "image",
@@ -278,6 +384,7 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -291,7 +398,27 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "slides"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
+		},
+		"credit": {
+			"nodeId": "credit",
+			"label": "Credit",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "slides"
 		}
 	},
 	"variantAxes": {
@@ -301,13 +428,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
@@ -326,6 +456,247 @@
 					"label": "One at a time"
 				}
 			}
+		},
+		"crop": {
+			"label": "Picture shape",
+			"prop": "variant_crop",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"whole": {
+					"label": "Whole picture"
+				}
+			}
+		},
+		"mount": {
+			"label": "Mount",
+			"prop": "variant_mount",
+			"default": "plain",
+			"options": {
+				"mat": {
+					"label": "With a mat"
+				},
+				"plain": {
+					"label": "Plain"
+				}
+			}
 		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"shownWhen": {
+		"slides.caption": {
+			"has": [
+				"slides.image"
+			]
+		},
+		"slides.credit": {
+			"has": [
+				"slides.image"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"carousel",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"carousel__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"carousel__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"carousel__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"carousel__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"carousel__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"carousel__track"
+						],
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"carousel__slide"
+								],
+								"part": "slide",
+								"each": "slides",
+								"children": [
+									{
+										"tag": "figure",
+										"classes": [
+											"carousel__figure"
+										],
+										"part": "figure",
+										"children": [
+											{
+												"tag": "figcaption",
+												"classes": [
+													"carousel__legend"
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													},
+													"tone-sheet": {
+														"color": {
+															"token": "color.inverse"
+														}
+													}
+												},
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"carousel__caption"
+														],
+														"part": "caption",
+														"text": {
+															"field": "caption"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"carousel__credit"
+														],
+														"part": "credit",
+														"text": {
+															"field": "credit"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
