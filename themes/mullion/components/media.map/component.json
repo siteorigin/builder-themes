@@ -137,7 +137,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"frameWidth": {
+					"css": "--frame-columns",
+					"kind": "number",
+					"label": "Frame width",
+					"description": "Width on a wide screen, in twelfths of the page. The frame fills narrower columns.",
+					"min": 6,
+					"max": 12,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 9,
+							"label": "Three quarters"
+						},
+						{
+							"value": 12,
+							"label": "Full"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -173,6 +199,13 @@
 				"maxWidth"
 			]
 		},
+		"mount": {
+			"nodeId": "mount",
+			"label": "Frame and notes",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Map frame",
@@ -188,7 +221,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -197,7 +230,29 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"align": {
+			"label": "Frame alignment",
+			"prop": "variant_align",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "Start"
+				},
+				"center": {
+					"label": "Centre"
+				},
+				"end": {
+					"label": "End"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"slots": {
+		"details": {
+			"label": "Visitor information",
+			"description": "Access, arrival times or a short note on the entrance."
+		}
+	}
 }

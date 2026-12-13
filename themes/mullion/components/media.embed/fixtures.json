@@ -10,10 +10,10 @@
 	},
 	"fixed-height": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
+			"heading": "Book a studio visit",
+			"lead": "Choose a time to see the prints and the press.",
 			"url": "https://example.com/embed",
-			"title": "A title for the content",
+			"title": "Studio calendar",
 			"size": "fixed",
 			"height": 640
 		}
@@ -69,6 +69,91 @@
 			"lead": "ご都合のよい時間をお選びください。",
 			"url": "https://example.com/embed",
 			"title": "予約カレンダー"
+		}
+	},
+	"centred": {
+		"variants": {
+			"align": "center",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Book a studio visit",
+			"lead": "Choose a time to see the prints and the press.",
+			"url": "https://example.com/embed",
+			"title": "Studio calendar",
+			"size": "fixed",
+			"height": 640
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:frameWidth": 6
+				}
+			}
+		}
+	},
+	"end": {
+		"variants": {
+			"align": "end",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Book a studio visit",
+			"lead": "Choose a time to see the prints and the press.",
+			"url": "https://example.com/embed",
+			"title": "Studio calendar",
+			"size": "fixed",
+			"height": 640
+		}
+	},
+	"full": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"url": "https://example.com/embed",
+			"title": "Studio calendar",
+			"size": "fixed",
+			"height": 640,
+			"eyebrow": ""
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:frameWidth": 12
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"title": ""
+		}
+	},
+	"after-size-switch": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"title": "Studio calendar",
+			"url": "https://example.com/calendar",
+			"size": "4:3",
+			"height": 690,
+			"clickToLoad": true
+		}
+	},
+	"calendar": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"title": "Book a visit",
+			"url": "https://example.com/calendar",
+			"size": "fixed",
+			"height": 660,
+			"clickToLoad": true
 		}
 	}
 }

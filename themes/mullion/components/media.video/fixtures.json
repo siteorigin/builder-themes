@@ -104,5 +104,177 @@
 				"alt": "A wide estuary at dusk"
 			}
 		}
+	},
+	"centred": {
+		"variants": {
+			"align": "center",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Film",
+			"heading": "Estuary, a short film",
+			"lead": "Six minutes at low tide.",
+			"title": "Estuary, a short film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:frameWidth": 6
+				}
+			}
+		}
+	},
+	"end": {
+		"variants": {
+			"align": "end",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Film",
+			"heading": "Estuary, a short film",
+			"lead": "Six minutes at low tide.",
+			"title": "Estuary, a short film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			}
+		}
+	},
+	"full": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"title": "Estuary, a short film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:frameWidth": 12
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"title": ""
+		}
+	},
+	"transcript": {
+		"variants": {
+			"tone": "inverse",
+			"align": "end"
+		},
+		"props": {
+			"eyebrow": "Film",
+			"heading": "Estuary, a short film",
+			"lead": "Six minutes at low tide.",
+			"title": "Estuary, a short film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "On a still day the far bank looks close enough to walk to. The channel is in the way, a dark line just behind the sand spit."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "At low tide I can take the tripod out to the second post. I mark the spot in my notebook and come back there every month."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true,
+			"transcriptLabel": "Read the voiceover"
+		}
+	},
+	"transcript-alone": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "On a still day the far bank looks close enough to walk to. The channel is in the way, a dark line just behind the sand spit."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "At low tide I can take the tripod out to the second post. I mark the spot in my notebook and come back there every month."
+						}
+					]
+				}
+			],
+			"heading": "Two minutes of low tide",
+			"transcriptLabel": ""
+		}
+	},
+	"transcript-rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "فيلم",
+			"heading": "مصب النهر، فيلم قصير",
+			"lead": "ست دقائق عند الجزر.",
+			"title": "مصب النهر",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "أضع الكاميرا على الحامل وأنتظر حتى ينحسر المد."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "نص الفيلم",
+			"transcriptOpen": true
+		}
 	}
 }

@@ -1,13 +1,7 @@
 <script>
-	/**
-	 * Video, plain: an eyebrow, a heading and supporting copy, then one video in the site's runtime player. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
-	 *
-	 * The player shows a YouTube or Vimeo video's Play button, naming the video and its host over the poster, and loads
-	 * the host's player only when a visitor presses it; a video file plays in the browser's own player, with controls or
-	 * as a muted loop (`playback`). An empty or unsupported address shows no player.
-	 */
+	/** A film and its caption. The runtime player waits for a visitor to press Play before contacting a video host. */
 	import { has } from '../runtime/util.js';
+	import SoRichText from '../runtime/RichText.svelte';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 
 	let {
@@ -19,7 +13,11 @@
 		url = '',
 		poster = { src: null, alt: '' },
 		playback = 'controls',
+		transcript = [],
+		transcriptLabel = 'Transcript',
+		transcriptOpen = false,
 		variant_tone = 'default',
+		variant_align = 'start',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -32,7 +30,7 @@
 </script>
 
 <section
-	class={['video', 'so-section', `video--tone-${variant_tone}`, so_o?.root, className]}
+	class={['video', 'so-section', `video--tone-${variant_tone}`, `video--align-${variant_align}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['video__inner', so_o?.container]}>
@@ -45,7 +43,15 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
+		<div class={['video__mount', so_o?.mount]}>
+			<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
+			{#if has(transcript)}
+				<details class="video__transcript" open={transcriptOpen}>
+					<summary data-so-text={so_text?.('transcriptLabel')} class={['video__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
+					<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['video__transcript-text', so_o?.transcript]} />
+				</details>
+			{/if}
+		</div>
 	</div>
 </section>
 
@@ -65,6 +71,7 @@
 	}
 
 	.video {
+		container-type: inline-size;
 		min-width: 0;
 		max-width: 100%;
 		padding-block: var(--nested-band, var(--so-space-section));
@@ -73,6 +80,7 @@
 		align-content: center;
 	}
 	.video__inner {
+		--frame-columns: 9;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -98,10 +106,12 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-muted);
 	}
 	.video__heading {
 		max-width: 22ch;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -122,12 +132,30 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 
-	/* The frame is the runtime's own (the player, the map, the embed): here only how wide it runs. */
-	:where(.video__inner) :global(.video__player) {
+	/* The frame, and the material below it, share a measure. */
+	.video__mount {
+		display: flex;
+		flex-direction: column;
+		align-self: start;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+	}
+	:where(.video--align-center) .video__mount {
+		align-self: center;
+	}
+	:where(.video--align-end) .video__mount {
+		align-self: end;
+	}
+	:where(.video__mount) :global(.video__player) {
 		max-width: 100%;
 	}
+	.video__mount:where(:not(:has(> :global(*)))),
+	.video:where(:not(:has(.video__intro, .video__mount > :global(*)))) {
+		display: none;
+	}
 
-	@media (min-width: 1024px) {
+	@container (min-width: 58rem) {
 		.video__intro {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -150,9 +178,50 @@
 		:where(.video__intro--eyebrow) .video__lead {
 			grid-row: 1 / span 2;
 		}
-		/* From desktop the frame runs across nine of the twelve columns, the rest left as margin. */
-		:where(.video__inner) :global(.video__player) {
-			max-width: calc((100% - 11 * var(--so-grid-gutter)) * 9 / 12 + 8 * var(--so-grid-gutter));
+		.video__mount {
+			width: calc((100% + var(--so-grid-gutter)) * var(--frame-columns) / 12 - var(--so-grid-gutter));
 		}
+	}
+	.video__transcript {
+		min-width: 0;
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	:where(.video--tone-inverse) .video__transcript {
+		border-color: color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.video__summary {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-height: 44px;
+		cursor: pointer;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		list-style: none;
+	}
+	.video__summary::-webkit-details-marker {
+		display: none;
+	}
+	.video__summary::after {
+		content: '+';
+		content: '+' / '';
+		margin-inline-start: auto;
+	}
+	:where(.video__transcript[open]) .video__summary::after {
+		content: '−';
+		content: '−' / '';
+	}
+	@media (hover: hover) {
+		.video__summary:where(:hover) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+	:where(.video__transcript) :global(.video__transcript-text) {
+		padding-block: var(--so-space-xs);
+		max-width: 62ch;
 	}
 </style>

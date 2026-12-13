@@ -111,13 +111,48 @@
 				}
 			],
 			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Include the dialogue and any visual information needed to follow the film. The text can be read without loading the player."
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Open transcript on arrival",
+			"default": false,
+			"description": "Start with the transcript expanded. Readers can still close it."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"transcript"
 	],
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"mount",
+					"transcriptLabel"
+				]
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -136,7 +171,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"frameWidth": {
+					"css": "--frame-columns",
+					"kind": "number",
+					"label": "Frame width",
+					"description": "Width on a wide screen, in twelfths of the page. The frame fills narrower columns.",
+					"min": 6,
+					"max": 12,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 9,
+							"label": "Three quarters"
+						},
+						{
+							"value": 12,
+							"label": "Full"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -172,11 +233,35 @@
 				"maxWidth"
 			]
 		},
+		"mount": {
+			"nodeId": "mount",
+			"label": "Frame and notes",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"player": {
 			"nodeId": "player",
 			"label": "Player",
 			"styleControls": [
 				"maxWidth"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -187,13 +272,29 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"align": {
+			"label": "Frame alignment",
+			"prop": "variant_align",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "Start"
+				},
+				"center": {
+					"label": "Centre"
+				},
+				"end": {
+					"label": "End"
 				}
 			}
 		}
