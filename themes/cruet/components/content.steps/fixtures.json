@@ -297,5 +297,118 @@
 				}
 			}
 		}
+	},
+	"with-timing": {
+		"props": {
+			"steps": [
+				{"id": "item-1", "title": "Tell us about the day", "description": "Send the date, the number of guests and anything we should know, such as allergies or a venue with no kitchen.", "timing": "At least six weeks before"},
+				{"id": "item-2", "title": "We write you a menu", "description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on.", "timing": "Within three days"},
+				{"id": "item-3", "title": "Taste and adjust", "description": "Change a dish, swap a side, or tell us the budget. We keep going until the menu feels right for your guests.", "timing": "Two weeks before"},
+				{"id": "item-4", "title": "We cook and set up", "description": "We arrive early, set the tables, serve and clear. You enjoy the day.", "timing": "On the day"}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"one-column": {
+		"props": {
+			"steps": [
+				{"id": "item-1", "title": "Tell us about the day", "description": "Send the date, the number of guests and anything we should know, such as allergies or a venue with no kitchen.", "timing": "At least six weeks before"},
+				{"id": "item-2", "title": "We write you a menu", "description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on.", "timing": "Within three days"},
+				{"id": "item-3", "title": "Taste and adjust", "description": "Change a dish, swap a side, or tell us the budget. We keep going until the menu feels right for your guests.", "timing": "Two weeks before"},
+				{"id": "item-4", "title": "We cook and set up", "description": "We arrive early, set the tables, serve and clear. You enjoy the day.", "timing": "On the day"}
+			],
+			"actionLabel": "Plan your event",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		},
+		"variants": {
+			"layout": "timeline",
+			"tone": "inverse"
+		}
+	},
+	"no-intro-split": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{"id": "item-2", "title": "We write you a menu", "description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on.", "timing": "Within three days"},
+				{"id": "item-3", "title": "Taste and adjust", "description": "Change a dish, swap a side, or tell us the budget. We keep going until the menu feels right for your guests.", "timing": "Two weeks before"},
+				{"id": "item-4", "title": "We cook and set up", "description": "We arrive early, set the tables, serve and clear. You enjoy the day.", "timing": "On the day"}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"all-cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "empty",
+					"title": "",
+					"description": "",
+					"timing": ""
+				}
+			]
+		}
+	},
+	"half-filled": {
+		"props": {
+			"steps": [
+				{"id": "item-1", "title": "Tell us about the day", "description": ""},
+				{"id": "empty", "title": "", "description": ""},
+				{"id": "item-2", "title": "", "description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on.", "timing": "Within three days"},
+				{"id": "item-3", "title": "Taste and adjust", "description": "", "timing": ""},
+				{"id": "item-4", "title": "", "description": "We arrive early, set the tables, serve and clear. You enjoy the day."}
+			]
+		}
+	},
+	"dangling-label": {
+		"props": {
+			"actionLabel": "Get in touch"
+		}
+	},
+	"dangling-link": {
+		"props": {
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		}
+	},
+	"five": {
+		"props": {
+			"steps": [
+				{"id": "item-1", "title": "Tell us about the day", "description": "Send the date, the number of guests and anything we should know, such as allergies or a venue with no kitchen."},
+				{"id": "item-2", "title": "We write you a menu", "description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on."},
+				{"id": "item-3", "title": "Taste and adjust", "description": "Change a dish, swap a side, or tell us the budget. We keep going until the menu feels right for your guests."},
+				{"id": "item-4", "title": "We cook and set up", "description": "We arrive early, set the tables, serve and clear. You enjoy the day."},
+				{"id": "item-5", "title": "Settle the details", "description": "We confirm the final numbers, the timings and the delivery or collection point two days before."}
+			]
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "كيف نعمل",
+			"heading": "من أول اتصال حتى يوم الحفل",
+			"lead": "فريقنا معك في كل خطوة",
+			"steps": [
+				{"id": "item-1", "title": "نتحدث عن المناسبة", "timing": "الأسبوع الأول", "description": "أخبرنا عن المكان وعدد الضيوف."},
+				{"id": "item-2", "title": "نرتب قائمة الطعام", "timing": "بعد يومين", "description": "نرسل لك قائمة مقترحة."},
+				{"id": "item-3", "title": "نطبخ ونقدم", "timing": "١٠:٣٠–١٣:٠٠", "description": "نصل في الوقت المحدد ونتولى كل التفاصيل."}
+			]
+		}
 	}
 }

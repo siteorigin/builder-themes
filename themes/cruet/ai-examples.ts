@@ -200,9 +200,9 @@ export const CRUET_EXAMPLES: AiExample[] = [
       heading: 'From first message to the last plate',
       steps: [
         { title: 'Tell us about the day', description: 'The date, the number of guests and where it is.' },
-        { title: 'We reply with a quote', description: 'A menu suggestion, the service and the price, in writing.' },
-        { title: 'We plan it with you', description: 'Numbers, dietary needs and timings.' },
-        { title: 'We cook, serve and clear', description: 'The team arrives early and leaves the room as we found it.' }
+        { title: 'We reply with a quote', timing: 'Within two working days', description: 'A menu suggestion, the service and the price, in writing.' },
+        { title: 'We plan it with you', timing: 'Two weeks before', description: 'Numbers, dietary needs and timings.' },
+        { title: 'We cook, serve and clear', timing: 'On the day', description: 'The team arrives early and leaves the room as we found it.' }
       ],
       actionLabel: 'Request a quote',
       actionLink: '/quote/'
