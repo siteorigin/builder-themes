@@ -317,7 +317,7 @@
 			gap: var(--so-space-xs);
 		}
 		:where(.collection-grid--layout-index) .collection-grid__title {
-			font-size: var(--so-text-h4-size);
+			font-size: var(--so-text-h4-size, var(--so-text-lead-size));
 			text-decoration: underline;
 			text-decoration-color: color-mix(in srgb, currentColor 36%, transparent);
 		}
