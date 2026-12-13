@@ -29,6 +29,7 @@ export const RONDO_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'field-action-hover', use: 'Button text on the solid field on hover', fg: 'color.on-field-action', bg: { mix: ['color.field-action', 88, 'color.field'] }, state: 'hover', group: 'field-action' },
   { id: 'field-accent', use: 'Accent marks on the solid field', fg: 'color.field-accent', bg: 'color.field', state: 'rest', group: 'field-accent', fixable: false, min: 3 },
   { id: 'opening-text', use: 'Text on the opening', fg: 'color.on-opening', bg: 'color.opening', state: 'rest', group: 'opening-text' },
+  { id: 'opening-support', use: 'Introductions, captions and notes on the opening', fg: 'color.on-opening', bg: 'color.opening', state: 'rest', group: 'opening-text', opacity: 0.8 },
   { id: 'opening-accent', use: 'Accent marks on the opening', fg: 'color.opening-accent', bg: 'color.opening', state: 'rest', group: 'opening-accent', fixable: false, min: 3 },
   { id: 'opening-field-text', use: 'Text on the opening’s field', fg: 'color.on-opening-field', bg: 'color.opening-field', state: 'rest', group: 'opening-field-text' },
   { id: 'opening-action', use: 'Button text on the opening', fg: 'color.on-opening-action', bg: 'color.opening-action', state: 'rest', group: 'opening-action' },

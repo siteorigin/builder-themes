@@ -7,9 +7,8 @@
 	 * face; the plain frame leaves it out. A caption strip under a heavy rule, a sentence in the small text style,
 	 * closes the picture. The full frame turns the order round: the picture runs edge to edge under the header and the
 	 * page's own ground steps up into it carrying the heading, with the copy beside its foot. The stacked layout runs the copy flush under the heading instead of stepping it in.
-	 * With no picture published, the field, its bar and its caption go with it (the editor still shows the empty slot in
-	 * Edit), and a solid bar under the copy, on the copy's columns and ending with them, keeps the
-	 * field's colour as the statement's counterweight.
+	 * The copy can stand on a step of its own, right up to the end edge. With no picture the title and copy
+	 * keep their ground. Only the printed frame and its caption go away.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -31,6 +30,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
+		variant_panel = 'plain',
 		captionBelow = false,
 		so_text,
 		so_o = undefined,
@@ -54,12 +54,10 @@
 	// The picture, its field and its caption: drawn when there is a picture, and in the editor's Edit view so an empty one
 	// can be chosen. A published hero with no picture shows no empty frame and no caption about a picture that is not there.
 	const showFigure = $derived(has(image) || so_editing === true);
-	/**
-	 * A heading past about ninety characters, or with a run of more than sixteen it cannot break (an address, a long
-	 * compound), steps down to the Heading 1 size: still the page's statement, without nine lines of display type or a
-	 * word split across lines.
-	 */
-	const longHeading = $derived([...String(heading ?? '')].length > 90 || String(heading ?? '').split(/\s+/).some((part) => [...part].length > 16));
+	// At a narrow copy step the title may have just four columns. Estimate the space its longest word
+	// needs, even when the owner changes the step. A long statement also uses the smaller heading face.
+	const longestRun = $derived(Math.max(1, ...String(heading ?? '').split(/[\s\u200b\p{Ideographic}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}-]+/u).map((part) => [...part].length)));
+	const longHeading = $derived([...String(heading ?? '')].length > 90 || longestRun > 16);
 </script>
 
 <section
@@ -69,9 +67,11 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		`hero--panel-${variant_panel}`,
 		!showFigure && 'hero--bare',
 		variant_frame === 'full' && has(caption) && (captionBelow || [...caption].length > 72) && 'hero--caption-below',
 		!hasTitle && 'hero--no-title',
+		!has(lead) && 'hero--no-lead',
 		so_o?.root,
 		className
 	]}
@@ -87,6 +87,7 @@
 							<svelte:element
 								data-so-text={so_text?.('heading')}
 								this={headingLevel}
+								style:--hero-run={longestRun}
 								class={['hero__heading', longHeading && 'hero__heading--long', so_o?.heading]}
 								data-appear={headingEntrance === 'words' ? 'words' : undefined}
 							>{heading}</svelte:element>
@@ -187,6 +188,7 @@
 		display: none;
 	}
 	.hero__title {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -218,7 +220,8 @@
 	.hero__heading {
 		max-width: 100%;
 		font-family: var(--so-text-display-family);
-		font-size: var(--so-text-display-size);
+		--hero-fit: max(var(--so-text-h3-size), 100cqi / (var(--hero-run, 1) * 0.58));
+		font-size: min(var(--so-text-display-size), var(--hero-fit));
 		line-height: var(--so-text-display-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -229,7 +232,7 @@
 	}
 	.hero__heading:where(.hero__heading--long) {
 		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
+		font-size: min(var(--so-text-h1-size), var(--hero-fit));
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
@@ -351,7 +354,7 @@
 		flex: none;
 		padding-block-start: var(--so-space-sm);
 		padding-inline-end: max(0px, calc(100% - 34em));
-		border-block-start: var(--so-space-rule, 2px) solid var(--so-color-text);
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -360,7 +363,7 @@
 		text-transform: var(--so-text-small-transform, none);
 		text-wrap: pretty;
 		overflow-wrap: break-word;
-		color: var(--so-color-muted);
+		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
 	:where(.hero--tone-inverse) .hero__caption {
 		border-block-start-color: var(--so-color-on-inverse);
@@ -548,43 +551,25 @@
 		:where(.hero--frame-full .hero__frame) :global(.hero__media) {
 			aspect-ratio: 100 / 34;
 		}
-		/* The heading keeps its share of the columns and the copy stands beside it. */
-		.hero__title:where(.hero--frame-full.hero--layout-default:not(.hero--bare) *) {
+		/* With a lead, the heading keeps its share of the columns. A row of actions alone follows a full title. */
+		.hero__title:where(.hero--frame-full.hero--layout-default:not(.hero--bare, .hero--no-lead) *) {
 			grid-column: 1 / var(--hero-line);
 		}
 		/* Clear of the picture's foot, however tall the heading grows beside it. */
-		.hero__copy:where(.hero--frame-full.hero--layout-default:not(.hero--bare) *) {
+		.hero__copy:where(.hero--frame-full.hero--layout-default:not(.hero--bare, .hero--no-lead) *) {
 			grid-row: 1;
 			padding-block-start: calc(var(--hero-rise) + var(--so-space-lg));
 			padding-inline-start: var(--so-space-lg);
 		}
-		.hero__inset:where(.hero--frame-full.hero--layout-default:not(.hero--bare) *) {
+		.hero__inset:where(.hero--frame-full.hero--layout-default:not(.hero--bare, .hero--no-lead) *) {
 			grid-row: 1;
 		}
 		.hero__inset:where(.hero--frame-full *) {
 			z-index: -1;
 		}
-		/* With no picture the statement takes the page at its largest, and the copy stands on a solid step off the end edge. */
+		/* The heading still takes the full row when the picture goes away. */
 		.hero__title:where(.hero--frame-full.hero--bare *) {
 			grid-column: 1 / -1;
-		}
-		.hero__copy:where(.hero--frame-full.hero--bare.hero--layout-default *):where(:not(:first-child)) {
-			--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
-			--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
-			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
-			--so-surface-ink-secondary: currentColor;
-			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
-			--so-surface-action: initial;
-			--so-surface-action-text: initial;
-			--so-surface-action-hover: initial;
-			--hero-step-ground: var(--so-color-field, var(--so-color-brand));
-			padding: var(--so-space-2xl);
-			background: var(--hero-step-ground);
-			color: var(--so-color-on-field, var(--so-color-on-brand));
-			border-image: linear-gradient(var(--hero-step-ground) 0 0) fill 0 / 0 / 0 100vmax 0 0;
-		}
-		.hero__copy:where(.hero--frame-full.hero--bare.hero--layout-default *):where(:not(:first-child)):where(:global([dir='rtl'] *)) {
-			border-image-outset: 0 0 0 100vmax;
 		}
 	}
 	@media (min-width: 1883px) {
@@ -610,6 +595,40 @@
 	:where(.hero--frame-full.hero--no-title) .hero__copy {
 		padding-block-start: var(--so-space-lg);
 		padding-inline-start: 0;
+	}
+
+	/* The colour belongs to the copy and travels with it, even without the print above. */
+	.hero__copy:where(.hero--panel-field *, .hero--panel-inverse *) {
+		--hero-panel: var(--so-color-field, var(--so-color-brand));
+		--hero-panel-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--so-surface-ink: var(--hero-panel-ink);
+		--so-surface-ink-text: var(--hero-panel);
+		--so-surface-ink-hover: color-mix(in srgb, var(--hero-panel-ink) 88%, var(--hero-panel));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-action: initial;
+		--so-surface-action-text: initial;
+		--so-surface-action-hover: initial;
+		padding-block: var(--so-space-lg);
+		padding-inline-start: min(var(--so-space-lg), 8%);
+		background: var(--hero-panel);
+		color: var(--hero-panel-ink);
+		border-image: linear-gradient(var(--hero-panel) 0 0) fill 0 / 0 / 0 100vmax 0 0;
+	}
+	.hero__copy:where(.hero--panel-inverse *) {
+		--hero-panel: var(--so-color-inverse);
+		--hero-panel-ink: var(--so-color-on-inverse);
+	}
+	.hero__copy:where(.hero--panel-field *, .hero--panel-inverse *):where(:global([dir='rtl'] *)) {
+		border-image-outset: 0 0 0 100vmax;
+	}
+	.hero__lead:where(.hero--panel-field *, .hero--panel-inverse *) {
+		color: inherit;
+	}
+	@media (min-width: 1024px) {
+		.hero__copy:where(.hero--frame-full.hero--layout-default:not(.hero--bare, .hero--no-lead, .hero--panel-plain) *) {
+			margin-block-start: var(--hero-rise);
+		}
 	}
 
 	/* A deleted destination must leave neither an empty action row nor a coloured panel. */

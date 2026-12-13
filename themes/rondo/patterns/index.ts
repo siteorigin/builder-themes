@@ -28,8 +28,12 @@ export const RONDO_PATTERNS: Pattern[] = [
   pattern({ id: 'type-hero', name: 'Type-only hero', description: 'A heading set across the page on the brand colour, for a site that has no picture yet.', category: 'hero', tags: ['hero', 'type', 'statement', 'personal'] }, (b) => [
     b.place('hero.centered', heroLinks, brand)
   ]),
-  pattern({ id: 'work-first-hero', name: 'Work-first hero', description: 'A heading over one wide selected project with a caption, then the services as a ruled list.', category: 'hero', tags: ['hero', 'work', 'project', 'portfolio'] }, (b) => [
-    b.place('hero.screenshot', { ...heroLinks, image: sampleImage('fs-wall'), frameTitle: 'Studio wall', caption: 'Posters and type specimens pinned up on the studio wall.' }),
+  pattern({ id: 'work-first-hero', name: 'Work-first hero', description: 'A wide photograph with a stepped title and the story behind the work, followed by a ruled list of services.', category: 'hero', tags: ['hero', 'work', 'project', 'portfolio'] }, (b) => [
+    b.place('hero.screenshot', {
+      ...heroLinks, eyebrow: 'In the studio', heading: 'Read it from the pavement.',
+      lead: 'We pin every poster to this wall and walk outside. If we can’t read the date from the other side of the street, we set it again.',
+      image: sampleImage('fs-wall'), frameTitle: 'Studio wall', caption: 'Poster studies in violet, lime and black.'
+    }, { variant: { frame: 'full', panel: 'field' }, overrides: { content: { base: { 'var:headingShare': 7 } } } }),
     b.place('features.grid')
   ]),
 

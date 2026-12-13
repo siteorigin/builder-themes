@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "A work-first hero: a display heading across the page, its copy and actions stepped in on the row beneath, over one wide picture of a selected project on a solid colour field, with a caption strip under a heavy rule. A window frame adds a bar with the project title; the plain frame leaves it out, and the edge-to-edge frame opens on the picture with the heading stepping up into it.",
+	"description": "Show a selected project in a window, on a plain board or edge to edge with the title stepping into the picture. Give the introduction and buttons their own field. A short credit can sit on the picture or run below it.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -15,7 +15,11 @@
 		"preview",
 		"demo",
 		"intro",
-		"landing"
+		"landing",
+		"film",
+		"poster",
+		"still",
+		"portfolio"
 	],
 	"icon": "app-window",
 	"properties": {
@@ -595,6 +599,22 @@
 					"label": "Edge to edge"
 				}
 			}
+		},
+		"panel": {
+			"label": "Behind the introduction",
+			"prop": "variant_panel",
+			"default": "plain",
+			"options": {
+				"plain": {
+					"label": "Opening colour"
+				},
+				"field": {
+					"label": "Solid field"
+				},
+				"inverse": {
+					"label": "Dark field"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -643,5 +663,250 @@
 				]
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.opening"
+				},
+				"color": {
+					"token": "color.on-opening"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__intro"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__title"
+								],
+								"part": "title",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow"
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"hero__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.display"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__copy"
+								],
+								"part": "copy",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"opacity": 0.8
+											},
+											"tone-inverse+panel-plain": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.78
+											},
+											"panel-field": {
+												"opacity": 1
+											},
+											"panel-inverse": {
+												"opacity": 1
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								],
+								"rules": {
+									"panel-field": {
+										"background": {
+											"token": "color.field"
+										},
+										"color": {
+											"token": "color.on-field"
+										}
+									},
+									"panel-inverse": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								}
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"hero__figure"
+						],
+						"part": "figure",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__frame"
+								],
+								"part": "frame",
+								"rules": {
+									"frame-window": {
+										"background": {
+											"token": "color.field"
+										},
+										"color": {
+											"token": "color.on-field"
+										}
+									},
+									"frame-window+tone-inverse": {
+										"background": {
+											"token": "color.accent"
+										},
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"hero__chrome"
+										],
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"hero__frame-title"
+												],
+												"part": "frameTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow"
+													},
+													"frame-plain": {
+														"hidden": true
+													},
+													"frame-full": {
+														"hidden": true
+													}
+												},
+												"text": {
+													"prop": "frameTitle"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "figcaption",
+								"classes": [
+									"hero__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"opacity": 0.8
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.78
+									},
+									"frame-full": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 1
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
