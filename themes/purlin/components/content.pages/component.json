@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"description": "Link to the pages you choose as a directory or a grid. Each starts with the page’s title, description and picture. Give a page a shorter listing here, or let future edits carry through. Add categories for a filter.",
 	"category": "content",
 	"tags": [
 		"portfolio",
@@ -102,7 +102,8 @@
 				"group": {
 					"type": "string",
 					"label": "Category",
-					"default": ""
+					"default": "",
+					"maxLength": 60
 				}
 			},
 			"default": [],
@@ -115,6 +116,19 @@
 				"description": "description",
 				"image": "image"
 			}
+		},
+		"showFilters": {
+			"type": "boolean",
+			"label": "Filter by category",
+			"default": true,
+			"group": "Options",
+			"description": "Available once the list includes at least two categories."
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Show category on each page",
+			"default": false,
+			"group": "Options"
 		}
 	},
 	"copyFields": [
@@ -293,7 +307,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -314,7 +329,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -323,7 +339,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -353,8 +370,14 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"directory": {
+					"label": "Directory rows"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

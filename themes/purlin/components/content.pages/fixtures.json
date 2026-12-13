@@ -323,5 +323,582 @@
 				}
 			]
 		}
+	},
+	"directory": {
+		"variants": {
+			"layout": "directory",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "At Harbour Plumbing",
+			"showCategories": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Services",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "On site"
+				},
+				{
+					"id": "item-2",
+					"title": "Bathrooms",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/bathrooms"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "On site"
+				},
+				{
+					"id": "item-3",
+					"title": "Contact",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Office"
+				}
+			]
+		}
+	},
+	"one-picture": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Services",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "On site"
+				}
+			]
+		}
+	},
+	"uncategorised": {
+		"props": {
+			"showFilters": false,
+			"showCategories": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Services",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "On site"
+				},
+				{
+					"id": "item-2",
+					"title": "Bathrooms",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/bathrooms"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "On site"
+				},
+				{
+					"id": "item-3",
+					"title": "Contact",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Office"
+				}
+			]
+		}
+	},
+	"missing-links": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Services",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "On site"
+				},
+				{
+					"id": "item-2",
+					"title": "Bathrooms",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/bathrooms"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "On site"
+				},
+				{
+					"id": "item-3",
+					"title": " ",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Office"
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "الخدمات",
+			"heading": "كيف يمكننا مساعدتك؟",
+			"showCategories": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "إصلاح الأنابيب",
+					"description": "موعد الزيارة ١٠:٠٠–١٢:٠٠",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "المنزل"
+				},
+				{
+					"id": "item-2",
+					"title": "تجديد الحمام",
+					"description": "موعد الزيارة ١٠:٠٠–١٢:٠٠",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/bathrooms"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "المنزل"
+				},
+				{
+					"id": "item-3",
+					"title": "تواصل معنا",
+					"description": "موعد الزيارة ١٠:٠٠–١٢:٠٠",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "المكتب"
+				}
+			]
+		}
+	},
+	"maximum": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"showCategories": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "BathroomRenovationForTheGroundFloorOfTheWestHouse",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-1"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "AdjustmentsToTheCentralHeatingAndHotWaterSystem"
+				},
+				{
+					"id": "item-2",
+					"title": "Project 2",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-2"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "Renovations"
+				},
+				{
+					"id": "item-3",
+					"title": "Project 3",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-3"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Upkeep"
+				},
+				{
+					"id": "item-4",
+					"title": "Project 4",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-4"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "Repairs"
+				},
+				{
+					"id": "item-5",
+					"title": "Project 5",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-5"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "Renovations"
+				},
+				{
+					"id": "item-6",
+					"title": "Project 6",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-6"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Upkeep"
+				},
+				{
+					"id": "item-7",
+					"title": "Project 7",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-7"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "Repairs"
+				},
+				{
+					"id": "item-8",
+					"title": "Project 8",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-8"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "Renovations"
+				},
+				{
+					"id": "item-9",
+					"title": "Project 9",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-9"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Upkeep"
+				},
+				{
+					"id": "item-10",
+					"title": "Project 10",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-10"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "Repairs"
+				},
+				{
+					"id": "item-11",
+					"title": "Project 11",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-11"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "Renovations"
+				},
+				{
+					"id": "item-12",
+					"title": "Project 12",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-12"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Upkeep"
+				},
+				{
+					"id": "item-13",
+					"title": "Project 13",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-13"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "Repairs"
+				},
+				{
+					"id": "item-14",
+					"title": "Project 14",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-14"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "Renovations"
+				},
+				{
+					"id": "item-15",
+					"title": "Project 15",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-15"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Upkeep"
+				},
+				{
+					"id": "item-16",
+					"title": "Project 16",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-16"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "Repairs"
+				},
+				{
+					"id": "item-17",
+					"title": "Project 17",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-17"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "Renovations"
+				},
+				{
+					"id": "item-18",
+					"title": "Project 18",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-18"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Upkeep"
+				},
+				{
+					"id": "item-19",
+					"title": "Project 19",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-19"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "Repairs"
+				},
+				{
+					"id": "item-20",
+					"title": "Project 20",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-20"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "Renovations"
+				},
+				{
+					"id": "item-21",
+					"title": "Project 21",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-21"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Upkeep"
+				},
+				{
+					"id": "item-22",
+					"title": "Project 22",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-22"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": "Repairs"
+				},
+				{
+					"id": "item-23",
+					"title": "Project 23",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-23"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": "Renovations"
+				},
+				{
+					"id": "item-24",
+					"title": "Project 24",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/job-24"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Upkeep"
+				}
+			]
+		}
 	}
 }
