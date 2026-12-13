@@ -1,8 +1,8 @@
 {
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
-	"name": "Steps with pictures",
-	"description": "A numbered ledger of steps beside one mounted picture: choosing a step opens its description and shows its picture. Use for a process a visitor can walk through.",
+	"name": "Illustrated steps",
+	"description": "Let readers open one step at a time or show the whole sequence. Pictures follow the selected step on a phone. With a complete set the picture can stay beside the list on larger screens.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -20,16 +20,18 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Your first year",
+			"default": "Working together",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "From a first conversation to a plan you can live by",
+			"default": "From a first conversation to your first review",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,10 +69,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "What happens, and when, in the first twelve months of working with us.",
+			"default": "What to bring, what to ask and what to take away at each meeting.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"steps": {
 			"type": "list",
@@ -80,66 +83,109 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
-					"sampleDefault": true
+					"default": "",
+					"maxLength": 170
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the client gets from it.",
+					"default": "",
 					"multiline": true,
-					"sampleDefault": true
+					"maxLength": 840
 				},
 				"image": {
 					"type": "image",
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
+				},
+				"caption": {
+					"type": "string",
+					"label": "Caption",
+					"maxLength": 240,
+					"default": "",
+					"description": "Only shown below a picture. Describe the picture separately in its alternative text."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
 					"title": "A first conversation",
-					"description": "An hour at our office or your kitchen table, about what you want and what worries you. It costs nothing and commits you to nothing.",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"caption": ""
 				},
 				{
 					"id": "item-2",
-					"title": "Your plan, in writing",
-					"description": "A few weeks later we bring a written plan: where you stand, what we recommend and what it will cost, in plain English.",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"caption": ""
 				},
 				{
 					"id": "item-3",
-					"title": "Putting it in place",
-					"description": "With your agreement we arrange the pensions, investments and policies the plan needs, and tell you when each is done.",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"caption": ""
 				},
 				{
 					"id": "item-4",
-					"title": "Your first review",
-					"description": "A year on we sit down again, check the plan against what has changed and adjust it where it needs to.",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"caption": ""
 				}
 			],
 			"max": 8,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"showNumbers": {
+			"label": "Number each step",
+			"group": "Presentation",
+			"type": "boolean",
+			"default": true
+		},
+		"keepWhole": {
+			"label": "Show the whole picture",
+			"group": "Presentation",
+			"type": "boolean",
+			"default": false,
+			"description": "Fit a document or portrait inside its mount without cropping it."
+		},
+		"startAt": {
+			"type": "number",
+			"label": "Open at step",
+			"group": "Presentation",
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"default": 1,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "display",
+						"equals": "focus"
+					}
+				}
+			],
+			"description": "Count steps with a title and a picture or explanation. A shorter list opens at its last available step."
 		}
 	},
 	"copyFields": [
@@ -148,7 +194,8 @@
 		"lead",
 		"steps.title",
 		"steps.description",
-		"steps.image"
+		"steps.image",
+		"steps.caption"
 	],
 	"outline": {
 		"root": {
@@ -216,6 +263,17 @@
 											"tag": "p",
 											"text": {
 												"$item": "description"
+											}
+										},
+										{
+											"id": "caption",
+											"kind": "text",
+											"tag": "figcaption",
+											"text": {
+												"$item": "caption"
+											},
+											"when": {
+												"$item": "image"
 											}
 										}
 									]
@@ -305,7 +363,7 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "Steps",
+			"label": "Selected step",
 			"styleControls": []
 		},
 		"step": {
@@ -326,7 +384,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -340,20 +399,61 @@
 		},
 		"stage": {
 			"nodeId": "stage",
-			"label": "Mount",
-			"styleControls": [
-				"paddingBlock",
-				"paddingInline"
-			]
+			"label": "Selected picture",
+			"styleControls": []
 		},
 		"picture": {
 			"nodeId": "picture",
 			"label": "Picture",
 			"styleControls": [
+				"objectPosition",
 				"aspectRatio",
 				"radius",
-				"shadow"
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "steps"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
+		},
+		"marker": {
+			"nodeId": "marker",
+			"label": "Numeral",
+			"styleControls": [
+				"color",
+				"textStyle"
+			],
+			"list": "steps"
+		},
+		"mount": {
+			"nodeId": "mount",
+			"label": "Picture mount",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -393,13 +493,233 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Steps first"
+					"label": "Pictures at the end"
 				},
 				"media-first": {
-					"label": "Picture first"
+					"label": "Pictures at the start"
+				}
+			}
+		},
+		"display": {
+			"label": "Reading",
+			"prop": "variant_display",
+			"default": "focus",
+			"options": {
+				"focus": {
+					"label": "Open one step at a time"
+				},
+				"all": {
+					"label": "Show all steps"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"picture"
+	],
+	"shownWhen": {
+		"steps.caption": {
+			"has": [
+				"steps.image"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"tour",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"tour__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"tour__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"tour__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"tour__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"tour__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ol",
+						"classes": [
+							"tour__layout"
+						],
+						"part": "layout",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"tour__row"
+								],
+								"each": "steps",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"tour__step"
+										],
+										"part": "step",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"tour__title"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"tour__trigger"
+														],
+														"part": "stepTitle",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "title"
+														}
+													}
+												]
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"tour__text"
+												],
+												"part": "stepText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										]
+									},
+									{
+										"tag": "figure",
+										"classes": [
+											"tour__figure"
+										],
+										"part": "stage",
+										"children": [
+											{
+												"tag": "figcaption",
+												"classes": [
+													"tour__caption"
+												],
+												"part": "caption",
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												},
+												"text": {
+													"field": "caption"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

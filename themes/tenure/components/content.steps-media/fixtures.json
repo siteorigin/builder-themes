@@ -96,6 +96,8 @@
 	},
 	"empty": {
 		"props": {
+			"heading": "",
+			"eyebrow": "",
 			"lead": "",
 			"steps": []
 		}
@@ -106,40 +108,49 @@
 				{
 					"id": "item-1",
 					"title": "A first conversation",
-					"description": "An hour at our office or your kitchen table, about what you want and what worries you. It costs nothing and commits you to nothing.",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
 					"image": {
 						"assetId": "@media:meeting-table",
-						"alt": ""
-					}
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "The meeting room"
 				},
 				{
 					"id": "item-2",
-					"title": "Your plan, in writing",
-					"description": "A few weeks later we bring a written plan: where you stand, what we recommend and what it will cost, in plain English.",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
 					"image": {
-						"assetId": "@media:records-room",
-						"alt": ""
-					}
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Papers to bring"
 				},
 				{
 					"id": "item-3",
-					"title": "Putting it in place",
-					"description": "With your agreement we arrange the pensions, investments and policies the plan needs, and tell you when each is done.",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
 					"image": {
-						"assetId": "@media:private-office",
-						"alt": ""
-					}
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "Pages from a sample letter"
 				},
 				{
 					"id": "item-4",
-					"title": "Your first review",
-					"description": "A year on we sit down again, check the plan against what has changed and adjust it where it needs to.",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
 					"image": {
-						"assetId": "@media:kitchen-table",
-						"alt": ""
-					}
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"display": "focus"
 		}
 	},
 	"pictures-first-linen": {
@@ -148,44 +159,763 @@
 				{
 					"id": "item-1",
 					"title": "A first conversation",
-					"description": "An hour at our office or your kitchen table, about what you want and what worries you. It costs nothing and commits you to nothing.",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
 					"image": {
 						"assetId": "@media:meeting-table",
-						"alt": ""
-					}
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "The meeting room"
 				},
 				{
 					"id": "item-2",
-					"title": "Your plan, in writing",
-					"description": "A few weeks later we bring a written plan: where you stand, what we recommend and what it will cost, in plain English.",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
 					"image": {
-						"assetId": "@media:records-room",
-						"alt": ""
-					}
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Papers to bring"
 				},
 				{
 					"id": "item-3",
-					"title": "Putting it in place",
-					"description": "With your agreement we arrange the pensions, investments and policies the plan needs, and tell you when each is done.",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
 					"image": {
-						"assetId": "@media:private-office",
-						"alt": ""
-					}
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "Pages from a sample letter"
 				},
 				{
 					"id": "item-4",
-					"title": "Your first review",
-					"description": "A year on we sit down again, check the plan against what has changed and adjust it where it needs to.",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
 					"image": {
-						"assetId": "@media:kitchen-table",
-						"alt": ""
-					}
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
+				}
+			],
+			"startAt": 3,
+			"keepWhole": true
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
+	},
+	"one-photo": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "The meeting room"
 				}
 			]
 		},
 		"variants": {
 			"layout": "media-first",
+			"tone": "inverse"
+		}
+	},
+	"all-open": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "The meeting room"
+				},
+				{
+					"id": "item-2",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Papers to bring"
+				},
+				{
+					"id": "item-3",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "Pages from a sample letter"
+				},
+				{
+					"id": "item-4",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
+				}
+			],
+			"showNumbers": false
+		},
+		"variants": {
+			"display": "all",
 			"tone": "muted"
+		}
+	},
+	"no-frames": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-3",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-4",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				}
+			],
+			"showNumbers": false
+		},
+		"variants": {
+			"display": "all",
+			"tone": "default"
+		}
+	},
+	"some-frames": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Papers to bring"
+				},
+				{
+					"id": "item-3",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-4",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
+				}
+			],
+			"startAt": 2
+		},
+		"variants": {
+			"display": "focus",
+			"tone": "inverse"
+		}
+	},
+	"some-open": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Papers to bring"
+				},
+				{
+					"id": "item-3",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-4",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
+				}
+			],
+			"startAt": 8
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "default"
+		}
+	},
+	"eight-pictures": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "The meeting room"
+				},
+				{
+					"id": "item-2",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Papers to bring"
+				},
+				{
+					"id": "item-3",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "Pages from a sample letter"
+				},
+				{
+					"id": "item-4",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
+				},
+				{
+					"id": "again-0",
+					"title": "A first conversation",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "The meeting room"
+				},
+				{
+					"id": "again-1",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Papers to bring"
+				},
+				{
+					"id": "again-2",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "Pages from a sample letter"
+				},
+				{
+					"id": "again-3",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
+				}
+			],
+			"startAt": 8
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-first"
+		}
+	},
+	"miniatures": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "The meeting room"
+				},
+				{
+					"id": "item-2",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Papers to bring"
+				},
+				{
+					"id": "item-3",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "Pages from a sample letter"
+				},
+				{
+					"id": "item-4",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
+				}
+			],
+			"showNumbers": false,
+			"keepWhole": true
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
+	},
+	"big-pictures": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "The meeting room"
+				},
+				{
+					"id": "item-2",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Papers to bring"
+				},
+				{
+					"id": "item-3",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "Pages from a sample letter"
+				},
+				{
+					"id": "item-4",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
+				}
+			],
+			"startAt": 3
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"unfinished": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "",
+					"description": " ",
+					"caption": "No image supplied"
+				},
+				{
+					"id": "item-2",
+					"title": "Introductory call"
+				},
+				{
+					"id": "item-3",
+					"description": "Send a note after the meeting."
+				},
+				{
+					"id": "item-4",
+					"title": "Read the letter",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
+				}
+			]
+		}
+	},
+	"no-descriptions": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "The meeting room"
+				},
+				{
+					"id": "item-2",
+					"title": "Getting ready",
+					"description": "",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Papers to bring"
+				},
+				{
+					"id": "item-3",
+					"title": "Your plan in writing",
+					"description": "",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "Pages from a sample letter"
+				},
+				{
+					"id": "item-4",
+					"title": "The first review",
+					"description": "",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "A review meeting"
+				}
+			]
+		}
+	},
+	"portraits": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "Start with the decision you face. Ask who would work with you and how much the work would cost.",
+					"image": {
+						"assetId": "@media:p-luis-ortega",
+						"alt": "Portrait of Luis Ortega"
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Getting ready",
+					"description": "List the papers you already have. We can work out together which ones are missing.",
+					"image": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-3",
+					"title": "Your plan in writing",
+					"description": "Read the plan at home. Mark anything you want to discuss and bring it to our next meeting.",
+					"image": {
+						"assetId": "@media:p-hannah-lowe",
+						"alt": "Portrait of Hannah Lowe"
+					},
+					"caption": ""
+				},
+				{
+					"id": "item-4",
+					"title": "The first review",
+					"description": "Bring any news of changes at home or at work so we can check the plan still fits.",
+					"image": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": "Portrait of Fiona Calder"
+					},
+					"caption": ""
+				}
+			],
+			"keepWhole": true
+		}
+	},
+	"no-steps": {
+		"props": {
+			"steps": []
+		}
+	},
+	"long-words": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "FamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeeting",
+					"description": "FormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplications",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "CaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaption"
+				},
+				{
+					"id": "item-2",
+					"title": "FamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeeting",
+					"description": "FormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplications",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "CaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaption"
+				},
+				{
+					"id": "item-3",
+					"title": "FamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeeting",
+					"description": "FormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplications",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "CaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaption"
+				},
+				{
+					"id": "item-4",
+					"title": "FamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeetingFamilyMeeting",
+					"description": "FormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplicationsFormalApplications",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "CaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaptionCaption"
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "inverse"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"heading": "من اللقاء الأول إلى الخطة",
+			"eyebrow": "الخطوات",
+			"lead": "اختر خطوة لقراءة التفاصيل.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "الموعد الأول",
+					"description": "نتفق على موعد للقاء.",
+					"caption": "قاعة الاجتماعات",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "قاعة الاجتماعات"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "جمع الأوراق",
+					"description": "نتحدث عن الأوراق التي نحتاجها.",
+					"caption": "قائمة الأوراق",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "قائمة الأوراق"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "الرسالة",
+					"description": "نرسل نسخة من الخطة.",
+					"caption": "نموذج رسالة",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "نموذج رسالة"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-first",
+			"display": "focus"
+		}
+	},
+	"arabic-all": {
+		"lang": "ar",
+		"props": {
+			"heading": "من اللقاء الأول إلى الخطة",
+			"eyebrow": "الخطوات",
+			"lead": "اختر خطوة لقراءة التفاصيل.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "الموعد الأول",
+					"description": "نتفق على موعد للقاء.",
+					"caption": "قاعة الاجتماعات",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "قاعة الاجتماعات"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "جمع الأوراق",
+					"description": "نتحدث عن الأوراق التي نحتاجها.",
+					"caption": "قائمة الأوراق",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "قائمة الأوراق"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "الرسالة",
+					"description": "نرسل نسخة من الخطة.",
+					"caption": "نموذج رسالة",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "نموذج رسالة"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"display": "all"
 		}
 	}
 }
