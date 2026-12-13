@@ -37,9 +37,144 @@
 		}
 	},
 	"muted": {
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"inverse": {
-		"variants": { "tone": "inverse" }
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"suggestions": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "center"
+		},
+		"props": {
+			"heading": "Find a service",
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "Bathroom"
+				},
+				{
+					"id": "term-1",
+					"term": "Hot water"
+				},
+				{
+					"id": "term-2",
+					"term": "Leaks"
+				},
+				{
+					"id": "term-3",
+					"term": "Hours"
+				}
+			],
+			"actionLabel": "Call the office",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		}
+	},
+	"maximum": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Bathroom and kitchen services",
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "Bathroom"
+				},
+				{
+					"id": "term-1",
+					"term": "New taps"
+				},
+				{
+					"id": "term-2",
+					"term": "Kitchen"
+				},
+				{
+					"id": "term-3",
+					"term": "Leaks"
+				},
+				{
+					"id": "term-4",
+					"term": "Heating"
+				},
+				{
+					"id": "term-5",
+					"term": "Millbrook"
+				},
+				{
+					"id": "term-6",
+					"term": "Appointments"
+				},
+				{
+					"id": "term-7",
+					"term": "WasteWaterPipeRepairsAndReplacementForAnExistingInstallation"
+				}
+			],
+			"showExcerpts": false,
+			"clearLabel": "Remove the words I entered",
+			"buttonLabel": "Search for the service I need"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "center"
+		},
+		"props": {
+			"heading": "ما الذي تبحث عنه؟",
+			"lead": "اكتب اسم الخدمة أو المنطقة.",
+			"label": "كلمات البحث",
+			"buttonLabel": "ابحث",
+			"clearLabel": "مسح",
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "المطبخ"
+				},
+				{
+					"id": "term-1",
+					"term": "الحمام"
+				},
+				{
+					"id": "term-2",
+					"term": "المياه الساخنة"
+				}
+			],
+			"noResultsMessage": "جرّب كلمة أخرى."
+		}
+	},
+	"whitespace": {
+		"props": {
+			"label": "  ",
+			"buttonLabel": "  ",
+			"clearLabel": "  ",
+			"actionLabel": "Ask us",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": " "
+				},
+				{
+					"id": "term-1",
+					"term": "..."
+				},
+				{
+					"id": "term-2",
+					"term": "  "
+				}
+			]
+		}
 	}
 }

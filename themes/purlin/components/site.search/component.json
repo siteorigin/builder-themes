@@ -2,7 +2,7 @@
 	"componentId": "site.search",
 	"contractVersion": 1,
 	"name": "Site search",
-	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as links with a passage of each page. Works in the exported website on any static host. Pages set to Hide from site search are never listed.",
+	"description": "Search the pages and entries of this site by title and text. Offer common searches and, if nothing matches, a way to ask the business. Pages hidden from site search stay out of the results.",
 	"category": "content",
 	"tags": [
 		"search",
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Find a page by its title, or by words you remember from it.",
+			"default": "Enter a service, a place or a few words from a page.",
 			"multiline": true,
 			"group": "Text"
 		},
@@ -81,21 +81,24 @@
 			"type": "string",
 			"label": "Placeholder",
 			"default": "",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 100
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
 			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 60
 		},
 		"clearLabel": {
 			"type": "string",
-			"label": "Clear button name",
+			"label": "Clear button text",
 			"default": "",
-			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "Shown beside the search box while it contains text. Leave blank to use the site’s visitor text.",
+			"group": "Search box",
+			"maxLength": 60
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -112,11 +115,54 @@
 			"multiline": true,
 			"description": "Empty: the no-results advice of the site’s visitor text, in the page’s language.",
 			"group": "Messages"
+		},
+		"suggestions": {
+			"type": "list",
+			"label": "Suggested searches",
+			"itemLabel": "Search",
+			"min": 0,
+			"max": 8,
+			"titleField": "term",
+			"description": "One button per search. Use words a visitor will find on this site. Leave the list empty to show the box on its own.",
+			"fields": {
+				"term": {
+					"type": "string",
+					"label": "Search words",
+					"default": "",
+					"maxLength": 64
+				}
+			},
+			"default": [],
+			"group": "Search box"
+		},
+		"showExcerpts": {
+			"type": "boolean",
+			"label": "Include a passage from each page",
+			"default": true,
+			"group": "Results"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button when nothing matches",
+			"default": "",
+			"group": "Results",
+			"maxLength": 86,
+			"description": "For example, “Ask the workshop”. Add the link below to show the button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Results"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"lead",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -262,6 +308,23 @@
 				"paddingBlock",
 				"rowGap"
 			]
+		},
+		"suggestions": {
+			"nodeId": "suggestions",
+			"label": "Suggested searches",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "No results button",
+			"styleControls": [
+				"textStyle",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
 		}
 	},
 	"variantAxes": {
@@ -278,6 +341,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Left aligned"
+				},
+				"center": {
+					"label": "Centred search"
 				}
 			}
 		}
