@@ -296,7 +296,7 @@
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
-		font-weight: var(--so-text-button-weight);
+		font-weight: var(--so-text-h3-weight);
 		color: var(--featured-muted);
 	}
 	.featured-post__cue::after { content: '→'; }
