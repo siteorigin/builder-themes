@@ -728,5 +728,319 @@
 				}
 			}
 		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"blank-items": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Gantry",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "    ",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Pigeonpost",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker"
+		}
+	},
+	"ticker-no-heading": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Gantry",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Tallyform",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Pigeonpost",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ledgerly",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Orbit Chat",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Kestrel",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Lumenfield",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Pinecrest",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Harbor & Vale",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "Oakline",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Sheetwork",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Fernwick",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"heading": ""
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "muted"
+		}
+	},
+	"ticker-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أسماء تجريبية",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "جانتري",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "تالي فورم",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "بيجن بوست",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "ليدجرلي",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "أوربت",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "rtl0",
+					"name": "جانتري",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "rtl1",
+					"name": "تالي فورم",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "rtl2",
+					"name": "بيجن بوست",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "rtl3",
+					"name": "ليدجرلي",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "rtl4",
+					"name": "أوربت",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "inverse"
+		}
+	},
+	"ticker-long": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "An unusually long partner name that wraps",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Tallyform",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Pigeonpost Mail and Calendar for Teams",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ledgerly",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "default"
+		}
+	},
+	"picture-logos": {
+		"props": {
+			"heading": "Field guides",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Forest",
+					"logo": {
+						"assetId": "@media:trailnote-garlic",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Tallyform",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Heron Hill",
+					"logo": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Heron Hill"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

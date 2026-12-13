@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"description": "Link to pages in the order you choose. Keep each title, description and picture in sync with its page or write your own. Group by team, product or topic for a filterable index.",
 	"category": "content",
 	"tags": [
 		"portfolio",
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Pick the route that matches how your team plans, so you start on a page written for it.",
+			"default": "See how different teams plan a week, review a draft and ship a release.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -105,7 +105,8 @@
 				"group": {
 					"type": "string",
 					"label": "Category",
-					"default": ""
+					"default": "",
+					"description": "Use the same category on related pages. Pages without a category appear under All."
 				}
 			},
 			"default": [],
@@ -118,6 +119,52 @@
 				"description": "description",
 				"image": "image"
 			}
+		},
+		"showFilter": {
+			"type": "boolean",
+			"label": "Filter by category",
+			"default": true,
+			"description": "Offer filters when the list contains at least two categories.",
+			"group": "Categories"
+		},
+		"showGroups": {
+			"type": "boolean",
+			"label": "Show categories on pages",
+			"default": false,
+			"group": "Categories"
+		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"description": "Turn off to hide all pictures, including any inherited from linked pages.",
+			"group": "Pictures"
+		},
+		"pictureFit": {
+			"type": "enum",
+			"default": "cover",
+			"label": "Picture fit",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Fit each picture inside the same frame. Use the whole picture for screenshots or diagrams.",
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPictures",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -242,6 +289,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -264,11 +319,6 @@
 			"nodeId": "grid",
 			"label": "Card grid",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"rowGap"
 			]
 		},
@@ -282,14 +332,15 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -311,7 +362,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -320,7 +372,17 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "items"
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Category",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -356,5 +418,235 @@
 				}
 			}
 		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"page-list",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"page-list__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"page-list__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"page-list__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"page-list__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"page-list__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.74
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"page-list__cards"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"page-list__card"
+								],
+								"part": "card",
+								"each": "items",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"page-list__copy"
+										],
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"page-list__entry"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"page-list__group"
+														],
+														"part": "group",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.74
+															}
+														},
+														"text": {
+															"field": "group"
+														}
+													},
+													{
+														"tag": "h3",
+														"classes": [
+															"page-list__title"
+														],
+														"part": "cardTitle",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															},
+															"layout-rows": {
+																"textStyle": "text.h1"
+															}
+														},
+														"text": {
+															"field": "title",
+															"itemHeading": true
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"page-list__text-cell"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"page-list__text"
+														],
+														"part": "cardText",
+														"rules": {
+															"base": {
+																"textStyle": "text.small",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.74
+															},
+															"layout-rows": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "description"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

@@ -151,7 +151,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the picture above on phones.",
+			"description": "A narrow version to show on phones. If it is the only picture, it also appears on larger screens.",
 			"group": "Media"
 		}
 	},
@@ -475,6 +475,18 @@
 					"label": "Words centred above, picture on the foot"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
 		}
 	}
 }

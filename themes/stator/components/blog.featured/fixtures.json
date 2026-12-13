@@ -260,7 +260,30 @@
 	},
 	"stage": {
 		"props": {
-			"headingLevel": "h1"
+			"headingLevel": "h1",
+			"eyebrow": "",
+			"heading": "What’s new in Taskline",
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				}
+			],
+			"pictureFit": "contain",
+			"readMoreLabel": "Read the release notes"
 		},
 		"variants": {
 			"tone": "stage"
@@ -303,6 +326,217 @@
 					"maxWidth": "21em"
 				}
 			}
+		}
+	},
+	"text-only": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				}
+			],
+			"showAuthor": false,
+			"showCategories": false,
+			"showDate": false
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "text"
+		}
+	},
+	"just-a-headline": {
+		"props": {
+			"eyebrow": "",
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				}
+			],
+			"showAuthor": false,
+			"showCategories": false,
+			"showDate": false,
+			"showExcerpt": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "text"
+		}
+	},
+	"last-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "المهام المتكررة بلغة بسيطة",
+					"category": "إصدار",
+					"date": "2026-12-02",
+					"dateLabel": "٢ ديسمبر ٢٠٢٦",
+					"byline": "فريق Taskline",
+					"excerpt": "اكتب «كل جمعة» في تاريخ الاستحقاق وسيضبط Taskline التكرار.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				}
+			],
+			"eyebrow": "",
+			"readMoreLabel": "اقرأ التفاصيل",
+			"stageRings": "center"
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "image-right"
+		}
+	},
+	"last-long": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "RecurringTasksForProductAndEngineeringTeamsRecurringTasksForProductAndEngineeringTeams",
+					"category": "DesignSystemDevelopmentDesignSystemDevelopmentDesignSystemDevelopment",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "ProductEngineerProductEngineerProductEngineerProductEngineer",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				}
+			],
+			"stageRings": "off",
+			"readMoreLabel": "New ways to schedule recurring tasks without leaving the board"
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "image-right"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"first-min": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				}
+			],
+			"readMoreLabel": "Read the update",
+			"showAuthor": false,
+			"showDate": false
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 3
+				}
+			}
+		}
+	},
+	"pinned-no-link": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				}
+			],
+			"emptyText": "The next release notes will appear here."
+		}
+	},
+	"pinned-no-title": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": " ",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				}
+			],
+			"emptyText": "The next release notes will appear here."
 		}
 	}
 }

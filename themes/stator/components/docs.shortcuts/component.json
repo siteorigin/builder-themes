@@ -1,0 +1,1082 @@
+{
+	"componentId": "docs.shortcuts",
+	"contractVersion": 1,
+	"name": "Keyboard shortcuts",
+	"description": "A searchable keyboard guide for a desktop or web app. Show keycaps or plain text and switch between two platforms or compare their shortcuts. The guide lists keys without intercepting them.",
+	"category": "content",
+	"tags": [
+		"shortcuts",
+		"keyboard",
+		"commands",
+		"hotkeys",
+		"developer",
+		"help",
+		"documentation",
+		"reference"
+	],
+	"icon": "keyboard",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 80
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Keyboard shortcuts",
+			"maxLength": 160,
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Find a task, open the review queue or move a card without leaving the keyboard.",
+			"maxLength": 400,
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Shortcuts",
+			"itemLabel": "Shortcut",
+			"titleField": "action",
+			"max": 48,
+			"fields": {
+				"context": {
+					"type": "string",
+					"label": "Where it works",
+					"default": "",
+					"maxLength": 60
+				},
+				"action": {
+					"type": "string",
+					"label": "Action",
+					"default": "Find a task",
+					"maxLength": 140,
+					"sampleDefault": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Hint",
+					"default": "",
+					"maxLength": 240,
+					"multiline": true
+				},
+				"keys": {
+					"type": "string",
+					"label": "Keys on the first platform",
+					"default": "Command + K",
+					"maxLength": 120,
+					"description": "Separate keys with + as in Ctrl + K. Keep spaces in a key name such as Page Up. Leave blank when this platform has no shortcut.",
+					"sampleDefault": true
+				},
+				"otherKeys": {
+					"type": "string",
+					"label": "Keys on the second platform",
+					"default": "Ctrl + K",
+					"maxLength": 120,
+					"description": "Separate keys with + as in Ctrl + K. Keep spaces in a key name such as Page Up. Leave blank when this platform has no shortcut.",
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "shortcut-1",
+					"context": "Anywhere",
+					"action": "Find a task",
+					"note": "Search for the task title or its owner.",
+					"keys": "Command + K",
+					"otherKeys": "Ctrl + K"
+				},
+				{
+					"id": "shortcut-2",
+					"context": "Anywhere",
+					"action": "Open the review queue",
+					"note": "",
+					"keys": "Shift + R",
+					"otherKeys": "Shift + R"
+				},
+				{
+					"id": "shortcut-3",
+					"context": "Board",
+					"action": "Add a task",
+					"note": "The new task opens in the selected column.",
+					"keys": "N",
+					"otherKeys": "N"
+				},
+				{
+					"id": "shortcut-4",
+					"context": "Board",
+					"action": "Move to the next column",
+					"note": "Select a card first.",
+					"keys": "Option + Right",
+					"otherKeys": "Alt + Right"
+				},
+				{
+					"id": "shortcut-5",
+					"context": "Task",
+					"action": "Save a comment",
+					"note": "",
+					"keys": "Command + Enter",
+					"otherKeys": "Ctrl + Enter"
+				},
+				{
+					"id": "shortcut-6",
+					"context": "Task",
+					"action": "Close the task",
+					"note": "Return to the board without marking the task done.",
+					"keys": "Escape",
+					"otherKeys": "Esc"
+				}
+			],
+			"sampleDefault": true
+		},
+		"twoPlatforms": {
+			"type": "boolean",
+			"label": "Include a second platform",
+			"default": true,
+			"group": "Platforms",
+			"description": "Turn off to use the first set of keys alone."
+		},
+		"switchPlatforms": {
+			"type": "boolean",
+			"label": "Switch between platforms",
+			"default": true,
+			"group": "Platforms",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "twoPlatforms",
+						"equals": true
+					}
+				}
+			],
+			"description": "Turn off to compare both sets of keys. Printed copies always include both."
+		},
+		"firstLabel": {
+			"type": "string",
+			"label": "First platform",
+			"default": "Mac",
+			"maxLength": 48,
+			"group": "Platforms",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "twoPlatforms",
+						"equals": true
+					}
+				}
+			]
+		},
+		"secondLabel": {
+			"type": "string",
+			"label": "Second platform",
+			"default": "Windows",
+			"maxLength": 48,
+			"group": "Platforms",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "twoPlatforms",
+						"equals": true
+					}
+				}
+			]
+		},
+		"platformLabel": {
+			"type": "string",
+			"label": "Switch label",
+			"default": "Platform",
+			"maxLength": 80,
+			"group": "Platforms",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "switchPlatforms",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "twoPlatforms",
+						"equals": false
+					}
+				}
+			]
+		},
+		"initialPlatform": {
+			"type": "enum",
+			"label": "Open on",
+			"default": "first",
+			"options": [
+				{
+					"value": "first",
+					"label": "First platform"
+				},
+				{
+					"value": "second",
+					"label": "Second platform"
+				}
+			],
+			"group": "Platforms",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "switchPlatforms",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "twoPlatforms",
+						"equals": false
+					}
+				}
+			]
+		},
+		"searchable": {
+			"type": "boolean",
+			"label": "Show search",
+			"default": true,
+			"group": "Search",
+			"description": "Find actions, hints and individual keys or type a full shortcut such as Ctrl + K."
+		},
+		"searchLabel": {
+			"type": "string",
+			"label": "Search label",
+			"default": "Find an action or key",
+			"maxLength": 80,
+			"group": "Search",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "searchable",
+						"equals": true
+					}
+				}
+			]
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "No results message",
+			"default": "",
+			"maxLength": 200,
+			"group": "Search",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "searchable",
+						"equals": true
+					}
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Closing button label",
+			"default": "",
+			"maxLength": 80
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Closing button",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "entry",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-details",
+											"tag": "dt",
+											"children": [
+												{
+													"kind": "text",
+													"id": "context",
+													"tag": "span",
+													"text": {
+														"$item": "context"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "action",
+													"tag": "span",
+													"text": {
+														"$item": "action"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "note",
+													"tag": "span",
+													"text": {
+														"$item": "note"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "bindings",
+											"tag": "dd",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-first-keys",
+													"tag": "span",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-first",
+															"tag": "span",
+															"text": {
+																"$prop": "firstLabel"
+															},
+															"when": {
+																"$prop": "twoPlatforms"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-keys",
+															"tag": "span",
+															"text": {
+																"$item": "keys"
+															}
+														}
+													],
+													"when": {
+														"$item": "keys"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-other-keys",
+													"tag": "span",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-second",
+															"tag": "span",
+															"text": {
+																"$prop": "secondLabel"
+															},
+															"when": {
+																"$item": "otherKeys"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-alt",
+															"tag": "span",
+															"text": {
+																"$item": "otherKeys"
+															},
+															"when": {
+																"$item": "otherKeys"
+															}
+														}
+													],
+													"when": {
+														"$prop": "twoPlatforms"
+													}
+												}
+											]
+										}
+									],
+									"when": {
+										"$item": "action"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "closing",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "secondary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"controls": {
+			"nodeId": "controls",
+			"label": "Search and platform switch",
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			]
+		},
+		"input": {
+			"nodeId": "input",
+			"label": "Search field",
+			"styleControls": [
+				"color",
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Shortcuts",
+			"styleControls": [
+				"columnGap"
+			],
+			"variables": {
+				"keySize": {
+					"css": "--shortcuts-size",
+					"kind": "number",
+					"label": "Key size",
+					"description": "Minimum size of a keycap in pixels at the standard text size.",
+					"min": 28,
+					"max": 48,
+					"step": 2,
+					"default": 34,
+					"presets": [
+						{
+							"label": "Compact",
+							"value": 28
+						},
+						{
+							"label": "Regular",
+							"value": 34
+						},
+						{
+							"label": "Large",
+							"value": 44
+						}
+					]
+				},
+				"rowSpace": {
+					"css": "--shortcuts-spacing",
+					"kind": "number",
+					"label": "Row spacing",
+					"description": "Space above and below a row as a percentage of the usual space.",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Tight",
+							"value": 50
+						},
+						{
+							"label": "Regular",
+							"value": 100
+						},
+						{
+							"label": "Roomy",
+							"value": 150
+						}
+					]
+				},
+				"actionShare": {
+					"css": "--shortcuts-share",
+					"kind": "number",
+					"label": "Action width",
+					"description": "How many twelfths of each wide row to use for the action and hint.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"label": "Wider keys",
+							"value": 4
+						},
+						{
+							"label": "Equal",
+							"value": 6
+						},
+						{
+							"label": "Wider actions",
+							"value": 8
+						}
+					]
+				}
+			}
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Shortcut",
+			"styleControls": [
+				"border",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Where it works",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Hint",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"bindings": {
+			"nodeId": "bindings",
+			"label": "Keys",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"platform": {
+			"nodeId": "platform",
+			"label": "Platform label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"closing": {
+			"nodeId": "closing",
+			"label": "Closing button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rows",
+			"options": {
+				"rows": {
+					"label": "Rows"
+				},
+				"grid": {
+					"label": "Two columns"
+				}
+			}
+		},
+		"keys": {
+			"label": "Keys",
+			"prop": "variant_keys",
+			"default": "caps",
+			"options": {
+				"caps": {
+					"label": "Keycaps"
+				},
+				"text": {
+					"label": "Plain text"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"shortcuts",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"shortcuts__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"shortcuts__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"shortcuts__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"shortcuts__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"shortcuts__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "dl",
+						"classes": [
+							"shortcuts__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"shortcuts__row"
+								],
+								"part": "entry",
+								"each": "items",
+								"children": [
+									{
+										"tag": "dt",
+										"classes": [
+											"shortcuts__details"
+										],
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"shortcuts__context"
+												],
+												"part": "context",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.76
+													}
+												},
+												"text": {
+													"field": "context"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"shortcuts__action"
+												],
+												"part": "action",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "action"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"shortcuts__note"
+												],
+												"part": "note",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.76
+													}
+												},
+												"text": {
+													"field": "note"
+												}
+											}
+										]
+									},
+									{
+										"tag": "dd",
+										"classes": [
+											"shortcuts__bindings"
+										],
+										"part": "bindings",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"shortcuts__binding"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"shortcuts__label"
+														],
+														"part": "platform",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.76
+															}
+														},
+														"text": {
+															"prop": "firstLabel"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"shortcuts__binding"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"shortcuts__label"
+														],
+														"part": "platform",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.76
+															}
+														},
+														"text": {
+															"prop": "secondLabel"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "Shortcuts for a photo browser",
+			"props": {
+				"heading": "Photo shortcuts",
+				"lead": "Select a picture to begin.",
+				"items": [
+					{
+						"action": "Next picture",
+						"keys": "Right",
+						"otherKeys": "Right"
+					},
+					{
+						"action": "Show details",
+						"keys": "Command + I",
+						"otherKeys": "Ctrl + I"
+					}
+				]
+			}
+		}
+	]
+}

@@ -15,7 +15,38 @@
 		"wrapper"
 	],
 	"icon": "square-dashed",
-	"properties": {},
+	"properties": {
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the centre of the rings under the copy or towards the end of the section. Turn them off for a solid background.",
+			"group": "Stage",
+			"default": "end",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "stage"
+					}
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

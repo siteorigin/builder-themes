@@ -2,7 +2,7 @@
 	"componentId": "site.search",
 	"contractVersion": 1,
 	"name": "Site search",
-	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as links with a passage of each page. Works in the exported website on any static host. Pages set to Hide from site search are never listed.",
+	"description": "Search page titles and text, with highlighted matches, suggested searches and an optional link to help. Uses the site index or the search service in site settings.",
 	"category": "content",
 	"tags": [
 		"search",
@@ -11,10 +11,11 @@
 		"search box",
 		"lookup",
 		"index",
-		"portfolio",
-		"projects",
 		"directory",
-		"pages"
+		"pages",
+		"help",
+		"documentation",
+		"results"
 	],
 	"icon": "search",
 	"properties": {
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Find a page by its title, or by words you remember from it.",
+			"default": "Search titles and page text for a word or phrase.",
 			"multiline": true,
 			"group": "Text"
 		},
@@ -74,35 +75,38 @@
 			"type": "string",
 			"label": "Search box label",
 			"default": "",
-			"description": "Empty: the search box label of the site’s visitor text, in the page’s language.",
+			"description": "Leave blank to use the visitor text in the language of the page.",
 			"group": "Search box"
 		},
 		"placeholder": {
 			"type": "string",
 			"label": "Placeholder",
 			"default": "",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 100
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "Leave blank to use the visitor text in the language of the page.",
+			"group": "Search box",
+			"maxLength": 56
 		},
 		"clearLabel": {
 			"type": "string",
 			"label": "Clear button name",
 			"default": "",
-			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "The accessible name and tooltip on the button that clears the query. Leave blank for the site’s visitor text.",
+			"group": "Search box",
+			"maxLength": 96
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Message for an empty search",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the empty-search message of the site’s visitor text, in the page’s language.",
+			"description": "Leave blank to use the visitor text in the language of the page.",
 			"group": "Messages"
 		},
 		"noResultsMessage": {
@@ -110,8 +114,66 @@
 			"label": "Advice when nothing matches",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the no-results advice of the site’s visitor text, in the page’s language.",
+			"description": "Leave blank to use the visitor text in the language of the page.",
 			"group": "Messages"
+		},
+		"searchAsYouType": {
+			"type": "boolean",
+			"label": "Search as you type",
+			"group": "Search box",
+			"description": "Search after a short pause. On sites using an external search service this also sends partial queries to that service.",
+			"default": false
+		},
+		"suggestions": {
+			"type": "list",
+			"label": "Suggested searches",
+			"itemLabel": "Search",
+			"group": "Search box",
+			"description": "Short queries that visitors can try with one click. Use words that appear on the site.",
+			"fields": {
+				"query": {
+					"type": "string",
+					"label": "Search words",
+					"default": "",
+					"maxLength": 48
+				}
+			},
+			"titleField": "query",
+			"default": [],
+			"max": 6
+		},
+		"resultLimit": {
+			"type": "number",
+			"label": "Maximum results",
+			"group": "Results",
+			"min": 1,
+			"max": 20,
+			"default": 20,
+			"step": 1
+		},
+		"showExcerpts": {
+			"type": "boolean",
+			"label": "Show matching passages",
+			"description": "Turn this off for a compact list of page titles.",
+			"group": "Results",
+			"default": true
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Help link label",
+			"group": "Results",
+			"maxLength": 64,
+			"default": "",
+			"description": "Shown when a search fails or finds no matches."
+		},
+		"link": {
+			"type": "link",
+			"label": "Help link",
+			"group": "Results",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [
@@ -281,6 +343,34 @@
 				"minHeight"
 			]
 		},
+		"topics": {
+			"nodeId": "topics",
+			"label": "Suggested searches",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"topic": {
+			"nodeId": "topic",
+			"label": "Suggested search",
+			"styleControls": [
+				"color",
+				"background",
+				"radius",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "suggestions"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Help link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"result": {
 			"nodeId": "result",
 			"label": "Result",
@@ -325,6 +415,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Introduction beside search"
+				},
+				"stacked": {
+					"label": "One column"
 				}
 			}
 		}

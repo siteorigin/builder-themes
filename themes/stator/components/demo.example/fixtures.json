@@ -275,7 +275,41 @@
 		"props": {
 			"checkLabel": "Not in the notes",
 			"checkQuote": "ships Tuesday",
-			"check": "Confirm the day with the person who owns the page, or take the line out."
+			"check": "Confirm the day with the person who owns the page, or take the line out.",
+			"input": "Fixed the export bug. Invoices are next. Onboarding still needs design review.",
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ve fixed the export bug."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The invoices page "
+						},
+						{
+							"text": "ships Tuesday",
+							"strong": true
+						},
+						{
+							"text": "."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The onboarding screens are waiting for a design review."
+						}
+					]
+				}
+			]
 		}
 	},
 	"inputShare-min": {
@@ -371,6 +405,313 @@
 					"maxWidth": "13em"
 				}
 			}
+		}
+	},
+	"code": {
+		"variants": {
+			"format": "code"
+		},
+		"props": {
+			"heading": "Find tasks waiting on a review",
+			"lead": "The list gives you the owner and the next step for each task.",
+			"exampleLabel": "Sample run",
+			"provenance": "Illustrative terminal output.",
+			"inputLabel": "Command",
+			"input": "example-cli list --review",
+			"outputLabel": "Result",
+			"output": [],
+			"transcript": "TASK                      OWNER   NEXT STEP\nReview the launch page    Sam     Proofread\nPublish the event page    Jo      Check date\nCheck the footer links    Tom     Retest"
+		}
+	},
+	"code-scroll": {
+		"variants": {
+			"tone": "stage",
+			"format": "code"
+		},
+		"props": {
+			"heading": "Find tasks waiting on a review",
+			"lead": "The list gives you the owner and the next step for each task.",
+			"exampleLabel": "Sample run",
+			"provenance": "Illustrative terminal output.",
+			"inputLabel": "Command",
+			"input": "example-cli list --review",
+			"outputLabel": "Result",
+			"output": [],
+			"stageRings": "center",
+			"outputMaxHeight": 6,
+			"transcript": "TASK                      OWNER   NEXT STEP\nReview the launch page    Sam     Proofread\nPublish the event page    Jo      Check date\nCheck the footer links    Tom     Retest\nReview chapter 01         Jo      Proofread\nReview chapter 02         Jo      Proofread\nReview chapter 03         Jo      Proofread\nReview chapter 04         Jo      Proofread\nReview chapter 05         Jo      Proofread\nReview chapter 06         Jo      Proofread\nReview chapter 07         Jo      Proofread\nReview chapter 08         Jo      Proofread\nReview chapter 09         Jo      Proofread\nReview chapter 10         Jo      Proofread\nReview chapter 11         Jo      Proofread\nReview chapter 12         Jo      Proofread\nReview chapter 13         Jo      Proofread\nReview chapter 14         Jo      Proofread\nReview chapter 15         Jo      Proofread\nReview chapter 16         Jo      Proofread\nReview chapter 17         Jo      Proofread\nReview chapter 18         Jo      Proofread\nReview chapter 19         Jo      Proofread\nReview chapter 20         Jo      Proofread\nReview chapter 21         Jo      Proofread\nReview chapter 22         Jo      Proofread\nReview chapter 23         Jo      Proofread\nReview chapter 24         Jo      Proofread\nReview chapter 25         Jo      Proofread\nReview chapter 26         Jo      Proofread\nReview chapter 27         Jo      Proofread\nReview chapter 28         Jo      Proofread\nReview chapter 29         Jo      Proofread\nReview chapter 30         Jo      Proofread\nReview chapter 31         Jo      Proofread\nReview chapter 32         Jo      Proofread"
+		}
+	},
+	"code-wrap": {
+		"variants": {
+			"tone": "inverse",
+			"format": "code",
+			"layout": "stacked"
+		},
+		"props": {
+			"heading": "Find tasks waiting on a review",
+			"lead": "The list gives you the owner and the next step for each task.",
+			"exampleLabel": "Sample run",
+			"provenance": "Illustrative terminal output.",
+			"inputLabel": "Command",
+			"input": "example-cli list --review",
+			"outputLabel": "Result",
+			"output": [],
+			"wrapOutput": true,
+			"transcript": "Review the updated introduction to the setup guide and the links to the examples that ship with it.\nhttps://example.com/docs/guide/setup/examples#project-settings"
+		}
+	},
+	"code-rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "stage",
+			"format": "code"
+		},
+		"props": {
+			"heading": "مهام بانتظار المراجعة",
+			"lead": "",
+			"exampleLabel": "مثال",
+			"provenance": "مثال توضيحي للمخرجات.",
+			"inputLabel": "الأمر",
+			"input": "example-cli list --review",
+			"outputLabel": "النتيجة",
+			"output": [],
+			"eyebrow": "",
+			"transcript": "TASK                      OWNER   NEXT STEP\nReview the launch page    Sam     Proofread\nPublish the event page    Jo      Check date\nCheck the footer links    Tom     Retest"
+		}
+	},
+	"label-only": {
+		"props": {
+			"outputMaxHeight": 6,
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Weekly status update",
+							"strong": true
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 1: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 2: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 3: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				}
+			],
+			"moreLabel": "Read the full example",
+			"moreLink": {
+				"type": "none",
+				"target": ""
+			},
+			"note": "The output above is cut short here. The full example has every item."
+		}
+	},
+	"short-limit": {
+		"props": {
+			"outputMaxHeight": 1,
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Weekly status update",
+							"strong": true
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 1: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 2: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 3: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				}
+			],
+			"moreLabel": "Read the full example",
+			"moreLink": {
+				"type": "url",
+				"target": "https://example.com/examples/status"
+			},
+			"note": "The output above is cut short here. The full example has every item."
+		}
+	},
+	"linked-output": {
+		"props": {
+			"outputMaxHeight": 6,
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Weekly status update",
+							"strong": true
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 1: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 2: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Open the project board",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/board"
+							}
+						}
+					]
+				}
+			],
+			"moreLabel": "Read the full example",
+			"moreLink": {
+				"type": "url",
+				"target": "https://example.com/examples/status"
+			},
+			"note": "The output above is cut short here. The full example has every item."
+		}
+	},
+	"input-only": {
+		"props": {
+			"output": [],
+			"note": "The team will bring this brief to its next planning meeting."
+		}
+	},
+	"output-only": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"input": "",
+			"stageRings": "off"
+		}
+	},
+	"only-review": {
+		"props": {
+			"input": "",
+			"output": [],
+			"check": "Check dates and names before sending this update."
+		}
+	},
+	"long-review": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"checkLabel": "Check against the original notes before sharing",
+			"checkQuote": "ships Tuesday after the team has completed its final review",
+			"check": "Confirm the day with the person who owns the page, or take the line out.",
+			"input": "Fixed the export bug. Invoices are next. Onboarding still needs design review.",
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ve fixed the export bug."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The invoices page "
+						},
+						{
+							"text": "ships Tuesday",
+							"strong": true
+						},
+						{
+							"text": "."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The onboarding screens are waiting for a design review."
+						}
+					]
+				}
+			]
+		}
+	},
+	"plain-prose": {
+		"props": {
+			"heading": "A handover in three lines",
+			"lead": "",
+			"input": "Fixes landed. The review is open. Check links tomorrow.",
+			"transcript": "Done     Update the landing page\nReview   Proofread the new title\nNext     Check all links"
+		}
+	},
+	"rich-command": {
+		"variants": {
+			"format": "code"
+		},
+		"props": {
+			"input": "example-cli list",
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "No open tasks"
+						}
+					]
+				}
+			]
 		}
 	}
 }

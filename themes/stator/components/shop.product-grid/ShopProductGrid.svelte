@@ -1,12 +1,7 @@
 <script>
 	/**
-	 * Product grid, plain: a heading and supporting copy, then the products of a collection or the ones chosen, a page
-	 * at a time, each as the runtime's card, and a button to show more. The runtime reads the store and keeps a
-	 * visitor's sort, filters and place in the page's address; the Filters slot, shown only while the grid shows a
-	 * collection, holds the Collection filters block. While the store is read, or when nothing is found or it cannot be
-	 * reached, it says so, with a button to try again. Its options (tone, and two, three or four columns) are modifier
-	 * classes for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * A collection keeps its filters, sort order and current page in the address. Hand-picked
+	 * products keep the order set in the editor. Both use the same grid of ruled cards.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
@@ -25,6 +20,8 @@
 		sort = 'featured',
 		moreLabel = '',
 		showVendor = false,
+		pictureShape = 'landscape',
+		pictureFit = 'cover',
 		showBadge = true,
 		quickAdd = false,
 		quickAddLabel = '',
@@ -54,6 +51,8 @@
 
 <section
 	class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
+	data-shape={pictureShape}
+	data-fit={pictureFit}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['product-grid__inner', so_o?.container]}>
@@ -68,7 +67,11 @@
 		<div class={['product-grid__body', filtered && 'product-grid__body--filtered']}>
 			{#if filtered}<div class={['product-grid__filters', so_o?.filterRail]}>{@render slot_filters?.()}</div>{/if}
 			<div class={['product-grid__main', so_o?.main]}>
-				<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+				<ShopNote
+					status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry}
+					loadingMessage={loadingMessage?.trim()} emptyMessage={emptyMessage?.trim()}
+					errorMessage={errorMessage?.trim()} retryLabel={retryLabel?.trim()}
+				/>
 				{#if grid.products.length}
 					<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
 						{#each grid.products as product (product.id)}
@@ -80,7 +83,7 @@
 									{showVendor}
 									{showBadge}
 									quickAddOn={quickAdd}
-									{quickAddLabel}
+									quickAddLabel={has(quickAddLabel) ? quickAddLabel : ''}
 									cardClass={so_o?.card}
 									imageClass={so_o?.cardImage}
 									titleClass={so_o?.cardTitle}
@@ -95,10 +98,10 @@
 				{/if}
 				{#if grid.hasMore}
 					<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>
-						{moreLabel || text().browseMore}
+						{moreLabel?.trim() || text().browseMore}
 					</button>
-					<p class="product-grid__status" role="status">
-						{grid.more === 'loading' ? loadingMessage || text().browseLoading : grid.more === 'error' ? errorMessage || text().browseFailed : ''}
+					<p class={['product-grid__status', !grid.more && 'so-visually-hidden']} role="status">
+						{grid.more === 'loading' ? loadingMessage?.trim() || text().browseLoading : grid.more === 'error' ? errorMessage?.trim() || text().browseFailed : ''}
 					</p>
 				{/if}
 			</div>
@@ -108,7 +111,6 @@
 
 <style>
 	/* design-lint-allow-component selector-weight: the runtime's shop pieces carry a scoped class of their own (a class and Svelte's hash), so restyling a piece's part takes this component's class beside the part's: it is not a copy of the theme's rule, and a placement's part classes still arrive after it */
-	/* Tone options paint the ground from core tokens, at no specificity. */
 	:where(.product-grid--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -122,11 +124,16 @@
 		color: var(--so-color-on-inverse);
 	}
 	.product-grid {
+		--shop-ratio: 4 / 3;
+		--shop-fit: cover;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
-		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
 	}
+	:where(.product-grid)[data-shape='square'] { --shop-ratio: 1; }
+	:where(.product-grid)[data-shape='portrait'] { --shop-ratio: 4 / 5; }
+	:where(.product-grid)[data-fit='contain'] { --shop-fit: contain; }
 	.product-grid__inner {
 		display: flex;
 		flex-direction: column;
@@ -162,7 +169,7 @@
 	:where(.product-grid--tone-inverse) .product-grid__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 76%, transparent);
 	}
-	/* The filters hang from a hairline rail beside the products from desktop width, above them before. */
+	/* Leave the full width to products if the filters block has no controls to show. */
 	.product-grid__body {
 		display: grid;
 		gap: var(--so-space-lg);
@@ -171,6 +178,9 @@
 	.product-grid__filters {
 		padding-block-end: var(--so-space-lg);
 		border-block-end: var(--so-border-default);
+	}
+	.product-grid__filters:where(:not(:has(:global(select), :global(button), :global(input)))) {
+		display: none;
 	}
 	@media (min-width: 1024px) {
 		.product-grid__body:where(.product-grid__body--filtered) {
@@ -182,13 +192,14 @@
 			flex: none;
 			width: 15rem;
 			min-width: 0;
-			max-width: max(15rem, 45%);
+			max-width: 40%;
 			padding-block-end: 0;
 			border-block-end: 0;
 		}
 		:where(.product-grid__body--filtered) .product-grid__main { flex: 1 1 0; }
 	}
 	.product-grid__main {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -202,12 +213,11 @@
 		padding: 0;
 		list-style: none;
 	}
-	@media (min-width: 560px) {
-		.product-grid__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	/* Choose columns by the space left for the cards, including beside a filter rail. */
+	@container (min-width: 30rem) {
+		.product-grid__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
-	@media (min-width: 768px) {
+	@container (min-width: 44rem) {
 		.product-grid__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: var(--so-space-lg);
@@ -216,10 +226,8 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	@media (min-width: 1024px) {
-		:where(.product-grid--layout-four-columns) .product-grid__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
+	@container (min-width: 58rem) {
+		:where(.product-grid--layout-four-columns) .product-grid__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 	}
 	.product-grid__more {
 		align-self: start;
@@ -229,12 +237,17 @@
 		color: var(--so-color-muted);
 		font-size: var(--so-text-small-size);
 	}
+	:where(.product-grid--tone-inverse) .product-grid__status {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 76%, transparent);
+	}
+	.product-grid__grid > li { min-width: 0; }
 	/* The runtime's card, drawn as one ruled panel: a picture on one ratio, then a mono vendor line, title and price. */
 	.product-grid__grid :global(.shop-card) {
 		position: relative;
+		isolation: isolate;
 		gap: 0;
 		height: 100%;
-		overflow: hidden;
+		overflow: clip;
 		border: var(--so-border-default);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface);
@@ -244,27 +257,16 @@
 		border-block-end: var(--so-border-default);
 	}
 	.product-grid__grid :global(.shop-card__image) {
-		aspect-ratio: 4 / 3;
+		aspect-ratio: var(--shop-ratio);
 		border-radius: 0;
 		background: var(--so-color-surface-alt);
-		object-position: top left;
-	}
-	/* No picture: a quiet frame with a mono label. */
-	.product-grid__grid :global(.shop-card__image:where(div)) {
-		display: grid;
-		place-items: center;
-		color: var(--so-color-muted);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform);
-	}
-	.product-grid__grid :global(.shop-card__image:where(div))::after {
-		content: 'Image';
+		object-fit: var(--shop-fit);
+		object-position: center;
 	}
 	.product-grid__grid :global(.shop-card__badge) {
 		inset-block-start: var(--so-space-xs);
 		inset-inline-start: var(--so-space-xs);
+		max-width: calc(100% - 2 * var(--so-space-xs));
 		padding: 2px var(--so-space-xs);
 		border: var(--so-border-default);
 		border-radius: var(--so-radius-sm);
@@ -299,15 +301,19 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
-	.product-grid__grid :global(.shop-card__link) {
-		display: inline-flex;
-		align-items: center;
-		min-height: 1.5rem;
+	/* The title names the whole target. Keep the separate cart action above the link. */
+	.product-grid__grid :global(.shop-card__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
 	}
-	@media (max-width: 639px) {
-		.product-grid__grid :global(.shop-card__link) {
-			min-height: 2.75rem;
-		}
+	.product-grid__grid :global(.shop-card__link:focus-visible) {
+		outline: none;
+	}
+	.product-grid__grid :global(.shop-card:has(.shop-card__link:focus-visible)) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
 	}
 	@media (hover: hover) {
 		.product-grid__grid :global(.shop-card__link:hover) {
@@ -317,18 +323,27 @@
 	.product-grid__grid :global(.shop-price) {
 		margin-block-start: auto;
 		font-size: var(--so-text-body-size);
-	}
-	.product-grid__grid :global(.shop-price__now) {
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.product-grid__grid :global(.shop-price__now) {
+		font-weight: inherit;
 	}
 	.product-grid__grid :global(.shop-price__was),
 	.product-grid__grid :global(.shop-card__status) {
 		color: var(--so-color-muted);
 		font-size: var(--so-text-small-size);
 	}
+	.product-grid__grid :global(.shop-card__add:disabled) {
+		cursor: default;
+		border-style: dashed;
+	}
 	.product-grid__grid :global(.shop-card__add) {
+		position: relative;
+		z-index: 2;
 		justify-content: center;
+		min-height: 2.75rem;
+		max-width: 100%;
 		margin-block-start: var(--so-space-xs);
 	}
 	@media (hover: hover) {
@@ -336,7 +351,7 @@
 			transition: border-color 0.15s ease;
 		}
 		.product-grid__grid :global(.shop-card:hover) {
-			border-color: color-mix(in srgb, var(--so-color-text) 40%, var(--so-color-border));
+			border-color: color-mix(in srgb, currentColor 45%, transparent);
 		}
 	}
 	:where(.product-grid--tone-inverse) .product-grid__grid :global(.shop-card) {

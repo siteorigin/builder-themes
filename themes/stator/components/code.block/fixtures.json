@@ -163,5 +163,108 @@
 				}
 			}
 		}
+	},
+	"short-result": {
+		"variants": {
+			"layout": "prompt"
+		},
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli count",
+			"output": "14 tasks"
+		}
+	},
+	"scrolling-file": {
+		"props": {
+			"title": "tasks.ts",
+			"language": "TypeScript",
+			"code": "import { createClient } from 'example-cli/sdk';\n\nconst client = createClient({ token: process.env.EXAMPLE_TOKEN });\n\nexport async function assignOverdue(projectId: string, ownerId: string) {\n  const tasks = await client.tasks.list({ projectId, status: 'open' });\n  const overdue = tasks.filter((task) => task.due && task.due < new Date());\n\n  for (const task of overdue) {\n    await client.tasks.update(task.id, { ownerId });\n  }\n\n  return overdue.length;\n}\n\nassignOverdue('p_123', 'u_456').then((count) => {\n  console.log(`Reassigned ${count} tasks`);\n});",
+			"heightLimit": 10
+		}
+	},
+	"scrolling-result": {
+		"variants": {
+			"layout": "prompt"
+		},
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli list --all",
+			"output": "task-01   in review\ntask-02   ready\ntask-03   published\ntask-04   in review\ntask-05   ready\ntask-06   published\ntask-07   in review\ntask-08   ready\ntask-09   published\ntask-10   in review\ntask-11   ready\ntask-12   published\ntask-13   in review\ntask-14   ready\ntask-15   published\ntask-16   in review\ntask-17   ready\ntask-18   published\ntask-19   in review\ntask-20   ready\ntask-21   published\ntask-22   in review\ntask-23   ready\ntask-24   published\ntask-25   in review\ntask-26   ready\ntask-27   published\ntask-28   in review\ntask-29   ready\ntask-30   published\ntask-31   in review\ntask-32   ready\ntask-33   published\ntask-34   in review\ntask-35   ready\ntask-36   published\ntask-37   in review\ntask-38   ready\ntask-39   published\ntask-40   in review\ntask-41   ready\ntask-42   published\ntask-43   in review\ntask-44   ready\ntask-45   published",
+			"heightLimit": 9
+		}
+	},
+	"wrap-limit": {
+		"variants": {
+			"layout": "prompt"
+		},
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli list --details",
+			"output": "task-01   in review\ntask-02   ready\ntask-03   published\ntask-04   in review\ntask-05   ready\ntask-06   published\ntask-07   in review\ntask-08   ready\ntask-09   published\ntask-10   in review\ntask-11   ready\ntask-12   published\ntask-13   in review\ntask-14   ready\ntask-15   published\ntask-16   in review\ntask-17   ready\ntask-18   published\ntask-19   in review\ntask-20   ready\ntask-21   published\ntask-22   in review\ntask-23   ready\ntask-24   published\ntask-25   in review\ntask-26   ready\ntask-27   published\ntask-28   in review\ntask-29   ready\ntask-30   published\ntask-31   in review\ntask-32   ready\ntask-33   published\ntask-34   in review\ntask-35   ready\ntask-36   published\ntask-37   in review\ntask-38   ready\ntask-39   published\ntask-40   in review\ntask-41   ready\ntask-42   published\ntask-43   in review\ntask-44   ready\ntask-45   published\n\nhttps://example.com/workspaces/production/projects/team-review",
+			"heightLimit": 4,
+			"wrap": true
+		}
+	},
+	"wide-option": {
+		"variants": {
+			"layout": "prompt"
+		},
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli list --include-all-projects --review",
+			"output": "task                     state\nReview launch checklist  open\nPublish notes            waiting",
+			"copyLabel": "Copy this command",
+			"copiedLabel": "Command copied"
+		}
+	},
+	"long-labels": {
+		"props": {
+			"title": "A longer code sample for assigning tasks after the weekly project review",
+			"language": "ExampleCommandLanguageWithNoWordBreaks",
+			"code": "example-cli list --review",
+			"copyLabel": "Copy command to the clipboard",
+			"copiedLabel": "Command copied to the clipboard",
+			"copyFailedLabel": "The command is selected. Copy it by hand and paste it into your terminal."
+		}
+	},
+	"no-feedback-copy": {
+		"props": {
+			"code": "example-cli list",
+			"copyLabel": "",
+			"copiedLabel": "",
+			"copyFailedLabel": ""
+		}
+	},
+	"prompt-rtl": {
+		"variants": {
+			"layout": "prompt"
+		},
+		"lang": "ar",
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli list --open",
+			"output": "task                     state\nReview launch checklist  open\nPublish notes            waiting",
+			"copyLabel": "نسخ الأمر",
+			"copiedLabel": "تم النسخ",
+			"copyFailedLabel": "انسخ النص المحدد يدوياً.",
+			"caption": "يعرض المهام المتبقية في هذا المشروع."
+		}
+	},
+	"multiline-command": {
+		"variants": {
+			"layout": "prompt"
+		},
+		"props": {
+			"title": "Open tasks",
+			"language": "Shell",
+			"code": "example-cli list --open\nexample-cli list --review",
+			"wrap": true,
+			"output": "2 tasks open\n1 task in review"
+		}
 	}
 }

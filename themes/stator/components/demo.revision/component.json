@@ -1,0 +1,1230 @@
+{
+	"componentId": "demo.revision",
+	"contractVersion": 1,
+	"name": "Draft review",
+	"description": "Let readers review a sample document, compare edits and read the result. Each highlighted paragraph can be kept, replaced or removed. The writing is yours and the choices stay on the page.",
+	"category": "content",
+	"tags": [
+		"draft",
+		"revision",
+		"editor",
+		"review",
+		"comparison",
+		"example",
+		"writing",
+		"demo",
+		"interactive"
+	],
+	"icon": "file-text",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Sample review",
+			"maxLength": 80,
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Would you send this draft?",
+			"maxLength": 160,
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Check the wording against the notes from the meeting.",
+			"maxLength": 400,
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"title": {
+			"type": "string",
+			"label": "Document title",
+			"default": "Website relaunch",
+			"maxLength": 160,
+			"sampleDefault": true
+		},
+		"provenance": {
+			"type": "string",
+			"label": "About the sample",
+			"default": "Written by hand for this example. Your choices stay on this page.",
+			"maxLength": 300,
+			"multiline": true,
+			"description": "Say where the example came from and what happens to the reader’s choices.",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Passages",
+			"itemLabel": "Passage",
+			"titleField": "text",
+			"max": 16,
+			"description": "Each passage makes a paragraph. To offer a choice, add an alternative or allow removal.",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Original wording",
+					"default": "Write a paragraph of the draft.",
+					"maxLength": 1600,
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"label": {
+					"type": "string",
+					"label": "Note heading",
+					"default": "",
+					"maxLength": 96
+				},
+				"note": {
+					"type": "string",
+					"label": "Review note",
+					"default": "",
+					"maxLength": 600,
+					"multiline": true,
+					"description": "What should the reader check? Quote the source or explain a proposed change."
+				},
+				"alternative": {
+					"type": "string",
+					"label": "Alternative wording",
+					"default": "",
+					"maxLength": 1600,
+					"multiline": true,
+					"description": "Give a second version to compare. A different version takes priority over the removal option."
+				},
+				"optional": {
+					"type": "boolean",
+					"label": "Allow removal",
+					"default": false,
+					"description": "Offer to omit the original when there is no alternative."
+				}
+			},
+			"default": [
+				{
+					"id": "passage-1",
+					"text": "Thanks for Tuesday. The launch moves to 14 March, and the copy review is now on Thursday.",
+					"label": "Meeting notes",
+					"note": "The team confirmed both dates.",
+					"optional": false,
+					"alternative": ""
+				},
+				{
+					"id": "passage-2",
+					"text": "Sam owns the pricing page from here.",
+					"label": "Suggested wording",
+					"note": "The meeting notes name Sam. Can we say it more directly?",
+					"optional": false,
+					"alternative": "Sam owns the pricing page."
+				},
+				{
+					"id": "passage-3",
+					"text": "Please reply by Wednesday.",
+					"label": "Not in the brief",
+					"note": "Nobody asked for a reply by a particular day.",
+					"optional": true,
+					"alternative": ""
+				}
+			],
+			"sampleDefault": true
+		},
+		"interactive": {
+			"type": "boolean",
+			"label": "Let readers try the review",
+			"default": true,
+			"description": "Offer local choices on the sample. Turn off to show the original, notes and edits together."
+		},
+		"editLabel": {
+			"type": "string",
+			"label": "Alternative heading",
+			"default": "Suggested edit",
+			"maxLength": 64
+		},
+		"keepLabel": {
+			"type": "string",
+			"label": "Keep original",
+			"default": "Keep",
+			"maxLength": 56,
+			"group": "Review labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "interactive",
+						"equals": true
+					}
+				}
+			]
+		},
+		"removeLabel": {
+			"type": "string",
+			"label": "Remove passage",
+			"default": "Take out",
+			"maxLength": 56,
+			"group": "Review labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "interactive",
+						"equals": true
+					}
+				}
+			]
+		},
+		"replaceLabel": {
+			"type": "string",
+			"label": "Use alternative",
+			"default": "Use edit",
+			"maxLength": 56,
+			"group": "Review labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "interactive",
+						"equals": true
+					}
+				}
+			]
+		},
+		"reviewedLabel": {
+			"type": "string",
+			"label": "Progress label",
+			"default": "Reviewed",
+			"maxLength": 64,
+			"group": "Review labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "interactive",
+						"equals": true
+					}
+				}
+			]
+		},
+		"readLabel": {
+			"type": "string",
+			"label": "Show text",
+			"default": "Read draft",
+			"maxLength": 56,
+			"group": "Review labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "interactive",
+						"equals": true
+					}
+				}
+			]
+		},
+		"backLabel": {
+			"type": "string",
+			"label": "Return to choices",
+			"default": "Back to review",
+			"maxLength": 56,
+			"group": "Review labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "interactive",
+						"equals": true
+					}
+				}
+			]
+		},
+		"resetLabel": {
+			"type": "string",
+			"label": "Clear choices",
+			"default": "Start over",
+			"maxLength": 56,
+			"group": "Review labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "interactive",
+						"equals": true
+					}
+				}
+			]
+		},
+		"emptyLabel": {
+			"type": "string",
+			"label": "All passages removed",
+			"default": "No text left in this draft.",
+			"maxLength": 160,
+			"group": "Review labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "interactive",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showCopy": {
+			"type": "boolean",
+			"label": "Offer a Copy button",
+			"default": true,
+			"group": "Copy button",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "interactive",
+						"equals": true
+					}
+				}
+			],
+			"description": "Show Copy in the reading view once the visitor has reviewed every highlighted passage."
+		},
+		"copyLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "Copy text",
+			"maxLength": 56,
+			"group": "Copy button",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "interactive",
+						"equals": false
+					}
+				}
+			]
+		},
+		"copiedLabel": {
+			"type": "string",
+			"label": "After copying",
+			"default": "Copied",
+			"maxLength": 56,
+			"group": "Copy button",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "interactive",
+						"equals": false
+					}
+				}
+			]
+		},
+		"copyFailedLabel": {
+			"type": "string",
+			"label": "If copying fails",
+			"default": "The text is selected. Copy it by hand.",
+			"maxLength": 200,
+			"group": "Copy button",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "interactive",
+						"equals": false
+					}
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Closing button label",
+			"default": "",
+			"maxLength": 80
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Closing button",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the rings above the example, or switch them off for a solid background.",
+			"group": "Stage",
+			"default": "end",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "stage"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": "center"
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"title",
+		"provenance",
+		"items.label",
+		"items.note",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "paper",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "header",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "title",
+									"tag": "h3",
+									"text": {
+										"$prop": "title"
+									},
+									"itemHeading": true
+								},
+								{
+									"kind": "text",
+									"id": "provenance",
+									"tag": "p",
+									"text": {
+										"$prop": "provenance"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "entry",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "passage",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "original",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "proposal",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "editLabel",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "editLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-edit",
+																	"tag": "span",
+																	"text": {
+																		"$item": "alternative"
+																	}
+																}
+															],
+															"when": {
+																"$item": "alternative"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "aside",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "label",
+															"tag": "p",
+															"text": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "note",
+															"tag": "p",
+															"text": {
+																"$item": "note"
+															}
+														}
+													]
+												}
+											],
+											"when": {
+												"$item": "text"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "secondary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"paper": {
+			"nodeId": "paper",
+			"label": "Document",
+			"styleControls": [
+				"border",
+				"radius",
+				"shadow"
+			],
+			"variables": {
+				"inset": {
+					"css": "--revision-inset",
+					"kind": "number",
+					"label": "Margins",
+					"description": "Space inside the sheet as a percentage of the usual margins.",
+					"min": 70,
+					"max": 150,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Narrow",
+							"value": 70
+						},
+						{
+							"label": "Regular",
+							"value": 100
+						},
+						{
+							"label": "Wide",
+							"value": 150
+						}
+					]
+				}
+			}
+		},
+		"header": {
+			"nodeId": "header",
+			"label": "Document heading",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Document title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"provenance": {
+			"nodeId": "provenance",
+			"label": "About the sample",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"toolbar": {
+			"nodeId": "toolbar",
+			"label": "Review controls",
+			"styleControls": [
+				"paddingBlock",
+				"columnGap",
+				"rowGap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Passages",
+			"styleControls": [
+				"paddingInline"
+			],
+			"variables": {
+				"draftShare": {
+					"css": "--revision-share",
+					"kind": "number",
+					"label": "Text width",
+					"description": "Twelfths of each wide row for the draft beside the notes.",
+					"min": 5,
+					"max": 9,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"label": "Wider notes",
+							"value": 5
+						},
+						{
+							"label": "Regular",
+							"value": 7
+						},
+						{
+							"label": "Wider text",
+							"value": 9
+						}
+					]
+				},
+				"rowSpace": {
+					"css": "--revision-spacing",
+					"kind": "number",
+					"label": "Passage spacing",
+					"description": "Space above and below each passage as a percentage of the usual space.",
+					"min": 60,
+					"max": 150,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Compact",
+							"value": 60
+						},
+						{
+							"label": "Regular",
+							"value": 100
+						},
+						{
+							"label": "Roomy",
+							"value": 150
+						}
+					]
+				}
+			}
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Passage",
+			"styleControls": [
+				"paddingBlock",
+				"border",
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"passage": {
+			"nodeId": "passage",
+			"label": "Draft and suggestion",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"original": {
+			"nodeId": "original",
+			"label": "Original wording",
+			"styleControls": [
+				"textStyle",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"proposal": {
+			"nodeId": "proposal",
+			"label": "Alternative wording",
+			"styleControls": [
+				"textStyle",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"aside": {
+			"nodeId": "aside",
+			"label": "Margin note",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Note heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Review note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"reading": {
+			"nodeId": "reading",
+			"label": "Reading view",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"rowGap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Closing button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "margin",
+			"options": {
+				"margin": {
+					"label": "Notes beside the draft"
+				},
+				"stacked": {
+					"label": "Notes below each passage"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"revision",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"revision__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"revision__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"revision__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"revision__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"revision__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"revision__paper",
+							"so-surface"
+						],
+						"part": "paper",
+						"rules": {
+							"base": {
+								"color": {
+									"token": "color.text"
+								},
+								"background": {
+									"token": "color.surface"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"revision__header"
+								],
+								"part": "header",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"revision__title"
+										],
+										"part": "title",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"prop": "title",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"revision__provenance"
+										],
+										"part": "provenance",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"text": {
+											"prop": "provenance"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"revision__lines"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"revision__row"
+										],
+										"part": "entry",
+										"each": "items",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"revision__passage"
+												],
+												"part": "passage",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"revision__original"
+														],
+														"part": "original",
+														"rules": {
+															"base": {
+																"textStyle": "text.lead"
+															}
+														},
+														"text": {
+															"field": "text"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"revision__proposal"
+														],
+														"part": "proposal",
+														"rules": {
+															"base": {
+																"textStyle": "text.lead"
+															}
+														},
+														"text": {
+															"field": "alternative"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"revision__aside"
+												],
+												"part": "aside",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"revision__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.muted"
+																}
+															}
+														},
+														"text": {
+															"field": "label"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"revision__note"
+														],
+														"part": "note",
+														"rules": {
+															"base": {
+																"textStyle": "text.body",
+																"color": {
+																	"token": "color.muted"
+																}
+															}
+														},
+														"text": {
+															"field": "note"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "A visitor reviews edits to a shipping notice",
+			"props": {
+				"title": "An update about your order",
+				"heading": "Check a delivery promise",
+				"lead": "Use the note from the warehouse to decide what you can promise.",
+				"items": [
+					{
+						"text": "Your order will arrive on Friday.",
+						"label": "Warehouse note",
+						"note": "Friday is an estimate.",
+						"alternative": "We expect your order to arrive by Friday."
+					},
+					{
+						"text": "We will send a second parcel today.",
+						"note": "A second shipment has not been agreed.",
+						"optional": true
+					}
+				]
+			}
+		}
+	]
+}

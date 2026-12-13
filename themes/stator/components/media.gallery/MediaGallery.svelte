@@ -1,19 +1,7 @@
 <script>
 	/**
-	 * Gallery: an eyebrow, a heading and supporting copy, then a grid of pictures, each in an interface frame with a mono
-	 * caption bar when it has a caption. Its shape is landscape (each picture cropped to 3:2) or phone screens (each shown
-	 * whole at a phone's proportions and a readable size, three to a row on a wide screen, on the page's start edge from
-	 * tablet up and centred on a phone). A published gallery leaves out a picture that is not set; in the editor's Edit
-	 * it stays, an empty frame to fill.
-	 *
-	 * Its arrangement is rows that wrap, one row that scrolls sideways, or a trail: every picture in view, each caption a
-	 * numbered stop on one line, for pictures that follow one another. On a phone the trail is one row, travelled
-	 * sideways along its line, so each screen stays large enough to read.
-	 *
-	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
-	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
-	 * shows a smaller copy), follow its link, or nothing. With the Settle in entrance each picture is marked for the
-	 * site's entrances, the ones that come into view together one after another.
+	 * Keep the Builder's multi-picture picker and viewer. Wall, strip and numbered
+	 * trail share the same actions. Missing pictures leave no holes outside Edit.
 	 */
 	import { has, thumbnail } from '../runtime/util.js';
 	import SoAction from '../runtime/Action.svelte';
@@ -26,6 +14,10 @@
 		lead = '',
 		images = [],
 		imageEntrance = 'none',
+		pictureFit = 'cover',
+		showCaptions = true,
+		columns = '3',
+		stageRings = 'center',
 		variant_tone = 'default',
 		variant_shape = 'landscape',
 		variant_arrangement = 'wall',
@@ -42,46 +34,107 @@
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const anyShown = $derived(!!so_editing || (images ?? []).some((item) => has(item.image)));
+	const count = $derived(so_editing ? images.length : images.filter((item) => has(item.image)).length);
+	const trail = $derived(variant_arrangement === 'trail');
+	const strip = $derived(variant_arrangement === 'strip');
+	const screens = $derived(variant_shape === 'screen');
+	const cols = $derived(count === 4 && columns === '3' ? 2 : Math.min(Number(columns), count));
+	const thirds = $derived(trail && (count === 3 || count === 5 || count === 6 || count === 9));
+	const labeled = (item) => (showCaptions && has(item.caption)) ||
+		(!item.image?.decorative && (has(item.image?.alt) || has(item.image?.fallbackAlt)));
+
+	// A sliver of the next picture counts as visible to Tab. Bring the whole
+	// focused link into the strip, in either direction, without moving a pointer.
+	function track(list) {
+		if (so_editing || (!strip && !trail)) return;
+		function focus(event) {
+			const target = event.target.closest('a.so-action');
+			if (!target?.matches(':focus-visible') || list.scrollWidth <= list.clientWidth) return;
+			const box = list.getBoundingClientRect();
+			const link = target.getBoundingClientRect();
+			if (link.left < box.left + 5 || link.right > box.right - 5) {
+				target.scrollIntoView({ block: 'nearest', inline: 'start', behavior: 'instant' });
+			}
+		}
+		// Let the arrow keys reach pictures with no link of their own.
+		function measure() {
+			const scrolls = list.scrollWidth > list.clientWidth + 1 && getComputedStyle(list).overflowX === 'auto';
+			if (scrolls && list.querySelector('li > figure')) list.tabIndex = 0;
+			else list.removeAttribute('tabindex');
+		}
+		const observer = new ResizeObserver(measure);
+		observer.observe(list);
+		list.addEventListener('focusin', focus);
+		return () => {
+			observer.disconnect();
+			list.removeEventListener('focusin', focus);
+			list.removeAttribute('tabindex');
+		};
+	}
 </script>
 
-<!-- With no picture to show the section leaves the page, rather than stand as a heading over nothing; only a gallery
-     whose heading is the page's title stays, as that title. -->
-{#if (hasIntro && (so_editing || headingLevel === 'h1')) || (has(images) && anyShown)}
+{#if count || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
-	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${variant_shape}`, `gallery--arrangement-${variant_arrangement}`, so_o?.root, className]}
+	class={[
+		'gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${variant_shape}`, `gallery--arrangement-${variant_arrangement}`,
+		!screens && pictureFit === 'contain' && 'gallery--fit',
+		variant_tone === 'stage' && `gallery--rings-${stageRings}`, so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['gallery__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['gallery__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['gallery__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(images) && anyShown}
-			<ul class={['gallery__grid', so_o?.grid, variant_arrangement === 'strip' && 'gallery__strip', variant_arrangement === 'strip' && so_o?.strip]} class:gallery__wall={variant_arrangement === 'wall'}>
+		{#if count}
+			<ul
+				class={[
+					'gallery__grid', count === 1 && 'gallery__grid--single',
+					strip && 'gallery__strip', strip && so_o?.strip,
+					!strip && !trail && 'gallery__wall',
+					so_o?.grid
+				]}
+				aria-label={has(heading) ? heading : undefined}
+				style:--gallery-columns={cols}
+				class:gallery__grid--thirds={thirds}
+				{@attach track}
+			>
 				{#each images as item (item.id)}
 					{#if so_editing || has(item.image)}
-					<li class="gallery__item">
-						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-								<div class="gallery__picture">
-									<SoImage
-										image={item.action === 'image' ? thumbnail(item.image) : item.image}
-										sizes="auto, 100vw"
-										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-										data-appear={settle ? 'settle' : undefined}
-										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-									/>
-								</div>
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', item.action === 'image' && 'gallery__caption--action', so_o?.caption]}><span class="gallery__caption-text">{item.caption}</span></figcaption>{/if}
-							</figure>
-						</SoAction>
-					</li>
+						{@const captioned = showCaptions && has(item.caption)}
+						{@const action = item.action === 'link' && !labeled(item) && !so_editing ? 'none' : item.action}
+						<li class="gallery__item">
+							<SoAction mode={action} link={item.link} image={item.image} group={[uid, 'photos']}>
+								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+									<div class={['gallery__picture', so_o?.picture, so_oi?.[item.id]?.picture]}>
+										<SoImage
+											image={action === 'image' ? thumbnail(item.image) : item.image}
+											sizes="auto, 100vw"
+											class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+											data-appear={settle ? 'settle' : undefined}
+											data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+										/>
+									</div>
+									{#if captioned || trail}
+										<figcaption
+											aria-hidden={!captioned ? 'true' : undefined}
+											class={[
+												'gallery__caption', action === 'image' && 'gallery__caption--action',
+												!captioned && 'gallery__caption--empty', so_o?.caption, so_oi?.[item.id]?.caption
+											]}
+										>
+											{#if captioned}<span data-so-text={so_text?.('images.caption', item.id)} class="gallery__caption-text">{item.caption}</span>{/if}
+										</figcaption>
+									{/if}
+								</figure>
+							</SoAction>
+						</li>
 					{/if}
 				{/each}
 			</ul>
@@ -109,6 +162,7 @@
 	}
 	.gallery__inner {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -118,7 +172,7 @@
 		display: grid;
 		align-content: start;
 		justify-items: start;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 	}
 	.gallery__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -154,16 +208,19 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
 	}
 	:where(.gallery) {
-		--gallery-muted: var(--so-color-muted);
+		--gallery-mark: var(--so-color-brand);
+		--gallery-on-mark: var(--so-color-on-brand);
 		--gallery-rule: color-mix(in srgb, currentColor 14%, transparent);
 		--gallery-surface: var(--so-color-surface);
 	}
 	:where(.gallery--tone-inverse) {
-		--gallery-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+		--gallery-mark: var(--so-color-accent);
+		--gallery-on-mark: var(--so-color-inverse);
 	}
 	/* Each picture sits in an interface frame: a hairline, the large radius, a white surface and a mono caption bar. */
 	.gallery__figure {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto 1fr;
 		margin: 0;
 		overflow: hidden;
@@ -177,7 +234,13 @@
 	:where(.gallery--tone-inverse) .gallery__figure {
 		box-shadow: none;
 	}
-	.gallery__picture { width: 100%; }
+	.gallery__picture {
+		overflow: clip;
+		width: 100%;
+		max-width: 100%;
+		align-self: start;
+		margin-inline: auto;
+	}
 	:where(.gallery__figure) :global(.gallery__image) {
 		display: grid;
 		place-items: center;
@@ -188,8 +251,12 @@
 		object-position: top left;
 		background-color: var(--so-color-surface-alt);
 	}
+	:where(.gallery--fit .gallery__figure) :global(.gallery__image) {
+		object-fit: contain;
+		object-position: center;
+	}
 	.gallery__caption {
-		padding: var(--so-space-sm) var(--so-space-md);
+		padding: var(--so-space-md);
 		border-block-start: 1px solid var(--gallery-rule);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -202,7 +269,7 @@
 	/* A picture that opens full size carries the zoom badge at the caption's end: the caption keeps clear of it. */
 	.gallery__caption-text { display: block; }
 	:where(.gallery__caption--action) .gallery__caption-text {
-		padding-inline-end: 2.25rem;
+		padding-inline-end: calc(2rem + var(--so-space-xs));
 	}
 	.gallery__grid {
 		display: grid;
@@ -212,6 +279,7 @@
 		padding: 0;
 		list-style: none;
 	}
+	.gallery__grid:where(:focus-visible) { outline-offset: -2px; }
 	.gallery__item {
 		min-width: 0;
 	}
@@ -222,87 +290,72 @@
 		height: 100%;
 	}
 	@media (hover: hover) {
-		:where(.gallery__item:has(a.so-action:hover)) .gallery__figure {
+		.gallery__figure:where(:global(a.so-action:hover) *) {
 			border-color: var(--so-color-brand);
 		}
 	}
 	@media (min-width: 640px) {
-		.gallery__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		.gallery__wall {
+			grid-template-columns: repeat(min(2, var(--gallery-columns)), minmax(0, 1fr));
 		}
 	}
 	@media (min-width: 1024px) {
-		.gallery__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
 		.gallery__wall {
+			grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
 			gap: var(--so-grid-gutter);
 		}
 	}
-
-	/* Phone screens: each shown whole at its own proportions (9:16 until it has them), never cropped to a landscape box, at a size whose
-	   interface text reads (16rem at most): one to a row on a phone, two from tablet up, three on a wide screen; the
-	   rows centre, so an odd count leaves no hole at the end.  */
-	:where(.gallery--shape-screen .gallery__figure) :global(.gallery__image) {
-		aspect-ratio: auto 9 / 16;
-		object-position: top center;
+	.gallery__wall:where(.gallery__grid--single) {
+		max-width: 54rem;
+		width: 100%;
 	}
-	/* A screen stands on a soft stage of its own, so a wall of them fills the row and each keeps its size. */
-	:where(.gallery--shape-screen) .gallery__figure {
-		padding-block-start: var(--so-space-xl);
-		border-color: transparent;
-		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
-		box-shadow: none;
+	:where(.gallery__wall.gallery__grid--single) :global(.gallery__image) {
+		aspect-ratio: auto;
 	}
+	/* Keep a common screen shape along a trail, including for a mix of tablet
+	   and phone shots. The image itself is always visible in full. */
 	:where(.gallery--shape-screen .gallery__figure) :global(.gallery__image) {
-		width: min(16rem, calc(100% - 2 * var(--so-space-lg)));
-		margin-inline: auto;
+		aspect-ratio: 9 / 16;
+		object-fit: contain;
+		object-position: center;
+	}
+	.gallery__picture:where(.gallery--shape-screen *) {
 		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		border-radius: var(--so-radius-lg);
 		box-shadow: var(--so-shadow-md);
 	}
+	.gallery__figure:where(.gallery--shape-screen .gallery__wall *) {
+		padding-block-start: var(--so-space-lg);
+		border-color: transparent;
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
+		box-shadow: none;
+	}
+	.gallery__figure:where(.gallery--shape-screen .gallery__wall *):where(:not(:has(.gallery__caption))) {
+		padding-block-end: var(--so-space-lg);
+	}
+	.gallery__picture:where(.gallery--shape-screen .gallery__wall *) {
+		width: min(16rem, calc(100% - 2 * var(--so-space-lg)));
+	}
 	.gallery__caption:where(.gallery--shape-screen *) {
-		justify-self: stretch;
 		border-block-start: 0;
 		padding-block: var(--so-space-lg);
 		color: var(--so-color-text);
 	}
-	.gallery__grid:where(.gallery--shape-screen *) {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		justify-content: center;
-	}
-	.gallery__item:where(.gallery--shape-screen *) {
-		flex: 1 1 100%;
-	}
-	@media (min-width: 640px) {
-		/* Screens line up with the page's start edge, as the intro and any store buttons above them do. */
-		.gallery__grid:where(.gallery--shape-screen *) {
-			justify-content: start;
-		}
-		.gallery__item:where(.gallery--shape-screen *) {
-			flex: 0 1 calc((100% - var(--so-space-lg)) / 2);
-		}
-	}
-	@media (min-width: 1024px) {
-		.gallery__wall:where(.gallery--shape-screen *) {
-			column-gap: var(--so-grid-gutter);
-			row-gap: var(--so-space-2xl);
-		}
-		.gallery__item:where(.gallery--shape-screen *) {
-			flex-basis: calc((100% - 2 * var(--so-grid-gutter)) / 3);
-		}
-	}
 
-	/* Product stage: the section opens a page on the theme's stage colour. */
-	:where(.gallery--tone-stage) {
-		background-color: var(--so-color-stage, var(--so-color-brand));
+	:where(.gallery--rings-end) { --gallery-rings: 85%; }
+	:where(.gallery--rings-end:dir(rtl)) { --gallery-rings: 15%; }
+	:where(.gallery--rings-center, .gallery--rings-end) {
 		background-image: repeating-radial-gradient(
-			circle at 50% 70%,
+			circle at var(--gallery-rings, 50%) 70%,
 			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
 			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
 		);
+	}
+	/* Product stage: the section opens a page on the theme's stage colour. */
+	:where(.gallery--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		--gallery-mark: var(--so-color-stage-action, var(--so-color-on-brand));
+		--gallery-on-mark: var(--so-color-on-stage-action, var(--so-color-brand-strong));
 		color: var(--so-color-on-stage, var(--so-color-on-brand));
 		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
@@ -368,18 +421,21 @@
 	.gallery__item:where(.gallery--arrangement-strip.gallery--shape-screen *) {
 		flex-basis: clamp(13.5rem, 32vw, 21.5rem);
 	}
-	:where(.gallery--arrangement-strip.gallery--shape-screen .gallery__figure) :global(.gallery__image) {
-		width: 100%;
-	}
 	.gallery__figure:where(.gallery--arrangement-strip.gallery--shape-screen *) {
-		padding-block-start: 0;
+		overflow: visible;
+		border: none;
 		background-color: transparent;
+		color: inherit;
 	}
 	.gallery__caption:where(.gallery--arrangement-strip.gallery--shape-screen *) {
-		padding: var(--so-space-sm) var(--so-space-2xs) 0;
+		padding: var(--so-space-md) 0 0;
+		color: inherit;
 	}
-	:where(.gallery--arrangement-strip.gallery--shape-screen .gallery__caption--action) .gallery__caption-text {
-		padding-inline-end: 0;
+	.gallery__item:where(.gallery__strip.gallery__grid--single *) {
+		flex-basis: min(100%, 46rem);
+	}
+	.gallery__item:where(.gallery--shape-screen .gallery__strip.gallery__grid--single *) {
+		flex-basis: min(100%, 21.5rem);
 	}
 
 	/* Trail: every picture in view at once, each a numbered stop on one line that runs under the row, out past the
@@ -392,7 +448,7 @@
 		display: grid;
 		align-items: stretch;
 	}
-	@media (max-width: 767.98px) {
+	@media screen and (max-width: 767.98px) {
 		/* One row along the line, the next stop always showing at the screen's edge. */
 		.gallery__grid:where(.gallery--arrangement-trail *) {
 			grid-template-columns: none;
@@ -427,9 +483,7 @@
 		box-shadow: none;
 		color: inherit;
 	}
-	:where(.gallery--arrangement-trail .gallery__figure) :global(.gallery__image) {
-		width: 100%;
-	}
+	.gallery__picture:where(.gallery--arrangement-trail *) { border-radius: var(--so-radius-lg); }
 	.gallery__caption:where(.gallery--arrangement-trail *) {
 		--stop: 2.5rem;
 		position: relative;
@@ -446,6 +500,12 @@
 	.gallery__caption-text:where(.gallery--arrangement-trail *) {
 		padding-block-start: calc(var(--stop) + var(--so-space-lg));
 	}
+	.gallery__caption:where(.gallery--arrangement-trail .gallery__caption--empty) {
+		min-height: calc(var(--stop) + var(--so-space-md));
+	}
+	:where(.gallery__item:has(.gallery__caption--empty)) :global(.so-action--image)::after {
+		inset-block: var(--so-space-xs) auto;
+	}
 	.gallery__caption:where(.gallery--arrangement-trail *)::before {
 		content: counter(stop) / '';
 		position: absolute;
@@ -456,9 +516,9 @@
 		place-items: center;
 		width: var(--stop);
 		height: var(--stop);
-		border-radius: 50%;
-		background-color: var(--so-color-accent);
-		color: var(--so-color-inverse);
+		border-radius: var(--so-radius-pill);
+		background-color: var(--gallery-mark);
+		color: var(--gallery-on-mark);
 		font-size: var(--so-text-body-size);
 		line-height: 1;
 	}
@@ -468,20 +528,52 @@
 		inset-block-start: calc(var(--so-space-md) + var(--stop) / 2 - 2px);
 		inset-inline-start: 0;
 		width: calc(100% + var(--so-space-lg));
-		border-block-start: 4px solid var(--so-color-accent);
+		border-block-start: 4px solid var(--gallery-mark);
 	}
 	.gallery__caption:where(.gallery--arrangement-trail .gallery__item:last-child *)::after {
 		content: none;
 	}
 	@media (min-width: 768px) {
 		.gallery__grid:where(.gallery--arrangement-trail *) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-space-lg);
 			row-gap: var(--so-space-2xl);
 		}
-		/* A row's last stop sends the line out past the page. */
-		.gallery__caption:where(.gallery--arrangement-trail .gallery__item:nth-child(4n):not(:last-child) *)::after {
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.gallery__caption:where(.gallery--arrangement-trail .gallery__item:nth-child(even):not(:last-child) *)::after {
 			width: calc(100% + 50vw);
+		}
+	}
+	@media (min-width: 1024px) {
+		.gallery__grid:where(.gallery--arrangement-trail *) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.gallery__grid:where(.gallery__grid--thirds) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		/* A row's last stop sends the line out past the page. */
+		.gallery__caption:where(.gallery__grid--thirds .gallery__item:nth-child(3n):not(:last-child) *)::after,
+		.gallery__caption:where(.gallery--arrangement-trail .gallery__grid:not(.gallery__grid--thirds) .gallery__item:nth-child(4n):not(:last-child) *)::after {
+			width: calc(100% + 50vw);
+		}
+	}
+	@media print, screen and (scripting: none) {
+		.gallery__strip, .gallery__grid:where(.gallery--arrangement-trail *) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-auto-flow: row;
+			margin: 0;
+			padding: 0;
+			overflow: visible;
+		}
+		.gallery__item { break-inside: avoid; }
+		.gallery__grid:where(.gallery__grid--single) { grid-template-columns: minmax(0, 1fr); }
+		.gallery__caption:where(.gallery--arrangement-trail *)::after { content: none; }
+	}
+	@media screen and (scripting: none) and (max-width: 639.98px) {
+		.gallery__strip, .gallery__grid:where(.gallery--arrangement-trail *) {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

@@ -21,7 +21,7 @@ const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} keeps your team’s tasks, owners and dates on one board, with a timeline, reviews and a weekly summary.';
 const onStage = { variant: { tone: 'stage' } };
 const muted = { variant: { tone: 'muted' } };
-const stage = { variant: { tone: 'default' } };
+const stage = { variant: { tone: 'stage', frame: 'panel' } };
 
 /** Where the sign-up actions go: placeholders on example.com that the owner replaces with the product's own sign-up and
  * trial pages. Talk to us goes to the Contact page. */
@@ -194,7 +194,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'Can I move my tasks in?', answer: paragraphs('You can import tasks from a CSV file. Dates, owners and checklists come with them.') }
           ]
         }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'Plan your next project in {siteName}', lead: 'Free for up to five members. Try Team for 14 days.', primaryLabel: 'Start free', primaryLink: SIGNUP, secondaryLabel: 'Contact us', secondaryPlace: 'copy', secondaryLink: pageLink('contact') }, stage)
+        b.place('cta.banner', { eyebrow: '', heading: 'Plan your next project in {siteName}', lead: 'Free for up to five members.', note: 'Try Team for 14 days.', primaryLabel: 'Start free', primaryLink: SIGNUP, secondaryLabel: 'Contact us', secondaryPlace: 'copy', secondaryLink: pageLink('contact') }, stage)
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: boards, timelines, reviews and a weekly summary.' }, (b) => [
         b.place('tabs.showcase', {
@@ -295,6 +295,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           extra: [{ label: 'Team or company', name: 'company' }],
           topics: [['Plans and pricing', 'pricing'], ['Moving a project over', 'migration'], ['Using {siteName}', 'support']],
           first: 'question',
+          privacy: 'We use your details to answer your question. Leave customer names and private project links out of your message.',
           message: 'Where could you use a hand?'
         }, {
           tone: 'default',
@@ -430,7 +431,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [{ label: 'sales@taskline.example', link: { type: 'email', target: 'sales@taskline.example' } }],
         copyright: '© {year} {siteName}.'
-      }, { variant: { tone: 'dark' } })
+      }, { variant: { tone: 'inverse' } })
     ]
   }
 );

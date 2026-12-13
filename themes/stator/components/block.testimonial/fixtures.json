@@ -4,7 +4,7 @@
 			"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"name": "A longer name for the person quoted",
 			"role": "A longer line on what they had done, running onto a second line on a phone",
-			"sourceLabel": "Where the quote first appeared",
+			"source": "Where the quote first appeared",
 			"sourceLink": {
 				"type": "url",
 				"target": "https://example.com/source"
@@ -19,7 +19,7 @@
 	},
 	"with-source": {
 		"props": {
-			"sourceLabel": "Customer interview, May 2026",
+			"source": "Customer interview, May 2026",
 			"sourceLink": {
 				"type": "url",
 				"target": "https://example.com/interview"
@@ -59,7 +59,7 @@
 			"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"name": "A longer name for the person quoted",
 			"role": "A longer line on what they had done, running onto a second line on a phone",
-			"sourceLabel": "Where the quote first appeared",
+			"source": "Where the quote first appeared",
 			"sourceLink": {
 				"type": "url",
 				"target": "https://example.com/source"
@@ -72,6 +72,154 @@
 					"width": "4.25rem"
 				}
 			}
+		}
+	},
+	"light-card": {
+		"variants": {
+			"size": "default",
+			"tone": "default"
+		}
+	},
+	"soft": {
+		"variants": {
+			"size": "default",
+			"tone": "muted"
+		},
+		"props": {
+			"source": "Customer interview, May 2026",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			}
+		}
+	},
+	"soft-featured": {
+		"variants": {
+			"size": "featured",
+			"tone": "muted"
+		},
+		"props": {
+			"source": "Customer interview, May 2026",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"initials": ""
+		}
+	},
+	"with-image": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:trailnote-map",
+				"alt": "Trailnote map view"
+			},
+			"initials": "",
+			"source": "Customer interview, May 2026",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			}
+		},
+		"variants": {
+			"size": "default",
+			"tone": "inverse"
+		}
+	},
+	"wide-image": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:taskline-weekly",
+				"alt": "Taskline weekly summary"
+			},
+			"source": "Research notes, June 2026"
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"width": "5rem"
+				}
+			}
+		}
+	},
+	"plain-source": {
+		"props": {
+			"source": "Interview, 28 May",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"quote-only": {
+		"props": {
+			"initials": "",
+			"disclosure": "",
+			"name": "",
+			"role": ""
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "default"
+		}
+	},
+	"disclosure-only": {
+		"props": {
+			"initials": "",
+			"name": "",
+			"role": ""
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "muted"
+		}
+	},
+	"no-quote": {
+		"props": {
+			"quote": "",
+			"source": "Customer interview, May 2026",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"narrow": {
+		"props": {
+			"source": "Customer interview, May 2026",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"initials": "MRHH",
+			"name": "AlexandraEstevezVandermeer"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "15rem"
+				}
+			}
+		}
+	},
+	"unbroken": {
+		"props": {
+			"source": "TheOriginalInterviewFromTheReleasePlanningWorkshop",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"initials": "MRHH"
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "inverse"
 		}
 	}
 }

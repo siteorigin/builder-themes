@@ -179,5 +179,200 @@
 				}
 			}
 		}
+	},
+	"open-transcript": {
+		"props": {
+			"title": "Planning a week in twenty minutes",
+			"artist": "The Taskline team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"transcriptOpen": true
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"read-along": {
+		"props": {
+			"title": "Planning a week in twenty minutes",
+			"artist": "The Taskline team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"transcriptOpen": false,
+			"transcriptLabel": "Read the transcript"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"text-alternative": {
+		"props": {
+			"title": "The review queue",
+			"artist": "The Taskline team",
+			"audio": {
+				"url": ""
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"transcriptOpen": true,
+			"transcriptLabel": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "تخطيط العمل للأسبوع القادم",
+			"artist": "فريق العمل",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ننقل مراجعة المسودة إلى هذا الأسبوع. يصل خط أزرق بين المراجعة ومهمة النشر."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يمكننا النشر عند انتهاء المراجعة."
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"transcriptLabel": "النص المكتوب",
+			"transcriptOpen": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-label": {
+		"props": {
+			"title": "Planning a week in twenty minutes",
+			"artist": "The Taskline team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ReviewOfProductEngineeringRequirementsReviewOfProductEngineeringRequirementsReviewOfProductEngineeringRequirementsReviewOfProductEngineeringRequirements"
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"transcriptOpen": true,
+			"transcriptLabel": "TranscriptOfTheReviewAndHandoffProcessForAProductTeam"
+		}
+	},
+	"remote-with-download": {
+		"props": {
+			"title": "Planning a week in twenty minutes",
+			"artist": "The Taskline team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome back. This week we look at how a team plans a release on a Taskline board."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "First, we move what slipped from last week into the new one."
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"downloadLabel": "Save the recording"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-sound-or-text": {
+		"props": {
+			"audio": {
+				"url": ""
+			},
+			"title": "Upcoming episode",
+			"artist": "Taskline"
+		},
+		"variants": {
+			"tone": "card"
+		}
 	}
 }

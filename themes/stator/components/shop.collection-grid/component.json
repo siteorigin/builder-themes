@@ -73,7 +73,7 @@
 			"default": [],
 			"max": 48,
 			"min": 0,
-			"description": "Empty: the store’s collections."
+			"description": "Choose collections in display order or leave empty to use the store’s list."
 		},
 		"count": {
 			"type": "number",
@@ -81,35 +81,74 @@
 			"default": 6,
 			"min": 1,
 			"max": 48,
-			"description": "When none is chosen."
+			"description": "Applies when no collections are chosen."
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape · 4:3"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait · 4:5"
+				}
+			],
+			"description": "Use the same frame for every picture.",
+			"group": "Collections"
+		},
+		"pictureFit": {
+			"type": "enum",
+			"default": "cover",
+			"label": "Picture fit",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Crop around the centre or show each picture in full, leaving space around it where needed.",
+			"group": "Collections"
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave empty to use the site’s wording."
 		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave empty to use the site’s wording."
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave empty to use the site’s wording."
 		},
 		"retryLabel": {
 			"type": "string",
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave empty to use the site’s wording.",
+			"maxLength": 72
 		}
 	},
 	"copyFields": [

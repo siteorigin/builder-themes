@@ -136,7 +136,8 @@
 						"target": "https://example.com"
 					}
 				}
-			]
+			],
+			"pinIntro": true
 		}
 	},
 	"one-item": {
@@ -295,6 +296,430 @@
 					"minHeight": "2.5rem"
 				}
 			}
+		}
+	},
+	"grid": {
+		"props": {
+			"showCopy": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"four-teams": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "life-buoy",
+					"label": "Support",
+					"value": "support@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "support@taskline.example"
+					},
+					"detail": "Include the name of your workspace and what you tried."
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Sales",
+					"value": "sales@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "sales@taskline.example"
+					},
+					"detail": "Tell us how many people will need access."
+				},
+				{
+					"id": "item-3",
+					"icon": "book-open",
+					"label": "Help centre",
+					"value": "help.taskline.example",
+					"link": {
+						"type": "url",
+						"target": "https://help.taskline.example"
+					},
+					"detail": "Read the setup guides and answers to common questions."
+				},
+				{
+					"id": "receipts",
+					"icon": "mail",
+					"label": "Receipts",
+					"value": "billing@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "billing@taskline.example"
+					},
+					"detail": "Include the receipt number."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
+		}
+	},
+	"grid-stage": {
+		"props": {
+			"showCopy": true,
+			"stageRings": "center",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email for general questions and anything else",
+					"value": "a.long.mailbox.name@a-much-longer-domain-name.example.com",
+					"link": {
+						"type": "email",
+						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134 extension 2025",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Second floor, a building with a long name, a street with a long name, a town, a region and a postcode",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 9am to 5pm, and the first weekend of each month by arrangement",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "grid"
+		}
+	},
+	"no-destination": {
+		"props": {
+			"actionLabel": "Book a call",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"showCopy": true,
+			"items": [
+				{
+					"id": "unfilled",
+					"icon": "phone",
+					"label": "Waiting for a number",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "simple",
+					"icon": "",
+					"label": "",
+					"value": "release-team@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "release-team@taskline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134 extension 2025",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "unlinked",
+					"icon": "",
+					"label": "Unlinked",
+					"value": "Offline",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-values": {
+		"props": {
+			"items": [
+				{
+					"id": "unfilled",
+					"icon": "phone",
+					"label": "Waiting for a number",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showCopy": true
+		}
+	},
+	"directory-long": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action with a longer label",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email for general questions and anything else",
+					"value": "a.long.mailbox.name@a-much-longer-domain-name.example.com",
+					"link": {
+						"type": "email",
+						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134 extension 2025",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Second floor, a building with a long name, a street with a long name, a town, a region and a postcode",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 9am to 5pm, and the first weekend of each month by arrangement",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"stageRings": "off",
+			"showCopy": true,
+			"copyLabel": "Copy the address",
+			"copiedLabel": "Copied to your clipboard"
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "directory"
+		}
+	},
+	"directory-plain": {
+		"props": {
+			"showCopy": false,
+			"items": [
+				{
+					"id": "simple",
+					"icon": "",
+					"label": "",
+					"value": "release-team@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "release-team@taskline.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"copy-pinned": {
+		"props": {
+			"showCopy": true,
+			"pinIntro": true,
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"label": "Second phone",
+					"value": "+1 555 0178",
+					"link": {
+						"type": "tel",
+						"target": "+15550178"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"label": "Second address",
+					"value": "Another street, Another town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 9am to 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "mail",
+					"label": "Second email",
+					"value": "info@example.com",
+					"link": {
+						"type": "email",
+						"target": "info@example.com"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "link",
+					"label": "Website",
+					"value": "example.com",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			],
+			"eyebrow": "Contact us",
+			"actionLabel": "Read the help centre",
+			"actionLink": {
+				"type": "url",
+				"target": "https://help.taskline.example"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "تواصل معنا",
+			"heading": "اختر الفريق",
+			"lead": "أرسل سؤالك إلى الفريق المسؤول.",
+			"copyLabel": "نسخ",
+			"copiedLabel": "تم النسخ",
+			"copyFailedLabel": "انسخ العنوان يدويًا.",
+			"showCopy": true,
+			"items": [
+				{
+					"id": "help",
+					"icon": "mail",
+					"label": "الدعم",
+					"value": "support@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "support@taskline.example"
+					},
+					"detail": "اذكر اسم مساحة العمل."
+				},
+				{
+					"id": "call",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+1 555 0189",
+					"link": {
+						"type": "tel",
+						"target": "+15550189"
+					}
+				},
+				{
+					"id": "hours",
+					"icon": "clock",
+					"label": "ساعات العمل",
+					"value": "٠٩:٣٠–١٨:٠٠",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "address",
+					"icon": "map-pin",
+					"label": "العنوان",
+					"value": "القاهرة، مصر",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage"
 		}
 	}
 }

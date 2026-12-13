@@ -663,5 +663,1168 @@
 		"variants": {
 			"layout": "open"
 		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"linkLabel": "Ask a question",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"disclosure": "first"
+		}
+	},
+	"inverse-cards": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "cards"
+		},
+		"props": {
+			"linkLabel": "Ask a question",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "How are plans billed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A workspace owner can "
+								},
+								{
+									"text": "choose monthly or annual billing",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/billing"
+									}
+								},
+								{
+									"text": " for the whole team."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I change plans later?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Moving up takes effect straight away. Moving down takes effect at the end of the period you have paid for."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Can I bring projects from another tool?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can import tasks, comments and attachments from a CSV file. For larger moves, the workspace migration service handles it with you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Who can see my projects?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only the members and guests you invite. Roles on the Business plan let you decide who can edit, comment or only view."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"stage-cards": {
+		"variants": {
+			"tone": "stage",
+			"layout": "cards"
+		},
+		"props": {
+			"linkLabel": "Ask a question",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "How are plans billed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A workspace owner can "
+								},
+								{
+									"text": "choose monthly or annual billing",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/billing"
+									}
+								},
+								{
+									"text": " for the whole team."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I change plans later?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Moving up takes effect straight away. Moving down takes effect at the end of the period you have paid for."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Can I bring projects from another tool?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can import tasks, comments and attachments from a CSV file. For larger moves, the workspace migration service handles it with you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Who can see my projects?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only the members and guests you invite. Roles on the Business plan let you decide who can edit, comment or only view."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-card": {
+		"variants": {
+			"layout": "cards"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"closed-cards": {
+		"variants": {
+			"tone": "muted",
+			"layout": "cards"
+		},
+		"props": {
+			"disclosure": "closed",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "How are plans billed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Per member, per month or per year. Switching to annual billing lowers the monthly amount; you can change the period from the billing page at any time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I change plans later?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Moving up takes effect straight away. Moving down takes effect at the end of the period you have paid for."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Can I bring projects from another tool?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can import tasks, comments and attachments from a CSV file. For larger moves, the workspace migration service handles it with you."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"split-long": {
+		"variants": {
+			"tone": "muted",
+			"layout": "split"
+		},
+		"props": {
+			"linkLabel": "Ask a question",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"disclosure": "all",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Question number 1?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 1, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Question number 2?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 2, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Question number 3?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 3, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Question number 4?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 4, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Question number 5?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 5, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Question number 6?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 6, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Question number 7?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 7, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Question number 8?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 8, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"question": "Question number 9?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 9, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"question": "Question number 10?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 10, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"question": "Question number 11?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 11, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-12",
+					"question": "Question number 12?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 12, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-13",
+					"question": "Question number 13?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 13, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-14",
+					"question": "Question number 14?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 14, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-15",
+					"question": "Question number 15?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 15, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-16",
+					"question": "Question number 16?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 16, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-17",
+					"question": "Question number 17?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 17, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-18",
+					"question": "Question number 18?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 18, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-19",
+					"question": "Question number 19?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 19, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-20",
+					"question": "Question number 20?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 20, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "extra-0",
+					"question": "What happens after step 21?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Save your work, then open the team board to review the new changes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "extra-1",
+					"question": "What happens after step 22?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Save your work, then open the team board to review the new changes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "extra-2",
+					"question": "What happens after step 23?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Save your work, then open the team board to review the new changes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "extra-3",
+					"question": "What happens after step 24?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Save your work, then open the team board to review the new changes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "extra-4",
+					"question": "What happens after step 25?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Save your work, then open the team board to review the new changes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "extra-5",
+					"question": "What happens after step 26?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Save your work, then open the team board to review the new changes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "extra-6",
+					"question": "What happens after step 27?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Save your work, then open the team board to review the new changes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "extra-7",
+					"question": "What happens after step 28?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Save your work, then open the team board to review the new changes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "extra-8",
+					"question": "What happens after step 29?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Save your work, then open the team board to review the new changes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "extra-9",
+					"question": "What happens after step 30?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Save your work, then open the team board to review the new changes."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"split-bare": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "How are plans billed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Per member, per month or per year. Switching to annual billing lowers the monthly amount; you can change the period from the billing page at any time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I change plans later?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Moving up takes effect straight away. Moving down takes effect at the end of the period you have paid for."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"split-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أسئلة",
+			"heading": "قبل أن تبدأ",
+			"lead": "كيف تعمل الخطط والفوترة.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "هل يمكنني تجربة التطبيق قبل الدفع؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نعم. الخطة المجانية متاحة للفرق الصغيرة بلا حد زمني."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "كيف تتم الفوترة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "لكل عضو شهريًا أو سنويًا."
+								}
+							]
+						}
+					]
+				}
+			],
+			"linkLabel": "اطرح سؤالاً",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"disclosure": "first"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		}
+	},
+	"single": {
+		"props": {
+			"linkLabel": "Ask a question",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"disclosure": "single",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "How are plans billed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A workspace owner can "
+								},
+								{
+									"text": "choose monthly or annual billing",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/billing"
+									}
+								},
+								{
+									"text": " for the whole team."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I change plans later?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Moving up takes effect straight away. Moving down takes effect at the end of the period you have paid for."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Can I bring projects from another tool?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can import tasks, comments and attachments from a CSV file. For larger moves, the workspace migration service handles it with you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Who can see my projects?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only the members and guests you invite. Roles on the Business plan let you decide who can edit, comment or only view."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"stage-single": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"linkLabel": "Ask a question",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"disclosure": "single",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "How are plans billed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Per member, per month or per year. Switching to annual billing lowers the monthly amount; you can change the period from the billing page at any time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I change plans later?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Moving up takes effect straight away. Moving down takes effect at the end of the period you have paid for."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"unpinned": {
+		"props": {
+			"pinHeading": false,
+			"disclosure": "all",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "How are plans billed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Per member, per month or per year. Switching to annual billing lowers the monthly amount; you can change the period from the billing page at any time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I change plans later?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Moving up takes effect straight away. Moving down takes effect at the end of the period you have paid for."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Can I bring projects from another tool?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can import tasks, comments and attachments from a CSV file. For larger moves, the workspace migration service handles it with you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Who can see my projects?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only the members and guests you invite. Roles on the Business plan let you decide who can edit, comment or only view."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-destination": {
+		"props": {
+			"linkLabel": "Get in touch",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"open-links": {
+		"variants": {
+			"layout": "open",
+			"tone": "inverse"
+		},
+		"props": {
+			"linkLabel": "Ask a question",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "How are plans billed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A workspace owner can "
+								},
+								{
+									"text": "choose monthly or annual billing",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/billing"
+									}
+								},
+								{
+									"text": " for the whole team."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I change plans later?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Moving up takes effect straight away. Moving down takes effect at the end of the period you have paid for."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Can I bring projects from another tool?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can import tasks, comments and attachments from a CSV file. For larger moves, the workspace migration service handles it with you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Who can see my projects?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only the members and guests you invite. Roles on the Business plan let you decide who can edit, comment or only view."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
 	}
 }

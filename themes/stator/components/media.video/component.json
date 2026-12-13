@@ -2,7 +2,7 @@
 	"componentId": "media.video",
 	"contractVersion": 1,
 	"name": "Video",
-	"description": "One video in a widescreen frame that fits every screen, under an optional heading: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a studio tour, a product demo or a talk.",
+	"description": "Present a hosted video or a file from the library with a poster and optional transcript. Visitors start a YouTube or Vimeo player before the page contacts the host.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -71,6 +71,42 @@
 			"default": "",
 			"multiline": true
 		},
+		"introPosition": {
+			"type": "enum",
+			"label": "Introduction position",
+			"description": "On wide screens, align the introduction with the top or middle of the video, or hold it below the site header while the section scrolls.",
+			"options": [
+				{
+					"value": "top",
+					"label": "At the top"
+				},
+				{
+					"value": "center",
+					"label": "In the middle"
+				},
+				{
+					"value": "sticky",
+					"label": "Keep in view"
+				}
+			],
+			"default": "top",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-start"
+					}
+				}
+			]
+		},
 		"title": {
 			"type": "string",
 			"label": "Video title",
@@ -111,12 +147,34 @@
 				}
 			],
 			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Write the spoken words and describe any steps shown only on screen. Keep this text available even if the video is removed.",
+			"group": "Transcript"
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60,
+			"group": "Transcript"
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Start with the transcript open",
+			"default": false,
+			"group": "Transcript"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -166,7 +224,7 @@
 		},
 		"intro": {
 			"nodeId": "intro",
-			"label": "Intro",
+			"label": "Introduction",
 			"styleControls": [
 				"gap"
 			]
@@ -205,8 +263,31 @@
 			"nodeId": "player",
 			"label": "Player",
 			"styleControls": [
-				"maxWidth",
+				"maxWidth"
+			]
+		},
+		"shape": {
+			"nodeId": "shape",
+			"label": "Player proportions",
+			"styleControls": [
 				"aspectRatio"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -225,6 +306,22 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Introduction first on wide screens"
+				},
+				"media-start": {
+					"label": "Video first on wide screens"
+				},
+				"above": {
+					"label": "Introduction centred above"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -241,5 +338,162 @@
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"video",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"video__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"video__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"video__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"video__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"video__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.74
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"video__main"
+						],
+						"part": "media",
+						"children": [
+							{
+								"tag": "details",
+								"classes": [
+									"video__transcript"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"video__transcript-text",
+											"so-rich"
+										],
+										"part": "transcript",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.74
+											}
+										},
+										"text": {
+											"prop": "transcript",
+											"rich": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

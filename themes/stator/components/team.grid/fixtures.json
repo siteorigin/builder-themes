@@ -757,5 +757,705 @@
 				}
 			}
 		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"directory": {
+		"variants": {
+			"layout": "directory",
+			"tone": "muted"
+		}
+	},
+	"directory-portraits": {
+		"props": {
+			"eyebrow": "Trailnote",
+			"heading": "Field guides",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:trailnote-garlic",
+						"alt": "White flowers and broad green leaves."
+					},
+					"name": "Woodland",
+					"role": "Trailnote field guide",
+					"bio": "Wild garlic in flower beside the stile.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Three notes on the route up to Heron Hill."
+					},
+					"name": "Heron Hill",
+					"role": "Walking route",
+					"bio": "From the stile to the stream crossing by way of the hilltop.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Field notes",
+					"role": "Notebook",
+					"bio": "Write down what you notice along the way.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showPortraits": true
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		}
+	},
+	"directory-links": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Maya Chen",
+					"role": "Product",
+					"bio": "Talks to teams that use the board and picks the next problem to solve.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tom Bell",
+					"role": "Engineering",
+					"bio": "Builds the board and keeps it in sync when two people move a task at once.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lena Ortiz",
+					"role": "Design",
+					"bio": "Sketches how a new feature could work and tries it out with a team.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Priya Nair",
+					"role": "Customer support",
+					"bio": "Answers questions about the changes and writes the release notes.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "default"
+		}
+	},
+	"directory-max": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 1",
+					"role": "Role 1",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 2",
+					"role": "Role 2",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 3",
+					"role": "Role 3",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 4",
+					"role": "Role 4",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 5",
+					"role": "Role 5",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 6",
+					"role": "Role 6",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 7",
+					"role": "Role 7",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 8",
+					"role": "Role 8",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 9",
+					"role": "Role 9",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 10",
+					"role": "Role 10",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 11",
+					"role": "Role 11",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 12",
+					"role": "Role 12",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 13",
+					"role": "Role 13",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 14",
+					"role": "Role 14",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-15",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 15",
+					"role": "Role 15",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-16",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sample name 16",
+					"role": "Role 16",
+					"bio": "A short bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showPortraits": true
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"directory-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الفريق",
+			"heading": "الأشخاص الذين يبنون التطبيق",
+			"lead": "فريق تجريبي: استبدل هذه الإدخالات.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "اسم تجريبي",
+					"role": "المنتج",
+					"bio": "جملة أو جملتان عمّا يعمل عليه.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "اسم تجريبي",
+					"role": "الهندسة",
+					"bio": "جملة أو جملتان عمّا يعمل عليه.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		}
+	},
+	"mixed-pictures": {
+		"props": {
+			"eyebrow": "Trailnote",
+			"heading": "Field guides",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:trailnote-garlic",
+						"alt": "White flowers and broad green leaves."
+					},
+					"name": "Woodland",
+					"role": "Trailnote field guide",
+					"bio": "Wild garlic in flower beside the stile.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Three notes on the route up to Heron Hill."
+					},
+					"name": "Heron Hill",
+					"role": "Walking route",
+					"bio": "From the stile to the stream crossing by way of the hilltop.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Field notes",
+					"role": "Notebook",
+					"bio": "Write down what you notice along the way.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-portraits": {
+		"props": {
+			"showPortraits": false,
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Maya Chen",
+					"role": "Product",
+					"bio": "Talks to teams that use the board and picks the next problem to solve.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tom Bell",
+					"role": "Engineering",
+					"bio": "Builds the board and keeps it in sync when two people move a task at once.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lena Ortiz",
+					"role": "Design",
+					"bio": "Sketches how a new feature could work and tries it out with a team.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Priya Nair",
+					"role": "Customer support",
+					"bio": "Answers questions about the changes and writes the release notes.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"single-link": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Design",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lena Ortiz",
+					"role": "Design",
+					"bio": "Sketches how a new feature could work and tries it out with a team.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"single-picture": {
+		"props": {
+			"eyebrow": "Trailnote",
+			"heading": "Field guides",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:trailnote-garlic",
+						"alt": "White flowers and broad green leaves."
+					},
+					"name": "Woodland",
+					"role": "Trailnote field guide",
+					"bio": "Wild garlic in flower beside the stile.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"long-name": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Alexandria Fitzwilliam-Montgomery",
+					"role": "Product design and international accessibility",
+					"bio": "Works with the people who use the board on phones, tablets and shared screens. She checks labels in each language before the team ships a new view.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/alexandria"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "李",
+					"role": "",
+					"bio": "Builds the board and keeps it in sync when two people move a task at once.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/li"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "FernandaDeAlbuquerqueFernandes",
+					"role": "Design",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "D. F.",
+					"role": "Customer support",
+					"bio": "Answers questions about the changes and writes the release notes.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"empty-person": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Maya Chen",
+					"role": "Product",
+					"bio": "Talks to teams that use the board and picks the next problem to solve.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tom Bell",
+					"role": "Engineering",
+					"bio": "Builds the board and keeps it in sync when two people move a task at once.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/without-name"
+					}
+				}
+			]
+		}
 	}
 }

@@ -1,20 +1,18 @@
 <script>
-	/**
-	 * Key facts, plain: a heading, then a description list of labels and their values, a value linking somewhere when it
-	 * has a link and showing a dash when it is empty. Its tone and layout (labels beside, above or in a grid) are
-	 * modifier classes for the theme to design, and it has nothing around it for the column, slot or design it is placed
-	 * in. It keeps the contract and carries no design: redesign it in the theme's own language.
-	 */
+	/** A ruled list of specifications. Each value can point to its own reference. */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		heading = 'Requirements',
 		headingLevel = 'h3',
-		items,
+		items = [],
+		gridColumns = 4,
+		emptyValue = '—',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -22,39 +20,49 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	// A range made of Arabic-Indic digits has no strong letters. Isolate
+	// it explicitly so it still runs from the start of the range to the end.
+	const range = (value) => /^\s*\p{Nd}[\p{Nd}:.,٫٬\s]*[–—-][\p{Nd}:.,٫٬\s]*\p{Nd}\s*$/u.test(value);
+	const shown = (item) => so_editing || has(item.label) || has(item.value);
+	const hasRows = $derived((items ?? []).some(shown));
 </script>
 
+{#if so_editing || hasRows || (headingLevel === 'h1' && has(heading))}
 <div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
-	{#if has(items)}
-		<dl class={['facts__list', so_o?.factsList]}>
-			{#each items as item (item.id)}
-				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
-					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-					<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
-					     reads as written, while an Arabic date still reads right to left. -->
-					<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
-						{#if !has(item.value)}
-							—
-						{:else if has(item.link)}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">{item.value}</SoLink>
-						{:else}
-							<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
-						{/if}
-					</dd>
-				</div>
+	{#if hasRows}
+		<dl style:--facts-columns={gridColumns} class={['facts__list', so_o?.factsList]}>
+			{#each items ?? [] as item (item.id)}
+				{#if shown(item)}
+					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+						<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+						<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+							{#if !has(item.value)}
+								<span data-so-text={so_text?.('emptyValue')}>{has(emptyValue) ? emptyValue : '—'}</span>
+							{:else if has(item.link)}
+								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">
+									{#if range(item.value)}<bdo dir="ltr">{item.value}</bdo>{:else}{item.value}{/if}
+								</SoLink>
+							{:else}
+								<span data-so-text={so_text?.('items.value', item.id)} dir="auto">
+									{#if range(item.value)}<bdo dir="ltr">{item.value}</bdo>{:else}{item.value}{/if}
+								</span>
+							{/if}
+						</dd>
+					</div>
+				{/if}
 			{/each}
 		</dl>
 	{/if}
 </div>
+{/if}
 
 <style>
 	:where(.facts) {
 		--facts-muted: var(--so-color-muted);
 		--facts-line: var(--so-color-border);
-		--facts-mark: var(--so-color-brand);
 		--facts-rule: var(--so-color-text);
 	}
 	:where(.facts--tone-default) {
@@ -71,37 +79,23 @@
 		color: var(--so-color-on-inverse);
 		--facts-muted: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
 		--facts-line: color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent);
-		--facts-mark: var(--so-color-accent);
 		--facts-rule: var(--so-color-on-inverse);
 	}
 
-	.facts__inner {
-		display: grid;
-		row-gap: var(--so-space-2xl);
-		width: 100%;
-		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		margin-inline: auto;
-		padding-inline: var(--so-container-gutter);
-	}
-
 	.facts {
+		container-type: inline-size;
 		min-width: 0;
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--facts-rule);
 	}
 
-	/* On a soft or dark ground the block is a panel on it; on the page it is a ruled run with no box. The panel's edge
-	   is one hairline all round: its rule holds the root's class, so it wins over the ruled run's darker top edge. */
+	/* The two panels keep one continuous hairline around the facts. */
 	.facts:where(.facts--tone-muted, .facts--tone-inverse) {
 		padding: var(--so-space-lg);
 		border: 1px solid var(--facts-line);
 		border-radius: var(--so-radius-lg);
-		border-block-start-color: var(--facts-line);
 	}
 
-	:where(.facts--tone-muted, .facts--tone-inverse) {
-		padding-block-start: var(--so-space-lg);
-	}
 	.facts__heading {
 		margin-block-end: var(--so-space-sm);
 		font-family: var(--so-text-h3-family);
@@ -123,6 +117,10 @@
 		padding-block: var(--so-space-sm);
 		border-block-start: 1px solid var(--facts-line);
 	}
+	.facts:where(.facts--tone-default:not(:has(> .facts__heading))) {
+		border-block-start: 0;
+		padding-block-start: 0;
+	}
 	.facts__label {
 		color: var(--facts-muted);
 		font-family: var(--so-font-mono, ui-monospace, monospace);
@@ -140,31 +138,32 @@
 		letter-spacing: var(--so-text-body-tracking);
 		overflow-wrap: anywhere;
 	}
-	/* Labels beside values: from tablet up, a label column and the value. */
-	@media (min-width: 480px) {
+	/* Follow the width of the column a customer put the list in. */
+	@container (min-width: 30rem) {
 		:where(.facts--layout-default) .facts__row {
 			grid-template-columns: calc((100% - var(--so-space-md)) * var(--facts-label-split) / 12) minmax(0, 1fr);
 			align-items: baseline;
 			column-gap: var(--so-space-md);
 		}
 	}
-	/*
-	 * A grid of pairs: a requirements sheet. Every pair is a cell hung from a hairline, the label above, the value in
-	 * the body's own size, as many columns as the width holds.
-	 */
+	/* The last line shares the width between the remaining pairs. */
 	:where(.facts--layout-grid) .facts__list {
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+		display: flex;
+		flex-wrap: wrap;
 		column-gap: var(--so-space-lg);
 	}
 	:where(.facts--layout-grid) .facts__row {
+		flex: 1 1 max(min(100%, 16rem), calc((100% + var(--so-space-lg)) / var(--facts-columns) - var(--so-space-lg)));
+		min-width: 0;
 		align-content: start;
-		padding-block: var(--so-space-md) var(--so-space-lg);
+		padding-block: var(--so-space-md);
 	}
-	@media (any-pointer: coarse) {
-		:where(.facts__value) :global(a) {
-			display: inline-flex;
-			align-items: center;
-			min-height: 44px;
-		}
+	:where(.facts__value) :global(a) {
+		display: inline-flex;
+		align-items: center;
+		min-height: max(44px, 2.75rem);
+		min-width: min(100%, 2.75rem);
+		max-width: 100%;
+		margin-block: calc(-1 * var(--so-space-2xs));
 	}
 </style>

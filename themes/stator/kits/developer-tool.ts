@@ -26,7 +26,7 @@ const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is a command line tool that shows which git branches are ahead, behind or safe to delete, and deletes the merged ones you have not protected.';
 const onStage = { variant: { tone: 'stage' } };
 const muted = { variant: { tone: 'muted' } };
-const stage = { variant: { tone: 'default' } };
+const stage = { variant: { tone: 'stage', frame: 'panel' } };
 
 const COMMANDS = [
   { label: 'npm', command: 'npm install -g branchkit-example' },
@@ -385,7 +385,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
         // Where a security report goes comes first, on its own ground, before any form it could be typed into.
-        b.place('contact.details', { eyebrow: '', heading: 'Found a security problem?', headingLevel: 'h1', items: [
+        b.place('contact.details', { eyebrow: '', heading: 'Found a security problem?', headingLevel: 'h1', showCopy: true, items: [
           { icon: 'shield-check', label: 'Security reports', value: 'security@branchkit.example', link: { type: 'email', target: 'security@branchkit.example' } }
         ], lead: 'Report it here, never in a public issue.', actionLabel: '', actionLink: NO_LINK }, { variant: { tone: 'stage', layout: 'directory' } }),
         contactForm(b, {
@@ -393,6 +393,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           lead: 'Questions and bugs belong in Discussions and the issue tracker, where others can find the answer. Use this for anything else that should stay private.',
           contacts: [['Maintainers', 'maintainers@branchkit.example']],
           topics: [['Using it at work', 'work'], ['Talks, articles or interviews', 'press']],
+          privacy: 'The maintainers use your email to reply. Remove access tokens and private repository names from any examples.',
           message: 'What would you like to ask?'
         }, { tone: 'default', layout: 'prompt' })
       ])

@@ -21,7 +21,7 @@ const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} turns a short brief into a structured first draft that you review, edit and make your own.';
 const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
-const stage = { variant: { tone: 'default' } };
+const stage = { variant: { tone: 'stage', frame: 'panel' } };
 
 /** Where every Start free trial action goes: the product's own sign-up. A placeholder on a reserved example domain until
  * the owner sets theirs. Actions that open the plans say so ("See plans"). */
@@ -332,6 +332,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           lead: 'Say what it is and who reads it. A person will tell you by email whether {siteName} helps.',
           contacts: [['General questions, plans and privacy', 'hello@draftwise.example'], ['Help with a draft or your account', 'support@draftwise.example']],
           topics: [['Plans and the trial', 'pricing'], ['Privacy and your briefs', 'privacy'], ['Whether it suits what you write', 'fit']],
+          privacy: 'We use your email to reply. Describe the document in general terms and leave out private drafts and client details.',
           message: 'What are you trying to write?'
         }, { tone: 'stage', layout: 'page' })
       ])

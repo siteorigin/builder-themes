@@ -10,6 +10,14 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/tour"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
 			}
 		}
 	},
@@ -51,6 +59,14 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/tour"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
 			}
 		}
 	},
@@ -82,6 +98,14 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/tour"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
 			}
 		},
 		"variants": {
@@ -96,17 +120,25 @@
 			"eyebrow": "تنسيق المشاريع",
 			"heading": "خطط للعمل وسلّمه وراجعه مع فريقك",
 			"lead": "يجمع Taskline خطط الفريق الصغير والمسؤوليات والمراجعات على لوحة واحدة.",
-			"frameTitle": "خطة الإطلاق / اللوحة",
-			"caption": "عرض اللوحة لخطة إطلاق تجريبية. أسماء المهام توضيحية.",
-			"primaryLabel": "Start a free trial",
+			"frameTitle": "خطة الإطلاق",
+			"caption": "تنتقل المهمة من قائمة هذا الأسبوع إلى المراجعة.",
+			"primaryLabel": "ابدأ تجربة مجانية",
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/trial"
 			},
-			"secondaryLabel": "See how it works",
+			"secondaryLabel": "اكتشف كيف يعمل",
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/tour"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
 			}
 		}
 	},
@@ -116,23 +148,41 @@
 			"eyebrow": "プロジェクト管理",
 			"heading": "計画し、引き継ぎ、チームでレビューする",
 			"lead": "Tasklineは、小さなチームの計画、担当、レビューを一つのボードにまとめます。",
-			"frameTitle": "ローンチ計画 / ボード",
-			"caption": "サンプルのボード表示です。タスク名は例示です。",
-			"primaryLabel": "Start a free trial",
+			"frameTitle": "リリース計画",
+			"caption": "タスクをレビューに移動します。",
+			"primaryLabel": "無料で試す",
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/trial"
 			},
-			"secondaryLabel": "See how it works",
+			"secondaryLabel": "使い方を見る",
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/tour"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
 			}
 		}
 	},
 	"stage": {
 		"variants": {
 			"tone": "stage"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
+			}
 		}
 	},
 	"handles-set": {
@@ -204,7 +254,211 @@
 				"target": "https://example.com/tour"
 			},
 			"secondaryPlace": "note",
-			"secondaryNote": "Free for up to five members."
+			"secondaryNote": "Free for up to five members.",
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
+			}
+		}
+	},
+	"panel-link": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"secondaryNote": "Free for up to five people.",
+			"secondaryPlace": "note",
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-actions": {
+		"props": {
+			"primaryLabel": "Jetzt eine gemeinsame Projektplanung beginnen",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Mehr über die gemeinsame Wochenplanung erfahren",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"heading": "Von der Aufgabenverteilung bis zur gemeinsamen Freigabe",
+			"eyebrow": "Gemeinsame Projektplanung",
+			"lead": "Planen Sie den nächsten Schritt mit Ihrem Team und legen Sie eine verantwortliche Person für jede Aufgabe fest.",
+			"secondaryNote": "Free for up to five people.",
+			"secondaryPlace": "note",
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "de"
+	},
+	"only-mobile": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"secondaryNote": "Free for up to five people.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
+			},
+			"secondaryPlace": "note"
+		}
+	},
+	"only-screen": {
+		"props": {
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": "",
+			"frameTitle": ""
+		}
+	},
+	"tall-screen": {
+		"props": {
+			"image": {
+				"assetId": "@media:trailnote-map",
+				"alt": "Heron Hill loop and three stops on a trail map."
+			},
+			"eyebrow": "Trailnote",
+			"heading": "Find the path again",
+			"lead": "Open a saved walk to follow its pins.",
+			"frameTitle": "Walks",
+			"caption": "Three stops on Heron Hill."
+		}
+	},
+	"unlinked": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryPlace": "note",
+			"secondaryNote": "Free for up to five people.",
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			}
+		}
+	},
+	"long-caption": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"caption": "The sample board shows the launch plan for next week. Each card has a title, an owner and a date. Drag a card to the next column when the work is ready for the team to review. This example moves the new homepage design into review and leaves the other tasks in place.",
+			"frameTitle": "Team workspace / Project planning / Website / Relaunch / Review / Launch plan and other deliverables"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:frameStep": 60
+				}
+			}
+		}
+	},
+	"lead-only": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"heading": "",
+			"eyebrow": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"stage-window": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"secondaryNote": "Free for up to five people.",
+			"secondaryPlace": "note",
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"imagePhone": {
+				"assetId": "@media:taskline-hero-phone",
+				"alt": "The homepage task moving into review."
+			},
+			"caption": "The homepage design is ready for review."
+		},
+		"variants": {
+			"tone": "stage"
 		}
 	}
 }

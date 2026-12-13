@@ -417,5 +417,86 @@
 				}
 			}
 		}
+	},
+	"phone-panel": {
+		"variants": {
+			"shape": "phone",
+			"tone": "muted",
+			"layout": "media-end"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:trailnote-map",
+				"alt": "The Heron Hill loop with three numbered notes, a list of stops and an Add note button"
+			},
+			"heading": "Read the route, one stop at a time",
+			"eyebrow": "Walks",
+			"body": [],
+			"points": [
+				{
+					"id": "p1",
+					"text": "Three numbered pins match the three stops under the map."
+				}
+			]
+		}
+	},
+	"phone-wide": {
+		"variants": {
+			"shape": "phone"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task moving from This week to In review on the project board"
+			},
+			"linkLabel": "See the board",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"empty-items": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"points": [
+				{
+					"id": "p1",
+					"text": "  "
+				},
+				{
+					"id": "p2",
+					"text": "Find the path on your saved map."
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Try the app",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"phone-alone": {
+		"variants": {
+			"shape": "phone",
+			"tone": "muted",
+			"layout": "media-end"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:trailnote-map",
+				"alt": "The Heron Hill loop with three numbered notes, a list of stops and an Add note button"
+			},
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"points": []
+		}
 	}
 }

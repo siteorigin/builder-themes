@@ -85,7 +85,8 @@
 					"type": "string",
 					"label": "Price",
 					"default": "$0",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Include the currency, or enter words such as “Talk to us”. Put the billing unit in its own field."
 				},
 				"period": {
 					"type": "string",
@@ -109,7 +110,7 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "The first plan with a badge gets the main action. In the joined panel it also gets a different background."
 				},
 				"features": {
 					"type": "richtext",
@@ -133,7 +134,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"description": "Give the button a destination too. It stays out of the published page until both fields are filled in."
 				},
 				"actionLink": {
 					"type": "link",
@@ -290,7 +292,7 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"description": "A link under the plans, such as to the full pricing page. Leave empty for none.",
+			"description": "A link below the plans, for example to a comparison. Choose a destination to publish it.",
 			"group": "Actions"
 		},
 		"link": {
@@ -661,6 +663,59 @@
 				"maxWidth"
 			],
 			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Billing unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"features": {
+			"nodeId": "features",
+			"label": "Features",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {

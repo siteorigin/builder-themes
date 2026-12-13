@@ -121,16 +121,17 @@
 	"with-picture": {
 		"props": {
 			"image": {
-				"assetId": null,
-				"alt": "A terminal showing the output of the list command"
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
 			},
-			"frameTitle": "~/projects/taskline",
-			"caption": "Sample output. The tasks and names are made up.",
+			"frameTitle": "Launch plan / Board",
+			"caption": "A team board linked to the command line.",
 			"primaryLabel": "Read the docs",
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/docs"
-			}
+			},
+			"output": ""
 		}
 	},
 	"centered": {
@@ -188,6 +189,11 @@
 	"stage": {
 		"variants": {
 			"layout": "stage"
+		},
+		"props": {
+			"heading": "Review the work still waiting",
+			"frameTitle": "Sample output",
+			"output": "$ example-cli review\n2 tasks ready · 1 pending\n\ntask              owner   status\nUpdate navigation Lee     ready\nProof new copy    Sam     ready\nConfirm totals    Jo      pending"
 		}
 	},
 	"prompt": {
@@ -337,7 +343,279 @@
 			"layout": "stage"
 		},
 		"props": {
-			"secondaryPlace": "output"
+			"secondaryPlace": "output",
+			"secondaryLabel": "Read the reference",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reference"
+			},
+			"frameTitle": "A sample session",
+			"output": "$ example-cli list\n12  Review the launch checklist   Fri\n14  Update the pricing page       Mon\n15  Answer the support queue      Tue"
+		}
+	},
+	"limit": {
+		"props": {
+			"commands": [
+				{
+					"id": "cmd0",
+					"label": "npm",
+					"command": "npm install -g example-cli"
+				},
+				{
+					"id": "cmd1",
+					"label": "pnpm",
+					"command": "pnpm add -g example-cli"
+				},
+				{
+					"id": "cmd2",
+					"label": "Yarn",
+					"command": "yarn global add example-cli"
+				},
+				{
+					"id": "cmd3",
+					"label": "Bun",
+					"command": "bun add -g example-cli"
+				},
+				{
+					"id": "cmd4",
+					"label": "Homebrew",
+					"command": "brew install example-cli"
+				},
+				{
+					"id": "cmd5",
+					"label": "Build from source",
+					"command": "make install"
+				}
+			],
+			"output": "$ example-cli status\n3 checks passed\n\nAccounts   ok\nSearch     ok\nBilling    ok",
+			"frameTitle": "A sample session",
+			"caption": "Each project check has finished."
+		}
+	},
+	"output-image": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task card moves from This week to In review on the launch board."
+			},
+			"frameTitle": "Project board",
+			"secondaryPlace": "output",
+			"output": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stage"
+		}
+	},
+	"unlinked": {
+		"variants": {
+			"layout": "stage"
+		},
+		"props": {
+			"secondaryPlace": "output",
+			"secondaryLabel": "Read the reference",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"frameTitle": "A sample session",
+			"output": "$ example-cli list\n12  Review the launch checklist   Fri\n14  Update the pricing page       Mon\n15  Answer the support queue      Tue",
+			"primaryLabel": "Start now",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"empty-command": {
+		"props": {
+			"commands": [
+				{
+					"id": "a",
+					"label": "npm",
+					"command": ""
+				},
+				{
+					"id": "b",
+					"label": "",
+					"command": "example-cli help"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"output": "",
+			"note": "",
+			"frameTitle": "Commands",
+			"caption": "Run a command to see the result."
+		}
+	},
+	"branch-result": {
+		"variants": {
+			"layout": "stage"
+		},
+		"props": {
+			"eyebrow": "Branchkit",
+			"heading": "See which branches have merged",
+			"lead": "Preview the branches you can remove and check the ones that need another look.",
+			"output": "$ branchkit status\n2 safe to tidy · 1 protected\n\nbranch           ahead behind state\nfix/login-typo       0      2 merged\nchore/bump-deps      0      3 merged\nfeat/dark-mode       3      0 pending\nfeat/csv-export      6      1 failing\nrelease/2.4          0      4 protected",
+			"frameTitle": "Sample output · ~/my-app",
+			"primaryLabel": "Get started",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/docs"
+			},
+			"secondaryLabel": "Read the docs",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reference"
+			},
+			"secondaryPlace": "output",
+			"commands": [
+				{
+					"id": "npm",
+					"label": "npm",
+					"command": "npm install -g branchkit-example"
+				},
+				{
+					"id": "pnpm",
+					"label": "pnpm",
+					"command": "pnpm add -g branchkit-example"
+				},
+				{
+					"id": "brew",
+					"label": "Homebrew",
+					"command": "brew install branchkit-example"
+				}
+			],
+			"note": "Sample commands for macOS, Linux and Windows."
+		}
+	},
+	"keep-columns": {
+		"variants": {
+			"layout": "stage"
+		},
+		"props": {
+			"eyebrow": "Branchkit",
+			"heading": "See which branches have merged",
+			"lead": "Preview the branches you can remove and check the ones that need another look.",
+			"output": "$ branchkit status\n2 safe to tidy · 1 protected\n\nbranch           ahead behind state\nfix/login-typo       0      2 merged\nchore/bump-deps      0      3 merged\nfeat/dark-mode       3      0 pending\nfeat/csv-export      6      1 failing\nrelease/2.4          0      4 protected",
+			"frameTitle": "Sample output · ~/my-app",
+			"primaryLabel": "Get started",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/docs"
+			},
+			"secondaryLabel": "Read the docs",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reference"
+			},
+			"secondaryPlace": "output",
+			"stageOutput": "columns",
+			"commands": [
+				{
+					"id": "npm",
+					"label": "npm",
+					"command": "npm install -g branchkit-example"
+				},
+				{
+					"id": "pnpm",
+					"label": "pnpm",
+					"command": "pnpm add -g branchkit-example"
+				},
+				{
+					"id": "brew",
+					"label": "Homebrew",
+					"command": "brew install branchkit-example"
+				}
+			],
+			"note": "Sample commands for macOS, Linux and Windows."
+		}
+	},
+	"transcript": {
+		"variants": {
+			"layout": "stage"
+		},
+		"props": {
+			"eyebrow": "Branchkit",
+			"heading": "See which branches have merged",
+			"lead": "Preview the branches you can remove and check the ones that need another look.",
+			"output": "$ branchkit status\n2 safe to tidy · 1 protected\n\nbranch           ahead behind state\nfix/login-typo       0      2 merged\nchore/bump-deps      0      3 merged\nfeat/dark-mode       3      0 pending\nfeat/csv-export      6      1 failing\nrelease/2.4          0      4 protected",
+			"frameTitle": "A session from the documentation with a title that wraps across multiple lines in a narrow column. Review the command and the branch list.",
+			"primaryLabel": "Get started",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/docs"
+			},
+			"secondaryLabel": "Read the docs",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reference"
+			},
+			"secondaryPlace": "beside",
+			"stageOutput": "plain",
+			"commands": [
+				{
+					"id": "npm",
+					"label": "npm",
+					"command": "npm install -g branchkit-example"
+				},
+				{
+					"id": "pnpm",
+					"label": "pnpm",
+					"command": "pnpm add -g branchkit-example"
+				},
+				{
+					"id": "brew",
+					"label": "Homebrew",
+					"command": "brew install branchkit-example"
+				}
+			],
+			"note": "Sample commands for macOS, Linux and Windows."
+		}
+	},
+	"long-result": {
+		"variants": {
+			"layout": "stage",
+			"tone": "inverse"
+		},
+		"props": {
+			"output": "$ project check\nEvery check on the launch plan has passed · see the review\n\nReview the plan in your workspace.\nOpen the next task to continue.",
+			"frameTitle": "This week’s launch checks",
+			"note": "",
+			"commands": []
+		}
+	},
+	"long-window": {
+		"variants": {
+			"layout": "stage"
+		},
+		"props": {
+			"output": "$ example-cli list --project design-system --from 2026-01-01 --include-complete\n12 completed projects",
+			"frameTitle": "Project list for the design system and its dependencies, including completed work from the full quarter.",
+			"commands": []
+		}
+	},
+	"two-lines": {
+		"variants": {
+			"layout": "stage"
+		},
+		"props": {
+			"output": "$ example-cli notes\n3 tasks\n\nCheck the status of the first task\nCheck the status of the next task\nCheck the status of the last task",
+			"commands": [],
+			"note": ""
 		}
 	}
 }

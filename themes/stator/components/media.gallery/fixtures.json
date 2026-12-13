@@ -488,11 +488,162 @@
 	"strip": {
 		"variants": {
 			"arrangement": "strip"
+		},
+		"props": {
+			"heading": "Work in progress",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "The review queue",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "The weekly summary",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "A board filtered to one person",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
 		}
 	},
 	"strip-stage": {
 		"props": {
-			"headingLevel": "h1"
+			"heading": "Keep a record of the walk",
+			"images": [
+				{
+					"id": "phone-0",
+					"image": {
+						"assetId": "@media:trailnote-offline",
+						"alt": "Saved maps with their file sizes and download status"
+					},
+					"caption": "Save a map",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-1",
+					"image": {
+						"assetId": "@media:trailnote-walking",
+						"alt": "Live position on the Heron Hill loop"
+					},
+					"caption": "Start the walk",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-2",
+					"image": {
+						"assetId": "@media:trailnote-new",
+						"alt": "Photo and caption pinned at a stile"
+					},
+					"caption": "Write a note",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-3",
+					"image": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Four numbered notes along the route"
+					},
+					"caption": "See the route",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-4",
+					"image": {
+						"assetId": "@media:trailnote-note",
+						"alt": "Field note with a photo of wild garlic"
+					},
+					"caption": "Read the note again",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"stageRings": "end"
 		},
 		"variants": {
 			"tone": "stage",
@@ -575,7 +726,7 @@
 					}
 				}
 			},
-			"image": {
+			"picture": {
 				"base": {
 					"width": "12rem"
 				}
@@ -584,12 +735,1300 @@
 	},
 	"trail": {
 		"props": {
-			"headingLevel": "h1"
+			"heading": "From map to field notes",
+			"headingLevel": "h1",
+			"images": [
+				{
+					"id": "phone-0",
+					"image": {
+						"assetId": "@media:trailnote-offline",
+						"alt": "Saved maps with their file sizes and download status"
+					},
+					"caption": "Save a map",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-1",
+					"image": {
+						"assetId": "@media:trailnote-walking",
+						"alt": "Live position on the Heron Hill loop"
+					},
+					"caption": "Start the walk",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-2",
+					"image": {
+						"assetId": "@media:trailnote-new",
+						"alt": "Photo and caption pinned at a stile"
+					},
+					"caption": "Write a note",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-3",
+					"image": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Four numbered notes along the route"
+					},
+					"caption": "See the route",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-4",
+					"image": {
+						"assetId": "@media:trailnote-note",
+						"alt": "Field note with a photo of wild garlic"
+					},
+					"caption": "Read the note again",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-5",
+					"image": {
+						"assetId": "@media:trailnote-walks",
+						"alt": "Saved walks with distances and note counts"
+					},
+					"caption": "Find a walk",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-6",
+					"image": {
+						"assetId": "@media:trailnote-share",
+						"alt": "Options to share a link, a PDF or a route file"
+					},
+					"caption": "Share the route",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-7",
+					"image": {
+						"assetId": "@media:trailnote-pdf",
+						"alt": "A printable map of Heron Hill"
+					},
+					"caption": "Print a copy",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
 		},
 		"variants": {
 			"tone": "stage",
 			"arrangement": "trail",
 			"shape": "screen"
+		}
+	},
+	"phone-wall": {
+		"props": {
+			"images": [
+				{
+					"id": "phone-0",
+					"image": {
+						"assetId": "@media:trailnote-offline",
+						"alt": "Saved maps with their file sizes and download status"
+					},
+					"caption": "Save a map",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-1",
+					"image": {
+						"assetId": "@media:trailnote-walking",
+						"alt": "Live position on the Heron Hill loop"
+					},
+					"caption": "Start the walk",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-2",
+					"image": {
+						"assetId": "@media:trailnote-new",
+						"alt": "Photo and caption pinned at a stile"
+					},
+					"caption": "Write a note",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-3",
+					"image": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Four numbered notes along the route"
+					},
+					"caption": "See the route",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"columns": "4",
+			"heading": "On the trail",
+			"showCaptions": false
+		},
+		"variants": {
+			"shape": "screen"
+		}
+	},
+	"two-columns": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "The review queue",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureFit": "contain",
+			"columns": "2",
+			"heading": "Views of one project"
+		}
+	},
+	"strip-dark": {
+		"props": {
+			"images": [
+				{
+					"id": "phone-0",
+					"image": {
+						"assetId": "@media:trailnote-offline",
+						"alt": "Saved maps with their file sizes and download status"
+					},
+					"caption": "Save a map",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-1",
+					"image": {
+						"assetId": "@media:trailnote-walking",
+						"alt": "Live position on the Heron Hill loop"
+					},
+					"caption": "See the entire walk in one continuous view, with the next note in focus",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-2",
+					"image": {
+						"assetId": "@media:trailnote-new",
+						"alt": "Photo and caption pinned at a stile"
+					},
+					"caption": "Write a note",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-3",
+					"image": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Four numbered notes along the route"
+					},
+					"caption": "See the route",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-4",
+					"image": {
+						"assetId": "@media:trailnote-note",
+						"alt": "Field note with a photo of wild garlic"
+					},
+					"caption": "Read the note again",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "screen",
+			"arrangement": "strip",
+			"tone": "inverse"
+		}
+	},
+	"strip-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "لقطات من التطبيق",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "عرض اللوحة",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "عرض الجدول الزمني",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "x-0",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "x-1",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "x-2",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "x-3",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "The review queue",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"arrangement": "strip",
+			"tone": "stage"
+		}
+	},
+	"trail-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "سجّل ملاحظاتك",
+			"images": [
+				{
+					"id": "phone-0",
+					"image": {
+						"assetId": "@media:trailnote-offline",
+						"alt": "Saved maps with their file sizes and download status"
+					},
+					"caption": "قبل أن تبدأ",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-1",
+					"image": {
+						"assetId": "@media:trailnote-walking",
+						"alt": "Live position on the Heron Hill loop"
+					},
+					"caption": "ابدأ المشي",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-2",
+					"image": {
+						"assetId": "@media:trailnote-new",
+						"alt": "Photo and caption pinned at a stile"
+					},
+					"caption": "اكتب ملاحظة",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-3",
+					"image": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Four numbered notes along the route"
+					},
+					"caption": "شاهد الطريق",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-4",
+					"image": {
+						"assetId": "@media:trailnote-note",
+						"alt": "Field note with a photo of wild garlic"
+					},
+					"caption": "اقرأ الملاحظة مرة أخرى",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "screen",
+			"arrangement": "trail"
+		}
+	},
+	"missing-captions": {
+		"props": {
+			"images": [
+				{
+					"id": "phone-0",
+					"image": {
+						"assetId": "@media:trailnote-offline",
+						"alt": "Saved maps with their file sizes and download status"
+					},
+					"caption": "Save a map",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-1",
+					"image": {
+						"assetId": "@media:trailnote-walking",
+						"alt": "Live position on the Heron Hill loop"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-2",
+					"image": {
+						"assetId": "@media:trailnote-new",
+						"alt": "Photo and caption pinned at a stile"
+					},
+					"caption": "Write a note",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-3",
+					"image": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Four numbered notes along the route"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-4",
+					"image": {
+						"assetId": "@media:trailnote-note",
+						"alt": "Field note with a photo of wild garlic"
+					},
+					"caption": "Read the note again",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-5",
+					"image": {
+						"assetId": "@media:trailnote-walks",
+						"alt": "Saved walks with distances and note counts"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"stageRings": "off"
+		},
+		"variants": {
+			"shape": "screen",
+			"tone": "stage",
+			"arrangement": "trail"
+		}
+	},
+	"no-stops-copy": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "The review queue",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "The weekly summary",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "A board filtered to one person",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showCaptions": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"arrangement": "trail"
+		}
+	},
+	"mixed-actions": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The review queue",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "The weekly summary",
+					"action": "link",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "A board filtered to one person",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"all-missing": {
+		"props": {
+			"heading": "Latest screenshots",
+			"headingLevel": "h1",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"full-wall": {
+		"props": {
+			"images": [
+				{
+					"id": "img-0",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "View 1 · The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-1",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "View 2 · The timeline view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-2",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "View 3 · A task, opened",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-3",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "View 4 · The review queue",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-4",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "View 5 · The weekly summary",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-5",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "View 6 · A board filtered to one person",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-6",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "View 7 · The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-7",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "View 8 · The timeline view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-8",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "View 9 · A task, opened",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-9",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "View 10 · The review queue",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-10",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "View 11 · The weekly summary",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-11",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "View 12 · A board filtered to one person",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-12",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "View 13 · The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-13",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "View 14 · The timeline view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-14",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "View 15 · A task, opened",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-15",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "View 16 · The review queue",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-16",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "View 17 · The weekly summary",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-17",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "View 18 · A board filtered to one person",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-18",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "View 19 · The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-19",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "View 20 · The timeline view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-20",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "View 21 · A task, opened",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-21",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "View 22 · The review queue",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-22",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "View 23 · The weekly summary",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "img-23",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "View 24 · A board filtered to one person",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"columns": "4",
+			"pictureFit": "contain",
+			"imageEntrance": "settle"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"one-screen": {
+		"props": {
+			"images": [
+				{
+					"id": "phone-3",
+					"image": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Four numbered notes along the route"
+					},
+					"caption": "See the route",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Every pin at a glance"
+		},
+		"variants": {
+			"arrangement": "strip",
+			"shape": "screen"
+		}
+	},
+	"strip-static": {
+		"props": {
+			"heading": "A week of work",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "The board view",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "The review queue",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "The weekly summary",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "A board filtered to one person",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"arrangement": "strip"
+		}
+	},
+	"strip-patchy": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "The board view",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The review queue",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "The weekly summary",
+					"action": "link",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "A board filtered to one person",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"tone": "inverse",
+			"arrangement": "strip"
 		}
 	}
 }

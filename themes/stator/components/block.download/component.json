@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "List installers, templates or reference sheets with file types and sizes. A linked file has a download arrow and the whole row opens it.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -70,13 +70,15 @@
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP."
+					"description": "The file’s format, such as PDF, DOCX or ZIP.",
+					"maxLength": 12
 				},
 				"size": {
 					"type": "string",
 					"label": "Size",
 					"default": "",
-					"description": "As it should read, such as 240 KB or 2.4 MB."
+					"description": "As it should read, such as 240 KB or 2.4 MB.",
+					"maxLength": 48
 				},
 				"description": {
 					"type": "string",
@@ -91,7 +93,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Choose a document from the library, so it downloads under its own file name."
+					"description": "Choose a library file to download under its own name, or link to a download page."
 				}
 			},
 			"default": [
@@ -133,6 +135,12 @@
 			"titleField": "title",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"hideUnlinked": {
+			"type": "boolean",
+			"label": "Hide files with no link",
+			"description": "List only files people can open. Leave this off to include upcoming files as plain text.",
+			"default": false
 		}
 	},
 	"copyFields": [
@@ -290,7 +298,8 @@
 				"transitionEasing",
 				"width",
 				"height"
-			]
+			],
+			"list": "files"
 		},
 		"title": {
 			"nodeId": "title",
@@ -298,7 +307,17 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "File size",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
 		},
 		"fileRow": {
 			"nodeId": "fileRow",
@@ -313,7 +332,9 @@
 			"nodeId": "description",
 			"label": "File description",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"textStyle",
+				"color"
 			],
 			"list": "files"
 		}
@@ -332,6 +353,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "List"
+				},
+				"grid": {
+					"label": "Two columns when there’s room"
 				}
 			}
 		}

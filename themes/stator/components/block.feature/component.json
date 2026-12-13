@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One ruled feature: an icon or a picture, a title with an optional mono tag, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Describe one feature beside an icon or product screen, with an optional badge and link. The picture moves above the copy in narrow columns.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,8 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "list-checks"
+			"default": "list-checks",
+			"description": "Appears when the feature has no picture."
 		},
 		"image": {
 			"type": "image",
@@ -29,6 +30,22 @@
 				"assetId": null,
 				"alt": ""
 			}
+		},
+		"pictureFit": {
+			"type": "enum",
+			"default": "contain",
+			"label": "Picture fit",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Show the entire screen or crop the picture to fill the frame."
 		},
 		"title": {
 			"type": "string",
@@ -72,7 +89,8 @@
 			"type": "string",
 			"label": "Badge",
 			"default": "New",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 48
 		},
 		"description": {
 			"type": "string",
@@ -84,7 +102,8 @@
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
-			"default": ""
+			"default": "",
+			"description": "Add a link to show these words below the description."
 		},
 		"link": {
 			"type": "link",
@@ -201,11 +220,20 @@
 				"height"
 			]
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"border",
+				"shadow"
+			]
+		},
 		"image": {
 			"nodeId": "image",
 			"label": "Picture",
 			"styleControls": [
-				"aspectRatio",
 				"objectPosition",
 				"scale",
 				"transition",
@@ -253,7 +281,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Top rule"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -262,7 +290,142 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture or icon above"
+				},
+				"beside": {
+					"label": "Picture or icon beside the text"
+				}
+			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"feature"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"feature__content"
+				],
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"feature__copy"
+						],
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"feature__badge"
+								],
+								"part": "badge",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.72
+									}
+								},
+								"text": {
+									"prop": "badge"
+								}
+							},
+							{
+								"tag": "h3",
+								"classes": [
+									"feature__title"
+								],
+								"part": "title",
+								"rules": {
+									"base": {
+										"textStyle": "text.h3"
+									}
+								},
+								"text": {
+									"prop": "title",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"feature__description"
+								],
+								"part": "description",
+								"rules": {
+									"base": {
+										"textStyle": "text.body",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.72
+									}
+								},
+								"text": {
+									"prop": "description"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

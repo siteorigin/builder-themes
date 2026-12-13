@@ -126,12 +126,27 @@
 			"titleField": "label",
 			"sampleDefault": true
 		},
+		"compactValues": {
+			"type": "boolean",
+			"label": "Smaller figures",
+			"description": "Give longer numbers and prices more room in each column.",
+			"default": false
+		},
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "These figures describe how Taskline is set up. They are not measurements of any customer’s use.",
+			"default": "The views, owners and states refer to a sample project in Taskline.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"noteLink": {
+			"type": "link",
+			"label": "Source link",
+			"description": "Link the note below the figures to a report or a reference page.",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [
@@ -252,6 +267,23 @@
 					"tag": "p",
 					"text": {
 						"$prop": "note"
+					},
+					"unless": {
+						"$prop": "noteLink"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "md-source-link",
+					"link": {
+						"$prop": "noteLink"
+					},
+					"label": {
+						"$prop": "note"
+					},
+					"appearance": "plain",
+					"when": {
+						"$prop": "noteLink"
 					}
 				}
 			]
@@ -296,6 +328,10 @@
 						{
 							"value": 5,
 							"label": "Figures a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -306,6 +342,14 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -363,6 +407,15 @@
 			],
 			"list": "items"
 		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
 		"label": {
 			"nodeId": "label",
 			"label": "Label",
@@ -385,7 +438,9 @@
 			"nodeId": "context",
 			"label": "Figure context",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -437,5 +492,266 @@
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"stats",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"stats__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"stats__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"stats__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"stats__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"stats__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.72
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"stats__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "dl",
+								"classes": [
+									"stats__grid"
+								],
+								"part": "grid",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"stats__figure"
+										],
+										"part": "figure",
+										"each": "items",
+										"children": [
+											{
+												"tag": "dt",
+												"classes": [
+													"stats__label"
+												],
+												"part": "label",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.72
+													}
+												},
+												"text": {
+													"field": "label"
+												}
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"stats__amount"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"stats__value"
+														],
+														"part": "value",
+														"rules": {
+															"base": {
+																"textStyle": "text.stat"
+															}
+														},
+														"text": {
+															"field": "value"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"stats__unit"
+														],
+														"part": "unit",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.72
+															}
+														},
+														"text": {
+															"field": "unit"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"stats__context"
+												],
+												"part": "context",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.72
+													}
+												},
+												"text": {
+													"field": "context"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"stats__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.72
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

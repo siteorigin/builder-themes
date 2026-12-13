@@ -2,7 +2,7 @@
 	"componentId": "block.map",
 	"contractVersion": 1,
 	"name": "Compact map",
-	"description": "One place on an OpenStreetMap or Google Maps map with its address, a Get directions link and an optional caption, sized to its column. The map loads from the provider only when a visitor presses Show map. Use beside contact details or opening hours.",
+	"description": "Add an office or event location beside opening hours or contact details. The map loads when a visitor asks to see it.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -36,7 +36,7 @@
 					"label": "Google Maps"
 				}
 			],
-			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address."
+			"description": "OpenStreetMap uses the latitude and longitude. Google Maps uses the street address, or the coordinates when the address is blank."
 		},
 		"address": {
 			"type": "string",
@@ -50,14 +50,14 @@
 			"label": "Latitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps."
+			"description": "For OpenStreetMap enter both coordinates. The first number is the latitude, for example 51.4545."
 		},
 		"longitude": {
 			"type": "string",
 			"label": "Longitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude."
+			"description": "The second coordinate, for example -2.5879. Clear both coordinates to use only a street address with Google Maps."
 		},
 		"title": {
 			"type": "string",

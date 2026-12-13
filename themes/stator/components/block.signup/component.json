@@ -2,7 +2,7 @@
 	"componentId": "block.signup",
 	"contractVersion": 1,
 	"name": "Signup form",
-	"description": "A compact signup card with a heading, a sentence and an email field, for a newsletter or a waiting list. It sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms) and cannot send until it is connected to one. A block: it goes inside a column, a grid cell or a component’s slot. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "Ask for an email address or a few details. The signup button can sit beside a single answer, or below a stack of fields.",
 	"category": "conversion",
 	"tags": [
 		"signup",
@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Release notes",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -168,6 +169,31 @@
 					"label": "Placeholder",
 					"default": ""
 				},
+				"minDate": {
+					"type": "string",
+					"label": "Earliest date",
+					"default": "",
+					"description": "The first date a visitor can choose, written like 2026-03-14, or today for the day they fill in the form. Today needs JavaScript in the visitor’s browser. Empty: no earliest date."
+				},
+				"maxDate": {
+					"type": "string",
+					"label": "Latest date",
+					"default": "",
+					"format": "date",
+					"description": "The last date a visitor can choose. Empty: no latest date."
+				},
+				"minNumber": {
+					"type": "string",
+					"label": "Minimum",
+					"default": "",
+					"description": "The smallest number a visitor can enter, such as 1 or 0.5. Empty: no minimum."
+				},
+				"maxNumber": {
+					"type": "string",
+					"label": "Maximum",
+					"default": "",
+					"description": "The largest number a visitor can enter, such as 12. Empty: no maximum."
+				},
 				"accept": {
 					"type": "string",
 					"label": "Accepted files",
@@ -178,7 +204,7 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the file chooser, such as “PDF or Word, up to 5 MB”. The form service sets the real limit."
+					"description": "Shown under the answer and read with it. For a file, describe the types and sizes your form service accepts."
 				},
 				"value": {
 					"type": "string",
@@ -199,6 +225,13 @@
 			],
 			"max": 12,
 			"titleField": "label"
+		},
+		"joinButton": {
+			"type": "boolean",
+			"label": "Join button to field",
+			"default": true,
+			"group": "Form",
+			"description": "With a single short answer and enough room, put the button beside it. Turn off to keep the button underneath."
 		},
 		"provider": {
 			"type": "enum",
@@ -225,14 +258,32 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -247,7 +298,23 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
@@ -277,7 +344,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Explain what people are signing up for and link to your privacy policy. Sits by the button.",
 			"group": "Messages"
 		},
 		"redirect": {
@@ -309,7 +376,7 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"rowGap"
 			],
 			"variables": {
 				"introShare": {
@@ -342,8 +409,7 @@
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"gap",
-				"maxWidth"
+				"gap"
 			]
 		},
 		"eyebrow": {
@@ -370,6 +436,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Form and messages",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"label": {
@@ -412,8 +486,41 @@
 		"form": {
 			"nodeId": "form",
 			"label": "Signup form",
+			"styleControls": [],
+			"variables": {
+				"fieldGap": {
+					"css": "--signup-field-gap",
+					"kind": "number",
+					"label": "Field spacing",
+					"description": "The space between answers, as a percentage of the usual gap. A joined button stays flush with its field.",
+					"min": 50,
+					"max": 200,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Compact"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 150,
+							"label": "Open"
+						}
+					]
+				}
+			}
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
 			"styleControls": [
-				"rowGap"
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -433,6 +540,41 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Words beside the form"
+				},
+				"stacked": {
+					"label": "Form below the words"
+				},
+				"centered": {
+					"label": "Centred, one column"
+				}
+			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and form",
+			"part": "inner",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"panel"
+			],
+			"of": 11,
+			"sizing": "space"
+		}
+	],
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	]
 }

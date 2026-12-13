@@ -1,0 +1,1374 @@
+{
+	"guides": {
+		"props": {
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "status",
+					"summary": "See which branches are ahead of main and which have already merged.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The age check counts days since the last commit. With --exit-code, one or more stale branches give a result of 1."
+								}
+							]
+						}
+					],
+					"label": "All branches",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "Stale for 30 days",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "Read the status guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/status"
+					}
+				},
+				{
+					"id": "cmd-2",
+					"name": "graph",
+					"summary": "Trace a branch back to the commit where it left main.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The two columns meet where work on the CSV export began. The colon stands for four more commits."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit graph",
+					"output": "* a41c9e2 (feat/dark-mode) fix charts\n* 6d0b3f1 store theme choice\n* 19e7c55 add theme toggle\n| * 4f2a91c (feat/csv-export) add CSV\n| : 4 more commits\n| * 8c3e0d9 add export button\n* | 2b6f8a4 (main) update README\n|/\n* e5a7c31 sort orders by date\n* d9f02b6 (fix/login-typo) fix typo\n* 7e0c1aa (chore/bump-deps) bump deps\n* 3a9d4c0 (release/2.4) release 2.4.0",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the graph guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/graph"
+					}
+				},
+				{
+					"id": "cmd-3",
+					"name": "tidy",
+					"summary": "Preview the branches that would be removed without deleting anything.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Check the names in the preview. The release branch stays because the project protects it."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit tidy --dry-run",
+					"output": "delete  fix/login-typo  merged\ndelete  chore/bump-deps merged\nkeep    release/2.4     protected\ndry run: nothing was deleted",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the tidy guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tidy"
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "config",
+					"summary": "Read the settings in effect and find the file that supplied them.",
+					"notes": [],
+					"label": "",
+					"command": "branchkit config",
+					"output": "main          main\nprotect       main, release/*\nmerged only   yes\nread from     .branchkit.toml",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the config guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/config"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "explorer",
+			"tone": "default"
+		}
+	},
+	"manual": {
+		"props": {
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "status",
+					"summary": "See which branches are ahead of main and which have already merged.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The age check counts days since the last commit. With --exit-code, one or more stale branches give a result of 1."
+								}
+							]
+						}
+					],
+					"label": "All branches",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "Stale for 30 days",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "Read the status guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/status"
+					}
+				},
+				{
+					"id": "cmd-2",
+					"name": "graph",
+					"summary": "Trace a branch back to the commit where it left main.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The two columns meet where work on the CSV export began. The colon stands for four more commits."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit graph",
+					"output": "* a41c9e2 (feat/dark-mode) fix charts\n* 6d0b3f1 store theme choice\n* 19e7c55 add theme toggle\n| * 4f2a91c (feat/csv-export) add CSV\n| : 4 more commits\n| * 8c3e0d9 add export button\n* | 2b6f8a4 (main) update README\n|/\n* e5a7c31 sort orders by date\n* d9f02b6 (fix/login-typo) fix typo\n* 7e0c1aa (chore/bump-deps) bump deps\n* 3a9d4c0 (release/2.4) release 2.4.0",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the graph guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/graph"
+					}
+				},
+				{
+					"id": "cmd-3",
+					"name": "tidy",
+					"summary": "Preview the branches that would be removed without deleting anything.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Check the names in the preview. The release branch stays because the project protects it."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit tidy --dry-run",
+					"output": "delete  fix/login-typo  merged\ndelete  chore/bump-deps merged\nkeep    release/2.4     protected\ndry run: nothing was deleted",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the tidy guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tidy"
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "config",
+					"summary": "Read the settings in effect and find the file that supplied them.",
+					"notes": [],
+					"label": "",
+					"command": "branchkit config",
+					"output": "main          main\nprotect       main, release/*\nmerged only   yes\nread from     .branchkit.toml",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the config guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/config"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "manual",
+			"tone": "muted"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:explanationShare": 4
+				}
+			},
+			"terminal": {
+				"base": {
+					"var:padding": 60,
+					"var:codeSize": 90
+				}
+			}
+		}
+	},
+	"menu": {
+		"props": {
+			"navigation": "menu",
+			"initialCommand": 2
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"both": {
+		"props": {
+			"comparison": "both",
+			"navigation": "list",
+			"showPrompt": false
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:indexShare": 5
+				}
+			}
+		}
+	},
+	"compact": {
+		"props": {
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "status",
+					"summary": "See which branches are ahead of main and which have already merged.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The age check counts days since the last commit. With --exit-code, one or more stale branches give a result of 1."
+								}
+							]
+						}
+					],
+					"label": "All branches",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "Stale for 30 days",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "Read the status guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/status"
+					}
+				},
+				{
+					"id": "cmd-2",
+					"name": "graph",
+					"summary": "Trace a branch back to the commit where it left main.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The two columns meet where work on the CSV export began. The colon stands for four more commits."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit graph",
+					"output": "* a41c9e2 (feat/dark-mode) fix charts\n* 6d0b3f1 store theme choice\n* 19e7c55 add theme toggle\n| * 4f2a91c (feat/csv-export) add CSV\n| : 4 more commits\n| * 8c3e0d9 add export button\n* | 2b6f8a4 (main) update README\n|/\n* e5a7c31 sort orders by date\n* d9f02b6 (fix/login-typo) fix typo\n* 7e0c1aa (chore/bump-deps) bump deps\n* 3a9d4c0 (release/2.4) release 2.4.0",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the graph guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/graph"
+					}
+				},
+				{
+					"id": "cmd-3",
+					"name": "tidy",
+					"summary": "Preview the branches that would be removed without deleting anything.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Check the names in the preview. The release branch stays because the project protects it."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit tidy --dry-run",
+					"output": "delete  fix/login-typo  merged\ndelete  chore/bump-deps merged\nkeep    release/2.4     protected\ndry run: nothing was deleted",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the tidy guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tidy"
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "config",
+					"summary": "Read the settings in effect and find the file that supplied them.",
+					"notes": [],
+					"label": "",
+					"command": "branchkit config",
+					"output": "main          main\nprotect       main, release/*\nmerged only   yes\nread from     .branchkit.toml",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the config guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/config"
+					}
+				}
+			],
+			"initialCommand": 16,
+			"showOutput": false,
+			"showCopy": false
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:indexShare": 2
+				}
+			}
+		}
+	},
+	"switch-manual": {
+		"props": {
+			"comparison": "switch",
+			"wrapOutput": true,
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "status",
+					"summary": "See which branches are ahead of main and which have already merged.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The age check counts days since the last commit. With --exit-code, one or more stale branches give a result of 1."
+								}
+							]
+						}
+					],
+					"label": "All branches",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "Stale for 30 days",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "Read the status guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/status"
+					}
+				},
+				{
+					"id": "cmd-2",
+					"name": "graph",
+					"summary": "Trace a branch back to the commit where it left main.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The two columns meet where work on the CSV export began. The colon stands for four more commits."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit graph",
+					"output": "* a41c9e2 (feat/dark-mode) fix charts\n* 6d0b3f1 store theme choice\n* 19e7c55 add theme toggle\n| * 4f2a91c (feat/csv-export) add CSV\n| : 4 more commits\n| * 8c3e0d9 add export button\n* | 2b6f8a4 (main) update README\n|/\n* e5a7c31 sort orders by date\n* d9f02b6 (fix/login-typo) fix typo\n* 7e0c1aa (chore/bump-deps) bump deps\n* 3a9d4c0 (release/2.4) release 2.4.0",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the graph guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/graph"
+					}
+				},
+				{
+					"id": "cmd-3",
+					"name": "tidy",
+					"summary": "Preview the branches that would be removed without deleting anything.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Check the names in the preview. The release branch stays because the project protects it."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit tidy --dry-run",
+					"output": "delete  fix/login-typo  merged\ndelete  chore/bump-deps merged\nkeep    release/2.4     protected\ndry run: nothing was deleted",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the tidy guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tidy"
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "config",
+					"summary": "Read the settings in effect and find the file that supplied them.",
+					"notes": [],
+					"label": "",
+					"command": "branchkit config",
+					"output": "main          main\nprotect       main, release/*\nmerged only   yes\nread from     .branchkit.toml",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the config guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/config"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "manual",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:explanationShare": 7
+				}
+			},
+			"terminal": {
+				"base": {
+					"var:padding": 160,
+					"var:codeSize": 140
+				}
+			}
+		}
+	},
+	"single": {
+		"props": {
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "status",
+					"summary": "See which branches are ahead of main and which have already merged.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The age check counts days since the last commit. With --exit-code, one or more stale branches give a result of 1."
+								}
+							]
+						}
+					],
+					"label": "All branches",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "Stale for 30 days",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		},
+		"variants": {}
+	},
+	"full": {
+		"props": {
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "section-1",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 1",
+					"output": "Entries: 0",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-2",
+					"name": "section-2",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 2",
+					"output": "Entries: 1",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-3",
+					"name": "section-3",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 3",
+					"output": "Entries: 2",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "section-4",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 4",
+					"output": "Entries: 3",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-5",
+					"name": "section-5",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 5",
+					"output": "Entries: 4",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-6",
+					"name": "section-6",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 6",
+					"output": "Entries: 5",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-7",
+					"name": "section-7",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 7",
+					"output": "Entries: 6",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-8",
+					"name": "section-8",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 8",
+					"output": "Entries: 7",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-9",
+					"name": "section-9",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 9",
+					"output": "Entries: 8",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-10",
+					"name": "section-10",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 10",
+					"output": "Entries: 9",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-11",
+					"name": "section-11",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 11",
+					"output": "Entries: 10",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-12",
+					"name": "section-12",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 12",
+					"output": "Entries: 11",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-13",
+					"name": "section-13",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 13",
+					"output": "Entries: 12",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-14",
+					"name": "section-14",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 14",
+					"output": "Entries: 13",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-15",
+					"name": "section-15",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 15",
+					"output": "Entries: 14",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-16",
+					"name": "section-16",
+					"summary": "Show the entries in this section.",
+					"notes": [],
+					"label": "",
+					"command": "sample-cli list --section 16",
+					"output": "Entries: 15",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"initialCommand": 16
+		},
+		"variants": {}
+	},
+	"partial": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "Empty row",
+					"summary": "",
+					"notes": [],
+					"label": "",
+					"command": "",
+					"output": "",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-2",
+					"name": "",
+					"summary": "Only text here.",
+					"notes": [],
+					"label": "",
+					"command": "",
+					"output": "",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-3",
+					"name": "Example",
+					"summary": "",
+					"notes": [],
+					"label": "",
+					"command": "branchkit status",
+					"output": "",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "Output",
+					"summary": "",
+					"notes": [],
+					"label": "",
+					"command": "",
+					"output": "Sample output only",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-5",
+					"name": "Alternate",
+					"summary": "",
+					"notes": [],
+					"label": "",
+					"command": "",
+					"output": "",
+					"alternateLabel": "Single alternative",
+					"alternate": "branchkit config",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-6",
+					"name": "",
+					"summary": "",
+					"notes": [],
+					"label": "",
+					"command": "",
+					"output": "",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Guide only",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/docs"
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"same-labels": {
+		"props": {
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "status",
+					"summary": "See which branches are ahead of main and which have already merged.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The age check counts days since the last commit. With --exit-code, one or more stale branches give a result of 1."
+								}
+							]
+						}
+					],
+					"label": "All branches",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "All branches",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"missing-label": {
+		"props": {
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "status",
+					"summary": "See which branches are ahead of main and which have already merged.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The age check counts days since the last commit. With --exit-code, one or more stale branches give a result of 1."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "Stale for 30 days",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-3",
+					"name": "tidy",
+					"summary": "Preview the branches that would be removed without deleting anything.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Check the names in the preview. The release branch stays because the project protects it."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit tidy --dry-run",
+					"output": "delete  fix/login-typo  merged\ndelete  chore/bump-deps merged\nkeep    release/2.4     protected\ndry run: nothing was deleted",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"indexLabel": "",
+			"copyLabel": "",
+			"copiedLabel": "",
+			"copyFailedLabel": "",
+			"outputLabel": ""
+		},
+		"variants": {}
+	},
+	"no-destinations": {
+		"props": {
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "status",
+					"summary": "See which branches are ahead of main and which have already merged.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The age check counts days since the last commit. With --exit-code, one or more stale branches give a result of 1."
+								}
+							]
+						}
+					],
+					"label": "All branches",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "Stale for 30 days",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "Read the guide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-2",
+					"name": "graph",
+					"summary": "Trace a branch back to the commit where it left main.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The two columns meet where work on the CSV export began. The colon stands for four more commits."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit graph",
+					"output": "* a41c9e2 (feat/dark-mode) fix charts\n* 6d0b3f1 store theme choice\n* 19e7c55 add theme toggle\n| * 4f2a91c (feat/csv-export) add CSV\n| : 4 more commits\n| * 8c3e0d9 add export button\n* | 2b6f8a4 (main) update README\n|/\n* e5a7c31 sort orders by date\n* d9f02b6 (fix/login-typo) fix typo\n* 7e0c1aa (chore/bump-deps) bump deps\n* 3a9d4c0 (release/2.4) release 2.4.0",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "show-a-project-and-its-current-contributors-at-each-stage-of-development",
+					"summary": "List the tasks open for each team before making an allocation. The second example also shows reviewers and anyone assigned a question.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "This command reads the project you are in. Use a project path to see another one."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For a personal plan, run the same report with the team name set to your user name."
+								}
+							]
+						}
+					],
+					"label": "With the current owners listed in project order",
+					"command": "example-projects contributors \\\n  --team \"Central Documents\" \\\n  --after 2026-01-01",
+					"output": "Contributors by project\nLegal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        \n\tAvery Li    editor\n\tLena Kim    writer\n\n2 results",
+					"alternateLabel": "Include reviewers and everyone assigned to answer a question",
+					"alternate": "example-projects contributors --include-reviewers --prefix namenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamename",
+					"alternateOutput": "Reviewers\n가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+					"linkLabel": "Read how to set the reporting period on an annual plan",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides/report"
+					}
+				},
+				{
+					"id": "cmd-1",
+					"name": "status",
+					"summary": "See which branches are ahead of main and which have already merged.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The age check counts days since the last commit. With --exit-code, one or more stale branches give a result of 1."
+								}
+							]
+						}
+					],
+					"label": "All branches",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "Stale for 30 days",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "Read the status guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/status"
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "config",
+					"summary": "Read the settings in effect and find the file that supplied them.",
+					"notes": [],
+					"label": "",
+					"command": "branchkit config",
+					"output": "main          main\nprotect       main, release/*\nmerged only   yes\nread from     .branchkit.toml",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "Read the config guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/config"
+					}
+				}
+			],
+			"heading": "Choose a report to compare work across the teams in every project you own",
+			"copyLabel": "Copy this command to the clipboard",
+			"copiedLabel": "Command copied to the clipboard",
+			"copyFailedLabel": "The browser declined the request. Use your usual shortcut to copy the selected command."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"wrapped": {
+		"props": {
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "show-a-project-and-its-current-contributors-at-each-stage-of-development",
+					"summary": "List the tasks open for each team before making an allocation. The second example also shows reviewers and anyone assigned a question.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "This command reads the project you are in. Use a project path to see another one."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For a personal plan, run the same report with the team name set to your user name."
+								}
+							]
+						}
+					],
+					"label": "With the current owners listed in project order",
+					"command": "example-projects contributors \\\n  --team \"Central Documents\" \\\n  --after 2026-01-01",
+					"output": "Contributors by project\nLegal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        Legal        \n\tAvery Li    editor\n\tLena Kim    writer\n\n2 results",
+					"alternateLabel": "Include reviewers and everyone assigned to answer a question",
+					"alternate": "example-projects contributors --include-reviewers --prefix namenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamenamename",
+					"alternateOutput": "Reviewers\n가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+					"linkLabel": "Read how to set the reporting period on an annual plan",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides/report"
+					}
+				}
+			],
+			"wrapOutput": true,
+			"comparison": "both"
+		},
+		"variants": {
+			"layout": "manual"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"showPrompt": false
+		},
+		"variants": {}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "المرجع",
+			"heading": "أوامر برانش كيت",
+			"lead": "اختر أمراً للاطلاع على نتيجته في مستودع تجريبي.",
+			"indexLabel": "اختر أمراً",
+			"outputLabel": "النتيجة",
+			"copyLabel": "نسخ",
+			"copiedLabel": "تم النسخ",
+			"copyFailedLabel": "تم تحديد الأمر. انسخه يدوياً.",
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "حالة الفروع",
+					"summary": "عرض الفروع التي تم دمجها بالفعل.",
+					"notes": [],
+					"label": "كل الفروع",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "منذ أكثر من ثلاثين يوماً",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "اقرأ الدليل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "الإعدادات",
+					"summary": "اعرض الإعدادات الحالية.",
+					"notes": [],
+					"label": "",
+					"command": "branchkit config",
+					"output": "main          main\nprotect       main, release/*\nmerged only   yes\nread from     .branchkit.toml",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "explorer",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"rtl-manual": {
+		"props": {
+			"eyebrow": "المرجع",
+			"heading": "أوامر برانش كيت",
+			"lead": "اختر أمراً للاطلاع على نتيجته في مستودع تجريبي.",
+			"indexLabel": "اختر أمراً",
+			"outputLabel": "النتيجة",
+			"copyLabel": "نسخ",
+			"copiedLabel": "تم النسخ",
+			"copyFailedLabel": "تم تحديد الأمر. انسخه يدوياً.",
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "حالة الفروع",
+					"summary": "عرض الفروع التي تم دمجها بالفعل.",
+					"notes": [],
+					"label": "كل الفروع",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "منذ أكثر من ثلاثين يوماً",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "اقرأ الدليل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "الإعدادات",
+					"summary": "اعرض الإعدادات الحالية.",
+					"notes": [],
+					"label": "",
+					"command": "branchkit config",
+					"output": "main          main\nprotect       main, release/*\nmerged only   yes\nread from     .branchkit.toml",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "manual"
+		},
+		"lang": "ar"
+	},
+	"rtl-menu": {
+		"props": {
+			"eyebrow": "المرجع",
+			"heading": "أوامر برانش كيت",
+			"lead": "اختر أمراً للاطلاع على نتيجته في مستودع تجريبي.",
+			"indexLabel": "اختر أمراً",
+			"outputLabel": "النتيجة",
+			"copyLabel": "نسخ",
+			"copiedLabel": "تم النسخ",
+			"copyFailedLabel": "تم تحديد الأمر. انسخه يدوياً.",
+			"items": [
+				{
+					"id": "cmd-1",
+					"name": "حالة الفروع",
+					"summary": "عرض الفروع التي تم دمجها بالفعل.",
+					"notes": [],
+					"label": "كل الفروع",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "منذ أكثر من ثلاثين يوماً",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "اقرأ الدليل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "الإعدادات",
+					"summary": "اعرض الإعدادات الحالية.",
+					"notes": [],
+					"label": "",
+					"command": "branchkit config",
+					"output": "main          main\nprotect       main, release/*\nmerged only   yes\nread from     .branchkit.toml",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"navigation": "menu"
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"lang": "ar"
+	}
+}

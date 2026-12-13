@@ -1659,7 +1659,78 @@
 	"skip-newest": {
 		"props": {
 			"skipNewest": true,
-			"heading": "Earlier releases"
+			"heading": "Earlier releases",
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "entry-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-2"
+					},
+					"title": "Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				},
+				{
+					"id": "entry-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-3"
+					},
+					"title": "Import tasks from a CSV file",
+					"category": "Release",
+					"date": "2026-11-04",
+					"dateLabel": "Nov 4, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Map columns to fields, preview the first rows, then bring a spreadsheet of tasks into a project.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks shown as bars across four weeks"
+					}
+				},
+				{
+					"id": "entry-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-4"
+					},
+					"title": "How a team of six plans a week",
+					"category": "Guide",
+					"date": "2026-10-21",
+					"dateLabel": "Oct 21, 2026",
+					"byline": "Taskline team",
+					"excerpt": "A walk through the Monday planning pass: what to move, what to drop and what to hand off.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked work"
+					}
+				}
+			],
+			"pinHeading": true
 		},
 		"variants": {
 			"layout": "text"
@@ -2244,6 +2315,1082 @@
 		},
 		"variants": {
 			"layout": "grid"
+		}
+	},
+	"grid-last-two": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "entry-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-2"
+					},
+					"title": "Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				},
+				{
+					"id": "entry-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-3"
+					},
+					"title": "Import tasks from a CSV file",
+					"category": "Release",
+					"date": "2026-11-04",
+					"dateLabel": "Nov 4, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Map columns to fields, preview the first rows, then bring a spreadsheet of tasks into a project.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks shown as bars across four weeks"
+					}
+				},
+				{
+					"id": "entry-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-4"
+					},
+					"title": "How a team of six plans a week",
+					"category": "Guide",
+					"date": "2026-10-21",
+					"dateLabel": "Oct 21, 2026",
+					"byline": "Taskline team",
+					"excerpt": "A walk through the Monday planning pass: what to move, what to drop and what to hand off.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked work"
+					}
+				},
+				{
+					"id": "entry-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-5"
+					},
+					"title": "Weekly summaries, explained",
+					"category": "Guide",
+					"date": "2026-10-07",
+					"dateLabel": "Oct 7, 2026",
+					"byline": "",
+					"excerpt": "Where the numbers in a weekly summary come from, and what counts as blocked.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"columns": "4",
+			"count": 5,
+			"showReadMore": true,
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"grid-last-wide": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "entry-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-2"
+					},
+					"title": "Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				},
+				{
+					"id": "entry-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-3"
+					},
+					"title": "Import tasks from a CSV file",
+					"category": "Release",
+					"date": "2026-11-04",
+					"dateLabel": "Nov 4, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Map columns to fields, preview the first rows, then bring a spreadsheet of tasks into a project.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks shown as bars across four weeks"
+					}
+				}
+			],
+			"columns": "2",
+			"count": 3,
+			"showReadMore": true,
+			"imageShape": "3/2"
+		}
+	},
+	"grid-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أحدث المقالات",
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "المهام المتكررة بلغة بسيطة",
+					"category": "إصدار",
+					"date": "2026-12-02",
+					"dateLabel": "٢ ديسمبر ٢٠٢٦",
+					"byline": "فريق Taskline",
+					"excerpt": "اكتب «كل جمعة» في تاريخ الاستحقاق وسيضبط Taskline التكرار.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "entry-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-2"
+					},
+					"title": "تصفية قائمة المراجعة",
+					"category": "إصدار",
+					"date": "2026-11-18",
+					"dateLabel": "١٨ نوفمبر ٢٠٢٦",
+					"byline": "فريق Taskline",
+					"excerpt": "تُصفّى القائمة الآن حسب المراجع والمشروع.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				}
+			],
+			"phoneRow": true,
+			"showReadMore": true,
+			"readMoreLabel": "تابع القراءة",
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
+		}
+	},
+	"short-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "entry-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-2"
+					},
+					"title": "Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				}
+			],
+			"columns": "4",
+			"count": 2,
+			"imageShape": "4/3"
+		},
+		"variants": {
+			"layout": "featured"
+		}
+	},
+	"minimal-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": " ",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "entry-2",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				},
+				{
+					"id": "entry-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-5"
+					},
+					"title": "Weekly summaries, explained",
+					"category": "Guide",
+					"date": "2026-10-07",
+					"dateLabel": "Oct 7, 2026",
+					"byline": "",
+					"excerpt": "Where the numbers in a weekly summary come from, and what counts as blocked.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"showAuthor": false,
+			"showDate": false,
+			"showCategories": false,
+			"showExcerpt": false
+		},
+		"variants": {
+			"layout": "featured"
+		}
+	},
+	"masonry-inverse": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "entry-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-2"
+					},
+					"title": "Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				},
+				{
+					"id": "entry-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-3"
+					},
+					"title": "Import tasks from a CSV file",
+					"category": "Release",
+					"date": "2026-11-04",
+					"dateLabel": "Nov 4, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Map columns to fields, preview the first rows, then bring a spreadsheet of tasks into a project.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks shown as bars across four weeks"
+					}
+				},
+				{
+					"id": "entry-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-4"
+					},
+					"title": "How a team of six plans a week",
+					"category": "Guide",
+					"date": "2026-10-21",
+					"dateLabel": "Oct 21, 2026",
+					"byline": "Taskline team",
+					"excerpt": "A walk through the Monday planning pass: what to move, what to drop and what to hand off.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked work"
+					}
+				},
+				{
+					"id": "entry-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-5"
+					},
+					"title": "Weekly summaries, explained",
+					"category": "Guide",
+					"date": "2026-10-07",
+					"dateLabel": "Oct 7, 2026",
+					"byline": "",
+					"excerpt": "Where the numbers in a weekly summary come from, and what counts as blocked.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "entry-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-6"
+					},
+					"title": "Keyboard shortcuts for the board",
+					"category": "Tips",
+					"date": "2026-09-23",
+					"dateLabel": "Sep 23, 2026",
+					"byline": "Taskline team",
+					"excerpt": "",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board with four columns of tasks"
+					}
+				}
+			],
+			"count": 6,
+			"showReadMore": true,
+			"columns": "2"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "masonry"
+		}
+	},
+	"long-date": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Wednesday the twenty-fourth of September",
+					"byline": "ProductAndInfrastructureEngineeringProductAndInfrastructureEngineeringProductAndInfrastructureEngineering",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "entry-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-2"
+					},
+					"title": "Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Wednesday the twenty-fourth of September",
+					"byline": "ProductAndInfrastructureEngineeringProductAndInfrastructureEngineeringProductAndInfrastructureEngineering",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				}
+			],
+			"showReadMore": true,
+			"pinHeading": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "text"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:dateRailWidth": 14
+				}
+			},
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"four-portrait": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "entry-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-2"
+					},
+					"title": "Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				},
+				{
+					"id": "entry-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-3"
+					},
+					"title": "Import tasks from a CSV file",
+					"category": "Release",
+					"date": "2026-11-04",
+					"dateLabel": "Nov 4, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Map columns to fields, preview the first rows, then bring a spreadsheet of tasks into a project.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks shown as bars across four weeks"
+					}
+				},
+				{
+					"id": "entry-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-4"
+					},
+					"title": "How a team of six plans a week",
+					"category": "Guide",
+					"date": "2026-10-21",
+					"dateLabel": "Oct 21, 2026",
+					"byline": "Taskline team",
+					"excerpt": "A walk through the Monday planning pass: what to move, what to drop and what to hand off.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked work"
+					}
+				}
+			],
+			"columns": "4",
+			"imageShape": "3/4",
+			"showReadMore": true,
+			"count": 4,
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"alternating-plain": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-1"
+					},
+					"title": "Recurring tasks, in plain language",
+					"category": "",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "entry-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-2"
+					},
+					"title": "Filter the review queue by reviewer",
+					"category": "",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "entry-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-3"
+					},
+					"title": "Import tasks from a CSV file",
+					"category": "",
+					"date": "2026-11-04",
+					"dateLabel": "Nov 4, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Map columns to fields, preview the first rows, then bring a spreadsheet of tasks into a project.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "entry-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/blog/entry-4"
+					},
+					"title": "How a team of six plans a week",
+					"category": "",
+					"date": "2026-10-21",
+					"dateLabel": "Oct 21, 2026",
+					"byline": "Taskline team",
+					"excerpt": "A walk through the Monday planning pass: what to move, what to drop and what to hand off.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"showReadMore": true,
+			"showCategories": false,
+			"showDate": false,
+			"count": 4
+		},
+		"variants": {
+			"layout": "alternating"
+		}
+	},
+	"max-feed": {
+		"props": {
+			"items": [
+				{
+					"id": "post-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/1"
+					},
+					"title": "Update 24 · Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/2"
+					},
+					"title": "Update 23 · Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/3"
+					},
+					"title": "Update 22 · Import tasks from a CSV file",
+					"category": "Release",
+					"date": "2026-11-04",
+					"dateLabel": "Nov 4, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Map columns to fields, preview the first rows, then bring a spreadsheet of tasks into a project.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks shown as bars across four weeks"
+					}
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/4"
+					},
+					"title": "Update 21 · How a team of six plans a week",
+					"category": "Guide",
+					"date": "2026-10-21",
+					"dateLabel": "Oct 21, 2026",
+					"byline": "Taskline team",
+					"excerpt": "A walk through the Monday planning pass: what to move, what to drop and what to hand off.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked work"
+					}
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/5"
+					},
+					"title": "Update 20 · Weekly summaries, explained",
+					"category": "Guide",
+					"date": "2026-10-07",
+					"dateLabel": "Oct 7, 2026",
+					"byline": "",
+					"excerpt": "Where the numbers in a weekly summary come from, and what counts as blocked.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/6"
+					},
+					"title": "Update 19 · Keyboard shortcuts for the board",
+					"category": "Tips",
+					"date": "2026-09-23",
+					"dateLabel": "Sep 23, 2026",
+					"byline": "Taskline team",
+					"excerpt": "",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board with four columns of tasks"
+					}
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/7"
+					},
+					"title": "Update 18 · Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "post-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/8"
+					},
+					"title": "Update 17 · Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				},
+				{
+					"id": "post-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/9"
+					},
+					"title": "Update 16 · Import tasks from a CSV file",
+					"category": "Release",
+					"date": "2026-11-04",
+					"dateLabel": "Nov 4, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Map columns to fields, preview the first rows, then bring a spreadsheet of tasks into a project.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks shown as bars across four weeks"
+					}
+				},
+				{
+					"id": "post-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/10"
+					},
+					"title": "Update 15 · How a team of six plans a week",
+					"category": "Guide",
+					"date": "2026-10-21",
+					"dateLabel": "Oct 21, 2026",
+					"byline": "Taskline team",
+					"excerpt": "A walk through the Monday planning pass: what to move, what to drop and what to hand off.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked work"
+					}
+				},
+				{
+					"id": "post-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/11"
+					},
+					"title": "Update 14 · Weekly summaries, explained",
+					"category": "Guide",
+					"date": "2026-10-07",
+					"dateLabel": "Oct 7, 2026",
+					"byline": "",
+					"excerpt": "Where the numbers in a weekly summary come from, and what counts as blocked.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "post-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/12"
+					},
+					"title": "Update 13 · Keyboard shortcuts for the board",
+					"category": "Tips",
+					"date": "2026-09-23",
+					"dateLabel": "Sep 23, 2026",
+					"byline": "Taskline team",
+					"excerpt": "",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board with four columns of tasks"
+					}
+				},
+				{
+					"id": "post-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/13"
+					},
+					"title": "Update 12 · Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "post-13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/14"
+					},
+					"title": "Update 11 · Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				},
+				{
+					"id": "post-14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/15"
+					},
+					"title": "Update 10 · Import tasks from a CSV file",
+					"category": "Release",
+					"date": "2026-11-04",
+					"dateLabel": "Nov 4, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Map columns to fields, preview the first rows, then bring a spreadsheet of tasks into a project.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks shown as bars across four weeks"
+					}
+				},
+				{
+					"id": "post-15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/16"
+					},
+					"title": "Update 9 · How a team of six plans a week",
+					"category": "Guide",
+					"date": "2026-10-21",
+					"dateLabel": "Oct 21, 2026",
+					"byline": "Taskline team",
+					"excerpt": "A walk through the Monday planning pass: what to move, what to drop and what to hand off.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked work"
+					}
+				},
+				{
+					"id": "post-16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/17"
+					},
+					"title": "Update 8 · Weekly summaries, explained",
+					"category": "Guide",
+					"date": "2026-10-07",
+					"dateLabel": "Oct 7, 2026",
+					"byline": "",
+					"excerpt": "Where the numbers in a weekly summary come from, and what counts as blocked.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "post-17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/18"
+					},
+					"title": "Update 7 · Keyboard shortcuts for the board",
+					"category": "Tips",
+					"date": "2026-09-23",
+					"dateLabel": "Sep 23, 2026",
+					"byline": "Taskline team",
+					"excerpt": "",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board with four columns of tasks"
+					}
+				},
+				{
+					"id": "post-18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/19"
+					},
+					"title": "Update 6 · Recurring tasks, in plain language",
+					"category": "Release",
+					"date": "2026-12-02",
+					"dateLabel": "Dec 2, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Type “every other Friday” into a due date and Taskline sets the repeat for you.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open in a side panel with an assignee and due date"
+					}
+				},
+				{
+					"id": "post-19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/20"
+					},
+					"title": "Update 5 · Filter the review queue by reviewer",
+					"category": "Release",
+					"date": "2026-11-18",
+					"dateLabel": "Nov 18, 2026",
+					"byline": "Taskline team",
+					"excerpt": "The review queue now filters by reviewer and by project, so a lead can see what is waiting on one person.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A list of work waiting for review"
+					}
+				},
+				{
+					"id": "post-20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/21"
+					},
+					"title": "Update 4 · Import tasks from a CSV file",
+					"category": "Release",
+					"date": "2026-11-04",
+					"dateLabel": "Nov 4, 2026",
+					"byline": "Taskline team",
+					"excerpt": "Map columns to fields, preview the first rows, then bring a spreadsheet of tasks into a project.",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks shown as bars across four weeks"
+					}
+				},
+				{
+					"id": "post-21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/22"
+					},
+					"title": "Update 3 · How a team of six plans a week",
+					"category": "Guide",
+					"date": "2026-10-21",
+					"dateLabel": "Oct 21, 2026",
+					"byline": "Taskline team",
+					"excerpt": "A walk through the Monday planning pass: what to move, what to drop and what to hand off.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked work"
+					}
+				},
+				{
+					"id": "post-22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/23"
+					},
+					"title": "Update 2 · Weekly summaries, explained",
+					"category": "Guide",
+					"date": "2026-10-07",
+					"dateLabel": "Oct 7, 2026",
+					"byline": "",
+					"excerpt": "Where the numbers in a weekly summary come from, and what counts as blocked.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "post-23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/posts/24"
+					},
+					"title": "Update 1 · Keyboard shortcuts for the board",
+					"category": "Tips",
+					"date": "2026-09-23",
+					"dateLabel": "Sep 23, 2026",
+					"byline": "Taskline team",
+					"excerpt": "",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A board with four columns of tasks"
+					}
+				}
+			],
+			"count": 24,
+			"columns": "4",
+			"showReadMore": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "featured"
 		}
 	}
 }

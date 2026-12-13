@@ -2,7 +2,7 @@
 	"componentId": "block.callout",
 	"contractVersion": 1,
 	"name": "Callout box",
-	"description": "A tinted note with an icon, an optional mono eyebrow, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Point out a limit, a tip or a next step in a guide. Keep the action below the note or beside it on a wide page.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -69,22 +69,42 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "Comments and approvals are kept on the task itself, so the history is still there when someone new picks it up.",
+			"default": "Open a task to see the first draft, the comments and who approved the change.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
-			"label": "Button label",
-			"default": ""
+			"label": "Action label",
+			"default": "",
+			"description": "The action appears when you give it a link."
 		},
 		"actionLink": {
 			"type": "link",
-			"label": "Button link",
+			"label": "Action link",
 			"default": {
 				"type": "none",
 				"target": ""
 			}
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Primary button"
+				},
+				{
+					"value": "secondary",
+					"label": "Secondary button"
+				},
+				{
+					"value": "text",
+					"label": "Text link"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -169,16 +189,25 @@
 		},
 		"icon": {
 			"nodeId": "icon",
-			"label": "Icon and rule",
+			"label": "Icon",
 			"styleControls": [
 				"color"
 			]
 		},
 		"content": {
 			"nodeId": "content",
-			"label": "Text and button",
+			"label": "Text and action",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -201,7 +230,7 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button",
+			"label": "Action",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -225,7 +254,27 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Action below"
+				},
+				"beside": {
+					"label": "Action alongside on wide screens"
+				}
+			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

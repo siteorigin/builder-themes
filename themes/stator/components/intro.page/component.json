@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "Open an inner page with a compact title, a highlighted phrase or a picture beside the copy. Add a breadcrumb back to Home.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -11,7 +11,10 @@
 		"heading",
 		"inner page",
 		"breadcrumb",
-		"breadcrumbs"
+		"breadcrumbs",
+		"product picture",
+		"screenshot",
+		"highlight"
 	],
 	"icon": "heading-1",
 	"properties": {
@@ -31,7 +34,65 @@
 			"type": "string",
 			"label": "Words to highlight",
 			"default": "",
-			"description": "In a marked title, highlight the first exact match. Leave blank to highlight the whole title."
+			"description": "In a marked title, highlight the first exact match. Leave blank to highlight the whole title.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "marked"
+					}
+				}
+			]
+		},
+		"markStyle": {
+			"type": "enum",
+			"label": "Mark",
+			"default": "wash",
+			"options": [
+				{
+					"value": "wash",
+					"label": "Highlighter"
+				},
+				{
+					"value": "underline",
+					"label": "Underline"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "marked"
+					}
+				}
+			]
+		},
+		"markColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Underline colour",
+			"default": {
+				"token": "color.accent"
+			},
+			"description": "Only the line changes colour. The words keep the title colour.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "marked"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "markStyle",
+						"equals": "wash"
+					}
+				}
+			]
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -77,12 +138,163 @@
 			"label": "Show breadcrumb",
 			"default": false,
 			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Picture",
+			"description": "A product screen or a photograph. The picture stays below the title on a phone.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "screen"
+					}
+				}
+			]
+		},
+		"imageSide": {
+			"type": "enum",
+			"label": "Picture position",
+			"group": "Picture",
+			"default": "end",
+			"options": [
+				{
+					"value": "start",
+					"label": "Before the title"
+				},
+				{
+					"value": "end",
+					"label": "After the title"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "screen"
+					}
+				}
+			]
+		},
+		"frame": {
+			"type": "boolean",
+			"label": "Product frame",
+			"group": "Picture",
+			"default": true,
+			"description": "Set a screenshot on a panel with a fine edge and a shadow.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "screen"
+					}
+				}
+			]
+		},
+		"fit": {
+			"type": "enum",
+			"group": "Picture",
+			"label": "Fit",
+			"default": "contain",
+			"options": [
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				},
+				{
+					"value": "cover",
+					"label": "Fill and crop"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "screen"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"prop": "frame",
+						"equals": false
+					},
+					"value": "cover"
+				}
+			]
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 240,
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "screen"
+					}
+				}
+			]
+		},
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the centre of the rings under the copy or towards the end of the section. Turn them off for a solid background.",
+			"group": "Stage",
+			"default": "end",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "stage"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "marked"
+					},
+					"value": "center"
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"image",
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -118,6 +330,17 @@
 					"text": {
 						"$prop": "lead"
 					}
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "p",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "image"
+					}
 				}
 			]
 		}
@@ -136,7 +359,46 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap",
+				"align"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--intro-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the title takes beside a picture on larger screens.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						},
+						{
+							"value": 8,
+							"label": "Widest title"
+						}
+					]
+				}
+			}
+		},
+		"copyColumn": {
+			"nodeId": "copyColumn",
+			"label": "Title column",
+			"styleControls": [
+				"paddingBlock"
 			]
 		},
 		"content": {
@@ -172,6 +434,44 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"clip": {
+			"nodeId": "clip",
+			"label": "Frame",
+			"styleControls": [
+				"background",
+				"radius",
+				"shadow",
+				"border"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"textAlign"
+			]
 		}
 	},
 	"variantAxes": {
@@ -204,8 +504,40 @@
 				},
 				"marked": {
 					"label": "Marked with a highlighter"
+				},
+				"screen": {
+					"label": "Title and picture"
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			],
+			"variant": {
+				"layout": [
+					"screen"
+				]
+			}
+		}
+	},
+	"clippedPictures": [
+		"picture"
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"copyColumn",
+				"figure"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	]
 }

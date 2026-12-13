@@ -1,20 +1,14 @@
 <script>
 	/**
-	 * Posts: an eyebrow, a heading and supporting copy, then a list of a collection's newest entries, each with its
-	 * featured image, category, title as the link, date, author, excerpt and a Read more cue, each of those but the
-	 * title shown as the placement chooses. Text only is the changelog (a mono date column, the title and summary,
-	 * ruled rows); the picture layouts are ruled rows or one hairline-celled panel, never grey cards. An entry with no
-	 * picture, category or author simply leaves that part out.
-	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none, unless `emptyText` says so. The Read more cue follows the title's link too, but is left out of the Tab order and
-	 * hidden from screen readers, which hear the title's link once.
+	 * The collection feed supplies published entries in order. Keep one link per
+	 * article, with a stretched target over the picture and the optional visual cue.
+	 * Text rows keep one date rail even when an individual byline is missing.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
-			let {
+	let {
 		eyebrow = '',
 		heading = 'Latest articles',
 		headingLevel = 'h2',
@@ -32,10 +26,12 @@
 		showCategories = true,
 		showReadMore = false,
 		readMoreLabel = 'Read more',
+		pictureFit = 'cover',
+		pinHeading = false,
 		phoneRow = false,
 		skipNewest = false,
 		items = [],
-		so_editing = false,
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'grid',
 		so_text,
@@ -46,20 +42,32 @@
 		class: className = ''
 	} = $props();
 
-	const entries = $derived(items.filter((item) => has(item.pageLink)).slice(skipNewest ? 1 : 0));
-	/** Nothing is published yet and there are words for it: they stand where the supporting text would, which speaks of the entries. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const entries = $derived(items.slice(skipNewest ? 1 : 0).filter((item) => has(item.pageLink) && has(item.title)));
 	const waiting = $derived(entries.length === 0 && has(emptyText));
 	const pictured = $derived(variant_layout !== 'text');
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
-	/** Whether any row shows a date or byline: the text layout then keeps a date column for every row, so titles share one edge. */
 	const withMeta = $derived(entries.some((item) => dated(item) || authored(item)));
+	const panel = $derived(variant_layout === 'grid' || variant_layout === 'featured');
+	const offset = $derived(variant_layout === 'featured' ? 1 : 0);
+	const total = $derived(entries.length - offset);
+
+	// Complete rows stay at the chosen width. Share the last two when that avoids
+	// an orphan, e.g. seven entries in threes become 3 + 2 + 2, five in fours 3 + 2.
+	function across(index) {
+		const limit = Number(columns);
+		if (index < offset || total === 1) return 1;
+		const remaining = total % limit;
+		const last = entries.length - index;
+		if (total < limit) return total;
+		if (remaining === 1 && limit > 2 && last <= limit + 1) return last <= 2 ? 2 : limit - 1;
+		if (remaining === 2 && limit === 4 && last <= 6) return 3;
+		return last <= remaining ? remaining : limit;
+	}
 </script>
 
-<!-- A collection with no entries yet: a published page leaves the listing out, unless its heading is the page's title or
-     it has words for that;
-     in Edit it stays, so the placement can be found and its collection chosen. -->
-{#if entries.length > 0 || waiting || so_editing || headingLevel === 'h1'}
+{#if entries.length || waiting || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={[
 		'posts',
@@ -67,7 +75,9 @@
 		`posts--tone-${variant_tone}`,
 		`posts--layout-${variant_layout}`,
 		withMeta && 'posts--with-meta',
-		phoneRow && variant_layout === 'grid' && 'posts--phone-row',
+		pinHeading && 'posts--pin',
+		phoneRow && entries.length > 1 && variant_layout === 'grid' && 'posts--phone-row',
+		pictureFit === 'contain' && 'posts--fit',
 		`posts--columns-${columns}`,
 		`posts--shape-${String(imageShape).replace('/', '-')}`,
 		so_o?.root,
@@ -79,7 +89,7 @@
 		{#if has(eyebrow) || has(heading) || has(lead) || waiting}
 			<div class={['posts__heading-column', so_o?.headingColumn]}>
 				<div class={['posts__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['posts__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
@@ -90,13 +100,23 @@
 		{#if entries.length > 0}
 			<div class={['posts__entries-column', so_o?.entriesColumn]}>
 				<ul class={['posts__list', so_o?.list]}>
-					{#each entries as item (item.id)}
-						<li class={['posts__item', so_o?.entry]}>
+					{#each entries as item, index (item.id)}
+						<li class={[
+							'posts__item', panel && `posts__item--across-${across(index)}`,
+							panel && (index < offset || (index === entries.length - 1 && total % 2)) && 'posts__item--wide-tablet',
+							so_o?.entry
+						]}>
 							<article class={['posts__card', !(pictured && has(item.image)) && 'posts__card--bare', so_o?.card]}>
-								{#if pictured && has(item.image)}<SoImage image={item.image} sizes={variant_layout === 'masonry' ? '(min-width: 768px) 50vw, 100vw' : 'auto, 100vw'} class={['posts__image', so_o?.cardImage]} />{/if}
+								{#if pictured && has(item.image)}
+									<div class={['posts__frame', so_o?.frame]}>
+										<SoImage image={item.image} sizes={variant_layout === 'masonry' ? '(min-width: 768px) 50vw, 100vw' : 'auto, 100vw'} class={['posts__image', so_o?.cardImage]} />
+									</div>
+								{/if}
 								<div class={['posts__body', so_o?.cardBody]}>
 									{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-									<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+									<svelte:element this={itemHeading} class={['posts__title-cell', so_o?.cardTitle]}>
+										<SoLink link={item.pageLink} appearance="plain" class="posts__title">{item.title}</SoLink>
+									</svelte:element>
 									{#if dated(item) || authored(item)}
 										<p class={['posts__meta', so_o?.cardMeta]}>
 											{#if dated(item)}
@@ -111,7 +131,7 @@
 										</div>
 									{/if}
 									{#if showReadMore && has(readMoreLabel)}
-										<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
+										<span aria-hidden="true" class={['posts__more', 'so-btn', 'so-btn--text', so_o?.cardReadMore]}>{readMoreLabel}</span>
 									{/if}
 								</div>
 							</article>
@@ -143,6 +163,7 @@
 	}
 	.posts__inner {
 		--posts-heading-split: 4;
+		grid-template-columns: minmax(0, 1fr);
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -157,7 +178,7 @@
 		display: grid;
 		align-content: start;
 		justify-items: start;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 	}
 	.posts__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -245,12 +266,14 @@
 	.posts__card {
 		position: relative;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		gap: var(--so-space-md);
 		min-width: 0;
 	}
 	.posts__body {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		justify-items: start;
 		gap: var(--so-space-xs);
@@ -258,6 +281,11 @@
 	}
 
 	/* The picture: a small interface frame, cropped from its top start so UI stays readable. */
+	.posts__frame {
+		overflow: clip;
+		min-width: 0;
+		border-radius: var(--so-radius-md);
+	}
 	:where(.posts__card) :global(.posts__image) {
 		display: grid;
 		place-items: center;
@@ -266,8 +294,12 @@
 		object-fit: cover;
 		object-position: top left;
 		border: 1px solid var(--posts-rule);
-		border-radius: var(--so-radius-md);
+		border-radius: inherit;
 		background-color: var(--so-color-surface-alt);
+	}
+	:where(.posts--fit .posts__card) :global(.posts__image) {
+		object-position: center;
+		object-fit: contain;
 	}
 
 	.posts__category {
@@ -282,7 +314,9 @@
 	:where(.posts--tone-inverse) .posts__category {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
 	}
-	:where(.posts__card) :global(.posts__title) {
+	.posts__title-cell {
+		min-width: 0;
+		max-width: 100%;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -290,7 +324,7 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		color: inherit;
 	}
-	:where(.posts--layout-standard .posts__card, .posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card, .posts--layout-featured .posts__item:first-child) :global(.posts__title) {
+	:where(.posts--layout-standard .posts__card, .posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card, .posts--layout-featured .posts__item:first-child) .posts__title-cell {
 		font-size: max(var(--so-text-h3-size) * 1.3, var(--so-text-h2-size) * 0.72);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
@@ -301,19 +335,25 @@
 	}
 	/* A 44px target: the title's box pads out and the neighbours' spacing takes it back. */
 	:where(.posts__card) :global(.posts__title) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		max-width: 100%;
 		padding-block: var(--so-space-xs);
 		margin-block: calc(var(--so-space-xs) * -1);
+		color: inherit;
 	}
 	/* The whole entry is the link: the title's box stretches over it. */
 	:where(.posts__card) :global(.posts__title)::after {
 		content: '';
 		position: absolute;
 		inset: 0;
+		z-index: 1;
 	}
 	.posts__meta {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 var(--so-space-sm);
+		gap: 0 var(--so-space-md);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -332,7 +372,7 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--posts-muted);
 	}
-	:where(.posts__card) :global(.posts__more) {
+	.posts__more {
 		margin-block-start: var(--so-space-xs);
 	}
 
@@ -343,7 +383,7 @@
 		}
 	}
 
-	/* Grid and Featured first: one hairline-celled panel, open at its last row's end. */
+	/* A single hairline panel. The cue lines up at the foot of each row. */
 	:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
 		border-block-start: 1px solid var(--posts-rule);
 		border-inline-start: 1px solid var(--posts-rule);
@@ -354,13 +394,34 @@
 		border-inline-end: 1px solid var(--posts-rule);
 	}
 
+	:where(.posts--layout-grid, .posts--layout-featured) .posts__card {
+		height: 100%;
+		align-content: stretch;
+		grid-template-rows: auto 1fr;
+	}
+	:where(.posts--layout-grid, .posts--layout-featured) .posts__card:where(.posts__card--bare) {
+		grid-template-rows: 1fr;
+	}
+	:where(.posts--layout-grid, .posts--layout-featured) .posts__body {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+	}
+	:where(.posts--layout-grid, .posts--layout-featured) .posts__more {
+		margin-block-start: auto;
+	}
+	:where(.posts--layout-grid, .posts--layout-featured) .posts__text-cell:where(:has(+ .posts__more)) {
+		padding-block-end: var(--so-space-xs);
+	}
+	:where(.posts--layout-masonry) .posts__frame { border-radius: 0; }
 	/* Grid, as one row on a phone: each entry a card nearly as wide as the screen, its picture from edge to edge so what
 	   it shows can be read, and the next one in sight. */
-	@media (max-width: 767.98px) {
+	@media screen and (max-width: 767.98px) {
+		.posts__frame:where(.posts--phone-row *) { border-radius: 0; }
 		.posts__list:where(.posts--phone-row *) {
 			grid-auto-flow: column;
 			grid-auto-columns: min(84vw, 24rem);
-			gap: var(--so-space-sm);
+			gap: var(--so-space-xs);
 			margin-inline: calc(var(--so-container-gutter) * -1);
 			/* Room for a focus ring inside the scrolling box. */
 			padding: var(--so-space-xs) var(--so-container-gutter);
@@ -425,11 +486,17 @@
 	}
 	:where(.posts--layout-masonry .posts__card) {
 		--posts-muted: var(--so-color-muted);
+		--so-surface-link: var(--so-color-brand);
+		--so-surface-ink: var(--so-color-brand);
+		--so-surface-ink-text: var(--so-color-on-brand);
+		--so-surface-ink-hover: var(--so-color-brand-strong);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: currentColor;
 	}
-	:where(.posts--layout-masonry .posts__card) :global(.posts__title) {
+	:where(.posts--layout-masonry .posts__card) .posts__title-cell {
 		color: var(--so-color-text);
 	}
-	:where(.posts--layout-masonry .posts__category) {
+	.posts__category:where(.posts--layout-masonry *) {
 		color: var(--posts-muted);
 	}
 
@@ -494,7 +561,7 @@
 		.posts__card:where(:not(.posts__card--bare)):where(.posts--layout-image-right *, .posts--layout-alternating .posts__item:nth-child(even) *) {
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * (12 - var(--posts-picture-split)) / 12) minmax(0, 1fr);
 		}
-		:where(.posts--layout-image-right .posts__card:not(.posts__card--bare), .posts--layout-alternating .posts__item:nth-child(even) .posts__card:not(.posts__card--bare)) :global(.posts__image) {
+		:where(.posts--layout-image-right .posts__card:not(.posts__card--bare), .posts--layout-alternating .posts__item:nth-child(even) .posts__card:not(.posts__card--bare)) .posts__frame {
 			order: 2;
 		}
 		/* Featured first: the newest entry takes the whole first row, picture beside text. */
@@ -502,14 +569,10 @@
 			grid-column: 1 / -1;
 			padding: var(--so-space-xl);
 		}
-		.posts__card:where(:not(.posts__card--bare)):where(.posts--layout-featured .posts__item:first-child *) {
-			grid-template-columns: calc((100% - var(--so-space-2xl)) * (var(--posts-picture-split) + 1) / 12) minmax(0, 1fr);
-			align-items: center;
-		}
 		/* The changelog row: dates hang in their own column at the start. A list with no date or byline on any row (guides)
 		   is one reading column: category, title and excerpt together. */
 		:where(.posts--layout-text.posts--with-meta) .posts__body {
-			grid-template-columns: calc(var(--posts-date-rail) * 1rem) minmax(0, 1fr);
+			grid-template-columns: min(34%, calc(var(--posts-date-rail) * 1rem)) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 		}
 		:where(.posts--layout-text.posts--with-meta) .posts__body > * {
@@ -519,24 +582,45 @@
 			grid-column: 1;
 			grid-row: 1 / span 5;
 			flex-direction: column;
-			gap: var(--so-space-2xs);
+			gap: var(--so-space-xs);
 		}
 	}
-	/* Two columns on a tablet: an odd last entry takes the whole row, its picture beside its text, rather than sit beside
-	   an empty, half-ruled cell. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:where(.posts--layout-grid) .posts__item:where(:nth-child(2n + 1):last-child) {
+		.posts__item:where(.posts__item--wide-tablet) {
 			grid-column: 1 / -1;
 		}
-		.posts__card:where(:not(.posts__card--bare)):where(.posts--layout-grid .posts__item:nth-child(2n + 1):last-child *) {
-			grid-template-columns: calc((100% - var(--so-space-xl)) * (var(--posts-picture-split) - 1) / 12) minmax(0, 1fr);
-			column-gap: var(--so-space-xl);
-			align-items: start;
+		.posts__card:where(.posts__item--wide-tablet *):where(:not(.posts__card--bare)) {
+			grid-template-rows: auto;
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--posts-picture-split) / 12) minmax(0, 1fr);
+			column-gap: var(--so-space-lg);
+			align-items: center;
 		}
 	}
 	@media (min-width: 1024px) {
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
-			grid-template-columns: repeat(var(--posts-cols), minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		.posts__item:where(.posts__item--across-1) { grid-column: 1 / -1; }
+		.posts__item:where(.posts__item--across-2) { grid-column: span 6; }
+		.posts__item:where(.posts__item--across-3) { grid-column: span 4; }
+		.posts__item:where(.posts__item--across-4) { grid-column: span 3; }
+		.posts__card:where(.posts__item--across-1 *):where(:not(.posts__card--bare)) {
+			grid-template-rows: auto;
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--posts-picture-split) / 12) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+			align-items: center;
+		}
+		.posts__title-cell:where(.posts__item--across-1 *) {
+			font-size: var(--so-text-h2-size);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
+		.posts__text:where(.posts__item--across-1 *) {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		.posts__heading-column:where(.posts--pin *) {
+			position: sticky;
+			top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 		}
 		:where(.posts--layout-masonry) .posts__list {
 			column-count: var(--posts-cols);
@@ -586,7 +670,7 @@
 	}
 
 	/* Text rows carry the page by themselves, so their words are a size up from a card's. */
-	:where(.posts--layout-text .posts__card) :global(.posts__title) {
+	:where(.posts--layout-text .posts__card) .posts__title-cell {
 		font-size: calc(var(--so-text-h3-size) * 1.2);
 	}
 	.posts__text:where(.posts--layout-text *) {
@@ -603,23 +687,21 @@
 		.posts__category:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
 			grid-column: 1 / -1;
 		}
-		:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare) :global(.posts__title) {
+		:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare) .posts__title-cell {
 			grid-area: 2 / 1;
 		}
 		.posts__meta:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
 			grid-area: 3 / 1;
 		}
-		.posts__text:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
+		.posts__text-cell:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
 			grid-area: 2 / 2;
 		}
-		:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare) :global(.posts__more) {
+		:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare) .posts__more {
 			grid-area: 3 / 2;
 		}
 	}
-	/* Exactly four in a grid are two rows of two, never three and a lonely fourth. */
-	@media (min-width: 1024px) {
-		.posts__list:where(.posts--layout-grid:not(.posts--columns-4) *):where(:has(> :nth-child(4):last-child)) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	@media print {
+		.posts__heading-column:where(.posts--pin *) { position: static; }
+		.posts__item { break-inside: avoid; }
 	}
 </style>

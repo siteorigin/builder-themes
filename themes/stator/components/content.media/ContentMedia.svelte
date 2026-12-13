@@ -1,9 +1,7 @@
 <script>
 	/**
-	 * Content with image, plain: a large picture, then an eyebrow, a heading, rich text, a list of check-marked points
-	 * and up to two actions (the picture after them with Image last). The Phone screen shape shows the picture whole at
-	 * a phone's proportions, in a phone frame on its stage. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * The part of a product the copy describes, on a quiet stage beside a ruled list of points and two optional
+	 * actions. A phone screen keeps its own shape in a bezel, or rises from the foot of the product stage.
 	 *
 	 * With no picture, a published section is the copy alone on the start edge; the empty frame stays in the editor's
 	 * Edit, to be filled.
@@ -40,57 +38,66 @@
 	} = $props();
 
 	const framed = $derived(has(image) || !!so_editing);
+	const hasChecks = $derived(points?.some((point) => so_editing || has(point.text)));
+	const action = $derived(has(actionLabel) && (so_editing || has(actionLink)));
+	const related = $derived(has(linkLabel) && (so_editing || has(link)));
+	const title = $derived(has(eyebrow) || has(heading));
+	const details = $derived(has(body) || hasChecks || action || related);
 </script>
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes={variant_shape === 'phone' && variant_tone === 'stage' ? '(min-width: 768px) 528px, 100vw' : variant_shape === 'phone' ? '(min-width: 768px) 288px, 256px' : '(min-width: 768px) 100vw, 180vw'} class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={variant_shape === 'phone' && variant_tone === 'stage' ? '(min-width: 768px) 528px, 100vw' : variant_shape === 'phone' ? '(min-width: 768px) 288px, 280px' : '(min-width: 768px) 100vw, 180vw'} class={['media__image', so_o?.media]} />
 	</figure>
 {/snippet}
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, `media--shape-${variant_shape}`, !framed && 'media--bare', so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, `media--shape-${variant_shape}`, !framed && 'media--bare', !framed && title && details && 'media--divided', !title && !details && 'media--picture', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
 		{#if framed && variant_layout !== 'media-end'}{@render picture()}{/if}
-		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow) || has(heading)}
-				<div class={['media__heading-column', so_o?.headingColumn]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-				</div>
-			{/if}
-			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
-				<div class={['media__body-column', so_o?.bodyColumn]}>
-					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-					{#if has(points)}
-						<ul class={['media__points', so_o?.points]}>
-							{#each points as point (point.id)}
-								<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
-									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-								</li>
-							{/each}
-						</ul>
-					{/if}
-					{#if has(actionLabel) || has(linkLabel)}
-						<div class={['media__actions', so_o?.actions]}>
-							{#if has(actionLabel)}
-								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
-							{/if}
-							{#if has(linkLabel)}
-								<div class="media__link-slot">
-									<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
-								</div>
-							{/if}
-						</div>
-					{/if}
-				</div>
-			{/if}
-		</div>
+		{#if title || details}
+			<div class={['media__content', so_o?.content]}>
+				{#if title}
+					<div class={['media__heading-column', so_o?.headingColumn]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+					</div>
+				{/if}
+				{#if details}
+					<div class={['media__body-column', so_o?.bodyColumn]}>
+						{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+						{#if hasChecks}
+							<ul class={['media__points', so_o?.points]}>
+								{#each points as point (point.id)}
+									{#if so_editing || has(point.text)}
+										<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
+											<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+											<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+										</li>
+									{/if}
+								{/each}
+							</ul>
+						{/if}
+						{#if action || related}
+							<div class={['media__actions', so_o?.actions]}>
+								{#if action}
+									<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+								{/if}
+								{#if related}
+									<div class="media__link-slot">
+										<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+									</div>
+								{/if}
+							</div>
+						{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
 		{#if framed && variant_layout === 'media-end'}{@render picture()}{/if}
 	</div>
 </section>
@@ -332,12 +339,11 @@
 			grid-column: 1 / -1;
 		}
 	}
-	/* Phone screen: the picture shown whole at the theme's phone shape (9:16) in the device hero's frame, centred on the
-	   stage, never cropped to a landscape box or a 4:5 crop; it takes five columns of twelve beside the copy, and keeps
-	   a size whose interface text reads (18rem wide, 17.5rem on a phone, as the device hero's). */
+	/* The phone keeps the screenshot's shape, with the same limits as the device hero. */
 	:where(.media--shape-phone) .media__frame {
+		container-type: inline-size;
 		align-items: center;
-		padding: var(--so-space-xl) var(--so-space-md);
+		padding: var(--so-space-lg) var(--so-space-md);
 	}
 	:where(.media--shape-phone .media__frame) :global(.media__image) {
 		width: min(17.5rem, 100%);
@@ -345,9 +351,13 @@
 		object-fit: cover;
 		object-position: top;
 		border: calc(var(--so-space-2xs) * 1.5) solid var(--so-color-inverse);
-		border-radius: 2.75rem;
+		border-radius: var(--so-radius-device, 2.75rem);
 		background: var(--so-color-inverse);
 		box-shadow: var(--so-shadow-sm);
+	}
+	:where(.media--shape-phone:not(.media--tone-stage) .media__frame) :global(.media__image) {
+		min-height: min(150cqi, 27rem);
+		max-height: min(240cqi, 43.2rem);
 	}
 	:where(.media--tone-inverse.media--shape-phone .media__frame) :global(.media__image) {
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
@@ -381,7 +391,7 @@
 		overflow: clip;
 	}
 	.media__inner:where(.media--tone-stage.media--shape-phone *) {
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-lg);
 	}
 	.media__content:where(.media--tone-stage.media--shape-phone *) {
 		padding-block-end: var(--so-space-section);
@@ -433,16 +443,21 @@
 		}
 	}
 
+	/* An image can be the whole section. */
+	.media__frame:where(.media--picture *) {
+		grid-column: 1 / -1;
+	}
+
 	/* No picture: the heading takes one side of the row and what it introduces the other, so no column stands empty. */
 	@media (min-width: 768px) {
-		.media__content:where(.media--bare *) {
+		.media__content:where(.media--divided *) {
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--media-text-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto auto auto 1fr;
 			column-gap: var(--so-space-2xl);
 			align-content: start;
 		}
-		.media__heading-column:where(.media--bare *),
-		.media__body-column:where(.media--bare *) {
+		.media__heading-column:where(.media--divided *),
+		.media__body-column:where(.media--divided *) {
 			display: grid;
 			grid-row: 1 / -1;
 			grid-template-rows: subgrid;
@@ -452,20 +467,20 @@
 		}
 		.media__heading-column { grid-column: 1; }
 		.media__body-column { grid-column: 2; }
-		:where(.media--bare .media__heading-column) .media__eyebrow {
+		:where(.media--divided .media__heading-column) .media__eyebrow {
 			grid-row: 1;
 		}
-		:where(.media--bare .media__heading-column) .media__heading {
+		:where(.media--divided .media__heading-column) .media__heading {
 			grid-row: 2 / span 3;
 		}
-		:where(.media--bare .media__body-column) :global(.media__body) {
+		:where(.media--divided .media__body-column) :global(.media__body) {
 			grid-row: 2;
 			margin-block-start: 0;
 		}
-		:where(.media--bare .media__body-column) .media__points {
+		:where(.media--divided .media__body-column) .media__points {
 			grid-row: 3;
 		}
-		:where(.media--bare .media__body-column) .media__actions {
+		:where(.media--divided .media__body-column) .media__actions {
 			grid-row: 4;
 			align-self: start;
 		}

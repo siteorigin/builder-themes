@@ -19,10 +19,12 @@
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
+		transcriptOpen = false,
 		showDownload = false,
 		downloadLabel = 'Download',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -36,6 +38,7 @@
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
 </script>
 
+{#if so_editing || src || has(transcript)}
 <figure class={['audio-block', `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(title) || has(artist)}
 		<figcaption class={['audio-block__caption', so_o?.captionGroup]}>
@@ -44,10 +47,10 @@
 		</figcaption>
 	{/if}
 	{#if src}
-		<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+		<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : has(artist) ? artist : undefined}></audio>
 	{/if}
 	{#if has(transcript)}
-		<details class="audio-block__transcript">
+		<details class="audio-block__transcript" open={transcriptOpen}>
 			<summary data-so-text={so_text?.('transcriptLabel')} class={['audio-block__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
 			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio-block__transcript-text', so_o?.transcript]} />
 		</details>
@@ -56,6 +59,7 @@
 		<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class={['audio-block__download', so_o?.download]}>{has(downloadLabel) ? downloadLabel : 'Download'}</SoLink>
 	{/if}
 </figure>
+{/if}
 
 <style>
 	:where(.audio-block--tone-default) {
@@ -87,12 +91,14 @@
 	}
 	.audio-block {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-sm);
 		margin: 0;
 		min-width: 0;
 	}
 	.audio-block__caption {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xs);
 	}
 	.audio-block__title {
@@ -121,7 +127,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		min-height: 2.75rem;
+		gap: var(--so-space-sm);
+		min-height: max(44px, 2.75rem);
 		cursor: pointer;
 		list-style: none;
 		font-family: var(--so-text-eyebrow-family);
@@ -143,7 +150,7 @@
 		content: '–' / '';
 	}
 	:where(.audio-block) :global(.audio-block__transcript-text) {
-		padding-block-end: var(--so-space-sm);
+		padding-block: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -153,7 +160,9 @@
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
-		min-height: 2.75rem;
+		min-width: 0;
+		max-width: 100%;
+		min-height: max(44px, 2.75rem);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);

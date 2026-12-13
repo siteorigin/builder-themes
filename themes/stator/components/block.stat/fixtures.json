@@ -70,5 +70,112 @@
 			"label": "مناظير لخطة واحدة",
 			"footnote": "اللوحة والقائمة."
 		}
+	},
+	"centered": {
+		"props": {
+			"value": "1,250,000",
+			"unit": "rows",
+			"label": "Maximum export size",
+			"footnote": "See export limits",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/limits"
+			},
+			"compactValue": true
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "muted"
+		}
+	},
+	"source": {
+		"props": {
+			"value": "48",
+			"unit": "hours",
+			"label": "Review window",
+			"footnote": "Review settings",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/settings"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"narrow": {
+		"props": {
+			"value": "1,250,000",
+			"unit": "rows",
+			"label": "Maximum export size",
+			"footnote": "See export limits",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/limits"
+			},
+			"compactValue": true
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "17rem"
+				}
+			}
+		}
+	},
+	"long-number": {
+		"props": {
+			"value": "1234567890123456789",
+			"unit": "rows",
+			"label": "Maximum export size",
+			"footnote": "See export limits",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/limits"
+			},
+			"compactValue": true
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"no-source-label": {
+		"props": {
+			"value": "1,250,000",
+			"unit": "rows",
+			"label": "Maximum export size",
+			"footnote": "",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/limits"
+			}
+		}
+	},
+	"no-value": {
+		"props": {
+			"value": "",
+			"unit": "days"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl-source": {
+		"lang": "ar",
+		"props": {
+			"value": "١٠–٢٠",
+			"unit": "دقيقة",
+			"label": "الوقت اللازم",
+			"footnote": "راجع الدليل",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "centered"
+		}
 	}
 }

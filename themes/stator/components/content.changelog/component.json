@@ -1,0 +1,1383 @@
+{
+	"componentId": "content.changelog",
+	"contractVersion": 1,
+	"name": "Changelog",
+	"description": "Write release notes directly on a page. Set a version or date, add an optional screenshot and list additions, changes and fixes. Readers can find just the fixes across releases.",
+	"category": "content",
+	"tags": [
+		"changelog",
+		"release notes",
+		"updates",
+		"versions",
+		"what’s new",
+		"software"
+	],
+	"icon": "history",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 80
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What’s new in Taskline",
+			"maxLength": 160,
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Follow changes to the board, your inbox and the weekly summary.",
+			"maxLength": 400,
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Releases",
+			"itemLabel": "Release",
+			"titleField": "title",
+			"description": "Put the latest release first. Leave an empty category blank to skip it.",
+			"fields": {
+				"version": {
+					"type": "string",
+					"label": "Version",
+					"default": "",
+					"maxLength": 32,
+					"description": "For example, 2.1.0 or Spring. Leave blank for dated notes."
+				},
+				"date": {
+					"type": "string",
+					"label": "Release date",
+					"default": "",
+					"format": "date"
+				},
+				"title": {
+					"type": "string",
+					"label": "Headline",
+					"default": "Release headline",
+					"maxLength": 160,
+					"sampleDefault": true
+				},
+				"summary": {
+					"type": "string",
+					"label": "Summary",
+					"default": "",
+					"maxLength": 440,
+					"multiline": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Screenshot",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Shown in full between the summary and changes."
+				},
+				"added": {
+					"type": "richtext",
+					"label": "Added",
+					"default": [],
+					"codeForm": "blocks"
+				},
+				"changed": {
+					"type": "richtext",
+					"label": "Changed",
+					"default": [],
+					"codeForm": "blocks"
+				},
+				"fixed": {
+					"type": "richtext",
+					"label": "Fixed",
+					"default": [],
+					"codeForm": "blocks"
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Release link label",
+					"default": "",
+					"maxLength": 80
+				},
+				"link": {
+					"type": "link",
+					"label": "Release link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "release-1",
+					"version": "2.4",
+					"date": "2026-03-09",
+					"title": "See what carried over",
+					"summary": "The weekly summary now explains which tasks moved and which ones still need a date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Open a carried task to see its previous due date and the reason it moved."
+								}
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Projects with a blocked task come first in the summary."
+								}
+							]
+						}
+					],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "2.3",
+					"date": "2026-02-19",
+					"title": "Keep review requests together",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look under Reviews in your inbox to see every draft waiting for you."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Approving a draft now clears its request on every device."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-3",
+					"version": "2.2",
+					"date": "2026-01-26",
+					"title": "Move a task across weeks",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Drag a task to the next week to move its dependants with it."
+								}
+							]
+						}
+					],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Due dates stay on the day you picked when a teammate works in a different time zone."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 24,
+			"sampleDefault": true
+		},
+		"showFilter": {
+			"type": "boolean",
+			"label": "Filter by change",
+			"default": true,
+			"description": "Show filters when there are two or more kinds of changes. A filter shows only the matching notes."
+		},
+		"showImages": {
+			"type": "boolean",
+			"label": "Show screenshots",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "inline"
+					},
+					"value": false
+				}
+			]
+		},
+		"pinVersions": {
+			"type": "boolean",
+			"label": "Keep version in view",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				}
+			],
+			"description": "Keep the version and date in view beside long notes on tall screens."
+		},
+		"latestLabel": {
+			"type": "string",
+			"label": "Latest release label",
+			"default": "Latest",
+			"maxLength": 42,
+			"description": "Shown beside the first release only. Clear the label to remove the mark."
+		},
+		"markColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Latest release marker",
+			"default": {
+				"token": "color.brand"
+			},
+			"description": "Only the dot changes colour. The words keep the text colour."
+		},
+		"filterLabel": {
+			"type": "string",
+			"label": "Filter label",
+			"default": "Show changes",
+			"maxLength": 96,
+			"group": "Labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFilter",
+						"equals": true
+					}
+				}
+			]
+		},
+		"allLabel": {
+			"type": "string",
+			"label": "All changes button",
+			"default": "All changes",
+			"maxLength": 56,
+			"group": "Labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFilter",
+						"equals": true
+					}
+				}
+			]
+		},
+		"addedLabel": {
+			"type": "string",
+			"label": "Additions",
+			"default": "Added",
+			"maxLength": 56,
+			"group": "Labels"
+		},
+		"changedLabel": {
+			"type": "string",
+			"label": "Changes",
+			"default": "Changed",
+			"maxLength": 56,
+			"group": "Labels"
+		},
+		"fixedLabel": {
+			"type": "string",
+			"label": "Fixes",
+			"default": "Fixed",
+			"maxLength": 56,
+			"group": "Labels"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Closing button label",
+			"default": "",
+			"maxLength": 80
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Closing button",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.version",
+		"items.title",
+		"items.summary",
+		"items.image",
+		"items.added",
+		"items.changed",
+		"items.fixed",
+		"items.linkLabel",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "entry",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "version",
+											"tag": "p",
+											"text": {
+												"$item": "version"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "date",
+											"tag": "p",
+											"text": {
+												"$item": "date"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "title",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "summary",
+											"tag": "p",
+											"text": {
+												"$item": "summary"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-details",
+											"tag": "dl",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-added",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "addedLabel",
+															"tag": "dt",
+															"text": {
+																"$prop": "addedLabel"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-added-text",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "rich",
+																	"id": "added",
+																	"text": {
+																		"$item": "added"
+																	}
+																}
+															]
+														}
+													],
+													"when": {
+														"$item": "added"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-changed",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "changedLabel",
+															"tag": "dt",
+															"text": {
+																"$prop": "changedLabel"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-changed-text",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "rich",
+																	"id": "changed",
+																	"text": {
+																		"$item": "changed"
+																	}
+																}
+															]
+														}
+													],
+													"when": {
+														"$item": "changed"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-fixed",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "fixedLabel",
+															"tag": "dt",
+															"text": {
+																"$prop": "fixedLabel"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-fixed-text",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "rich",
+																	"id": "fixed",
+																	"text": {
+																		"$item": "fixed"
+																	}
+																}
+															]
+														}
+													],
+													"when": {
+														"$item": "fixed"
+													}
+												}
+											]
+										},
+										{
+											"kind": "link",
+											"id": "entryLink",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "secondary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"controls": {
+			"nodeId": "controls",
+			"label": "Change filters",
+			"styleControls": [
+				"columnGap",
+				"rowGap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Releases",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"versionShare": {
+					"css": "--changes-share",
+					"kind": "number",
+					"label": "Version column",
+					"description": "Twelfths of the wide layout reserved for the version and date.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"label": "More room for notes",
+							"value": 3
+						},
+						{
+							"label": "Regular",
+							"value": 4
+						},
+						{
+							"label": "Wider version",
+							"value": 5
+						}
+					]
+				},
+				"rowSpace": {
+					"css": "--changes-spacing",
+					"kind": "number",
+					"label": "Release spacing",
+					"description": "Space above and below each release as a percentage of the usual space.",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Tight",
+							"value": 50
+						},
+						{
+							"label": "Regular",
+							"value": 100
+						},
+						{
+							"label": "Open",
+							"value": 150
+						}
+					]
+				},
+				"pictureWidth": {
+					"css": "--changes-picture",
+					"kind": "number",
+					"label": "Screenshot width",
+					"description": "Maximum percentage of the notes column the screenshot can fill.",
+					"min": 40,
+					"max": 100,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Small",
+							"value": 40
+						},
+						{
+							"label": "Medium",
+							"value": 70
+						},
+						{
+							"label": "Full",
+							"value": 100
+						}
+					]
+				}
+			}
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Release",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"border",
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"meta": {
+			"nodeId": "meta",
+			"label": "Version and date",
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			],
+			"list": "items"
+		},
+		"version": {
+			"nodeId": "version",
+			"label": "Version",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Release date",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"latest": {
+			"nodeId": "latest",
+			"label": "Latest label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Release notes",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Headline",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Summary",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Screenshot",
+			"styleControls": [
+				"border",
+				"radius",
+				"shadow"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Change labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"added": {
+			"nodeId": "added",
+			"label": "Added",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"changed": {
+			"nodeId": "changed",
+			"label": "Changed",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"fixed": {
+			"nodeId": "fixed",
+			"label": "Fixed",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"entryLink": {
+			"nodeId": "entryLink",
+			"label": "Release link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Closing button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "ledger",
+			"options": {
+				"ledger": {
+					"label": "Version beside notes"
+				},
+				"inline": {
+					"label": "Reading column"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"changes",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"changes__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"changes__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"changes__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"changes__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"changes__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ol",
+						"classes": [
+							"changes__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"changes__entry"
+								],
+								"part": "entry",
+								"each": "items",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"changes__meta"
+										],
+										"part": "meta",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"changes__version"
+												],
+												"part": "version",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "version"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"changes__date"
+												],
+												"part": "date",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.76
+													}
+												},
+												"text": {
+													"field": "date"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"changes__latest"
+												],
+												"part": "latest",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow"
+													}
+												},
+												"text": {
+													"prop": "latestLabel"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"changes__notes"
+										],
+										"part": "notes",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"changes__title"
+												],
+												"part": "title",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"changes__summary"
+												],
+												"part": "summary",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.76
+													}
+												},
+												"text": {
+													"field": "summary"
+												}
+											},
+											{
+												"tag": "dl",
+												"classes": [
+													"changes__details"
+												],
+												"children": [
+													{
+														"tag": "div",
+														"classes": [
+															"changes__line"
+														],
+														"children": [
+															{
+																"tag": "dt",
+																"classes": [
+																	"changes__label"
+																],
+																"part": "label",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.eyebrow",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		},
+																		"opacity": 0.76
+																	}
+																},
+																"text": {
+																	"prop": "addedLabel"
+																}
+															},
+															{
+																"tag": "dd",
+																"classes": [
+																	"changes__text"
+																],
+																"part": "added",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.body"
+																	}
+																},
+																"text": {
+																	"field": "added",
+																	"rich": true
+																}
+															}
+														]
+													},
+													{
+														"tag": "div",
+														"classes": [
+															"changes__line"
+														],
+														"children": [
+															{
+																"tag": "dt",
+																"classes": [
+																	"changes__label"
+																],
+																"part": "label",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.eyebrow",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		},
+																		"opacity": 0.76
+																	}
+																},
+																"text": {
+																	"prop": "changedLabel"
+																}
+															},
+															{
+																"tag": "dd",
+																"classes": [
+																	"changes__text"
+																],
+																"part": "changed",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.body"
+																	}
+																},
+																"text": {
+																	"field": "changed",
+																	"rich": true
+																}
+															}
+														]
+													},
+													{
+														"tag": "div",
+														"classes": [
+															"changes__line"
+														],
+														"children": [
+															{
+																"tag": "dt",
+																"classes": [
+																	"changes__label"
+																],
+																"part": "label",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.eyebrow",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		},
+																		"opacity": 0.76
+																	}
+																},
+																"text": {
+																	"prop": "fixedLabel"
+																}
+															},
+															{
+																"tag": "dd",
+																"classes": [
+																	"changes__text"
+																],
+																"part": "fixed",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.body"
+																	}
+																},
+																"text": {
+																	"field": "fixed",
+																	"rich": true
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "Two versions of an offline notebook",
+			"props": {
+				"heading": "What’s new in the notebook",
+				"lead": "",
+				"items": [
+					{
+						"title": "Write without a connection",
+						"version": "1.1",
+						"added": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Save a new entry offline. It syncs the next time you open the app online."
+									}
+								]
+							}
+						]
+					},
+					{
+						"title": "Faster exports",
+						"version": "1.0.1",
+						"fixed": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "An export now finishes even if you close the notebook."
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	]
+}

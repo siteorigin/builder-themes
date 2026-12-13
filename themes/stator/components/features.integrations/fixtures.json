@@ -1,0 +1,2084 @@
+{
+	"with-guides": {
+		"props": {
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "Calendar feed",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "Set up calendar feed",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/0"
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "Email to task",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "Set up email to task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/1"
+					}
+				},
+				{
+					"id": "tool-2",
+					"name": "Spreadsheet import",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Data",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "Set up spreadsheet import",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/2"
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "Team chat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Messages",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "Set up team chat",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/3"
+					}
+				},
+				{
+					"id": "tool-4",
+					"name": "Time tracking",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Planning",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "Set up time tracking",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/4"
+					}
+				},
+				{
+					"id": "tool-5",
+					"name": "Webhooks",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Data",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "Set up webhooks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/5"
+					}
+				}
+			],
+			"eyebrow": "Connections",
+			"actionLabel": "Request an integration",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "default"
+		}
+	},
+	"soft-grid": {
+		"props": {
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "Calendar feed",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "Set up calendar feed",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/0"
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "Email to task",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "Set up email to task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/1"
+					}
+				},
+				{
+					"id": "tool-2",
+					"name": "Spreadsheet import",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Data",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "Set up spreadsheet import",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/2"
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "Team chat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Messages",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "Set up team chat",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/3"
+					}
+				},
+				{
+					"id": "tool-4",
+					"name": "Time tracking",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Planning",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "Set up time tracking",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/4"
+					}
+				},
+				{
+					"id": "tool-5",
+					"name": "Webhooks",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Data",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "Set up webhooks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/5"
+					}
+				}
+			],
+			"actionLabel": "Request an integration",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"dark-grid": {
+		"props": {
+			"controls": "both",
+			"searchLabel": "Find a connection",
+			"placeholder": "Search by task, tool or plan",
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "Calendar feed",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "Set up calendar feed",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/0"
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "Email to task",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "Set up email to task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/1"
+					}
+				},
+				{
+					"id": "tool-2",
+					"name": "Spreadsheet import",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Data",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "Set up spreadsheet import",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/2"
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "Team chat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Messages",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "Set up team chat",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/3"
+					}
+				},
+				{
+					"id": "tool-4",
+					"name": "Time tracking",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Planning",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "Set up time tracking",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/4"
+					}
+				},
+				{
+					"id": "tool-5",
+					"name": "Webhooks",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Data",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "Set up webhooks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/5"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"single": {
+		"props": {
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "Calendar feed",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "Set up calendar feed",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/0"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"pair": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "Calendar feed",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "Email to task",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"actionLabel": "Request an integration",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {}
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"showMarks": false,
+			"controls": "off",
+			"showAvailability": false
+		},
+		"variants": {}
+	},
+	"no-destinations": {
+		"props": {
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "Calendar feed",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "Read guide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "Email to task",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					}
+				}
+			],
+			"actionLabel": "Get in touch"
+		},
+		"variants": {}
+	},
+	"search-only": {
+		"props": {
+			"controls": "search",
+			"showAvailability": false,
+			"items": [
+				{
+					"id": "tool-1",
+					"name": "Échéances",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-4",
+					"name": "Jalapeño",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Planning",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-2",
+					"name": "Données",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Data",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"categories-only": {
+		"props": {
+			"controls": "categories",
+			"filterStyle": "buttons",
+			"items": [
+				{
+					"id": "tool-1",
+					"name": "Email to task",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-2",
+					"name": "Spreadsheet import",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": " messages ",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "Team chat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-4",
+					"name": "Time tracking",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Planning",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"menu": {
+		"props": {
+			"filterStyle": "menu",
+			"allLabel": "Show all connected services",
+			"filterLabel": "Team activity",
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "Calendar feed",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "Set up calendar feed",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/0"
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "Email to task",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "Set up email to task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/1"
+					}
+				},
+				{
+					"id": "tool-2",
+					"name": "Spreadsheet import",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Data",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "Set up spreadsheet import",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/2"
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "Team chat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Messages",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "Set up team chat",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/3"
+					}
+				},
+				{
+					"id": "tool-4",
+					"name": "Time tracking",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Planning",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "Set up time tracking",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/4"
+					}
+				},
+				{
+					"id": "tool-5",
+					"name": "Webhooks",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Data",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "Set up webhooks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/connect/5"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"mixed-logos": {
+		"props": {
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "Calendar feed",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Timeline"
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "Email to task",
+					"image": {
+						"assetId": "@media:trailnote-note",
+						"alt": "Note"
+					},
+					"icon": "",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-2",
+					"name": "Spreadsheet import",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "",
+					"category": "Data",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "Team chat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Messages",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:markSize": 64,
+					"var:rowSpace": 140
+				}
+			}
+		}
+	},
+	"grid-logos": {
+		"props": {
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "Calendar feed",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Timeline"
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "Email to task",
+					"image": {
+						"assetId": "@media:trailnote-note",
+						"alt": "Note"
+					},
+					"icon": "",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-2",
+					"name": "Spreadsheet import",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "",
+					"category": "Data",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "Team chat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Messages",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:markSize": 24,
+					"var:rowSpace": 60
+				}
+			}
+		}
+	},
+	"partial": {
+		"props": {
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "Email to task",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "",
+					"description": "",
+					"availability": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-2",
+					"name": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "",
+					"category": "",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "",
+					"category": "",
+					"description": "",
+					"availability": "",
+					"linkLabel": "Read the other guides",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"full": {
+		"props": {
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "Calendar feed 1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "Email to task 2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-2",
+					"name": "Spreadsheet import 3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Data",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "Team chat 4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Reviews",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-4",
+					"name": "Time tracking 5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Notes",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-5",
+					"name": "Webhooks 6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Import",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-6",
+					"name": "Calendar feed 7",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Export",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-7",
+					"name": "Email to task 8",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Events",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-8",
+					"name": "Spreadsheet import 9",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Planning",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-9",
+					"name": "Team chat 10",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Messages",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-10",
+					"name": "Time tracking 11",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Data",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-11",
+					"name": "Webhooks 12",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Reviews",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-12",
+					"name": "Calendar feed 13",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Notes",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-13",
+					"name": "Email to task 14",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Import",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-14",
+					"name": "Spreadsheet import 15",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Export",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-15",
+					"name": "Team chat 16",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Events",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-16",
+					"name": "Time tracking 17",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Planning",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-17",
+					"name": "Webhooks 18",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Messages",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-18",
+					"name": "Calendar feed 19",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Data",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-19",
+					"name": "Email to task 20",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Reviews",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-20",
+					"name": "Spreadsheet import 21",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Notes",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-21",
+					"name": "Team chat 22",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Import",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-22",
+					"name": "Time tracking 23",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Export",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-23",
+					"name": "Webhooks 24",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Events",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-24",
+					"name": "Calendar feed 25",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-25",
+					"name": "Email to task 26",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-26",
+					"name": "Spreadsheet import 27",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Data",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-27",
+					"name": "Team chat 28",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Reviews",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-28",
+					"name": "Time tracking 29",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Notes",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-29",
+					"name": "Webhooks 30",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Import",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-30",
+					"name": "Calendar feed 31",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Export",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-31",
+					"name": "Email to task 32",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Events",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-32",
+					"name": "Spreadsheet import 33",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Planning",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-33",
+					"name": "Team chat 34",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Messages",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-34",
+					"name": "Time tracking 35",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Data",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-35",
+					"name": "Webhooks 36",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Reviews",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-36",
+					"name": "Calendar feed 37",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Notes",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-37",
+					"name": "Email to task 38",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Import",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-38",
+					"name": "Spreadsheet import 39",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Export",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-39",
+					"name": "Team chat 40",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Events",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-40",
+					"name": "Time tracking 41",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Planning",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-41",
+					"name": "Webhooks 42",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Messages",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-42",
+					"name": "Calendar feed 43",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Data",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-43",
+					"name": "Email to task 44",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Reviews",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-44",
+					"name": "Spreadsheet import 45",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Notes",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-45",
+					"name": "Team chat 46",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Import",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-46",
+					"name": "Time tracking 47",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Export",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-47",
+					"name": "Webhooks 48",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Events",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"controls": "both"
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Connect the tools your team relies on, from the first request through to the last review",
+			"lead": "Keep a record of each review, including the changes made after approval. See which connections you can use on your current plan and how to set each one up.",
+			"items": [
+				{
+					"id": "tool-2",
+					"name": "Annual project allocation and capacity planning spreadsheets",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Spreadsheets and reporting",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "Team and Business with the reporting module",
+					"linkLabel": "Read the guide to importing an allocation spreadsheet",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "InterdepartmentalCustomerServiceRoutingAndRequestTracking",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Communication",
+					"description": "AnIncomingMessageWithAnUnusuallyLongUnbrokenReferenceNumber321643788589823589494488894759645734",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-5",
+					"name": "Webhooks",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "  COMMUNICATION  ",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Request an integration",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {}
+	},
+	"long-grid": {
+		"props": {
+			"heading": "Connect the tools your team relies on, from the first request through to the last review",
+			"lead": "Keep a record of each review, including the changes made after approval. See which connections you can use on your current plan and how to set each one up.",
+			"items": [
+				{
+					"id": "tool-2",
+					"name": "Annual project allocation and capacity planning spreadsheets",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Spreadsheets and reporting",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "Team and Business with the reporting module",
+					"linkLabel": "Read the guide to importing an allocation spreadsheet",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "InterdepartmentalCustomerServiceRoutingAndRequestTracking",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Communication",
+					"description": "AnIncomingMessageWithAnUnusuallyLongUnbrokenReferenceNumber321643788589823589494488894759645734",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-5",
+					"name": "Webhooks",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "  COMMUNICATION  ",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Request an integration",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"controls": "both",
+			"filterStyle": "buttons",
+			"showMarks": false
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "الأدوات",
+			"heading": "التكامل مع التطبيقات",
+			"lead": "اربط أدوات فريقك بالمشروع.",
+			"filterLabel": "اختر الفئة",
+			"allLabel": "الكل",
+			"searchLabel": "ابحث عن أداة",
+			"emptyMessage": "لا توجد نتائج مطابقة.",
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "التقويم",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "التخطيط",
+					"description": "أضف مواعيد تسليم المهام إلى تقويمك.",
+					"availability": "كل الخطط",
+					"linkLabel": "دليل التقويم",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/calendar"
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "البريد",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "الرسائل",
+					"description": "حوّل رسائل العملاء إلى مهام.",
+					"availability": "كل الخطط",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "المحادثة",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "الرسائل",
+					"description": "أبلغ الفريق عند اكتمال المراجعة.",
+					"availability": "خطة الفريق",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"rtl-grid": {
+		"props": {
+			"eyebrow": "الأدوات",
+			"heading": "التكامل مع التطبيقات",
+			"lead": "اربط أدوات فريقك بالمشروع.",
+			"filterLabel": "اختر الفئة",
+			"allLabel": "الكل",
+			"searchLabel": "ابحث عن أداة",
+			"emptyMessage": "لا توجد نتائج مطابقة.",
+			"items": [
+				{
+					"id": "tool-0",
+					"name": "التقويم",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "التخطيط",
+					"description": "أضف مواعيد تسليم المهام إلى تقويمك.",
+					"availability": "كل الخطط",
+					"linkLabel": "دليل التقويم",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/calendar"
+					}
+				},
+				{
+					"id": "tool-1",
+					"name": "البريد",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "الرسائل",
+					"description": "حوّل رسائل العملاء إلى مهام.",
+					"availability": "كل الخطط",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "tool-3",
+					"name": "المحادثة",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "الرسائل",
+					"description": "أبلغ الفريق عند اكتمال المراجعة.",
+					"availability": "خطة الفريق",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"controls": "both",
+			"filterStyle": "menu"
+		},
+		"variants": {
+			"layout": "grid"
+		},
+		"lang": "ar"
+	}
+}

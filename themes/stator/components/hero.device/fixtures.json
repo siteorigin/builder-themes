@@ -231,13 +231,13 @@
 			],
 			"image": {
 				"assetId": "@media:trailnote-note",
-				"alt": "The product on screen"
+				"alt": "A note pinned at the stile with a picture of wild garlic and two tags"
 			},
 			"imageSecondary": {
 				"assetId": "@media:trailnote-share",
-				"alt": "The product on screen"
+				"alt": "Share the walk as a link, a PDF or a GPX route"
 			},
-			"caption": "Sample screens. The tasks and names are made up."
+			"caption": "A note at the stile and the sharing options for the whole walk."
 		},
 		"overrides": {
 			"phone": {
@@ -276,13 +276,13 @@
 			],
 			"image": {
 				"assetId": "@media:trailnote-note",
-				"alt": "The product on screen"
+				"alt": "A note pinned at the stile with a picture of wild garlic and two tags"
 			},
 			"imageSecondary": {
 				"assetId": "@media:trailnote-share",
-				"alt": "The product on screen"
+				"alt": "Share the walk as a link, a PDF or a GPX route"
 			},
-			"caption": "Sample screens. The tasks and names are made up."
+			"caption": "A note at the stile and the sharing options for the whole walk."
 		},
 		"variants": {
 			"tone": "stage"
@@ -302,6 +302,183 @@
 				"base": {
 					"maxWidth": "16rem"
 				}
+			}
+		}
+	},
+	"stage-pair": {
+		"props": {
+			"eyebrow": "A notes app for walks",
+			"heading": "Pin a note where you found it",
+			"lead": "Take a photo, add a note and find it again on the map.",
+			"image": {
+				"assetId": "@media:trailnote-map",
+				"alt": "The Heron Hill loop with three numbered notes, a list of stops and an Add note button"
+			},
+			"imageSecondary": {
+				"assetId": "@media:trailnote-note",
+				"alt": "A note pinned at the stile with a picture of wild garlic and two tags"
+			},
+			"stores": [
+				{
+					"id": "s0",
+					"platform": "ios",
+					"label": "Download for iPhone or iPad",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/download/0"
+					}
+				},
+				{
+					"id": "s1",
+					"platform": "android",
+					"label": "Download for Android phones and tablets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/download/1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"stage-long": {
+		"props": {
+			"eyebrow": "A notes app for walks",
+			"heading": "Save every turning, landmark and observation on the way from the station to the hilltop",
+			"lead": "Use a saved map to record where the path crosses the river, where the next group should turn and what to look for on the way back. Share the route and notes with the next person on the walk.",
+			"image": {
+				"assetId": "@media:trailnote-map",
+				"alt": "The Heron Hill loop with three numbered notes, a list of stops and an Add note button"
+			},
+			"imageSecondary": {
+				"assetId": "@media:trailnote-note",
+				"alt": "A note pinned at the stile with a picture of wild garlic and two tags"
+			},
+			"stores": [
+				{
+					"id": "s0",
+					"platform": "ios",
+					"label": "Download for iPhone or iPad",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/download/0"
+					}
+				},
+				{
+					"id": "s1",
+					"platform": "android",
+					"label": "Download for Android phones and tablets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/download/1"
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "other",
+					"label": "View walks in your browser",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/download/2"
+					}
+				},
+				{
+					"id": "s3",
+					"platform": "other",
+					"label": "Get the desktop companion",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/download/3"
+					}
+				}
+			],
+			"storesNote": "Open the walk on your phone before you leave. Save the map and the notes for the part of the walk with no signal."
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"stage-caption": {
+		"variants": {
+			"tone": "stage",
+			"layout": "centered"
+		},
+		"props": {
+			"eyebrow": "A notes app for walks",
+			"heading": "Pin a note where you found it",
+			"lead": "Take a photo, add a note and find it again on the map.",
+			"image": {
+				"assetId": "@media:trailnote-map",
+				"alt": "The Heron Hill loop with three numbered notes, a list of stops and an Add note button"
+			},
+			"imageSecondary": {
+				"assetId": "@media:trailnote-note",
+				"alt": "A note pinned at the stile with a picture of wild garlic and two tags"
+			},
+			"stores": [
+				{
+					"id": "s0",
+					"platform": "ios",
+					"label": "Download for iPhone or iPad",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/download/0"
+					}
+				},
+				{
+					"id": "s1",
+					"platform": "android",
+					"label": "Download for Android phones and tablets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/download/1"
+					}
+				}
+			],
+			"caption": "An example walk around Heron Hill. The numbers on the route match the notes below the map."
+		}
+	},
+	"second-only": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"imageSecondary": {
+				"assetId": "@media:trailnote-note",
+				"alt": "A note pinned at the stile with a picture of wild garlic and two tags"
+			},
+			"caption": "Wild garlic beside the path on Heron Hill."
+		}
+	},
+	"wide-picture": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "A task moving from This week to In review on the project board"
+			}
+		}
+	},
+	"unlinked-only": {
+		"props": {
+			"stores": [
+				{
+					"id": "s0",
+					"platform": "ios",
+					"label": "Download for iPhone or iPad",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:trailnote-map",
+				"alt": "The Heron Hill loop with three numbered notes, a list of stops and an Add note button"
 			}
 		}
 	}

@@ -74,7 +74,8 @@
 			"type": "boolean",
 			"label": "Show tab icons",
 			"default": true,
-			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
+			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given.",
+			"group": "Navigation"
 		},
 		"tabs": {
 			"type": "list",
@@ -87,7 +88,8 @@
 					"type": "string",
 					"label": "Tab label",
 					"default": "Tab",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 80
 				},
 				"summary": {
 					"type": "string",
@@ -104,7 +106,7 @@
 				"heading": {
 					"type": "string",
 					"label": "Heading",
-					"default": "What this tab covers",
+					"default": "An inbox for reviews",
 					"sampleDefault": true
 				},
 				"copy": {
@@ -115,7 +117,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Say what this involves and who it is for, in a sentence or two."
+									"text": "See the draft and the reviewer’s notes on the same task. Approve it or ask for another pass."
 								}
 							]
 						}
@@ -126,7 +128,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 100
 				},
 				"actionLink": {
 					"type": "link",
@@ -151,7 +154,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the image above on phones."
+					"description": "On a phone this replaces the larger picture. With no other picture, this one shows at every width."
 				}
 			},
 			"default": [
@@ -276,9 +279,91 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 1,
 			"max": 6,
 			"sampleDefault": true
+		},
+		"initialTab": {
+			"type": "number",
+			"label": "Open tab",
+			"description": "Start on this tab, counting from 1. A shorter list starts on its last tab.",
+			"min": 1,
+			"max": 6,
+			"default": 1,
+			"step": 1,
+			"group": "Navigation"
+		},
+		"phoneTabs": {
+			"type": "enum",
+			"label": "Phone navigation",
+			"options": [
+				{
+					"value": "pairs",
+					"label": "Two across"
+				},
+				{
+					"value": "row",
+					"label": "Scrolling row"
+				}
+			],
+			"default": "pairs",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "wide"
+					}
+				}
+			],
+			"group": "Navigation"
+		},
+		"pictureFit": {
+			"type": "enum",
+			"default": "cover",
+			"label": "Picture fit",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Show the entire interface or enlarge a detail to fill the frame. A separate phone picture always shows in full.",
+			"group": "Pictures"
+		},
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the centre of the rings under the copy or towards the end of the section. Turn them off for a solid background.",
+			"group": "Stage",
+			"default": "end",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "stage"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -290,7 +375,8 @@
 		"tabs.heading",
 		"tabs.copy",
 		"tabs.actionLabel",
-		"tabs.image"
+		"tabs.image",
+		"tabs.imagePhone"
 	],
 	"outline": {
 		"root": {
@@ -344,7 +430,7 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-label",
+											"id": "tabLabel",
 											"tag": "span",
 											"text": {
 												"$item": "label"
@@ -352,7 +438,7 @@
 										},
 										{
 											"kind": "text",
-											"id": "md-summary",
+											"id": "summary",
 											"tag": "span",
 											"text": {
 												"$item": "summary"
@@ -378,7 +464,7 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-heading",
+											"id": "title",
 											"tag": "h3",
 											"text": {
 												"$item": "heading"
@@ -397,7 +483,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "md-action",
+											"id": "action",
 											"link": {
 												"$item": "actionLink"
 											},
@@ -598,15 +684,22 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
 		},
 		"tab": {
 			"nodeId": "tab",
@@ -631,7 +724,8 @@
 			"label": "Caption text",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"list": "tabs"
 		},
 		"titleColumn": {
 			"nodeId": "titleColumn",
@@ -642,6 +736,64 @@
 			"nodeId": "leadColumn",
 			"label": "Lead column",
 			"styleControls": []
+		},
+		"phoneImage": {
+			"nodeId": "phoneImage",
+			"label": "Phone picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Caption heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Caption link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Tab summary",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
+		},
+		"tabLabel": {
+			"nodeId": "tabLabel",
+			"label": "Tab label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
 		}
 	},
 	"fullListingOnly": true,
@@ -704,5 +856,16 @@
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"tabs.actionLabel": {
+			"has": [
+				"tabs.actionLink"
+			]
+		}
+	},
+	"clippedPictures": [
+		"image",
+		"phoneImage"
+	]
 }

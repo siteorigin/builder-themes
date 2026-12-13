@@ -2,7 +2,7 @@
 	"componentId": "block.table",
 	"contractVersion": 1,
 	"name": "Table",
-	"description": "A table with named columns and an optional caption, such as a price list, a timetable or a comparison, with no heading or section of its own. Every cell keeps its column header, and a wide table scrolls sideways on a phone. A block: it goes inside a column, a grid cell or a component’s slot, or into a design that supplies the heading and spacing around it.",
+	"description": "A table for a column or card, with an optional caption and a compact setting for a long list. The first column can stay in view as readers scroll.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -112,7 +112,15 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": true
+			"default": true,
+			"description": "Use this for a column of names or labels. The first column stays visible when the rest scrolls sideways."
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Message for an empty table",
+			"default": "",
+			"description": "Optional. Shown in place of the table when it has no rows.",
+			"maxLength": 180
 		}
 	},
 	"parts": {
@@ -192,5 +200,8 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"copyFields": [
+		"emptyMessage"
+	]
 }

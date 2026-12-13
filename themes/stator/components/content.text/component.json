@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "A heading beside rich text, above it or together in a centred reading column. Keep the heading in view while a long guide scrolls.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -12,7 +12,10 @@
 		"story",
 		"prose",
 		"policy",
-		"terms"
+		"terms",
+		"guide",
+		"reading",
+		"documentation"
 	],
 	"icon": "type",
 	"properties": {
@@ -25,7 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Work moves when everyone can see it",
+			"default": "Follow a task from start to finish",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +71,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Taskline keeps each piece of work in one place: who owns it, when it is due and what it is waiting on. Nothing lives in a side thread or a status meeting."
+							"text": "Open a task to see who owns it, when it’s due and what’s holding it up."
 						}
 					]
 				},
@@ -76,13 +79,43 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Plan the week on a shared board, assign each task to one person, and review finished work before it ships. Everything a teammate needs to pick it up is on the task."
+							"text": "Move it into review when the work is ready. The reviewer can ask for a change or mark it done. Both replies stay on the task, next to the work."
 						}
 					]
 				}
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true
+		},
+		"pinHeading": {
+			"type": "boolean",
+			"label": "Keep the heading in view",
+			"description": "Hold the heading below the site header while the copy scrolls on larger screens.",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		},
+		"leadParagraph": {
+			"type": "boolean",
+			"label": "Enlarge the first paragraph",
+			"description": "Start with a short introduction in the lead text style. A list or heading at the start keeps its own size.",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "reading"
+					},
+					"value": true
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -166,6 +199,10 @@
 						{
 							"value": 5,
 							"label": "Text a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -176,6 +213,14 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -246,8 +291,128 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"reading": {
+					"label": "Reading column"
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"text",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"text__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"text__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"text__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"text__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"text__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"text__body",
+									"so-rich"
+								],
+								"part": "body",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

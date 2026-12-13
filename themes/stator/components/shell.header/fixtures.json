@@ -877,5 +877,1806 @@
 			"ctaStyle": "secondary",
 			"phoneMenu": "picker"
 		}
+	},
+	"rtl-board": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مسار",
+			"phoneMenu": "board",
+			"surface": "inverse",
+			"showSearch": true,
+			"links": [
+				{
+					"id": "p0",
+					"label": "المنتج",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "لوحات الفريق",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "كيف نخطط للأسبوع",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "الأسعار",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "قصص العملاء",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "مركز المساعدة",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/5"
+					}
+				},
+				{
+					"id": "p6",
+					"label": "تواصل معنا",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/6"
+					}
+				}
+			],
+			"ctaStyle": "secondary",
+			"ctaLabel": "ابدأ تجربتك المجانية",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			}
+		}
+	},
+	"rtl-words": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مسار",
+			"phoneMenu": "words",
+			"surface": "stage",
+			"showSearch": true,
+			"links": [
+				{
+					"id": "p0",
+					"label": "المنتج",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "لوحات الفريق",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "كيف نخطط للأسبوع",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "الأسعار",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "قصص العملاء",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "مركز المساعدة",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/5"
+					}
+				},
+				{
+					"id": "p6",
+					"label": "تواصل معنا",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/6"
+					}
+				}
+			],
+			"ctaStyle": "secondary",
+			"ctaLabel": "ابدأ تجربتك المجانية",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			}
+		}
+	},
+	"rtl-sheet": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مسار",
+			"phoneMenu": "sheet",
+			"surface": "stage",
+			"showSearch": true,
+			"links": [
+				{
+					"id": "p0",
+					"label": "المنتج",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "لوحات الفريق",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "كيف نخطط للأسبوع",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "الأسعار",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "قصص العملاء",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "مركز المساعدة",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/5"
+					}
+				},
+				{
+					"id": "p6",
+					"label": "تواصل معنا",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/6"
+					}
+				}
+			],
+			"ctaStyle": "secondary",
+			"ctaLabel": "ابدأ تجربتك المجانية",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			}
+		}
+	},
+	"rtl-picker": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مسار",
+			"phoneMenu": "picker",
+			"surface": "stage",
+			"showSearch": true,
+			"links": [
+				{
+					"id": "p0",
+					"label": "المنتج",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "لوحات الفريق",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "كيف نخطط للأسبوع",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "الأسعار",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "قصص العملاء",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "مركز المساعدة",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/5"
+					}
+				},
+				{
+					"id": "p6",
+					"label": "تواصل معنا",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/6"
+					}
+				}
+			],
+			"ctaStyle": "secondary",
+			"ctaLabel": "ابدأ تجربتك المجانية",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			}
+		}
+	},
+	"rtl-list": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مسار",
+			"phoneMenu": "list",
+			"surface": "inverse",
+			"showSearch": true,
+			"links": [
+				{
+					"id": "p0",
+					"label": "المنتج",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "لوحات الفريق",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "كيف نخطط للأسبوع",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "الأسعار",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "قصص العملاء",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "مركز المساعدة",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/5"
+					}
+				},
+				{
+					"id": "p6",
+					"label": "تواصل معنا",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/6"
+					}
+				}
+			],
+			"ctaStyle": "secondary",
+			"ctaLabel": "ابدأ تجربتك المجانية",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			}
+		}
+	},
+	"compact-menu": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "First service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Second service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Third service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"surface": "stage",
+			"desktopMenu": "compact",
+			"showSearch": true
+		}
+	},
+	"many-groups": {
+		"props": {
+			"ctaLabel": "Start free",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"links": [
+				{
+					"id": "p0",
+					"label": "Chapter 1",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Example 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Example 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Example 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Chapter 2",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "Example 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/5"
+					}
+				},
+				{
+					"id": "p6",
+					"label": "Example 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/6"
+					}
+				},
+				{
+					"id": "p7",
+					"label": "Example 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/7"
+					}
+				},
+				{
+					"id": "p8",
+					"label": "Chapter 3",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/8"
+					}
+				},
+				{
+					"id": "p9",
+					"label": "Example 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/9"
+					}
+				},
+				{
+					"id": "p10",
+					"label": "Example 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/10"
+					}
+				},
+				{
+					"id": "p11",
+					"label": "Example 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/11"
+					}
+				},
+				{
+					"id": "p12",
+					"label": "Chapter 4",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/12"
+					}
+				},
+				{
+					"id": "p13",
+					"label": "Example 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/13"
+					}
+				},
+				{
+					"id": "p14",
+					"label": "Example 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/14"
+					}
+				},
+				{
+					"id": "p15",
+					"label": "Example 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/15"
+					}
+				},
+				{
+					"id": "p16",
+					"label": "Chapter 5",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/16"
+					}
+				},
+				{
+					"id": "p17",
+					"label": "Example 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/17"
+					}
+				},
+				{
+					"id": "p18",
+					"label": "Example 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/18"
+					}
+				},
+				{
+					"id": "p19",
+					"label": "Example 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/19"
+					}
+				},
+				{
+					"id": "p20",
+					"label": "Chapter 6",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/20"
+					}
+				},
+				{
+					"id": "p21",
+					"label": "Example 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/21"
+					}
+				},
+				{
+					"id": "p22",
+					"label": "Example 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/22"
+					}
+				},
+				{
+					"id": "p23",
+					"label": "Example 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/23"
+					}
+				},
+				{
+					"id": "p24",
+					"label": "Chapter 7",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/24"
+					}
+				},
+				{
+					"id": "p25",
+					"label": "Example 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/25"
+					}
+				},
+				{
+					"id": "p26",
+					"label": "Example 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/26"
+					}
+				},
+				{
+					"id": "p27",
+					"label": "Example 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/27"
+					}
+				},
+				{
+					"id": "p28",
+					"label": "Chapter 8",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/28"
+					}
+				},
+				{
+					"id": "p29",
+					"label": "Example 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/29"
+					}
+				},
+				{
+					"id": "p30",
+					"label": "Example 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/30"
+					}
+				},
+				{
+					"id": "p31",
+					"label": "Example 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/31"
+					}
+				},
+				{
+					"id": "p32",
+					"label": "Chapter 9",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/32"
+					}
+				},
+				{
+					"id": "p33",
+					"label": "Example 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/33"
+					}
+				},
+				{
+					"id": "p34",
+					"label": "Example 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/34"
+					}
+				},
+				{
+					"id": "p35",
+					"label": "Example 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/35"
+					}
+				},
+				{
+					"id": "p36",
+					"label": "Chapter 10",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/36"
+					}
+				},
+				{
+					"id": "p37",
+					"label": "Example 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/37"
+					}
+				},
+				{
+					"id": "p38",
+					"label": "Example 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/38"
+					}
+				},
+				{
+					"id": "p39",
+					"label": "Example 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/39"
+					}
+				}
+			],
+			"phoneMenu": "board",
+			"surface": "surface",
+			"showSearch": true
+		}
+	},
+	"large-submenu": {
+		"props": {
+			"siteName": "Field log",
+			"links": [
+				{
+					"id": "p0",
+					"label": "Documentation",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Chapter 1",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Chapter 2",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Chapter 3",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Chapter 4",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "Chapter 5",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/5"
+					}
+				},
+				{
+					"id": "p6",
+					"label": "Chapter 6",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/6"
+					}
+				},
+				{
+					"id": "p7",
+					"label": "Chapter 7",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/7"
+					}
+				},
+				{
+					"id": "p8",
+					"label": "Chapter 8",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/8"
+					}
+				},
+				{
+					"id": "p9",
+					"label": "Chapter 9",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/9"
+					}
+				},
+				{
+					"id": "p10",
+					"label": "Chapter 10",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/10"
+					}
+				},
+				{
+					"id": "p11",
+					"label": "Chapter 11",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/11"
+					}
+				},
+				{
+					"id": "p12",
+					"label": "Chapter 12",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/12"
+					}
+				},
+				{
+					"id": "p13",
+					"label": "Chapter 13",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/13"
+					}
+				},
+				{
+					"id": "p14",
+					"label": "Chapter 14",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/14"
+					}
+				},
+				{
+					"id": "p15",
+					"label": "Chapter 15",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/15"
+					}
+				},
+				{
+					"id": "p16",
+					"label": "Chapter 16",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/16"
+					}
+				},
+				{
+					"id": "p17",
+					"label": "Chapter 17",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/17"
+					}
+				},
+				{
+					"id": "p18",
+					"label": "Chapter 18",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/18"
+					}
+				},
+				{
+					"id": "p19",
+					"label": "Chapter 19",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/19"
+					}
+				},
+				{
+					"id": "p20",
+					"label": "Chapter 20",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/20"
+					}
+				},
+				{
+					"id": "p21",
+					"label": "Chapter 21",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/21"
+					}
+				},
+				{
+					"id": "p22",
+					"label": "Chapter 22",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/22"
+					}
+				},
+				{
+					"id": "p23",
+					"label": "Chapter 23",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/23"
+					}
+				},
+				{
+					"id": "p24",
+					"label": "Chapter 24",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/24"
+					}
+				},
+				{
+					"id": "p25",
+					"label": "Chapter 25",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/25"
+					}
+				},
+				{
+					"id": "p26",
+					"label": "Chapter 26",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/26"
+					}
+				},
+				{
+					"id": "p27",
+					"label": "Chapter 27",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/27"
+					}
+				},
+				{
+					"id": "p28",
+					"label": "Chapter 28",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/28"
+					}
+				},
+				{
+					"id": "p29",
+					"label": "Chapter 29",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/29"
+					}
+				},
+				{
+					"id": "p30",
+					"label": "Chapter 30",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/30"
+					}
+				},
+				{
+					"id": "p31",
+					"label": "Chapter 31",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/31"
+					}
+				},
+				{
+					"id": "p32",
+					"label": "Chapter 32",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/32"
+					}
+				},
+				{
+					"id": "p33",
+					"label": "Chapter 33",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/33"
+					}
+				},
+				{
+					"id": "p34",
+					"label": "Chapter 34",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/34"
+					}
+				},
+				{
+					"id": "p35",
+					"label": "Chapter 35",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/35"
+					}
+				},
+				{
+					"id": "p36",
+					"label": "Chapter 36",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/36"
+					}
+				},
+				{
+					"id": "p37",
+					"label": "Chapter 37",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/37"
+					}
+				},
+				{
+					"id": "p38",
+					"label": "Chapter 38",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/38"
+					}
+				},
+				{
+					"id": "p39",
+					"label": "Chapter 39",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/39"
+					}
+				}
+			],
+			"surface": "stage"
+		}
+	},
+	"edge-submenu": {
+		"props": {
+			"ctaLabel": "Start free",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"siteName": "Paper",
+			"links": [
+				{
+					"id": "p0",
+					"label": "Projects",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Tiles",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Community",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Pricing",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Releases",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "Help",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/5"
+					}
+				},
+				{
+					"id": "p6",
+					"label": "Working together as a team with multiple contributors",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/6"
+					}
+				},
+				{
+					"id": "p7",
+					"label": "Export a project to your desktop",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/7"
+					}
+				}
+			],
+			"surface": "stage"
+		}
+	},
+	"oversized-words": {
+		"props": {
+			"siteName": "BranchkitCloudServicesEnterprises",
+			"ctaLabel": "StartYourFreeUnlimitedEnterpriseTrialWithoutAnyCommitment",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"links": [
+				{
+					"id": "p0",
+					"label": "RepositoryAuthenticationConfiguration",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "YourWorkspacePermissionsAndConfiguration",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Documentation",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Enterprise",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Help",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/4"
+					}
+				}
+			],
+			"showSearch": true,
+			"phoneMenu": "words"
+		}
+	},
+	"empty-links": {
+		"props": {
+			"siteName": "",
+			"links": [
+				{
+					"id": "p0",
+					"label": " ",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Work in progress",
+					"sub": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"ctaLabel": "Start",
+			"ctaLink": {
+				"type": "none",
+				"target": ""
+			},
+			"notice": "   ",
+			"noticeLabel": "Read",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/blog"
+			}
+		}
+	},
+	"missing-parent": {
+		"props": {
+			"ctaLabel": "Start free",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"links": [
+				{
+					"id": "p0",
+					"label": "  ",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Plan",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Build",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "About",
+					"sub": false,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help/3"
+					}
+				}
+			]
+		}
+	},
+	"name-and-logo": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "First service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Second service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Third service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"siteName": "Trailnote and the field notebook",
+			"logo": {
+				"assetId": "@media:trailnote-garlic",
+				"alt": "Trailnote"
+			},
+			"logoSize": "large",
+			"surface": "subtle"
+		}
+	},
+	"logo-alone": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "First service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Second service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Third service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"showSiteName": false,
+			"logo": {
+				"assetId": "@media:trailnote-map",
+				"alt": "Trailnote"
+			},
+			"logoSize": "small",
+			"surface": "stage"
+		}
+	},
+	"group-picker": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "A link with no page yet",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n2",
+					"label": "First page under it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Second page under it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Start free",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"phoneMenu": "picker",
+			"surface": "stage",
+			"showSearch": true
+		}
+	},
+	"text-only": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "First service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Second service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Third service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"siteName": "Taskline",
+			"showInitial": false,
+			"surface": "inverse",
+			"showSearch": true
+		}
+	},
+	"notice-menu": {
+		"props": {
+			"notice": "A longer notice that runs to the most the field allows, to show how the header holds two or three lines of it on a phone with its link after.",
+			"noticeLabel": "A longer link label for it",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"links": [
+				{
+					"id": "l0",
+					"label": "Features",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features"
+					},
+					"sub": false
+				},
+				{
+					"id": "l1",
+					"label": "Boards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boards"
+					},
+					"sub": true
+				},
+				{
+					"id": "l2",
+					"label": "Timelines and dependencies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/timelines"
+					},
+					"sub": true
+				},
+				{
+					"id": "l3",
+					"label": "Pricing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					},
+					"sub": false
+				},
+				{
+					"id": "l4",
+					"label": "Workflows",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workflows"
+					},
+					"sub": false
+				},
+				{
+					"id": "l5",
+					"label": "Help with moving a project from another tool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					},
+					"sub": false
+				},
+				{
+					"id": "l6",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"sub": false
+				}
+			],
+			"ctaLabel": "Start free",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"ctaStyle": "secondary",
+			"phoneMenu": "board",
+			"showSearch": true
+		}
 	}
 }

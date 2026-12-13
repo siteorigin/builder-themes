@@ -961,10 +961,10 @@
 					"annualPrice": "$0",
 					"annualNote": "per member",
 					"features": [],
-					"actionLabel": "",
+					"actionLabel": "Start free",
 					"actionLink": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/starter"
 					}
 				},
 				{
@@ -1213,6 +1213,1067 @@
 					"maxWidth": "18em"
 				}
 			}
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"annual-first": {
+		"props": {
+			"initialPeriod": "annual"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"members-from-default": {
+		"props": {
+			"initialMembers": 5
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"annual-invoice": {
+		"props": {
+			"initialPeriod": "annual",
+			"initialMembers": 5,
+			"annualUnit": "year",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"monthlyPrice": "$0",
+					"monthlyNote": "per member per month",
+					"annualPrice": "$0",
+					"annualNote": "per member per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"monthlyPrice": "$9",
+					"monthlyNote": "per member per month, billed monthly",
+					"annualPrice": "$90",
+					"annualNote": "per member per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"description": "For larger teams with several departments and admin needs.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per member per month, billed monthly",
+					"annualPrice": "$180",
+					"annualNote": "per member per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Team"
+									}
+								],
+								[
+									{
+										"text": "Roles and permissions"
+									}
+								],
+								[
+									{
+										"text": "Single sign-on"
+									}
+								],
+								[
+									{
+										"text": "Audit log"
+									}
+								],
+								[
+									{
+										"text": "Priority support"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rounded-month": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Who gets a task?",
+			"headingLevel": "h1",
+			"lead": "Guests don’t count as members.",
+			"initialMembers": 3,
+			"plans": [
+				{
+					"id": "plan-2",
+					"name": "Team",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$12",
+					"monthlyNote": "per member",
+					"annualPrice": "$99.99",
+					"annualNote": "per member per year",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"annualUnit": "year",
+			"initialPeriod": "annual"
+		}
+	},
+	"single-rate-same": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Who gets a task?",
+			"headingLevel": "h1",
+			"lead": "Guests don’t count as members.",
+			"initialMembers": 4,
+			"plans": [
+				{
+					"id": "plan-2",
+					"name": "Team",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "€12",
+					"monthlyNote": "per member",
+					"annualPrice": "€12",
+					"annualNote": "per member per year",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"annualUnit": "year"
+		}
+	},
+	"member-high": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Who gets a task?",
+			"headingLevel": "h1",
+			"lead": "Guests don’t count as members.",
+			"initialMembers": 9999,
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Starter",
+					"description": "",
+					"badge": "",
+					"memberLimit": 5,
+					"monthlyPrice": "$0",
+					"monthlyNote": "per member",
+					"annualPrice": "$0",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Team",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$12",
+					"monthlyNote": "per member",
+					"annualPrice": "$9",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Business",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$24",
+					"monthlyNote": "per member",
+					"annualPrice": "$18",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Multiple departments with separate workspaces and shared reporting",
+					"description": "",
+					"badge": "",
+					"memberLimit": 12,
+					"monthlyPrice": "$36.50",
+					"monthlyNote": "per member",
+					"annualPrice": "$31.25",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Annual membership",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "",
+					"monthlyNote": "per member",
+					"annualPrice": "$48",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-6",
+					"name": "Custom",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "Custom",
+					"monthlyNote": "",
+					"annualPrice": "Custom",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"initialPeriod": "annual"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"member-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "اختر عدد أعضاء الفريق",
+			"eyebrow": "الأسعار",
+			"lead": "قارن الاشتراك الشهري بالاشتراك السنوي.",
+			"initialMembers": 5,
+			"monthlyLabel": "شهري",
+			"annualLabel": "سنوي",
+			"switchLabel": "فترة الدفع",
+			"memberLabels": {
+				"size": "عدد أعضاء الفريق",
+				"member": "عضو",
+				"members": "أعضاء",
+				"upTo": "حتى",
+				"over": "تجاوز الحد",
+				"monthly": "شهرياً",
+				"eachYear": "للفرد سنوياً",
+				"yearly": "تُدفع سنوياً"
+			},
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "الأساسية",
+					"description": "",
+					"badge": "",
+					"memberLimit": 5,
+					"monthlyPrice": "$0",
+					"monthlyNote": "للفرد",
+					"annualPrice": "$0",
+					"annualNote": "للفرد",
+					"features": [],
+					"actionLabel": "اختر الخطة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ar/0"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "الفريق",
+					"description": "",
+					"badge": "موصى بها",
+					"memberLimit": 0,
+					"monthlyPrice": "$12",
+					"monthlyNote": "للفرد",
+					"annualPrice": "$9",
+					"annualNote": "للفرد",
+					"features": [],
+					"actionLabel": "اختر الخطة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ar/1"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "الأعمال",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$24",
+					"monthlyNote": "للفرد",
+					"annualPrice": "$18",
+					"annualNote": "للفرد",
+					"features": [],
+					"actionLabel": "اختر الخطة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ar/2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"member-mixed": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Who gets a task?",
+			"headingLevel": "h1",
+			"lead": "Guests don’t count as members.",
+			"initialMembers": 6,
+			"plans": [
+				{
+					"id": "plan-2",
+					"name": "Team",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "Custom",
+					"monthlyNote": "per member",
+					"annualPrice": "By quote",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Business",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$1,050.75",
+					"monthlyNote": "per member",
+					"annualPrice": "$999.50",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-6",
+					"name": "Custom",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "Custom",
+					"monthlyNote": "",
+					"annualPrice": "Custom",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"monthlyPrice": "$0",
+					"monthlyNote": "per member per month",
+					"annualPrice": "$0",
+					"annualNote": "per member per month",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"monthlyPrice": "$9",
+					"monthlyNote": "per member per month, billed monthly",
+					"annualPrice": "$7.50",
+					"annualNote": "per member per month, billed yearly",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"description": "For larger teams with several departments and admin needs.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per member per month, billed monthly",
+					"annualPrice": "$15",
+					"annualNote": "per member per month, billed yearly",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Team"
+									}
+								],
+								[
+									{
+										"text": "Roles and permissions"
+									}
+								],
+								[
+									{
+										"text": "Single sign-on"
+									}
+								],
+								[
+									{
+										"text": "Audit log"
+									}
+								],
+								[
+									{
+										"text": "Priority support"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"only-one-period": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"monthlyPrice": "$0",
+					"monthlyNote": "per member per month",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"monthlyPrice": "$9",
+					"monthlyNote": "per member per month, billed monthly",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"description": "For larger teams with several departments and admin needs.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per member per month, billed monthly",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Team"
+									}
+								],
+								[
+									{
+										"text": "Roles and permissions"
+									}
+								],
+								[
+									{
+										"text": "Single sign-on"
+									}
+								],
+								[
+									{
+										"text": "Audit log"
+									}
+								],
+								[
+									{
+										"text": "Priority support"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"long-billing-labels": {
+		"props": {
+			"monthlyLabel": "Monthly subscription with a rolling contract",
+			"annualLabel": "One annual invoice for the whole team",
+			"switchNote": "A single invoice covers everyone you add to the board."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"five-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Starter",
+					"description": "",
+					"badge": "",
+					"memberLimit": 5,
+					"monthlyPrice": "$0",
+					"monthlyNote": "per member",
+					"annualPrice": "$0",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Team",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$12",
+					"monthlyNote": "per member",
+					"annualPrice": "$9",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Business",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$24",
+					"monthlyNote": "per member",
+					"annualPrice": "$18",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Multiple departments with separate workspaces and shared reporting",
+					"description": "",
+					"badge": "",
+					"memberLimit": 12,
+					"monthlyPrice": "$36.50",
+					"monthlyNote": "per member",
+					"annualPrice": "$31.25",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Annual membership",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "",
+					"monthlyNote": "per member",
+					"annualPrice": "$48",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"six-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Starter",
+					"description": "",
+					"badge": "",
+					"memberLimit": 5,
+					"monthlyPrice": "$0",
+					"monthlyNote": "per member",
+					"annualPrice": "$0",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Team",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$12",
+					"monthlyNote": "per member",
+					"annualPrice": "$9",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Business",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$24",
+					"monthlyNote": "per member",
+					"annualPrice": "$18",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Multiple departments with separate workspaces and shared reporting",
+					"description": "",
+					"badge": "",
+					"memberLimit": 12,
+					"monthlyPrice": "$36.50",
+					"monthlyNote": "per member",
+					"annualPrice": "$31.25",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Annual membership",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "",
+					"monthlyNote": "per member",
+					"annualPrice": "$48",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-6",
+					"name": "Custom",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "Custom",
+					"monthlyNote": "",
+					"annualPrice": "Custom",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"empty-plan": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "per member per month",
+					"annualPrice": "",
+					"annualNote": "per member per month",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"monthlyPrice": "$9",
+					"monthlyNote": "per member per month, billed monthly",
+					"annualPrice": "$7.50",
+					"annualNote": "per member per month, billed yearly",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"plans": [],
+			"initialMembers": 3
 		}
 	}
 }

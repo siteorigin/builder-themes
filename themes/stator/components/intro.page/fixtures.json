@@ -102,5 +102,180 @@
 				}
 			}
 		}
+	},
+	"marked-missing": {
+		"props": {
+			"heading": "New in Taskline",
+			"markedWords": "week"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "marked"
+		}
+	},
+	"marked-underline": {
+		"props": {
+			"heading": "Plans, tasks and reviews in one place",
+			"markedWords": "one place",
+			"markStyle": "underline",
+			"markColor": {
+				"token": "color.brand"
+			}
+		},
+		"variants": {
+			"layout": "marked"
+		}
+	},
+	"marked-underlined-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل الفريق",
+			"heading": "كل ما يحتاجه فريقك في مكان واحد",
+			"markedWords": "في مكان واحد",
+			"markStyle": "underline",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "marked",
+			"tone": "inverse"
+		}
+	},
+	"screen": {
+		"props": {
+			"eyebrow": "Taskline guide",
+			"heading": "From a list to a board",
+			"lead": "Bring your tasks across and see which ones are ready for review.",
+			"image": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "Two tasks due this week and two ready for review."
+			},
+			"caption": "The launch board, grouped by status."
+		},
+		"variants": {
+			"layout": "screen",
+			"tone": "stage"
+		}
+	},
+	"screen-first": {
+		"props": {
+			"image": {
+				"assetId": "@media:trailnote-garlic",
+				"alt": "Wild garlic in flower beside a mossy tree."
+			},
+			"eyebrow": "Field notes",
+			"heading": "What grows here?",
+			"lead": "A record of the first flowers we spotted on the Heron Hill loop this spring.",
+			"imageSide": "start",
+			"frame": false,
+			"caption": "Wild garlic near the stile, 12 April."
+		},
+		"variants": {
+			"layout": "screen",
+			"tone": "default"
+		}
+	},
+	"screen-portrait": {
+		"props": {
+			"image": {
+				"assetId": "@media:trailnote-map",
+				"alt": "A 4.2 km loop on Heron Hill with three numbered notes."
+			},
+			"heading": "Trace a walk",
+			"eyebrow": "Trailnote",
+			"lead": "Follow the track back to your first note.",
+			"fit": "contain"
+		},
+		"variants": {
+			"layout": "screen",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"aspectRatio": "4/3"
+				}
+			}
+		}
+	},
+	"screen-missing": {
+		"props": {
+			"eyebrow": "Taskline guide",
+			"heading": "From a list to a board",
+			"lead": "Bring your tasks across and see which ones are ready for review.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "The launch board, grouped by status."
+		},
+		"variants": {
+			"layout": "screen",
+			"tone": "stage"
+		}
+	},
+	"screen-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "Two tasks due this week and two ready for review."
+			}
+		},
+		"variants": {
+			"layout": "screen",
+			"tone": "default"
+		}
+	},
+	"screen-long": {
+		"props": {
+			"eyebrow": "Taskline guide",
+			"heading": "How to follow a task from the first day of planning to the final review of a release",
+			"lead": "Bring your tasks across and see which ones are ready for review.",
+			"image": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "Two tasks due this week and two ready for review."
+			},
+			"caption": "The board groups the work by status. Open any task to read the conversation, check the latest design and see who is waiting for a reply.",
+			"stageRings": "off",
+			"imageSide": "start"
+		},
+		"variants": {
+			"layout": "screen",
+			"tone": "stage"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل الفريق",
+			"heading": "ابدأ بلوحة مهام فريقك",
+			"lead": "تابع المهام التي تنتظر المراجعة هذا الأسبوع.",
+			"image": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "مهمتان لهذا الأسبوع ومهمتان للمراجعة."
+			},
+			"caption": "لوحة المشروع حسب حالة المهمة",
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "screen"
+		}
+	},
+	"no-copy": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
 	}
 }

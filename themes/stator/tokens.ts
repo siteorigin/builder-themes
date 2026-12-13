@@ -130,6 +130,7 @@ export const STATOR_TOKENS: TokenDef[] = [
   { id: 'radius.lg', label: 'Large', group: 'radius', value: '12px' },
   { id: 'radius.pill', label: 'Pill', group: 'radius', value: '999px' },
   { id: 'radius.frame', label: 'Product frame corners', group: 'radius', value: '12px' },
+  { id: 'radius.device', label: 'Phone corners', group: 'radius', value: '2.75rem', description: 'The outside corners of the bezel around a phone screenshot.' },
   {
     id: 'radius.button',
     label: 'Button corners',

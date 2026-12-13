@@ -2,7 +2,7 @@
 	"componentId": "shop.product-gallery",
 	"contractVersion": 1,
 	"name": "Product gallery",
-	"description": "The pictures of the product in the Product details section around it. The main one follows the options chosen.",
+	"description": "The product’s pictures in a fixed frame. Thumbnails can sit below or beside the main picture. On a small screen they move underneath.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -14,10 +14,43 @@
 	"icon": "images",
 	"insertAs": "element",
 	"properties": {
-		"showThumbnails": {
-			"type": "boolean",
-			"label": "Show thumbnails",
-			"default": true
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape · 4:3"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait · 4:5"
+				}
+			],
+			"description": "Use the same frame for every picture.",
+			"group": "Gallery"
+		},
+		"pictureFit": {
+			"type": "enum",
+			"default": "contain",
+			"label": "Picture fit",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Keep the whole product in view or crop around the centre of the picture.",
+			"group": "Gallery"
 		}
 	},
 	"parts": {
@@ -78,6 +111,9 @@
 				},
 				"beside": {
 					"label": "Beside"
+				},
+				"none": {
+					"label": "Hide thumbnails"
 				}
 			}
 		}
