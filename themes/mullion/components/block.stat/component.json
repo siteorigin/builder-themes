@@ -1,8 +1,8 @@
 {
 	"componentId": "block.stat",
 	"contractVersion": 1,
-	"name": "Stat card",
-	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Figure and caption",
+	"description": "One figure with its unit, caption and a note on the source. Use the smaller size alongside a paragraph or in a narrow column.",
 	"category": "social-proof",
 	"tags": [
 		"stat",
@@ -27,7 +27,8 @@
 			"type": "string",
 			"label": "Unit",
 			"default": "weeks",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Appears alongside the figure, for example “m²” or “weeks”."
 		},
 		"label": {
 			"type": "string",
@@ -38,7 +39,7 @@
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "A typical turnaround for a single project.",
+			"default": "Measured across our last eight commissions.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -49,6 +50,20 @@
 		"label",
 		"footnote"
 	],
+	"shownWhen": {
+		"unit": {
+			"has": [
+				"value"
+			],
+			"parts": [
+				[
+					"root",
+					"figure",
+					"unit"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -56,78 +71,47 @@
 			"tag": "div",
 			"children": [
 				{
-					"kind": "element",
-					"id": "md-figure",
-					"tag": "dl",
-					"when": {
+					"kind": "text",
+					"id": "label",
+					"tag": "p",
+					"text": {
 						"$prop": "label"
 					},
-					"children": [
-						{
-							"kind": "element",
-							"id": "label",
-							"tag": "dt",
-							"children": [
-								{
-									"kind": "text",
-									"id": "md-label",
-									"tag": "span",
-									"text": {
-										"$prop": "label"
-									}
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "md-value-row",
-							"tag": "dd",
-							"children": [
-								{
-									"kind": "text",
-									"id": "value",
-									"tag": "span",
-									"text": {
-										"$prop": "value"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "unit",
-									"tag": "span",
-									"text": {
-										"$prop": "unit"
-									}
-								}
-							]
-						}
-					]
+					"when": {
+						"$prop": "label"
+					}
 				},
 				{
 					"kind": "element",
-					"id": "md-reading",
+					"id": "reading",
 					"tag": "p",
-					"unless": {
-						"$prop": "label"
-					},
 					"children": [
 						{
 							"kind": "text",
-							"id": "md-value",
+							"id": "value",
 							"tag": "span",
 							"text": {
+								"$prop": "value"
+							},
+							"when": {
 								"$prop": "value"
 							}
 						},
 						{
 							"kind": "text",
-							"id": "md-unit",
+							"id": "unit",
 							"tag": "span",
 							"text": {
 								"$prop": "unit"
+							},
+							"when": {
+								"$prop": "unit"
 							}
 						}
-					]
+					],
+					"when": {
+						"$prop": "value"
+					}
 				},
 				{
 					"kind": "text",
@@ -135,10 +119,131 @@
 					"tag": "p",
 					"text": {
 						"$prop": "footnote"
+					},
+					"when": {
+						"$prop": "footnote"
 					}
 				}
 			]
 		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"stat"
+		],
+		"part": "root",
+		"rules": {
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "figure",
+				"classes": [
+					"stat__figure"
+				],
+				"part": "figure",
+				"children": [
+					{
+						"tag": "figcaption",
+						"classes": [
+							"stat__caption"
+						],
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"stat__label"
+								],
+								"part": "label",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"opacity": 0.78
+									}
+								},
+								"text": {
+									"prop": "label"
+								}
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"stat__reading"
+						],
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"stat__value"
+								],
+								"part": "value",
+								"rules": {
+									"base": {
+										"textStyle": "text.stat"
+									},
+									"size-compact": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "value"
+								}
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"stat__unit"
+								],
+								"part": "unit",
+								"rules": {
+									"base": {
+										"textStyle": "text.body",
+										"opacity": 0.78
+									}
+								},
+								"text": {
+									"prop": "unit"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"stat__footnote"
+				],
+				"part": "footnote",
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"opacity": 0.78
+					}
+				},
+				"text": {
+					"prop": "footnote"
+				}
+			}
+		]
 	},
 	"parts": {
 		"root": {
@@ -211,13 +316,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Match the section"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"size": {
+			"label": "Figure size",
+			"prop": "variant_size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Large number"
+				},
+				"compact": {
+					"label": "Heading size"
 				}
 			}
 		}
