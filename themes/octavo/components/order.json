@@ -63,9 +63,10 @@
 	"shop.purchase",
 	"nav.topics",
 	"book.feature",
+	"book.shelf",
+	"book.excerpt",
 	"edition.preview",
 	"issue.contents",
 	"episode.transcript",
-	"book.excerpt",
 	"block.byline"
 ]

@@ -1,0 +1,2365 @@
+{
+	"covers": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			]
+		}
+	},
+	"links": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"showSummaries": true
+		}
+	},
+	"on-the-counter": {
+		"props": {
+			"eyebrow": "Quay Row Press",
+			"heading": "The new list",
+			"lead": "Three books by Mara Linden, set on the coast and in the long nights of the city.",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"ink": "first"
+		}
+	},
+	"second-book": {
+		"props": {
+			"eyebrow": "Quay Row Press",
+			"heading": "The new list",
+			"lead": "Three books by Mara Linden, set on the coast and in the long nights of the city.",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"firstBook": 2
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "muted",
+			"ink": "second"
+		}
+	},
+	"third-book": {
+		"props": {
+			"eyebrow": "Quay Row Press",
+			"heading": "The new list",
+			"lead": "Three books by Mara Linden, set on the coast and in the long nights of the city.",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"firstBook": 3
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse",
+			"ink": "third"
+		}
+	},
+	"catalogue": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			]
+		},
+		"variants": {
+			"layout": "catalogue",
+			"tone": "muted"
+		}
+	},
+	"quiet-shelf": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"showNumbers": false,
+			"showAuthors": false,
+			"showEditions": false,
+			"showSummaries": false
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				}
+			]
+		}
+	},
+	"single-counter": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"firstBook": 2
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"ink": "first"
+		}
+	},
+	"one-in-catalogue": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				}
+			]
+		},
+		"variants": {
+			"layout": "catalogue"
+		}
+	},
+	"two": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"columns": "2"
+		}
+	},
+	"four": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-4",
+					"title": "The high water mark",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "176 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": "@media:train-window",
+						"alt": "Fields seen from the train"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"columns": "4"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-4",
+					"title": "The high water mark",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "176 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": "@media:train-window",
+						"alt": "Fields seen from the train"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-5",
+					"title": "Eleven floors",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "184 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": "@media:night-street",
+						"alt": "A street at night"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-6",
+					"title": "What the boatmen remember",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "192 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-7",
+					"title": "The shore at daybreak",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "200 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-8",
+					"title": "The last clear evening",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "208 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-9",
+					"title": "Walking home",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "216 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-10",
+					"title": "Names in a ledger",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "224 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-11",
+					"title": "What the river slowly took away",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "232 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-12",
+					"title": "An empty chair",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "240 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"columns": "4"
+		}
+	},
+	"maximum-counter": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-4",
+					"title": "The high water mark",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "176 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": "@media:train-window",
+						"alt": "Fields seen from the train"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-5",
+					"title": "Eleven floors",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "184 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": "@media:night-street",
+						"alt": "A street at night"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-6",
+					"title": "What the boatmen remember",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "192 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-7",
+					"title": "The shore at daybreak",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "200 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-8",
+					"title": "The last clear evening",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "208 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-9",
+					"title": "Walking home",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "216 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-10",
+					"title": "Names in a ledger",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "224 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-11",
+					"title": "What the river slowly took away",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "232 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-12",
+					"title": "An empty chair",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "240 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"firstBook": 12
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"ink": "second"
+		}
+	},
+	"maximum-catalogue": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-4",
+					"title": "The high water mark",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "176 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": "@media:train-window",
+						"alt": "Fields seen from the train"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-5",
+					"title": "Eleven floors",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "184 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": "@media:night-street",
+						"alt": "A street at night"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-6",
+					"title": "What the boatmen remember",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "192 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-7",
+					"title": "The shore at daybreak",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "200 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-8",
+					"title": "The last clear evening",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "208 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-9",
+					"title": "Walking home",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "216 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-10",
+					"title": "Names in a ledger",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "224 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-11",
+					"title": "What the river slowly took away",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "232 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-12",
+					"title": "An empty chair",
+					"author": "",
+					"kind": "Reading list",
+					"edition": "240 pages",
+					"summary": "From the reading room at Quay Row Press.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "catalogue"
+		}
+	},
+	"no-illustrations": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"showCovers": false
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"ink": "first"
+		}
+	},
+	"text-shelf": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"showCovers": false,
+			"showSummaries": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"text-catalogue": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"showCovers": false
+		},
+		"variants": {
+			"layout": "catalogue"
+		}
+	},
+	"missing-image": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/small-weather"
+					},
+					"linkLabel": ""
+				}
+			]
+		}
+	},
+	"mixed-counter": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/small-weather"
+					},
+					"linkLabel": ""
+				}
+			],
+			"firstBook": 2
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"ink": "first"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Reading from the new list in the last meeting of the book club before the holidays",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "A field guide to the places that disappear between the last tide of winter and the first tide of spring",
+					"author": "Selected and translated with an introduction and a note on place names by Dara Quill",
+					"kind": "Nonfiction in translation for the reading group",
+					"edition": "Limited edition with a fold-out map · Hardback with endpapers in colour · ISBN available from the press",
+					"summary": "Somewhere between the back of the station and the door of the harbour office the street changes its name. At high tide you can walk it only by taking a very long way around. Somewhere between the back of the station and the door of the harbour office the street changes its name. At high tide you can walk it only by taking a very long way around. ",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/catalogue"
+					},
+					"linkLabel": "Order a hand-numbered copy from the publisher"
+				},
+				{
+					"id": "book-2",
+					"title": "WinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbour",
+					"author": "TheVeryLongUnbrokenNameOfATranslatorTheVeryLongUnbrokenNameOfATranslatorTheVeryLongUnbrokenNameOfATranslator",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"showSummaries": true
+		}
+	},
+	"long-counter": {
+		"props": {
+			"eyebrow": "Quay Row Press",
+			"heading": "The new list",
+			"lead": "Three books by Mara Linden, set on the coast and in the long nights of the city.",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "A field guide to the places that disappear between the last tide of winter and the first tide of spring",
+					"author": "Selected and translated with an introduction and a note on place names by Dara Quill",
+					"kind": "Nonfiction in translation for the reading group",
+					"edition": "Limited edition with a fold-out map · Hardback with endpapers in colour · ISBN available from the press",
+					"summary": "Somewhere between the back of the station and the door of the harbour office the street changes its name. At high tide you can walk it only by taking a very long way around. Somewhere between the back of the station and the door of the harbour office the street changes its name. At high tide you can walk it only by taking a very long way around. ",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/catalogue"
+					},
+					"linkLabel": "Order a hand-numbered copy from the publisher"
+				},
+				{
+					"id": "book-2",
+					"title": "WinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbour",
+					"author": "TheVeryLongUnbrokenNameOfATranslatorTheVeryLongUnbrokenNameOfATranslatorTheVeryLongUnbrokenNameOfATranslator",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"ink": "third"
+		}
+	},
+	"long-catalogue": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "A field guide to the places that disappear between the last tide of winter and the first tide of spring",
+					"author": "Selected and translated with an introduction and a note on place names by Dara Quill",
+					"kind": "Nonfiction in translation for the reading group",
+					"edition": "Limited edition with a fold-out map · Hardback with endpapers in colour · ISBN available from the press",
+					"summary": "Somewhere between the back of the station and the door of the harbour office the street changes its name. At high tide you can walk it only by taking a very long way around. Somewhere between the back of the station and the door of the harbour office the street changes its name. At high tide you can walk it only by taking a very long way around. ",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/catalogue"
+					},
+					"linkLabel": "Order a hand-numbered copy from the publisher"
+				},
+				{
+					"id": "book-2",
+					"title": "WinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbourWinterharbour",
+					"author": "TheVeryLongUnbrokenNameOfATranslatorTheVeryLongUnbrokenNameOfATranslatorTheVeryLongUnbrokenNameOfATranslator",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			]
+		},
+		"variants": {
+			"layout": "catalogue",
+			"tone": "inverse"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"firstBook": 12
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"ink": "first"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/small-weather"
+					},
+					"linkLabel": ""
+				}
+			]
+		}
+	},
+	"title-only": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "A small beginning",
+					"author": "",
+					"kind": "",
+					"edition": "",
+					"summary": "",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "More information"
+				}
+			]
+		},
+		"variants": {
+			"layout": "catalogue"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "Read about the book"
+				}
+			]
+		}
+	},
+	"partial": {
+		"props": {
+			"items": [
+				{
+					"id": "book-1",
+					"title": "",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "",
+					"kind": "",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "Read more"
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"empty-counter": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"ink": "first"
+		}
+	},
+	"intro-only": {
+		"props": {
+			"items": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "على الرف",
+			"heading": "ثلاثة كتب",
+			"lead": "ثلاثة كتب جديدة لقرائنا.",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "دفتر الملح",
+					"author": "مارا ليندن",
+					"kind": "رواية",
+					"edition": "طبعة محدودة",
+					"summary": "قصة عن المطر والأيام الأخيرة من الشتاء في مدينة صغيرة على الساحل.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/1"
+					},
+					"linkLabel": "عن الكتاب"
+				},
+				{
+					"id": "book-2",
+					"title": "مصباح في الغرفة المجاورة",
+					"author": "مارا ليندن",
+					"kind": "رواية",
+					"edition": "طبعة محدودة",
+					"summary": "قصة عن المطر والأيام الأخيرة من الشتاء في مدينة صغيرة على الساحل.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/2"
+					},
+					"linkLabel": "عن الكتاب"
+				},
+				{
+					"id": "book-3",
+					"title": "طقس صغير",
+					"author": "مارا ليندن",
+					"kind": "رواية",
+					"edition": "طبعة محدودة",
+					"summary": "قصة عن المطر والأيام الأخيرة من الشتاء في مدينة صغيرة على الساحل.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/3"
+					},
+					"linkLabel": "عن الكتاب"
+				}
+			],
+			"tabsLabel": "اختر كتابًا"
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse",
+			"ink": "second"
+		}
+	},
+	"arabic-shelf": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "على الرف",
+			"heading": "ثلاثة كتب",
+			"lead": "ثلاثة كتب جديدة لقرائنا.",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "دفتر الملح",
+					"author": "مارا ليندن",
+					"kind": "رواية",
+					"edition": "طبعة محدودة",
+					"summary": "قصة عن المطر والأيام الأخيرة من الشتاء في مدينة صغيرة على الساحل.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/1"
+					},
+					"linkLabel": "عن الكتاب"
+				},
+				{
+					"id": "book-2",
+					"title": "مصباح في الغرفة المجاورة",
+					"author": "مارا ليندن",
+					"kind": "رواية",
+					"edition": "طبعة محدودة",
+					"summary": "قصة عن المطر والأيام الأخيرة من الشتاء في مدينة صغيرة على الساحل.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/2"
+					},
+					"linkLabel": "عن الكتاب"
+				},
+				{
+					"id": "book-3",
+					"title": "طقس صغير",
+					"author": "مارا ليندن",
+					"kind": "رواية",
+					"edition": "طبعة محدودة",
+					"summary": "قصة عن المطر والأيام الأخيرة من الشتاء في مدينة صغيرة على الساحل.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/3"
+					},
+					"linkLabel": "عن الكتاب"
+				}
+			],
+			"tabsLabel": "اختر كتابًا"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"heading": "冬の読書会",
+			"eyebrow": "新しい本",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "冬の初めと町の海岸線と台所に置き忘れた手紙",
+					"author": "マラ・リンデン",
+					"kind": "短編集",
+					"edition": "二百十四ページ",
+					"summary": "それは秋の終わりのことだった。",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"narrow": {
+		"props": {
+			"eyebrow": "Quay Row Press",
+			"heading": "The new list",
+			"lead": "Three books by Mara Linden, set on the coast and in the long nights of the city.",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"ruleColor": {
+				"token": "color.text"
+			}
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"ink": "first"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:jacketShare": 4
+				}
+			}
+		}
+	},
+	"wide": {
+		"props": {
+			"eyebrow": "Quay Row Press",
+			"heading": "The new list",
+			"lead": "Three books by Mara Linden, set on the coast and in the long nights of the city.",
+			"items": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-1"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": "@media:cover-night-window",
+						"alt": "A Lamp in the Next Room by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-2"
+					},
+					"linkLabel": "Read about the book"
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": "@media:cover-small-weather",
+						"alt": "Small Weather by Mara Linden"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/book-3"
+					},
+					"linkLabel": "Read about the book"
+				}
+			],
+			"firstBook": 3
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"ink": "second"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:jacketShare": 7
+				}
+			}
+		}
+	}
+}

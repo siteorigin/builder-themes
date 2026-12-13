@@ -1,0 +1,1118 @@
+{
+	"componentId": "book.shelf",
+	"contractVersion": 1,
+	"name": "Bookshelf",
+	"description": "A handpicked reading list, press catalogue or author backlist. Set whole jackets on a shelf, list editions in rows, or let readers choose a book to see it on the counter.",
+	"category": "content",
+	"tags": [
+		"book",
+		"backlist",
+		"catalogue",
+		"press",
+		"author",
+		"reading",
+		"shelf",
+		"series",
+		"covers",
+		"editions"
+	],
+	"icon": "book-open",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Kicker",
+			"default": "Reading list",
+			"maxLength": 72
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "On the shelf",
+			"maxLength": 160
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Deck",
+			"default": "",
+			"multiline": true,
+			"maxLength": 420
+		},
+		"items": {
+			"type": "list",
+			"label": "Books",
+			"itemLabel": "Book",
+			"titleField": "title",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Book title",
+					"sampleDefault": true,
+					"required": true,
+					"maxLength": 180
+				},
+				"author": {
+					"type": "string",
+					"label": "Credit",
+					"default": "",
+					"description": "Author, editor or translator.",
+					"maxLength": 140
+				},
+				"cover": {
+					"type": "image",
+					"label": "Jacket",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Shown whole. Without a picture the shelf prints a title page."
+				},
+				"kind": {
+					"type": "string",
+					"label": "Kicker",
+					"default": "",
+					"description": "A genre, series or publication year.",
+					"maxLength": 58
+				},
+				"edition": {
+					"type": "string",
+					"label": "Edition",
+					"default": "",
+					"description": "Format, publication date, page count or ISBN.",
+					"maxLength": 150
+				},
+				"summary": {
+					"type": "string",
+					"label": "Reading note",
+					"default": "",
+					"multiline": true,
+					"maxLength": 540
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Open a book page, an excerpt or a bookseller. Leave blank for an unlinked title."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "Optional. The title names the link when this is blank.",
+					"maxLength": 68
+				}
+			},
+			"default": [
+				{
+					"id": "book-1",
+					"title": "The Salt Ledger",
+					"author": "Mara Linden",
+					"kind": "Novel",
+					"edition": "Hardback · 288 pages",
+					"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-2",
+					"title": "A Lamp in the Next Room",
+					"author": "Mara Linden",
+					"kind": "Stories",
+					"edition": "Paperback · 214 pages",
+					"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "book-3",
+					"title": "Small Weather",
+					"author": "Mara Linden",
+					"kind": "Essays",
+					"edition": "Paperback · 176 pages",
+					"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			],
+			"max": 12,
+			"sampleDefault": true,
+			"description": "A short list in reading order. Each book needs a title."
+		},
+		"columns": {
+			"type": "enum",
+			"label": "Books across",
+			"default": "3",
+			"options": [
+				{
+					"value": "2",
+					"label": "Two"
+				},
+				{
+					"value": "3",
+					"label": "Three"
+				},
+				{
+					"value": "4",
+					"label": "Four"
+				}
+			],
+			"group": "Shelf",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "shelf"
+					}
+				}
+			]
+		},
+		"firstBook": {
+			"type": "number",
+			"label": "Open on book",
+			"default": 1,
+			"min": 1,
+			"max": 12,
+			"group": "Counter",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "counter"
+					}
+				}
+			],
+			"description": "Position in the list, starting at one. A shorter list opens on its last book."
+		},
+		"tabsLabel": {
+			"type": "string",
+			"label": "Book selector label",
+			"default": "Choose a book",
+			"group": "Counter",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "counter"
+					}
+				}
+			],
+			"description": "Read aloud above the row of jacket thumbnails.",
+			"maxLength": 96
+		},
+		"showCovers": {
+			"type": "boolean",
+			"label": "Show covers",
+			"default": true,
+			"group": "Books",
+			"description": "Turn off to make a type-only list. The counter keeps numbered selectors."
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the entries",
+			"default": true,
+			"group": "Books"
+		},
+		"showAuthors": {
+			"type": "boolean",
+			"label": "Show credits",
+			"default": true,
+			"group": "Books"
+		},
+		"showEditions": {
+			"type": "boolean",
+			"label": "Show edition details",
+			"default": true,
+			"group": "Books"
+		},
+		"showSummaries": {
+			"type": "boolean",
+			"label": "Show reading notes",
+			"default": true,
+			"group": "Books",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "shelf"
+					},
+					"value": false
+				}
+			]
+		},
+		"ruleColor": {
+			"type": "token",
+			"label": "Rule colour",
+			"default": {
+				"token": "color.brand"
+			},
+			"tokenGroup": "color",
+			"group": "Books",
+			"description": "Upper rule on the shelf. On dark paper the rule follows the type."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.author",
+		"items.kind",
+		"items.summary",
+		"items.cover",
+		"items.edition",
+		"items.linkLabel"
+	],
+	"shownWhen": {
+		"items.author": {
+			"has": [
+				"items.title",
+				"showAuthors"
+			]
+		},
+		"items.kind": {
+			"has": [
+				"items.title"
+			]
+		},
+		"items.edition": {
+			"has": [
+				"items.title",
+				"showEditions"
+			]
+		},
+		"items.summary": {
+			"has": [
+				"items.title",
+				"showSummaries"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.title",
+				"items.link"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "shelf",
+			"options": {
+				"shelf": {
+					"label": "Books side by side"
+				},
+				"counter": {
+					"label": "Book counter"
+				},
+				"catalogue": {
+					"label": "Catalogue rows"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"ink": {
+			"label": "Jacket ink",
+			"prop": "variant_ink",
+			"default": "first",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
+				}
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"background"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Contents",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"jacketShare": {
+					"css": "--shelf-share",
+					"kind": "number",
+					"label": "Counter width",
+					"description": "Share of the counter for the selected jacket on wider screens.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Compact"
+						},
+						{
+							"value": 5,
+							"label": "Narrow"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Opening",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Deck",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"chooser": {
+			"nodeId": "chooser",
+			"label": "Book selector",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Books",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Book",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Jacket ground",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"cover": {
+			"nodeId": "cover",
+			"label": "Jacket",
+			"styleControls": [
+				"maxWidth",
+				"aspectRatio",
+				"background"
+			],
+			"list": "items"
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Book details",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"kind": {
+			"nodeId": "kind",
+			"label": "Book kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Book title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"author": {
+			"nodeId": "author",
+			"label": "Credit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Reading note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"edition": {
+			"nodeId": "edition",
+			"label": "Edition",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"linkLabel": {
+			"nodeId": "linkLabel",
+			"label": "Link label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"shelf",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"shelf__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"shelf__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"shelf__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"shelf__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									},
+									"layout-counter": {
+										"textStyle": "text.h1"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"shelf__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"shelf__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"shelf__volume"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"shelf__item"
+										],
+										"part": "item",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"shelf__frame"
+												],
+												"part": "frame",
+												"rules": {
+													"ink-first": {
+														"background": {
+															"token": "color.cover"
+														},
+														"color": {
+															"token": "color.on-cover"
+														}
+													},
+													"ink-second": {
+														"background": {
+															"token": "color.cover-2"
+														},
+														"color": {
+															"token": "color.on-cover-2"
+														}
+													},
+													"ink-third": {
+														"background": {
+															"token": "color.cover-3"
+														},
+														"color": {
+															"token": "color.on-cover-3"
+														}
+													}
+												}
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"shelf__copy"
+												],
+												"part": "copy",
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"shelf__kind"
+														],
+														"part": "kind",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.brand"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															}
+														},
+														"text": {
+															"field": "kind"
+														}
+													},
+													{
+														"tag": "h3",
+														"classes": [
+															"shelf__title"
+														],
+														"part": "title",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															},
+															"layout-counter": {
+																"textStyle": "text.h2"
+															}
+														},
+														"text": {
+															"field": "title",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"shelf__author"
+														],
+														"part": "author",
+														"rules": {
+															"base": {
+																"textStyle": "text.small"
+															}
+														},
+														"text": {
+															"field": "author"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"shelf__summary"
+														],
+														"part": "summary",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "summary"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"shelf__edition"
+														],
+														"part": "edition",
+														"rules": {
+															"base": {
+																"textStyle": "text.small",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "edition"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"shelf__link-label"
+														],
+														"part": "linkLabel",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.brand"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															}
+														},
+														"text": {
+															"field": "linkLabel"
+														}
+													}
+												]
+											}
+										]
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "volumes",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "copy",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "kind",
+															"tag": "span",
+															"text": {
+																"$item": "kind"
+															},
+															"when": {
+																"$item": "kind"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "author",
+															"tag": "p",
+															"text": {
+																"$item": "author"
+															},
+															"when": {
+																"$prop": "showAuthors"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "summary",
+															"tag": "p",
+															"text": {
+																"$item": "summary"
+															},
+															"when": {
+																"$prop": "showSummaries"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "edition",
+															"tag": "p",
+															"text": {
+																"$item": "edition"
+															},
+															"when": {
+																"$prop": "showEditions"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "linkLabel",
+															"tag": "span",
+															"text": {
+																"$item": "linkLabel"
+															},
+															"when": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											],
+											"when": {
+												"$item": "title"
+											},
+											"link": {
+												"$item": "link"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"examples": [
+		{
+			"description": "Three books by the same author, from the most recent to the earliest.",
+			"props": {
+				"eyebrow": "Backlist",
+				"heading": "Books by Mara Linden",
+				"showAuthors": false,
+				"items": [
+					{
+						"id": "book-1",
+						"title": "The Salt Ledger",
+						"author": "Mara Linden",
+						"kind": "Novel",
+						"edition": "Hardback · 288 pages",
+						"summary": "For four generations the Aldous family has copied the tide tables by hand. In October, Ines leaves a column blank.",
+						"cover": {
+							"assetId": null,
+							"alt": ""
+						},
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"linkLabel": ""
+					},
+					{
+						"id": "book-2",
+						"title": "A Lamp in the Next Room",
+						"author": "Mara Linden",
+						"kind": "Stories",
+						"edition": "Paperback · 214 pages",
+						"summary": "In one apartment building the last people awake each night are a nurse, a translator and a boy who cannot sleep.",
+						"cover": {
+							"assetId": null,
+							"alt": ""
+						},
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"linkLabel": ""
+					},
+					{
+						"id": "book-3",
+						"title": "Small Weather",
+						"author": "Mara Linden",
+						"kind": "Essays",
+						"edition": "Paperback · 176 pages",
+						"summary": "Fourteen forecasts for ordinary days, from a long wait at a station to the small kindness of a held door.",
+						"cover": {
+							"assetId": null,
+							"alt": ""
+						},
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"linkLabel": ""
+					}
+				]
+			}
+		}
+	]
+}
