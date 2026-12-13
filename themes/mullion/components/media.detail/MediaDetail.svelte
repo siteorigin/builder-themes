@@ -423,5 +423,14 @@
 		.study__pair {
 			grid-template-columns: minmax(0, 1fr);
 		}
+		/* Keep a set of details on one sheet wherever possible. */
+		.study__notes {
+			break-inside: avoid;
+		}
+		@container observations (min-width: 32rem) {
+			:where(.study:not(.study--layout-open)) .study__panel:where(:has(.study__window):has(.study__label)) {
+				grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			}
+		}
 	}
 </style>

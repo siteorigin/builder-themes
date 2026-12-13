@@ -315,4 +315,15 @@
 			grid-column: 1 / -1;
 		}
 	}
+	@media print {
+		.media__inner {
+			break-inside: avoid;
+		}
+		:where(.media--fit-contain) .media__frame {
+			max-width: max(12rem, calc(var(--media-shape) * 36vh));
+		}
+		:where(.media--fit-contain .media__plate) :global(.media__image) {
+			max-height: 36vh;
+		}
+	}
 </style>

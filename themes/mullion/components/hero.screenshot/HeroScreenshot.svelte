@@ -429,4 +429,14 @@
 	.hero:where(:not(:has(.hero__title, .hero__lead, .hero__figure, :global(.hero__action)))) {
 		display: none;
 	}
+	@media print {
+		/* The introduction can be last on paper. Keep it with its picture
+		   without pulling the following section onto the sheet. */
+		.hero__container {
+			break-inside: avoid;
+		}
+		.hero__intro {
+			break-after: auto;
+		}
+	}
 </style>
