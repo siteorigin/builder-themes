@@ -238,5 +238,205 @@
 		"props": {
 			"actionLabel": "Ask about dates"
 		}
+	},
+	"count-on": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Send a request",
+					"description": "Tell us your dates and how many are travelling. A request is not a booking."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "We reply in person",
+					"description": "We check the rooms and answer within two working days, usually sooner."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Agree the details",
+					"description": "Once the dates suit you both, we send the details and ask for a deposit to confirm."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Arrive and settle in",
+					"description": "Check-in is from 3pm. We send directions and parking notes the week before."
+				}
+			],
+			"markers": "numbers",
+			"startAt": 5
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		}
+	},
+	"by-icon": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clock",
+					"title": "Send a request",
+					"description": "Tell us your dates and how many are travelling. A request is not a booking."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "We reply in person",
+					"description": "We check the rooms and answer within two working days, usually sooner."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Agree the details",
+					"description": "Once the dates suit you both, we send the details and ask for a deposit to confirm."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Arrive and settle in",
+					"description": "Check-in is from 3pm. We send directions and parking notes the week before."
+				}
+			],
+			"markers": "icons",
+			"stickyIntro": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		}
+	},
+	"blank-row": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "n",
+					"title": "",
+					"description": ""
+				},
+				{
+					"id": "p",
+					"title": "",
+					"description": "Call in at the farm shop."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Agree the details",
+					"description": "Once the dates suit you both, we send the details and ask for a deposit to confirm."
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"lettering": {
+		"props": {
+			"startAt": 94,
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "key",
+					"title": "ThePathAlongTheSteepestPartOfTheHill",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s1",
+					"icon": "calendar",
+					"title": "ThePathAlongTheSteepestPartOfTheHill",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s2",
+					"icon": "door-open",
+					"title": "ThePathAlongTheSteepestPartOfTheHill",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s3",
+					"icon": "coffee",
+					"title": "ThePathAlongTheSteepestPartOfTheHill",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s4",
+					"icon": "utensils",
+					"title": "ThePathAlongTheSteepestPartOfTheHill",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s5",
+					"icon": "footprints",
+					"title": "ThePathAlongTheSteepestPartOfTheHill",
+					"description": "What happens at this step, in a sentence or two."
+				}
+			]
+		}
+	},
+	"five": {
+		"props": {
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "key",
+					"title": "Step number 1",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s1",
+					"icon": "calendar",
+					"title": "Step number 2",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s2",
+					"icon": "door-open",
+					"title": "Step number 3",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s3",
+					"icon": "coffee",
+					"title": "Step number 4",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s4",
+					"icon": "utensils",
+					"title": "Step number 5",
+					"description": "What happens at this step, in a sentence or two."
+				}
+			]
+		}
+	},
+	"blank": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"steps": []
+		}
+	},
+	"narrow-column": {
+		"props": {},
+		"overrides": {
+			"wrap": {
+				"base": {
+					"maxWidth": "32rem"
+				}
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
 	}
 }

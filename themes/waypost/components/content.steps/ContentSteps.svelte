@@ -13,8 +13,11 @@
 		eyebrow = 'Planning a stay',
 		heading = 'From your request to your room',
 		headingLevel = 'h2',
-		lead = 'Four steps, in the order they happen. Nothing is booked until we have agreed the details together.',
+		lead = 'We will check your dates and agree the details with you before confirming a stay.',
 		steps,
+		markers = 'both',
+		startAt = 1,
+		stickyIntro = true,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -39,60 +42,68 @@
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 
+	const usable = (step) => has(step.title) || has(step.description);
+	const available = $derived((steps ?? []).filter(usable));
+	const paired = $derived(variant_layout === 'split' && hasIntro && available.length > 0);
 	const actionShown = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<section
-	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['steps__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['steps__intro-column', variant_layout === 'split' && so_o?.introColumn]}>
-				<div class={['steps__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
-				</div>
-			</div>
-		{/if}
-		{#if has(steps) || actionShown}
-			<div class={[
-				'steps__steps-column',
-				has(steps) && actionShown && 'steps__steps-column--with-action',
-				variant_layout === 'split' && has(steps) && so_o?.stepsColumn
-			]}>
-				{#if has(steps)}
-					<ol class={['steps__list', so_o?.list]}>
-						{#each steps as step, i (step.id)}
-							<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
-								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
-									<span class="steps__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-									{#if has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
-								</span>
-								<div class="steps__body">
-									<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-									{#if has(step.description)}
-										<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-									{/if}
-								</div>
-							</li>
-						{/each}
-					</ol>
+{#if hasIntro || available.length || actionShown || so_editing}
+	<section
+		class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, paired && 'steps--paired', stickyIntro && 'steps--sticky', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['steps__wrap', so_o?.wrap]}>
+			<div class={['steps__inner', so_o?.container]}>
+				{#if hasIntro}
+					<div class={['steps__intro-column', paired && so_o?.introColumn]}>
+						<div class={['steps__intro', so_o?.intro]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+							{/if}
+							{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+						</div>
+					</div>
 				{/if}
-				{#if actionShown}
-					<div class="steps__foot">
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+				{#if available.length > 0 || actionShown}
+					<div class={['steps__steps-column', paired && so_o?.stepsColumn]}>
+						{#if available.length > 0}
+							<ol class={['steps__list', so_o?.list]} start={startAt} role="list" style:--steps-count={available.length}>
+								{#each steps as step (step.id)}
+									{#if usable(step)}
+										{@const index = available.findIndex((item) => item.id === step.id)}
+										<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
+											<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
+												{#if markers !== 'icons' || !has(step.icon)}<span class="steps__number" aria-hidden="true">{String(startAt + index).padStart(2, '0')}</span>{/if}
+												{#if markers !== 'numbers' && has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
+											</span>
+											<div class="steps__body">
+												{#if has(step.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>{/if}
+												{#if has(step.description)}
+													<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+												{/if}
+											</div>
+										</li>
+									{/if}
+								{/each}
+							</ol>
+						{/if}
+						{#if actionShown}
+							<div class="steps__foot">
+								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+							</div>
+						{/if}
 					</div>
 				{/if}
 			</div>
-		{/if}
-	</div>
-</section>
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.steps {
@@ -118,14 +129,17 @@
 		--steps-mark: var(--so-color-accent);
 	}
 
+	.steps__wrap {
+		container: step-list / inline-size;
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
 	.steps__inner {
 		--steps-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
-		width: 100%;
-		max-width: var(--so-container-content);
-		margin-inline: auto;
 	}
 
 	.steps__intro-column,
@@ -180,10 +194,10 @@
 		list-style: none;
 		border-block-start: 1px solid var(--steps-strong);
 	}
-	/* The numeral's column is as narrow as two figures allow, so the words keep the phone's width. */
+	/* Keep larger display figures together when the site type changes. */
 	.steps__step {
 		display: grid;
-		grid-template-columns: 3rem minmax(0, 1fr);
+		grid-template-columns: minmax(3rem, max-content) minmax(0, 1fr);
 		column-gap: var(--so-space-sm);
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--steps-rule);
@@ -202,6 +216,7 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		font-variant-numeric: lining-nums tabular-nums;
+		white-space: nowrap;
 	}
 	.steps__body {
 		display: flex;
@@ -226,11 +241,11 @@
 	}
 
 	/* A square on the rule above each step, from tablet in the row layout, marks where it starts. */
-	/* Two across on a tablet (four steps make two by two, never three and one), as many as fit from desktop. */
-	@media (min-width: 768px) {
-		.steps__list {
+	/* Keep four in pairs and six in threes before there is room for the whole line. */
+	@container step-list (min-width: 39rem) {
+		:where(.steps--layout-default) .steps__list {
 			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(min(2, var(--steps-count)), minmax(0, 1fr));
 			row-gap: var(--so-space-2xl);
 			border-block-start: 0;
 		}
@@ -256,11 +271,25 @@
 		:where(.steps--layout-default) .steps__body {
 			padding-block-start: 0;
 		}
-		/* Steps that cannot sit in a row of their own (the split layout) stay rows in one column. */
-		:where(.steps--layout-split) .steps__list {
-			display: flex;
-			row-gap: 0;
-			border-block-start: 1px solid var(--steps-strong);
+	}
+	@container step-list (min-width: 42rem) {
+		:where(.steps--layout-default) .steps__list:where(:not(:has(> :nth-child(4):last-child))) {
+			grid-template-columns: repeat(min(3, var(--steps-count)), minmax(0, 1fr));
+		}
+	}
+	@container step-list (min-width: 54rem) {
+		:where(.steps--layout-default) .steps__list:where(:has(> :nth-child(4):last-child)) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	@container step-list (min-width: 67rem) {
+		:where(.steps--layout-default) .steps__list:where(:has(> :nth-child(5):last-child)) {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+	}
+	@container step-list (min-width: 81rem) {
+		:where(.steps--layout-default) .steps__list {
+			grid-template-columns: repeat(var(--steps-count), minmax(0, 1fr));
 		}
 	}
 
@@ -268,11 +297,8 @@
 		display: flex;
 	}
 
-	@media (min-width: 1024px) {
-		.steps__list {
-			grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-		}
-		:where(.steps--layout-split) .steps__inner {
+	@container step-list (min-width: 58rem) {
+		:where(.steps--paired) .steps__inner {
 			display: grid;
 			grid-template-columns:
 				minmax(0, calc((100% - var(--so-space-3xl)) * var(--steps-split) / 12))
@@ -280,27 +306,21 @@
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}
-		:where(.steps--layout-split) .steps__intro-column {
+		:where(.steps--paired) .steps__intro-column {
 			display: block;
 			grid-column: 1;
-			grid-row: 1 / span 2;
 			min-inline-size: 0;
+		}
+		:where(.steps--paired.steps--sticky) .steps__intro-column {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
-		/* The list and its action share the rows the sticky introduction spans. */
-		:where(.steps--layout-split) .steps__steps-column {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: subgrid;
-			align-self: stretch;
-			align-items: start;
+		:where(.steps--paired) .steps__steps-column {
+			display: flex;
+			flex-direction: column;
+			gap: var(--so-space-2xl);
 			grid-column: 2;
-			grid-row: 1;
 			min-inline-size: 0;
-		}
-		:where(.steps--layout-split) .steps__steps-column:where(.steps__steps-column--with-action) {
-			grid-row: 1 / span 2;
 		}
 	}
 </style>

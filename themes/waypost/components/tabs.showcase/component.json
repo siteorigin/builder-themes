@@ -72,7 +72,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose a tab to see the rooms, the table or the grounds.",
+			"default": "Spend a morning in the gardens, stay for lunch or take a room for the night.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -83,18 +83,50 @@
 			"default": true,
 			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
 		},
+		"firstTab": {
+			"type": "number",
+			"label": "Tab open at the start",
+			"default": 1,
+			"min": 1,
+			"max": 6,
+			"step": 1,
+			"group": "Display"
+		},
+		"wrapTabs": {
+			"type": "boolean",
+			"label": "Wrap tabs onto several lines",
+			"default": false,
+			"group": "Display"
+		},
+		"showWhole": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"default": false,
+			"description": "Keep the original proportions for drawings and plans.",
+			"group": "Display"
+		},
+		"tabListLabel": {
+			"type": "string",
+			"label": "Tab list name",
+			"default": "Highlights",
+			"maxLength": 90,
+			"description": "A screen reader name for the tab list when there is no heading. Translate it for the language of the page.",
+			"group": "Display"
+		},
 		"tabs": {
 			"type": "list",
 			"label": "Tabs",
 			"itemLabel": "Tab",
 			"titleField": "label",
-			"description": "Two to six. The first tab is open when the page loads.",
+			"description": "Up to six. A single panel stands on its own without a row of tabs.",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Tab label",
 					"default": "Tab",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 72,
+					"description": "When left blank the heading or the panel number names the tab."
 				},
 				"icon": {
 					"type": "icon",
@@ -105,7 +137,7 @@
 				"heading": {
 					"type": "string",
 					"label": "Heading",
-					"default": "What this tab covers",
+					"default": "In the garden",
 					"sampleDefault": true
 				},
 				"copy": {
@@ -116,7 +148,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Say what this involves and who it is for, in a sentence or two."
+									"text": "Follow the path through the old orchard to the greenhouse and the kitchen garden."
 								}
 							]
 						}
@@ -127,7 +159,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 90
 				},
 				"actionLink": {
 					"type": "link",
@@ -223,7 +256,7 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 0,
 			"max": 6,
 			"sampleDefault": true
 		}
@@ -401,8 +434,7 @@
 			"nodeId": "list",
 			"label": "Tab list",
 			"styleControls": [
-				"gap",
-				"justify"
+				"gap"
 			]
 		},
 		"panels": {
@@ -413,7 +445,12 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline"
-			],
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Panel split",
+			"styleControls": [],
 			"variables": {
 				"copyShare": {
 					"css": "--tabs-split",
@@ -462,8 +499,13 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
 		},
 		"content": {
 			"nodeId": "content",
@@ -518,13 +560,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "media-end",
+			"options": {
+				"media-end": {
+					"label": "Words then picture"
+				},
+				"media-start": {
+					"label": "Picture then words"
 				}
 			}
 		}
@@ -591,5 +646,29 @@
 				]
 			}
 		}
-	]
+	],
+	"clippedPictures": [
+		"image"
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Words and picture",
+			"part": "panel",
+			"variable": "copyShare",
+			"between": [
+				"content",
+				"frame"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"shownWhen": {
+		"tabs.actionLabel": {
+			"has": [
+				"tabs.actionLink"
+			]
+		}
+	}
 }
