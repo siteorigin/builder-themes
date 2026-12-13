@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "Site name, tagline and social links, up to four titled columns of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print. Each link’s Column says which column shows it. Its Newsletter sign-up slot holds one Signup form, shown across the footer above the small print on every page that shows the footer: a newsletter sign-up for the whole site goes there, not in a section above the footer.",
+	"description": "A large sign-off below ruled columns of links, a single row, film credits or a tied ribbon. Add contact details, policy links and a newsletter form.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -36,13 +36,31 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer."
+			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
 		},
 		"showSiteName": {
 			"type": "boolean",
 			"label": "Show site name",
 			"default": true,
-			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name."
+			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
 		},
 		"tagline": {
 			"type": "string",
@@ -59,17 +77,44 @@
 		"links2Heading": {
 			"type": "string",
 			"label": "Column 2 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"links3Heading": {
 			"type": "string",
 			"label": "Column 3 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"links4Heading": {
 			"type": "string",
 			"label": "Column 4 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"links": {
 			"type": "list",
@@ -123,7 +168,16 @@
 		"contactHeading": {
 			"type": "string",
 			"label": "Contact heading",
-			"default": "Contact"
+			"default": "Contact",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"contact": {
 			"type": "list",
@@ -172,7 +226,16 @@
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"copyright": {
 			"type": "string",
@@ -235,7 +298,7 @@
 			"default": [],
 			"max": 12,
 			"titleField": "label",
-			"description": "Your profiles, as one-colour icons under the tagline."
+			"description": "Each profile needs a name and a destination. The name is read aloud with its icon."
 		}
 	},
 	"copyFields": [

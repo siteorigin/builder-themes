@@ -1,4 +1,4 @@
-/* Started from Foundation's tokens.ts: restyle it freely, within the theme contract (shared/core-contract.ts). */
+/* Rondo’s paper, ink, field and type. The header and opening follow their parent colors until set separately. */
 import type { TokenDef } from '@shared/types';
 
 const display = { token: 'font.display' };
@@ -24,19 +24,19 @@ export const RONDO_TOKENS: TokenDef[] = [
   { id: 'color.field-accent', label: 'Accent on the solid field', group: 'color', value: '#e2fb73' },
   { id: 'color.field-action', label: 'Button on the solid field', group: 'color', value: '#ffffff' },
   { id: 'color.on-field-action', label: 'Button text on the solid field', group: 'color', value: '#3d14a0' },
-  { id: 'color.header', label: 'Header', group: 'color', value: '#f6f2e9' },
-  { id: 'color.on-header', label: 'Text on the header', group: 'color', value: '#161616' },
-  { id: 'color.header-action', label: 'Header button', group: 'color', value: '#5222ca' },
-  { id: 'color.on-header-action', label: 'Header button text', group: 'color', value: '#ffffff' },
-  { id: 'color.header-mark', label: 'Header current page bar', group: 'color', value: '#5222ca' },
+  { id: 'color.header', label: 'Header', group: 'color', value: { token: 'color.background' } },
+  { id: 'color.on-header', label: 'Text on the header', group: 'color', value: { token: 'color.text' } },
+  { id: 'color.header-action', label: 'Header button', group: 'color', value: { token: 'color.brand' } },
+  { id: 'color.on-header-action', label: 'Header button text', group: 'color', value: { token: 'color.on-brand' } },
+  { id: 'color.header-mark', label: 'Current page marker', group: 'color', value: { token: 'color.brand' }, description: 'The bar under the current page and the square in the menu. Follows Brand unless this look gives it a separate color.' },
   // Every page's opening: shipped as the page's own colours and the solid field, so a style variation can flood it.
-  { id: 'color.opening', label: 'Opening', group: 'color', value: '#f6f2e9' },
-  { id: 'color.on-opening', label: 'Text on the opening', group: 'color', value: '#161616' },
-  { id: 'color.opening-accent', label: 'Accent on the opening', group: 'color', value: '#5222ca' },
-  { id: 'color.opening-field', label: 'Solid field in the opening', group: 'color', value: '#5222ca' },
-  { id: 'color.on-opening-field', label: 'Text on the opening’s field', group: 'color', value: '#ffffff' },
-  { id: 'color.opening-action', label: 'Button on the opening', group: 'color', value: '#5222ca' },
-  { id: 'color.on-opening-action', label: 'Button text on the opening', group: 'color', value: '#ffffff' },
+  { id: 'color.opening', label: 'Opening', group: 'color', value: { token: 'color.background' } },
+  { id: 'color.on-opening', label: 'Text on the opening', group: 'color', value: { token: 'color.text' } },
+  { id: 'color.opening-accent', label: 'Accent on the opening', group: 'color', value: { token: 'color.brand' } },
+  { id: 'color.opening-field', label: 'Solid field in the opening', group: 'color', value: { token: 'color.field' } },
+  { id: 'color.on-opening-field', label: 'Text on the opening’s field', group: 'color', value: { token: 'color.on-field' } },
+  { id: 'color.opening-action', label: 'Button on the opening', group: 'color', value: { token: 'color.brand' } },
+  { id: 'color.on-opening-action', label: 'Button text on the opening', group: 'color', value: { token: 'color.on-brand' } },
   { id: 'color.footer', label: 'Footer', group: 'color', value: '#161616' },
   { id: 'color.on-footer', label: 'Text on the footer', group: 'color', value: '#f6f2e9' },
   { id: 'color.accent', label: 'Accent', group: 'color', value: '#d8f36a' },
@@ -66,8 +66,8 @@ export const RONDO_TOKENS: TokenDef[] = [
   // Font families
   { id: 'font.body', label: 'Body font', group: 'font', value: "'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" },
   { id: 'font.display', label: 'Display font', group: 'font', value: "'Space Grotesk Variable', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" },
-  // Small markers: eyebrows, index numbers and captions. Components that read it give a fallback.
-  { id: 'font.mono', label: 'Marker font', group: 'font', value: "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" },
+  // Code uses a monospace face. Index numbers and short labels use the display face.
+  { id: 'font.mono', label: 'Code font', group: 'font', value: "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" },
 
   // Text styles. Display type is big, tight and plain: Space Grotesk at 500, tracked in as it grows.
   { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.9rem, 0.9rem + 7.3vw, 7rem)', lineHeight: '0.98', weight: 500, tracking: '-0.045em' } },

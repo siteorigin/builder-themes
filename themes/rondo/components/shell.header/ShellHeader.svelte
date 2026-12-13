@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Site header: an opaque bar in the look's own header colour, flush against the opening below it, with the brand as
-	 * a display-type wordmark, the site's links in DM Sans 600 (a small square under the current page; a link can hold a
+	 * a display-type wordmark, the site's links in DM Sans 600 (a bar under the current page; a link can hold a
 	 * submenu) and one square action, an optional notice above and an optional link to the site's search page. On a phone, or wherever the
 	 * row cannot hold everything on one line, it folds into a full-screen paper menu of large numbered links with the
 	 * action kept at its foot. Sticky by default.
@@ -10,6 +10,7 @@
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -59,7 +60,8 @@
 	const groups = $derived.by(() => {
 		const out = [];
 		for (const item of Array.isArray(links) ? links : []) {
-			if (item?.sub === true && out.length) out[out.length - 1].children.push(item);
+			if (!has(item?.label)) continue;
+			if (item.sub === true && out.length) out[out.length - 1].children.push(item);
 			else out.push({ item, children: [] });
 		}
 		return out;
@@ -68,7 +70,7 @@
 	const current = $derived(page.route.id);
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once.
 	const name = $derived(typeof siteName === 'string' ? siteName.trim() : '');
-	const nameShown = $derived(!!name && (showSiteName || !logo?.src));
+	const nameShown = $derived(!logo?.src || (!!name && showSiteName));
 	// A logo shown alone names the link by its own alternative text, which matches what it visibly says.
 	const logoAlt = $derived(logo?.src && !logo.decorative && typeof logo.alt === 'string' ? logo.alt.trim() : '');
 	// The logo shows at one of three heights, each with its widest, so a small copy of the picture is all it needs.
@@ -112,7 +114,7 @@
 		const words = (value) => (typeof value === 'string' ? value.trim().length : 0);
 		let width = (nameShown ? words(name) * 12.5 : 0) + (logo?.src ? LOGO_BOXES[logoBox][1] + 10 : 0);
 		if (groups.length) width += 24 + groups.reduce((sum, { item, children }) => sum + words(item?.label) * 8.5 + (children.length ? 30 : 0), 0) + (groups.length - 1) * 24;
-		if (ctaLabel && ctaLink?.href) width += 24 + 32 + words(ctaLabel) * 8.8 + 37;
+		if (has(ctaLabel) && ctaLink?.href) width += 24 + 32 + words(ctaLabel) * 8.8 + 37;
 		if (searchRoute) width += 32 + 44;
 		return width > 1200;
 	});
@@ -120,7 +122,7 @@
 	let fits = $state(null);
 	const compact = $derived(fits === null ? crowded : !fits);
 
-	const hasMenu = $derived(groups.length > 0 || !!(ctaLabel && ctaLink?.href));
+	const hasMenu = $derived(groups.length > 0 || !!(has(ctaLabel) && ctaLink?.href));
 
 	/** Site-relative links go through resolve() so the site works under a sub-path. */
 	const href = (link) => (link?.href?.startsWith('/') && !link.href.startsWith('//') ? resolve(link.href) : link?.href);
@@ -592,7 +594,7 @@
 				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={[`so-header__logo so-header__logo--${logoBox}`, so_o?.logo]} sizes={logoSizes} eager />
 			{/if}
 			{#if nameShown}
-				<span class={['so-header__name', so_o?.brand]}>{name}</span>
+				<span class={['so-header__name', so_o?.brand]} lang={name ? undefined : textLang('home')}>{name || text().home}</span>
 			{/if}
 		</a>
 
@@ -656,7 +658,7 @@
 					{/if}
 				{/each}
 			</ul>
-			{#if ctaLabel && ctaLink?.href}
+			{#if has(ctaLabel) && ctaLink?.href}
 				<a data-so-text={so_text?.('ctaLabel')}
 					class={['so-btn', ctaStyle === 'secondary' ? 'so-btn--secondary' : 'so-btn--primary', 'so-header__cta', so_o?.action]}
 					href={href(ctaLink)}
@@ -694,9 +696,10 @@
 	.so-header {
 		/* The submenu button: small beside a link under a mouse, a whole 44 px target under a finger. */
 		--so-header-sub-toggle: 44px;
-		/* A bar link's inline padding: the room each pill takes beside its words, narrower on a tablet's shorter row. */
+		/* A narrower gap between navigation labels on tablets. */
 		--so-header-link-x: var(--so-space-sm);
-		/* Its own light ground: the theme's colours for what is drawn straight on it. */
+		/* The marker belongs to this ground. A menu on paper uses Brand even beneath a coloured header. */
+		--header-marker: var(--so-color-header-mark, var(--so-color-brand));
 		--so-header-ground: var(--so-color-header, var(--so-color-background));
 		--so-header-ink: var(--so-color-on-header, var(--so-color-text));
 		--so-surface-ink: var(--so-header-ink);
@@ -733,16 +736,18 @@
 	.so-header:where(.so-header--surface-surface) {
 		--so-header-ground: var(--so-color-surface);
 		--so-header-ink: var(--so-color-text);
+		--header-marker: var(--so-color-brand);
 		--so-surface-action: var(--so-color-brand);
 		--so-surface-action-text: var(--so-color-on-brand);
 	}
 	.so-header:where(.so-header--surface-subtle) {
 		--so-header-ground: var(--so-color-surface-alt);
 		--so-header-ink: var(--so-color-text);
+		--header-marker: var(--so-color-brand);
 		--so-surface-action: var(--so-color-brand);
 		--so-surface-action-text: var(--so-color-on-brand);
 	}
-	/* Dark: what is drawn straight on it (focus rings, the action) takes its light ink. */
+	/* On an inverse header the focus rings and action take its own ink. */
 	.so-header:where(.so-header--surface-inverse) {
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
@@ -751,6 +756,7 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		--so-header-ground: var(--so-color-inverse);
 		--so-header-ink: var(--so-color-on-inverse);
+		--header-marker: var(--so-color-accent);
 		--so-surface-action: var(--so-color-on-inverse);
 		--so-surface-action-text: var(--so-color-inverse);
 		background: var(--so-color-inverse);
@@ -769,7 +775,7 @@
 	.so-header__notice-inner {
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
-		padding-block: 12px;
+		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-container-gutter);
 	}
 	/* PageSugar's announcement bar: one sentence, then a dot and the link with its arrow, centred on the band and
@@ -798,15 +804,15 @@
 	}
 	/* The link's own inline padding (for its focus ring) makes up the space after the dot. */
 	.so-header__notice-dot {
-		margin-inline: 0.5em calc(0.5em - 12px);
+		margin-inline: 0.5em calc(0.5em - var(--so-space-sm));
 	}
 	/* The link, in the band's ink at the title weight with an arrow that leans forward under the pointer, needs no
 	   resting underline: the underline comes with the hover. It keeps its line's height, and the band's padding
 	   holds a 44 px target. The arrow is joined to the last word, so it never starts a line alone. */
 	.so-header__notice-action {
-		margin-inline-end: -12px;
+		margin-inline-end: calc(-1 * var(--so-space-sm));
 		padding-block: max(0px, calc((44px - 1em) / 2));
-		padding-inline: 12px;
+		padding-inline: var(--so-space-sm);
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
 		text-decoration: none;
@@ -816,7 +822,7 @@
 		display: inline-block;
 		width: 0.875rem;
 		height: 0.875rem;
-		margin-inline-start: 0.25rem;
+		margin-inline-start: var(--so-space-2xs);
 		vertical-align: -0.125em;
 	}
 	.so-header__notice-arrow:where(:dir(rtl)) {
@@ -831,8 +837,8 @@
 		align-items: center;
 		width: fit-content;
 		min-height: 44px;
-		margin-block-end: -12px;
-		margin-inline-start: -12px;
+		margin-block-end: calc(-1 * var(--so-space-sm));
+		margin-inline-start: calc(-1 * var(--so-space-sm));
 		padding-block: 0;
 	}
 	/* The theme's focus colour can match the band (or nearly): the outline takes the band's text colour instead. The
@@ -844,7 +850,7 @@
 	:where(.so-header__notice-action:focus-visible) > .so-header__notice-link {
 		outline: 2px solid currentColor;
 		outline-offset: 3px;
-		border-radius: 2px;
+		border-radius: var(--so-radius-sm);
 	}
 
 	.so-header__inner {
@@ -865,7 +871,7 @@
 		--so-header-mark: 34px;
 		display: inline-flex;
 		align-items: center;
-		gap: 12px;
+		gap: var(--so-space-sm);
 		min-width: 0;
 		/* A whole 44 px target however short the name, inside the 72 px row. */
 		min-height: 44px;
@@ -882,11 +888,11 @@
 	}
 	.so-header__brand:where(.so-header__brand--small) {
 		--so-header-mark: 26px;
-		gap: 8px;
+		gap: var(--so-space-xs);
 	}
 	.so-header__brand:where(.so-header__brand--large) {
 		--so-header-mark: 46px;
-		gap: 16px;
+		gap: var(--so-space-md);
 	}
 	/* With a logo and the name, one line of the name is padded to the logo's height, so the two centre on each other
 	   and the logo stays level with the first line when a long name wraps. The link's own padding makes up the 44 px
@@ -1020,13 +1026,13 @@
 		/* With the links' own padding, the action sits a step further from the last link's words than they are apart. */
 		gap: var(--so-space-sm);
 	}
-	/* The pills' padding takes no room of its own at the list's ends: the first link's words keep the row's gap from
+	/* The links' padding takes no room of its own at the list's ends: the first link's words keep the row's gap from
 	   the brand, and without an action after them the last link's words end on the page's edge. */
 	.so-header__list {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: stretch;
-		gap: 2px;
+		gap: calc(var(--so-space-2xs) / 2);
 		margin-inline-start: calc(-1 * var(--so-header-link-x));
 	}
 	.so-header__list:where(:last-child) {
@@ -1037,7 +1043,7 @@
 		display: flex;
 		align-items: center;
 	}
-	/* A tablet's row is short: the words sit as far apart as they did without pills, and the brand a step closer. */
+	/* Bring the brand and the links closer together on tablets. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.so-header {
 			--so-header-link-x: var(--so-space-xs);
@@ -1084,13 +1090,9 @@
 		inset-block-end: 0;
 		inset-inline: var(--so-header-link-x);
 		height: 4px;
-		background: var(--so-color-header-mark, var(--so-color-brand));
+		background: var(--header-marker);
 	}
-	:where(.so-header--surface-inverse) .so-header__link:where([aria-current='page'])::after,
-	:where(.so-header--surface-inverse .so-header__group--current) > .so-header__link::after {
-		background: var(--so-color-accent);
-	}
-	/* Forced colours would drop the fill: the square takes the text colour there. */
+	/* Keep the current marker visible in forced colours. */
 	@media (forced-colors: active) {
 		.so-header__link:where([aria-current='page'])::after,
 		:where(.so-header__group--current) > .so-header__link::after {
@@ -1112,7 +1114,7 @@
 		gap: 0;
 	}
 	:where(.so-header__group) > .so-header__link {
-		padding-inline-end: 4px;
+		padding-inline-end: var(--so-space-2xs);
 	}
 	.so-header__sub-toggle {
 		display: inline-flex;
@@ -1139,7 +1141,7 @@
 		transform: rotate(180deg);
 	}
 	/* The one raised surface: a compact panel with the popover shadow, 8 px below the header, pulled back by its own
-	   padding so the rows' words start under the link's. Rows round to the panel's corner less its padding. */
+	   padding so the rows' words start under the link's. The panel and its rows keep the square corners of the bar. */
 	.so-header__sub {
 		position: absolute;
 		inset-block-start: calc(100% + var(--so-space-xs));
@@ -1147,7 +1149,7 @@
 		z-index: 1;
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: calc(var(--so-space-2xs) / 2);
 		min-width: 15rem;
 		max-width: min(20rem, calc(100vw - 2 * var(--so-container-gutter)));
 		max-height: min(70vh, 480px);
@@ -1158,6 +1160,8 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		box-shadow: var(--so-shadow-md);
+		--so-surface-ink: var(--so-color-focus);
+		--header-marker: var(--so-color-brand);
 	}
 	:where(.so-header--surface-surface) .so-header__sub {
 		background: var(--so-color-surface);
@@ -1167,6 +1171,8 @@
 	}
 	/* On the dark header a black shadow vanishes: the panel steps one tone lighter, with a ring and a top highlight. */
 	:where(.so-header--surface-inverse) .so-header__sub {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--header-marker: var(--so-color-accent);
 		border-color: transparent;
 		background: color-mix(in srgb, var(--so-color-inverse) 94%, var(--so-color-on-inverse));
 		color: var(--so-color-on-inverse);
@@ -1235,6 +1241,8 @@
 	}
 
 	.so-header__cta {
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 		align-self: center;
 		min-height: 44px;
 		/* A secondary button's heavier edge comes out of the padding (--so-btn-edge-give, base stylesheet). */
@@ -1248,17 +1256,17 @@
 		.so-header:where(:not(.so-header--compact)) {
 			overflow-x: clip;
 		}
-		.so-header__inner:where(:not(.so-header--compact) > *) {
+		.so-header__inner:where(.so-header:not(.so-header--compact) > *) {
 			min-height: 80px;
 			padding-block: 0;
 		}
-		.so-header__brand:where(:not(.so-header--compact) *) {
+		.so-header__brand:where(.so-header:not(.so-header--compact) *) {
 			margin-block: var(--so-space-sm);
 		}
-		:where(.so-header__item) > .so-header__link:where(:not(.so-header--compact .so-header__sub *, .so-header__sub *)) {
+		:where(.so-header__item) > .so-header__link:where(.so-header:not(.so-header--compact) *) {
 			align-self: stretch;
 		}
-		.so-header__cta:where(:not(.so-header--compact) *) {
+		.so-header__cta:where(.so-header:not(.so-header--compact) *) {
 			position: relative;
 			align-self: stretch;
 			align-items: center;
@@ -1266,11 +1274,12 @@
 			padding-inline: var(--so-space-lg);
 			border-radius: 0;
 		}
-		.so-header__cta:where(:not(.so-header--compact) *):where(:focus-visible) {
+		.so-header__cta:where(.so-header:not(.so-header--compact) *):where(:focus-visible) {
 			outline-offset: -6px;
+			outline-color: currentColor;
 		}
 		/* On a screen wider than the page's content the block carries on to the edge. */
-		.so-header__cta:where(.so-btn--primary):where(:not(.so-header--compact) *)::after {
+		.so-header__cta:where(.so-btn--primary):where(.so-header:not(.so-header--compact) *)::after {
 			content: '';
 			position: absolute;
 			inset-block: 0;
@@ -1280,11 +1289,11 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		.so-header__nav:where(:not(.so-header--compact, .so-header--measure) *) {
+		.so-header__nav:where(.so-header:not(.so-header--compact, .so-header--measure) *) {
 			min-width: calc(50% + var(--so-space-sm));
 			justify-content: space-between;
 		}
-		.so-header__cta:where(:not(.so-header--compact) *) {
+		.so-header__cta:where(.so-header:not(.so-header--compact) *) {
 			padding-inline: var(--so-space-xl);
 		}
 	}
@@ -1336,8 +1345,8 @@
 			align-items: center;
 			width: fit-content;
 			min-height: 44px;
-			margin-block-end: -12px;
-			margin-inline-start: -12px;
+			margin-block-end: calc(-1 * var(--so-space-sm));
+			margin-inline-start: calc(-1 * var(--so-space-sm));
 			padding-block: 0;
 		}
 	}
@@ -1424,6 +1433,8 @@
 		:where(.so-header__item) > .so-header__link::after {
 			position: static;
 			flex: none;
+			inline-size: var(--so-space-xs);
+			block-size: var(--so-space-xs);
 			/* The current-page square keeps close to its label: the link's gap less a step, so it reads as the label's mark. */
 			margin-inline-start: calc(var(--so-space-xs) - var(--so-space-md));
 		}
@@ -1442,6 +1453,8 @@
 		}
 		.so-header__sub {
 			position: static;
+			--header-marker: inherit;
+			--so-surface-ink: inherit;
 			flex-basis: 100%;
 			min-width: 0;
 			max-width: none;
@@ -1555,6 +1568,8 @@
 	:where(.so-header--compact .so-header__item) > .so-header__link::after {
 		position: static;
 		flex: none;
+		inline-size: var(--so-space-xs);
+		block-size: var(--so-space-xs);
 		/* The current-page square keeps close to its label: the link's gap less a step, so it reads as the label's mark. */
 		margin-inline-start: calc(var(--so-space-xs) - var(--so-space-md));
 	}
@@ -1573,6 +1588,8 @@
 	}
 	:where(.so-header--compact) .so-header__sub {
 		position: static;
+		--header-marker: inherit;
+		--so-surface-ink: inherit;
 		flex-basis: 100%;
 		min-width: 0;
 		max-width: none;
@@ -1615,7 +1632,7 @@
 	@media (min-width: 768px) {
 		:where(.so-header--compact) .so-header__cta {
 			align-self: start;
-			min-width: 16rem;
+			min-width: min(100%, 16rem);
 		}
 	}
 	/* Before the script, every submenu lies open in the menu. */
@@ -1684,8 +1701,10 @@
 			text-decoration-thickness: 2px;
 			text-underline-offset: 0.3em;
 		}
-		.so-header__sub-toggle:where(:hover),
 		.so-header__toggle:where(:hover) {
+			background: var(--so-surface-action-hover);
+		}
+		.so-header__sub-toggle:where(:hover) {
 			background: color-mix(in srgb, currentColor 6%, transparent);
 			color: inherit;
 		}
@@ -1712,8 +1731,11 @@
 			content: '';
 		}
 	}
-	.so-header__sub-toggle:where(:active),
 	.so-header__toggle:where(:active) {
+		background: var(--so-surface-action-hover);
+		transition-duration: 80ms;
+	}
+	.so-header__sub-toggle:where(:active) {
 		background: color-mix(in srgb, currentColor 11%, transparent);
 		transition-duration: 80ms;
 	}
