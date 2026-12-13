@@ -96,13 +96,57 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "Shown by the picture layouts (on a photograph, across its foot, beside it, above it). A place or a moment that belongs to this page."
+			"description": "Choose a photograph for this layout. Without it, the title and words use the standard opening.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "photo"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "photo-end"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "band"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split-start"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "panorama"
+					}
+				}
+			]
 		},
 		"routes": {
 			"type": "list",
 			"label": "Routes",
 			"itemLabel": "Route",
-			"description": "A short ruled list of where to go from here: the parts of a long page, or the two or three things a visitor came to do. Leave empty for none.",
+			"description": "List up to five places a visitor can go from here. A row without a link reads as a note.",
 			"fields": {
 				"label": {
 					"type": "string",
@@ -339,7 +383,7 @@
 		},
 		"words": {
 			"nodeId": "words",
-			"label": "Words",
+			"label": "Title panel",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -478,7 +522,7 @@
 					"label": "Compact, title beside supporting text"
 				},
 				"plaque": {
-					"label": "Deep plaque (sets its own colours)"
+					"label": "Deep plaque on linen"
 				},
 				"statement": {
 					"label": "Large statement"
@@ -499,9 +543,16 @@
 					"label": "Photograph first, words beside it"
 				},
 				"panorama": {
-					"label": "Large statement over a photograph"
+					"label": "Large statement above a photograph"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
 		}
 	}
 }

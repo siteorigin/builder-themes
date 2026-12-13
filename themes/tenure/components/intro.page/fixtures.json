@@ -1,7 +1,7 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "What your family can expect from the first meeting through to the next generation taking over the business",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 		}
 	},
@@ -74,7 +74,8 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"eyebrow": "Wills and estates"
 		}
 	},
 	"picture-photo": {
@@ -263,6 +264,447 @@
 					"var:copyShare": 8
 				}
 			}
+		}
+	},
+	"first-appointment": {
+		"variants": {
+			"layout": "default",
+			"tone": "sheet"
+		},
+		"props": {
+			"eyebrow": "Meeting us",
+			"heading": "How to find the office",
+			"lead": "We are a short walk from the station.",
+			"showBreadcrumbs": false,
+			"actionLabel": "Speak to the office",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"plaque-with-action": {
+		"variants": {
+			"layout": "plaque",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "The practice",
+			"heading": "Who will look after the family business?",
+			"lead": "Meet the people you will be working with before you decide.",
+			"actionLabel": "Arrange a first conversation",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"statement-routes": {
+		"variants": {
+			"layout": "statement",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "The practice",
+			"heading": "Find your way around the firm",
+			"lead": "",
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our work",
+					"text": "The questions we can help with",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Who advises you",
+					"text": "Meet the people at the practice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Fees",
+					"text": "How we charge and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Before we begin",
+					"text": "Read our client documents",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					}
+				}
+			],
+			"showBreadcrumbs": false
+		}
+	},
+	"one-route": {
+		"variants": {
+			"layout": "compact",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Can we meet in person?",
+			"lead": "We offer a choice of an office visit or a meeting by video.",
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"no-picture": {
+		"variants": {
+			"layout": "split-start",
+			"tone": "sheet"
+		},
+		"props": {
+			"eyebrow": "The annual meeting",
+			"heading": "Where we stand this year",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our work",
+					"text": "The questions we can help with",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				}
+			]
+		}
+	},
+	"routes-only": {
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our work",
+					"text": "The questions we can help with",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Who advises you",
+					"text": "Meet the people at the practice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Fees",
+					"text": "How we charge and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Before we begin",
+					"text": "Read our client documents",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					}
+				}
+			],
+			"showBreadcrumbs": false
+		}
+	},
+	"unlinked": {
+		"variants": {
+			"layout": "statement",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Our first conversation",
+			"lead": "",
+			"actionLabel": "Contact the office",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"routes": [
+				{
+					"id": "first",
+					"label": "At the office",
+					"text": "By appointment",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "plaque",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"actionLabel": "احجز موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "أول لقاء بيننا",
+					"text": "تعرّف على خطوات العمل معنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "أعضاء الفريق",
+					"text": "اختر من تودّ التحدث إليه",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "كيف نحسب الأتعاب؟",
+					"text": "أمثلة على أتعابنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			]
+		}
+	},
+	"arabic-picture": {
+		"lang": "ar",
+		"variants": {
+			"layout": "band",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"image": {
+				"assetId": "@media:valley-oak",
+				"alt": "شجرة في الوادي"
+			},
+			"actionLabel": "احجز موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"narrow-panel": {
+		"variants": {
+			"layout": "photo-end",
+			"tone": "sheet"
+		},
+		"props": {
+			"eyebrow": "The practice",
+			"heading": "Find your way around the firm",
+			"lead": "",
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our work",
+					"text": "The questions we can help with",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Who advises you",
+					"text": "Meet the people at the practice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Fees",
+					"text": "How we charge and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Before we begin",
+					"text": "Read our client documents",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Eleanor Harrow in the office"
+			},
+			"actionLabel": "Get in touch with a member of the team",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"portrait-at-the-start": {
+		"variants": {
+			"layout": "photo",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Your planner",
+			"heading": "Eleanor Harrow",
+			"lead": "Meet the person who will take your plan from rough notes to the first review.",
+			"image": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"actionLabel": "Arrange a time with Eleanor",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"four-routes": {
+		"variants": {
+			"layout": "panorama",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "The office and its people",
+			"lead": "",
+			"image": {
+				"assetId": "@media:private-office",
+				"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+			},
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our work",
+					"text": "The questions we can help with",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Who advises you",
+					"text": "Meet the people at the practice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Fees",
+					"text": "How we charge and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			]
 		}
 	}
 }
