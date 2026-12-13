@@ -205,7 +205,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: '',
           lead: '',
-          images: [{ id: 'g-1', image: sampleImage('ph-estuary-pano', 'An estuary at dusk, channels of water shining in the mud'), caption: 'Low Water, a personal series on the estuary, 2025 to now.', action: 'none' }]
+          images: [{ id: 'g-1', image: sampleImage('ph-days', 'Twelve narrow strips of one estuary set side by side, the horizon and one post level through all of them: fog, low tide, high water, rain, snow, stillness, storm, dusk, sun, mist, summer and a full moon'), caption: 'One post in the estuary, on twelve days. From Low Water, 2025 to now.', action: 'none' }]
         }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
         b.place('content.steps', {
           eyebrow: '',
@@ -376,7 +376,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               pictures: shots([
                 ['ph-ceramics-1', 'Bowls in oatmeal and charcoal glaze.'],
                 ['ph-ceramics-3', 'Back to the wheel, to see where they start.'],
-                ['ph-ceramics-2', 'And one on its own, when the sun came round.']
+                ['ph-cracked', 'The one that split. It keeps the pencils.']
               ])
             },
             body: 'We took the bowls back to the window by the wheel. In that low light you can follow every turn of the potter’s hands.'

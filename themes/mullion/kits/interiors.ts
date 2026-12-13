@@ -145,6 +145,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           caption: ''
         }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '50% 60%' }, phone: { objectPosition: '24% 50%' } } } }),
         b.place('intro.page', { eyebrow: '', heading: 'This is one blue', lead: 'The same paint on two walls of one room. So nothing is chosen from a screen: there are four steps, and each ends with something to look at and decide.' }, { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } }),
+        // One wall at four moments, edge to edge: the chair is the thing that stays.
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
@@ -152,12 +153,12 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: '',
           items: [
-            { id: 'st-1', icon: 'compass', image: { assetId: null, alt: '' }, title: 'First we listen', description: 'A visit and a long conversation about how the room is used, and what you would happily leave behind.', linkLabel: '', link: NO_LINK },
-            { id: 'st-2', icon: 'palette', image: { assetId: null, alt: '' }, title: 'Then we choose materials', description: 'A table of samples and a short palette, so decisions are made with the real thing in your hand.', linkLabel: '', link: NO_LINK },
-            { id: 'st-3', icon: 'ruler', image: { assetId: null, alt: '' }, title: 'Then we design the room', description: 'Plans, elevations and a schedule of finishes, with lighting and storage settled on paper.', linkLabel: '', link: NO_LINK },
-            { id: 'st-4', icon: 'hammer', image: { assetId: null, alt: '' }, title: 'And then it is made', description: 'We brief the trades, source the pieces and visit during the work, until the room is handed over.', linkLabel: '', link: NO_LINK }
+            { id: 'st-1', icon: 'compass', image: sampleImage('in-wall-1', 'A living room wall in tired patterned paper, with a sagging armchair, a crooked lamp and one bentwood chair'), title: 'First we listen', description: 'A visit and a long conversation about how the room is used, and what you would happily leave behind.', linkLabel: '', link: NO_LINK },
+            { id: 'st-2', icon: 'palette', image: sampleImage('in-wall-2', 'The same wall stripped to bare plaster, the bentwood chair alone beside boards in blue, red, oak and green'), title: 'Then we choose materials', description: 'A table of samples and a short palette, so decisions are made with the real thing in your hand.', linkLabel: '', link: NO_LINK },
+            { id: 'st-3', icon: 'ruler', image: sampleImage('in-wall-3', 'The same wall with a shelf, a seat and a lamp drawn on it full size in chalk and tape, the chair in its taped place'), title: 'Then we design the room', description: 'Plans, elevations and a schedule of finishes, with lighting and storage settled on paper.', linkLabel: '', link: NO_LINK },
+            { id: 'st-4', icon: 'hammer', image: sampleImage('in-wall-4', 'The same wall finished in deep cobalt, one red shelf, one lamp, and the bentwood chair in the sun'), title: 'And then it is made', description: 'We brief the trades, source the pieces and visit during the work, until the room is handed over.', linkLabel: '', link: NO_LINK }
           ]
-        }, { variant: { layout: 'two-columns' }, overrides: { cardIcon: { base: { hidden: true } }, root: { base: { paddingBlockStart: '0px' } } } }),
+        }, { variant: { layout: 'line' }, overrides: { imageFrame: { base: { aspectRatio: '3/4' } }, root: { base: { paddingBlockStart: '0px' } } } }),
         // The table the second step happens at, and the first coat of the fourth.
         b.place('media.gallery', {
           eyebrow: '',
