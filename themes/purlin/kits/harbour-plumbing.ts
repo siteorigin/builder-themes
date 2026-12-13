@@ -33,10 +33,10 @@ const AREA_SHORT = 'Harbour Bay and nearby';
 
 /** The areas the business works in, the base first: the Service areas page and the home page both read them. */
 const PLACES = [
-  { base: true, name: 'Harbour Bay', note: 'The town centre, the harbour front and the streets behind it.' },
-  { name: 'Millbrook', direction: 'west', note: 'The older houses along the brook and the terraces up the hill.' },
-  { name: 'Eastside', direction: 'east', note: 'The newer estates and the shops along the east road.' },
-  { name: 'North Quay', direction: 'north', note: 'The quayside flats and the lanes above the water.' }
+  { base: true, name: 'Harbour Bay', aliases: 'Town centre, Harbour front', note: 'The town centre, the harbour front and the streets behind it.' },
+  { name: 'Millbrook', aliases: 'The brook, Hill terraces', direction: 'west', note: 'The older houses along the brook and the terraces up the hill.' },
+  { name: 'Eastside', aliases: 'East Road, East Road shops', direction: 'east', note: 'The newer estates and the shops along the east road.' },
+  { name: 'North Quay', aliases: 'Quayside, Quayside flats', direction: 'north', note: 'The quayside flats and the lanes above the water.' }
 ];
 
 
@@ -184,6 +184,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
       kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'The areas {siteName} works in: Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) =>
         areasPage(b, {
           look: { tone: 'brand', layout: 'chart' },
+          lookupLabel: 'Town or local name',
           intro: { eyebrow: '', heading: 'Where we work', lead: 'Four areas around the harbour. Just outside them? Call and we will check.' },
           facts: [
             { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: TEL },

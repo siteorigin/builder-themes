@@ -31,10 +31,10 @@ const NO_LINK = { type: 'none', target: '' } as const;
 
 /** The areas the business works in, the base first: the Service areas page and the home page both read them. */
 const PLACES = [
-  { base: true, name: 'Fernhill', note: 'The town centre, the market square and the streets around it.' },
-  { name: 'Ashgrove', note: 'The older villas and the tree-lined roads to the north.' },
-  { name: 'Riverside', note: 'The flats and workshops along the river.' },
-  { name: 'Marlow', note: 'The newer estates and the small business park.' }
+  { base: true, name: 'Fernhill', aliases: 'Town centre, Market square', note: 'The town centre, the market square and the streets around it.' },
+  { name: 'Ashgrove', aliases: 'The villas', note: 'The older villas and the tree-lined roads to the north.' },
+  { name: 'Riverside', aliases: 'Riverside flats, Riverside workshops', note: 'The flats and workshops along the river.' },
+  { name: 'Marlow', aliases: 'Business park, Marlow Business Park', note: 'The newer estates and the small business park.' }
 ];
 
 /** A row of the circuit chart on the home page: the circuit, what we do with it, when to ask. */
@@ -177,6 +177,8 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           eyebrow: 'Service areas',
           heading: 'Where we work',
+          showLookup: true,
+          lookupLabel: 'Town or local name',
           lead: 'Four areas wired to one base in Fernhill. Pick a place to see an example job.',
           facts: [
             { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
@@ -185,10 +187,10 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           actionLabel: 'Request a quote',
           actionLink: pageLink('contact'),
           areas: [
-            { id: 'area-1', base: true, direction: 'auto', name: 'Fernhill', note: 'The town centre and the market square. Here: LED panels for an office.', link: entryLink('en_ceoffice') },
-            { id: 'area-2', base: false, direction: 'north', name: 'Ashgrove', note: 'The older villas and tree-lined roads. Here: an old fuse board replaced.', link: entryLink('en_ceunit') },
-            { id: 'area-3', base: false, direction: 'south-west', name: 'Riverside', note: 'The flats and workshops. Here: sockets and lighting for a kitchen.', link: entryLink('en_cekitchen') },
-            { id: 'area-4', base: false, direction: 'east', name: 'Marlow', note: 'The newer estates and the business park. Here: lights along a garden path.', link: entryLink('en_cegarden') }
+            { ...PLACES[0], id: 'area-1', direction: 'auto', note: 'The town centre and the market square. Here: LED panels for an office.', link: entryLink('en_ceoffice') },
+            { ...PLACES[1], id: 'area-2', base: false, direction: 'north', note: 'The older villas and tree-lined roads. Here: an old fuse board replaced.', link: entryLink('en_ceunit') },
+            { ...PLACES[2], id: 'area-3', base: false, direction: 'south-west', note: 'The flats and workshops. Here: sockets and lighting for a kitchen.', link: entryLink('en_cekitchen') },
+            { ...PLACES[3], id: 'area-4', base: false, direction: 'east', note: 'The newer estates and the business park. Here: lights along a garden path.', link: entryLink('en_cegarden') }
           ],
           edgeHeading: '',
           edgeText: '',

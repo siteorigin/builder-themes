@@ -1,6 +1,7 @@
 <script>
 	/** Service areas in reading order, then the phone and hours. On a wide board the introduction and facts share a column. The two maps keep north at the top. Fields and squeegee strokes run edge to edge. */
 	import { has } from '../runtime/util.js';
+	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -14,6 +15,11 @@
 		actionLink = null,
 		baseLabel = 'Our base',
 		areas,
+		showLookup = false,
+		lookupLabel = 'Find your area',
+		matchLabel = 'Matching places',
+		noMatchLabel = 'No match on the list. Ask us to check your area.',
+		clearLabel = '',
 		edgeHeading = 'Not on the list?',
 		edgeText = 'Let us know the nearest town and what you need done.',
 		edgeLinkLabel = '',
@@ -31,12 +37,32 @@
 	} = $props();
 
 	const uid = $props.id();
+	const text = visitorText();
+	const textLang = visitorTextLang();
 	/** Each area's name sits one level under the section's heading. */
 	const nameLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : headingLevel === 'h1' ? 'h2' : headingLevel);
 	/** The wiring map's eight directions, in the order a place without one takes the next free direction. */
 	const BEARINGS = { north: 0, east: 90, south: 180, west: 270, 'north-east': 45, 'south-east': 135, 'south-west': 225, 'north-west': 315 };
 	/** Only areas with a name and facts with a value show: a row cleared in the editor leaves no empty row or nameless link. */
 	const places = $derived((areas ?? []).filter((area) => has(area.name)));
+	// A partial place name helps visitors find the right row. A postcode or alias must match in full.
+	// Keep every place on the board. A miss means only that the list has no match.
+	let input = $state();
+	let query = $state('');
+	const finder = $derived(showLookup && places.length > 0);
+	const key = (value) => String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\s-]+/gu, '');
+	const nameKey = (value) => key(value).normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1');
+	const needle = $derived(finder ? key(query) : '');
+	const partial = $derived(nameKey(needle));
+	const matches = $derived(!needle ? [] : places.filter((area) =>
+		(partial && nameKey(area.name).includes(partial)) ||
+		(area.aliases ?? '').split(/[,،\n]/u).some((part) => key(part) === needle)
+	));
+	function clear() {
+		query = '';
+		input?.focus();
+	}
+
 	/** Where each place stands on the wiring map, by its ID: the base in the middle, the rest in their own direction. Null when the places do not fit one. */
 	const mapped = $derived.by(() => {
 		if (!['map', 'chart'].includes(variant_layout) || places.length < 2 || places.length > 9) return null;
@@ -89,7 +115,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['areas__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if has(eyebrow) || has(heading) || has(lead) || finder}
 			<div class={['areas__rail', so_o?.rail]}>
 				<div class={['areas__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="areas__eyebrow">{eyebrow}</p>{/if}
@@ -97,6 +123,36 @@
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['areas__heading', headingLevel === 'h1' && 'areas__heading--title', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['areas__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if finder}
+						<div class={['areas__lookup', so_o?.lookup]} data-search-ignore>
+							<label class="areas__label" for={uid + '-find'} lang={has(lookupLabel) ? undefined : textLang('searchLabel')}>{has(lookupLabel) ? lookupLabel : text().searchLabel}</label>
+							<div class="areas__controls">
+								<div class="areas__field">
+									<SoIcon name="search" class="areas__glass" />
+									<input
+										id={uid + '-find'} type="search" class="areas__input" maxlength="120" autocomplete="off" spellcheck="false"
+										aria-controls={uid + '-list'} bind:this={input} bind:value={query}
+										onkeydown={(event) => { if (event.key === 'Escape' && !event.isComposing) clear(); }}
+									/>
+								</div>
+								{#if query}
+									<button class="areas__clear" type="button" onclick={clear} lang={has(clearLabel) ? undefined : textLang('searchClear')}>{has(clearLabel) ? clearLabel : text().searchClear}</button>
+								{/if}
+							</div>
+							<p class={['areas__result', !needle && 'so-visually-hidden', so_o?.result]} role="status">
+								{#if needle}
+									{#if has(matches)}
+										{#if has(matchLabel)}<strong>{matchLabel}</strong>{/if}
+										<span>{#each matches as area, i (area.id)}{#if i}{' · '}{/if}<bdi>{area.name}</bdi>{/each}</span>
+									{:else if has(noMatchLabel)}
+										{noMatchLabel}
+									{:else}
+										<bdi dir="ltr">0 / {places.length}</bdi>
+									{/if}
+								{/if}
+							</p>
+						</div>
+					{/if}
 				</div>
 			</div>
 		{/if}
@@ -121,10 +177,10 @@
 								</svg>
 							{/if}
 							<!-- The wires are as long as a place's own cell, so the map is sized whole and never by the gaps between places. -->
-							<ul role="list" class={['areas__list', mapped ? so_o?.map : so_o?.list]}>
+							<ul role="list" id={uid + '-list'} class={['areas__list', mapped ? so_o?.map : so_o?.list]}>
 								{#each areas as area (area.id)}
 									{#if places.includes(area)}
-										<li class={['areas__area', area.base && has(baseLabel) && 'areas__area--base', mapped && `areas__area--at-${mapped.get(area.id)}`, so_o?.area, so_oi?.[area.id]?.area]} style:--areas-bearing={mapped ? `${BEARINGS[mapped.get(area.id)] ?? 0}deg` : undefined}>
+										<li class={['areas__area', matches.includes(area) && 'areas__area--match', area.base && has(baseLabel) && 'areas__area--base', mapped && `areas__area--at-${mapped.get(area.id)}`, so_o?.area, so_oi?.[area.id]?.area]} style:--areas-bearing={mapped ? `${BEARINGS[mapped.get(area.id)] ?? 0}deg` : undefined}>
 											{#if mapped}<span class="areas__terminal" aria-hidden="true"></span>{/if}
 											{#if area.link?.href}
 												<svelte:element this={nameLevel} class="areas__name">
@@ -681,5 +737,70 @@
 
 	@media (forced-colors: active) {
 		.areas__eyebrow::before, .areas__base::before, .areas__area--base::before { background: Highlight; }
+	}
+
+	/* The finder stays in the introduction, clear of the mapped links. */
+	.areas__lookup {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xs);
+		min-width: 0;
+		max-width: 32rem;
+		margin-block-start: var(--so-space-xs);
+	}
+	.areas__label {
+		font-family: var(--so-text-h3-family);
+		font-weight: var(--so-text-h3-weight);
+		font-stretch: var(--so-container-label-lettering, normal);
+	}
+	.areas__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-2xs) var(--so-space-sm); }
+	.areas__field {
+		flex: 1 1 12rem;
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		padding-inline: var(--so-space-sm);
+		background: var(--so-color-surface);
+		border: 1px solid var(--so-color-text);
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.areas__field) :global(.areas__glass) { color: var(--so-color-text); flex: none; width: 1.125rem; height: 1.125rem; }
+	.areas__input {
+		appearance: none;
+		font: inherit;
+		font-size: var(--so-text-body-size);
+		min-width: 0;
+		width: 100%;
+		min-height: 46px;
+		padding: var(--so-space-xs) 0;
+		border: 0;
+		background: transparent;
+		color: var(--so-color-text);
+	}
+	.areas__input::-webkit-search-cancel-button { appearance: none; }
+	.areas__input:where(:focus-visible) { outline: none; }
+	.areas__field:where(:focus-within) { outline: 2px solid var(--areas-focus, var(--so-color-focus)); outline-offset: 3px; }
+	.areas__clear {
+		background: none;
+		border: 0;
+		color: inherit;
+		font: inherit;
+		min-height: 44px;
+		min-width: 44px;
+		max-width: 100%;
+		padding: 0;
+		text-align: start;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+	.areas__result:where(:not(.so-visually-hidden)) { display: grid; gap: var(--so-space-2xs); }
+	:where(:global(html:not(.so-js))) .areas__lookup { display: none; }
+	@media not print {
+		:where(.areas__area--match) .areas__name { outline: 2px solid currentColor; outline-offset: 0.15em; }
+	}
+	@media print {
+		.areas__lookup { display: none; }
 	}
 </style>

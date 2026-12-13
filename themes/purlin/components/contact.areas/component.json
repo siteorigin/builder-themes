@@ -2,7 +2,7 @@
 	"componentId": "contact.areas",
 	"contractVersion": 1,
 	"name": "Service areas",
-	"description": "A service area directory with a base, local notes, hours and a phone number. Show a compact list, a compass diagram or an illustrated board.",
+	"description": "A service area directory with a base, local notes, hours and a phone number. Show a compact list, a compass diagram or an illustrated board. Turn on the local finder to look up a town or an exact postcode.",
 	"category": "conversion",
 	"tags": [
 		"service areas",
@@ -12,7 +12,10 @@
 		"towns",
 		"suburbs",
 		"local",
-		"map"
+		"map",
+		"postcode",
+		"area finder",
+		"zip code"
 	],
 	"icon": "map-pin",
 	"properties": {
@@ -224,6 +227,14 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"aliases": {
+					"type": "string",
+					"label": "Postcodes or local names",
+					"default": "",
+					"maxLength": 360,
+					"description": "Optional. Separate entries with commas or new lines. The finder only matches a whole entry, ignoring case, spaces and hyphens.",
+					"multiline": true
 				}
 			},
 			"default": [
@@ -236,7 +247,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"direction": "auto"
+					"direction": "auto",
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -247,7 +259,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"direction": "west"
+					"direction": "west",
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -258,7 +271,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"direction": "east"
+					"direction": "east",
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -269,7 +283,8 @@
 						"type": "none",
 						"target": ""
 					},
-					"direction": "north"
+					"direction": "north",
+					"aliases": ""
 				}
 			],
 			"max": 12,
@@ -306,6 +321,77 @@
 			},
 			"group": "Areas",
 			"description": "Choose a contact page, phone number or email address for visitors outside the listed areas."
+		},
+		"showLookup": {
+			"type": "boolean",
+			"label": "Find an area",
+			"default": false,
+			"group": "Area finder",
+			"description": "Match part of an area name or a complete postcode or local name. Visitors see the matching places on the original map. Nothing is sent."
+		},
+		"lookupLabel": {
+			"type": "string",
+			"label": "Search field",
+			"default": "Find your area",
+			"group": "Area finder",
+			"maxLength": 120,
+			"rules": [
+				{
+					"when": {
+						"prop": "showLookup",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"matchLabel": {
+			"type": "string",
+			"label": "Results",
+			"default": "Matching places",
+			"group": "Area finder",
+			"maxLength": 120,
+			"rules": [
+				{
+					"when": {
+						"prop": "showLookup",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"noMatchLabel": {
+			"type": "string",
+			"label": "No match",
+			"default": "No match on the list. Ask us to check your area.",
+			"group": "Area finder",
+			"maxLength": 120,
+			"rules": [
+				{
+					"when": {
+						"prop": "showLookup",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"clearLabel": {
+			"type": "string",
+			"label": "Clear button",
+			"default": "",
+			"group": "Area finder",
+			"maxLength": 120,
+			"rules": [
+				{
+					"when": {
+						"prop": "showLookup",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -825,6 +911,22 @@
 			"nodeId": "contactColumn",
 			"label": "Contact side",
 			"styleControls": []
+		},
+		"lookup": {
+			"nodeId": "lookup",
+			"label": "Area finder",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"result": {
+			"nodeId": "result",
+			"label": "Search result",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
