@@ -13,6 +13,7 @@
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { connect, teamSource } from './connect';
 
 const PHONE = '01632 960 412';
 const PHONE_LINK = { type: 'tel', target: '+441632960412' } as const;
@@ -65,7 +66,6 @@ const PEOPLE = [
     role: 'Principal dentist',
     specialisms: 'Adults: check-ups, fillings and longer treatment plans',
     image: 'dental-1',
-    excerpt: 'Leads the practice and sees adults for check-ups, fillings and longer treatment plans.',
     body: [
       'Helen leads the practice and sees most of our adult patients. She likes appointments with room to talk: what you have noticed, what worries you, and what you would like to happen next.',
       '## How she works',
@@ -83,7 +83,6 @@ const PEOPLE = [
     role: 'Dentist',
     specialisms: 'Children, families and anyone taking a first visit slowly',
     image: 'dental-2',
-    excerpt: 'Sees children and families, and anyone who would like to take a first visit slowly.',
     body: [
       'Samuel sees many of our younger patients, and families who like to book together. He is happy to start with a short visit that is only a chat and a look around.',
       '## How he works',
@@ -101,7 +100,6 @@ const PEOPLE = [
     role: 'Dental hygienist',
     specialisms: 'Hygiene appointments and advice for home',
     image: 'dental-3',
-    excerpt: 'Cleans your teeth and shows you what works for your own mouth at home.',
     body: [
       'Chloe sees patients for hygiene appointments, working alongside the dentists. She takes the time to explain what she is doing and why.',
       '## How she works',
@@ -290,6 +288,7 @@ const TEAM: KitCollection = {
     pages: { detail: true, archive: true },
     description: 'The dentists and hygienist at {siteName}, and who sees what.',
     fields: {
+      linkText: { type: 'string', label: 'Profile link on Home', default: 'View profile' },
       role: { type: 'string', label: 'Role', default: '' },
       specialisms: { type: 'string', label: 'Areas of focus', default: '' },
       days: { type: 'string', label: 'Days in', default: '' },
@@ -307,9 +306,9 @@ const TEAM: KitCollection = {
     entry(p.id, {
       title: p.name,
       slug: p.slug,
-      excerpt: p.excerpt,
+      excerpt: p.how,
       featuredImage: sampleRef(p.image),
-      values: { role: p.role, specialisms: p.specialisms, days: p.days, ...BOOKING, order: i + 1 },
+      values: { linkText: 'View profile', role: p.role, specialisms: p.specialisms, days: p.days, ...BOOKING, order: i + 1 },
       body: p.body.join('\n\n')
     })
   )
@@ -435,14 +434,30 @@ export const DENTAL_KIT: SiteKit = siteKit(
           ])
         }),
         // 2. The people who will see you, straight after the opening.
-        b.place('team.grid', {
-          eyebrow: 'The team',
-          heading: 'The people you will see',
-          lead: 'Three people look after most visits. You will usually see the same faces each time.',
-          focusLabel: 'Sees people for',
-          daysLabel: 'In the practice',
-          people: PEOPLE.map((p) => ({ id: `person-${p.slug}`, portrait: sampleImage(p.image, `${p.name}, ${p.role.toLowerCase()}, at the practice`), name: p.name, role: p.role, bio: p.how, focus: p.specialisms, days: p.days, credentials: '', linkLabel: `About ${p.name.replace(/^Dr\s/, '').split(' ')[0]}`, link: entryLink(p.id) }))
-        }, { variant: { tone: 'muted' } }),
+        connect(
+          b,
+          b.place('team.grid', {
+            eyebrow: 'The team',
+            heading: 'The people you will see',
+            lead: 'Our dentists and hygienist share the week. You’ll usually see the same person when you come back.',
+            focusLabel: 'Sees people for',
+            daysLabel: 'In the practice',
+            people: PEOPLE.map((p) => ({
+              id: `person-${p.slug}`,
+              portrait: sampleImage(p.image, `${p.name}, ${p.role.toLowerCase()}, at the practice`),
+              name: p.name,
+              role: p.role,
+              bio: p.how,
+              focus: p.specialisms,
+              days: p.days,
+              credentials: '',
+              linkLabel: 'View profile',
+              link: entryLink(p.id)
+            }))
+          }, { variant: { tone: 'muted' } }),
+          'people',
+          teamSource('team', 'field.order')
+        ),
         // 3. Treatment navigation: the six treatments, each to its own page.
         b.place(
           'features.grid',

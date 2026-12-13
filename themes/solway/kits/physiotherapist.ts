@@ -10,6 +10,7 @@
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { connect, teamSource } from './connect';
 
 type KitEntry = KitCollection['entries'][number];
 
@@ -264,6 +265,7 @@ const practitioners: KitCollection = {
     description: 'The physiotherapists at {siteName}: who they are, what they focus on and when they work.',
     // The fields Solway's person layouts read (collections/README.md). Qualifications are the practice's to enter.
     fields: {
+      linkText: { type: 'string', label: 'Profile link on Home', default: 'View profile' },
       role: { type: 'string', label: 'Role', default: '' },
       specialisms: { type: 'string', label: 'Areas of focus', default: '' },
       days: { type: 'string', label: 'Days in', default: '' },
@@ -289,7 +291,7 @@ const practitioners: KitCollection = {
       excerpt: p.bio,
       description: `${p.name}, ${p.role.toLowerCase()} at {siteName}: ${p.specialisms.toLowerCase()}.`,
       featuredImage: sampleRef(p.portrait),
-      values: { role: p.role, specialisms: p.specialisms, days: p.days, bookingLink: REQUEST_LINK, bookingLabel: REQUEST },
+      values: { linkText: 'View profile', role: p.role, specialisms: p.specialisms, days: p.days, bookingLink: REQUEST_LINK, bookingLabel: REQUEST },
       body: p.body
     })
   )
@@ -513,22 +515,27 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           othersLabel: 'Or it is not one place',
           others: REASONS.map(([name, detail, service]) => ({ name, detail, link: entryLink(service) }))
         }),
-        b.place('team.grid', {
-          eyebrow: 'Practitioners',
-          heading: 'The people you will see',
-          lead: 'Three physiotherapists share the week. Whoever you start with is who you will usually see.',
-          people: PEOPLE.map((p) => ({
-            portrait: sampleImage(p.portrait, `${p.name}, ${p.role.toLowerCase()}, at the practice`),
-            name: p.name,
-            role: p.role,
-            bio: p.bio,
-            focus: p.specialisms,
-            days: p.days,
-            credentials: '',
-            linkLabel: `About ${p.name.split(' ')[0]}`,
-            link: entryLink(p.id)
-          }))
-        }, { variant: { layout: 'roster' } }),
+        connect(
+          b,
+          b.place('team.grid', {
+            eyebrow: 'Practitioners',
+            heading: 'The people you will see',
+            lead: 'We share the week and try to keep you with the same person from one appointment to the next.',
+            people: PEOPLE.map((p) => ({
+              portrait: sampleImage(p.portrait, `${p.name}, ${p.role.toLowerCase()}, at the practice`),
+              name: p.name,
+              role: p.role,
+              bio: p.bio,
+              focus: p.specialisms,
+              days: p.days,
+              credentials: '',
+              linkLabel: 'View profile',
+              link: entryLink(p.id)
+            }))
+          }, { variant: { layout: 'roster' } }),
+          'people',
+          teamSource('practitioners')
+        ),
         b.place('content.visit', {
           heading: `Your first ${minutesOf(FEE_ROWS[0])} minutes`,
           lead: 'You show us what’s changed. We’ll show you what we see.',

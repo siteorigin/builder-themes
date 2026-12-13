@@ -11,7 +11,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { connect } from './connect';
+import { connect, teamSource } from './connect';
 import {
   ADDRESS_TEXT,
   CLASSES,
@@ -122,7 +122,7 @@ const teacherRows = () =>
     focus: i.teaches,
     days: i.days,
     credentials: '',
-    linkLabel: `About ${i.name.split(' ')[0]}`,
+    linkLabel: 'Meet the teacher',
     link: { type: 'entry', target: i.id }
   }));
 
@@ -265,16 +265,13 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             b.place('team.grid', {
               eyebrow: 'Your teachers',
               heading: 'Who you will meet',
-              lead: 'Three teachers share the classes. Each one explains as they go and is happy to be asked.',
+              lead: 'We teach in small groups so there’s time to explain each movement and answer questions.',
               focusLabel: 'Teaches',
               daysLabel: 'On the timetable',
               people: teacherRows()
             }, { variant: { layout: 'centered' } }),
             'people',
-            {
-              query: { collectionId: INSTRUCTORS, sort: [{ field: 'entryOrder' }] },
-              fields: { name: 'title', role: 'field.role', bio: 'excerpt', focus: 'field.specialisms', days: 'field.days', linkLabel: 'field.linkText', portrait: 'featuredImage', link: 'entryLink' }
-            }
+            teamSource(INSTRUCTORS)
           );
           const steps = b.place(
             'content.visit',
@@ -734,7 +731,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             role: { type: 'string', label: 'Role', default: '' },
             specialisms: { type: 'string', label: 'Classes taught', default: '' },
             days: { type: 'string', label: 'Days on the timetable', default: '' },
-            linkText: { type: 'string', label: 'Link words', description: 'The words of the link to this instructor, such as About Freya.', default: '' },
+            linkText: { type: 'string', label: 'Profile link on Home', default: 'Meet the teacher' },
             credentials: { type: 'string', label: 'Qualifications', description: 'Owner-supplied. Shown only when filled in.', default: '' },
             bookingLink: { type: 'link', label: 'Next step', default: { type: 'page', target: '@page:book' } },
             bookingLabel: { type: 'string', label: 'Next step words', default: 'Enquire about classes' }
@@ -749,7 +746,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           publishedAt: `2026-01-${String(20 - n).padStart(2, '0')}`,
           excerpt: i.excerpt,
           featuredImage: sampleRef(i.picture),
-          values: { role: i.role, specialisms: i.teaches, days: i.days, linkText: `About ${i.name.split(' ')[0]}` },
+          values: { role: i.role, specialisms: i.teaches, days: i.days, linkText: 'Meet the teacher' },
           body: i.body.join('\n\n')
         })))
       },

@@ -10,6 +10,7 @@
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { connect, teamSource } from './connect';
 import {
   CATEGORY_COLOUR,
   CATEGORY_CUTTING,
@@ -110,51 +111,56 @@ export const SALON_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('team.grid', {
-          eyebrow: 'Your stylists',
-          heading: 'The people you will see',
-          lead: 'Three of us share the salon. You can ask for one of us by name, or tell us what you want and we will suggest who suits it best.',
-          focusLabel: 'Ask for them for',
-          daysLabel: 'In the salon',
-          people: [
-            {
-              id: 'person-1',
-              portrait: sampleImage('salon-3', 'Marisol Reyes, owner and senior stylist, in the salon'),
-              name: 'Marisol Reyes',
-              role: 'Owner and senior stylist',
-              bio: 'Marisol opened the salon and still cuts most weeks. She starts with a long conversation about what you actually do with your hair in the morning.',
-              focus: 'Curls and natural texture, layered cuts, restyles',
-              days: 'Tuesday, Thursday and Saturday',
-              credentials: '',
-              linkLabel: 'About Marisol',
-              link: { type: 'entry', target: 'en_stylistmarisolreyes' }
-            },
-            {
-              id: 'person-2',
-              portrait: sampleImage('salon-2', 'Tom Ashby, colourist, in the salon'),
-              name: 'Tom Ashby',
-              role: 'Colourist',
-              bio: 'Tom mixes shades with you in daylight and explains what each step is for, so you know how the colour will grow out.',
-              focus: 'Balayage and highlights, root colour, glosses',
-              days: 'Wednesday, Thursday and Friday',
-              credentials: '',
-              linkLabel: 'About Tom',
-              link: { type: 'entry', target: 'en_stylisttomashby' }
-            },
-            {
-              id: 'person-3',
-              portrait: sampleImage('salon-1', 'Nia Okafor, stylist, in the salon'),
-              name: 'Nia Okafor',
-              role: 'Stylist',
-              bio: 'Nia is calm in a rush and good at the small details, and happy to talk a look through before the day.',
-              focus: 'Short cuts and bobs, blow-dries, occasion hair',
-              days: 'Tuesday, Friday and Saturday',
-              credentials: '',
-              linkLabel: 'About Nia',
-              link: { type: 'entry', target: 'en_stylistniaokafor' }
-            }
-          ]
-        }, { variant: { layout: 'open' } }),
+        connect(
+          b,
+          b.place('team.grid', {
+            eyebrow: 'Your stylists',
+            heading: 'The people you will see',
+            lead: 'We share the salon. You can ask for one of us by name, or tell us what you want and we will suggest who suits it best.',
+            focusLabel: 'Ask for them for',
+            daysLabel: 'In the salon',
+            people: [
+              {
+                id: 'person-1',
+                portrait: sampleImage('salon-3', 'Marisol Reyes, owner and senior stylist, in the salon'),
+                name: 'Marisol Reyes',
+                role: 'Owner and senior stylist',
+                bio: 'Marisol opened the salon and still cuts most weeks. She starts with a long conversation about what you actually do with your hair in the morning.',
+                focus: 'Curls and natural texture, layered cuts, restyles',
+                days: 'Tuesday, Thursday and Saturday',
+                credentials: '',
+                linkLabel: 'Meet the stylist',
+                link: { type: 'entry', target: 'en_stylistmarisolreyes' }
+              },
+              {
+                id: 'person-2',
+                portrait: sampleImage('salon-2', 'Tom Ashby, colourist, in the salon'),
+                name: 'Tom Ashby',
+                role: 'Colourist',
+                bio: 'Tom mixes shades with you in daylight and explains what each step is for, so you know how the colour will grow out.',
+                focus: 'Balayage and highlights, root colour, glosses',
+                days: 'Wednesday, Thursday and Friday',
+                credentials: '',
+                linkLabel: 'Meet the stylist',
+                link: { type: 'entry', target: 'en_stylisttomashby' }
+              },
+              {
+                id: 'person-3',
+                portrait: sampleImage('salon-1', 'Nia Okafor, stylist, in the salon'),
+                name: 'Nia Okafor',
+                role: 'Stylist',
+                bio: 'Nia is calm in a rush and good at the small details, and happy to talk a look through before the day.',
+                focus: 'Short cuts and bobs, blow-dries, occasion hair',
+                days: 'Tuesday, Friday and Saturday',
+                credentials: '',
+                linkLabel: 'Meet the stylist',
+                link: { type: 'entry', target: 'en_stylistniaokafor' }
+              }
+            ]
+          }, { variant: { layout: 'open' } }),
+          'people',
+          teamSource('stylists')
+        ),
         b.place(
           'pricing.menu',
           {
@@ -512,6 +518,7 @@ export const SALON_KIT: SiteKit = siteKit(
           hasBody: true,
           taxonomies: {},
           fields: {
+            linkText: { type: 'string', label: 'Profile link on Home', default: 'Meet the stylist' },
             role: { type: 'string', label: 'Role', default: '' },
             credentials: { type: 'string', label: 'Qualifications', default: '' },
             specialisms: { type: 'string', label: 'Areas of focus', default: '' },
@@ -531,9 +538,11 @@ export const SALON_KIT: SiteKit = siteKit(
             title: 'Marisol Reyes',
             slug: 'marisol-reyes',
             draft: false,
-            excerpt: 'Curls, layered cuts and a slow, thorough consultation.',
+            publishedAt: '2026-11-20',
+            excerpt: 'Marisol opened the salon and still cuts most weeks. She starts with a long conversation about what you actually do with your hair in the morning.',
             featuredImage: sampleRef('salon-3'),
             values: {
+              linkText: 'Meet the stylist',
               days: 'Tuesday, Thursday and Saturday',
               role: 'Owner and senior stylist',
               specialisms: 'Curls and natural texture, layered cuts, restyles',
@@ -554,9 +563,11 @@ export const SALON_KIT: SiteKit = siteKit(
             title: 'Tom Ashby',
             slug: 'tom-ashby',
             draft: false,
-            excerpt: 'Balayage, root colour and glosses, mixed with you in daylight.',
+            publishedAt: '2026-11-19',
+            excerpt: 'Tom mixes shades with you in daylight and explains what each step is for, so you know how the colour will grow out.',
             featuredImage: sampleRef('salon-2'),
             values: {
+              linkText: 'Meet the stylist',
               days: 'Wednesday, Thursday and Friday',
               role: 'Colourist',
               specialisms: 'Balayage and highlights, root colour, glosses',
@@ -577,9 +588,11 @@ export const SALON_KIT: SiteKit = siteKit(
             title: 'Nia Okafor',
             slug: 'nia-okafor',
             draft: false,
-            excerpt: 'Short cuts, bobs, blow-dries and occasion hair.',
+            publishedAt: '2026-11-18',
+            excerpt: 'Nia is calm in a rush and good at the small details, and happy to talk a look through before the day.',
             featuredImage: sampleRef('salon-1'),
             values: {
+              linkText: 'Meet the stylist',
               days: 'Tuesday, Friday and Saturday',
               role: 'Stylist',
               specialisms: 'Short cuts and bobs, blow-dries, occasion hair',
