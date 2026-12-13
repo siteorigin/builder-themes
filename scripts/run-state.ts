@@ -138,9 +138,9 @@ function moveTo(state: RunState, to: Step): void {
 function start(args: string[]): void {
   const theme = themeArg(args);
   const at = opt(args, 'at') as Step | undefined;
-  const active = activeTheme(root);
-  if (active && active !== theme) refuse(`This checkout holds ${active}'s run. One run per worktree: start ${theme} in its own worktree.`);
   withLock(root, () => {
+    const active = activeTheme(root);
+    if (active && active !== theme) refuse(`This checkout holds ${active}'s run. One run per worktree: start ${theme} in its own worktree.`);
     const existing = loadState(root, theme);
     if (existing) {
       if (at) refuse(`${theme} already has run state at ${existing.step}; it wins over --at.`);
@@ -497,11 +497,14 @@ async function checkPacket(args: string[]): Promise<void> {
 
 function stop(args: string[]): void {
   const theme = themeArg(args);
-  const state = must(theme);
-  if (state.step !== 'stopped' && state.step !== 'done') {
-    refuse(`Only the author stops a run, by answering Stop here at a gate. To release this checkout by hand, the author deletes ${activeFile(root)}.`);
-  }
-  withLock(root, () => release(theme));
+  must(theme);
+  withLock(root, () => {
+    const state = loadState(root, theme)!;
+    if (state.step !== 'stopped' && state.step !== 'done') {
+      refuse(`Only the author stops a run, by answering Stop here at a gate. To release this checkout by hand, the author deletes ${activeFile(root)}.`);
+    }
+    release(theme);
+  });
   console.log(`Released ${theme}'s run; its state stays in ${runPaths(root, theme).state}.`);
 }
 

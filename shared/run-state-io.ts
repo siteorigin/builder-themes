@@ -205,12 +205,18 @@ export function dirtyPaths(root: string): string[] {
 }
 
 /**
- * Paths the branch changed since a commit, along its first-parent line: each commit against its first parent, so a
- * merge counts for everything it brought in (a topic's edits, a resolution), and a change made then undone still counts.
+ * Paths the branch changed since a commit, along its first-parent line, a change made then undone included. A merge
+ * counts for what it resolved and for the commits it brought in that no remote-tracking branch has (a local topic's
+ * edits); a merge of the base brings in commits the remote already has, and counts only for its resolutions.
  */
 export function committedPathsSince(root: string, since: string): string[] {
-  const out = git(root, ['log', '--first-parent', '--diff-merges=first-parent', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`]);
-  return [...new Set(out.split(/[\0\n]/).filter(Boolean))];
+  const names = (args: string[]) => git(root, args).split(/[\0\n]/).filter(Boolean);
+  const paths = names(['log', '--first-parent', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`]);
+  for (const merge of names(['log', '--first-parent', '--merges', '--format=%H', `${since}..HEAD`])) {
+    paths.push(...names(['diff-tree', '--cc', '--no-commit-id', '--name-only', '-z', '-r', merge]));
+    paths.push(...names(['log', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${merge}^1..${merge}`, '--not', '--remotes']));
+  }
+  return [...new Set(paths)];
 }
 
 /** Paths under the theme that it renders from, changed between two commits (its records, BRIEF.md, REVIEW.md and READMEs, aside). */
@@ -262,16 +268,6 @@ function readIf(file: string): string | undefined {
   }
 }
 
-function readJson<T>(file: string): T | undefined {
-  const text = readIf(file);
-  if (text === undefined) return undefined;
-  try {
-    return JSON.parse(text) as T;
-  } catch {
-    return undefined;
-  }
-}
-
 // ---------------------------------------------------------------------------------------------------------------
 // The gate packet.
 
@@ -295,11 +291,22 @@ export function packetInputs(root: string, state: RunState, gate: Gate): PacketI
   const problems: string[] = [];
   const head = headOf(root);
   const tree = themeTreeDigest(root, state.theme);
-  const pool = readJson<Pool>(paths.pool);
-  const synthesis = readJson<{ questions?: SynthesisQuestion[] }>(paths.synthesis);
-  if (existsSync(paths.synthesis) && !synthesis) problems.push('synthesis.json is not valid JSON');
-  if (existsSync(paths.pool) && !pool) problems.push('pool.json is not valid JSON');
-  const previewsRaw = readJson<unknown>(paths.previews);
+  // Each file read once: what the packet shows and what its digest binds are the same bytes.
+  const poolText = readIf(paths.pool);
+  const synthesisText = readIf(paths.synthesis);
+  const previewsText = readIf(paths.previews);
+  const parse = <T>(text: string | undefined): T | undefined => {
+    try {
+      return text === undefined ? undefined : (JSON.parse(text) as T);
+    } catch {
+      return undefined;
+    }
+  };
+  const pool = parse<Pool>(poolText);
+  const synthesis = parse<{ questions?: SynthesisQuestion[] }>(synthesisText);
+  if (synthesisText !== undefined && !synthesis) problems.push('synthesis.json is not valid JSON');
+  if (poolText !== undefined && !pool) problems.push('pool.json is not valid JSON');
+  const previewsRaw = parse<unknown>(previewsText);
   const previews = Array.isArray(previewsRaw) ? (previewsRaw as { url: string }[]).filter((p) => typeof p?.url === 'string') : [];
   const slices: Record<string, string> = {};
   for (const rel of slicePaths(synthesis)) {
@@ -317,9 +324,9 @@ export function packetInputs(root: string, state: RunState, gate: Gate): PacketI
       tree,
       brief: sha256(readIf(join(t, 'BRIEF.md')) ?? ''),
       review: sha256(readIf(join(t, 'REVIEW.md')) ?? ''),
-      pool: sha256(readIf(paths.pool) ?? ''),
-      synthesis: sha256(readIf(paths.synthesis) ?? ''),
-      previews: sha256(readIf(paths.previews) ?? ''),
+      pool: sha256(poolText ?? ''),
+      synthesis: sha256(synthesisText ?? ''),
+      previews: sha256(previewsText ?? ''),
       slices,
       score: state.score ?? null,
     }),
@@ -476,7 +483,9 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
   else if (state.audit.inputs !== inputs.digest) failures.push(`the process audit read other inputs (${state.audit.inputs.slice(0, 12)}); audit this packet's (${inputs.digest})`);
   else if (state.audit.verdict !== 'pass') failures.push('the process audit failed: a process failure blocks the gate');
 
-  const question = gateQuestion(theme, gate, state.round, inputs.digest);
+  // The question names everything the author is shown, not only the inputs: the audit read and the sites served.
+  const evidence = sha256(JSON.stringify({ inputs: inputs.digest, audit: state.audit?.report ?? null, previews: previews.identities }));
+  const question = gateQuestion(theme, gate, state.round, evidence);
   const md: string[] = [`# Gate ${gate}: ${theme}, round ${state.round}`, '', `Commit ${inputs.head}. Inputs ${inputs.digest}.`, ''];
   md.push('## Changes since the last approval', '');
   md.push(
@@ -513,7 +522,7 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
     }
     md.push('');
   }
-  md.push('## Process audit', '', state.audit ? `${state.audit.verdict}, on inputs ${state.audit.inputs.slice(0, 12)}.` : 'None.', '');
+  md.push('## Process audit', '', state.audit ? `${state.audit.verdict}, on inputs ${state.audit.inputs.slice(0, 12)} (report ${state.audit.report.slice(0, 12)}).` : 'None.', '');
   md.push('## The question', '', question, '', 'Approve, Change or Stop here. Anything typed is kept as Change notes.', '');
   if (failures.length) md.push('## Not ready', '', ...failures.map((f) => `- ${f}`), '');
   const markdown = md.join('\n');

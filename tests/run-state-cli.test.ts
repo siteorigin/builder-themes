@@ -213,6 +213,8 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash(`echo x >& themes/${T}/base.css.ts`))).toBe(true);
     expect(denied(bash(`echo x >&themes/${T}/base.css.ts`))).toBe(true);
     expect(denied(bash('ls >&2'))).toBe(false);
+    expect(denied(bash('ls 2>& 1'))).toBe(false);
+    expect(denied(bash('ls >&-'))).toBe(false);
     expect(denied(bash(`git status # > themes/${T}/tokens.ts`))).toBe(false);
     expect(denied(bash(`dd if=/dev/zero of=themes/${T}/tokens.ts count=1`))).toBe(true);
     // Removing or replacing a folder counts for everything in it, the marker included.
@@ -222,6 +224,13 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash('mv /tmp/active .tmp/new-theme/'))).toBe(true);
     expect(denied(bash('rm -rf /tmp/run-state-scratch'))).toBe(false);
     expect(denied(bash('mkdir -p .tmp/scratch'))).toBe(false);
+    // rsync with a trailing slash copies what the folder holds.
+    write('.tmp/staged/active', 'other\n');
+    expect(denied(bash('rsync -a .tmp/staged/ .tmp/new-theme/'))).toBe(true);
+    expect(denied(bash('cp -R .tmp/staged/. .tmp/new-theme'))).toBe(true);
+    expect(denied(bash('rsync -an .tmp/staged/ .tmp/new-theme/'))).toBe(false);
+    expect(denied(bash('cp .tmp/staged/active .tmp/scratch/'))).toBe(false);
+    expect(denied(bash('git restore --staged .'))).toBe(false);
     // A session working elsewhere still meets the run of the checkout it edits.
     expect(denied(hook({ hook_event_name: 'PreToolUse', tool_name: 'Edit', cwd: tmpdir(), tool_input: { file_path: join(dir, `themes/${T}/tokens.ts`) } }))).toBe(true);
   });
@@ -244,7 +253,12 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash('git commit -m brief -- docs/THEMES.md'))).toBe(true);
     sh('git', ['add', `themes/${T}/tokens.ts`]);
     expect(denied(bash(`git commit -m brief themes/${T}/BRIEF.md`))).toBe(false);
+    expect(denied(bash(`git -C themes/${T} commit -m brief -- BRIEF.md`))).toBe(false);
+    expect(denied(bash(`git -C themes/${T} commit -m docs -- ../../docs/THEMES.md`))).toBe(true);
     expect(denied(bash('git commit -m both'))).toBe(true);
+    // Reverting files counts for the files it reverts: here the step's own, and one it may not change.
+    expect(denied(bash(`git restore themes/${T}/BRIEF.md`))).toBe(false);
+    expect(denied(bash('git checkout -- docs'))).toBe(true);
     sh('git', ['reset', '-q']);
     sh('git', ['checkout', '--', 'docs/THEMES.md', `themes/${T}/BRIEF.md`]);
     rmSync(join(dir, `themes/${T}/tokens.ts`));
@@ -283,6 +297,14 @@ describe('a new-theme run, held to its steps', () => {
     write('.tmp/audit.json', JSON.stringify(auditReport('pass', inputs, { rescored: false })));
     expect(cli('audit', T, '.tmp/audit.json').out).toMatch(/verdict is pass but a check does not hold/);
     expect(auditAndPacket().code).toBe(0);
+    // Another passing audit of the same inputs is another packet: the question names it.
+    const question = state().packet!.question;
+    write('.tmp/audit.json', JSON.stringify({ ...auditReport('pass', inputs), summary: 'another reading' }));
+    expect(cli('audit', T, '.tmp/audit.json').code).toBe(0);
+    expect(cli('packet', T).code).toBe(0);
+    expect(state().packet!.question).not.toBe(question);
+    expect(auditAndPacket().code).toBe(0);
+    expect(state().packet!.question).toBe(question);
   });
 
   it('asks only the packet’s question, with nothing pre-filled, and records it as asked', () => {
@@ -500,5 +522,25 @@ describe('a new-theme run, held to its steps', () => {
     expect(() => denied(edit(`themes/${T}/tokens.ts`))).toThrow(/ghost, which has no run state/);
     write('.tmp/new-theme/active', `${T}\n`);
     expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
+  });
+
+  it('counts a merged topic’s edits as the step’s own, and a merge of the base for its resolutions alone', () => {
+    const start = sh('git', ['rev-parse', 'HEAD']).trim();
+    const branch = sh('git', ['rev-parse', '--abbrev-ref', 'HEAD']).trim();
+    sh('git', ['checkout', '-q', '-b', 'base-side']);
+    write('docs/THEMES.md', '# Themes\n\nChanged on the base.\n');
+    commit('base change');
+    sh('git', ['update-ref', 'refs/remotes/origin/develop', 'HEAD']);
+    sh('git', ['checkout', '-q', '-b', 'topic', start]);
+    write(`themes/${T}/tokens.ts`, 'export const TOKENS = [{ id: "text.body", value: "20px" }];\n');
+    commit('topic token edit');
+    sh('git', ['checkout', '-q', branch]);
+    sh('git', ['merge', '-q', '--no-ff', '-m', 'merge the base', 'base-side']);
+    let out = cli('packet', T).out;
+    expect(out).not.toMatch(/docs\/THEMES\.md is outside what step/);
+    sh('git', ['merge', '-q', '--no-ff', '-m', 'merge a topic', 'topic']);
+    out = cli('packet', T).out;
+    expect(out).toMatch(new RegExp(`themes/${T}/tokens\\.ts (is outside what step|carries the theme's values)`));
+    sh('git', ['reset', '-q', '--hard', start]);
   });
 });
