@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-grid",
 	"contractVersion": 1,
 	"name": "Collection grid",
-	"description": "Collections from your Shopify store as cards linked to their pages: ones you choose, or the store’s own list.",
+	"description": "Show chosen Shopify collections or the store’s own list, as linked prints or a ruled list. Each one links to its collection page.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -91,7 +91,60 @@
 			"default": 6,
 			"min": 1,
 			"max": 48,
-			"description": "When none is chosen."
+			"description": "When none is chosen.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": 6
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "four-columns"
+					},
+					"value": 8
+				}
+			]
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"group": "Collection cards",
+			"default": "landscape",
+			"options": [
+				{
+					"label": "Landscape (4:3)",
+					"value": "landscape"
+				},
+				{
+					"label": "Square (1:1)",
+					"value": "square"
+				},
+				{
+					"label": "Portrait (4:5)",
+					"value": "portrait"
+				},
+				{
+					"label": "Wide (16:9)",
+					"value": "wide"
+				},
+				{
+					"label": "Text only",
+					"value": "none"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": "square"
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -228,11 +281,8 @@
 			"label": "Collection grid",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"gap"
+				"gap",
+				"maxWidth"
 			]
 		},
 		"card": {
@@ -293,7 +343,7 @@
 			}
 		},
 		"layout": {
-			"label": "Columns",
+			"label": "Layout",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
@@ -305,6 +355,9 @@
 				},
 				"four-columns": {
 					"label": "Four columns"
+				},
+				"rows": {
+					"label": "Ruled list"
 				}
 			}
 		}

@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Product search, Cruet's counter search: the heading hangs from the masthead's double rule over one hairline search box,
-	 * and what it finds: products as the runtime's cards (a 4:3 picture on a paper mat, the name, the price after it), or
+	 * and what it finds: products as the runtime's cards (a picture on a paper mat, the name, the price after it), or
 	 * with Suggestions as you type, a plain ruled list of links to products and collections after the box, so Tab
 	 * reaches them. Escape clears the search, a search that is no longer the one typed is cancelled, and coming back from
 	 * a product brings the search back. While the store is read, or when nothing is found or it cannot be reached, it says
@@ -33,6 +33,7 @@
 		errorMessage = '',
 		retryLabel = '',
 		unavailableMessage = '',
+		pictureShape = 'landscape',
 		variant_tone = 'default',
 		variant_layout = 'results',
 		so_text,
@@ -71,7 +72,7 @@
 
 {#if shopOn || has(unavailableMessage)}
 	<section
-		class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]}
+		class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, `shop-search--shape-${pictureShape}`, so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['shop-search__inner', so_o?.container]}>
@@ -156,9 +157,6 @@
 		--shop-search-ground: var(--so-color-surface);
 		--shop-search-field: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 	}
-	:where(.shop-search--tone-muted) {
-		--shop-search-ground: var(--so-color-surface);
-	}
 	:where(.shop-search--tone-inverse) {
 		--shop-search-ink: var(--so-color-on-inverse);
 		--shop-search-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
@@ -215,20 +213,18 @@
 		text-wrap: balance;
 		overflow-wrap: anywhere;
 	}
-	:where(.shop-search__eyebrow) + .shop-search__heading {
-		margin-block-start: calc(-1 * var(--so-space-xs));
-	}
 	.shop-search__heading:where(:first-child) {
 		padding-block-start: var(--so-space-md);
 		border-block-start: 3px double var(--shop-search-ink);
 	}
 	.shop-search__lead {
 		margin: 0;
-		max-inline-size: 60ch;
+		max-inline-size: 36em;
 		color: var(--shop-search-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
 		overflow-wrap: anywhere;
 		text-wrap: balance;
 	}
@@ -300,43 +296,84 @@
 			text-underline-offset: 0.2em;
 		}
 	}
+	/* Columns follow the space they have, including when the shelf has been narrowed in the editor. */
+	.shop-search__inner {
+		min-inline-size: 0;
+		container-type: inline-size;
+	}
 	.shop-search__grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: repeat(var(--shelf-columns, 1), minmax(0, 1fr));
 		gap: var(--so-space-xl) var(--so-space-lg);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	@media (min-width: 520px) {
+	:where(.shop-search__grid) > li {
+		min-inline-size: 0;
+	}
+	@container (min-width: 30rem) {
 		.shop-search__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			--shelf-columns: 2;
 		}
 	}
-	@media (min-width: 900px) {
+	@container (min-width: 49rem) {
 		.shop-search__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			--shelf-columns: 3;
+		}
+
+	}
+	/* A pair shares the row. A single print sits beside its title if there is room. */
+	.shop-search__grid:where(:has(> :only-child)) {
+		--shelf-columns: 1;
+		inline-size: 100%;
+		max-inline-size: 34rem;
+	}
+	@container (min-width: 30rem) {
+		.shop-search__grid:where(:has(> :nth-child(2):last-child)) {
+			--shelf-columns: 2;
 		}
 	}
-	/* The cards: one 4:3 picture on a thin paper mat, the badge a ruled rectangle, the name in the menu-item face. The
-	   runtime card's rules weigh two classes, so these repeat the class to match them, inside the section's own :where(). */
-	/* design-lint-allow selector-weight: the runtime card's rules weigh two classes, so these repeat the class to match */
-	:where(.shop-search) :global(.shop-card__image.shop-card__image) {
-		aspect-ratio: 4 / 3;
-		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
+	/* A card links from its picture as well as its name. The order button stays a separate target.
+	   The runtime scopes its classes, so the section's class puts these rules ahead of those defaults. */
+	/* design-lint-allow-component selector-weight: restyle the runtime shop card and keep placement styles ahead */
+	.shop-search :global(.shop-card) {
+		position: relative;
+		isolation: isolate;
+		block-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	.shop-search :global(.shop-card__image) {
+		aspect-ratio: var(--shelf-shape, 4 / 3);
+		padding: var(--so-space-mat, var(--so-space-xs));
 		border: min(1px, var(--so-space-mat, 1px)) solid var(--shop-search-edge);
 		border-radius: var(--so-radius-sm);
-		background-color: var(--shop-search-ground);
+		background: var(--shop-search-ground);
 	}
-	/* design-lint-allow selector-weight: matches the runtime card's weight */
-	:where(.shop-search) :global(.shop-card__badge.shop-card__badge) {
-		inset-block-start: calc(var(--so-space-2xs) + var(--so-space-xs));
-		inset-inline-start: calc(var(--so-space-2xs) + var(--so-space-xs));
+	/* A missing print in a pictured set still lines up with the others. */
+	.shop-search :global(div.shop-card__image) {
+		display: grid;
+		place-items: center;
+	}
+	.shop-search :global(div.shop-card__image)::before {
+		content: '';
+		inline-size: 0.8em;
+		aspect-ratio: 1;
+		rotate: 45deg;
+		background: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.shop-search :global(.shop-card__badge) {
+		inset-block-start: var(--so-space-sm);
+		inset-inline-start: var(--so-space-sm);
+		max-inline-size: calc(100% - 2 * var(--so-space-sm));
 		padding: var(--so-space-2xs) var(--so-space-xs);
 		border: 1px solid var(--so-color-text);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
+	}
+	.shop-search :global(.shop-card__vendor),
+	.shop-search :global(.shop-card__badge) {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -344,23 +381,49 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
-	/* design-lint-allow selector-weight: matches the runtime card's weight */
-	:where(.shop-search) :global(.shop-card__vendor.shop-card__vendor) {
+	.shop-search :global(.shop-card__vendor),
+	.shop-search :global(.shop-price__was) {
 		color: var(--shop-search-quiet);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform);
 	}
-	/* The runtime card reads these for its title, so the name is a menu line and the price follows it directly. */
+	.shop-search :global(.shop-card__body) {
+		flex: 1;
+	}
+	.shop-search :global(.shop-card__title),
+	.shop-search :global(.shop-card__link),
+	.shop-search :global(.shop-price) {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+	}
+	.shop-search :global(.shop-card__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		min-inline-size: min(44px, 100%);
+	}
+	.shop-search :global(.shop-card__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	.shop-search :global(.shop-card__link:focus-visible)::after {
+		outline: 2px solid currentColor;
+		outline-offset: var(--so-space-2xs);
+	}
+	.shop-search :global(.shop-card__add) {
+		position: relative;
+		z-index: 2;
+		margin-block-start: auto;
+	}
+	.shop-search :global(.shop-price) {
+		padding-block-end: var(--so-space-xs);
+	}
 	.shop-search {
 		--so-text-card-title-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
 		--so-text-card-title-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
 		--so-text-card-title-line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
-		--so-text-card-title-weight: var(--so-text-menu-item-weight, 600);
-		--so-text-card-title-tracking: var(--so-text-menu-item-tracking, normal);
+		--so-text-card-title-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		--so-text-card-title-tracking: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
 	}
 	.shop-search__unavailable {
 		max-inline-size: 38em;
@@ -370,5 +433,36 @@
 		line-height: var(--so-text-lead-line-height);
 		white-space: pre-line;
 		overflow-wrap: anywhere;
+	}
+
+	.shop-search--shape-square { --shelf-shape: 1; }
+	.shop-search--shape-portrait { --shelf-shape: 4 / 5; }
+	.shop-search--shape-wide { --shelf-shape: 16 / 9; }
+	/* In a text-only list the badge still names sold-out items. */
+	.shop-search--shape-none :global(.shop-card__image),
+	.shop-search:where(:not(:has(:global(img.shop-card__image)))) :global(.shop-card__image),
+	.shop-search--shape-none :global(.shop-card__frame:not(:has(.shop-card__badge))),
+	.shop-search:where(:not(:has(:global(img.shop-card__image)))) :global(.shop-card__frame:not(:has(.shop-card__badge))) {
+		display: none;
+	}
+	.shop-search--shape-none :global(.shop-card__badge),
+	.shop-search:where(:not(:has(:global(img.shop-card__image)))) :global(.shop-card__badge) {
+		position: static;
+		display: inline-block;
+		max-inline-size: 100%;
+	}
+	@container (min-width: 42rem) {
+		:where(.shop-search:not(.shop-search--shape-none)) .shop-search__grid:where(:has(> :only-child):has(:global(img.shop-card__image))) {
+			max-inline-size: var(--so-container-menu, var(--so-container-content));
+		}
+		:where(.shop-search:not(.shop-search--shape-none)) .shop-search__grid:where(:has(> :only-child):has(:global(img.shop-card__image))) :global(.shop-card) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+			gap: var(--so-space-2xl);
+		}
+		:where(.shop-search:not(.shop-search--shape-none)) .shop-search__grid:where(:has(> :only-child)) :global(.shop-card__title) {
+			font-size: var(--so-text-h3-size);
+		}
 	}
 </style>

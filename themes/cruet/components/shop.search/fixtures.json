@@ -16,7 +16,7 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"pageSize": 4
 		}
 	},
@@ -65,6 +65,96 @@
 			"heading": "طلبات نهاية الأسبوع",
 			"lead": "اختر ما تحب من المخبوزات.",
 			"unavailableMessage": "نستقبل الطلبات في المخبز من السابعة صباحاً."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"ruled-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "square"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "results"
+		}
+	},
+	"tall-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "portrait",
+			"pageSize": 2
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"wide-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "wide",
+			"pageSize": 4
+		},
+		"variants": {
+			"layout": "results"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "550px"
+				}
+			}
+		}
+	},
+	"text-only": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "none"
+		},
+		"variants": {
+			"layout": "results",
+			"tone": "inverse"
+		}
+	},
+	"order-rtl": {
+		"props": {
+			"eyebrow": "كل سبت",
+			"heading": "خبز ومعجنات",
+			"lead": "اطلب قبل يوم الخميس.",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة"
+		},
+		"variants": {
+			"layout": "results",
+			"tone": "inverse"
+		}
+	},
+	"long-button": {
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add the full weekend box to my order for Saturday morning collection",
+			"showVendor": true
 		},
 		"variants": {
 			"tone": "muted"

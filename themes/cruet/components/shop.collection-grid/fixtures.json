@@ -44,5 +44,169 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"ruled-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"pictureShape": "square"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		}
+	},
+	"tall-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"pictureShape": "portrait",
+			"count": 2
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		}
+	},
+	"wide-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"pictureShape": "wide",
+			"count": 4
+		},
+		"variants": {
+			"layout": "four-columns"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "550px"
+				}
+			}
+		}
+	},
+	"text-only": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"pictureShape": "none"
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"order-rtl": {
+		"props": {
+			"eyebrow": "كل سبت",
+			"heading": "خبز ومعجنات",
+			"lead": "اطلب قبل يوم الخميس."
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"one-item": {
+		"props": {
+			"count": 1,
+			"pictureShape": "wide"
+		}
+	},
+	"picked-pair": {
+		"props": {
+			"collections": [
+				{
+					"collection": {
+						"kind": "collection",
+						"connectionId": "demo",
+						"id": "gid://shopify/Collection/1002",
+						"handle": "loaves-2"
+					}
+				},
+				{
+					"collection": {
+						"kind": "collection",
+						"connectionId": "demo",
+						"id": "gid://shopify/Collection/1000",
+						"handle": "loaves-0"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"full-list": {
+		"props": {
+			"count": 48,
+			"collections": [
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1000", "handle": "loaves-0"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1001", "handle": "loaves-1"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1002", "handle": "loaves-2"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1003", "handle": "loaves-3"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1004", "handle": "loaves-4"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1005", "handle": "loaves-5"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1006", "handle": "loaves-6"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1007", "handle": "loaves-7"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1008", "handle": "loaves-8"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1009", "handle": "loaves-9"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1010", "handle": "loaves-10"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1011", "handle": "loaves-11"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1012", "handle": "loaves-12"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1013", "handle": "loaves-13"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1014", "handle": "loaves-14"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1015", "handle": "loaves-15"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1016", "handle": "loaves-16"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1017", "handle": "loaves-17"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1018", "handle": "loaves-18"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1019", "handle": "loaves-19"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1020", "handle": "loaves-20"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1021", "handle": "loaves-21"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1022", "handle": "loaves-22"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1023", "handle": "loaves-23"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1024", "handle": "loaves-24"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1025", "handle": "loaves-25"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1026", "handle": "loaves-26"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1027", "handle": "loaves-27"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1028", "handle": "loaves-28"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1029", "handle": "loaves-29"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1030", "handle": "loaves-30"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1031", "handle": "loaves-31"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1032", "handle": "loaves-32"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1033", "handle": "loaves-33"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1034", "handle": "loaves-34"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1035", "handle": "loaves-35"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1036", "handle": "loaves-36"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1037", "handle": "loaves-37"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1038", "handle": "loaves-38"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1039", "handle": "loaves-39"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1040", "handle": "loaves-40"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1041", "handle": "loaves-41"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1042", "handle": "loaves-42"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1043", "handle": "loaves-43"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1044", "handle": "loaves-44"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1045", "handle": "loaves-45"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1046", "handle": "loaves-46"}},
+				{"collection": {"kind": "collection", "connectionId": "demo", "id": "gid://shopify/Collection/1047", "handle": "loaves-47"}}
+			]
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"collections": []
+		}
 	}
 }

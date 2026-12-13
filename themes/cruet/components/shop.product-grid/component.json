@@ -2,7 +2,7 @@
 	"componentId": "shop.product-grid",
 	"contractVersion": 1,
 	"name": "Product grid",
-	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection.",
+	"description": "Show a Shopify collection or hand-picked products on a shelf or a ruled list. To let visitors sort and filter a collection, add Collection filters above the products.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -143,6 +143,22 @@
 						"equals": "collection"
 					}
 				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": 6
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "four-columns"
+					},
+					"value": 8
+				}
 			]
 		},
 		"sort": {
@@ -219,6 +235,43 @@
 			"label": "Show sold-out and sale badges",
 			"default": true,
 			"group": "Product cards"
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"group": "Product cards",
+			"default": "landscape",
+			"options": [
+				{
+					"label": "Landscape (4:3)",
+					"value": "landscape"
+				},
+				{
+					"label": "Square (1:1)",
+					"value": "square"
+				},
+				{
+					"label": "Portrait (4:5)",
+					"value": "portrait"
+				},
+				{
+					"label": "Wide (16:9)",
+					"value": "wide"
+				},
+				{
+					"label": "Text only",
+					"value": "none"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": "square"
+				}
+			]
 		},
 		"quickAdd": {
 			"type": "boolean",
@@ -341,11 +394,8 @@
 			"label": "Product grid",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"gap"
+				"gap",
+				"maxWidth"
 			]
 		},
 		"card": {
@@ -469,7 +519,7 @@
 			}
 		},
 		"layout": {
-			"label": "Columns",
+			"label": "Layout",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
@@ -481,6 +531,9 @@
 				},
 				"four-columns": {
 					"label": "Four columns"
+				},
+				"rows": {
+					"label": "Ruled list"
 				}
 			}
 		}

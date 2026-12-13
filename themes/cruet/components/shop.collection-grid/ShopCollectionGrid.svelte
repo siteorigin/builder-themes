@@ -1,9 +1,9 @@
 <script>
 	/**
 	 * Collection grid, Cruet's shelf of plates: the heading hangs from the masthead's double rule over a grid of
-	 * collections, each a 4:3 picture on a thin paper mat with its title below as a menu-category line (the whole plate is
+	 * collections, each a picture on a thin paper mat with its title below as a menu-category line (the whole plate is
 	 * the link). With no picture the mat is a ruled paper panel. While the store is read, or when nothing is found or it
-	 * cannot be reached, it says so, with a button to try again. Its options (tone, and two, three or four columns) are
+	 * cannot be reached, it says so, with a button to try again. Its options (tone, and columns or ruled rows) are
 	 * modifier classes.
 	 */
 	import { has } from '../runtime/util.js';
@@ -22,6 +22,7 @@
 		errorMessage = '',
 		retryLabel = '',
 		unavailableMessage = '',
+		pictureShape = 'landscape',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -40,7 +41,7 @@
 
 {#if available || has(unavailableMessage)}
 	<section
-		class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]}
+		class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, `collection-grid--shape-${pictureShape}`, so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['collection-grid__inner', so_o?.container]}>
@@ -63,7 +64,7 @@
 				{#if found.length}
 					<ul class={['collection-grid__grid', so_o?.grid]}>
 						{#each found as item (item.id)}
-							{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
+							{@const image = pictureShape === 'none' ? null : picture(item.image, variant_layout === 'rows' ? '200px' : '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 40vw')}
 							<li class={['collection-grid__card', so_o?.card]}>
 								<!-- The title names the link, so the picture beside it is decorative. -->
 								{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
@@ -87,10 +88,6 @@
 		--collection-grid-edge: var(--so-color-border);
 		--collection-grid-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
 		--collection-grid-ground: var(--so-color-surface);
-		--collection-grid-field: color-mix(in srgb, var(--so-color-text) 62%, transparent);
-	}
-	:where(.collection-grid--tone-muted) {
-		--collection-grid-ground: var(--so-color-surface);
 	}
 	:where(.collection-grid--tone-inverse) {
 		--collection-grid-ink: var(--so-color-on-inverse);
@@ -98,7 +95,6 @@
 		--collection-grid-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
 		--collection-grid-rule: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
 		--collection-grid-ground: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
-		--collection-grid-field: color-mix(in srgb, var(--so-color-on-inverse) 60%, transparent);
 	}
 	/* The band: the tone's ground, the section's room, and an inner column kept to the page's width. */
 	.collection-grid {
@@ -148,48 +144,64 @@
 		text-wrap: balance;
 		overflow-wrap: anywhere;
 	}
-	:where(.collection-grid__eyebrow) + .collection-grid__heading {
-		margin-block-start: calc(-1 * var(--so-space-xs));
-	}
 	.collection-grid__heading:where(:first-child) {
 		padding-block-start: var(--so-space-md);
 		border-block-start: 3px double var(--collection-grid-ink);
 	}
 	.collection-grid__lead {
 		margin: 0;
-		max-inline-size: 60ch;
+		max-inline-size: 36em;
 		color: var(--collection-grid-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
 		overflow-wrap: anywhere;
 		text-wrap: balance;
 	}
-	/* The grid: one column on a phone, two from a small tablet, then the layout's own count. */
+	/* Columns follow the space they have, including when the shelf has been narrowed in the editor. */
+	.collection-grid__inner {
+		min-inline-size: 0;
+		container-type: inline-size;
+	}
 	.collection-grid__grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: repeat(var(--shelf-columns, 1), minmax(0, 1fr));
 		gap: var(--so-space-xl) var(--so-space-lg);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	@media (min-width: 520px) {
+	:where(.collection-grid__grid) > li {
+		min-inline-size: 0;
+	}
+	@container (min-width: 30rem) {
 		.collection-grid__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			--shelf-columns: 2;
 		}
 	}
-	@media (min-width: 900px) {
-		:where(.collection-grid--layout-default) .collection-grid__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+	@container (min-width: 49rem) {
+		.collection-grid__grid {
+			--shelf-columns: 3;
 		}
-		:where(.collection-grid--layout-four-columns) .collection-grid__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+		:where(.collection-grid--layout-two-columns) .collection-grid__grid {
+			--shelf-columns: 2;
 		}
 	}
-	@media (min-width: 1100px) {
-		:where(.collection-grid--layout-four-columns) .collection-grid__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+	@container (min-width: 64rem) {
+		:where(.collection-grid--layout-four-columns) .collection-grid__grid:where(:has(> :nth-child(4))) {
+			--shelf-columns: 4;
+		}
+	}
+	/* A pair shares the row. A single print sits beside its title if there is room. */
+	.collection-grid__grid:where(:has(> :only-child)) {
+		--shelf-columns: 1;
+		inline-size: 100%;
+		max-inline-size: 34rem;
+	}
+	@container (min-width: 30rem) {
+		.collection-grid__grid:where(:has(> :nth-child(2):last-child)) {
+			--shelf-columns: 2;
 		}
 	}
 	.collection-grid__card {
@@ -203,16 +215,19 @@
 		display: block;
 		inline-size: 100%;
 		block-size: auto;
-		aspect-ratio: 4 / 3;
+		aspect-ratio: var(--shelf-shape, 4 / 3);
 		object-fit: cover;
 		box-sizing: border-box;
-		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
+		padding: var(--so-space-mat, var(--so-space-xs));
 		border: min(1px, var(--so-space-mat, 1px)) solid var(--collection-grid-edge);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--collection-grid-ground);
 	}
 	/* The title is the link, and its ::after stretches over the whole plate, so the picture is a target too. */
 	.collection-grid__title {
+		display: flex;
+		align-items: center;
+		min-block-size: 44px;
 		padding-block-end: var(--so-space-xs);
 		border-block-end: 1px dotted var(--collection-grid-rule);
 		color: inherit;
@@ -223,6 +238,10 @@
 		letter-spacing: var(--so-text-menu-category-tracking, var(--so-text-h3-tracking));
 		text-decoration: none;
 		overflow-wrap: anywhere;
+	}
+	.collection-grid__title:where(:focus-visible)::after {
+		outline: 2px solid currentColor;
+		outline-offset: var(--so-space-2xs);
 	}
 	.collection-grid__title::after {
 		content: '';
@@ -244,5 +263,54 @@
 		line-height: var(--so-text-lead-line-height);
 		white-space: pre-line;
 		overflow-wrap: anywhere;
+	}
+
+	.collection-grid--shape-square { --shelf-shape: 1; }
+	.collection-grid--shape-portrait { --shelf-shape: 4 / 5; }
+	.collection-grid--shape-wide { --shelf-shape: 16 / 9; }
+
+	/* A short price list with a print at the start of each row. */
+	:where(.collection-grid--layout-rows) .collection-grid__grid {
+		--shelf-columns: 1;
+		max-inline-size: var(--so-container-menu, var(--so-container-content));
+		gap: 0;
+	}
+	:where(.collection-grid--layout-rows .collection-grid__grid) > li {
+		padding-block: var(--so-space-md);
+		border-block-end: 1px dotted var(--collection-grid-rule);
+	}
+	:where(.collection-grid--layout-rows) .collection-grid__title {
+		padding-block-end: 0;
+		border: 0;
+	}
+	:where(.collection-grid__grid:not(:has(img))) .collection-grid__image {
+		display: none;
+	}
+	.collection-grid__image:where(div) {
+		display: grid;
+		place-items: center;
+	}
+	.collection-grid__image:where(div)::before {
+		content: '';
+		inline-size: 0.8em;
+		aspect-ratio: 1;
+		rotate: 45deg;
+		background: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.collection-grid--layout-rows .collection-grid__grid:has(img)) .collection-grid__card {
+		display: grid;
+		grid-template-columns: min(28%, 11rem) minmax(0, 1fr);
+		gap: var(--so-space-md);
+	}
+	@container (min-width: 42rem) {
+		:where(.collection-grid:not(.collection-grid--layout-rows)) .collection-grid__grid:where(:has(> :only-child):has(img)) {
+			max-inline-size: var(--so-container-menu, var(--so-container-content));
+		}
+		:where(.collection-grid:not(.collection-grid--layout-rows)) :where(.collection-grid__grid:has(> :only-child):has(img)) .collection-grid__card {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+			gap: var(--so-space-2xl);
+		}
 	}
 </style>

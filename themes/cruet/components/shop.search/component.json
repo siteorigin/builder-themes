@@ -129,6 +129,43 @@
 				}
 			]
 		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"group": "Product cards",
+			"default": "landscape",
+			"options": [
+				{
+					"label": "Landscape (4:3)",
+					"value": "landscape"
+				},
+				{
+					"label": "Square (1:1)",
+					"value": "square"
+				},
+				{
+					"label": "Portrait (4:5)",
+					"value": "portrait"
+				},
+				{
+					"label": "Wide (16:9)",
+					"value": "wide"
+				},
+				{
+					"label": "Text only",
+					"value": "none"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "results"
+					}
+				}
+			]
+		},
 		"quickAdd": {
 			"type": "boolean",
 			"label": "Quick add button",
@@ -346,11 +383,8 @@
 			"label": "Results grid",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"gap"
+				"gap",
+				"maxWidth"
 			]
 		},
 		"card": {
