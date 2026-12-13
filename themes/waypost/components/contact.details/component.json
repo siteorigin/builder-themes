@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "A ruled list of ways to reach a place: telephone, email, address and reception hours, each with its label over or beside its value and a real link where it has one, with a heading rail and an optional action. There is no form.",
+	"description": "Email, phone, address and hours with optional links and short notes. Hang the list beside a heading or set each way to get in touch in a column under it.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -18,7 +18,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Alder House",
+			"default": "Reception",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Reception answers the telephone from 7am to 10pm. Emails are read every day and answered within two working days.",
+			"default": "Call about an arrival today or email us with dates for a future stay.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -88,7 +88,8 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": ""
+					"default": "",
+					"description": "A telephone number, address or hours. An empty value leaves the row off the published page."
 				},
 				"link": {
 					"type": "link",
@@ -97,6 +98,13 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"note": {
+					"type": "string",
+					"label": "Note",
+					"default": "",
+					"description": "A short detail, such as the time to call or which door to use.",
+					"maxLength": 150
 				}
 			},
 			"default": [
@@ -104,10 +112,10 @@
 					"id": "item-1",
 					"icon": "mail",
 					"label": "Email",
-					"value": "reservations@alderhouse.example",
+					"value": "hello@example.com",
 					"link": {
 						"type": "email",
-						"target": "reservations@alderhouse.example"
+						"target": "hello@example.com"
 					}
 				},
 				{
@@ -124,7 +132,7 @@
 					"id": "item-3",
 					"icon": "map-pin",
 					"label": "Address",
-					"value": "Alder House, River Lane, The Valley",
+					"value": "River Lane, Lower Ford",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -159,6 +167,12 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"description": "Hide all the icons together while keeping your choices on each row."
 		}
 	},
 	"copyFields": [
@@ -167,7 +181,8 @@
 		"lead",
 		"actionLabel",
 		"items.label",
-		"items.value"
+		"items.value",
+		"items.note"
 	],
 	"outline": {
 		"root": {
@@ -235,7 +250,7 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-label",
+											"id": "label",
 											"tag": "span",
 											"text": {
 												"$item": "label"
@@ -265,8 +280,22 @@
 											"unless": {
 												"$item": "link"
 											}
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "span",
+											"text": {
+												"$item": "note"
+											},
+											"when": {
+												"$item": "note"
+											}
 										}
-									]
+									],
+									"when": {
+										"$item": "value"
+									}
 								}
 							]
 						}
@@ -297,7 +326,7 @@
 					"css": "--contact-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the contact details.",
+					"description": "How many twelfths of the width the introduction takes in the list layout on a wide screen.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -390,6 +419,89 @@
 				"background"
 			],
 			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Method label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Contact detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Contact columns",
+			"styleControls": [],
+			"variables": {
+				"measure": {
+					"css": "--contact-measure",
+					"kind": "number",
+					"label": "Minimum column width",
+					"description": "The width of one contact method in rem. A wider measure fits fewer columns in a row.",
+					"min": 16,
+					"max": 28,
+					"step": 1,
+					"default": 17,
+					"presets": [
+						{
+							"label": "Narrow",
+							"value": 16
+						},
+						{
+							"label": "Regular",
+							"value": 17
+						},
+						{
+							"label": "Wide",
+							"value": 24
+						},
+						{
+							"label": "Extra wide",
+							"value": 28
+						}
+					]
+				}
+			}
+		},
+		"railIntro": {
+			"nodeId": "railIntro",
+			"label": "List introduction",
+			"styleControls": []
+		},
+		"railMethods": {
+			"nodeId": "railMethods",
+			"label": "List of methods",
+			"styleControls": []
 		}
 	},
 	"examples": [
@@ -455,8 +567,8 @@
 			"part": "container",
 			"variable": "introShare",
 			"between": [
-				"content",
-				"list"
+				"railIntro",
+				"railMethods"
 			],
 			"of": 12,
 			"sizing": "space"
@@ -469,7 +581,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -478,6 +590,233 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "List beside the introduction"
+				},
+				"columns": {
+					"label": "Columns under the introduction"
+				}
+			}
 		}
+	},
+	"shownWhen": {
+		"items.label": {
+			"has": [
+				"items.value"
+			]
+		},
+		"items.note": {
+			"has": [
+				"items.value"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"contact",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"contact__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"contact__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"contact__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"contact__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.brand"
+												},
+												"textStyle": "text.eyebrow"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"contact__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"contact__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												},
+												"textStyle": "text.lead"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"contact__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"contact__method"
+								],
+								"part": "method",
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"contact__label"
+										],
+										"part": "label",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												},
+												"textStyle": "text.eyebrow"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "label"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"contact__value"
+										],
+										"part": "value",
+										"rules": {
+											"base@tablet": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"field": "value"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"contact__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												},
+												"textStyle": "text.small"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "note"
+										}
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
