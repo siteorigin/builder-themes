@@ -587,7 +587,6 @@
 		background-color: var(--header-ground);
 		color: var(--header-ink);
 		border-block-end: var(--so-border-masthead, var(--so-border-strong));
-		border-block-end-color: var(--header-edge);
 		--header-ground: var(--so-color-background);
 		--header-ink: var(--so-color-text);
 		--header-edge: var(--so-color-text);
@@ -602,6 +601,10 @@
 	}
 	.so-header:where(.so-header--surface-subtle) {
 		--header-ground: var(--so-color-surface-alt);
+	}
+	/* Keep the rule chosen in Site styles. Only reverse it on a different pair of inks. */
+	.so-header:where(.so-header--surface-inverse, .so-header--surface-cover) {
+		border-block-end-color: var(--header-edge);
 	}
 	/* Dark: the colours drawn on it (focus ring, filled button) are the dark ground's, as a dark section's are. */
 	.so-header:where(.so-header--surface-inverse) {
