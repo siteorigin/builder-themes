@@ -1,7 +1,7 @@
 # Sample pictures
 
 These pictures are original, fictional sample images drawn for Broadsheet: typographic covers of a made-up quarterly, a
-bridge and its reflection, six plates for the quarterly's essays, a gift card and a tote, set in the theme's own faces, five
+bridge and its reflection, six plates for the quarterly's essays, its issues on a shelf, a gift card and a tote, set in the theme's own faces, five
 sun prints (cyanotype photograms) of plants, leaves and tools from a made-up garden, and drawings of a night bus, a
 harbor, an apartment block, a container terminal and five things on hooks. They show no real publication, person or place.
 

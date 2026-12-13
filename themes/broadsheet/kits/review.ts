@@ -210,10 +210,15 @@ export const REVIEW_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'default', tone: 'muted' } })
       ]),
       kitPage({ key: 'issues', title: 'Issues', route: '/issues/', description: 'The current issue of {siteName} and the contents of recent ones.' }, (b) => [
-        // The page is its issues: each one's number as large as a headline, with its season, its title and its pieces
+        // Every issue there has been, on its shelf, with room at the end for the next: the width of the page, its ledge the
+        // edge between the picture and the page. A phone stands at the end of the shelf, with the latest.
+        b.el('shelf', 'section', { name: 'The issues on a shelf', ariaLabel: 'The issues so far' }, [
+          b.image('shelf-picture', sampleImage('review-shelf', 'The spines of fourteen issues on a shelf, numbered 1 to 14. The latest, Crossings, leans on the others beside an empty space.'), { name: 'Shelf', styles: { base: { width: 'fill', maxWidth: '120rem', height: 'auto', maxHeight: '80vh', objectFit: 'cover', objectPosition: '50% 100%', marginInline: 'auto' }, phone: { aspectRatio: '1/1', maxHeight: 'none', objectPosition: '92% 100%' } } })
+        ]),
+        // Then its issues: each one's number as large as a headline, with its season, its title and its pieces
         // under it, in ruled columns. The current issue links to its pieces; the back issues are listed with theirs.
         b.place('blog.issues', {
-          eyebrow: 'Issues',
+          eyebrow: '',
           heading: 'Four issues a year, each built around one subject',
           headingLevel: 'h1',
           lead: 'Subscribers read every one of them in full online.',
@@ -230,7 +235,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
                 }
               : issue
           )
-        }, { variant: { layout: 'numerals' } }),
+        }, { variant: { layout: 'numerals' }, overrides: { root: { base: { paddingBlockStart: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.xl') } } } }),
         b.place('cta.banner', {
           heading: 'The next issue is posted in March',
           lead: 'Subscribe in print by 20 February and the spring issue is posted to you; online, every back issue is yours while you wait.',

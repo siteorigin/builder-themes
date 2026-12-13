@@ -25,6 +25,8 @@ export const BROADSHEET_MEDIA: PackMediaSource[] = [
   // The Crossings cover's bridge at five round spans over its own reflection, cut out of nothing, for the Review's Home to stand on the
   // cover's red.
   { ...picture('crossings-bridge', 'The Crossings bridge', 'A drawing of a stone bridge of five round arches, its reflection broken into stripes by the river'), src: fileURLToPath(new URL('./crossings-bridge.png', import.meta.url)) },
+  // Every issue of the quarterly by its spine, in the covers' colors: four a year from the autumn of 2023, and room for the next.
+  { ...picture('review-shelf', 'Fourteen issues on a shelf', 'The spines of fourteen issues of a quarterly on a shelf, numbered 1 to 14; the red one, 14, Crossings, leans on the rest beside an empty space'), src: fileURLToPath(new URL('./review-shelf.png', import.meta.url)) },
   // The Review's essays, a plate each in the issue's one red on the page's own paper, counted from the text: nine bridges,
   // four libraries at a quarter to ten, eleven nights of a month, the seven positions of an opening.
   { ...picture('essay-river', 'The willow bank', 'A drawing of a riverbank woven in willow between stakes, the weave torn away toward one end by the flood'), src: fileURLToPath(new URL('./essay-river.png', import.meta.url)) },

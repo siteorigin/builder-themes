@@ -296,6 +296,8 @@ describe("Broadsheet's content", () => {
     // Its Letters page wears that cover as a stamp, and Subscribe stands it on a shelf with the two before it.
     const covers = (key: string) => JSON.stringify(review.pages.find((p) => p.key === key)).match(/@media:[\w-]+/g) ?? [];
     expect(covers('letters')).toEqual(['@media:issue-14-cover']);
+    // Issues stands every issue there has been on a shelf.
+    expect(covers('issues')).toEqual(['@media:review-shelf']);
     expect(covers('subscribe')).toEqual(['@media:issue-12-cover', '@media:issue-13-cover', '@media:issue-14-cover']);
     // Each of its essays opens on a plate of its own.
     const plates = (review.collections ?? []).flatMap((c) => c.entries ?? []).map((e) => e.featuredImage);
@@ -312,11 +314,11 @@ describe("Broadsheet's content", () => {
     const { pages: _pages, collections: _collections, ...newsletterRest } = newsletter;
     // and the review cases that show a picture component filled in (the gallery's covers, REVIEW.md D62).
     const fixtures = readdirSync('themes/broadsheet/components').flatMap((id) => (existsSync(`themes/broadsheet/components/${id}/fixtures.json`) ? readFileSync(`themes/broadsheet/components/${id}/fixtures.json`, 'utf8').match(/@media:[\w-]+/g) ?? [] : []));
-    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...plates, ...prints(newsletter), ...prints(institute), ...fixtures])].sort());
+    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...covers('issues'), ...plates, ...prints(newsletter), ...prints(institute), ...fixtures])].sort());
     // Every essay opens on its own plate and ends on the cover of the issue it ran in.
     const { shopSamples: _shop, pages, collections: essays, ...rest } = review;
     expect(essays!.flatMap((c) => c.entries ?? []).map((e) => [...prints(e)].sort())).toEqual(plates.map((plate) => [plate, '@media:issue-14-cover'].sort()));
-    const elsewhere = JSON.stringify([rest, pages.filter((p) => !['home', 'letters', 'subscribe'].includes(p.key)), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => !['review', 'newsletter', 'institute'].includes(k.id)), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
+    const elsewhere = JSON.stringify([rest, pages.filter((p) => !['home', 'letters', 'subscribe', 'issues'].includes(p.key)), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => !['review', 'newsletter', 'institute'].includes(k.id)), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
     expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['report', 'entry'], ['index', 'archive'], ['prints', 'archive'], ['contents', 'archive'], ['findings', 'archive']]);
