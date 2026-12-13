@@ -26,6 +26,8 @@ import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { entryTitle } from '../collections/entry';
+import { wordsOnPicture } from './law-firm';
 
 /** A link to a section of the Who we help page. */
 const clientLink = (anchor: string) => ({ ...pageLink('who-we-help'), anchor });
@@ -34,6 +36,25 @@ const clientLink = (anchor: string) => ({ ...pageLink('who-we-help'), anchor });
 const ROWS = { title: 'title', tag: 'field.rhythm', description: 'excerpt', link: 'entryLink' };
 
 const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+
+const ON_FIELD = { background: tok('color.on-field'), color: tok('color.field'), borderColor: tok('color.on-field') };
+
+/** The four services as one large numbered index, each a way into its own page. */
+function theIndex(b: ContentBuilder): string {
+  const service = (id: string, number: string, title: string, entryId: string) =>
+    b.el(id, 'div', { name: title, link: entry(entryId) as never, interactionGroup: true, styles: { base: { color: 'inherit', textDecorationLine: 'none', borderBlockEnd: tok('border.default'), customCss: 'display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: baseline; padding-block: 1.25rem' } } }, [
+      b.text(`${id}-number`, 'span', number, { name: 'Number', styles: { textStyle: tok('text.body'), fontWeight: '600' } }),
+      b.text(`${id}-title`, 'h2', title, { name: 'Service', styles: entryTitle({ textStyle: tok('text.h2') }) })
+    ]);
+  return b.el('index', 'section', { name: 'The services', styles: { base: { background: tok('color.surface'), color: tok('color.text'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('index-column', 'div', { name: 'The services', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter)' }, phone: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' } } }, [
+      service('index-books', '01', 'Bookkeeping', 'en_bookkeeping'),
+      service('index-accounts', '02', 'Accounts and tax', 'en_accounts'),
+      service('index-payroll', '03', 'Payroll', 'en_payroll'),
+      service('index-reports', '04', 'Reports you can read', 'en_reports')
+    ])
+  ]);
+}
 
 /** The three kinds of client by the first thing a bookkeeper asks: who gets paid? Each answer is as large as its band. */
 function whoGetsPaid(b: ContentBuilder): string[] {
@@ -228,22 +249,15 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.' }, (b) => [
-        b.place('hero.split', {
-          eyebrow: '',
+        // The kit opens on what most people bring: a year of receipts in a tin.
+        wordsOnPicture(b, 'tin', {
+          name: 'A year in a biscuit tin', picture: 'receipt-tin', ink: '#17160F', shape: '9/5', frame: '100% 60%', crop: '92% 50%', measure: '51vw', size: 'clamp(3.25rem, 6vw, 5.25rem)',
           heading: 'Accounting for independent businesses',
           lead: 'We keep the books, run the payroll, file what is due and explain what the numbers mean. Freelancers are welcome too.',
-          primaryLabel: 'Request a consultation',
-          primaryLink: pageLink('contact'),
-          secondaryLabel: '',
-          factsHeading: '',
-          // The kit opens on what the firm does: the four services as one large index, each a way into them.
-          facts: [
-            { label: 'Bookkeeping', value: '', link: entry('en_bookkeeping') },
-            { label: 'Accounts and tax', value: '', link: entry('en_accounts') },
-            { label: 'Payroll', value: '', link: entry('en_payroll') },
-            { label: 'Reports you can read', value: '', link: entry('en_reports') }
-          ]
-        }, { variant: { panel: 'index', layout: 'column' } }),
+          action: 'Request a consultation', page: 'contact', ground: { background: tok('color.field'), color: tok('color.on-field') },
+          button: { base: { background: '#17160F', color: '#FFFFFF', borderColor: '#17160F' }, tablet: ON_FIELD, phone: ON_FIELD }
+        }),
+        theIndex(b),
         // The kit routes by kind of client first: three cells across straight under the hero, on the muted ground, before
         // the numbered services index.
         b.place('features.grid', {

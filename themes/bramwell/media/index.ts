@@ -99,6 +99,7 @@ export const BRAMWELL_MEDIA: PackMediaSource[] = [
   photo("w-marcus-boateng", "Marcus Boateng at work", "Marcus Boateng taking a laptop apart with a small screwdriver"),
   photo("w-anita-sharma", "Anita Sharma at work", "Anita Sharma laughing on the phone, writing notes"),
   photo("w-yusuf-kaya", "Yusuf Kaya at work", "Yusuf Kaya in a high-visibility vest in a factory, holding a notebook"),
+  photo("receipt-tin", "A year in a biscuit tin", "A battered blue biscuit tin bursting with a year of crumpled receipts, its lid held down by one red rubber band, on bright yellow"),
   photo("impeller-bore", "Into the bore", "The bright turned rim and dark opening of a machined aluminum impeller, its blades running out of the picture"),
   photo("kit-box", "One job, one box", "An open plywood box packed with shafts, seals, bolts and a bracket, one part lifted out beside it"),
   photo("first-part", "The first part", "A machined aluminum housing still clamped in the vise, with a square and a caliper ready to measure it"),
