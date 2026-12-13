@@ -507,18 +507,19 @@ ${SAME_TONE} { padding-block-start: var(--so-space-join, 0); scroll-margin-top: 
 /* An archive's heading on its own, over the Index layout's rows, stands on their start edge. */
 .so-archive .so-archive__inner > .so-archive__header:only-child { inline-size: 100%; max-inline-size: calc(52rem + var(--so-space-xl)); margin-inline: auto; }
 /* Over pictures that run the width of the page (the Index with pictures, Findings), the heading starts on the page's own edge and
-   stands close over them, so the first is high in the first screen, and a picture opens its entry as the headline does. */
-.so-archive:has(+ section > div > article > .so-img, + section > div > article > div:first-child > :is(.so-img, .so-section)) { padding-block: var(--so-space-lg) var(--so-space-md); }
+   stands close over them, so the first is high in the first screen, and a picture opens its entry as the headline does.
+   A published page may write a picture as a <picture> around its image, so both are named. */
+.so-archive:has(+ section > div > article > :is(.so-img, picture), + section > div > article > div:first-child > :is(.so-img, picture, .so-section)) { padding-block: var(--so-space-lg) var(--so-space-md); }
 /* Under a masthead on the dark ground, the heading over a sheet of prints is on the sheet too. */
-body:has(.so-header--surface-inverse) .so-archive:has(+ section > div > article > .so-img) { --so-surface-ink: var(--so-color-on-inverse); --so-surface-ink-text: var(--so-color-inverse); --so-surface-link-hover: var(--so-color-accent); background: var(--so-color-inverse); color: var(--so-color-on-inverse); }
-body:has(.so-header--surface-inverse) .so-archive.so-archive:has(+ section > div > article > .so-img) :is(.so-archive__eyebrow, .so-archive__eyebrow a, .so-archive__description) { color: inherit; }
+body:has(.so-header--surface-inverse) .so-archive:has(+ section > div > article > :is(.so-img, picture)) { --so-surface-ink: var(--so-color-on-inverse); --so-surface-ink-text: var(--so-color-inverse); --so-surface-link-hover: var(--so-color-accent); background: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+body:has(.so-header--surface-inverse) .so-archive.so-archive:has(+ section > div > article > :is(.so-img, picture)) :is(.so-archive__eyebrow, .so-archive__eyebrow a, .so-archive__description) { color: inherit; }
 /* A contents page has its pictures beside the words, so its title keeps a step more above the first page number. */
 .so-archive.so-archive.so-archive:has(+ section > div > article > div:first-child + div + div) { padding-block: var(--so-space-xl) var(--so-space-lg); }
-.so-archive:has(+ section > div > article > .so-img, + section > div > article > div:first-child > :is(.so-img, .so-section)) .so-archive__inner > .so-archive__header:only-child { max-inline-size: none; }
+.so-archive:has(+ section > div > article > :is(.so-img, picture), + section > div > article > div:first-child > :is(.so-img, picture, .so-section)) .so-archive__inner > .so-archive__header:only-child { max-inline-size: none; }
 /* The last sheet of the Index with pictures is as tall as a picture, which is a share of this width. */
-.so-archive + section:has(> div > article > .so-img, > div > article > div:first-child > .so-section) { container-type: inline-size; }
-.so-archive + section article:has(> .so-img, > div > .so-img) { position: relative; }
-.so-archive + section article:has(> .so-img, > div > .so-img) .so-plain-link::after { content: ''; position: absolute; inset: 0; }
+.so-archive + section:has(> div > article > :is(.so-img, picture), > div > article > div:first-child > .so-section) { container-type: inline-size; }
+.so-archive + section article:has(> :is(.so-img, picture), > div > :is(.so-img, picture)) { position: relative; }
+.so-archive + section article:has(> :is(.so-img, picture), > div > :is(.so-img, picture)) .so-plain-link::after { content: ''; position: absolute; inset: 0; }
 /* One entry alone under a term is that page's lead: its headline at a section heading's size, its standfirst a step up. */
 .so-archive + section article:only-child .so-plain-link { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
 .so-archive + section article:only-child div > div + p { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); }

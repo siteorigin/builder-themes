@@ -584,4 +584,33 @@
 	.issues__intro:where(.issues--numerals *) {
 		margin-block-end: var(--so-space-2xl);
 	}
+	/* On a phone the season and the title stand beside their numeral and the pieces run the full width under all three, so
+	   an issue is taken in at once and the next one's number is already in sight. */
+	@container issues (max-width: 679.98px) {
+		.issues__issue:where(.issues--numerals *):where(:has(.issues__number):not(.issues__issue--covered)) {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-md);
+		}
+		.issues__rail:where(.issues--numerals .issues__issue:has(.issues__number):not(.issues__issue--covered) > *),
+		.issues__body:where(.issues--numerals .issues__issue:has(.issues__number):not(.issues__issue--covered) > *) {
+			display: contents;
+		}
+		.issues__number:where(.issues--numerals .issues__issue:not(.issues__issue--covered) *) {
+			grid-row: 1 / span 2;
+			font-size: calc(var(--so-text-display-size) * 2);
+		}
+		.issues__date:where(.issues--numerals .issues__issue:not(.issues__issue--covered) *) {
+			grid-column: 2;
+		}
+		.issues__title:where(.issues--numerals .issues__issue:has(.issues__number):not(.issues__issue--covered) *) {
+			grid-column: 2;
+			align-self: end;
+		}
+		:where(.issues--numerals .issues__issue:has(.issues__number):not(.issues__issue--covered) .issues__body) :global(.issues__contents) {
+			grid-column: 1 / -1;
+			margin-block-start: var(--so-space-md);
+		}
+	}
 </style>

@@ -531,7 +531,8 @@
 	.featured__body:where(.featured--layout-cover *) {
 		align-items: stretch;
 	}
-	:where(.featured) > :global(.featured__plate) {
+	/* Anywhere inside, not as a child: a published page may write it as a <picture> around its image. */
+	:where(.featured) :global(.featured__plate) {
 		display: block;
 		inline-size: 100%;
 		block-size: auto;

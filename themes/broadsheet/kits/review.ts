@@ -95,13 +95,14 @@ const CROSSINGS = sampleImage('issue-14-cover', 'The cover of Issue 14, Crossing
 function proofSection(b: ContentBuilder): string {
   const words = { textStyle: tok('text.h3'), customCss: 'font-weight: 400; line-height: inherit; letter-spacing: 0' };
   const insertion = (id: string, job: string, name: string) =>
-    b.el(`${id}-insert`, 'span', { name, styles: { base: { customCss: 'display: inline-flex; flex-direction: column-reverse; align-items: flex-start; vertical-align: text-bottom; margin-block-start: -2.5rem; line-height: normal; white-space: nowrap' } } }, [
+    b.el(`${id}-insert`, 'span', { name, styles: { base: { customCss: 'display: inline-flex; flex-direction: column-reverse; align-items: flex-start; vertical-align: text-bottom; margin-block-start: -2.5rem; line-height: normal; white-space: nowrap' }, phone: { customCss: 'display: inline-flex; flex-direction: column-reverse; align-items: flex-start; vertical-align: text-bottom; margin-block-start: 0; line-height: normal; white-space: nowrap' } } }, [
       b.text(`${id}-job`, 'span', job, { name: 'Job', styles: { textStyle: tok('text.h3'), customCss: 'font-weight: 400; line-height: normal; letter-spacing: 0' } }),
       b.icon(`${id}-caret`, 'chevron-up', { name: 'Caret', styles: { base: { color: tok('color.brand'), width: '1.125rem', height: '1.125rem', customCss: 'margin-block: -0.35rem -0.3rem; margin-inline-start: 0.5rem' } } }),
       b.text(`${id}-name`, 'span', name, { name: 'Name', styles: { base: { textStyle: tok('text.lead'), color: tok('color.brand'), customCss: 'font-style: italic; line-height: 1.1; margin-inline-end: -1.5rem' } } })
     ]);
+  // Set open on a desktop, as a proof is. On a phone only a line with a name over it opens, to make room for the name.
   const paragraph = (id: string, parts: (string | [string, string])[]) =>
-    b.el(id, 'p', { name: 'Paragraph', styles: { base: { textStyle: tok('text.h3'), customCss: 'line-height: 3.75rem' }, phone: { customCss: 'line-height: 3.25rem' } } },
+    b.el(id, 'p', { name: 'Paragraph', styles: { base: { textStyle: tok('text.h3'), customCss: 'line-height: 3.75rem' }, phone: { customCss: 'line-height: 1.5' } } },
       parts.map((part, i) => (typeof part === 'string' ? b.text(`${id}-${i}`, 'span', part, { name: 'Text', styles: words }) : insertion(`${id}-${i}`, part[0], part[1])))
     );
   return b.el('proof', 'section', { name: 'From pitch to print', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section'), background: tok('color.surface-alt') } } }, [
