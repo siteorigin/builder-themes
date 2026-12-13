@@ -21,6 +21,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { type ContentBuilder, collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { journal } from './journal';
 import { footerLinks, notice, utilityPages } from './practical';
 
 const NO_LINK = { type: 'none', target: '' } as const;
@@ -565,7 +566,42 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             ].join('\n\n')
           }
         ]
-      }
+      },
+      journal('Notes from the crew at {siteName} on recce days, light, sound and the cut.', [
+        {
+          title: 'The sound before the rope',
+          author: 'Ines Duarte', date: '2026-11-19', subject: 'Edit', picture: 'fc-ferry-rope',
+          excerpt: 'At six minutes into The Last Ferry the engine changes pitch. In the first cut I had almost taken that breath out.',
+          body: [
+            'I had a beautiful close shot of the deckhand’s glove, the rope dark with water, the turn around the cleat. I cut straight to it from the wide shot of the quay.',
+            '## Put the headphones on',
+            'Watching the rushes back, I heard the engine drop a note just before the glove came into frame. The deckhand looked up, waited for that sound and only then reached for the rope.',
+            'I let the engine come in under the wide shot and held the empty frame for a beat. Now you get to wait with him. In the captioned version the change in pitch has a line of its own.'
+          ]
+        },
+        {
+          title: 'The last frame at the market',
+          author: 'Lena Voss', date: '2026-09-01', subject: 'Camera', picture: 'fc-kiln-cool',
+          excerpt: 'A quiet shot of a bowl on a bench had to work on a screen the size of a paperback.',
+          body: [
+            'The first time I framed it there was a whole workshop behind the bowl. On the big screen you could pick out the reflection of the window in the glaze. On the stall screen you could just about pick out the bowl.',
+            '## Take the small screen with you',
+            'The potter lent us the screen for the afternoon. We put it beside the camera, turned the sound off and stood back the distance a customer would stand.',
+            'I moved in until the bench filled the frame. We kept the gloves at the edge. They gave the bowl a scale and carried a little of the work of the last shot into this one.'
+          ]
+        },
+        {
+          title: 'A night with the camera packed',
+          author: 'Kofi Mensah', date: '2026-05-14', subject: 'Production', picture: 'fc-nightshift-hands',
+          excerpt: 'There was room for three people and a tray in the bakery. We needed to know where the tray went.',
+          body: [
+            'The baker starts at one end of the bench and works towards the window. The empty trays travel in the opposite direction. In the daytime the space beside the scales looked ideal for a camera.',
+            'By two in the morning that spot was full of flour sacks. Every few minutes someone needed the scales.',
+            '## A plan for the second night',
+            'On a rough drawing of the room I marked the routes in pencil. A narrow strip beside the window stayed clear until the first loaves came out. We agreed a time to move, worked out where the bags could go and went home smelling of bread.'
+          ]
+        }
+      ])
     ]
   },
   {
@@ -576,7 +612,8 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
           { label: 'Projects', link: collectionLink('projects') },
           { label: 'Film stills', link: pageLink('reel') },
           { label: 'Services', link: pageLink('services') },
-          { label: 'Team', link: pageLink('team') }
+          { label: 'Team', link: pageLink('team') },
+          { label: 'Journal', link: collectionLink('journal') }
         ],
         ctaLabel: 'Send a production brief',
         ctaLink: pageLink('contact')
@@ -593,7 +630,8 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
           { label: 'Film stills', link: pageLink('reel'), column: '1' },
           { label: 'Services', link: pageLink('services'), column: '2' },
-          { label: 'Team', link: pageLink('team'), column: '2' }
+          { label: 'Team', link: pageLink('team'), column: '2' },
+          { label: 'Journal', link: collectionLink('journal'), column: '2' }
         ],
         contactHeading: 'Briefs',
         contact: [

@@ -22,6 +22,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { journal } from './journal';
 import { footerLinks, notice, utilityPages } from './practical';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
@@ -495,7 +496,42 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             ].join('\n\n')
           }
         ]
-      }
+      },
+      journal('Notes by {siteName} from the print bench, the bookshop and the gardens.', [
+        {
+          title: 'A shelf full of spines',
+          author: 'Alex Rowan', date: '2026-11-12', subject: 'Books', picture: 'ar-saltmarsh-detail',
+          excerpt: 'A narrow book gets very little wall space in a shop. I borrow an entire shelf to proof it.',
+          body: [
+            'My shelf is a biscuit tin on its side. I wrap old paperbacks in the new covers and wedge them in, between whatever I happen to be reading. Then I leave the room.',
+            '## The first thing you see',
+            'With the Saltmarsh proofs I came back to three handsome black stripes. I could find the press easily. To find a particular book I had to take all three down.',
+            'The editor and I moved the titles to the same height, left a clear patch of colour above each one and asked a friend to pick out the memoir. This time she put a finger straight on it. That little shelf made the trip to the printer.'
+          ]
+        },
+        {
+          title: 'Drawing a bird in shadow',
+          author: 'Alex Rowan', date: '2026-06-02', subject: 'Packaging', picture: 'ar-tern-detail',
+          excerpt: 'The first drawing of the Tern bird needed ink. A tin lid only gave it light.',
+          body: [
+            'In a black drawing the thinnest cut in the tail was easy to see. Pressed into a sheet of pale metal, it came and went as I turned the sample in my hand.',
+            '## Try it where the tea will sit',
+            'At the market the canopy throws soft light across the counter. I took the next two samples there, put them on the bottom shelf and crouched down to have a look.',
+            'The broader cut left a small triangle of shade under the tail. I drew that shape back into the paper version too. If you stand the brewing card against the tin now, the same little triangle is there.'
+          ]
+        },
+        {
+          title: 'The screen on the shed door',
+          author: 'Alex Rowan', date: '2026-03-19', subject: 'Screens', picture: 'ar-commonground-flow',
+          excerpt: 'I pinned a paper version of the garden rota where the old one used to hang.',
+          body: [
+            'A row on my first map said “Mill Lane”. Another said “Chapel Field”. The first person to try it already knew which garden she was in. She wanted to know who had the key.',
+            '## A route in pencil',
+            'I handed her a pencil and asked her to circle the first thing she would touch. She circled the day of the week. A second gardener did the same.',
+            'We folded the map out of sight and put the next shift at the top of the page. The map kept a place of its own for people visiting another plot. A folded corner on the paper became a link on the screen.'
+          ]
+        }
+      ])
     ]
   },
   {

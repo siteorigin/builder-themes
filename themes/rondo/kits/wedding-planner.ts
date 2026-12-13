@@ -25,6 +25,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { toRichText } from '@shared/richtext';
+import { journal } from './journal';
 import { footerLinks, notice, utilityPages } from './practical';
 
 const CELEBRATIONS = '@collection:celebrations';
@@ -585,7 +586,42 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             ].join('\n\n')
           }
         ]
-      }
+      },
+      journal('Notes from {siteName} on hosting a supper, walking a venue and making room for the people you love.', [
+        {
+          title: 'Pass the bowl',
+          author: 'Elodie Marsh', date: '2026-11-06', subject: 'Tables', picture: 'gd-orchard-detail',
+          excerpt: 'I ask for a serving bowl at the first table meeting. One with two handles, if the kitchen has one.',
+          body: [
+            'We lay out two places, put a jug of water between them and set down the bowl. Then I ask the person opposite me to pass it down the table. It is a quick way to find out which flowers are in the way.',
+            '## A place to put it down',
+            'At the Orchard Supper the cook wanted to send several dishes out together. We moved the roses into low bowls and drew an empty oval on the plan between each pair of jugs.',
+            'The ovals never appeared on a place card. They were there for the person elbow deep in a conversation, looking for somewhere to set down the potatoes.'
+          ]
+        },
+        {
+          title: 'Where the ribbons went',
+          author: 'Elodie Marsh', date: '2026-07-08', subject: 'Rooms', picture: 'gd-townhall-detail',
+          excerpt: 'One room for the vows and the meal, an hour to change it and a floor the hall keeper loved.',
+          body: [
+            'The first drawing had a ribbon on the back of every chair. At the walk-through I kept catching the tails between my knees as I moved a chair. After the fourth one we stopped.',
+            '## Try a single row',
+            'We set out one row with a ribbon on the aisle end only. From the doorway it drew a plum line all the way to the front. From the side it told the team which chairs to lift first.',
+            'Those chairs went to the ends of the tables for supper. The guests came back to the same ribbons in quite a different room.'
+          ]
+        },
+        {
+          title: 'The walk back',
+          author: 'Elodie Marsh', date: '2026-04-23', subject: 'Venues', picture: 'gd-coast-walk',
+          excerpt: 'When a couple show me the spot where they want to say their vows, I ask where they would like to go afterwards.',
+          body: [
+            'On the headland there were four people to look after. Two of them wanted a few minutes alone. The witnesses wanted to set out glasses and open a bottle. Everybody wanted a coat.',
+            '## Draw the return journey',
+            'We walked back from the grass to the lane and marked the fork where the witnesses could take the shorter path. Then we walked the other way round, slowly, with the bags.',
+            'The timing went on the sheet. So did a name beside each coat. On the day the couple could take the longer walk together without wondering who was carrying what.'
+          ]
+        }
+      ])
     ]
   },
   {

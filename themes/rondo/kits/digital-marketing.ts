@@ -19,6 +19,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { journal } from './journal';
 import { footerLinks, notice, utilityPages } from './practical';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
@@ -644,7 +645,42 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             ].join('\n\n')
           }
         ]
-      }
+      },
+      journal('Working notes from {siteName} on writing an offer, planning a test and reading the results.', [
+        {
+          title: 'What counts as a booking?',
+          author: 'Sasha Brenner', date: '2026-11-24', subject: 'Measurement', picture: 'gm-workshop',
+          excerpt: 'The booking desk and the website can both be right and still give you different totals.',
+          body: [
+            'Try this before the next monthly meeting. Put a blank booking slip on the table. Ask the people who run the site and the people who answer the phone when they would tick it off.',
+            'On the site it might be the moment a customer asks for a slot. On the phone it might be the moment a driver confirms it. Now give the customer a new date. Does anyone tick the slip twice?',
+            '## Put the definition on the page',
+            'Our report has room under each figure for the event, the source and the person who checked it. A line marked “requests received” can sit beside “slots confirmed”. The space between those lines is a useful place to start asking questions.'
+          ]
+        },
+        {
+          title: 'A label that lives outdoors',
+          author: 'Priya Raman', date: '2026-10-20', subject: 'Search', picture: 'gm-case-fieldstone',
+          excerpt: 'A care guide for a garden centre gets its first reading beside a pot, on a phone, with one hand free.',
+          body: [
+            'We took a printout of the Fieldstone plant label into the yard. The path from label to page was short. The distance from the top of the page to the answer was another matter.',
+            '## Start with the question in the yard',
+            'The first screen gave a history of the nursery. Anyone looking at a plant with a dry patch on its leaves had to scroll past a photograph, a welcome and a list of opening hours.',
+            'We moved the common questions to the top, in the words the staff hear on the shop floor. The photographer came back to take a close picture of a leaf. That picture earned its place next to the answer.'
+          ]
+        },
+        {
+          title: 'Write the last day first',
+          author: 'Daniel Okafor', date: '2026-08-11', subject: 'Planning', picture: 'gm-board',
+          excerpt: 'The first appointment in a new campaign diary is the one where we decide whether to stop.',
+          body: [
+            'The Parcel Union offer had a real limit. On some routes there was space in the van and on others there wasn’t. An ad could still look busy long after a round had filled up.',
+            '## Who can call time?',
+            'Before we wrote the page, we put the name of the route planner beside the end date on the board. She knew when a collection could still be promised. Priya knew which ads were running.',
+            'In the final box we wrote the message a visitor would see if the round closed. That gave the person taking down the offer a page to put in its place.'
+          ]
+        }
+      ])
     ]
   },
   {

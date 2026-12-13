@@ -23,6 +23,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { type ContentBuilder, collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { journal } from './journal';
 import { footerLinks, notice, utilityPages } from './practical';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
@@ -578,7 +579,42 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             ].join('\n\n')
           }
         ]
-      }
+      },
+      journal('Studio notes from {siteName} on drawing a mark, finding the words and testing both in use.', [
+        {
+          title: 'Leave room for the second fold',
+          author: 'Maya Lindqvist', date: '2026-11-16', subject: 'Print', picture: 'fs-kettle-detail',
+          excerpt: 'The first batch of bakery bags looked lovely laid flat. Then someone put a loaf in one.',
+          body: [
+            'The top of the K vanished. A small loaf needs a surprisingly deep fold to hold it still on the way home. Our proof, folded round the largest loaf in the shop, had missed that.',
+            '## A pencil line on the counter',
+            'We stood beside the till with a pencil and a stack of plain bags. For each order the baker marked the bottom of the second crease. By the end of the morning there was a dark band across the paper, a good thumb wider than we had allowed.',
+            'That band is the first thing on the artwork now. The printer can turn it off. We leave it on when we send a file to the next person drawing a bag.'
+          ]
+        },
+        {
+          title: 'A sign you see on the way out',
+          author: 'Tomas Adeyemi', date: '2026-09-02', subject: 'Wayfinding', picture: 'fs-marrow-detail',
+          excerpt: 'We walked the corridor at Marrow both ways. At the far end, the language changed.',
+          body: [
+            'From the street everyone could point to reception. From a consulting room, people kept asking for the desk where they could book again. We had put a sign for reception behind them, above a door that was usually open.',
+            '## Listen for the verb',
+            'I keep a sheet of paper folded down the middle on walks like this. On one side I write the names from the plan. On the other I write what people say they need to do.',
+            'On this walk, “book again” got a line of its own. We taped a paper sign to the wall opposite the door and walked the route once more.'
+          ]
+        },
+        {
+          title: 'Keep the little bridges',
+          author: 'Maya Lindqvist', date: '2026-06-08', subject: 'Artwork', picture: 'fs-lowtide-detail',
+          excerpt: 'A wheel, a shutter and the small cuts that hold a stencil together.',
+          body: [
+            'Cut a wheel out of card and the space between the spokes lands on the floor. A stencil needs bridges, the short uncut lengths that join an island of card to the rest of the sheet.',
+            'We tried hiding them in the ribs of the Lowtide shutter. It worked until we printed a repair ticket. On the ticket the gaps looked like an accident.',
+            '## A second job for the gaps',
+            'We lined the cuts up with the waterline running through the wheel. Now the eye finishes the shape on either side of it. We kept those gaps in the drawing for the website too.'
+          ]
+        }
+      ])
     ]
   },
   {
