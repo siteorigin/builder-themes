@@ -215,7 +215,7 @@ export function productBody(
   const look = what.look ?? {};
   const facts = b.place('block.facts', { heading: 'Details', headingLevel: 'h2', items: what.facts.map((f) => ({ ...f, link: f.link ?? NO_LINK })) },
     // The trade openings already draw their own edges, so the facts under them are set in pairs with no rules.
-    look.layout && look.layout !== 'order' ? { variant: { layout: 'grid' }, overrides: { row: { base: { border: 'none', paddingBlock: { token: 'space.xs' } } } } } : {});
+    look.layout && look.layout !== 'order' ? { variant: { layout: 'grid', finish: 'plain' } } : {});
   const notes = [
     { id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options and their cost for your address are shown before you pay.', linkLabel: '', link: NO_LINK },
     { id: 'note-returns', title: 'Returns', body: 'Email us with your order number and what you would like to send back, and we will reply with how to return it. Our returns policy, shown at checkout, says how long you have.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') },

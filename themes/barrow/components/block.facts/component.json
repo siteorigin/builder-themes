@@ -1,8 +1,8 @@
 {
 	"componentId": "block.facts",
 	"contractVersion": 1,
-	"name": "Key facts",
-	"description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Product facts",
+	"description": "List specifications, materials or shop hours inside a product page or column. Set the values beside the labels, above one another, in a grid or against the far edge.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -14,14 +14,22 @@
 		"at a glance",
 		"summary",
 		"list",
-		"block"
+		"block",
+		"equipment",
+		"specifications",
+		"sizing",
+		"care",
+		"shop hours",
+		"dimensions"
 	],
 	"icon": "list",
 	"properties": {
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Key facts"
+			"default": "Details",
+			"maxLength": 108,
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,16 +71,18 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Label",
+					"default": "Material",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 102
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "Value",
+					"default": "Brushed cotton",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 490
 				},
 				"link": {
 					"type": "link",
@@ -87,8 +97,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"label": "Cloth",
+					"value": "Cotton twill",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -96,8 +106,8 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"label": "Cut",
+					"value": "Straight through the body",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -105,8 +115,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
+					"label": "Pockets",
+					"value": "Two at the chest",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -114,8 +124,8 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
+					"label": "Care",
+					"value": "Cool wash with similar colours",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -124,8 +134,14 @@
 			],
 			"max": 16,
 			"titleField": "label",
-			"min": 1,
+			"min": 0,
 			"sampleDefault": true
+		},
+		"hideMissing": {
+			"type": "boolean",
+			"label": "Hide facts without a value",
+			"description": "Otherwise a dash holds the place of an empty value.",
+			"default": false
 		}
 	},
 	"copyFields": [
@@ -233,7 +249,10 @@
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "label"
+									}
 								}
 							]
 						}
@@ -245,7 +264,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Card",
+			"label": "Facts",
 			"styleControls": [
 				"background",
 				"color",
@@ -256,7 +275,57 @@
 				"paddingInline",
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--facts-rail",
+					"kind": "number",
+					"label": "Label width",
+					"min": 20,
+					"max": 48,
+					"step": 1,
+					"default": 32,
+					"presets": [
+						{
+							"value": 24,
+							"label": "Short"
+						},
+						{
+							"value": 32,
+							"label": "Regular"
+						},
+						{
+							"value": 42,
+							"label": "Long"
+						}
+					],
+					"description": "Percentage reserved for labels beside the values in a wide row."
+				},
+				"across": {
+					"css": "--facts-across",
+					"kind": "number",
+					"label": "Grid columns",
+					"min": 2,
+					"max": 4,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Two"
+						},
+						{
+							"value": 3,
+							"label": "Three"
+						},
+						{
+							"value": 4,
+							"label": "Four"
+						}
+					],
+					"description": "Upper limit on columns of facts. A narrow grid uses fewer."
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -334,43 +403,174 @@
 				},
 				"grid": {
 					"label": "Grid of pairs"
+				},
+				"end": {
+					"label": "Values at the far edge"
+				}
+			}
+		},
+		"finish": {
+			"label": "Dividers",
+			"prop": "variant_finish",
+			"default": "ruled",
+			"options": {
+				"ruled": {
+					"label": "Fine rules"
+				},
+				"plain": {
+					"label": "Close pairs without rules"
 				}
 			}
 		}
 	},
 	"examples": [
 		{
-			"description": "A dental practice’s opening hours beside its address",
+			"description": "Materials and care for a cotton overshirt",
+			"props": {
+				"heading": "Cut and cloth",
+				"items": [
+					{
+						"label": "Cloth",
+						"value": "Cotton twill"
+					},
+					{
+						"label": "Cut",
+						"value": "Straight through the body"
+					},
+					{
+						"label": "Pockets",
+						"value": "Two at the chest"
+					},
+					{
+						"label": "Care",
+						"value": "Cool wash with similar colours"
+					}
+				]
+			}
+		},
+		{
+			"description": "Counter hours, with the time against the far edge",
 			"props": {
 				"heading": "Opening hours",
 				"items": [
 					{
-						"label": "Monday to Thursday",
-						"value": "8am – 8pm"
-					},
-					{
-						"label": "Friday",
-						"value": "8am – 5pm"
+						"label": "Wednesday to Friday",
+						"value": "10:00–17:30"
 					},
 					{
 						"label": "Saturday",
-						"value": "9am – 1pm"
+						"value": "10:00–14:00"
 					},
 					{
-						"label": "Sunday",
+						"label": "Sunday to Tuesday",
 						"value": "Closed"
-					},
-					{
-						"label": "Emergencies",
-						"value": "+1 555 0177",
-						"link": {
-							"type": "tel",
-							"target": "+15550177"
-						}
 					}
 				]
+			},
+			"variants": {
+				"layout": "end"
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"facts"
+		],
+		"part": "root",
+		"rules": {
+			"tone-muted": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "h3",
+				"classes": [
+					"facts__heading"
+				],
+				"part": "heading",
+				"rules": {
+					"base": {
+						"textStyle": "text.eyebrow"
+					}
+				},
+				"text": {
+					"prop": "heading",
+					"tagProp": "headingLevel"
+				}
+			},
+			{
+				"tag": "dl",
+				"classes": [
+					"facts__list"
+				],
+				"part": "list",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"facts__row"
+						],
+						"part": "row",
+						"children": [
+							{
+								"tag": "dt",
+								"classes": [
+									"facts__label"
+								],
+								"part": "label",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"field": "label"
+								}
+							},
+							{
+								"tag": "dd",
+								"classes": [
+									"facts__value-cell"
+								],
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"facts__value"
+										],
+										"part": "value",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "value"
+										}
+									}
+								]
+							}
+						]
+					}
+				],
+				"each": "items"
+			}
+		]
+	}
 }
