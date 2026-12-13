@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "The names or logos of partners, funders or venues under a short label, every logo one height and one grey, a name with no logo shown as plain type. Quiet and optional: it draws nothing at all until it has logos. Pavilion never moves a strip on its own, so the Ticker layout is the same row held still on a panel.",
+	"description": "A still row of names or logos for venues and partners you have permission to list. Show the original colours or a quiet grey, with a link for each name if you like.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Names we work with",
+			"default": "Where we meet",
 			"sampleDefault": true
 		},
 		"logos": {
@@ -31,8 +31,9 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Company",
-					"sampleDefault": true
+					"default": "Main hall",
+					"sampleDefault": true,
+					"description": "The name shows without a logo and supplies its alternative text if you leave that blank."
 				},
 				"logo": {
 					"type": "image",
@@ -41,47 +42,76 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Optional. Give the logo a name or alternative text to make it a link."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Main hall",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "Kitchen",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Garden",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Workshop",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "Reading room",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
@@ -103,7 +133,23 @@
 					"label": "Standard"
 				}
 			],
-			"description": "Not used by Pavilion, whose strip holds still."
+			"description": "Not used by Pavilion, whose strip holds still.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "wrap"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
+				}
+			]
 		},
 		"direction": {
 			"type": "enum",
@@ -119,13 +165,45 @@
 					"label": "Toward the end"
 				}
 			],
-			"description": "Not used by Pavilion, whose strip holds still."
+			"description": "Not used by Pavilion, whose strip holds still.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "wrap"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"heading",
 		"logos.logo"
 	],
+	"shownWhen": {
+		"logos.name": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"row",
+					"tile",
+					"wordmark"
+				]
+			],
+			"lacks": [
+				"logos.logo"
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -220,7 +298,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "logos"
 		},
 		"logo": {
 			"nodeId": "logo",
@@ -249,7 +328,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -269,6 +348,19 @@
 				},
 				"ticker": {
 					"label": "Panel (held still)"
+				}
+			}
+		},
+		"treatment": {
+			"label": "Logo colours",
+			"prop": "variant_treatment",
+			"default": "mono",
+			"options": {
+				"mono": {
+					"label": "Grey"
+				},
+				"colour": {
+					"label": "Original colours"
 				}
 			}
 		}

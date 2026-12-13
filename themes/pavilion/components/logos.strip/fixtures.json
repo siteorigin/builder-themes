@@ -1,4 +1,70 @@
 {
+	"venues": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Main hall",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Kitchen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Garden",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Workshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Reading room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -393,6 +459,550 @@
 					"minHeight": "9rem"
 				}
 			}
+		}
+	},
+	"linked-venues": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Main hall",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/main-hall"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Kitchen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/kitchen"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Garden",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Workshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/workshop"
+					}
+				}
+			]
+		}
+	},
+	"linked-logos": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Main hall",
+					"logo": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/main-hall"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Kitchen",
+					"logo": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/kitchen"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Reading room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Garden",
+					"logo": {
+						"assetId": "@media:charity-garden",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Workshop",
+					"logo": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/workshop"
+					}
+				}
+			]
+		},
+		"variants": {
+			"treatment": "colour",
+			"tone": "inverse"
+		}
+	},
+	"linked-panel": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Main hall",
+					"logo": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/main-hall"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Kitchen",
+					"logo": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/kitchen"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Reading room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Garden",
+					"logo": {
+						"assetId": "@media:charity-garden",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Workshop",
+					"logo": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/workshop"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker",
+			"tone": "muted"
+		}
+	},
+	"at-capacity": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Main hall",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/main-hall"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Kitchen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/kitchen"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Garden",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Workshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/workshop"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Reading room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/reading-room"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Meeting room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/meeting-room"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Playroom",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/playroom"
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Courtyard",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/courtyard"
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Studio",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/studio"
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "Library",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/library"
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "School",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/school"
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Allotments",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/allotments"
+					}
+				}
+			]
+		}
+	},
+	"omitted": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Main hall",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/main-hall"
+					}
+				},
+				{
+					"id": "blank",
+					"name": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/empty"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "",
+					"logo": {
+						"assetId": "@media:charity-garden",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				}
+			]
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "Where our neighbourhood meets",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "MillbrookCommunityHallAndNeighbourhoodSupportNetwork",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/main-hall"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Kitchen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/kitchen"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Garden",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Workshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/workshop"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Reading room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/reading-room"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ticker"
+		}
+	},
+	"rtl-venues": {
+		"lang": "ar",
+		"props": {
+			"heading": "أماكن اللقاء",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "القاعة الرئيسية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/main-hall"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "المطبخ",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/kitchen"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "الحديقة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "ورشة الإصلاح",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/workshop"
+					}
+				}
+			]
+		}
+	},
+	"decorative-logo": {
+		"props": {
+			"logos": [
+				{
+					"id": "empty",
+					"name": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/empty"
+					},
+					"logo": {
+						"assetId": "@media:charity-portrait",
+						"alt": "",
+						"decorative": true
+					}
+				},
+				{
+					"id": "named",
+					"name": "Volunteer coordinator",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/meet-mara"
+					},
+					"logo": {
+						"assetId": "@media:charity-portrait",
+						"alt": "",
+						"decorative": true
+					}
+				}
+			]
 		}
 	}
 }
