@@ -115,6 +115,15 @@
 			"description": "The most entries shown, newest first.",
 			"group": "Entries shown"
 		},
+		"emptyNote": {
+			"type": "string",
+			"label": "When there are no entries",
+			"default": "",
+			"multiline": true,
+			"maxLength": 320,
+			"group": "Entries shown",
+			"description": "Replaces the supporting text until the first entry appears. Leave blank to hide an empty section. A page title or a link to the full index stays visible."
+		},
 		"columns": {
 			"type": "enum",
 			"label": "Columns",
@@ -356,11 +365,15 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"emptyNote",
 		"readMoreLabel",
 		"linkLabel"
 	],
 	"shownWhen": {
 		"linkLabel": {
+			"has": [
+				"link"
+			],
 			"parts": [
 				[
 					"root",
@@ -403,6 +416,17 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "emptyNote",
+					"tag": "p",
+					"text": {
+						"$prop": "emptyNote"
+					},
+					"when": {
+						"$prop": "emptyNote"
 					}
 				},
 				{
@@ -555,6 +579,15 @@
 		"lead": {
 			"nodeId": "lead",
 			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"emptyNote": {
+			"nodeId": "emptyNote",
+			"label": "Empty collection note",
 			"styleControls": [
 				"textStyle",
 				"color",

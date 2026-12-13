@@ -3741,5 +3741,75 @@
 				}
 			}
 		}
+	},
+	"no-matches": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Studies on paper",
+			"lead": "A selection from the studio.",
+			"emptyNote": "There are no works on paper available at the moment.",
+			"linkLabel": "View the complete catalogue",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/all"
+			},
+			"items": []
+		}
+	},
+	"no-matches-title": {
+		"props": {
+			"heading": "Journal",
+			"headingLevel": "h1",
+			"items": []
+		}
+	},
+	"no-matches-hidden": {
+		"props": {
+			"heading": "More from the journal",
+			"linkLabel": "Browse",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"items": []
+		}
+	},
+	"no-matches-rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "مشاريع جديدة",
+			"emptyNote": "لا توجد مشاريع تطابق هذه الفئة حالياً.",
+			"items": []
+		}
+	},
+	"first-entry": {
+		"props": {
+			"heading": "One entry",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "A baker kneads dough on a floury bench beside a window"
+					},
+					"category": "Documentary"
+				}
+			],
+			"emptyNote": "The first pictures will appear here."
+		}
 	}
 }

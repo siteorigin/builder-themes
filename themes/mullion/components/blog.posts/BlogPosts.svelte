@@ -16,7 +16,7 @@
 	 * entry, where the list leads on rather than showing the work again).
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order
+	 * an optional note while the collection is empty. The Read more cue follows the title's link too, but is left out of the Tab order
 	 * and hidden from screen readers, which hear the title's link once. The text link after the entries (All projects,
 	 * say) leads on to the whole collection.
 	 */
@@ -33,6 +33,7 @@
 		category = '',
 		tag = '',
 		count = 6,
+		emptyNote = '',
 		columns = '3',
 		imageShape = 'auto',
 		imageFit = 'cover',
@@ -166,12 +167,16 @@
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 	const sorted = (item) => showCategories && has(item.category);
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// Keep a page title or a path back to the index when a filter finds nothing. Elsewhere a heading
+	// such as “Recent work” disappears with its last entry unless the owner supplies a note.
+	const note = $derived(!entries.length && has(emptyNote));
+	const indexLink = $derived(has(linkLabel) && has(link));
+	const showIntro = $derived(so_editing || entries.length || note || indexLink || (headingLevel === 'h1' && has(heading)));
+	const hasIntro = $derived(showIntro && (has(eyebrow) || has(heading) || note || has(lead)));
 	// Each entry's title is a heading a level under the section's (Heading 6 at most, in the Builder's own form), so a
 	// visitor can move from work to work by heading.
-	// One level below the section, as the Builder writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
-	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
+	const split = $derived((has(eyebrow) || has(heading)) && (note || has(lead)));
 	// The slot's shape (width over height) where a layout cuts its pictures to one; none where each keeps its own.
 	const slot = $derived(
 		imageShape === 'auto'
@@ -225,7 +230,11 @@
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if note}
+					<p data-so-text={so_text?.('emptyNote')} class={['posts__lead', so_o?.emptyNote]}>{emptyNote}</p>
+				{:else if has(lead)}
+					<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>
+				{/if}
 			</div>
 		{/if}
 		{#if entries.length > 0}
@@ -273,7 +282,7 @@
 				</ul>
 			</div>
 		{/if}
-		{#if has(linkLabel)}
+		{#if indexLink}
 			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['posts__all', so_o?.link]}>{linkLabel}</SoLink>
 		{/if}
 	</div>
