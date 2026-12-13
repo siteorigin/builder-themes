@@ -58,5 +58,55 @@
 			"url": "",
 			"caption": "Hidden when there is no address"
 		}
+	},
+	"with-link": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Book an introductory call",
+			"caption": "Request an appointment by email",
+			"captionLink": {
+				"type": "email",
+				"target": "visits@example.com"
+			}
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Book an introductory call",
+			"caption": "Choose a day and a time before entering your details."
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Book an introductory call",
+			"caption": "Book by email",
+			"size": "fixed",
+			"height": 1600,
+			"captionLink": {
+				"type": "email",
+				"target": "visits@example.com"
+			}
+		}
+	},
+	"card": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Book an introductory call",
+			"caption": "The calendar is updated daily."
+		}
 	}
 }
