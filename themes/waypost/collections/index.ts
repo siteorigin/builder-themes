@@ -285,7 +285,7 @@ export const RENTAL_LAYOUT = layout(
 export const TOUR_LAYOUT = layout(
   'tour',
   'Tour or experience',
-  'Follow the day from the opening photograph through each stop. Check the pace, access and price, see what to bring and ask the guide about dates.',
+  'Follow the day from the opening photograph through each stop, numbered on the route’s own map where there is one. Check the pace, access and price, see what to bring and ask the guide about dates.',
   ['tour', 'trip', 'walk', 'experience', 'itinerary'],
   (b) => {
     const action = 'Ask about this tour';

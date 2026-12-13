@@ -48,7 +48,7 @@ export const WAYPOST_LAYOUTS: PageLayout[] = [
     b.place('content.media', { eyebrow: 'The house', heading: 'Breakfast late, and a garden to walk in', image: GARDEN, actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } }),
     b.place('booking.panel', { ...REACH, primaryLabel: 'Make an enquiry', primaryLink: pageLink('contact') })
   ]),
-  pageLayout({ id: 'home-tours', name: 'Home: tours', description: 'A panorama, the tours with duration and meeting point, how a day runs, and an enquiry.', category: 'home', tags: ['home', 'tours', 'experiences', 'itinerary'] }, (b) => [
+  pageLayout({ id: 'home-tours', name: 'Home: tours', description: 'A panorama, the tours with their length, effort and group size, how a day runs, and an enquiry.', category: 'home', tags: ['home', 'tours', 'experiences', 'itinerary'] }, (b) => [
     b.place(
       'hero.panorama',
       {

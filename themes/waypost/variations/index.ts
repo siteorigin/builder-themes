@@ -37,7 +37,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'coastal',
     name: 'Coastal',
-    description: 'Saturated: a deep sea-glass title panel with pale lettering over a very light stone page, full-width panoramas and the largest headings, with a warm sand label. For cottages, coast and water.',
+    description: 'Saturated: a deep sea-glass title panel with pale lettering over a very light stone page, full-width panoramas and large headings, with a warm sand label. For cottages, coast and water.',
     tags: ['coastal', 'teal', 'saturated', 'sea', 'sea-glass'],
     tokens: {
       'color.background': '#f6f7f3',

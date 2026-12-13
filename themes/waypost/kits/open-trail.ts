@@ -234,7 +234,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
   {
     id: 'open-trail',
     name: 'Open Trail Experiences',
-    description: 'For a small tour operator or outdoor guide: it leads with the coast and a rail of tours, then each tour’s page with its duration, pace, meeting point and a step-by-step itinerary, the guides, FAQs and a tour enquiry page.',
+    description: 'For a small tour operator or outdoor guide: it opens on one map of every route with a numbered key, then each tour’s page with its duration, pace, meeting point and stops numbered on its own map, the guides, FAQs and a tour enquiry page.',
     siteTypes: ['hospitality', 'business'],
     tags: ['tour operator', 'guided tours', 'walking tours', 'outdoor activities', 'adventure', 'kayaking', 'cycling tours', 'itinerary', 'travel'],
     siteDescription: '{siteName} runs guided walks, paddles and rides on the coast and in the hills. See each tour and ask about dates.',

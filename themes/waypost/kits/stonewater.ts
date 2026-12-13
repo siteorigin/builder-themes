@@ -152,7 +152,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
   {
     id: 'stonewater',
     name: 'Stonewater Residences',
-    description: 'For a new-build residential development or property developer: it leads with the buildings and their masterplan, then plan-led homes with floorplans and labelled renderings, the location, a dated construction progress log and a brochure enquiry page.',
+    description: 'For a new-build residential development or property developer: it opens on the building with one home’s plan laid into it, then every home at one scale, with floorplans and labelled renderings, the masterplan, the location, a dated construction progress log and a brochure enquiry page.',
     siteTypes: ['business'],
     tags: ['property developer', 'new build', 'residential development', 'apartments', 'off-plan', 'floorplans', 'real estate', 'construction updates'],
     siteDescription: '{siteName} is a waterfront residential development. See the homes, the location and how building is going.',

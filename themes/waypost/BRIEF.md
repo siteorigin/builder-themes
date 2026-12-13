@@ -2,8 +2,9 @@
 
 A theme for places people choose to stay in, tour or buy: boutique hotels, holiday rentals, tour operators, estate agents
 and property developments. A visitor has to imagine the place and also get the facts that decide a visit, so the theme
-leads with a wide panorama of the place, a ruled band of the facts, and a deliberate path from overview to detail to an
-honest enquiry. A visitor leaves knowing where it is, what it is like, what it holds, and exactly what to do next.
+leads with one large picture, map, cutaway or plan of the place, the facts beside it, and a deliberate path from overview
+to detail to an honest enquiry. A visitor leaves knowing where it is, what it is like, what it holds, and exactly what to
+do next.
 
 Licence: MIT-0.
 
@@ -44,8 +45,7 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   square and tight) and Slate (a dark blue-grey page `#1e2c35` with limestone lettering). The large areas are Waypost's
   own tokens, each read with a fallback: `color.header*`, `color.panel*` (the title surface), `color.key*` (the list
   column), `color.intro*` (the band an inner page opens on). Font roles never change between looks.
-- **Surfaces:** space and hairlines. The title surface is solid and steps up over the picture's edge; nothing casts a
-  shadow. Cards are not boxed: a 3:2 picture over a ruled ledger.
+- **Surfaces:** space and hairlines. The title stands on plain ground or a solid surface; nothing casts a shadow. Cards are not boxed: a 3:2 picture over a ruled ledger.
 - **Shape:** 2 to 4 px radii, square buttons (`radius.button` = `radius.sm`), 3:2 card pictures, 4:3 detail pictures, a
   2:1 panorama, floorplans at their natural ratio.
 - **Motion:** sections fade in at the standard pace (`defaults.motion`); 180 to 260 ms interface state only; no
@@ -79,7 +79,8 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   their dates. `storeys` stacks the updates with the first at the foot, as a building goes up; the `progress-log`
   archive layout opens a development's progress page with it.
 - `stay`: `stay.cutaway`, the whole house with its front wall away and each room named under it, walked through sideways on a
-  phone; `stay.welcome`, a whole place introduced by its one house rule beside a cut-out drawing that hangs from the top of
+  phone, where a button names the next room; `stay.beds`, the beds in each room drawn at one scale; `stay.shelf`, the one
+  thing to pack over a shelf of what is already there; `stay.welcome`, a whole place introduced by its one house rule beside a cut-out drawing that hangs from the top of
   the page. Hero `inside` opens an update on a picture taken within the work, where the list shows it from outside.
 - `facts`: `facts.band`, a ruled `<dl>` of three to five label-over-value facts, joined to the title surface above it.
 - `listing`: `listing.cards`, built to compare: a picture (or, for a home, its whole plan) with its status in words and a
@@ -123,6 +124,16 @@ site, for portability):
 | `floorplan.sheet` | plans at their natural ratio, tabs by level | `media.gallery`, `tabs.showcase` |
 | `notice.status` | a slim, honest source-of-information line | `block.callout` |
 | `booking.panel` | the end of the journey: one action, details, direct contact, honest note | `cta.banner` |
+| `hero.town` | a whole town with a price standing on each home for sale | `hero.panorama` |
+| `hero.inset` | a building with the plan of one home laid into its corner | `hero.split` |
+| `hero.plans` | floor plans at one scale, a choice away from each other | `floorplan.sheet` |
+| `hero.ground` | a title on the same dark ground as its picture | `hero.split` |
+| `stay.cutaway` | a whole house cut open, each room named | `hero.split` |
+| `stay.beds` | who sleeps where, the beds drawn at one scale | `features.grid` |
+| `stay.shelf` | what to bring, over what is already there | `features.grid` |
+| `stay.welcome` | a whole place introduced by its one house rule | `hero.split` |
+| `listing.room`, `listing.house`, `listing.unit` | a room's, a house's and a new home's own page | `listing.cards` |
+| `trip.route` | a tour's own page, its stops numbered on its map | `trip.itinerary` |
 
 ## Kits
 
@@ -131,13 +142,12 @@ read them (`docs/CONTENT.md`; `.tmp/handoff/builder-gaps.md`, gaps 1, 2, 5). Eac
 decides on: rooms by Sleeps, Bed and Size; tours by Length, Pace, Start and Suits; properties by Bedrooms, Bathrooms,
 Size and Tenure; the development's homes lead with their plans, by Bedrooms, Size and Outside.
 
-Detail pages are composed per kind (`collections/index.ts`), not one template: a room opens on the panorama with its
-facts lifted onto it, then its pictures and particulars; the cottage record opens on its living room beside the title,
-then the sheet a group plans by (who sleeps where, what is provided, arriving); a tour joins its title under the
-panorama, then the day on its time rail and what is and is not included, what to bring and who it suits side by side;
-a property for sale stands beside a full-height panel of its address and facts, then photographs, key features and the plan; a home in a development is
-led by its plan, then its labelled renderings. Each entry's practical rows live in one `particulars` list (group, label,
-detail) drawn by `features.grid`, and every section that reads one list is placed only when the entry has rows.
+Detail pages are composed per kind (`collections/index.ts`), not one template. A room opens on its best seat beside its
+facts and rate, then the bedroom in full width (`listing.room`). The cottage record opens on its house rule beside a
+drawing, then who sleeps where, what is provided and arriving (`stay.welcome`). A tour opens on its photograph, then its
+own map with the stops numbered, the pace, price and what to bring (`trip.route`). A property for sale is a walk through
+the house, then its plans (`listing.house`). A home in a development is led by its plan with a detail enlarged, then its
+labelled rendering (`listing.unit`). Each entry's practical rows live in one `particulars` list (group, label, detail).
 
 | Kit | Site | Style variation | Routes |
 |---|---|---|---|
@@ -222,31 +232,30 @@ Gathered with generic design queries before any layout was written.
 | An invented insider or sustainability badge | reject-for-this-theme | Not used |
 | Full-screen brand film before the rooms | reject-for-this-theme | Not used |
 
-Place cues, in one sentence each: Alder House, the long low roofline of the house is the panorama's proportion; Seaward
-Cottage, the teal of the cottage door is the whole title surface; Open Trail, the lichen column reads as the key beside a
-map; Harbour & Hill, three homes stand under the street like cards in an agent's window; Stonewater, the limestone
-lettering and fine rules of a drawing sheet.
+Place cues, in one sentence each: Alder House, the floor really does slope, and somebody has levelled the chair; Seaward
+Cottage, the whole cottage is small enough to show at once; Open Trail, the lichen column is the key to the map; Harbour
+& Hill, the town is the shop window; Stonewater, nobody can visit yet, so the plan stands in for the home.
 
 Five places, five characters. Each kit's home opens with its own layout in its own scheme, so the five first screens (the
 catalogue covers) are five compositions:
 
 | Kit | Who decides, and what | Opening | Ground |
 |---|---|---|---|
-| Alder House | a couple choosing a weekend | `panel-below`: a framed evening panorama, the title stepping over its foot, the house in four figures | linen frame, ivory content |
-| Seaward Cottage | a family checking one cottage fits | `panel-beside`: a tall picture beside a full-height panel of what it sleeps | saturated sea-glass |
-| Open Trail | a group picking a day out | `index`: the five tours as a key column, each opening its own page | white and lichen |
-| Harbour & Hill | a buyer looking for a street, a seller for a valuation | `homes`: the title beside the street, over three large homes for sale with their prices | mineral white under a navy bar |
-| Stonewater | a buyer comparing homes off-plan | `sheet`: stage, bedrooms, sizes and prices ruled beside the labelled rendering, the title at the sheet's foot | dark slate |
+| Alder House | a couple choosing a weekend | `hero.panorama` `inside`: a furnished bedroom on a sloping floor, the title under it | linen frame, ivory content |
+| Seaward Cottage | a family checking one cottage fits | `stay.cutaway`: the cottage cut open, each room named under it | saturated sea-glass |
+| Open Trail | a group picking a day out | `hero.panorama` `map`: five routes on one map, its key opening each tour's page | white and lichen |
+| Harbour & Hill | a buyer looking for a street, a seller for a valuation | `hero.town`: the whole town, a price standing on each home for sale | mineral white under a navy bar |
+| Stonewater | a buyer comparing homes off-plan | `hero.inset`: the building, with one home's plan laid into its corner | dark slate |
 
-Each kit carries its Home's composition through its other pages:
+Each kit carries its Home's character through its other pages:
 
 | Kit | Inner pages | Enquiry page |
 |---|---|---|
-| Alder House | matted pictures with the stepped title (Rooms on two rooms side by side, Location), linen bands between | a strip of the terrace, then the `desk` |
-| Seaward Cottage | a picture beside the sea-glass panel (Accommodation by its beds, Area guide by its distances, Gallery by its front door) | `panel` |
-| Open Trail | white with the lichen column at the end: the notes on dates, then every tour's particulars, how the guides lead | `key` |
-| Harbour & Hill | type on navy straight into the homes and the agents; Sell beside the agent who visits | `direct` |
-| Stonewater | the drawing sheet: a ledger beside a labelled view over the title block, plans large | `sheet` |
+| Alder House | pictures in the linen frame: Rooms on two rooms side by side, Gallery on washing day, Location on a drawn map | a strip of the Garden Room terrace, then the `desk` |
+| Seaward Cottage | drawings and plain answers: Accommodation by its beds, Amenities by what to pack, FAQs on the phone signal | `panel` |
+| Open Trail | white with the lichen column: Tours with each one's particulars, FAQs at the window of a bird hide | `key` |
+| Harbour & Hill | the agents' own words: Properties on one room of the first home, Sell on two lines of a real listing, Team by where the home is | the office front, then `direct` |
+| Stonewater | drawings at one scale: Development on a ledger and the masterplan, Homes on all four, Progress stacked from the ground up | `sheet` |
 
 ## Plain on purpose
 
