@@ -4,7 +4,15 @@
 			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			}
 		}
 	},
 	"video-file": {
@@ -43,7 +51,12 @@
 			"lead": "A sentence or two that introduces this section.",
 			"title": "A short video",
 			"url": {
-				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
 			}
 		},
 		"variants": {
@@ -62,6 +75,478 @@
 		},
 		"variants": {
 			"tone": "muted"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"title": "",
+			"poster": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "",
+			"transcriptLabel": ""
+		}
+	},
+	"empty-transcript": {
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "   "
+						}
+					]
+				}
+			],
+			"title": "Introduction"
+		}
+	},
+	"no-source": {
+		"props": {
+			"title": "Walk through the studio"
+		}
+	},
+	"transcript-only": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true
+		}
+	},
+	"with-transcript": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A short tour with Jess, who teaches the Tuesday class."
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"rtl": {
+		"props": {
+			"title": "جولة في القاعة",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نلتقي في القاعة الكبيرة إلى يسار المدخل. يمكنكم استعارة الحصائر قبل بدء الدرس."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "قراءة النص",
+			"transcriptOpen": true,
+			"heading": "أهلًا بك في الاستوديو",
+			"lead": "تعرّف على مدرّسك قبل الحصة الأولى.",
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "جولة مع المدرّسة."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"long-label": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A short tour with Jess, who teaches the Tuesday class.",
+			"transcriptLabel": "Read the full transcript of the recording in plain text",
+			"transcriptOpen": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty-label": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A short tour with Jess, who teaches the Tuesday class.",
+			"transcriptLabel": ""
+		}
+	},
+	"narrow": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A short tour with Jess, who teaches the Tuesday class.",
+			"transcriptOpen": true
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
+	},
+	"open-transcript": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A short tour with Jess, who teaches the Tuesday class.",
+			"transcriptOpen": true
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"hosted": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"title": "Our studio",
+			"caption": "A two-minute visit."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"poster-only": {
+		"props": {
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "Not visible"
+		}
+	},
+	"unsupported": {
+		"props": {
+			"url": {
+				"url": "https://example.com/"
+			},
+			"title": "Unavailable"
+		}
+	},
+	"clip": {
+		"props": {
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"title": "Arrival",
+			"playback": "controls"
+		}
+	},
+	"loop": {
+		"props": {
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"title": "A flower opening",
+			"playback": "loop"
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"wide": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A short tour with Jess, who teaches the Tuesday class."
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "muted"
+		}
+	},
+	"column": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A short tour with Jess, who teaches the Tuesday class.",
+			"transcriptOpen": true
+		},
+		"variants": {
+			"layout": "column",
+			"tone": "inverse"
+		}
+	},
+	"title-only": {
+		"props": {
+			"heading": "Visit the studio",
+			"headingLevel": "h1"
+		}
+	},
+	"balanced": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"poster": {
+				"assetId": "@media:studio-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A short tour with Jess, who teaches the Tuesday class."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
 		}
 	}
 }

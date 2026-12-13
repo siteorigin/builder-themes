@@ -28,7 +28,7 @@
 	const ready = $derived(!!readMap({ provider, address, latitude, longitude }));
 </script>
 
-<!-- map-sectioneep a page title even when the map is not yet available. -->
+<!-- Keep a page title even when the map is missing. -->
 {#if ready || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, `map-section--layout-${variant_layout}`, so_o?.root, className]}

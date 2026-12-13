@@ -2,7 +2,7 @@
 	"componentId": "block.video",
 	"contractVersion": 1,
 	"name": "Compact video",
-	"description": "One video that fills the width it is given, with an optional caption: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A film for a column or a card. Choose a poster, add a caption and offer a written transcript. YouTube and Vimeo wait for a click. Files can play with controls or loop silently.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -66,10 +66,31 @@
 			"label": "Caption",
 			"default": "",
 			"maxLength": 300
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Describe what happens as well as what is said. This can be read with the sound off, and remains available without the video."
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Start with the transcript open",
+			"default": false,
+			"description": "Visitors can open or close the transcript at any time."
 		}
 	},
 	"copyFields": [
-		"caption"
+		"title",
+		"caption",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -98,6 +119,25 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript button",
+			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}
@@ -109,7 +149,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Page background"
+					"label": "Plain"
 				},
 				"card": {
 					"label": "Card"
@@ -118,6 +158,13 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
 		}
 	}
 }

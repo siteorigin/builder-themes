@@ -2,7 +2,7 @@
 	"componentId": "media.video",
 	"contractVersion": 1,
 	"name": "Video",
-	"description": "One video in a widescreen frame that fits every screen, under an optional heading: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a studio tour, a product demo or a talk.",
+	"description": "A film with an introduction alongside it or above it. Choose a poster, add a caption and offer a written transcript. YouTube and Vimeo wait for a click. Files can play with controls or loop silently.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -26,7 +26,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -111,12 +112,41 @@
 				}
 			],
 			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"multiline": true,
+			"description": "A line beneath the player, such as the length of the film or who made it."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Describe what happens as well as what is said. This can be read with the sound off, and remains available without the video."
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Start with the transcript open",
+			"default": false,
+			"description": "Visitors can open or close the transcript at any time."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"title",
+		"caption",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -135,14 +165,39 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"kind": "number",
+					"css": "--video-split",
+					"label": "Heading width",
+					"description": "The share of twelve columns used by the introduction when it sits beside the video.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -178,6 +233,40 @@
 			"styleControls": [
 				"maxWidth"
 			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Video and caption",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -194,8 +283,48 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Text alongside"
+				},
+				"column": {
+					"label": "Reading width"
+				},
+				"wide": {
+					"label": "Full width"
+				}
+			}
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and video",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
 		}
 	}
 }

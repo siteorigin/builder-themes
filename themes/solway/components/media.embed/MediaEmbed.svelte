@@ -28,7 +28,7 @@
 	const ready = $derived(!!parseEmbedUrl(url));
 </script>
 
-<!-- embed-sectioneep a page title even when the embedded page is not yet available. -->
+<!-- Keep a page title even when the embedded page is missing. -->
 {#if ready || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, `embed-section--layout-${variant_layout}`, so_o?.root, className]}
