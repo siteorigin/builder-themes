@@ -65,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Pay monthly, or once a year. Either way you can come as often as the plan allows.",
+			"default": "Choose when to pay. You can compare the monthly and annual prices for each membership.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -87,7 +87,16 @@
 			"label": "Switch name",
 			"default": "Billing period",
 			"description": "What screen readers call the pair of buttons.",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "period",
+						"equals": "both"
+					}
+				}
+			]
 		},
 		"plans": {
 			"type": "list",
@@ -172,9 +181,9 @@
 					"badge": "",
 					"description": "Classes Monday to Friday, before 4 pm.",
 					"monthlyPrice": "$79",
-					"monthlyNote": "Per month. Pause or cancel with 14 days’ notice.",
+					"monthlyNote": "A payment each month.",
 					"annualPrice": "$790",
-					"annualNote": "Per year, billed once. Not refundable after the first month.",
+					"annualNote": "One payment for the year.",
 					"features": [
 						{
 							"type": "check",
@@ -204,9 +213,9 @@
 					"badge": "",
 					"description": "Any class, any day of the week.",
 					"monthlyPrice": "$99",
-					"monthlyNote": "Per month. Pause or cancel with 14 days’ notice.",
+					"monthlyNote": "A payment each month.",
 					"annualPrice": "$990",
-					"annualNote": "Per year, billed once. Not refundable after the first month.",
+					"annualNote": "One payment for the year.",
 					"features": [
 						{
 							"type": "check",
@@ -527,6 +536,42 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Billing notes",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
 		}
 	},
 	"variantAxes": {
@@ -536,13 +581,45 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Plan layout",
+			"prop": "variant_layout",
+			"default": "auto",
+			"options": {
+				"auto": {
+					"label": "Fit to the row"
+				},
+				"pairs": {
+					"label": "Two per row"
+				},
+				"stack": {
+					"label": "One per row"
+				}
+			}
+		},
+		"period": {
+			"label": "Billing prices",
+			"prop": "variant_period",
+			"default": "monthly",
+			"options": {
+				"monthly": {
+					"label": "Start with monthly"
+				},
+				"annual": {
+					"label": "Start with annual"
+				},
+				"both": {
+					"label": "Show both together"
 				}
 			}
 		}

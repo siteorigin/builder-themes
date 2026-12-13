@@ -10,6 +10,8 @@
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { connect, teamSource } from './connect';
+import { LENGTH_NOTE, SALON_NOTES } from './salon-notes';
 import {
   CATEGORY_COLOUR,
   CATEGORY_CUTTING,
@@ -18,9 +20,11 @@ import {
   SALON_EMAIL,
   SALON_HOURS,
   SALON_PHONE,
-  SALON_PHONE_LINK,
+  PHONE_LINK as telLink,
+  FORM_PHONE,
   durationRange,
   menuItems,
+  priceFor,
   paragraphs
 } from './salon-data';
 
@@ -30,7 +34,6 @@ type KitEntry = KitCollection['entries'][number];
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is an independent hair salon in Little Harbour: cuts, colour and styling, with time to talk it through first.';
 const REQUEST = 'Request an appointment';
-const telLink = { type: 'tel', target: SALON_PHONE_LINK };
 const mailLink = { type: 'email', target: SALON_EMAIL };
 /** The menu section of the Services page, which the categories on Home link to. */
 const menuLink = { ...pageLink('services'), anchor: 'menu' };
@@ -41,9 +44,9 @@ export const SALON_KIT: SiteKit = siteKit(
   {
     id: 'solway-salon',
     name: 'Kindred Salon',
-    description: 'For an independent hair salon or hairdresser: leads with four hair lengths and their prices, then a service menu, stylist profiles, a photo gallery, opening hours and location, and an appointment request form.',
+    description: 'Four cuts and styles with prices, a salon menu, stylist profiles, photos, first-visit advice, a journal and an appointment request form for an independent hairdresser.',
     siteTypes: ['business'],
-    tags: ['hair salon', 'hairdresser', 'salon', 'hair colour', 'balayage', 'stylists', 'price list', 'gallery', 'beauty'],
+    tags: ['hair salon', 'hairdresser', 'hair colour', 'balayage', 'stylists', 'price list', 'gallery', 'beauty', 'journal', 'blog'],
     sampleSiteName: 'Kindred Salon',
     siteDescription: DESCRIPTION,
     variation: 'warm-studio',
@@ -56,10 +59,10 @@ export const SALON_KIT: SiteKit = siteKit(
           heading: 'How much off?',
           lead: 'Cuts, colour and styling on Quay Street, Little Harbour. We talk about your hair first, and agree the price before we begin.',
           looks: [
-            { id: 'look-1', image: sampleImage('salon-work-3'), title: 'Crop', detail: '£34', link: menuLink },
-            { id: 'look-2', image: sampleImage('salon-work-1'), title: 'Bob', detail: 'from £56', link: menuLink },
-            { id: 'look-3', image: sampleImage('salon-work-6'), title: 'Balayage', detail: 'from £130', link: menuLink },
-            { id: 'look-4', image: sampleImage('salon-work-5'), title: 'Braid', detail: 'from £48', link: menuLink }
+            { id: 'look-1', image: sampleImage('salon-work-3'), title: 'Crop', detail: priceFor('Short crop or taper'), link: menuLink },
+            { id: 'look-2', image: sampleImage('salon-work-1'), title: 'Bob', detail: priceFor('Cut and finish'), link: menuLink },
+            { id: 'look-3', image: sampleImage('salon-work-6'), title: 'Balayage', detail: priceFor('Balayage or highlights'), link: menuLink },
+            { id: 'look-4', image: sampleImage('salon-work-5'), title: 'Braid', detail: priceFor('Occasion hair'), link: menuLink }
           ],
           primaryLabel: REQUEST,
           primaryLink: pageLink('book'),
@@ -110,51 +113,56 @@ export const SALON_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('team.grid', {
-          eyebrow: 'Your stylists',
-          heading: 'The people you will see',
-          lead: 'Three of us share the salon. You can ask for one of us by name, or tell us what you want and we will suggest who suits it best.',
-          focusLabel: 'Ask for them for',
-          daysLabel: 'In the salon',
-          people: [
-            {
-              id: 'person-1',
-              portrait: sampleImage('salon-3', 'Marisol Reyes, owner and senior stylist, in the salon'),
-              name: 'Marisol Reyes',
-              role: 'Owner and senior stylist',
-              bio: 'Marisol opened the salon and still cuts most weeks. She starts with a long conversation about what you actually do with your hair in the morning.',
-              focus: 'Curls and natural texture, layered cuts, restyles',
-              days: 'Tuesday, Thursday and Saturday',
-              credentials: '',
-              linkLabel: 'About Marisol',
-              link: { type: 'entry', target: 'en_stylistmarisolreyes' }
-            },
-            {
-              id: 'person-2',
-              portrait: sampleImage('salon-2', 'Tom Ashby, colourist, in the salon'),
-              name: 'Tom Ashby',
-              role: 'Colourist',
-              bio: 'Tom mixes shades with you in daylight and explains what each step is for, so you know how the colour will grow out.',
-              focus: 'Balayage and highlights, root colour, glosses',
-              days: 'Wednesday, Thursday and Friday',
-              credentials: '',
-              linkLabel: 'About Tom',
-              link: { type: 'entry', target: 'en_stylisttomashby' }
-            },
-            {
-              id: 'person-3',
-              portrait: sampleImage('salon-1', 'Nia Okafor, stylist, in the salon'),
-              name: 'Nia Okafor',
-              role: 'Stylist',
-              bio: 'Nia is calm in a rush and good at the small details, and happy to talk a look through before the day.',
-              focus: 'Short cuts and bobs, blow-dries, occasion hair',
-              days: 'Tuesday, Friday and Saturday',
-              credentials: '',
-              linkLabel: 'About Nia',
-              link: { type: 'entry', target: 'en_stylistniaokafor' }
-            }
-          ]
-        }, { variant: { layout: 'open' } }),
+        connect(
+          b,
+          b.place('team.grid', {
+            eyebrow: 'Your stylists',
+            heading: 'The people you will see',
+            lead: 'We share the salon. You can ask for one of us by name, or tell us what you want and we will suggest who suits it best.',
+            focusLabel: 'Ask for them for',
+            daysLabel: 'In the salon',
+            people: [
+              {
+                id: 'person-1',
+                portrait: sampleImage('salon-3', 'Marisol Reyes, owner and senior stylist, in the salon'),
+                name: 'Marisol Reyes',
+                role: 'Owner and senior stylist',
+                bio: 'Marisol opened the salon and still cuts most weeks. She starts with a long conversation about what you actually do with your hair in the morning.',
+                focus: 'Curls and natural texture, layered cuts, restyles',
+                days: 'Tuesday, Thursday and Saturday',
+                credentials: '',
+                linkLabel: 'Meet the stylist',
+                link: { type: 'entry', target: 'en_stylistmarisolreyes' }
+              },
+              {
+                id: 'person-2',
+                portrait: sampleImage('salon-2', 'Tom Ashby, colourist, in the salon'),
+                name: 'Tom Ashby',
+                role: 'Colourist',
+                bio: 'Tom mixes shades with you in daylight and explains what each step is for, so you know how the colour will grow out.',
+                focus: 'Balayage and highlights, root colour, glosses',
+                days: 'Wednesday, Thursday and Friday',
+                credentials: '',
+                linkLabel: 'Meet the stylist',
+                link: { type: 'entry', target: 'en_stylisttomashby' }
+              },
+              {
+                id: 'person-3',
+                portrait: sampleImage('salon-1', 'Nia Okafor, stylist, in the salon'),
+                name: 'Nia Okafor',
+                role: 'Stylist',
+                bio: 'Nia is calm in a rush and good at the small details, and happy to talk a look through before the day.',
+                focus: 'Short cuts and bobs, blow-dries, occasion hair',
+                days: 'Tuesday, Friday and Saturday',
+                credentials: '',
+                linkLabel: 'Meet the stylist',
+                link: { type: 'entry', target: 'en_stylistniaokafor' }
+              }
+            ]
+          }, { variant: { layout: 'open' } }),
+          'people',
+          teamSource('stylists')
+        ),
         b.place(
           'pricing.menu',
           {
@@ -162,7 +170,7 @@ export const SALON_KIT: SiteKit = siteKit(
             heading: 'What the most-booked appointments cost',
             lead: 'Fees are shown with how long each takes. “From” means the price depends on your hair, and your stylist confirms it before they start.',
             items: menuItems(['Cut and finish', 'Restyle cut', 'Root colour', 'Full colour', 'Balayage or highlights', 'Blow-dry and style']),
-            note: 'The full menu, with children’s cuts, short crops and occasion hair, is on the services page.',
+            note: 'See the full menu for children’s cuts, short crops, glosses and occasion hair.',
             linkLabel: 'See the full menu',
             link: pageLink('services')
           },
@@ -171,7 +179,8 @@ export const SALON_KIT: SiteKit = siteKit(
         b.place('media.gallery', {
           eyebrow: 'Our work',
           heading: 'Cuts and colour',
-          lead: 'Different lengths, textures and tones, each with a caption saying what was done.',
+          framing: 'portrait',
+          lead: 'Bring a picture to your appointment, even if you only like the fringe.',
           images: [
             { image: sampleImage('salon-work-2'), caption: 'Long layers with soft caramel tones', action: 'image' },
             { image: sampleImage('salon-work-4'), caption: 'Natural curls, cut to keep their shape', action: 'image' },
@@ -184,7 +193,7 @@ export const SALON_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Find us',
             heading: 'Fenwick Yard, Quay Street',
-            lead: `Two minutes from the harbour, with a step-free entrance from the yard. Call, email or ask for an appointment: we reply within one working day.`,
+            lead: `Two minutes from the harbour, with a step-free entrance from the yard. Call, email or ask for an appointment. We reply within one working day.`,
             items: [
               { id: 'item-1', icon: 'map-pin', label: 'Address', value: SALON_ADDRESS, link: NO_LINK },
               { id: 'item-2', icon: 'phone', label: 'Phone', value: SALON_PHONE, link: telLink },
@@ -205,7 +214,8 @@ export const SALON_KIT: SiteKit = siteKit(
             lead: 'Tell us what you would like done and which days work. We reply to confirm a time, and nothing is booked until we do.',
             primaryLabel: REQUEST,
             primaryLink: pageLink('book'),
-            secondaryLabel: '',
+            secondaryLabel: 'Your first visit',
+            secondaryLink: pageLink('first-visit'),
             facts: [
               { id: 'fact-1', icon: 'clock', label: 'We reply within one working day' },
               { id: 'fact-2', icon: 'map-pin', label: 'Little Harbour' }
@@ -236,7 +246,7 @@ export const SALON_KIT: SiteKit = siteKit(
             heading: 'The service menu',
             lead: 'Each time includes a consultation and a wash. “From” means the price goes up with hair length, thickness or the amount of colour.',
             items: menuItems(),
-            note: 'Prices are for adult hair of average length and thickness.'
+            note: 'Ask for a quote before we start. We accept cash and cards.'
           },
           { anchor: 'menu' }
         ),
@@ -264,16 +274,23 @@ export const SALON_KIT: SiteKit = siteKit(
         ),
         b.place('faq.list', {
           eyebrow: 'Before you book',
-          heading: 'Questions people ask',
+          heading: 'Planning a salon visit',
+          actionLabel: 'Email the salon',
+          actionLink: mailLink,
+          startingState: 'first',
           items: [
             {
               id: 'faq-1',
               question: 'How do I know what my appointment will cost?',
+              linkLabel: 'Return to the price list',
+              link: menuLink,
               answer: paragraphs('The menu shows our standard fees. Where it says “from”, your stylist agrees the exact price with you at the consultation, before they start. If it would be more than you planned, you can change what you have asked for.')
             },
             {
               id: 'faq-2',
               question: 'What if I need to change or cancel?',
+              linkLabel: 'Call the salon',
+              link: telLink,
               answer: paragraphs('Let us know at least 24 hours before your appointment, by phone or email, and we will move it or cancel it. A late change may be charged, which we explain when we confirm your time.')
             },
             {
@@ -284,12 +301,14 @@ export const SALON_KIT: SiteKit = siteKit(
             {
               id: 'faq-4',
               question: 'Can I bring a picture of what I want?',
+              linkLabel: 'Look through the gallery',
+              link: pageLink('gallery'),
               answer: paragraphs('Please do. A photograph helps us talk about length, shape and colour. We will tell you honestly what will suit your hair and what it would take.')
             },
             {
               id: 'faq-5',
               question: 'How do I pay?',
-              answer: paragraphs('At the end of your appointment, by card or cash. We do not take deposits for ordinary appointments; if a long colour appointment needs one, we say so when we confirm your time.')
+              answer: paragraphs('At the end of your appointment, by card or cash. We do not take deposits for ordinary appointments. If a long colour appointment needs one, we say so when we confirm your time.')
             }
           ]
         }),
@@ -301,7 +320,8 @@ export const SALON_KIT: SiteKit = siteKit(
             lead: 'Tell us what you have in mind and we will suggest an appointment and a stylist. You do not need to know the name of a service.',
             primaryLabel: REQUEST,
             primaryLink: pageLink('book'),
-            secondaryLabel: '',
+            secondaryLabel: 'Your first visit',
+            secondaryLink: pageLink('first-visit'),
             facts: [
               { id: 'fact-1', icon: 'clock', label: 'We reply within one working day' },
               { id: 'fact-2', icon: 'map-pin', label: 'Fenwick Yard, Quay Street' }
@@ -312,10 +332,62 @@ export const SALON_KIT: SiteKit = siteKit(
           }
         )
       ]),
+      kitPage({
+        key: 'first-visit',
+        title: 'First visit',
+        route: '/first-visit/',
+        description: 'A first appointment at {siteName}, from bringing a photo to choosing a cut that works on an ordinary morning.'
+      }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Your first visit',
+          heading: 'What do you do with your hair in the morning?',
+          lead: 'That’s where we start, even if the answer is “as little as possible”. We’ll sit down at the mirror with you before we turn on the taps.',
+          actionLabel: 'Meet the stylists',
+          actionLink: collectionLink('stylists'),
+          image: sampleImage('salon-hero'),
+          plateSide: 'end'
+        }, { variant: { layout: 'plate' } }),
+        b.place('content.checklist', {
+          eyebrow: 'Before you come',
+          heading: 'Three things to think about',
+          lead: 'Bring a picture if you have one. If you don’t, these questions will give us somewhere to begin.',
+          items: [
+            { title: 'What would you keep?', note: 'A fringe, a curl, enough length to tie it up. Show us the part that works.' },
+            { title: 'What gets in the way?', note: 'Perhaps it takes too long to dry, or the ends catch on your collar.' },
+            { title: 'How often would you like to come in?', note: 'We can talk about what a cut or colour might look like in a few weeks.' }
+          ],
+          note: 'Prefer a quiet appointment? Tell us when you ask for a time. After the consultation we can leave the talking there.'
+        }, { variant: { layout: 'beside' } }),
+        b.place('blog.posts', {
+          eyebrow: 'Chair notes',
+          heading: 'From the people who do your hair',
+          collection: '@collection:journal',
+          count: 3,
+          imageShape: '4/3',
+          showDate: false,
+          showCategories: false,
+          archiveLabel: 'All chair notes',
+          archiveLink: collectionLink('journal')
+        }, { variant: { tone: 'muted', layout: 'grid' } }),
+        b.place('cta.banner', {
+          eyebrow: 'Your appointment',
+          heading: 'A cut, a colour or a little of both?',
+          lead: 'We’ll help you work out how much time to set aside and what it will cost. You choose before we begin.',
+          primaryLabel: REQUEST,
+          primaryLink: pageLink('book'),
+          secondaryLabel: 'Check services and prices',
+          secondaryLink: menuLink,
+          facts: [],
+          altNote: 'Or speak to a stylist',
+          altLabel: `Call ${SALON_PHONE}`,
+          altLink: telLink
+        })
+      ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Cuts, colour and styling at {siteName}, and the salon itself.' }, (b) => [
         b.place('media.gallery', {
           eyebrow: 'Gallery',
           heading: 'Cuts, colour and styling',
+          framing: 'portrait',
           headingLevel: 'h1',
           lead: 'Every length and texture is welcome here. Bring a picture you like, or ask for something close to our own work.',
           images: [
@@ -346,11 +418,18 @@ export const SALON_KIT: SiteKit = siteKit(
             image: sampleImage('salon-interior'),
             actionLabel: 'Find the salon',
             actionLink: pageLink('location'),
-            linkLabel: '',
-            link: NO_LINK
+            linkLabel: 'Your first visit',
+            link: pageLink('first-visit')
           },
           { variant: { tone: 'muted' } }
         ),
+        b.place('blog.featured', {
+          eyebrow: 'Chair notes',
+          heading: '',
+          collection: '@collection:journal',
+          entry: LENGTH_NOTE,
+          readMoreLabel: 'Read the note'
+        }, { variant: { layout: 'image-left' } }),
         b.place('cta.banner', {
           eyebrow: 'Appointments',
           heading: 'Have a look in mind?',
@@ -414,56 +493,63 @@ export const SALON_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask {siteName} for an appointment.' }, (b) => [
-        b.place('contact.form', {
-          offlinePhone: SALON_PHONE,
-          offlineEmail: SALON_EMAIL,
-          eyebrow: '',
-          heading: 'Tell us about your hair',
-          headingLevel: 'h1',
-          lead: 'These are the things we ask first, so we can find you the right person and enough time. Nothing is booked until we reply.',
-          fields: [
-            { id: 'f-7', label: 'What is your hair like now?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Its length, and any colour in the last year. A picture link is welcome.' },
-            {
-              id: 'f-4',
-              label: 'What would you like done?',
-              name: 'service',
-              type: 'choice',
-              required: false,
-              options: [
-                { id: 'c-1', label: 'A cut', value: 'cut' },
-                { id: 'c-2', label: 'Colour', value: 'colour' },
-                { id: 'c-3', label: 'A blow-dry or occasion hair', value: 'styling' },
-                { id: 'c-4', label: 'A children’s cut', value: 'childrens-cut' },
-                { id: 'c-5', label: 'Not sure yet', value: 'not-sure' }
-              ]
-            },
-            {
-              id: 'f-5',
-              label: 'Who would you like to see?',
-              name: 'stylist',
-              type: 'choice',
-              required: false,
-              options: [
-                { id: 's-2', label: 'Marisol', value: 'marisol' },
-                { id: 's-3', label: 'Tom', value: 'tom' },
-                { id: 's-4', label: 'Nia', value: 'nia' },
-                { id: 's-1', label: 'Whoever is free', value: 'no-preference' }
-              ]
-            },
-            { id: 'f-6', label: 'When could you come in?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'Saturday mornings, say, or any Thursday evening.' },
-            { id: 'f-1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
-            { id: 'f-2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
-            { id: 'f-3', label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' }
-          ],
-          submitLabel: 'Send request',
-          successMessage: 'Thank you. Your request has been sent. Nothing is booked yet: we will reply to confirm a time.',
-          errorMessage: `Your request did not send. Please call ${SALON_PHONE} or email ${SALON_EMAIL} instead.`,
-          note: 'This is a request, not a booking, and we will reply to confirm a time. Please do not send card details here.'
-        }, { variant: { tone: 'opening', layout: 'questions' }, anchor: 'request' }),
+        connect(
+          b,
+          b.place('contact.form', {
+            privacyNotice: 'We use your answers to match you with a stylist and get in touch about a time.',
+            offlinePhone: FORM_PHONE,
+            offlineEmail: SALON_EMAIL,
+            offlineMessage: 'Please call or email us about your hair while the form is unavailable.',
+            eyebrow: '',
+            heading: 'Tell us about your hair',
+            headingLevel: 'h1',
+            lead: 'These are the things we ask first, so we can find you the right person and enough time. Nothing is booked until we reply.',
+            showSuggestions: true,
+            suggestFor: 'stylist',
+            suggestions: [{ title: 'Marisol Reyes' }, { title: 'Tom Ashby' }, { title: 'Nia Okafor' }],
+            fields: [
+              { id: 'f-7', label: 'What is your hair like now?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'A few words about length, texture and any colour in the last year.' },
+              {
+                id: 'f-4',
+                label: 'What would you like done?',
+                name: 'service',
+                type: 'choice',
+                required: false,
+                options: [
+                  { id: 'c-1', label: 'A cut', value: 'cut' },
+                  { id: 'c-2', label: 'Colour', value: 'colour' },
+                  { id: 'c-3', label: 'A blow-dry or occasion hair', value: 'styling' },
+                  { id: 'c-4', label: 'A children’s cut', value: 'childrens-cut' },
+                  { id: 'c-5', label: 'Not sure yet', value: 'not-sure' }
+                ]
+              },
+              {
+                id: 'f-5',
+                label: 'Who would you like to see?',
+                name: 'stylist',
+                type: 'text',
+                required: false,
+                hint: 'A name if you have one in mind. Leave this open and we’ll suggest someone.'
+              },
+              { id: 'f-6', label: 'When could you come in?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'Saturday mornings, say, or any Thursday evening.' },
+              { id: 'f-1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
+              { id: 'f-2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
+              { id: 'f-3', label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' }
+            ],
+            submitLabel: 'Send request',
+            successMessage: 'Thank you. We have your request and will reply to agree a time with you.',
+            errorMessage: `Your request did not send. Please call ${SALON_PHONE} or email ${SALON_EMAIL} instead.`,
+            note: 'Please leave out payment details. You can bring a picture to show your stylist on the day.'
+          }, { variant: { tone: 'opening', layout: 'questions' }, anchor: 'request' }),
+          'suggestions',
+          { query: { collectionId: 'stylists', sort: [{ field: 'entryOrder' }] }, fields: { title: 'title' } }
+        ),
         b.place(
           'contact.details',
           {
             heading: 'Or call in',
+            actionLabel: 'Directions and access',
+            actionLink: pageLink('location'),
             lead: 'We are on Quay Street, and glad to look at your hair and talk it over.',
             items: [
               { id: 'item-3', icon: 'map-pin', label: 'Address', value: SALON_ADDRESS, link: NO_LINK }
@@ -477,6 +563,7 @@ export const SALON_KIT: SiteKit = siteKit(
           'content.visit',
           {
             heading: 'From your message to the mirror',
+            mirrorStage: 3,
             lead: '',
             steps: [
               { id: 's-1', when: 'Before you come', title: 'You tell us what you would like', description: 'And which days suit you. A rough idea is enough.', note: 'A picture of the look you like helps.' },
@@ -504,6 +591,7 @@ export const SALON_KIT: SiteKit = siteKit(
           hasBody: true,
           taxonomies: {},
           fields: {
+            linkText: { type: 'string', label: 'Profile link on Home', default: 'Meet the stylist' },
             role: { type: 'string', label: 'Role', default: '' },
             credentials: { type: 'string', label: 'Qualifications', default: '' },
             specialisms: { type: 'string', label: 'Areas of focus', default: '' },
@@ -523,9 +611,11 @@ export const SALON_KIT: SiteKit = siteKit(
             title: 'Marisol Reyes',
             slug: 'marisol-reyes',
             draft: false,
-            excerpt: 'Curls, layered cuts and a slow, thorough consultation.',
+            publishedAt: '2026-11-20',
+            excerpt: 'Marisol opened the salon and still cuts most weeks. She starts with a long conversation about what you actually do with your hair in the morning.',
             featuredImage: sampleRef('salon-3'),
             values: {
+              linkText: 'Meet the stylist',
               days: 'Tuesday, Thursday and Saturday',
               role: 'Owner and senior stylist',
               specialisms: 'Curls and natural texture, layered cuts, restyles',
@@ -546,9 +636,11 @@ export const SALON_KIT: SiteKit = siteKit(
             title: 'Tom Ashby',
             slug: 'tom-ashby',
             draft: false,
-            excerpt: 'Balayage, root colour and glosses, mixed with you in daylight.',
+            publishedAt: '2026-11-19',
+            excerpt: 'Tom mixes shades with you in daylight and explains what each step is for, so you know how the colour will grow out.',
             featuredImage: sampleRef('salon-2'),
             values: {
+              linkText: 'Meet the stylist',
               days: 'Wednesday, Thursday and Friday',
               role: 'Colourist',
               specialisms: 'Balayage and highlights, root colour, glosses',
@@ -569,9 +661,11 @@ export const SALON_KIT: SiteKit = siteKit(
             title: 'Nia Okafor',
             slug: 'nia-okafor',
             draft: false,
-            excerpt: 'Short cuts, bobs, blow-dries and occasion hair.',
+            publishedAt: '2026-11-18',
+            excerpt: 'Nia is calm in a rush and good at the small details, and happy to talk a look through before the day.',
             featuredImage: sampleRef('salon-1'),
             values: {
+              linkText: 'Meet the stylist',
               days: 'Tuesday, Friday and Saturday',
               role: 'Stylist',
               specialisms: 'Short cuts and bobs, blow-dries, occasion hair',
@@ -588,7 +682,8 @@ export const SALON_KIT: SiteKit = siteKit(
             ].join('\n\n')
           }
         ] as unknown as KitEntry[]
-      }
+      },
+      SALON_NOTES
     ]
   },
   {
@@ -597,10 +692,11 @@ export const SALON_KIT: SiteKit = siteKit(
         arrangement: 'end',
         siteName: '{siteName}',
         links: [
-          { label: 'Services and prices', link: pageLink('services'), sub: false },
+          { label: 'Prices', link: pageLink('services'), sub: false },
+          { label: 'First visit', link: pageLink('first-visit'), sub: false },
           { label: 'Stylists', link: collectionLink('stylists'), sub: false },
           { label: 'Gallery', link: pageLink('gallery'), sub: false },
-          { label: 'Location and hours', link: pageLink('location'), sub: false }
+          { label: 'Find us', link: pageLink('location'), sub: false }
         ],
         ctaLabel: REQUEST,
         ctaShortLabel: 'Request',
@@ -613,12 +709,14 @@ export const SALON_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'An independent hair salon in Little Harbour: cuts, colour and styling.',
-        // The header's links in its order, then the request: without them the footer would list every page, Home
+        // The header's links and the request. Without them the footer would list every page, Home
         // included, in the order they were made.
         links: [
           { label: 'Services and prices', link: pageLink('services'), column: '1' },
+          { label: 'First visit', link: pageLink('first-visit'), column: '1' },
           { label: 'Stylists', link: collectionLink('stylists'), column: '1' },
           { label: 'Gallery', link: pageLink('gallery'), column: '1' },
+          { label: 'Chair notes', link: collectionLink('journal'), column: '1' },
           { label: 'Location and hours', link: pageLink('location'), column: '1' },
           { label: REQUEST, link: pageLink('book'), column: '1' }
         ],

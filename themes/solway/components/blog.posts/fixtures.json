@@ -3,7 +3,60 @@
 		"props": {
 			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "e",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/e"
+					},
+					"title": "A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				}
+			]
 		}
 	},
 	"options": {
@@ -1321,7 +1374,60 @@
 		"props": {
 			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				}
+			]
 		},
 		"overrides": {
 			"intro": {
@@ -1330,6 +1436,1309 @@
 					"rowGap": "28px"
 				}
 			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "من دفتر العيادة",
+			"eyebrow": "آخر المقالات",
+			"items": [
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "موعدك الأول في العيادة",
+					"category": "الزيارة الأولى",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "سارة",
+					"excerpt": "تعرّف على الغرفة وعلى من ستقابله، وما يمكنك إحضاره معك.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "مدخل العيادة ومكتب الاستقبال"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "عندما تصل إلى الباب",
+					"category": "الوصول",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "ياسمين",
+					"excerpt": "يبدأ الموعد في الطابق الأرضي. تستطيع أن تسأل عن الطريق قبل أن تأتي.",
+					"image": {
+						"assetId": "@media:physio-mill",
+						"alt": "ممر إلى مدخل المبنى"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ المقال",
+			"imageShape": "4/3"
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"rtl-alternating": {
+		"props": {
+			"heading": "من دفتر العيادة",
+			"eyebrow": "آخر المقالات",
+			"items": [
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "موعدك الأول في العيادة",
+					"category": "الزيارة الأولى",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "سارة",
+					"excerpt": "تعرّف على الغرفة وعلى من ستقابله، وما يمكنك إحضاره معك.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "مدخل العيادة ومكتب الاستقبال"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "عندما تصل إلى الباب",
+					"category": "الوصول",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "ياسمين",
+					"excerpt": "يبدأ الموعد في الطابق الأرضي. تستطيع أن تسأل عن الطريق قبل أن تأتي.",
+					"image": {
+						"assetId": "@media:physio-mill",
+						"alt": "ممر إلى مدخل المبنى"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ المقال",
+			"imageShape": "3/2"
+		},
+		"variants": {
+			"layout": "alternating",
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"rtl-featured": {
+		"props": {
+			"heading": "من دفتر العيادة",
+			"eyebrow": "آخر المقالات",
+			"items": [
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "موعدك الأول في العيادة",
+					"category": "الزيارة الأولى",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "سارة",
+					"excerpt": "تعرّف على الغرفة وعلى من ستقابله، وما يمكنك إحضاره معك.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "مدخل العيادة ومكتب الاستقبال"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "عندما تصل إلى الباب",
+					"category": "الوصول",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "ياسمين",
+					"excerpt": "يبدأ الموعد في الطابق الأرضي. تستطيع أن تسأل عن الطريق قبل أن تأتي.",
+					"image": {
+						"assetId": "@media:physio-mill",
+						"alt": "ممر إلى مدخل المبنى"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ المقال",
+			"imageShape": "16/9"
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"rtl-grid": {
+		"props": {
+			"heading": "من دفتر العيادة",
+			"eyebrow": "آخر المقالات",
+			"items": [
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "موعدك الأول في العيادة",
+					"category": "الزيارة الأولى",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "سارة",
+					"excerpt": "تعرّف على الغرفة وعلى من ستقابله، وما يمكنك إحضاره معك.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "مدخل العيادة ومكتب الاستقبال"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "عندما تصل إلى الباب",
+					"category": "الوصول",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "ياسمين",
+					"excerpt": "يبدأ الموعد في الطابق الأرضي. تستطيع أن تسأل عن الطريق قبل أن تأتي.",
+					"image": {
+						"assetId": "@media:physio-mill",
+						"alt": "ممر إلى مدخل المبنى"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ المقال",
+			"imageShape": "3/4"
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"one": {
+		"props": {
+			"heading": "From the practice",
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			],
+			"count": 1,
+			"showReadMore": true
+		}
+	},
+	"one-text": {
+		"props": {
+			"heading": "Latest news",
+			"items": [
+				{
+					"id": "e",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/e"
+					},
+					"title": "A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"count": 1
+		},
+		"variants": {
+			"layout": "image-right"
+		}
+	},
+	"text-only-date": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				},
+				{
+					"id": "d",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/d"
+					},
+					"title": "A quiet room for a hard conversation",
+					"category": "Practice news",
+					"date": "2026-01-20",
+					"dateLabel": "20 January 2026",
+					"byline": "Jo Marlow",
+					"excerpt": "Why we changed the way our consulting rooms are set up.",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					}
+				}
+			],
+			"showAuthor": false,
+			"showCategories": false,
+			"showExcerpt": false
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "opening"
+		}
+	},
+	"right-hand-picture": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				},
+				{
+					"id": "d",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/d"
+					},
+					"title": "A quiet room for a hard conversation",
+					"category": "Practice news",
+					"date": "2026-01-20",
+					"dateLabel": "20 January 2026",
+					"byline": "Jo Marlow",
+					"excerpt": "Why we changed the way our consulting rooms are set up.",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					}
+				},
+				{
+					"id": "e",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/e"
+					},
+					"title": "A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"count": 5,
+			"imageShape": "4/3",
+			"archiveLabel": "See all practice notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			},
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "muted"
+		}
+	},
+	"hide-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				}
+			],
+			"showImages": false,
+			"showReadMore": true,
+			"readMoreLabel": "",
+			"archiveLabel": "All guides",
+			"archiveLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "alternating",
+			"tone": "inverse"
+		}
+	},
+	"long-meta": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Planningyourveryfirstappointmentwithus",
+					"category": "Anextraordinarilylongnamewithoutwordbreaks",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Agnesandaverylargegroupofcontributors",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the full story from our reception team",
+			"count": 1
+		},
+		"variants": {
+			"layout": "featured"
+		}
+	},
+	"two-wide": {
+		"props": {
+			"columns": "2",
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				},
+				{
+					"id": "d",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/d"
+					},
+					"title": "A quiet room for a hard conversation",
+					"category": "Practice news",
+					"date": "2026-01-20",
+					"dateLabel": "20 January 2026",
+					"byline": "Jo Marlow",
+					"excerpt": "Why we changed the way our consulting rooms are set up.",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					}
+				},
+				{
+					"id": "e",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/e"
+					},
+					"title": "A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"count": 5,
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/news"
+			},
+			"archiveLabel": "All news"
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "opening"
+		}
+	},
+	"natural": {
+		"props": {
+			"columns": "4",
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-1",
+						"alt": "A member of the team"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				},
+				{
+					"id": "d",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/d"
+					},
+					"title": "A quiet room for a hard conversation",
+					"category": "Practice news",
+					"date": "2026-01-20",
+					"dateLabel": "20 January 2026",
+					"byline": "Jo Marlow",
+					"excerpt": "Why we changed the way our consulting rooms are set up.",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					}
+				},
+				{
+					"id": "e",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/e"
+					},
+					"title": "A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"count": 5
+		},
+		"variants": {
+			"layout": "masonry"
+		}
+	},
+	"compact-column": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/c"
+					},
+					"title": "Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				},
+				{
+					"id": "d",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/d"
+					},
+					"title": "A quiet room for a hard conversation",
+					"category": "Practice news",
+					"date": "2026-01-20",
+					"dateLabel": "20 January 2026",
+					"byline": "Jo Marlow",
+					"excerpt": "Why we changed the way our consulting rooms are set up.",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					}
+				}
+			],
+			"count": 4,
+			"columns": "4",
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "23rem"
+				}
+			}
+		}
+	},
+	"empty-title": {
+		"props": {
+			"items": [],
+			"headingLevel": "h1",
+			"heading": "Studio journal"
+		}
+	},
+	"no-matches": {
+		"props": {
+			"items": [],
+			"heading": "Practice news",
+			"category": "news",
+			"archiveLabel": "More news",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/news"
+			}
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "post-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"title": "1. Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"title": "2. What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"title": "3. Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"title": "4. A quiet room for a hard conversation",
+					"category": "Practice news",
+					"date": "2026-01-20",
+					"dateLabel": "20 January 2026",
+					"byline": "Jo Marlow",
+					"excerpt": "Why we changed the way our consulting rooms are set up.",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					}
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"title": "5. A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"title": "6. Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-6"
+					},
+					"title": "7. What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "post-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-7"
+					},
+					"title": "8. Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				},
+				{
+					"id": "post-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-8"
+					},
+					"title": "9. A quiet room for a hard conversation",
+					"category": "Practice news",
+					"date": "2026-01-20",
+					"dateLabel": "20 January 2026",
+					"byline": "Jo Marlow",
+					"excerpt": "Why we changed the way our consulting rooms are set up.",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					}
+				},
+				{
+					"id": "post-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-9"
+					},
+					"title": "10. A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "post-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-10"
+					},
+					"title": "11. Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "post-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-11"
+					},
+					"title": "12. What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "post-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-12"
+					},
+					"title": "13. Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				},
+				{
+					"id": "post-13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-13"
+					},
+					"title": "14. A quiet room for a hard conversation",
+					"category": "Practice news",
+					"date": "2026-01-20",
+					"dateLabel": "20 January 2026",
+					"byline": "Jo Marlow",
+					"excerpt": "Why we changed the way our consulting rooms are set up.",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					}
+				},
+				{
+					"id": "post-14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-14"
+					},
+					"title": "15. A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "post-15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-15"
+					},
+					"title": "16. Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "post-16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-16"
+					},
+					"title": "17. What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "post-17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-17"
+					},
+					"title": "18. Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				},
+				{
+					"id": "post-18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-18"
+					},
+					"title": "19. A quiet room for a hard conversation",
+					"category": "Practice news",
+					"date": "2026-01-20",
+					"dateLabel": "20 January 2026",
+					"byline": "Jo Marlow",
+					"excerpt": "Why we changed the way our consulting rooms are set up.",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					}
+				},
+				{
+					"id": "post-19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-19"
+					},
+					"title": "20. A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "post-20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-20"
+					},
+					"title": "21. Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "post-21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-21"
+					},
+					"title": "22. What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				},
+				{
+					"id": "post-22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-22"
+					},
+					"title": "23. Looking after your back at a desk",
+					"category": "Everyday",
+					"date": "2026-02-02",
+					"dateLabel": "2 February 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "Small habits that make long days easier on your body.",
+					"image": {
+						"assetId": "@media:therapist-online",
+						"alt": "A person at a tidy desk with a laptop"
+					}
+				},
+				{
+					"id": "post-23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-23"
+					},
+					"title": "24. A quiet room for a hard conversation",
+					"category": "Practice news",
+					"date": "2026-01-20",
+					"dateLabel": "20 January 2026",
+					"byline": "Jo Marlow",
+					"excerpt": "Why we changed the way our consulting rooms are set up.",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					}
+				}
+			],
+			"count": 24,
+			"columns": "4",
+			"showDate": false,
+			"showExcerpt": false,
+			"showAuthor": false
+		}
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1",
+			"items": [
+				{
+					"id": "e",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/e"
+					},
+					"title": "A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				}
+			]
 		}
 	}
 }

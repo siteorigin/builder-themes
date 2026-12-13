@@ -23,6 +23,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		showIcons = true,
 		facts,
 		altNote = 'Prefer to talk?',
 		altLabel = '',
@@ -100,11 +101,11 @@
 			{#if hasDetails}
 				<div class={['cta__details', carded && 'so-surface', so_o?.details, variant_layout === 'phone' && so_o?.phoneDetails]}>
 					{#if shownFacts.length}
-						<ul class={['cta__facts', so_o?.facts]}>
+						<ul role="list" class={['cta__facts', so_o?.facts]}>
 							{#each facts ?? [] as fact (fact.id)}
 								{#if shownFacts.includes(fact)}
 									<li class={['cta__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-										{#if has(fact.icon)}<SoIcon name={fact.icon} class={['cta__fact-icon', so_o?.factIcon]} />{/if}
+										{#if showIcons && has(fact.icon)}<SoIcon name={fact.icon} class={['cta__fact-icon', so_o?.factIcon]} />{/if}
 										<span data-so-text={so_text?.('facts.label', fact.id)}><bdi>{@render address(fact.label)}</bdi></span>
 									</li>
 								{/if}
@@ -116,7 +117,7 @@
 						<p class={['cta__alt', so_o?.alt]}>
 							{#if has(altNote)}<span data-so-text={so_text?.('altNote')} class="cta__alt-note">{altNote}</span>{/if}
 							<SoLink data-so-text={so_text?.('altLabel')} link={altLink} appearance="plain" class="cta__alt-link">
-								<SoIcon name={altIcon} class="cta__alt-icon" />
+								<SoIcon name={altIcon} class={['cta__alt-icon', altIcon === 'arrow-right' && 'cta__alt-icon--arrow']} />
 								<!-- Isolated, so a number reads in its own order on a right-to-left page. -->
 								<bdi>{@render address(altLabel, altLink)}</bdi>
 							</SoLink>
@@ -151,10 +152,10 @@
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-xl);
+		gap: var(--so-space-lg);
 		padding: var(--so-space-lg);
 		border-radius: var(--so-radius-lg);
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	:where(.cta--tone-default) .cta__panel {
@@ -164,6 +165,7 @@
 	}
 	:where(.cta--tone-muted) .cta__panel {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	:where(.cta--tone-brand) .cta__panel {
 		background: var(--so-color-brand);
@@ -208,6 +210,7 @@
 	}
 	.cta__heading {
 		max-width: 20em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -216,12 +219,16 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.cta__lead {
-		max-width: 30em;
+		max-width: 27em;
+		text-wrap: pretty;
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		color: var(--so-color-muted);
+	}
+	.cta__lead:where(:dir(rtl)) {
+		max-width: 22em;
 	}
 	:where(.cta--tone-opening) .cta__lead {
 		color: var(--so-color-on-opening-muted, var(--so-color-muted));
@@ -235,7 +242,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		width: 100%;
 	}
 	:where(.cta__actions) :global(.cta__action) {
@@ -270,10 +277,12 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.cta__fact {
+		min-width: 0;
+		overflow-wrap: anywhere;
 		display: flex;
 		align-items: flex-start;
-		gap: var(--so-space-sm);
-		padding-block: var(--so-space-sm);
+		gap: var(--so-space-xs);
+		padding-block: var(--so-space-xs);
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	.cta__fact:where(.cta__fact + .cta__fact) {
@@ -295,7 +304,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		column-gap: var(--so-space-sm);
+		column-gap: var(--so-space-xs);
 		padding-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
 	}
@@ -338,11 +347,6 @@
 			width: fit-content;
 		}
 	}
-	@media (min-width: 768px) {
-		.cta__panel {
-			padding: var(--so-space-xl);
-		}
-	}
 
 	/* From desktop, side by side: the words across seven of twelve columns and the details across the last four, a
 	   hairline down the gap between them. The site's grid sets both. */
@@ -359,7 +363,7 @@
 		.cta__details {
 			grid-column: span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 4 / 12)), 1) / -1;
 			padding-block-start: 0;
-			padding-inline-start: var(--so-space-xl);
+			padding-inline-start: var(--so-space-lg);
 			border-block-start: 0;
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 		}
@@ -386,7 +390,7 @@
 		:where(.cta--layout-start) .cta__facts {
 			flex-direction: row;
 			flex-wrap: wrap;
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-space-lg);
 		}
 		.cta__fact:where(.cta--layout-start .cta__fact + .cta__fact) {
 			border-block-start: 0;
@@ -410,7 +414,6 @@
 			display: flex;
 			flex-direction: column;
 			align-items: stretch;
-			padding-block: var(--so-space-3xl);
 		}
 		:where(.cta--layout-centered) .cta__details {
 			padding-inline-start: 0;
@@ -423,7 +426,7 @@
 			flex-direction: row;
 			flex-wrap: wrap;
 			justify-content: center;
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-space-lg);
 		}
 		.cta__fact:where(.cta--layout-centered .cta__fact + .cta__fact) {
 			border-block-start: 0;
@@ -446,26 +449,26 @@
 		border: 0;
 	}
 	.cta__fact:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question) .cta__fact) {
-		padding-block: var(--so-space-2xs);
+		padding-block: var(--so-space-xs);
 		border: 0;
 	}
 	@media (min-width: 640px) {
 		.cta__facts:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question) .cta__facts) {
 			flex-flow: row wrap;
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-space-lg);
 		}
 	}
-	/* Their grounds: the tone is the whole band's, and quiet keeps the page's own. */
-	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-opening) {
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+	/* With no panel the tone paints the band behind the whole invitation. */
+	.cta:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-opening) {
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 	}
-	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-muted) {
+	.cta:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
-	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-brand) {
+	.cta:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-brand) {
 		background: var(--so-color-brand);
 	}
-	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-inverse) {
+	.cta:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-inverse) {
 		background: var(--so-color-inverse);
 	}
 
@@ -473,18 +476,21 @@
 	.cta__main:where(.cta--layout-quiet .cta__main) {
 		gap: var(--so-space-md);
 	}
-	:is(.cta__eyebrow, .cta__lead):where(.cta--layout-quiet *) {
+	:is(.cta__eyebrow, .cta__lead):where(.cta--layout-quiet:is(.cta--tone-default, .cta--tone-muted) *) {
 		color: var(--so-color-muted);
 	}
 	:where(.cta--layout-quiet .cta__actions) :global(.cta__action) {
-		display: inline;
-		width: auto;
-		min-height: 0;
+		--so-btn-bg-hover: transparent;
+		display: inline-flex;
+		align-self: start;
+		min-width: 44px;
+		width: fit-content;
+		min-height: 44px;
 		padding: 0;
 		border: 0;
 		background: none;
 		box-shadow: none;
-		color: var(--so-color-brand);
+		color: var(--so-surface-ink, var(--so-color-brand));
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: 1.4;
@@ -513,10 +519,10 @@
 		letter-spacing: 0;
 	}
 	.cta__lead:where(.cta--layout-strip *) {
-		max-width: 44em;
-		margin-block-start: var(--so-space-2xs);
+		margin-block-start: var(--so-space-xs);
 	}
 	:where(.cta--layout-strip .cta__actions) :global(.cta__action) {
+		--so-btn-bg-hover: transparent;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -538,14 +544,14 @@
 		white-space: normal;
 	}
 	:where(.cta--layout-strip.cta--tone-inverse .cta__actions) :global(.cta__action) {
-		color: var(--so-color-opening, var(--so-color-accent));
+		color: var(--so-color-inverse-highlight, var(--so-color-on-inverse));
 	}
 	:where(.cta--layout-strip .cta__actions) :global(.cta__action)::after {
 		content: '';
 		flex: none;
 		width: 0.62em;
 		height: 0.62em;
-		margin-inline-end: 0.15em;
+		margin-inline-end: var(--so-space-xs);
 		border-block-start: 0.09em solid currentColor;
 		border-inline-end: 0.09em solid currentColor;
 		rotate: 45deg;
@@ -558,6 +564,13 @@
 		:where(.cta--layout-strip .cta__actions) :global(.cta__action:where(:hover))::after {
 			translate: 0.12em 0;
 		}
+		:where(.cta--layout-strip .cta__actions) :global(.cta__action:where(:hover:dir(rtl)))::after {
+			translate: -0.12em 0;
+		}
+	}
+
+	:where(.cta__alt) :global(.cta__alt-icon--arrow:where(:dir(rtl))) {
+		scale: -1 1;
 	}
 
 	/* Phone: the number is the invitation, as large as a shopfront's; the form is the way in for those who would rather write. */
@@ -572,7 +585,7 @@
 		padding: 0;
 	}
 	:where(.cta--layout-phone .cta__alt) :global(.cta__alt-link) {
-		gap: 0.3em;
+		gap: var(--so-space-md);
 		padding: 0;
 		font-family: var(--so-text-display-family);
 		font-size: calc(var(--so-text-display-size) * 1.25);
@@ -608,6 +621,9 @@
 		.cta__main:where(.cta--layout-phone .cta__main) {
 			grid-column: 2;
 		}
+		.cta__main:where(.cta--layout-phone.cta--plain .cta__main) {
+			grid-column: 1 / -1;
+		}
 	}
 
 	/* Question: asked at the top of the page's voice, the answer one press away. */
@@ -618,16 +634,16 @@
 		line-height: 1;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		text-wrap: balance;
 	}
 	.cta__main:where(.cta--layout-question .cta__main) {
-		gap: var(--so-space-xl);
+		gap: var(--so-space-lg);
 	}
 	.cta__details:where(.cta--layout-question .cta__details) {
 		flex-flow: row wrap;
 		align-items: center;
-		column-gap: var(--so-space-xl);
+		column-gap: var(--so-space-lg);
 	}
 	@media (max-width: 639.98px) {
 		.cta__heading:where(.cta--layout-question *),
@@ -654,7 +670,7 @@
 		:where(.cta--details-only) .cta__facts {
 			flex-direction: row;
 			flex-wrap: wrap;
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-space-lg);
 		}
 		.cta__fact:where(.cta--details-only .cta__fact + .cta__fact) {
 			border-block-start: 0;
@@ -679,7 +695,7 @@
 	/* On a phone the card is wider than the words, so a full action keeps to one line. */
 	@media (max-width: 479.98px) {
 		.cta__details:where(.cta--carded .cta__details) {
-			margin-inline: calc(-1 * var(--so-space-sm));
+			margin-inline: calc(-1 * var(--so-space-xs));
 		}
 	}
 	.cta__fact:where(.cta--carded .cta__fact:first-child) {
@@ -688,7 +704,7 @@
 	:where(.cta--carded .cta__details) :global(.cta__action) {
 		width: 100%;
 		min-height: 3.25rem;
-		padding-inline: 1em;
+		padding-inline: var(--so-space-md);
 	}
 	:where(.cta--carded .cta__details) :global(:is(.cta__fact-icon, .cta__alt-link)) {
 		color: var(--so-color-brand);
@@ -699,16 +715,16 @@
 	/* Centred, the card lies across the panel's foot, its facts, action and alternative in one row. */
 	@media (min-width: 1024px) {
 		.cta__panel:where(.cta--layout-centered.cta--carded .cta__panel) {
-			--cta-hang: calc(var(--so-space-xl) * var(--cta-card-drop-scale));
+			--cta-hang: calc(var(--so-space-lg) * var(--cta-card-drop-scale));
 			gap: var(--so-space-2xl);
-			padding-block: var(--so-space-3xl) var(--so-space-xl);
+			padding-block-end: var(--so-space-lg);
 		}
 		.cta__details:where(.cta--layout-centered.cta--carded .cta__details) {
 			flex-flow: row wrap;
 			align-items: center;
 			justify-content: space-between;
-			gap: var(--so-space-md) var(--so-space-xl);
-			margin-block-end: calc(-1 * var(--cta-hang) - var(--so-space-xl));
+			gap: var(--so-space-md) var(--so-space-lg);
+			margin-block-end: calc(-1 * var(--cta-hang) - var(--so-space-lg));
 		}
 		.cta__fact:where(.cta--layout-centered.cta--carded .cta__fact),
 		.cta__alt:where(.cta--layout-centered.cta--carded .cta__alt) {

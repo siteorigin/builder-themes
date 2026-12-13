@@ -2,7 +2,7 @@
 	"componentId": "block.callout",
 	"contractVersion": 1,
 	"name": "Callout box",
-	"description": "A calm card with a small icon, a short heading, a sentence or two and an optional button, for a note, an offer or the next step. White with a hairline by default; soft and dark tones. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A short note with a line icon above or beside it. Set a heading, a sentence or two and an optional button. Place it in a section, column or slot.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -17,15 +17,30 @@
 	],
 	"icon": "badge-info",
 	"properties": {
+		"showIcon": {
+			"type": "boolean",
+			"label": "Show icon",
+			"default": true
+		},
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "info"
+			"default": "info",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showIcon",
+						"equals": false
+					}
+				}
+			]
 		},
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -75,7 +90,8 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -83,7 +99,8 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"description": "Choose a destination, then give the button a label."
 		}
 	},
 	"copyFields": [
@@ -128,18 +145,28 @@
 					}
 				},
 				{
-					"kind": "link",
-					"id": "action",
-					"link": {
+					"kind": "element",
+					"id": "md-button",
+					"tag": "div",
+					"when": {
 						"$prop": "actionLink"
 					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
+					"children": [
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
 				}
 			]
 		}
@@ -169,7 +196,7 @@
 		},
 		"icon": {
 			"nodeId": "icon",
-			"label": "Icon and rule",
+			"label": "Icon",
 			"styleControls": [
 				"color",
 				"width"
@@ -208,6 +235,15 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -217,13 +253,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Tinted"
+					"label": "Card"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Icon position",
+			"prop": "variant_layout",
+			"default": "above",
+			"options": {
+				"above": {
+					"label": "Above the text"
+				},
+				"beside": {
+					"label": "Beside the text"
 				}
 			}
 		}
@@ -254,5 +303,110 @@
 				"tone": "muted"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"callout"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"callout__content"
+				],
+				"part": "content",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"callout__eyebrow"
+						],
+						"part": "eyebrow",
+						"text": {
+							"prop": "eyebrow"
+						},
+						"rules": {
+							"base": {
+								"textStyle": "text.eyebrow",
+								"color": {
+									"token": "color.brand"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.accent"
+								}
+							}
+						}
+					},
+					{
+						"tag": "h3",
+						"classes": [
+							"callout__heading"
+						],
+						"part": "heading",
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						},
+						"rules": {
+							"base": {
+								"textStyle": "text.h3"
+							}
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"callout__text"
+						],
+						"part": "text",
+						"text": {
+							"prop": "text"
+						},
+						"rules": {
+							"base": {
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": "color-mix(in srgb, currentColor 86%, transparent)"
+							}
+						}
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": "color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface))"
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	}
 }

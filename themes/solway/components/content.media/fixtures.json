@@ -4,7 +4,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -39,7 +39,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:physio-treatment",
-				"alt": "A physiotherapist gently supporting a patient’s elbow"
+				"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 			},
 			"points": [
 				{
@@ -112,7 +112,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"heading": "A practice that takes its time, listens carefully and explains everything in plain words before it begins",
 			"body": [
@@ -170,7 +170,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -200,7 +200,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -244,7 +244,7 @@
 			],
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -339,7 +339,7 @@
 			"eyebrow": "About the practice",
 			"image": {
 				"assetId": "@media:physio-hero",
-				"alt": "A physiotherapist talking with a patient"
+				"alt": "A physiotherapist checking a standing patient’s posture"
 			},
 			"points": [
 				{
@@ -378,6 +378,708 @@
 			"frame": {
 				"base": {
 					"minHeight": "44rem"
+				}
+			}
+		}
+	},
+	"wide": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			},
+			"actionStyle": "primary",
+			"pointIcon": "leaf"
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "opening"
+		}
+	},
+	"wide-text": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			},
+			"showWholePicture": true
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"no-card": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			},
+			"pointIcon": "arrow-right",
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"details": "plain",
+			"layout": "media-end",
+			"tone": "inverse"
+		}
+	},
+	"plain": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			},
+			"pointIcon": "check",
+			"showIcons": false
+		},
+		"variants": {
+			"details": "plain",
+			"tone": "opening"
+		}
+	},
+	"whole-photo": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We are a small practice, and we keep appointments unhurried so that there is room to listen. You will see the same person each time."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We explain what we find in plain words, and you decide with us what comes next."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We are a small practice, and we keep appointments unhurried so that there is room to listen. You will see the same person each time."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We explain what we find in plain words, and you decide with us what comes next."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We are a small practice, and we keep appointments unhurried so that there is room to listen. You will see the same person each time."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We explain what we find in plain words, and you decide with us what comes next."
+						}
+					]
+				}
+			],
+			"showWholePicture": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"maximum": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [
+				{
+					"id": "p-0",
+					"text": "Doors open from 8.30 am"
+				},
+				{
+					"id": "p-1",
+					"text": "The bus stop is across the road"
+				},
+				{
+					"id": "p-2",
+					"text": "Ask about quieter times to visit"
+				},
+				{
+					"id": "p-3",
+					"text": "Bring a list of your questions"
+				},
+				{
+					"id": "p-4",
+					"text": "We can print your notes"
+				},
+				{
+					"id": "p-5",
+					"text": "Leave a message if we miss your call"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			},
+			"pointColor": {
+				"token": "color.inverse"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"empty-points": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [
+				{
+					"id": "one",
+					"text": "   "
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"one-point": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"points": [
+				{
+					"id": "p-0",
+					"text": "Doors open from 8.30 am"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"eyebrow": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"pointIcon": "heart"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"one-link": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"eyebrow": "",
+			"actionLabel": "Find a time",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"labels-only": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"eyebrow": "",
+			"actionLabel": "Ask us",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "More",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"body-only": {
+		"props": {
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We are a small practice, and we keep appointments unhurried so that there is room to listen. You will see the same person each time."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We explain what we find in plain words, and you decide with us what comes next."
+						}
+					]
+				}
+			],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"eyebrow": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"empty-text": {
+		"props": {
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "  "
+						}
+					]
+				}
+			],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"eyebrow": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"heading": "What to expect",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"eyebrow": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"photo-only": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"eyebrow": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"points-and-picture": {
+		"props": {
+			"eyebrow": "",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			},
+			"heading": "",
+			"body": []
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"rtl-wide": {
+		"props": {
+			"heading": "عيادة تأخذ وقتها",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نحن عيادة صغيرة ونبقي المواعيد غير مستعجلة ليكون هناك مجال للاستماع."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "مواعيد فردية دون استعجال"
+				},
+				{
+					"id": "item-2",
+					"text": "مدخل دون درج"
+				}
+			],
+			"actionLabel": "احجز موعدًا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"narrow": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [
+				{
+					"id": "p-0",
+					"text": "Doors open from 8.30 am"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
+		}
+	},
+	"flush": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 4,
+					"var:overlap": 0
+				}
+			}
+		}
+	},
+	"deepest": {
+		"props": {
+			"eyebrow": "About the practice",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Appointments are one-to-one, never rushed"
+				},
+				{
+					"id": "item-2",
+					"text": "Step-free access and a quiet waiting area"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-spoken explanations, in writing if you like"
+				}
+			],
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"linkLabel": "Meet the team",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/team"
+			}
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8,
+					"var:overlap": 1.5
 				}
 			}
 		}

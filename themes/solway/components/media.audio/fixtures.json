@@ -198,5 +198,378 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"title": "",
+			"artist": "",
+			"transcriptLabel": "",
+			"downloadLabel": ""
+		}
+	},
+	"empty-transcript": {
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "   "
+						}
+					]
+				}
+			],
+			"title": "Introduction"
+		}
+	},
+	"no-source": {
+		"props": {
+			"title": "Walk through the studio"
+		}
+	},
+	"transcript-only": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true
+		}
+	},
+	"with-transcript": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four"
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"rtl": {
+		"props": {
+			"title": "جولة في القاعة",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نلتقي في القاعة الكبيرة إلى يسار المدخل. يمكنكم استعارة الحصائر قبل بدء الدرس."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "قراءة النص",
+			"transcriptOpen": true,
+			"heading": "أهلًا بك في الاستوديو",
+			"lead": "تعرّف على مدرّسك قبل الحصة الأولى.",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "جيس، الحلقة الرابعة"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"long-label": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"transcriptLabel": "Read the full transcript of the recording in plain text",
+			"transcriptOpen": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty-label": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"transcriptLabel": ""
+		}
+	},
+	"narrow": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"transcriptOpen": true
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
+	},
+	"open-transcript": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"transcriptOpen": true
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"external-no-download": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"showDownload": true,
+			"downloadLabel": "Save this episode"
+		}
+	},
+	"remote-only": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			}
+		}
+	},
+	"column": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"transcriptOpen": true
+		},
+		"variants": {
+			"layout": "column",
+			"tone": "inverse"
+		}
+	},
+	"title-only": {
+		"props": {
+			"heading": "Visit the studio",
+			"headingLevel": "h1"
+		}
+	},
+	"balanced": {
+		"props": {
+			"heading": "Inside the studio",
+			"eyebrow": "First visits",
+			"lead": "Meet your teacher and get to know the room.",
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }

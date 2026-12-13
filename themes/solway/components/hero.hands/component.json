@@ -57,7 +57,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Say what this page helps with.",
+			"default": "Have a look at what happens on a first visit, for you or your child.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -82,7 +82,7 @@
 		"smallText": {
 			"type": "string",
 			"label": "Under the small hand: text",
-			"default": "for a child’s",
+			"default": "for a child’s visit",
 			"sampleDefault": true
 		},
 		"note": {
@@ -305,7 +305,7 @@
 			"default": "opening",
 			"options": {
 				"opening": {
-					"label": "Opening colour"
+					"label": "Opening ground"
 				},
 				"default": {
 					"label": "Page background"

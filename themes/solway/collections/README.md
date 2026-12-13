@@ -25,12 +25,13 @@ The entry layouts open with the theme's `intro.page` in one of its layouts, its 
 | `person-archive` | archive | the index of people, as cards |
 | `person-roster`, `person-roster-everyday`, `person-centered`, `person-portraits` | archive | the same index as a directory, a directory under three drawings of everyday things, round portraits, or tall portraits |
 | `article` | entry | a blog or news post (`kind: 'editorial'`); it is the theme's default entry layout |
+| `journal` | archive | A dated reading list for an editorial collection. A missing picture leaves the words at reading width. |
 
 ## Built-in entry fields they read
 
 `title`, `excerpt` (the one-line summary: use `excerpt`, there is no `summary` field), `featuredImage`, `body`
-(rich text: the longer explanation or biography), `categories`, and for `article` also `publishedAt`, `author`,
-`readingTime`, `tags.links`, `prevEntry`, `nextEntry`, `entryNavLabel`.
+(rich text: the longer explanation or biography), `categories`, and for `article` and `journal` also `publishedAt`, `author`.
+`article` also reads `readingTime`, `tags.links`, `prevEntry`, `nextEntry`, `entryNavLabel`.
 
 Each layout shows only fields its collections have, so a new site starts with nothing to put right. `service-entry`
 leaves out Level, With and the fees link; `service-entry-framed` and `service-entry-picture-first` leave out Level;

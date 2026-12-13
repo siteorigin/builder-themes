@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Memberships and affiliations",
-	"description": "The marks of the professional bodies and associations a practice belongs to, as the owner supplies them: a short label and a still row of logos, or each name as a quiet wordmark where there is no picture. The label sits above the row or, on a wide screen, beside it. With nothing to show the section renders nothing at all. Only for marks the owner is entitled to show.",
+	"description": "Show memberships you have permission to display. Use a logo, the name or both, with an optional public listing and short detail. Set the label above or beside a still row, or list each affiliation on its own line. Empty lists stay off the page.",
 	"category": "social-proof",
 	"tags": [
 		"memberships",
@@ -12,7 +12,10 @@
 		"professional bodies",
 		"accreditation",
 		"strip",
-		"marks"
+		"marks",
+		"register",
+		"directory",
+		"registration"
 	],
 	"icon": "gallery-horizontal",
 	"properties": {
@@ -20,7 +23,8 @@
 			"type": "string",
 			"label": "Label",
 			"default": "Memberships and affiliations",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 128
 		},
 		"logos": {
 			"type": "list",
@@ -32,7 +36,8 @@
 					"label": "Name",
 					"default": "Membership name",
 					"sampleDefault": true,
-					"description": "Shown as a wordmark when there is no logo, and read out as the logo’s description."
+					"description": "Shown if there is no picture. When the logo stands alone, its name doubles as its description.",
+					"maxLength": 200
 				},
 				"logo": {
 					"type": "image",
@@ -42,6 +47,22 @@
 						"alt": ""
 					},
 					"description": "The body’s own logo, used only where the owner is entitled to show it."
+				},
+				"detail": {
+					"type": "string",
+					"label": "Membership detail",
+					"default": "",
+					"description": "Only add a public detail the visitor can check, such as your registration number.",
+					"maxLength": 160
+				},
+				"link": {
+					"type": "link",
+					"label": "Public listing",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Link to your own entry in a directory or professional register. Give the entry a name or the logo an image description."
 				}
 			},
 			"default": [
@@ -51,6 +72,11 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"detail": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -59,6 +85,11 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"detail": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -67,6 +98,11 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"detail": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
@@ -74,12 +110,64 @@
 			"min": 0,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"showNames": {
+			"type": "boolean",
+			"label": "Show names with logos",
+			"default": false,
+			"description": "Marks without a picture always show their name. A decorative picture also keeps the name visible.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "register"
+					},
+					"value": true
+				}
+			]
+		},
+		"backing": {
+			"type": "enum",
+			"label": "Behind each logo",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "Section colour"
+				},
+				{
+					"value": "light",
+					"label": "Light paper"
+				},
+				{
+					"value": "dark",
+					"label": "Dark paper"
+				}
+			],
+			"description": "Give transparent logos a ground they will stand out on.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "tone",
+						"equals": "inverse"
+					},
+					"value": "light"
+				},
+				{
+					"when": {
+						"axis": "tone",
+						"equals": "opening"
+					},
+					"value": "light"
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"heading",
 		"logos.name",
-		"logos.logo"
+		"logos.logo",
+		"logos.detail"
 	],
 	"outline": {
 		"root": {
@@ -126,8 +214,22 @@
 											"when": {
 												"$item": "name"
 											}
+										},
+										{
+											"kind": "text",
+											"tag": "span",
+											"id": "detail",
+											"text": {
+												"$item": "detail"
+											},
+											"when": {
+												"$item": "detail"
+											}
 										}
-									]
+									],
+									"link": {
+										"$item": "link"
+									}
 								}
 							]
 						}
@@ -182,11 +284,41 @@
 		},
 		"wordmark": {
 			"nodeId": "wordmark",
-			"label": "Wordmark",
+			"label": "Name",
 			"styleControls": [
 				"textStyle",
 				"color",
-				"fontFamily"
+				"fontFamily",
+				"maxWidth"
+			],
+			"list": "logos"
+		},
+		"mark": {
+			"nodeId": "mark",
+			"label": "Name and logo",
+			"styleControls": [
+				"gap"
+			],
+			"list": "logos"
+		},
+		"paper": {
+			"nodeId": "paper",
+			"label": "Logo backing",
+			"styleControls": [
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "logos"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Membership detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			],
 			"list": "logos"
 		}
@@ -198,13 +330,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -218,6 +353,9 @@
 				},
 				"inline": {
 					"label": "Label beside the row"
+				},
+				"register": {
+					"label": "Register with ruled rows"
 				}
 			}
 		}
@@ -229,7 +367,8 @@
 				"heading": "We belong to",
 				"logos": [
 					{
-						"name": "A national dental association"
+						"name": "A national dental association",
+						"detail": "Public membership number"
 					},
 					{
 						"name": "A local practice network"

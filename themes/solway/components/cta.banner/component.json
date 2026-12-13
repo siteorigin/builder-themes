@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Appointment panel",
-	"description": "The closing step of a page as the appointment invitation: a heading and lead on a panel in the opening ground, and the visit card crossing its foot with the practical details, one primary action, and a call or email alternative. Tinted, white, brand and dark panels; two layouts keep everything on the panel instead. Four more drop the panel, each for a different practice: Quiet (the link is a sentence on the page), Strip (the action fills a band), Phone (the number itself, large) and Question (a question at full size with one button). Keep to one of them across a site.",
+	"description": "A closing invitation with one main action and an alternative way to get in touch. Keep the practical details on a visit card or below the words. For a simpler ending, use a quiet sentence, a full-width link, a large phone number or a single question.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -76,7 +76,8 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Shown when both the label and the link are set."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -91,7 +92,7 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"description": "A quieter second action, shown as a text link with an arrow.",
+			"description": "Shown when both the label and the link are set.",
 			"group": "Actions"
 		},
 		"secondaryLink": {
@@ -103,12 +104,18 @@
 			},
 			"group": "Actions"
 		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show fact icons",
+			"default": true,
+			"group": "Details"
+		},
 		"facts": {
 			"type": "list",
 			"label": "Practical details",
 			"itemLabel": "Fact",
 			"group": "Details",
-			"description": "Hours, place or how long a call takes: each a line icon and a few words, beside the words from desktop and below them on a phone. Leave it empty for a panel of words and a button.",
+			"description": "A few words about the place, hours or length of a call. Clear the list for a simple invitation.",
 			"fields": {
 				"icon": {
 					"type": "icon",
@@ -157,7 +164,7 @@
 			"label": "Alternative: link text",
 			"default": "",
 			"group": "Details",
-			"description": "A phone number or email address, as it should read. It shows only when it also has a link."
+			"description": "Shown when both the label and the link are set."
 		},
 		"altLink": {
 			"type": "link",
@@ -557,16 +564,16 @@
 					"label": "Opening ground"
 				},
 				"default": {
-					"label": "White panel"
+					"label": "Page background"
 				},
 				"muted": {
-					"label": "Tinted panel"
+					"label": "Soft background"
 				},
 				"brand": {
-					"label": "Brand panel"
+					"label": "Brand"
 				},
 				"inverse": {
-					"label": "Dark panel"
+					"label": "Dark"
 				}
 			}
 		},
@@ -660,5 +667,28 @@
 				"tone": "muted"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"altLabel": {
+			"has": [
+				"altLink"
+			]
+		},
+		"altNote": {
+			"has": [
+				"altLink",
+				"altLabel"
+			]
+		}
+	}
 }

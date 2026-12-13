@@ -104,9 +104,9 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       lead: 'Each service starts with a conversation, so you can see what suits you before you decide.',
       showIcons: false,
       items: [
-        { icon: 'message-circle', title: 'Individual sessions', description: 'One-to-one time to talk through what is on your mind and what you would like to change.', suits: 'Adults who want regular, private support.', person: '', duration: '50 minutes', format: 'In person or online', linkLabel: 'Find out more', link: '/services/' },
-        { icon: 'heart', title: 'Couples sessions', description: 'A calm space for two people to be heard and to find a way forward together.', suits: 'Partners who would like help talking.', person: '', duration: '60 minutes', format: 'In person', linkLabel: '', link: '' },
-        { icon: 'calendar', title: 'A first conversation', description: 'A short call to say what you are looking for and ask anything before you book.', suits: 'Anyone unsure where to start.', person: '', duration: '15 minutes', format: 'Phone or video', linkLabel: '', link: '' }
+        { icon: 'message-circle', title: 'Individual sessions', description: 'One-to-one time to talk through what is on your mind and what you would like to change.', suits: 'Adults who want regular, private support.', person: '', duration: '50 minutes', format: 'In person or online', fee: '', linkLabel: 'Find out more', link: '/services/' },
+        { icon: 'heart', title: 'Couples sessions', description: 'A calm space for two people to be heard and to find a way forward together.', suits: 'Partners who would like help talking.', person: '', duration: '60 minutes', format: 'In person', fee: '', linkLabel: '', link: '' },
+        { icon: 'calendar', title: 'A first conversation', description: 'A short call to say what you are looking for and ask anything before you book.', suits: 'Anyone unsure where to start.', person: '', duration: '15 minutes', format: 'Phone or video', fee: '', linkLabel: '', link: '' }
       ]
     }
   },
@@ -120,8 +120,8 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       heading: 'What a visit involves',
       lead: 'Two of the ways we work with people.',
       items: [
-        { eyebrow: 'In the room', title: 'Hands-on treatment', text: 'We explain what we find, treat the area that is troubling you and show you what to do between visits.', suits: 'People with a new or long-standing ache or strain.', duration: '45 minutes', format: 'In person', image: NO_IMAGE, side: 'end', linkLabel: 'Request an appointment', link: '/contact/' },
-        { eyebrow: 'From home', title: 'Online follow-up', text: 'A short video call to review how things are going and adjust the plan.', suits: 'People who have already been seen and cannot travel.', duration: '30 minutes', format: 'Online', image: NO_IMAGE, side: 'start', linkLabel: '', link: '' }
+        { eyebrow: 'In the room', title: 'Hands-on treatment', text: 'We explain what we find, treat the area that is troubling you and show you what to do between visits.', suits: 'People with a new or long-standing ache or strain.', duration: '45 minutes', format: 'In person', fee: '', image: NO_IMAGE, side: 'auto', linkLabel: 'Request an appointment', link: '/contact/' },
+        { eyebrow: 'From home', title: 'Online follow-up', text: 'A short video call to review how things are going and adjust the plan.', suits: 'People who have already been seen and cannot travel.', duration: '30 minutes', format: 'Online', fee: '', image: NO_IMAGE, side: 'auto', linkLabel: '', link: '' }
       ]
     }
   },
@@ -256,6 +256,8 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     props: {
       eyebrow: '',
       heading: 'Class timetable',
+      filterBy: 'day',
+      allLabel: 'Whole week',
       lead: 'Classes repeat every week. Find a day and a time that suits you.',
       items: [
         { day: 'Monday', time: '7:30–8:30 am', title: 'Morning flow', details: 'A steady, full-body yoga class to start the week.', place: 'Studio 1', level: 'All levels', format: 'Mat', linkLabel: '', link: '' },
@@ -306,6 +308,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
         { question: 'How long is a first appointment?', answer: [{ type: 'p', spans: [{ text: 'About an hour, so there is time to talk and to agree what happens next.' }] }] },
         { question: 'What if I need to change my appointment?', answer: [{ type: 'p', spans: [{ text: 'Let us know at least 24 hours before and we will find another time.' }] }] }
       ],
+      startingState: 'first',
       structuredData: true
     }
   },
@@ -313,7 +316,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     id: 'contact-form-appointment-request',
     componentId: 'contact.form',
     keywords: ['contact', 'form', 'enquiry', 'request', 'appointment', 'message', 'book', 'booking', 'email'],
-    description: 'An appointment request form; the endpoint is left empty until the site owner connects one, and it asks for no medical history',
+    description: 'An appointment request with a privacy notice. Leave the endpoint empty until the site owner supplies one.',
     props: {
       eyebrow: '',
       heading: 'Ask about an appointment',
@@ -330,7 +333,8 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       submitLabel: 'Send request',
       successMessage: 'Thank you. We will reply to arrange a time.',
       errorMessage: 'Your request could not be sent. Please try again, or phone us.',
-      note: 'Please do not include medical history or other private details here; we will ask when we speak.'
+      note: 'Please leave out medical history and other private details. We will ask when we speak.',
+      privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply and agree an appointment time.' }] }]
     }
   },
   {
@@ -382,8 +386,9 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       eyebrow: '',
       heading: 'Find us',
       lead: 'We are a short walk from the station, with parking on the street outside.',
-      provider: 'openstreetmap',
+      provider: 'google',
       address: '12 Harbour Lane, Solway',
+      caption: 'Use the green door beside the bookshop.',
       title: 'Map of the practice'
     }
   },

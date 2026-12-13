@@ -1,6 +1,125 @@
 {
-	"whole": { "props": { "title": "Physiotherapy in Brookfield", "lead": "You see the same physiotherapist each time, and leave with a plan you understand.", "primaryLabel": "Request an appointment", "primaryLink": { "type": "url", "target": "https://example.com" }, "note": "Your first 45 minutes cost £65." } },
-	"long": { "props": { "first": "Show me how you sit", "second": "and how you get yourself up", "third": "from your own kitchen chair.", "title": "A physiotherapy practice with a longer name in Brookfield and Linden Green", "lead": "A longer line about who it is for, which runs over a few lines on a phone and has to share the foot with the button.", "primaryLabel": "Request an appointment", "primaryLink": { "type": "url", "target": "https://example.com" }, "note": "A longer note about what a first appointment costs." } },
-	"sentence-only": { "props": { "title": "" } },
-	"every-size": { "props": { "primaryLabel": "Request an appointment", "primaryLink": { "type": "url", "target": "https://example.com" } }, "overrides": { "root": { "base": { "paddingBlock": "7rem" } }, "container": { "base": { "rowGap": "3rem" } }, "drawing": { "base": { "var:scale": 0.7 } } } }
+	"whole": {
+		"props": {
+			"title": "Physiotherapy in Brookfield",
+			"lead": "You see the same physiotherapist each time, and leave with a plan you understand.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"note": "Your first 45 minutes cost £65."
+		}
+	},
+	"long": {
+		"props": {
+			"first": "Show me how you sit",
+			"second": "and how you get yourself up",
+			"third": "from your own kitchen chair.",
+			"title": "A physiotherapy practice with a longer name in Brookfield and Linden Green",
+			"lead": "A longer line about who it is for, which runs over a few lines on a phone and has to share the foot with the button.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"note": "A longer note about what a first appointment costs."
+		}
+	},
+	"sentence-only": {
+		"props": {
+			"title": ""
+		}
+	},
+	"every-size": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			},
+			"drawing": {
+				"base": {
+					"var:scale": 0.7
+				}
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"first": "أرني",
+			"second": "كيف",
+			"third": "تقف.",
+			"title": "عيادة العلاج الطبيعي",
+			"lead": "أخبرنا كيف تمضي يومك.",
+			"note": "موعد أول من ٤٥ دقيقة",
+			"primaryLabel": "طلب موعد",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"first": "",
+			"second": "",
+			"third": "",
+			"title": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"note": ""
+		}
+	},
+	"page-with-no-link": {
+		"props": {
+			"first": "Take a seat.",
+			"second": "",
+			"third": "Then stand.",
+			"title": "",
+			"lead": "",
+			"note": "Start where you feel comfortable.",
+			"primaryLabel": "Speak to the practice"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"one-phrase": {
+		"props": {
+			"first": "",
+			"second": "Your first visit.",
+			"third": "",
+			"title": ""
+		}
+	},
+	"actions-only": {
+		"props": {
+			"title": "",
+			"lead": "",
+			"primaryLabel": "Ask us about your first appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "We’ll call you back to find a time that works."
+		}
+	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "How to reach a practice in a hairline list: phone, email and address with line icons and tel and mailto links, opening hours as day and time rows, and an optional directions link. Anything left empty is omitted. There is no form. Other layouts set contact and hours in two columns, put the hours on the visit card over a coloured panel, or set the first detail (a phone number) at headline size; the last two can open a contact page with Heading 1.",
+	"description": "Phone, email, address and opening hours. Put the hours next to the contact details or on a visit card over a photo of the place. Use the large first detail to put a phone number first.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -60,13 +60,13 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose the level in the page outline. Use Heading 1 for the page title only. It also uses the page title style.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Call, email or call in. We usually reply within one working day.",
+			"default": "Call or email to arrange a visit. You’ll find us on Harbour Lane, opposite the library.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -205,7 +205,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Add a destination to show the button."
 		},
 		"actionLink": {
 			"type": "link",
@@ -230,7 +231,7 @@
 					"label": "Outlined button"
 				}
 			],
-			"description": "Filled for the page's appointment or enquiry action; outlined for a way to read more, so the filled button always means the next step.",
+			"description": "Use a filled button for the main appointment or enquiry link. An outline suits a secondary action.",
 			"group": "Action"
 		},
 		"actionOn": {
@@ -258,7 +259,30 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "An optional picture of the place. With the hours on a card it stands behind the card; elsewhere it has a frame of its own."
+			"description": "A picture of the place. In the panel layout it fills the space behind the hours. Keep the important detail near the top of the frame."
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show contact icons",
+			"default": true,
+			"description": "Hide the icons without clearing them. The first detail in the large layout always stands on its own."
+		},
+		"hoursStyle": {
+			"type": "enum",
+			"label": "Day and time",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Side by side when they fit"
+				},
+				{
+					"value": "stack",
+					"label": "Time under the day"
+				}
+			],
+			"group": "Hours",
+			"description": "Stack the times for split shifts or longer notes about availability."
 		}
 	},
 	"copyFields": [
@@ -614,8 +638,12 @@
 			"nodeId": "hoursRow",
 			"label": "Opening hours row",
 			"styleControls": [
-				"paddingBlock"
-			]
+				"paddingBlock",
+				"background",
+				"color",
+				"paddingInline"
+			],
+			"list": "hours"
 		},
 		"directions": {
 			"nodeId": "directions",
@@ -674,13 +702,15 @@
 				"objectPosition",
 				"parallax",
 				"radius",
-				"shadow"
+				"shadow",
+				"scale",
+				"transition"
 			]
 		}
 	},
 	"examples": [
 		{
-			"description": "A dental practice’s contact details with opening hours and directions.",
+			"description": "A dental practice’s contact details and opening hours.",
 			"props": {
 				"heading": "Find us",
 				"lead": "Parkside Dental is on the corner of Mill Road, opposite the library.",
@@ -717,12 +747,7 @@
 						"day": "Friday",
 						"time": "8:30 am – 1:00 pm"
 					}
-				],
-				"directionsLabel": "Get directions",
-				"directionsLink": {
-					"type": "url",
-					"target": "https://example.com/map"
-				}
+				]
 			}
 		}
 	],
@@ -759,7 +784,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -791,5 +816,20 @@
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"directionsLabel": {
+			"has": [
+				"directionsLink"
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
+	]
 }

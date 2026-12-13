@@ -1,15 +1,8 @@
 <script>
-	/**
-	 * Map, plain: an eyebrow, a heading and supporting copy, then one place on an OpenStreetMap or Google Maps map in the
-	 * site's runtime map frame, with its address and a link to directions. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 *
-	 * The frame shows a placeholder with a Show map button that names the place and the provider, and loads the
-	 * provider's map only when a visitor presses it; the directions link works without it. Settings that name no place
-	 * show no map.
-	 */
+	/** Use the same place check as MapFrame. An incomplete pin stays in Edit until it has both coordinates. */
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
+	import { readMap } from '../runtime/map.js';
 
 	let {
 		eyebrow = '',
@@ -21,27 +14,28 @@
 		latitude = '',
 		longitude = '',
 		title = '',
+		caption = '',
 		variant_tone = 'default',
+		variant_layout = 'beside',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
-		so_editing = false,
 		class: className = ''
 	} = $props();
-	const placed = $derived(has(address) || (has(latitude) && has(longitude)));
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const ready = $derived(!!readMap({ provider, address, latitude, longitude }));
 </script>
 
-<!-- With no place yet the section is left out, unless its heading is the page's own title. -->
-{#if placed || so_editing || (headingLevel === 'h1' && has(heading))}
+<!-- Keep a page title even when the map is missing. -->
+{#if ready || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
-	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
+	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, `map-section--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['map-section__inner', 'so-container', so_o?.container]}>
-		{#if hasIntro}
+	<div class={['map-section__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['map-section__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -50,53 +44,48 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+		{#if ready || so_editing}
+			<figure class={['map-section__body', so_o?.body]}>
+				<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-section__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
+		{/if}
 	</div>
 </section>
 {/if}
 
 <style>
-	:where(.map-section) {
-		--sx-quiet: var(--so-color-muted);
-		--sx-rule: var(--so-color-border);
-		--sx-panel: var(--so-color-surface);
-	}
-	/* Each tone paints its ground; the quiet text, hairline and panel ground follow it. */
-	:where(.map-section--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
-	}
-	:where(.map-section--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.map-section--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
-		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
-	}
 	.map-section {
-		align-content: center;
 		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+		align-content: center;
 	}
-
-	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.map-section:where(.map-section--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.map-section:where(.map-section--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
 	.map-section__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 40rem;
-		margin-block-end: var(--so-space-2xl);
+		min-width: 0;
 	}
 	.map-section__eyebrow {
-		color: var(--so-surface-ink, var(--so-color-brand));
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.map-section--tone-inverse) .map-section__eyebrow {
+		color: var(--so-color-accent);
 	}
 	.map-section__heading {
 		font-family: var(--so-text-h2-family);
@@ -104,18 +93,148 @@
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform);
+		text-transform: var(--so-text-h2-transform, none);
+		max-width: var(--so-container-reading);
+		text-wrap: balance;
 	}
 	.map-section__lead {
-		max-width: 34em;
-		color: var(--sx-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		margin-block-start: var(--so-space-xs);
+		max-width: 27em;
+		color: var(--so-color-muted);
+	}
+	:where(.map-section--tone-inverse) .map-section__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+	.map-section:where(.map-section--tone-opening) {
+		background: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	:where(.map-section--tone-opening) .map-section__eyebrow {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
+	:where(.map-section--tone-opening) .map-section__lead {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
 	}
 	.map-section__inner {
+		--map-section-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl) var(--so-grid-gutter);
+		max-width: var(--so-container-content);
+		width: 100%;
+		min-width: 0;
+		margin-inline: auto;
+	}
+	.map-section__intro {
+		max-width: var(--so-container-reading);
+	}
+	:where(.map-section--layout-column) .map-section__inner {
+		max-width: var(--so-container-reading);
+	}
+	@media (min-width: 768px) {
+		:where(.map-section--layout-beside) .map-section__inner {
+			flex-flow: row wrap;
+			align-items: start;
+		}
+		:where(.map-section--layout-beside) .map-section__intro {
+			flex: 1 0 max(min(100%, 16rem), (100% - var(--so-grid-gutter)) * var(--map-section-split) / 12);
+		}
+		:where(.map-section--layout-beside) .map-section__body {
+			flex: 1 1 max(min(100%, 22rem), (100% - var(--so-grid-gutter)) * (12 - var(--map-section-split)) / 12);
+		}
+	}
+	.map-section__body {
 		display: grid;
+		gap: var(--so-space-sm);
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		min-width: 0;
+		width: 100%;
+	}
+	.map-section__caption {
+		max-width: 32em;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
+	:where(.map-section--tone-default, .map-section--tone-muted) .map-section__caption {
+		color: var(--so-color-muted);
+	}
+	:where(.map-section--tone-opening) .map-section__caption {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	:where(.map-section--tone-inverse) .map-section__caption {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+	/* Group the address and provider on one legible card. The whole street pattern is still a target. */
+	@media screen {
+		.map-section :global(button:where(.so-map__show)) {
+			place-self: center;
+			width: fit-content;
+			max-width: calc(100% - 2 * var(--so-space-sm));
+			margin-block: var(--so-space-sm);
+			padding: var(--so-space-md);
+			gap: var(--so-space-xs);
+			background: var(--so-color-surface);
+			color: var(--so-color-text);
+			border-radius: var(--so-radius-md);
+			box-shadow: var(--so-shadow-sm);
+		}
+		.map-section :global(button:where(.so-map__show))::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+		}
+		.map-section:where(.map-section--tone-inverse) :global(button:where(.so-map__show)) {
+			background: var(--so-color-inverse);
+			color: var(--so-color-on-inverse);
+		}
+		.map-section :global(span:where(.so-map__note)) {
+			max-width: 100%;
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+		}
+	}
+	.map-section :global(:where(.so-map__address)) {
+		max-width: 100%;
+		unicode-bidi: plaintext;
+	}
+	/* The action still works before the visitor loads anything from the provider. */
+	.map-section :global(a:where(.so-map__directions)) {
+		max-width: 100%;
+		font-weight: var(--so-text-button-weight);
+		text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+	}
+	@media screen {
+		.map-section :global(a:where(.so-map__directions))::after {
+			content: '→';
+			content: '→' / '';
+			margin-inline-start: 0.4em;
+			position: relative;
+			inset-inline-start: 0;
+		}
+		.map-section :global(a:where(.so-map__directions:dir(rtl)))::after {
+			content: '←';
+			content: '←' / '';
+		}
+	}
+	@media (hover: hover) {
+		.map-section :global(a:where(.so-map__directions:hover)) {
+			text-decoration-color: currentColor;
+		}
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.map-section :global(a:where(.so-map__directions))::after {
+			transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.map-section :global(a:where(.so-map__directions:hover))::after {
+			inset-inline-start: 3px;
+		}
 	}
 </style>

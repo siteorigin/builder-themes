@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose the nearest place. You will see what helps, and who you would see.",
+			"default": "Tell us where you notice it most and what it stops you doing.",
 			"multiline": true,
 			"sampleDefault": true,
 			"group": "Text"
@@ -155,9 +155,10 @@
 		"othersLabel": {
 			"type": "string",
 			"label": "Label for the other reasons",
-			"default": "Or it is not one place",
+			"default": "Other reasons people come",
 			"description": "The line over the reasons that are not one place. Clear it to show them alone.",
-			"group": "Text"
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"others": {
 			"type": "list",
@@ -503,6 +504,15 @@
 				"color"
 			],
 			"list": "others"
+		},
+		"othersLabel": {
+			"nodeId": "othersLabel",
+			"label": "Other reasons heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -526,13 +536,29 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Question beside the spine"
+				},
+				"stack": {
+					"label": "Question above the spine"
 				}
 			}
 		}

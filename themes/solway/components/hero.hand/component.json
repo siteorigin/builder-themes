@@ -63,7 +63,7 @@
 		"title": {
 			"type": "string",
 			"label": "Who you are",
-			"default": "Say who you are and where",
+			"default": "Dentists in Linden Green",
 			"description": "What the business is and where, in a line.",
 			"sampleDefault": true
 		},
@@ -103,12 +103,18 @@
 			},
 			"group": "Actions"
 		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show fact icons",
+			"default": true,
+			"group": "Practical details"
+		},
 		"facts": {
 			"type": "list",
 			"label": "Practical facts",
 			"itemLabel": "Fact",
 			"group": "Practical details",
-			"description": "A few words each on where, how long and how to get in, along the foot of the opening. Leave the list empty and the line goes.",
+			"description": "A few words each on where, how long and how to get in, along the foot of the opening.",
 			"fields": {
 				"icon": {
 					"type": "icon",
@@ -412,7 +418,7 @@
 			"default": "opening",
 			"options": {
 				"opening": {
-					"label": "Opening"
+					"label": "Opening ground"
 				},
 				"default": {
 					"label": "Page background"

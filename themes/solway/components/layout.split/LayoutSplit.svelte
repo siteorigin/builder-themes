@@ -7,6 +7,8 @@
 	 * shows between them: no cards unless the author asks for one.
 	 */
 	let {
+		dividerColor = 'var(--so-color-border)',
+		reserveEmpty = false,
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
@@ -19,30 +21,40 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	// An empty slot gets a drop area in Edit. On the site a single filled side can use the whole row.
+	const paired = $derived(reserveEmpty || (slot_primary && slot_secondary));
+	const customRule = $derived(dividerColor === 'var(--so-color-border)' ? undefined : dividerColor);
 </script>
 
+{#if reserveEmpty || slot_primary || slot_secondary}
 <section
 	class={[
 		'split',
 		'so-section',
 		`split--tone-${variant_tone}`,
-		`split--divider-${variant_divider}`,
+		paired && `split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
 		`split--side-${variant_side}`,
 		so_o?.root,
 		className
 	]}
+	style:--split-rule={customRule}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['split__container', so_o?.container]}>
-		<div class={['split__primary', so_o?.primary]}>
-			{@render slot_primary?.()}
-		</div>
-		<div class={['split__secondary', so_o?.secondary]}>
-			{@render slot_secondary?.()}
-		</div>
+		{#if reserveEmpty || slot_primary}
+			<div class={['split__primary', so_o?.primary]}>
+				{@render slot_primary?.()}
+			</div>
+		{/if}
+		{#if reserveEmpty || slot_secondary}
+			<div class={['split__secondary', so_o?.secondary]}>
+				{@render slot_secondary?.()}
+			</div>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.split {
@@ -60,11 +72,19 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The Columns' split: how many of twelve columns Primary takes beside Secondary. */
+	.split:where(.split--tone-opening) {
+		background: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.split:where(.split--tone-brand) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+
+	/* The primary width is a share of twelve, even on a site grid with a different count. */
 	.split__container {
 		--split-share: 6;
-	}
-	.split__container {
+		container: split-columns / inline-size;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -78,6 +98,13 @@
 		flex-direction: column;
 		gap: var(--so-space-md);
 		min-width: 0;
+		container-type: inline-size;
+	}
+	:where(.split__primary, .split__secondary) > :global(*) {
+		min-width: 0;
+	}
+	:where(.split__primary, .split__secondary) > :global(p) {
+		max-width: 27em;
 	}
 
 	@media (min-width: 768px) {
@@ -98,21 +125,37 @@
 			order: 1;
 		}
 
+		:is(.split__primary, .split__secondary):where(:only-child) {
+			grid-column: 1 / -1;
+		}
+
 		/* The hairline runs down the gap between the columns, on whichever column is second. */
 		.split__secondary:where(.split--divider-line:not(.split--side-end) .split__secondary),
 		.split__primary:where(.split--divider-line.split--side-end .split__primary) {
 			padding-inline-start: var(--so-space-lg);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 18%, var(--so-color-border));
+			border-inline-start: 1px solid var(--split-rule, color-mix(in srgb, currentColor 18%, var(--so-color-border)));
 		}
-		:where(.split--tone-inverse) .split__secondary:where(.split--divider-line .split__secondary),
-		:where(.split--tone-inverse) .split__primary:where(.split--divider-line .split__primary) {
-			border-color: color-mix(in srgb, currentColor 24%, transparent);
+		:where(.split--tone-inverse, .split--tone-brand, .split--tone-opening) .split__secondary:where(.split--divider-line .split__secondary),
+		:where(.split--tone-inverse, .split--tone-brand, .split--tone-opening) .split__primary:where(.split--divider-line .split__primary) {
+			border-color: var(--split-rule, color-mix(in srgb, currentColor 24%, transparent));
 		}
 
 		/* A Secondary that stays in view sits just beneath the header as the page scrolls. */
 		.split__secondary:where(.split--sticky-pin-secondary .split__secondary) {
 			position: sticky;
-			top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+	}
+	/* At the two furthest splits a tablet would leave a card barely a line wide. Keep the full share for
+	   the next size, and stack in reading order until there is room. */
+	@container split-columns (width < 56rem) and (style(--split-share: 3) or style(--split-share: 9)) {
+		.split__primary,
+		.split__secondary {
+			grid-column: 1 / -1;
+			order: 0;
+			position: static;
+			padding-inline-start: 0;
+			border-inline-start: 0;
 		}
 	}
 </style>

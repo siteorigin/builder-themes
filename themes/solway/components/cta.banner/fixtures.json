@@ -303,15 +303,16 @@
 			"facts": [
 				{
 					"id": "f1",
-					"icon": "",
+					"icon": "clock",
 					"label": "45 minutes"
 				},
 				{
 					"id": "f2",
-					"icon": "",
+					"icon": "calendar",
 					"label": "£65, paid on the day"
 				}
-			]
+			],
+			"showIcons": false
 		}
 	},
 	"quiet-long": {
@@ -337,12 +338,12 @@
 			"facts": [
 				{
 					"id": "f1",
-					"icon": "",
+					"icon": "clock",
 					"label": "45 minutes"
 				},
 				{
 					"id": "f2",
-					"icon": "",
+					"icon": "calendar",
 					"label": "£65, paid on the day"
 				}
 			],
@@ -350,7 +351,8 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/fees"
-			}
+			},
+			"showIcons": false
 		}
 	},
 	"strip": {
@@ -376,15 +378,16 @@
 			"facts": [
 				{
 					"id": "f1",
-					"icon": "",
+					"icon": "clock",
 					"label": "45 minutes"
 				},
 				{
 					"id": "f2",
-					"icon": "",
+					"icon": "calendar",
 					"label": "£65, paid on the day"
 				}
-			]
+			],
+			"showIcons": false
 		}
 	},
 	"strip-long": {
@@ -410,12 +413,12 @@
 			"facts": [
 				{
 					"id": "f1",
-					"icon": "",
+					"icon": "clock",
 					"label": "45 minutes"
 				},
 				{
 					"id": "f2",
-					"icon": "",
+					"icon": "calendar",
 					"label": "£65, paid on the day"
 				}
 			],
@@ -423,7 +426,8 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/fees"
-			}
+			},
+			"showIcons": false
 		}
 	},
 	"phone": {
@@ -449,15 +453,16 @@
 			"facts": [
 				{
 					"id": "f1",
-					"icon": "",
+					"icon": "clock",
 					"label": "45 minutes"
 				},
 				{
 					"id": "f2",
-					"icon": "",
+					"icon": "calendar",
 					"label": "£65, paid on the day"
 				}
-			]
+			],
+			"showIcons": false
 		}
 	},
 	"phone-long": {
@@ -483,12 +488,12 @@
 			"facts": [
 				{
 					"id": "f1",
-					"icon": "",
+					"icon": "clock",
 					"label": "45 minutes"
 				},
 				{
 					"id": "f2",
-					"icon": "",
+					"icon": "calendar",
 					"label": "£65, paid on the day"
 				}
 			],
@@ -496,7 +501,8 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/fees"
-			}
+			},
+			"showIcons": false
 		}
 	},
 	"question": {
@@ -522,15 +528,16 @@
 			"facts": [
 				{
 					"id": "f1",
-					"icon": "",
+					"icon": "clock",
 					"label": "45 minutes"
 				},
 				{
 					"id": "f2",
-					"icon": "",
+					"icon": "calendar",
 					"label": "£65, paid on the day"
 				}
-			]
+			],
+			"showIcons": false
 		}
 	},
 	"question-long": {
@@ -556,12 +563,12 @@
 			"facts": [
 				{
 					"id": "f1",
-					"icon": "",
+					"icon": "clock",
 					"label": "45 minutes"
 				},
 				{
 					"id": "f2",
-					"icon": "",
+					"icon": "calendar",
 					"label": "£65, paid on the day"
 				}
 			],
@@ -569,7 +576,8 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/fees"
-			}
+			},
+			"showIcons": false
 		}
 	},
 	"phone-column-least": {
@@ -595,15 +603,16 @@
 			"facts": [
 				{
 					"id": "f1",
-					"icon": "",
+					"icon": "clock",
 					"label": "45 minutes"
 				},
 				{
 					"id": "f2",
-					"icon": "",
+					"icon": "calendar",
 					"label": "£65, paid on the day"
 				}
-			]
+			],
+			"showIcons": false
 		},
 		"overrides": {
 			"panel": {
@@ -636,15 +645,16 @@
 			"facts": [
 				{
 					"id": "f1",
-					"icon": "",
+					"icon": "clock",
 					"label": "45 minutes"
 				},
 				{
 					"id": "f2",
-					"icon": "",
+					"icon": "calendar",
 					"label": "£65, paid on the day"
 				}
-			]
+			],
+			"showIcons": false
 		},
 		"overrides": {
 			"panel": {
@@ -782,6 +792,234 @@
 					"minHeight": "28rem"
 				}
 			}
+		}
+	},
+	"muted-actions": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"quiet-opening": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"variants": {
+			"layout": "quiet"
+		}
+	},
+	"quiet-brand": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"variants": {
+			"layout": "quiet",
+			"tone": "brand"
+		}
+	},
+	"quiet-inverse": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"variants": {
+			"layout": "quiet",
+			"tone": "inverse"
+		}
+	},
+	"quiet-muted": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"variants": {
+			"layout": "quiet",
+			"tone": "muted"
+		}
+	},
+	"phone-no-number": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "none",
+				"target": ""
+			},
+			"facts": []
+		},
+		"variants": {
+			"layout": "phone",
+			"tone": "default"
+		}
+	},
+	"strip-rtl": {
+		"props": {
+			"eyebrow": "مكالمة تعارف",
+			"heading": "رتّب مكالمة تعارف قصيرة",
+			"lead": "مكالمة سريعة تخبرنا فيها بما تبحث عنه وتسأل عمّا تشاء. لا التزام بحجز جلسات.",
+			"primaryLabel": "اطلب موعداً",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "تفضّل الحديث؟",
+			"altLabel": "طرق التواصل",
+			"altLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "clock",
+					"label": "المكالمة نحو 15 دقيقة"
+				},
+				{
+					"id": "fact-2",
+					"icon": "calendar",
+					"label": "من الاثنين إلى الجمعة"
+				},
+				{
+					"id": "fact-3",
+					"icon": "map-pin",
+					"label": "ريدلاند، بريستول"
+				}
+			]
+		},
+		"variants": {
+			"layout": "strip",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"question-long-address": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "appointments@thelongstreetphysiotherapypractice.example",
+			"altLink": {
+				"type": "email",
+				"target": "appointments@thelongstreetphysiotherapypractice.example"
+			},
+			"altNote": "Prefer email?"
+		},
+		"variants": {
+			"layout": "question",
+			"tone": "opening"
+		}
+	},
+	"plain-facts": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "clock",
+					"label": "Calls take about 15 minutes"
+				},
+				{
+					"id": "fact-2",
+					"icon": "map-pin",
+					"label": "Redland, Bristol"
+				}
+			],
+			"showIcons": false
 		}
 	}
 }

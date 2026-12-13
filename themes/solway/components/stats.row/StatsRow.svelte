@@ -13,7 +13,8 @@
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'Illustrative figures: replace them with your own.',
+		note = '',
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -24,8 +25,14 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const shown = $derived((items ?? []).filter((item) => (has(item.label) && has(item.value)) || so_editing));
+	// Leave longer fees and ranges more space, and balance two lines of five or six.
+	const wide = $derived(shown.some((item) => String(item.value).length > 5));
+	const columns = $derived(variant_layout === 'three-columns' || shown.length === 5 || shown.length === 6 ? 3 : 4);
 </script>
 
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -40,30 +47,31 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items) || has(note)}
+		{#if shown.length}
 			<div class={['stats__body', so_o?.body]}>
-				{#if has(items)}
-					<dl class={['stats__grid', so_o?.grid]}>
-						{#each items as item (item.id)}
+				<dl data-wide={wide || undefined} data-columns={columns} class={['stats__grid', so_o?.grid]}>
+					{#each items as item (item.id)}
+						{#if shown.includes(item)}
 							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 								<dd class="stats__reading">
-									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
+									<span dir={/\p{L}/u.test(item.value) ? 'auto' : 'ltr'} data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
 								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
 							</div>
-						{/each}
-					</dl>
-				{/if}
+						{/if}
+					{/each}
+				</dl>
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
-/* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
+	/* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
 	.stats {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -86,7 +94,7 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
+	/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
 	.stats__intro {
 		display: flex;
 		flex-direction: column;
@@ -120,7 +128,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		max-width: 34em;
+		max-width: 27em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
 	}
@@ -138,13 +146,22 @@
 		min-width: 0;
 	}
 
-	/* The figures: the number on top, set large with its unit on the same baseline, what it measures beneath, each
-	   figure ruled off from the one before it. Two across on a phone, in one row from tablet up. */
+	/* Auto-fit keeps the rule above each figure and gives every row a readable measure. */
 	.stats__grid {
+		--stats-width: 9;
+		--stats-columns: 4;
+		--stats-min: calc(var(--stats-width) * 1rem);
+		--stats-share: calc((100% - (var(--stats-columns) - 1) * var(--so-space-lg)) / var(--stats-columns));
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--stats-min), var(--stats-share))), 1fr));
 		column-gap: var(--so-space-lg);
 		row-gap: var(--so-space-xl);
+	}
+	.stats__grid:where([data-columns="3"]) {
+		--stats-columns: 3;
+	}
+	.stats__grid:where([data-wide]) {
+		--stats-min: max(15rem, var(--stats-width) * 1rem);
 	}
 	.stats__figure {
 		display: flex;
@@ -171,6 +188,9 @@
 		text-transform: var(--so-text-stat-transform, none);
 		font-variant-numeric: tabular-nums;
 	}
+	.stats__value:where([dir="ltr"]) {
+		unicode-bidi: isolate-override;
+	}
 	.stats__unit {
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -186,46 +206,52 @@
 		color: var(--so-color-muted);
 	}
 	.stats__note {
-		max-width: 40rem;
+		max-width: 27em;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
 	}
-	:where(.stats--tone-inverse) :is(.stats__unit, .stats__context, .stats__note) {
+	:where(.stats--tone-inverse) .stats__unit,
+	:where(.stats--tone-inverse) .stats__context,
+	:where(.stats--tone-inverse) .stats__note {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
-	@media (min-width: 768px) {
-		.stats__grid {
-			grid-auto-flow: column;
-			grid-template-columns: none;
-			grid-auto-columns: minmax(0, 1fr);
-			column-gap: var(--so-space-xl);
-		}
-		:where(.stats--layout-three-columns) .stats__grid {
-			grid-auto-flow: row;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			grid-auto-columns: auto;
-		}
+	:where(.stats--layout-list) .stats__grid {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: var(--so-container-reading);
+		row-gap: var(--so-space-md);
 	}
-
-	/* The Split layout: from desktop the heading is a rail and the figures sit beside it, two across. */
+	:where(.stats--layout-list) .stats__figure {
+		display: grid;
+		grid-template-columns: var(--stats-list-columns, repeat(2, minmax(0, 1fr)));
+		align-items: center;
+		column-gap: var(--so-space-md);
+	}
+	:where(.stats--layout-list) .stats__reading {
+		order: 0;
+		justify-content: var(--stats-list-align, end);
+	}
+	:where(.stats--layout-list) .stats__grid:where([data-wide]) {
+		--stats-list-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+		--stats-list-align: start;
+	}
+	:where(.stats--layout-list) .stats__context {
+		grid-column: 1 / -1;
+	}
 	@media (min-width: 1024px) {
 		:where(.stats--layout-split) .stats__inner {
-			flex-direction: row;
-			gap: var(--so-grid-gutter);
+			flex-flow: row wrap;
+			column-gap: var(--so-grid-gutter);
 		}
 		:where(.stats--layout-split) .stats__intro {
-			flex: 0 0 calc((100% - var(--so-grid-gutter)) * var(--stats-split) / 12);
+			flex: 1 0 max(min(100%, 16rem), (100% - var(--so-grid-gutter)) * var(--stats-split) / 12);
 			min-width: 0;
 		}
 		:where(.stats--layout-split) .stats__body {
-			flex: 1 1 0;
-			padding-inline-start: var(--so-space-xl);
+			flex: 1 1 max(min(100%, 22rem), (100% - var(--so-grid-gutter)) * (12 - var(--stats-split)) / 12);
 		}
 		:where(.stats--layout-split) .stats__grid {
-			grid-auto-flow: row;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-auto-columns: auto;
+			--stats-columns: 2;
 		}
 	}
 </style>

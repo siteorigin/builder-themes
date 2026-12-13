@@ -1,28 +1,23 @@
 /**
  * The Parkside Dental kit (solway-dental): a small independent dental practice, fictional from its address to its
- * team. Home follows the order of an anxious first-time visitor's questions (what do you do, what happens at the
- * first visit, who will I meet, where are you, what does it cost, how do I ask), and the two collections (Treatments,
- * Team) have pages of their own, so every treatment and every person has a detail page that carries scope, format,
- * who sees you, arrangements, fees guidance and one next step.
+ * team. The new patient guide has a read-aloud version for children and a checklist for grown-ups. Fees pairs
+ * check-ups by length, then links back to each of the other treatments. Patient questions covers family visits,
+ * taking a break and organising appointments. Each dentist and treatment has a page of their own.
  *
- * How the facts are held: the address, telephone number and opening hours are the practice's own and are written where
- * they are shown (Home, Location and booking, the footer). The set fees are stated once (`FEE`) and read by both the
- * New patients page's fees list and the treatments that charge them; a treatment priced after an examination says so
- * in words instead. A treatment
- * names who sees you through a reference to the Team (entries have fixed IDs so one can name another), and each entry
- * carries its own appointment link to Location and booking.
+ * The address, contacts, opening hours and set fees are written once. Prices that depend on an examination say so
+ * in words. Each treatment names the people who see you by reference to the Team.
  *
  * Nothing here is proof or a promise: no ratings, no registration numbers, no insurance participation, no guarantees,
  * no emergency availability. The sample fees are illustrative: the owner replaces them (nothing on the page says so, as a
  * visitor would read it).
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
-import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { samplePhone } from './phone';
+import { connect, teamSource } from './connect';
 
-const PHONE = '01632 960 412';
-const PHONE_LINK = { type: 'tel', target: '+441632960412' } as const;
-const EMAIL = 'reception@parkside-dental.example.com';
+const { text: PHONE, link: PHONE_LINK, international: FORM_PHONE } = samplePhone('436');
+const EMAIL = 'reception@parksidedental.example';
 const EMAIL_LINK = { type: 'email', target: EMAIL } as const;
 const ADDRESS = '2 Parkside Terrace, Linden Green';
 const NO_LINK = { type: 'none', target: '' } as const;
@@ -33,9 +28,6 @@ const REQUEST = 'Request an appointment';
 const rows = <T extends object>(prefix: string, items: T[]) => items.map((item, i) => ({ id: `${prefix}-${i + 1}`, ...item }));
 const choices = (prefix: string, labels: string[]) =>
   labels.map((label, i) => ({ id: `${prefix}-${i + 1}`, label, value: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
-
-/** A block (which has no ground of its own) set in a section of the page, in a reading-width column. */
-const section = (b: ContentBuilder, tone: 'default' | 'muted', ...blocks: string[]) => b.place('layout.section', {}, { variant: { tone, width: 'reading' }, slots: { content: blocks } });
 
 const HOURS = [
   { day: 'Monday to Thursday', time: '8:30 am to 5:30 pm' },
@@ -61,7 +53,8 @@ type KitEntry = KitCollection['entries'][number];
 /** An entry with its fixed ID (the Builder's entry.create takes one; the kit's entry type leaves it out). */
 const entry = (entryId: string, e: Record<string, unknown>): KitEntry => ({ entryId, draft: false, ...e }) as unknown as KitEntry;
 
-const BOOKING = { bookingLink: pageLink('location'), bookingLabel: REQUEST };
+const REQUEST_LINK = { ...pageLink('location'), anchor: 'request' };
+const BOOKING = { bookingLink: REQUEST_LINK, bookingLabel: REQUEST };
 
 const PEOPLE = [
   {
@@ -73,7 +66,6 @@ const PEOPLE = [
     role: 'Principal dentist',
     specialisms: 'Adults: check-ups, fillings and longer treatment plans',
     image: 'dental-1',
-    excerpt: 'Leads the practice and sees adults for check-ups, fillings and longer treatment plans.',
     body: [
       'Helen leads the practice and sees most of our adult patients. She likes appointments with room to talk: what you have noticed, what worries you, and what you would like to happen next.',
       '## How she works',
@@ -91,7 +83,6 @@ const PEOPLE = [
     role: 'Dentist',
     specialisms: 'Children, families and anyone taking a first visit slowly',
     image: 'dental-2',
-    excerpt: 'Sees children and families, and anyone who would like to take a first visit slowly.',
     body: [
       'Samuel sees many of our younger patients, and families who like to book together. He is happy to start with a short visit that is only a chat and a look around.',
       '## How he works',
@@ -109,24 +100,23 @@ const PEOPLE = [
     role: 'Dental hygienist',
     specialisms: 'Hygiene appointments and advice for home',
     image: 'dental-3',
-    excerpt: 'Cleans your teeth and shows you what works for your own mouth at home.',
     body: [
       'Chloe sees patients for hygiene appointments, working alongside the dentists. She takes the time to explain what she is doing and why.',
       '## How she works',
       'Each appointment ends with advice that fits your own mouth and your own routine, not a general lecture. Questions are welcome throughout.',
       '## Seeing Chloe',
-      'Usually in the practice Monday, Wednesday and Friday. Choose Hygiene appointment on the request form, and the team will find a time with her.'
+      'Usually in the practice Monday, Wednesday and Friday. Ask for a hygiene appointment and the team will find a time with her.'
     ]
   }
 ] as const;
 
 
-/** The set fees, stated once: the fees list on the New patients page and each treatment's panel both read them. */
+/** The new patient guide, fees page and treatment panels share these figures. */
 const FEE = { newPatient: '£58', checkup: '£42', child: '£28', hygiene: '£62', fillingFrom: '£75' };
 
 /** A treatment priced after an examination: written guidance, not a figure. */
-const ESTIMATE = { fee: 'Written estimate first', feeNote: 'You are given an estimate in writing before any treatment starts.' };
-const feesListed = (fee: string, feeNote: string) => ({ fee, feeNote, feeLink: { ...pageLink('new-patients'), anchor: 'fees' }, feeLinkLabel: 'See the fees list' });
+const feesListed = (fee: string, feeNote: string) => ({ fee, feeNote, feeLink: pageLink('fees'), feeLinkLabel: 'See the fees list' });
+const ESTIMATE = feesListed('Written estimate first', 'You are given an estimate in writing before any treatment starts.');
 
 const TREATMENT_LIST = [
   {
@@ -137,14 +127,12 @@ const TREATMENT_LIST = [
     group: 'prevention',
     icon: 'calendar-check',
     excerpt: 'A look at your teeth, gums and mouth, a conversation about anything that has changed and a plan for when to come back.',
-    card: 'A look at your teeth, gums and mouth, and a plan for when to come back.',
-    suits: 'Adults and children. The right first appointment for anyone new.',
+    suits: 'Start here for a first appointment, for adults or children.',
     choice: 'Nothing is treated until you have the options and an estimate in writing.',
-    duration: 'About 20 minutes, or 40 for a first visit',
-    short: '20 min, 40 the first time',
+    duration: 'About 20 minutes, or 40 for a first adult visit',
     format: 'One visit, at the practice',
     who: [ID.helen, ID.samuel],
-    fees: feesListed(`${FEE.newPatient} first visit`, `Then ${FEE.checkup} for a routine check-up, or ${FEE.child} for a child’s check-up.`),
+    fees: feesListed(`${FEE.newPatient} first adult visit`, `A routine adult check-up is ${FEE.checkup}. A child’s check-up is ${FEE.child}, including the first visit.`),
     body: [
       'A check-up is the regular look at your teeth, gums and mouth that helps keep small things small.',
       '### What happens',
@@ -152,7 +140,7 @@ const TREATMENT_LIST = [
       '### What it can include',
       'X-rays are taken only when your dentist thinks they are needed, and they will say why. If something needs treatment, you are given the options and a written estimate before anything starts.',
       '### Good to know',
-      'A first visit as a new patient is a little longer, because your dentist also takes time to hear about you. If you are nervous, say so when you ask for your appointment. Choose Check-up on the request form; you need bring nothing beyond the details on the New patients page.'
+      'A first visit as a new patient is a little longer, because your dentist also takes time to hear about you. If you are nervous, say so when you ask for your appointment. Ask for a check-up and use the checklist on the New patients page to pack for your visit.'
     ]
   },
   {
@@ -163,11 +151,9 @@ const TREATMENT_LIST = [
     group: 'prevention',
     icon: 'sparkles',
     excerpt: 'A longer appointment with the hygienist to clean your teeth and talk through what works for your own mouth at home.',
-    card: 'A professional clean with the hygienist, and advice that fits your own mouth and routine.',
     suits: 'Adults who would like a professional clean and some practical advice',
     choice: 'The hygienist tells you what they are doing as they go.',
     duration: 'About 30 minutes',
-    short: 'About 30 min',
     format: 'One visit, at the practice',
     who: [ID.chloe],
     fees: feesListed(FEE.hygiene, 'For a 30-minute appointment with the hygienist.'),
@@ -178,7 +164,7 @@ const TREATMENT_LIST = [
       '### What you leave with',
       'Advice that fits your own mouth and routine, including which brushing and cleaning methods suit you. There is no lecture.',
       '### Good to know',
-      'Hygiene appointments are separate from your check-up. Choose Hygiene appointment on the request form, and your dentist may suggest how often to come at your check-up.'
+      'Hygiene appointments are separate from your check-up. Ask your dentist how often to come, then arrange a time with reception.'
     ]
   },
   {
@@ -189,20 +175,18 @@ const TREATMENT_LIST = [
     group: 'prevention',
     icon: 'users',
     excerpt: 'Short, unhurried visits that let a child meet the team and get used to the room before anything needs doing.',
-    card: 'Short, unhurried visits that let a child meet the team and get used to the room before anything needs doing.',
     suits: 'Children of any age, with a parent or carer',
     choice: 'Nothing is done that your child is not comfortable with, and you stay with them throughout.',
     duration: 'About 20 minutes',
-    short: 'About 20 min',
     format: 'One short visit, at the practice',
     who: [ID.samuel],
     fees: feesListed(FEE.child, 'For a check-up for anyone under 18.'),
     body: [
       'A child’s first visit is mostly about getting to know the practice. Nothing is done that your child is not comfortable with.',
       '### What happens',
-      'Your child meets Samuel, sits in the chair if they would like to, and has a gentle look at their teeth. He explains what he is doing in words a child can follow.',
+      'Your child meets Samuel and can try the chair. If they’re ready, Samuel takes a look at their teeth. He explains what he is doing in words a child can follow.',
       '### For parents and carers',
-      'You stay with your child throughout. Tell us beforehand if there is anything that would help, and the team will plan around it. Choose Child’s first visit on the request form.',
+      'You stay with your child throughout. Tell us beforehand if there is anything that would help, and the team will plan around it. Mention that it’s your child’s first visit.',
       '### Good to know',
       'Children can be seen at a family appointment, one after the other, when you ask the team to book them together.'
     ]
@@ -215,11 +199,9 @@ const TREATMENT_LIST = [
     group: 'repairs',
     icon: 'clipboard-list',
     excerpt: 'Repairing a tooth that has a cavity or a chip, so that it works and looks like the tooth beside it.',
-    card: 'Repairing a tooth that has a cavity or a chip, so that it works like the tooth beside it.',
     suits: 'Anyone whose dentist has found a cavity or a chipped tooth',
     choice: 'Your dentist explains the materials, and you decide together.',
     duration: '30 to 60 minutes',
-    short: '30 to 60 min',
     format: 'Usually one visit',
     who: [ID.helen, ID.samuel],
     fees: feesListed(`From ${FEE.fillingFrom}`, 'Priced by the size and place of the filling, with an estimate before it starts.'),
@@ -241,11 +223,9 @@ const TREATMENT_LIST = [
     group: 'repairs',
     icon: 'clipboard-check',
     excerpt: 'Treatment for the inside of a tooth when the nerve is infected or injured, usually over one or two visits.',
-    card: 'Treatment for the inside of a tooth when the nerve is infected or injured, usually over one or two visits.',
     suits: 'Anyone whose dentist has recommended root canal treatment',
     choice: 'The visit is longer than most, so ask for a break whenever you would like one.',
     duration: '60 to 90 minutes a visit',
-    short: '60 to 90 min a visit',
     format: 'One or two visits',
     who: [ID.helen],
     fees: ESTIMATE,
@@ -267,13 +247,11 @@ const TREATMENT_LIST = [
     group: 'replacing',
     icon: 'badge-check',
     excerpt: 'Ways to protect a weakened tooth or replace missing ones. Your dentist goes through the options with you first.',
-    card: 'Ways to protect a weakened tooth or replace missing ones. Your dentist goes through the options with you first.',
     suits: 'Anyone with a weakened, damaged or missing tooth',
     choice: 'Each stage is explained beforehand, and nothing is started until you have decided.',
-    duration: 'Planned over two or more visits',
-    // Not a length, so it is not set beside the clock: the visits are the format.
-    short: '',
-    format: 'Two or more visits: planning, then fitting',
+    // Planning and fitting describe the visits. There is no fixed length for the clock to show.
+    duration: '',
+    format: 'Two or more visits for planning and fitting',
     who: [ID.helen],
     fees: ESTIMATE,
     body: [
@@ -298,6 +276,7 @@ const TEAM: KitCollection = {
     pages: { detail: true, archive: true },
     description: 'The dentists and hygienist at {siteName}, and who sees what.',
     fields: {
+      linkText: { type: 'string', label: 'Profile link on Home', default: 'View profile' },
       role: { type: 'string', label: 'Role', default: '' },
       specialisms: { type: 'string', label: 'Areas of focus', default: '' },
       days: { type: 'string', label: 'Days in', default: '' },
@@ -315,9 +294,9 @@ const TEAM: KitCollection = {
     entry(p.id, {
       title: p.name,
       slug: p.slug,
-      excerpt: p.excerpt,
+      excerpt: p.how,
       featuredImage: sampleRef(p.image),
-      values: { role: p.role, specialisms: p.specialisms, days: p.days, ...BOOKING, order: i + 1 },
+      values: { linkText: 'View profile', role: p.role, specialisms: p.specialisms, days: p.days, ...BOOKING, order: i + 1 },
       body: p.body.join('\n\n')
     })
   )
@@ -332,6 +311,7 @@ const TREATMENTS: KitCollection = {
     kind: 'structured',
     pages: { detail: true, archive: true },
     description: 'The treatments offered at {siteName}: what each involves, how long it takes and who will see you.',
+    termArchives: false,
     taxonomies: {
       categories: {
         label: 'Type of care',
@@ -343,6 +323,7 @@ const TREATMENTS: KitCollection = {
       }
     },
     fields: {
+      linkText: { type: 'string', label: 'Treatment link on Home', default: 'Read about this treatment' },
       suits: { type: 'string', label: 'Who it suits', default: '' },
       choice: { type: 'string', label: 'What is left to the patient', description: 'A line under the raised hand on the treatment’s page.', default: '' },
       duration: { type: 'string', label: 'How long it takes', default: '' },
@@ -370,6 +351,7 @@ const TREATMENTS: KitCollection = {
       excerpt: t.excerpt,
       featuredImage: sampleRef(t.image),
       values: {
+        linkText: 'Read about this treatment',
         suits: t.suits,
         choice: t.choice,
         duration: t.duration,
@@ -390,8 +372,8 @@ const ALOUD = rows('step', [
     {
       when: 'Before you come',
       title: 'We choose a day to visit the dentist.',
-      description: 'Use the form on the Location and booking page, or call the practice. The team gets back to you to agree a time, and nothing is booked until you have heard from us.',
-      note: 'There is no need to describe symptoms in the form.'
+      description: 'Tell reception who’s coming and the days that suit you. We’ll agree a time together.',
+      note: 'Keep medical details for your visit.'
     },
     {
       when: 'When you arrive',
@@ -418,7 +400,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
     id: 'solway-dental',
     name: 'Parkside Dental',
     description:
-      'For an independent dental practice: leads with a raised hand and a promise to stop, then the team and a treatment guide, with a page for each treatment and dentist, a new-patients page with fees, and location, hours and an appointment request form.',
+      'A family dental practice with a first visit to read aloud, a checklist to bring along, fees by visit, patient questions and appointment requests. Each treatment links to the people who offer it.',
     siteTypes: ['business'],
     variation: 'clear-clinic',
     tags: ['dentist', 'dental', 'dental practice', 'dental clinic', 'new patients', 'check-ups', 'hygienist', 'family dentist', 'fees'],
@@ -433,52 +415,83 @@ export const DENTAL_KIT: SiteKit = siteKit(
           title: 'Dentists in Linden Green',
           lead: 'For adults and children. New patients start with a check-up.',
           primaryLabel: REQUEST,
-          primaryLink: pageLink('location'),
+          primaryLink: REQUEST_LINK,
           secondaryLabel: 'What a first visit involves',
           secondaryLink: pageLink('new-patients'),
           facts: rows('fact', [
             { icon: 'map-pin', label: '2 Parkside Terrace' },
             { icon: 'accessibility', label: 'Step-free entrance' },
-            { icon: 'clock', label: 'About 40 minutes for a first visit' }
+            { icon: 'clock', label: 'First visit · 40 minutes for adults, 20 for children' }
           ])
         }),
         // 2. The people who will see you, straight after the opening.
-        b.place('team.grid', {
-          eyebrow: 'The team',
-          heading: 'The people you will see',
-          lead: 'Three people look after most visits. You will usually see the same faces each time.',
-          focusLabel: 'Sees people for',
-          daysLabel: 'In the practice',
-          people: PEOPLE.map((p) => ({ id: `person-${p.slug}`, portrait: sampleImage(p.image, `${p.name}, ${p.role.toLowerCase()}, at the practice`), name: p.name, role: p.role, bio: p.how, focus: p.specialisms, days: p.days, credentials: '', linkLabel: `About ${p.name.replace(/^Dr\s/, '').split(' ')[0]}`, link: entryLink(p.id) }))
-        }, { variant: { tone: 'muted' } }),
-        // 3. Treatment navigation: the six treatments, each to its own page.
-        b.place(
-          'features.grid',
-          {
+        connect(
+          b,
+          b.place('team.grid', {
+            eyebrow: 'The team',
+            heading: 'The people you will see',
+            lead: 'Our dentists and hygienist share the week. You’ll usually see the same person when you come back.',
+            focusLabel: 'Sees people for',
+            daysLabel: 'In the practice',
+            people: PEOPLE.map((p) => ({
+              id: `person-${p.slug}`,
+              portrait: sampleImage(p.image, `${p.name}, ${p.role.toLowerCase()}, at the practice`),
+              name: p.name,
+              role: p.role,
+              bio: p.how,
+              focus: p.specialisms,
+              days: p.days,
+              credentials: '',
+              linkLabel: 'View profile',
+              link: entryLink(p.id)
+            }))
+          }, { variant: { tone: 'muted' } }),
+          'people',
+          teamSource('team', 'field.order')
+        ),
+        // 3. The same order, costs and appointment lengths as on the treatment pages.
+        connect(
+          b,
+          b.place('features.grid', {
             eyebrow: 'Treatments',
             heading: 'Find the care you are looking for',
-            lead: 'Each treatment has a page that explains what is involved, how long it takes and who will see you.',
+            lead: 'Compare appointment lengths and fees. Each treatment page explains what happens and who will see you.',
             items: TREATMENT_LIST.map((t) => ({
               id: `care-${t.slug}`,
               icon: t.icon,
               title: t.title,
-              description: t.card,
-              // The one row a new patient starts from says so, in the field a visitor reads to choose.
-              suits: t.id === ID.checkup ? 'Start here if you are new: the first appointment for adults and children.' : '',
-              duration: t.short,
+              image: sampleImage(t.image),
+              description: t.excerpt,
+              suits: t.suits,
+              duration: t.duration,
               format: t.format,
+              fee: t.fees.fee,
               linkLabel: 'Read about this treatment',
               link: entryLink(t.id)
             }))
-          },
-          { variant: { layout: 'list' } }
+          }, { variant: { layout: 'list' } }),
+          'items',
+          {
+            query: { collectionId: 'treatments', sort: [{ field: 'field.order' }] },
+            fields: {
+              title: 'title',
+              image: 'featuredImage',
+              description: 'excerpt',
+              suits: 'field.suits',
+              duration: 'field.duration',
+              format: 'field.format',
+              fee: 'field.fee',
+              linkLabel: 'field.linkText',
+              link: 'entryLink'
+            }
+          }
         ),
         // 4. The first visit, to read aloud to a child and to read for yourself.
         b.place(
           'content.visit',
           {
             heading: 'What to tell them on the way here',
-            lead: 'The large words are for reading aloud to a child. The small ones are for you.',
+            lead: 'Read the large words together. The smaller ones are for you.',
             textLabel: 'For you',
             steps: ALOUD.slice(1),
             actionLabel: 'Read the new patient guide',
@@ -491,10 +504,10 @@ export const DENTAL_KIT: SiteKit = siteKit(
           'content.media',
           {
             eyebrow: 'The practice',
-            heading: 'Daylight, plants and no rush',
+            heading: 'A ground-floor practice',
             body: [
               '{siteName} is on the ground floor of a converted house, with a small waiting area by the window and treatment rooms off a single corridor.',
-              'Appointments are booked with time to talk, so you are never hurried out of the chair.'
+              'If you’d like to see the room before your appointment, just ask.'
             ],
             points: rows('point', [{ text: 'Step-free entrance and ground-floor treatment rooms' }, { text: 'A quiet waiting area with a window onto the street' }, { text: 'Appointments planned around the time you need' }]),
             image: sampleImage('dental-surgery'),
@@ -504,46 +517,21 @@ export const DENTAL_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'media-end' } }
         ),
-        // 6. Practical visit details: facts beside the map.
-        // 7. The questions people ask first.
+        // 6. The questions people ask first.
         b.place('faq.list', {
           eyebrow: 'Questions',
-          heading: 'Questions people ask before they come',
+          heading: 'Before your first appointment',
+          actionLabel: 'More patient questions',
+          actionLink: pageLink('faqs'),
           items: rows('faq', [
-            {
-              question: 'How do I ask for an appointment?',
-              answer: [
-                'Use the request form on the Location and booking page, or call the practice. Either way, nothing is booked until the team has agreed a time with you.'
-              ]
-            },
-            {
-              question: 'Are you taking on new patients?',
-              answer: ['Send us a request and say it is for a new patient. The team will tell you what they can offer and when.']
-            },
-            {
-              question: 'What should I bring to my first appointment?',
-              answer: ['The new patients page has the full list. In short: your contact details, a list of any medicines you take, and any recent dental letters or X-rays you have.']
-            },
-            {
-              question: 'How much will my treatment cost?',
-              answer: [
-                'Fees for check-ups and hygiene visits are on the new patients page. For any treatment, your dentist explains the options and gives you a written estimate before work starts.'
-              ]
-            },
-            {
-              question: 'I am nervous about the dentist. Can you help?',
-              answer: [
-                'Tell us when you request your appointment. A first visit can be just a conversation and a look around, and you can ask your dentist to stop at any point.'
-              ]
-            },
-            {
-              question: 'What if I need to change or cancel an appointment?',
-              answer: ['Please tell us as early as you can, by phone or email, so the time can be offered to someone else.']
-            }
+            { question: 'Are you taking on new patients?', answer: ['Tell reception who the appointment is for and which days work for you. We’ll check the diary and call or write back with options.'] },
+            { question: 'What should I bring?', answer: ['Your contact details and a list of your medicines. Bring any recent letters or X-rays you have. You’ll find a checklist on the new patient page.'] },
+            { question: 'How much is a first visit?', linkLabel: 'See fees', link: pageLink('fees'), answer: [`A first examination costs ${FEE.newPatient} for an adult or ${FEE.child} for a child under 18. You’ll get an estimate in writing before any treatment.`] },
+            { question: 'I’m nervous. Can we take it slowly?', answer: ['Yes. We can start with a conversation and a look around. Agree a signal with your dentist and use it whenever you need a break.'] }
           ]),
           structuredData: true
         }),
-        // 8. The one action, with the real alternatives beside it.
+        // 7. The one action, with the real alternatives beside it.
         b.place(
           'contact.details',
           {
@@ -559,9 +547,9 @@ export const DENTAL_KIT: SiteKit = siteKit(
             hours: rows('hours', HOURS),
             directionsLabel: '',
             directionsLink: NO_LINK,
-            actionLabel: 'Request an appointment',
+            actionLabel: REQUEST,
             actionStyle: 'primary',
-            actionLink: pageLink('location')
+            actionLink: REQUEST_LINK
           },
           { variant: { layout: 'panel' } }
         )
@@ -571,18 +559,18 @@ export const DENTAL_KIT: SiteKit = siteKit(
         // Home's raised hand, with a child's beside it: each has its own length of first visit.
         b.place('hero.hands', {
           heading: 'New here? Hands up.',
-          lead: 'Your first visit to {siteName}: how to ask, what happens, what to bring and what appointments cost.',
+          lead: 'Bring your questions. We’ll take it slowly, whether you’re coming on your own or bringing a child.',
           large: '40 minutes',
-          largeText: 'for your first visit',
+          largeText: 'for an adult’s first visit',
           small: '20 minutes',
-          smallText: 'for a child’s',
+          smallText: 'for a child’s first visit',
           primaryLabel: REQUEST,
-          primaryLink: pageLink('location'),
-          note: `${FEE.newPatient} new patient examination`
+          primaryLink: REQUEST_LINK,
+          note: `${FEE.newPatient} for an adult · ${FEE.child} for a child`
         }),
         b.place('content.visit', {
-          heading: 'Two ways to read your first visit',
-          lead: 'The large words are for reading aloud to a child. The small ones are for you.',
+          heading: 'A first visit, in four steps',
+          lead: 'Read the large words together. The smaller ones are for you.',
           textLabel: 'For you',
           steps: ALOUD
         }, { variant: { layout: 'aloud' } }),
@@ -594,63 +582,139 @@ export const DENTAL_KIT: SiteKit = siteKit(
           heading: 'The counting stops.',
           text: 'You can ask a question. You can take your time. Nobody minds.'
         }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'Before you come',
-            heading: 'What to bring',
-            body: ['Not everything is essential, but these help your dentist look after you well from the first visit.'],
-            points: rows('point', [
-              { text: 'Your name, address, date of birth and a telephone number' },
-              { text: 'A list of any medicines you take, and anything you are allergic to' },
-              { text: 'Any recent X-rays or letters from your previous dentist' },
-              { text: 'Your questions, written down if that helps' }
-            ]),
-            image: sampleImage('dental-hero'),
-            actionLabel: '',
-            actionLink: NO_LINK,
-            linkLabel: ''
-          },
-          { variant: { tone: 'muted', layout: 'media-end' } }
-        ),
-        b.place('pricing.menu', {
+        b.place('content.checklist', {
+          eyebrow: 'Before you come',
+          heading: 'What to bring',
+          lead: 'Tick these off as you pack. Your list stays on this page. Bring what you have, even if it’s just a question.',
+          items: rows('bring', [
+            { title: 'Your contact details', note: 'Reception will check your address, date of birth and phone number.' },
+            { title: 'A list for your dentist', note: 'Medicines you take and anything you are allergic to. Keep this list for the visit.' },
+            { title: 'Letters or X-rays', note: 'Only if you already have them from your last dentist.' },
+            { title: 'The question you keep forgetting', note: 'A note on your phone is fine.' }
+          ])
+        }, {
+          variant: { tone: 'muted' },
+          slots: {
+            after: [b.place('block.callout', {
+              icon: 'accessibility',
+              heading: 'A little more time?',
+              text: 'If you’d like to look around before you sit in the chair, tell us when you ask for a time.',
+              actionLabel: 'Questions about a first visit',
+              actionLink: pageLink('faqs')
+            })]
+          }
+        }),
+        b.place('content.media', {
           eyebrow: 'Fees',
-          heading: 'What appointments cost',
-          lead: 'Fees for the visits most people start with. For any treatment, you are given a written estimate before it starts.',
-          items: rows('fee', [
-            { category: 'Examinations', name: 'New patient examination', description: 'Your first visit, with time to talk.', duration: '40 minutes', qualifier: '', price: FEE.newPatient, tags: '', linkLabel: '', link: NO_LINK },
-            { category: 'Examinations', name: 'Routine check-up', description: 'For existing patients.', duration: '20 minutes', qualifier: '', price: FEE.checkup, tags: '', linkLabel: '', link: NO_LINK },
-            { category: 'Examinations', name: 'Child’s check-up', description: 'For children under 18.', duration: '20 minutes', qualifier: '', price: FEE.child, tags: '', linkLabel: '', link: NO_LINK },
-            { category: 'Hygiene', name: 'Hygiene appointment', description: 'A clean with the hygienist, and advice for home.', duration: '30 minutes', qualifier: '', price: FEE.hygiene, tags: '', linkLabel: '', link: NO_LINK },
-            { category: 'Treatment', name: 'Filling', description: 'Priced by the size and place of the filling.', duration: '30 to 60 minutes', qualifier: 'from', price: FEE.fillingFrom, tags: '', linkLabel: '', link: NO_LINK },
-            { category: 'Treatment', name: 'Crowns, bridges and dentures', description: 'Estimated after your examination.', duration: '', qualifier: '', price: 'Estimate given', tags: '', linkLabel: '', link: NO_LINK }
-          ]),
-          note: 'Fees are paid at the end of each visit, by card or cash.'
-        }, { anchor: 'fees' }),
-        // On the page's own ground, so the note reads as part of the fees above rather than a half-empty band of its own.
-        section(
-          b,
-          'default',
-          b.place('block.callout', {
-            icon: 'info',
-            eyebrow: '',
-            heading: 'Tell us what would help',
-            text: 'If you are nervous, need step-free access, are bringing a child or would like longer to talk, say so when you ask for your appointment, and the team will plan around it.',
-            actionLabel: '',
-            actionLink: NO_LINK
-          })
-        ),
+          heading: 'Your first check-up',
+          body: [
+            `It’s ${FEE.newPatient} for an adult and ${FEE.child} for a child under 18. Pay by cash or card at the desk before you leave.`,
+            'If your dentist suggests treatment, take the written estimate home. You can call us with questions and decide in your own time.'
+          ],
+          points: [],
+          image: sampleImage('dental-hero'),
+          actionLabel: 'All fees and appointment lengths',
+          actionLink: pageLink('fees')
+        }, { variant: { layout: 'media-end' } }),
         b.place('cta.banner', {
           eyebrow: '',
-          heading: 'Rather write it down?',
-          lead: 'Choose the kind of visit and how to reach you. We reply to agree a time.',
+          heading: 'Let’s find a time',
+          lead: 'Say who the visit is for and which days suit you. We’ll get back to you to agree a time.',
           primaryLabel: REQUEST,
-          primaryLink: pageLink('location'),
-          facts: [{ icon: 'clock', label: 'Open Monday to Friday' }],
-          altNote: 'Tell reception if somebody is nervous. They will take their time.',
+          primaryLink: REQUEST_LINK,
+          facts: rows('fact', [{ icon: 'clock', label: 'Open Monday to Friday' }]),
+          altNote: 'Prefer to speak to someone first?',
           altLabel: PHONE,
           altLink: PHONE_LINK
         }, { variant: { tone: 'muted', layout: 'phone' } })
+      ]),
+
+      kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'Fees and appointment lengths for adults and children, what is included and when to pay at {siteName}.' }, (b) => [
+        b.place('pricing.visits', {
+          heading: 'What a check-up costs',
+          headingLevel: 'h1',
+          lead: 'An adult’s first appointment is twice as long. There’s time to tell us about your last visit, even if it was years ago.',
+          firstTitle: 'First visit',
+          firstMinutes: '40',
+          firstPrice: FEE.newPatient,
+          firstNote: 'We talk, take a look and make a plan with you.',
+          nextTitle: 'Routine visit',
+          nextMinutes: '20',
+          nextPrice: FEE.checkup,
+          nextNote: 'A check-up for returning patients.',
+          actionLabel: 'What happens at a check-up?',
+          actionLink: entryLink(ID.checkup)
+        }, { variant: { tone: 'opening' } }),
+        b.place('pricing.menu', {
+          eyebrow: 'Fees',
+          heading: 'Children, hygiene and treatment',
+          lead: 'We agree the cost with you before starting work. For treatment over several visits, we’ll show how the total breaks down.',
+          items: rows('fee', [
+            { category: 'Children', name: 'Child’s check-up', description: 'The same fee for a first visit or a return, for anyone under 18.', duration: '20 minutes', price: FEE.child, linkLabel: 'Meeting the dentist', link: entryLink(ID.children) },
+            { category: 'Hygiene', name: 'Hygiene appointment', description: 'A separate visit for a clean and advice for home.', duration: '30 minutes', price: FEE.hygiene, linkLabel: 'Seeing the hygienist', link: entryLink(ID.hygiene) },
+            { category: 'Treatment', name: 'Filling', description: 'The size and position of the filling affect the cost.', duration: '30 to 60 minutes', qualifier: 'From', price: FEE.fillingFrom, linkLabel: 'About fillings', link: entryLink(ID.fillings) },
+            { category: 'Treatment', name: 'Root canal treatment', description: 'Usually one or two visits.', duration: '60 to 90 minutes per visit', price: 'Written estimate', linkLabel: 'About root canal treatment', link: entryLink(ID.rootCanal) },
+            { category: 'Treatment', name: 'Crowns, bridges and dentures', description: 'An examination first, then appointments for planning and fitting.', duration: 'Two or more visits', price: 'Written estimate', linkLabel: 'Compare the options', link: entryLink(ID.crowns) }
+          ]),
+          note: 'Please pay at reception at the end of each visit. We take cash and cards.'
+        }),
+        b.place('contact.booking', {
+          heading: 'A question about a fee?',
+          items: rows('question', [
+            { title: 'My first visit', icon: 'calendar-check', heading: 'Start with a check-up', text: 'Let us know if you’d like to bring the family together. We can look for adjoining times.', note: 'We’ll confirm each appointment with you.', actionLabel: REQUEST, actionLink: REQUEST_LINK },
+            { title: 'An estimate', icon: 'clipboard-list', heading: 'Take it a line at a time', text: 'Have your estimate to hand when you call. We can talk you through what each part costs and when you’d pay.', note: 'Call during opening hours.', actionLabel: `Call ${PHONE}`, actionLink: PHONE_LINK },
+            { title: 'A receipt', icon: 'mail', heading: 'Ask reception for a copy', text: 'Tell us the date of your visit and how to reach you.', note: 'Leave out card numbers and treatment details.', actionLabel: 'Email reception', actionLink: EMAIL_LINK }
+          ])
+        }, { variant: { tone: 'muted' } })
+      ]),
+
+      kitPage({ key: 'faqs', title: 'Patient questions', route: '/faqs/', description: 'Bringing children, asking for a pause, choosing a dentist and moving an appointment at {siteName}.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Patient questions',
+          heading: 'Can we just talk first?',
+          lead: 'Yes. We can start with a chat and a look around. Tell reception when you call, so we can set aside the time.',
+          image: sampleImage('dental-welcome'),
+          actionLabel: 'Meet the team',
+          actionLink: collectionLink('team')
+        }, { variant: { layout: 'split' } }),
+        b.place('faq.list', {
+          heading: 'Families and first visits',
+          startingState: 'first',
+          items: rows('families', [
+            { question: 'Can I stay with my child?', answer: ['Yes, you’re with them the whole time. Samuel will show them the chair and the mirror and explain what he’s doing. If they just want to look, that’s fine.'] },
+            { question: 'What can I tell them on the way?', answer: ['Try “We’re going to meet someone who counts teeth.” The new patient guide has a few more lines you can read together.'] },
+            { question: 'Can we book two children together?', answer: ['Ask for consecutive appointments when you call. We’ll look at the diary with you. Allow about 20 minutes for each child.'] },
+            { question: 'I haven’t been for years. What should I say?', answer: ['“I’d like to start again” is enough. There’s no need to explain the gap at reception. The first visit gives you time to talk to your dentist.'] }
+          ]),
+          actionLabel: 'Read the new patient guide',
+          actionLink: pageLink('new-patients')
+        }),
+        b.place('content.signal', {
+          heading: 'Can I have a minute?',
+          text: 'You don’t need the words. Lift a hand and your dentist stops. Put it down when you’re ready to carry on.'
+        }, { variant: { tone: 'muted', side: 'start' } }),
+        b.place('faq.list', {
+          heading: 'Arranging a time',
+          items: rows('appointments', [
+            { question: 'Can I ask for the same dentist?', linkLabel: 'See who’s in each day', link: collectionLink('team'), answer: ['Of course. Give us their name and the days you’re free. If the two don’t match, we’ll talk through the alternatives.'] },
+            { question: 'Is the hygienist included in a check-up?', answer: [`No. A visit with Chloe is a separate 30-minute appointment and costs ${FEE.hygiene}.`] },
+            { question: 'What if I need to move or cancel?', linkLabel: 'Call reception', link: PHONE_LINK, answer: ['Call or email reception as soon as you know. Please include the date and time so we can offer the space to someone else.'] },
+            { question: 'Are there steps inside?', answer: ['The ramp leads to the front door. Reception, the waiting area and all the treatment rooms are on the ground floor.'] }
+          ]),
+          actionLabel: 'Check fees and visit lengths',
+          actionLink: pageLink('fees')
+        }),
+        b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'Something else on your mind?',
+          lead: 'The team at reception can talk it through with you.',
+          primaryLabel: 'Email reception',
+          primaryLink: EMAIL_LINK,
+          altLabel: PHONE,
+          altLink: PHONE_LINK,
+          altNote: 'Monday to Friday',
+          facts: []
+        }, { variant: { layout: 'strip', tone: 'muted' } })
       ]),
 
       kitPage({ key: 'location', title: 'Location and booking', route: '/location/', description: 'Where to find {siteName}, how to get here and how to request an appointment.' }, (b) => [
@@ -660,7 +724,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             eyebrow: 'Location and booking',
             heading: 'Find us, and ask for an appointment',
             headingLevel: 'h1',
-            lead: 'Call, email or call in, or send a request below and the team will get back to you to agree a time.',
+            lead: 'We’re on the ground floor at 2 Parkside Terrace. Call, email or ask at reception to arrange a time.',
             items: rows('method', [
               { icon: 'phone', label: 'Telephone', value: PHONE, link: PHONE_LINK },
               { icon: 'mail', label: 'Email', value: EMAIL, link: EMAIL_LINK },
@@ -671,7 +735,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             directionsLabel: '',
             directionsLink: NO_LINK,
             actionLabel: REQUEST,
-            actionLink: { ...pageLink('location'), anchor: 'request' },
+            actionLink: REQUEST_LINK,
             actionStyle: 'primary',
             actionOn: 'phone',
             image: sampleImage('dental-reception')
@@ -679,9 +743,10 @@ export const DENTAL_KIT: SiteKit = siteKit(
           { variant: { layout: 'panel' }, anchor: 'contact' }
         ),
         b.place('contact.form', {
-          offlinePhone: PHONE,
+          privacyNotice: 'Reception uses your details to answer your request and agree an appointment time with you.',
+          offlinePhone: FORM_PHONE,
           offlineEmail: EMAIL,
-          offlineMessage: 'Online requests are not connected yet, so please telephone or write.',
+          offlineMessage: 'Please call or email reception while online requests are unavailable.',
           heading: 'Request an appointment',
           lead: 'Tell us who the appointment is for and how to reach you. Nothing is booked until we have agreed a time with you.',
           fields: [
@@ -716,14 +781,14 @@ export const DENTAL_KIT: SiteKit = siteKit(
               id: 'field-6',
               label: 'When suits you best?',
               name: 'preferred-times',
-              type: 'checkboxes',
+              type: 'choice',
               required: false,
               options: choices('time', ['Weekday mornings', 'Weekday afternoons', 'No preference']),
               hint: ''
             },
             {
               id: 'field-7',
-              label: 'Anything the team should know?',
+              label: 'Any timing or access requests?',
               name: 'message',
               type: 'textarea',
               required: false,
@@ -732,6 +797,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             }
           ],
           submitLabel: REQUEST,
+          successMessage: 'Thank you. Reception will contact you to agree a time.',
           note: 'Please do not include symptoms or medical history in this form. The team will ask for what they need when they reply.'
         }, { variant: { tone: 'muted' }, anchor: 'request' }),
         b.place('layout.split', {}, {
@@ -753,8 +819,8 @@ export const DENTAL_KIT: SiteKit = siteKit(
             eyebrow: '',
             heading: 'Between appointments',
             text: `If you have a problem between appointments, call the practice during opening hours on ${PHONE} and tell the team it is urgent. Outside opening hours, listen to the answerphone message for what to do. For anything that feels like a medical emergency, contact your local emergency services.`,
-            actionLabel: '',
-            actionLink: NO_LINK
+            actionLabel: `Call ${PHONE}`,
+            actionLink: PHONE_LINK
           })] }
         })
       ])
@@ -769,11 +835,13 @@ export const DENTAL_KIT: SiteKit = siteKit(
           { label: 'Treatments', link: collectionLink('treatments'), sub: false },
           { label: 'New patients', link: pageLink('new-patients'), sub: false },
           { label: 'Team', link: collectionLink('team'), sub: false },
-          { label: 'Location and booking', link: pageLink('location'), sub: false }
+          { label: 'Fees', link: pageLink('fees'), sub: false },
+          { label: 'FAQs', link: pageLink('faqs'), sub: false },
+          { label: 'Location', link: pageLink('location'), sub: false }
         ]),
         ctaLabel: REQUEST,
         ctaShortLabel: 'Request',
-        ctaLink: pageLink('location'),
+        ctaLink: REQUEST_LINK,
         phoneLabel: PHONE,
         phoneLink: PHONE_LINK
       })
@@ -787,6 +855,8 @@ export const DENTAL_KIT: SiteKit = siteKit(
           { label: 'Treatments', link: collectionLink('treatments'), column: '1' },
           { label: 'Team', link: collectionLink('team'), column: '1' },
           { label: 'New patients', link: pageLink('new-patients'), column: '1' },
+          { label: 'Fees', link: pageLink('fees'), column: '1' },
+          { label: 'Patient questions', link: pageLink('faqs'), column: '1' },
           { label: 'Location and booking', link: pageLink('location'), column: '1' }
         ]),
         contact: rows('contact', [
@@ -794,11 +864,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           { label: EMAIL, link: EMAIL_LINK },
           { label: ADDRESS, link: NO_LINK }
         ]),
-        hours: rows('hours', [
-          { days: 'Monday to Thursday', times: '8:30 am to 5:30 pm' },
-          { days: 'Friday', times: '8:30 am to 4:00 pm' },
-          { days: 'Saturday and Sunday', times: 'Closed' }
-        ]),
+        hours: rows('hours', HOURS.map(({ day, time }) => ({ days: day, times: time }))),
         copyright: '© {year} {siteName}.'
       })
     ]

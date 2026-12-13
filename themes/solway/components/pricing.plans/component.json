@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose how you would like to come. Every option includes the same warm welcome.",
+			"default": "Drop in for a class, buy a pass or join for the month.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -189,7 +189,7 @@
 					"pricePrefix": "",
 					"price": "$150",
 					"period": "for ten classes",
-					"priceNote": "Use any time in six months. Passes are not refundable.",
+					"priceNote": "Use the ten classes over six months.",
 					"features": [
 						{
 							"type": "check",
@@ -511,6 +511,35 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
 		}
 	},
 	"variantAxes": {
@@ -520,13 +549,29 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Plan layout",
+			"prop": "variant_layout",
+			"default": "auto",
+			"options": {
+				"auto": {
+					"label": "Fit to the row"
+				},
+				"pairs": {
+					"label": "Two per row"
+				},
+				"stack": {
+					"label": "One per row"
 				}
 			}
 		}

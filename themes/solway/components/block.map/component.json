@@ -2,7 +2,7 @@
 	"componentId": "block.map",
 	"contractVersion": 1,
 	"name": "Compact map",
-	"description": "One place on an OpenStreetMap or Google Maps map with its address, a Get directions link and an optional caption, sized to its column. The map loads from the provider only when a visitor presses Show map. Use beside contact details or opening hours.",
+	"description": "A place, directions and an optional caption. Choose OpenStreetMap for coordinates or Google Maps for a street address. The map loads when a visitor asks to see it.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -36,7 +36,7 @@
 					"label": "Google Maps"
 				}
 			],
-			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address."
+			"description": "OpenStreetMap needs both coordinates. Google Maps accepts an address or coordinates. The map stays off the page until it has a valid location."
 		},
 		"address": {
 			"type": "string",
@@ -74,7 +74,8 @@
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"title"
 	],
 	"parts": {
 		"root": {
@@ -103,6 +104,7 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}

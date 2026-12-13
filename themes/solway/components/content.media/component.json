@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Text and picture",
-	"description": "A heading, a few paragraphs, an optional list of checked points and up to two actions beside a framed 3:2 picture, before or after the text. Without a picture the text keeps its own reading column. Use for the story of the practice, how a service is delivered or an introduction to the person who leads it.",
+	"description": "A few paragraphs beside a framed photograph or under a wide picture. Add a visit card or a plain list of practical details and up to two actions. Without a picture, the words keep their own reading width.",
 	"category": "content",
 	"tags": [
 		"text and picture",
@@ -20,7 +20,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -95,7 +96,7 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
-					"default": "A short detail worth checking off",
+					"default": "Step-free entry from the street",
 					"sampleDefault": true
 				}
 			},
@@ -131,7 +132,8 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -163,7 +165,8 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 96
 		},
 		"link": {
 			"type": "link",
@@ -173,6 +176,61 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show point icons",
+			"default": true,
+			"group": "Points"
+		},
+		"pointIcon": {
+			"type": "icon",
+			"label": "Point icon",
+			"default": "check",
+			"description": "One mark for the whole list. Turn off Show point icons to keep just the text.",
+			"group": "Points",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showIcons",
+						"equals": false
+					}
+				}
+			]
+		},
+		"pointColor": {
+			"type": "token",
+			"label": "Card icon colour",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.brand"
+			},
+			"group": "Points",
+			"description": "Colour for the small marks on the visit card. Plain lists use a colour matched to their background.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "details",
+						"equals": "card"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showIcons",
+						"equals": false
+					}
+				}
+			]
+		},
+		"showWholePicture": {
+			"type": "boolean",
+			"label": "Fit the whole picture",
+			"default": false,
+			"description": "Keep the edges of a photograph, illustration or diagram visible when the words run long. The unused space takes the frame colour.",
+			"group": "Picture"
 		}
 	},
 	"copyFields": [
@@ -335,7 +393,7 @@
 					"css": "--media-text-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "With no picture: how many of twelve columns the copy takes beside the visit card, from desktop up.",
+					"description": "How many of twelve columns the words take beside the practical details without a photograph or below a wide one.",
 					"min": 5,
 					"max": 8,
 					"step": 1,
@@ -352,6 +410,34 @@
 						{
 							"value": 7,
 							"label": "Original"
+						}
+					]
+				},
+				"overlap": {
+					"kind": "number",
+					"css": "--media-overlap",
+					"label": "Card overlap",
+					"description": "How far the card crosses the photograph, measured against the original overlap.",
+					"min": 0,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 0.5,
+							"label": "Shallow"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						},
+						{
+							"value": 1.5,
+							"label": "Deep"
 						}
 					]
 				}
@@ -433,7 +519,9 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition"
 			]
 		},
 		"action": {
@@ -489,13 +577,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -509,6 +600,22 @@
 				},
 				"media-end": {
 					"label": "Picture after the text"
+				},
+				"stacked": {
+					"label": "Wide picture above"
+				}
+			}
+		},
+		"details": {
+			"label": "Points",
+			"prop": "variant_details",
+			"default": "card",
+			"options": {
+				"card": {
+					"label": "Visit card"
+				},
+				"plain": {
+					"label": "Plain list"
 				}
 			}
 		}
@@ -538,5 +645,20 @@
 				]
 			}
 		}
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
 	]
 }

@@ -212,13 +212,29 @@
 			"default": "opening",
 			"options": {
 				"opening": {
-					"label": "Opening colour"
+					"label": "Opening ground"
 				},
 				"default": {
 					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"side": {
+			"label": "Raised hand",
+			"prop": "variant_side",
+			"default": "end",
+			"options": {
+				"end": {
+					"label": "After the words"
+				},
+				"start": {
+					"label": "Before the words"
 				}
 			}
 		}
@@ -232,5 +248,12 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

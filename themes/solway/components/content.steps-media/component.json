@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "First-visit steps with pictures",
-	"description": "The stages of a first visit as a numbered list beside a framed 3:2 picture. Choosing a stage opens its description and preparation note and shows its own picture; the first is open until another is chosen. Use when the place or the people are part of what reassures a new client.",
+	"description": "A first visit in pictures. Let people open one stage at a time, or show everything in reading order. Add a preparation note or photograph to each stage. The selected photo stands beside the steps on larger screens.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -19,7 +19,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -62,7 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose a stage to see what happens and what to bring.",
+			"default": "Here’s what happens at each stage and what to bring.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -74,13 +75,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Make a plan",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step, in a sentence or two.",
+					"default": "We agree on a first step together and write it down for you.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -97,7 +98,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A photograph of this stage: the door, the room, the person you will meet. Without one the frame stays quietly empty."
+					"description": "A picture of the place, person or activity. Leave it blank to show just the words."
 				}
 			},
 			"default": [
@@ -133,9 +134,15 @@
 				}
 			],
 			"max": 6,
-			"min": 2,
+			"min": 0,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"showWholePictures": {
+			"type": "boolean",
+			"label": "Fit whole pictures",
+			"default": false,
+			"description": "Preserve the edges of narrow photographs and diagrams inside the frame."
 		}
 	},
 	"copyFields": [
@@ -213,7 +220,10 @@
 											"text": {
 												"$item": "title"
 											},
-											"itemHeading": true
+											"itemHeading": true,
+											"when": {
+												"$item": "title"
+											}
 										},
 										{
 											"kind": "text",
@@ -301,7 +311,7 @@
 					"css": "--tour-split",
 					"kind": "number",
 					"label": "Steps width",
-					"description": "How many of twelve columns the steps take beside the picture, from tablet up; the picture takes the rest.",
+					"description": "How many of twelve columns the steps use beside their pictures. Narrow sections stack automatically.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -322,13 +332,6 @@
 					]
 				}
 			}
-		},
-		"list": {
-			"nodeId": "list",
-			"label": "Steps",
-			"styleControls": [
-				"gap"
-			]
 		},
 		"step": {
 			"nodeId": "step",
@@ -387,20 +390,6 @@
 			]
 		}
 	},
-	"handles": [
-		{
-			"kind": "split",
-			"label": "Steps and picture",
-			"part": "layout",
-			"variable": "stepsShare",
-			"between": [
-				"list",
-				"stage"
-			],
-			"of": 12,
-			"sizing": "space"
-		}
-	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -408,13 +397,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -428,6 +420,19 @@
 				},
 				"media-first": {
 					"label": "Picture before the steps"
+				}
+			}
+		},
+		"display": {
+			"label": "Stages",
+			"prop": "variant_display",
+			"default": "guided",
+			"options": {
+				"guided": {
+					"label": "One at a time"
+				},
+				"all": {
+					"label": "All open"
 				}
 			}
 		}

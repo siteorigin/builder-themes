@@ -26,5 +26,101 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"count": "",
+			"cue": "",
+			"heading": "",
+			"text": ""
+		}
+	},
+	"rtl": {
+		"props": {
+			"lead": "يبدأ الطبيب بعدّ أسنانك.",
+			"count": "واحد، اثنان، ثلاثة.",
+			"cue": "ترفع يدك.",
+			"heading": "نتوقف عن العدّ.",
+			"text": "خذ وقتك. يمكنك أن تسألنا."
+		},
+		"variants": {
+			"tone": "opening",
+			"side": "end"
+		},
+		"lang": "ar"
+	},
+	"count-only": {
+		"props": {
+			"cue": "",
+			"heading": "",
+			"text": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"words-only": {
+		"props": {
+			"text": "You can ask a question. You can take your time.",
+			"lead": "",
+			"count": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"dark": {
+		"props": {
+			"text": "You can ask a question. You can take your time."
+		},
+		"variants": {
+			"tone": "inverse",
+			"side": "start"
+		}
+	},
+	"broad": {
+		"props": {
+			"text": "You can ask a question. You can take your time."
+		},
+		"variants": {
+			"tone": "muted",
+			"side": "start"
+		},
+		"overrides": {
+			"pool": {
+				"base": {
+					"var:inset": 20
+				}
+			}
+		}
+	},
+	"half": {
+		"props": {
+			"text": "You can ask a question. You can take your time."
+		},
+		"variants": {
+			"tone": "opening",
+			"side": "end"
+		},
+		"overrides": {
+			"pool": {
+				"base": {
+					"var:inset": 50
+				}
+			}
+		}
+	},
+	"narrow": {
+		"props": {
+			"text": "You can ask a question. You can take your time."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "30rem"
+				}
+			}
+		}
 	}
 }

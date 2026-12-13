@@ -267,6 +267,21 @@
 				"type": "none",
 				"target": ""
 			}
+		},
+		"showDescriptions": {
+			"type": "boolean",
+			"label": "Show service descriptions",
+			"default": true,
+			"description": "The compact list starts with names and prices only. Keep descriptions when a service needs explanation.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "tight"
+					},
+					"value": false
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -553,7 +568,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -581,9 +596,16 @@
 					"label": "Compact list"
 				},
 				"figures": {
-					"label": "Figures: the prices in the largest type"
+					"label": "Large prices"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			]
 		}
 	}
 }

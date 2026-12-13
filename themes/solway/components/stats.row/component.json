@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Practical figures",
-	"description": "A few figures a visitor can use (how long a first appointment lasts, how much notice a change needs), each large in the display face with a unit, a label and optional context. For figures the owner can stand behind: there is no default count of clients, years or results.",
+	"description": "Practical details a visitor can use, such as the length of a first appointment. Give each figure a label and value, with an optional unit and note. Use a grid, list, or place the figures beside the heading.",
 	"category": "social-proof",
 	"tags": [
 		"figures",
@@ -19,7 +19,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -73,18 +74,20 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100",
-					"sampleDefault": true
+					"default": "45",
+					"sampleDefault": true,
+					"maxLength": 32
 				},
 				"unit": {
 					"type": "string",
 					"label": "Unit",
-					"default": ""
+					"default": "",
+					"maxLength": 64
 				},
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "What this figure counts",
+					"default": "Follow-up appointment",
 					"sampleDefault": true
 				},
 				"context": {
@@ -123,9 +126,9 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "Illustrative figures: replace them with your own.",
+			"default": "",
 			"multiline": true,
-			"sampleDefault": true
+			"description": "Add a source, date or qualification that applies to all the figures."
 		}
 	},
 	"copyFields": [
@@ -333,7 +336,33 @@
 			"styleControls": [
 				"columnGap",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"columnWidth": {
+					"kind": "number",
+					"css": "--stats-width",
+					"label": "Minimum column width",
+					"description": "The minimum width of each figure in rem. Wider figures and narrow spaces use fewer columns.",
+					"min": 8,
+					"max": 18,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 8,
+							"label": "Compact"
+						},
+						{
+							"value": 9,
+							"label": "Standard"
+						},
+						{
+							"value": 15,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"figure": {
 			"nodeId": "figure",
@@ -370,6 +399,25 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"list": "items",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"list": "items",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -393,7 +441,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -409,13 +457,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "One row"
+					"label": "Up to four columns"
 				},
 				"three-columns": {
-					"label": "Three columns"
+					"label": "Up to three columns"
 				},
 				"split": {
 					"label": "Beside the heading"
+				},
+				"list": {
+					"label": "Label beside value"
 				}
 			}
 		}
@@ -441,5 +492,239 @@
 				]
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"stats",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"stats__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"stats__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"stats__eyebrow"
+								],
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"stats__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"stats__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": "color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse))"
+									}
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"stats__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "dl",
+								"classes": [
+									"stats__grid"
+								],
+								"part": "grid",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"stats__figure"
+										],
+										"part": "figure",
+										"each": "items",
+										"children": [
+											{
+												"tag": "dt",
+												"classes": [
+													"stats__label"
+												],
+												"part": "label",
+												"text": {
+													"field": "label"
+												}
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"stats__reading"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"stats__value"
+														],
+														"part": "value",
+														"text": {
+															"field": "value"
+														},
+														"rules": {
+															"base": {
+																"textStyle": "text.stat"
+															}
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"stats__unit"
+														],
+														"part": "unit",
+														"text": {
+															"field": "unit"
+														},
+														"rules": {
+															"base": {
+																"fontSize": "var(--so-text-small-size)",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": "color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse))"
+															}
+														}
+													}
+												]
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"stats__context"
+												],
+												"part": "context",
+												"text": {
+													"field": "context"
+												},
+												"rules": {
+													"base": {
+														"fontSize": "var(--so-text-small-size)",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": "color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse))"
+													}
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"stats__note"
+								],
+								"part": "note",
+								"text": {
+									"prop": "note"
+								},
+								"rules": {
+									"base": {
+										"fontSize": "var(--so-text-small-size)",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": "color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse))"
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	}
 }

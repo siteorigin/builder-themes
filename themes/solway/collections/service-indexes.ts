@@ -53,7 +53,7 @@ export const SERVICE_CARDS_LAYOUT = collectionLayout(
     const grid = b.el('grid', 'div', { name: 'Services', styles: {
       base: { layout: 'row', wrap: true, gap: tok('space.xl'), ...WIDTH, customCss: CROSSING }
     } }, [archiveLoop(b, 'loop', [row], 'Services on this page')]);
-    return [b.el('section', 'section', { name: 'Services', styles: INDEX_SECTION }, [grid]), chooseNext(b, { heading: 'Not sure where to start?', text: 'Say where it hurts or what has become difficult. We will suggest the appointment to begin with.', label: 'Ask us' })];
+    return [b.el('section', 'section', { name: 'Services', styles: INDEX_SECTION }, [grid]), chooseNext(b, { heading: 'Not sure where to start?', text: 'Ask us to call you back. We can talk through the choices and suggest a first appointment.', label: 'Ask us', page: 'location' })];
   }
 );
 
@@ -77,7 +77,7 @@ export const SERVICE_CENTERED_LAYOUT = collectionLayout(
     } }, [picture, title(b, '; justify-content: center'), summary(b), facts(b, '; align-items: center')]);
     // A wrapping row rather than a grid, so five classes leave the last two in the middle.
     const list = b.el('list', 'div', { name: 'Classes', styles: { base: { layout: 'row', wrap: true, justify: 'center', customCss: CROSSING + '; gap: var(--so-space-2xl) var(--so-space-xl)', ...WIDTH } } }, [archiveLoop(b, 'loop', [row], 'Classes on this page')]);
-    return [b.el('section', 'div', { name: 'Classes', styles: INDEX_SECTION }, [list]), chooseNext(b, { heading: 'Which class first?', text: 'Tell us what you have done before and which days suit you. We will suggest one to begin with.', label: 'Ask the studio' }, true)];
+    return [b.el('section', 'div', { name: 'Classes', styles: INDEX_SECTION }, [list]), chooseNext(b, { heading: 'Which class first?', text: 'Tell us what you have done before and which days suit you. We will suggest one to begin with.', label: 'Ask the studio', page: 'book' }, true)];
   }
 );
 

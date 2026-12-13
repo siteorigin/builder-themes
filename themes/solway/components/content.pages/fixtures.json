@@ -14,7 +14,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"group": ""
 				},
@@ -56,7 +56,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"group": ""
 				}
@@ -73,13 +73,13 @@
 						"type": "url",
 						"target": "https://example.com/page-1"
 					},
-					"title": "Page 1",
-					"description": "A sentence or two about this page, and what the reader finds there.",
+					"title": "Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
-					"group": "Treatment"
+					"group": "Visiting"
 				},
 				{
 					"id": "item-2",
@@ -87,13 +87,13 @@
 						"type": "url",
 						"target": "https://example.com/page-2"
 					},
-					"title": "Page 2",
-					"description": "A sentence or two about this page, and what the reader finds there.",
+					"title": "Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
 					"image": {
 						"assetId": "@media:physio-exercise",
 						"alt": "A patient doing a supported leg exercise"
 					},
-					"group": "Exercise"
+					"group": "At the studio"
 				},
 				{
 					"id": "item-3",
@@ -101,13 +101,13 @@
 						"type": "url",
 						"target": "https://example.com/page-3"
 					},
-					"title": "Page 3",
-					"description": "A sentence or two about this page, and what the reader finds there.",
+					"title": "Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
 					"image": {
 						"assetId": "@media:physio-reception",
 						"alt": "A bright, quiet reception area"
 					},
-					"group": "Treatment"
+					"group": "Visiting"
 				},
 				{
 					"id": "item-4",
@@ -115,13 +115,13 @@
 						"type": "url",
 						"target": "https://example.com/page-4"
 					},
-					"title": "Page 4",
-					"description": "A sentence or two about this page, and what the reader finds there.",
+					"title": "Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
-					"group": "Advice"
+					"group": "One to one"
 				}
 			]
 		}
@@ -143,7 +143,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"group": ""
 				},
@@ -185,7 +185,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"group": ""
 				}
@@ -255,7 +255,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"group": ""
 				},
@@ -304,7 +304,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"group": ""
 				}
@@ -325,7 +325,7 @@
 					"description": "A longer passage that runs to several sentences, to show how a card holds more text than its defaults give. Long words and figures such as 1,250 all wrap.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"group": ""
 				},
@@ -433,7 +433,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"group": ""
 				},
@@ -475,7 +475,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"group": ""
 				}
@@ -499,7 +499,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"group": ""
 				},
@@ -541,7 +541,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"group": ""
 				}
@@ -563,9 +563,9 @@
 					"description": "ما تحتاج إلى معرفته قبل مجيئك.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
-					"group": ""
+					"group": "الزيارة الأولى"
 				},
 				{
 					"id": "item-2",
@@ -574,14 +574,15 @@
 						"target": "https://example.com/page-2"
 					},
 					"title": "تمارين للمنزل",
-					"description": "مجموعة قصيرة وواقعية.",
+					"description": "الأحد من ١٠:٣٠–١١:٣٠ في القاعة الأولى.",
 					"image": {
 						"assetId": "@media:physio-exercise",
 						"alt": "A patient doing a supported leg exercise"
 					},
-					"group": ""
+					"group": "المواعيد"
 				}
-			]
+			],
+			"allLabel": "جميع الصفحات"
 		}
 	},
 	"empty": {
@@ -605,7 +606,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					},
 					"group": ""
 				},
@@ -647,7 +648,7 @@
 					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"alt": "A physiotherapist checking a standing patient’s posture"
 					},
 					"group": ""
 				}
@@ -671,6 +672,1081 @@
 					"gap": "20px"
 				}
 			}
+		}
+	},
+	"directory": {
+		"props": {
+			"eyebrow": "Your appointment",
+			"heading": "Start here",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "One to one"
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "opening"
+		}
+	},
+	"directory-pictures": {
+		"props": {
+			"heading": "A guide to the studio",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "One to one"
+				}
+			],
+			"showImages": true
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		}
+	},
+	"directory-rtl": {
+		"props": {
+			"heading": "في العيادة",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "دليل الزيارة الأولى",
+					"description": "ما تحتاج إلى معرفته قبل مجيئك.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "الزيارة الأولى"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "تمارين للمنزل",
+					"description": "الأحد من ١٠:٣٠–١١:٣٠ في القاعة الأولى.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "المواعيد"
+				}
+			],
+			"showImages": true,
+			"allLabel": "جميع الصفحات"
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"no-filter": {
+		"props": {
+			"heading": "Guides",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "One to one"
+				}
+			],
+			"allowFiltering": false,
+			"imageShape": "wide"
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"titles": {
+		"props": {
+			"heading": "Visitor guide",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "One to one"
+				}
+			],
+			"showDescriptions": false,
+			"showGroups": false,
+			"showImages": false
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"pair": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				}
+			],
+			"imageShape": "square"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"heading": "Only one link",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": " ",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-targets": {
+		"props": {
+			"heading": "See our guides",
+			"items": [
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				}
+			]
+		}
+	},
+	"title-only": {
+		"props": {
+			"heading": "Guides",
+			"headingLevel": "h1",
+			"items": []
+		}
+	},
+	"long-groups": {
+		"props": {
+			"heading": "Guides to our different appointment types",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Choosingafirstappointmentinthecitycentreorattheuniversity"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "What to bring when you are travelling here from another part of the country"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "At home"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "at HOME "
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "25rem"
+				}
+			}
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "All our guides",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "1. Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "2. Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "3. Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "4. Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "One to one"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					},
+					"title": "5. Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-6"
+					},
+					"title": "6. Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-7"
+					},
+					"title": "7. Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-8"
+					},
+					"title": "8. Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "One to one"
+				},
+				{
+					"id": "item-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-9"
+					},
+					"title": "9. Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-10"
+					},
+					"title": "10. Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-11"
+					},
+					"title": "11. Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-12"
+					},
+					"title": "12. Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "One to one"
+				},
+				{
+					"id": "item-13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-13"
+					},
+					"title": "13. Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-14"
+					},
+					"title": "14. Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-15"
+					},
+					"title": "15. Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-16"
+					},
+					"title": "16. Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "One to one"
+				},
+				{
+					"id": "item-17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-17"
+					},
+					"title": "17. Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-18"
+					},
+					"title": "18. Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-19"
+					},
+					"title": "19. Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-20"
+					},
+					"title": "20. Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "One to one"
+				},
+				{
+					"id": "item-21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-21"
+					},
+					"title": "21. Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-22"
+					},
+					"title": "22. Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "At the studio"
+				},
+				{
+					"id": "item-23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-23"
+					},
+					"title": "23. Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "item-24",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-24"
+					},
+					"title": "24. Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "One to one"
+				}
+			]
+		}
+	},
+	"many-categories": {
+		"props": {
+			"heading": "All the classes",
+			"allLabel": "All classes",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "1. Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Room 1"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "2. Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "Room 2"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "3. Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Room 3"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "4. Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "Room 4"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					},
+					"title": "5. Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Room 5"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-6"
+					},
+					"title": "6. Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "Room 6"
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-7"
+					},
+					"title": "7. Getting here",
+					"description": "See the entrance on Mill Lane and find a step-free route from the car park.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Room 7"
+				},
+				{
+					"id": "item-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-8"
+					},
+					"title": "8. Choosing a session",
+					"description": "What you can ask about before you book an individual appointment.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist checking a standing patient’s posture"
+					},
+					"group": "Room 8"
+				},
+				{
+					"id": "item-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-9"
+					},
+					"title": "9. Before your first visit",
+					"description": "How long to set aside and what to bring on the day.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Room 9"
+				},
+				{
+					"id": "item-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-10"
+					},
+					"title": "10. Classes and groups",
+					"description": "Find a class by day, length and the teacher you will meet.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "Room 10"
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "opening"
+		}
+	},
+	"one-long": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Before your first visit",
+					"description": "It helps to know how to get here. We have a step-free entrance on Mill Lane, opposite the library. It helps to know how to get here. We have a step-free entrance on Mill Lane, opposite the library. It helps to know how to get here. We have a step-free entrance on Mill Lane, opposite the library. It helps to know how to get here. We have a step-free entrance on Mill Lane, opposite the library. ",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": "Visiting"
+				}
+			],
+			"imageShape": "wide"
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Page 3",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": ""
+				}
+			]
 		}
 	}
 }

@@ -13,13 +13,14 @@
 		second = 'how you',
 		third = 'get up.',
 		headingLevel = 'h1',
-		title = 'Say who you are and where',
+		title = 'Physiotherapy in Brookfield',
 		lead = '',
 		primaryLabel = '',
 		primaryLink = null,
 		note = '',
 		variant_tone = 'opening',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -32,6 +33,7 @@
 	const long = $derived([first, second, third].some((part) => has(part) && part.length > 11));
 </script>
 
+{#if has(first) || has(second) || has(third) || has(title) || has(lead) || acts || has(note) || so_editing}
 <section class={['movement', 'so-section', `movement--tone-${variant_tone}`, long && 'movement--long', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['movement__inner', 'so-container', so_o?.container]}>
 		<!-- Sitting, getting up, standing: each is centred over a third of the width, where its words are. -->
@@ -47,26 +49,32 @@
 				{#if has(third)}<span data-so-text={so_text?.('third')}>{third}</span>{/if}
 			</svelte:element>
 		{/if}
-		<div class="movement__foot">
-			<div class={['movement__who', so_o?.who]}>
-				{#if has(title)}<p data-so-text={so_text?.('title')} class={['movement__title', so_o?.title]}>{title}</p>{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['movement__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if has(title) || has(lead) || acts || has(note)}
+			<div class="movement__foot">
+				{#if has(title) || has(lead)}
+					<div class={['movement__who', so_o?.who]}>
+						{#if has(title)}<p data-so-text={so_text?.('title')} class={['movement__title', so_o?.title]}>{title}</p>{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['movement__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				{/if}
+				{#if acts || has(note)}
+					<div class={['movement__actions', so_o?.actions]}>
+						{#if acts}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
+						{#if has(note)}<p data-so-text={so_text?.('note')} class={['movement__note', so_o?.note]}>{note}</p>{/if}
+					</div>
+				{/if}
 			</div>
-			{#if acts || has(note)}
-				<div class={['movement__actions', so_o?.actions]}>
-					{#if acts}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
-					{#if has(note)}<p data-so-text={so_text?.('note')} class={['movement__note', so_o?.note]}>{note}</p>{/if}
-				</div>
-			{/if}
-		</div>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.movement {
 		container-type: inline-size;
+		align-content: center;
 		padding-block: var(--so-space-lg);
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		overflow: clip;
 	}
@@ -93,7 +101,8 @@
 		fill: currentColor;
 	}
 	/* They rise the way the sentence is read. */
-	.movement__drawing:where(:dir(rtl)) {
+	.movement__drawing:where(:dir(rtl)) svg {
+		/* The grid already follows reading order. Turn each figure to face along it. */
 		scale: -1 1;
 	}
 	.movement__heading {
@@ -121,18 +130,21 @@
 		gap: var(--so-space-2xs);
 	}
 	.movement__title {
+		max-inline-size: 27em;
+		text-wrap: balance;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 	}
 	.movement__lead {
-		max-width: 30em;
+		max-width: 27em;
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
 	.movement__actions {
 		gap: var(--so-space-xs);
+		max-inline-size: 27em;
 	}
 	@container (min-width: 768px) {
 		.movement__drawing {
@@ -142,17 +154,20 @@
 		.movement__drawing svg {
 			height: calc(min(32cqi, 25rem) * var(--movement-scale));
 		}
-		.movement__heading {
+		.movement__heading:where(:has(> :nth-child(3))) {
 			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-sm);
+		}
+		.movement__heading {
 			/* As large as a third of the width holds. */
 			font-size: clamp(var(--so-text-h1-size), 6.6cqi, calc(var(--so-container-content) / 13.5));
 		}
 		.movement__heading:where(.movement--long *) {
 			font-size: clamp(var(--so-text-h3-size), 4cqi, var(--so-text-display-size));
 		}
-		.movement__foot {
-			grid-template-columns: minmax(0, 1fr) auto;
+		.movement__foot:where(:has(.movement__who:not(:last-child))) {
+			grid-template-columns: minmax(0, 1fr) fit-content(44%);
 			align-items: end;
 			padding-block-start: var(--so-space-md);
 		}

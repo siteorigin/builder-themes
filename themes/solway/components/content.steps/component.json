@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "First-visit steps",
-	"description": "The first visit set out like an itinerary: three or four numbered stages on a timeline, each with an optional “when” (“Before you come”, “On the day”), a title, a short description and, when a stage needs one, a “Good to know” note such as “Bring a list of medicines” or “Allow an hour”, in a small tinted cell. Where there is room the notes stand in a column beside the stages, so that column reads as the list of what to prepare. Rows, Beside the heading, or Across (three or four short stages side by side from desktop). A closing action follows. Use to tell a new client what happens before they come.",
+	"description": "A numbered itinerary for a first appointment. Give each stage a time, a short explanation and an optional practical note. Use a timeline, a narrow introduction beside the steps, or two to four columns across. Longer sequences wrap to a second line. Finish with a booking link.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -23,7 +23,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -67,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Knowing what happens can make the first visit easier. Here is how it goes.",
+			"default": "Here’s what to bring, who you’ll meet and how long to allow.",
 			"multiline": true,
 			"sampleDefault": true,
 			"group": "Text"
@@ -86,25 +87,26 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "",
-					"description": "Optional. Without one the step shows its number."
+					"default": "calendar",
+					"description": "Turn on Show icons to use these marks in place of the numbers."
 				},
 				"when": {
 					"type": "string",
 					"label": "When",
 					"default": "",
-					"description": "Optional. A few words on when this stage happens, such as “Before you come”, “On the day” or “Afterwards”: in a column of times before the line when the rows have the page’s width, otherwise over the title."
+					"description": "Optional. A few words on when this stage happens, such as “Before you come”, “On the day” or “Afterwards”: in a column of times before the line when the rows have the page’s width, otherwise over the title.",
+					"maxLength": 72
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Agree on the next step",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step, in a sentence or two.",
+					"default": "We’ll write down what we’ve agreed so you have a copy to take home.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -112,13 +114,13 @@
 					"type": "string",
 					"label": "Good to know",
 					"default": "",
-					"description": "Optional. A short practical line: what to bring, how long to allow, what the visitor can ask for or say no to. Shown in a small tinted cell, beside the step where there is room."
+					"description": "An optional practical detail, such as what to bring or how long to allow."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "calendar",
 					"when": "Before you come",
 					"title": "Ask for an appointment",
 					"description": "Send a short request or call. We reply to agree a time and tell you who you will see.",
@@ -126,7 +128,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "door-open",
 					"when": "On the day",
 					"title": "Arrive and settle in",
 					"description": "Come a few minutes early. There is a quiet place to wait and somewhere private to change.",
@@ -134,7 +136,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "message-circle",
 					"when": "In the room",
 					"title": "Talk, then a gentle look",
 					"description": "We ask what has been happening and what you would like to be able to do, then look at the area that is troubling you, explaining each step first.",
@@ -142,7 +144,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "notebook-pen",
 					"when": "Before you leave",
 					"title": "Agree a plan together",
 					"description": "We explain what we found in plain words and suggest what to do next. You leave with a short written plan.",
@@ -150,7 +152,7 @@
 				}
 			],
 			"max": 6,
-			"min": 2,
+			"min": 0,
 			"titleField": "title",
 			"sampleDefault": true
 		},
@@ -159,13 +161,15 @@
 			"label": "Label for notes",
 			"default": "Good to know",
 			"description": "The small label over each step’s note, such as “Good to know” or “Before you come”. Reword it for the site’s own voice, or in another language; clear it to show the notes alone.",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 88
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 88
 		},
 		"actionLink": {
 			"type": "link",
@@ -395,6 +399,30 @@
 							"label": "Wide heading"
 						}
 					]
+				},
+				"markerSize": {
+					"kind": "number",
+					"css": "--steps-size",
+					"label": "Marker size",
+					"description": "The diameter of the circles, in rem. The timeline and the stages move with them.",
+					"min": 2,
+					"max": 3.5,
+					"step": 0.25,
+					"default": 2.5,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Small"
+						},
+						{
+							"value": 2.5,
+							"label": "Standard"
+						},
+						{
+							"value": 3.5,
+							"label": "Large"
+						}
+					]
 				}
 			}
 		},
@@ -532,13 +560,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -555,6 +586,19 @@
 				},
 				"row": {
 					"label": "Across"
+				}
+			}
+		},
+		"notes": {
+			"label": "Notes",
+			"prop": "variant_notes",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "Tinted panels"
+				},
+				"plain": {
+					"label": "Plain text"
 				}
 			}
 		}
@@ -586,5 +630,12 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

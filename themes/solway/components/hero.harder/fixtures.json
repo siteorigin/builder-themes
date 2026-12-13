@@ -33,5 +33,43 @@
 				}
 			}
 		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "ما الذي أصبح أصعب؟",
+			"first": "ربط الحذاء",
+			"second": "ارتداء المعطف",
+			"third": "صعود الدرج",
+			"lead": "أخبرنا عما ترغب في فعله مجددًا."
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"first": "",
+			"second": "",
+			"third": "",
+			"lead": ""
+		}
+	},
+	"one-caption": {
+		"props": {
+			"first": "",
+			"second": "Getting dressed without help",
+			"third": ""
+		}
+	},
+	"page-with-examples": {
+		"props": {
+			"heading": "Which everyday task would you like to feel easier?",
+			"first": "Lacing your shoes",
+			"second": "Putting on a coat",
+			"third": "Going upstairs",
+			"lead": "Tell us what changed."
+		},
+		"variants": {
+			"tone": "default"
+		}
 	}
 }

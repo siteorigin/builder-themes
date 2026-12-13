@@ -83,5 +83,92 @@
 				}
 			}
 		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "على مهل، وبقدر ما تحب.",
+			"title": "جلسات فردية",
+			"lead": "نتحدث في الغرفة أو عبر الإنترنت.",
+			"note": "مكالمة أولى قصيرة",
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "المستشارة في غرفة الجلسة"
+			},
+			"primaryLabel": "طلب موعد",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"title": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"note": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"page-with-no-link": {
+		"props": {
+			"title": "",
+			"primaryLabel": "Ask for a first call",
+			"note": "In Redland and online"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"portrait-only": {
+		"props": {
+			"heading": "",
+			"title": "",
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "Eleanor Marsh in her consulting room"
+			}
+		}
+	},
+	"close-faces": {
+		"props": {
+			"heading": "Where do you want to start?",
+			"title": "Counselling for adults",
+			"lead": "We meet in Redland or online.",
+			"primaryLabel": "Ask for a confidential introductory conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:space": 0.8
+				}
+			}
+		}
+	},
+	"landscape": {
+		"props": {
+			"heading": "A quiet place to begin.",
+			"title": "The Redland room",
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two chairs and a low table in the consulting room"
+			}
+		}
 	}
 }

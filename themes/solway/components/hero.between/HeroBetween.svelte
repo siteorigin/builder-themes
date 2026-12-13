@@ -12,7 +12,7 @@
 	let {
 		heading = 'Say as much or as little as you like.',
 		headingLevel = 'h1',
-		title = 'Say who you are and what you do',
+		title = 'Counselling in Redland and online',
 		lead = '',
 		primaryLabel = '',
 		primaryLink = null,
@@ -20,6 +20,7 @@
 		image = null,
 		variant_tone = 'opening',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -33,7 +34,8 @@
 	const acts = $derived(has(primaryLabel) && has(primaryLink));
 </script>
 
-<section class={['between', 'so-section', `between--tone-${variant_tone}`, pictured && 'between--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#if has(heading) || pictured || has(title) || has(lead) || acts || has(note) || so_editing}
+<section class={['between', 'so-section', `between--tone-${variant_tone}`, pictured && (has(title) || has(lead)) && 'between--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class="between__faces" aria-hidden="true">
 		<!-- Each is cropped at the crown and carried on past the page's edge, so a wider page never shows where it ends. -->
 		<svg class={['between__face', so_o?.faces]} viewBox="0 18 197 493" fill="currentColor">
@@ -60,16 +62,24 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.between {
+		--between-figure: var(--so-color-brand);
+		--between-on-figure: var(--so-color-on-brand);
 		--between-space: 1;
 		container-type: inline-size;
+		align-content: center;
 		position: relative;
 		display: grid;
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		overflow: clip;
+	}
+	.between:where(.between--tone-opening) {
+		--between-figure: var(--so-color-opening-figure, var(--so-color-brand));
+		--between-on-figure: var(--so-color-on-opening-figure, var(--so-color-on-brand));
 	}
 	.between:where(.between--tone-default) {
 		background: var(--so-color-background);
@@ -89,12 +99,12 @@
 		max-width: none;
 		height: 100%;
 		overflow: visible;
-		color: var(--so-color-brand);
+		color: var(--between-figure);
 	}
 	.between__words {
 		display: grid;
 		justify-items: center;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 		padding: var(--so-space-lg) var(--so-container-gutter) var(--so-space-xl);
 		text-align: center;
 	}
@@ -107,13 +117,16 @@
 		text-wrap: balance;
 	}
 	.between__portrait {
-		grid-area: portrait;
 		overflow: hidden;
 		width: 100%;
 		max-width: 15rem;
 		aspect-ratio: 4 / 5;
 		margin: 0;
 		border-radius: var(--so-radius-lg);
+	}
+	.between__portrait:where(.between--pictured *) {
+		grid-area: portrait;
+		align-self: center;
 	}
 	:where(.between__portrait) :global(.between__media) {
 		display: block;
@@ -122,6 +135,7 @@
 		object-fit: cover;
 	}
 	.between__title {
+		max-inline-size: 27em;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -130,29 +144,30 @@
 		text-wrap: balance;
 	}
 	.between__lead {
-		max-width: 28em;
+		max-width: 27em;
 		text-wrap: balance;
 	}
 	.between__actions {
 		display: grid;
 		justify-items: center;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		margin-block-start: var(--so-space-xs);
 	}
 	.between__note {
+		max-inline-size: 27em;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
 	@container (max-width: 767.98px) {
 		.between__words {
-			--so-surface-ink: var(--so-color-on-brand);
-			--so-surface-ink-text: var(--so-color-brand);
-			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+			--so-surface-ink: var(--between-on-figure);
+			--so-surface-ink-text: var(--between-figure);
+			--so-surface-ink-hover: color-mix(in srgb, var(--between-on-figure) 88%, var(--between-figure));
 			--so-surface-ink-secondary: currentColor;
-			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 			margin-block-start: -1px;
-			background: var(--so-color-brand);
-			color: var(--so-color-on-brand);
+			background: var(--between-figure);
+			color: var(--between-on-figure);
 		}
 	}
 	@container (min-width: 768px) {
@@ -165,7 +180,8 @@
 			padding: 0;
 		}
 		.between__face {
-			height: min(100%, 56cqi);
+			/* Even on an ultrawide screen, leave the centre clear at the closest spacing. */
+			height: min(100%, 56cqi, calc(100rem * var(--between-space) - 42rem));
 		}
 		.between__words {
 			z-index: 1;
@@ -185,7 +201,7 @@
 
 	/* The portrait at the start, who it is and the way to ask beside it. */
 	.between__words:where(.between--pictured *) {
-		grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+		grid-template-columns: minmax(0, min(8rem, 38%)) minmax(0, 1fr);
 		grid-template-areas: 'heading heading' 'portrait title' 'portrait lead' 'actions actions';
 		gap: 0 var(--so-space-md);
 	}
@@ -203,7 +219,7 @@
 	.between__lead:where(.between--pictured *) {
 		grid-area: lead;
 		justify-self: start;
-		margin-block-start: var(--so-space-2xs);
+		margin-block-start: var(--so-space-xs);
 		text-align: start;
 		text-wrap: pretty;
 	}

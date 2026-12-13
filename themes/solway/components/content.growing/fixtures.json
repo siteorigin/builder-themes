@@ -21,6 +21,10 @@
 				}
 			],
 			"text": "It is the first thing I ask."
+		},
+		"variants": {
+			"tone": "default",
+			"align": "start"
 		}
 	},
 	"long": {
@@ -95,6 +99,227 @@
 					"rowGap": "3rem"
 				}
 			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"answers": [],
+			"text": ""
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"answers": [
+				{
+					"id": "answer-0",
+					"text": ""
+				},
+				{
+					"id": "answer-1",
+					"text": "  "
+				}
+			]
+		}
+	},
+	"one": {
+		"props": {
+			"heading": "What would you like to do?",
+			"answers": [
+				{
+					"id": "answer-0",
+					"text": "Walk to work."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"align": "center"
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "What would you like to get back to?",
+			"answers": [
+				{
+					"id": "answer-0",
+					"text": "A walk round the block."
+				},
+				{
+					"id": "answer-1",
+					"text": "The steps at work."
+				},
+				{
+					"id": "answer-2",
+					"text": "A turn on the swings."
+				},
+				{
+					"id": "answer-3",
+					"text": "The school run."
+				},
+				{
+					"id": "answer-4",
+					"text": "My garden."
+				},
+				{
+					"id": "answer-5",
+					"text": "The hills."
+				},
+				{
+					"id": "answer-6",
+					"text": "A dance."
+				},
+				{
+					"id": "answer-7",
+					"text": "Life."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "ماذا تحب أن تفعل؟",
+			"answers": [
+				{
+					"id": "answer-0",
+					"text": "أصعد الدرج."
+				},
+				{
+					"id": "answer-1",
+					"text": "أذهب إلى العمل."
+				},
+				{
+					"id": "answer-2",
+					"text": "ألعب مع أطفالي."
+				}
+			],
+			"text": "نبدأ بما يهمك."
+		},
+		"variants": {
+			"tone": "opening",
+			"align": "start"
+		},
+		"lang": "ar"
+	},
+	"narrow": {
+		"props": {
+			"heading": "Was ist Ihnen wichtig?",
+			"answers": [
+				{
+					"id": "answer-0",
+					"text": "Eine kleine Pause."
+				},
+				{
+					"id": "answer-1",
+					"text": "Mehr Bewegungsfreiheit."
+				}
+			]
+		},
+		"variants": {
+			"align": "center"
+		},
+		"lang": "de",
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "25rem"
+				}
+			}
+		}
+	},
+	"gentle": {
+		"props": {
+			"heading": "Strong enough for what?",
+			"answers": [
+				{
+					"id": "answer-1",
+					"text": "Getting up off the floor."
+				},
+				{
+					"id": "answer-2",
+					"text": "Three flights, with the shopping."
+				},
+				{
+					"id": "answer-3",
+					"text": "Lifting something heavy."
+				},
+				{
+					"id": "answer-4",
+					"text": "Whatever you say."
+				}
+			],
+			"text": "It is the first thing I ask."
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:growth": 9
+				}
+			}
+		}
+	},
+	"bold": {
+		"props": {
+			"heading": "Strong enough for what?",
+			"answers": [
+				{
+					"id": "answer-1",
+					"text": "Getting up off the floor."
+				},
+				{
+					"id": "answer-2",
+					"text": "Three flights, with the shopping."
+				},
+				{
+					"id": "answer-3",
+					"text": "Lifting something heavy."
+				},
+				{
+					"id": "answer-4",
+					"text": "Whatever you say."
+				}
+			],
+			"text": "It is the first thing I ask."
+		},
+		"variants": {
+			"align": "center",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:growth": 16
+				}
+			}
+		}
+	},
+	"partial": {
+		"props": {
+			"answers": [
+				{
+					"id": "answer-0",
+					"text": "A first answer."
+				},
+				{
+					"id": "answer-1",
+					"text": ""
+				},
+				{
+					"id": "answer-2",
+					"text": "Another answer."
+				}
+			],
+			"text": "One line at a time."
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	}
 }

@@ -4,25 +4,36 @@
  * carries the formats, a session, the fees and the first-session facts, and Programmes are a collection with a page
  * each. Everything here is fictional and written in the coach's own plain voice.
  *
- * What it will not do: it invents no client, quote, transformation or figure. "Client stories" is an honest page
- * (how coaching goes in practice, a typical first month, and a section for clients' own words that stays hidden
- * until the owner adds some), and Home's client-story area is a training-process explanation for the same reason.
- * Fees are the fictional studio's example rates. Qualifications are left for the owner to enter.
+ * The example plan explains progression without inventing a client, quote or result. Two testimonial sections
+ * stay hidden until the owner adds real accounts with permission. Where we train gives the studio and park
+ * meeting points alongside the video alternative. The fees and locations are illustrative.
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { samplePhone } from './phone';
+import { connect } from './connect';
 
 /** An entry as a kit writes it: with the fixed ID (`entryId`) other content links to, which the entry type omits. */
-type KitEntry = KitCollection['entries'][number];
+type Programme = KitCollection['entries'][number] & { entryId: string };
 
+const RATE = { hour: '£55', short: '£42', video: '£36', outdoorPair: '£30', plan: '£95' };
+const OUTDOOR_FEE = `${RATE.hour} solo or ${RATE.outdoorPair} each in a pair`;
+const STUDIO = 'Unit 4, Foundry Yard, Calder Bridge';
+const HOURS = [
+  { day: 'Monday to Friday', time: '6:30 am to 7:30 pm' },
+  { day: 'Saturday', time: '8:00 am to 12:30 pm' },
+  { day: 'Sunday', time: 'Closed' }
+];
 const NO_LINK = { type: 'none', target: '' };
-const PHONE = '01632 960 471';
-const PHONE_LINK = { type: 'tel', target: '01632960471' };
+const { text: PHONE, link: PHONE_LINK, international: FORM_PHONE } = samplePhone('471');
 const EMAIL = 'hello@steadystrength.example';
 const EMAIL_LINK = { type: 'email', target: EMAIL };
 
 /** The programmes' collection, as a link to its index and as the `programmes` entries' key. */
 const PROGRAMMES = collectionLink('programmes');
+
+const WHERE = pageLink('locations');
+const FEES = { ...pageLink('coaching'), anchor: 'fees' };
 
 /** One row of a Readable table cell: plain words. */
 const cell = (text: string) => [{ text }];
@@ -31,12 +42,175 @@ const row = (id: string, ...cells: string[]) => ({
   cells: Object.fromEntries(cells.map((c, i) => [`col_${i}`, cell(c)]))
 });
 
+/**
+ * On Home the cards read the live collection. These entries also supply them after a switch to manual editing.
+ * Until someone arranges the collection, the newest entry comes first. Show Foundations before the longer block.
+ */
+const PROGRAMME_LIST = [
+  {
+    entryId: 'en_progfoundations',
+    title: 'Foundations',
+    slug: 'foundations',
+    publishedAt: '2026-10-04',
+    draft: false,
+    excerpt: 'Eight weeks of two short sessions a week to learn the main movements and settle into a routine.',
+    featuredImage: sampleRef('trainer-coaching'),
+    values: {
+      linkText: 'See programme',
+      sets: '2',
+      setLength: '45 min',
+      setWords: 'A week, for eight weeks',
+      duration: '8 weeks, two sessions a week',
+      format: 'In the studio, or online',
+      location: `${STUDIO}, or by video`,
+      level: 'Beginner, or returning after a break',
+      suits: 'People new to strength training, or coming back after a long break',
+      fee: `${RATE.short} in the studio or ${RATE.video} online`,
+      feeNote: 'For one 45-minute session, paid in advance.',
+      feeLink: FEES,
+      feeLinkLabel: 'See all fees',
+      bookingLink: pageLink('contact'),
+      bookingLabel: 'Request a consultation'
+    },
+    body: [
+      'Foundations is where most people start. It is eight weeks, with two 45-minute sessions a week, to learn the movements that everything else is built on and to settle into a routine you can keep.',
+      '### What it covers',
+      'Squatting, hinging, pushing, pulling and carrying, each at a comfortable load, plus the mobility work that makes them feel easier. Nothing gets heavier until it feels steady.',
+      '### How it is structured',
+      '- **Weeks 1 and 2:** a movement check, then technique at light loads.',
+      '- **Weeks 3 to 6:** small, written increases, and your first routines to do on your own.',
+      '- **Weeks 7 and 8:** we look back over the notes together and decide what comes next.',
+      '### Practical arrangements',
+      'Coached by Nia Hargreaves, one to one. Sessions are in the private studio, or by video if you prefer. Wear what you normally move in and bring water. If you have an injury or a health condition, tell me first and I will say whether it makes sense to check with your GP or physiotherapist.',
+      '### Your next step',
+      'Request a consultation and we will arrange a short call to see whether Foundations suits you.'
+    ].join('\n\n')
+  },
+  {
+    entryId: 'en_progstrengthblock',
+    title: 'Strength Block',
+    slug: 'strength-block',
+    publishedAt: '2026-10-03',
+    draft: false,
+    excerpt: 'Twelve weeks of steady, progressive lifting built around a handful of main lifts, with a review at the end.',
+    featuredImage: sampleRef('trainer-strength'),
+    values: {
+      linkText: 'See programme',
+      sets: '2 or 3',
+      setLength: '60 min',
+      setWords: 'A week, for twelve weeks',
+      duration: '12 weeks, two or three sessions a week',
+      format: 'In the studio',
+      location: STUDIO,
+      level: 'Some experience of lifting',
+      suits: 'People who already train and want a structure to follow',
+      fee: `${RATE.hour} a session`,
+      feeNote: `For a 60-minute studio session. A shorter 45-minute session costs ${RATE.short}. Please pay in advance.`,
+      feeLink: FEES,
+      feeLinkLabel: 'See all fees',
+      bookingLink: pageLink('contact'),
+      bookingLabel: 'Request a consultation'
+    },
+    body: [
+      'Strength Block is twelve weeks of steady, progressive lifting for people who already know their way around a barbell or a kettlebell and would like a plan with a clear shape.',
+      '### What it covers',
+      'A handful of main lifts, practised often, with a few accessory exercises to support them. Loads change according to the notes we keep, not a fixed table.',
+      '### How it is structured',
+      '- **Weeks 1 to 4:** settle in and set working loads.',
+      '- **Weeks 5 to 10:** gradual, written increases, with an easier week built in when you need it.',
+      '- **Weeks 11 and 12:** consolidate, then review what the next block should be.',
+      '### Practical arrangements',
+      'Coached by Nia Hargreaves, one to one, in the private studio. Sessions are 60 minutes, two or three a week. Bring trainers and water.',
+      '### Your next step',
+      'Request a consultation and tell me what you have been doing, so we can plan the first weeks around it.'
+    ].join('\n\n')
+  },
+  {
+    entryId: 'en_progsteadyoutdoors',
+    title: 'Steady Outdoors',
+    slug: 'steady-outdoors',
+    publishedAt: '2026-10-02',
+    draft: false,
+    excerpt: 'Six weeks of walking, carrying and bodyweight work in the park, with two short routines to do on your own.',
+    featuredImage: sampleRef('trainer-outdoor'),
+    values: {
+      linkText: 'See programme',
+      sets: '1',
+      setLength: '60 min',
+      setWords: 'A week for six weeks, plus two short routines of your own',
+      duration: '6 weeks, one session a week',
+      format: 'Outdoors, one to one or in a pair',
+      location: 'Riverside Park, Calder Bridge, or another park by agreement',
+      level: 'All levels',
+      suits: 'People who prefer fresh air and simple equipment',
+      fee: OUTDOOR_FEE,
+      feeNote: 'For one 60-minute outdoor session, paid in advance.',
+      feeLink: FEES,
+      feeLinkLabel: 'See all fees',
+      bookingLink: pageLink('contact'),
+      bookingLabel: 'Request a consultation'
+    },
+    body: [
+      'Steady Outdoors takes training out of the studio for six weeks. One 60-minute session a week in the park, plus two short routines to do on your own, with very little kit.',
+      '### What it covers',
+      'Loaded carries, step-ups, rows on a bar or a tree, bodyweight squats and lunges, and a good deal of walking and talking in between.',
+      '### How it is structured',
+      '- **Weeks 1 and 2:** find your pace and learn the basic movements.',
+      '- **Weeks 3 to 5:** a little more distance, a little more load.',
+      '- **Week 6:** a longer walk and a look back over what we did.',
+      '### Practical arrangements',
+      'Coached by Nia Hargreaves, one to one or with a friend or partner. We train in all but the worst weather and move to the studio or a video call if we have to. Wear layers and shoes you can walk in.',
+      '### Your next step',
+      'Ask for a call and tell me which park is easiest for you to reach.'
+    ].join('\n\n')
+  },
+  {
+    entryId: 'en_progonlinecheckin',
+    title: 'Online Check-in',
+    slug: 'online-check-in',
+    publishedAt: '2026-10-01',
+    draft: false,
+    excerpt: 'A written plan you follow in your own time, with a weekly video check-in and changes whenever your week changes.',
+    featuredImage: sampleRef('trainer-online'),
+    values: {
+      linkText: 'See programme',
+      sets: '1',
+      setLength: '20 min',
+      setWords: 'A video check-in a week, and you train in your own time',
+      duration: 'Rolling, month to month',
+      format: 'Online: a shared plan and a weekly video check-in',
+      location: 'Wherever you train, at home or in a gym',
+      level: 'All levels',
+      suits: 'Busy schedules, regular travel, or living out of the area',
+      fee: `${RATE.plan} a month`,
+      feeNote: 'Paid monthly in advance.',
+      feeLink: FEES,
+      feeLinkLabel: 'See all fees',
+      bookingLink: pageLink('contact'),
+      bookingLabel: 'Request a consultation'
+    },
+    body: [
+      'Online Check-in is for people who would like a coach and a plan but cannot, or would rather not, come to the studio. You train when it suits you, and we speak once a week.',
+      '### What it covers',
+      'A written plan for the equipment you have, with short video notes on anything unfamiliar, and a plan that changes as your weeks do.',
+      '### How it is structured',
+      '- **Each week:** a 20-minute video check-in, and a plan for the week ahead.',
+      '- **Between check-ins:** message me if something hurts or does not make sense.',
+      '- **Every month:** a review, and a decision about whether to carry on, change format or stop.',
+      '### Practical arrangements',
+      'Coached by Nia Hargreaves. You need a phone, tablet or laptop with a camera, and space to move. There is no long contract: pause or stop at any monthly review.',
+      '### Your next step',
+      'Request a consultation and tell me what you have at home, so I can plan the first fortnight around it.'
+    ].join('\n\n')
+  }
+] satisfies Programme[];
+
 export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
   {
     id: 'solway-personal-trainer',
     name: 'Steady Strength',
     description:
-      'For a solo personal trainer or strength coach: leads with strength for everyday life and a twelve-week plan drawn week by week, with in-person, outdoor and online coaching fees, programmes with a page each, an honest client-stories page and a consultation enquiry form.',
+      'Personal training for everyday life. A twelve-week plan, programmes with fees, studio and park directions, online coaching and a form to request a call with the coach.',
     siteTypes: ['business'],
     variation: 'track-day',
     tags: ['personal trainer', 'fitness coach', 'strength training', 'online coaching', 'outdoor training', 'programmes', 'gym', 'fitness'],
@@ -71,11 +245,11 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               heading: 'Twelve weeks with a clear shape',
               lead: 'You can see where you are and what comes next, and the plan is written down before you start.',
               stages: [
-                { id: 'stage-1', when: 'Weeks 1 to 4', title: 'Settle in', description: 'We set your working loads and practise the main lifts until they feel familiar.', weeks: 4, level: 4, easier: false },
-                { id: 'stage-2', when: 'Weeks 5 to 10', title: 'Build', description: 'Gradual, written increases, with an easier week built in when you need it.', weeks: 6, level: 10, easier: true },
-                { id: 'stage-3', when: 'Weeks 11 and 12', title: 'Review', description: 'We hold steady, look back and choose the next block.', weeks: 2, level: 10, easier: false }
+                { id: 'stage-1', when: '', title: 'Settle in', description: 'We set your working loads and practise the main lifts until they feel familiar.', weeks: 4, level: 4, easier: false },
+                { id: 'stage-2', when: '', title: 'Build', description: 'Gradual, written increases, with an easier week built in when you need it.', weeks: 6, level: 10, easier: true },
+                { id: 'stage-3', when: '', title: 'Review', description: 'We hold steady, look back and choose the next block.', weeks: 2, level: 10, easier: false }
               ],
-              note: 'A taller column is a harder week. This is the shape of the plan, not a promise of results: yours is written around you.',
+              note: 'A longer bar means a harder week. The outline marks an easier week. We’ll adjust the plan together.',
               actionLabel: 'Read about Strength Block',
               actionLink: { type: 'entry', target: 'en_progstrengthblock' }
             },
@@ -118,6 +292,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'Anyone who likes equipment, company and a little structure',
                   duration: '45 or 60 minutes',
                   format: 'In person, one to one',
+                  fee: `${RATE.short} or ${RATE.hour}`,
                   linkLabel: 'About studio sessions',
                   link: { ...pageLink('coaching'), anchor: 'formats' }
                 },
@@ -130,6 +305,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'People who would rather not be indoors, or who like to keep things simple',
                   duration: '60 minutes',
                   format: 'In person, one to one or in a pair',
+                  fee: OUTDOOR_FEE,
                   linkLabel: 'About outdoor sessions',
                   link: { ...pageLink('coaching'), anchor: 'formats' }
                 },
@@ -140,8 +316,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   description:
                     'A written plan you follow at home or in a gym near you, with a live video session or a weekly check-in to keep it on track.',
                   suits: 'Busy weeks, travel, or living too far to come to the studio',
-                  duration: '45 minutes, or a weekly check-in',
+                  duration: '45 minutes live or 20 minutes a week',
                   format: 'Video call and a shared plan',
+                  fee: `${RATE.video} live or ${RATE.plan} a month`,
                   linkLabel: 'About online coaching',
                   link: { ...pageLink('coaching'), anchor: 'formats' }
                 }
@@ -149,70 +326,46 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             },
             { variant: { tone: 'default' } }
           ),
-          b.place(
-            'features.grid',
-            {
+          connect(
+            b,
+            b.place('features.grid', {
               eyebrow: 'Programmes',
-              heading: 'Programmes with a clear shape',
-              lead: 'Every programme has a beginning, a middle and a review, so you always know what you are working towards. These are the four most people start with.',
-              items: [
-                {
-                  icon: 'footprints',
-                  image: { assetId: null, alt: '' },
-                  title: 'Foundations',
-                  description:
-                    'Eight weeks of two short sessions a week to learn the main movements and settle into a routine.',
-                  suits: 'New to strength training, or coming back after a long break',
-                  duration: '8 weeks, two sessions a week',
-                  format: 'Studio or online',
-                  linkLabel: 'Read about Foundations',
-                  link: { type: 'entry', target: 'en_progfoundations' }
-                },
-                {
-                  icon: 'dumbbell',
-                  image: { assetId: null, alt: '' },
-                  title: 'Strength Block',
-                  description:
-                    'Twelve weeks of steady, progressive lifting built around a handful of main lifts, with a review at the end.',
-                  suits: 'People who already train and want a structure to follow',
-                  duration: '12 weeks, two or three sessions a week',
-                  format: 'Studio',
-                  linkLabel: 'Read about Strength Block',
-                  link: { type: 'entry', target: 'en_progstrengthblock' }
-                },
-                {
-                  icon: 'leaf',
-                  image: { assetId: null, alt: '' },
-                  title: 'Steady Outdoors',
-                  description:
-                    'Six weeks of walking, carrying and bodyweight work in the park, with two short routines to do on your own.',
-                  suits: 'People who prefer fresh air and simple equipment',
-                  duration: '6 weeks, one session a week',
-                  format: 'Outdoors, one to one or in a pair',
-                  linkLabel: 'Read about Steady Outdoors',
-                  link: { type: 'entry', target: 'en_progsteadyoutdoors' }
-                },
-                {
-                  icon: 'video',
-                  image: { assetId: null, alt: '' },
-                  title: 'Online Check-in',
-                  description:
-                    'A written plan you follow in your own time, with a weekly video check-in and changes whenever your week changes.',
-                  suits: 'Busy schedules, regular travel, or living out of the area',
-                  duration: 'Rolling, month to month',
-                  format: 'Online',
-                  linkLabel: 'Read about Online Check-in',
-                  link: { type: 'entry', target: 'en_progonlinecheckin' }
-                }
-              ]
-            },
-            { variant: { layout: 'sticky-split' } }
+              heading: 'How a week might look',
+              lead: 'Start with the time you have. Each programme has a rhythm of its own, with a chance to review it together.',
+              showPictures: false,
+              items: PROGRAMME_LIST.map(({ entryId, title, excerpt, featuredImage, values }) => ({
+                image: { assetId: featuredImage, alt: '' },
+                title,
+                description: excerpt,
+                suits: values.suits,
+                duration: values.duration,
+                format: values.format,
+                fee: values.fee,
+                linkLabel: 'See programme',
+                link: { type: 'entry', target: entryId }
+              }))
+            }, { variant: { layout: 'sticky-split' } }),
+            'items',
+            {
+              query: { collectionId: 'programmes', sort: [{ field: 'entryOrder' }] },
+              fields: {
+                image: 'featuredImage',
+                title: 'title',
+                description: 'excerpt',
+                suits: 'field.suits',
+                duration: 'field.duration',
+                format: 'field.format',
+                fee: 'field.fee',
+                linkLabel: 'field.linkText',
+                link: 'entryLink'
+              }
+            }
           ),
           b.place(
             'content.media',
             {
               eyebrow: 'Progress, in practice',
-              heading: 'What we look at instead of before-and-after photos',
+              heading: 'The stairs feel a little easier',
               body: [
                 'Progress in strength training is mostly quiet: a heavier carry, a staircase that feels easier, a movement that stopped being a worry. I keep notes on what you lift and how each session felt, and we look at them together at every review.',
                 'I do not use before-and-after photographs, and I will not promise a number on a scale. What I can promise is a plan that fits your week, and a coach who is paying attention.'
@@ -225,16 +378,19 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               image: sampleImage('trainer-strength'),
               actionLabel: '',
               actionLink: NO_LINK,
-              linkLabel: 'How coaching goes in practice',
-              link: pageLink('client-stories')
+              linkLabel: 'See an example plan',
+              link: pageLink('example-plan')
             },
             { variant: { tone: 'muted', layout: 'media-end' } }
           ),
           // Clients' own words, used only with their permission: empty until the owner adds some, and an empty section shows nothing.
-          b.place('testimonials.grid', { eyebrow: 'Client words', heading: 'In their own words', lead: '', items: [] }),
+          b.place('testimonials.grid', { eyebrow: '', heading: 'In their own words', items: [], showPortraits: false }, { variant: { layout: 'beside' } }),
           b.place('faq.list', {
             eyebrow: 'Questions',
-            heading: 'Questions people ask before they start',
+            heading: 'What it’s like to start',
+            actionLabel: 'Send me a question',
+            actionLink: EMAIL_LINK,
+            startingState: 'first',
             items: [
               {
                 question: 'Do I need to be fit already?',
@@ -263,8 +419,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               },
               {
                 question: 'How do I pay, and what if I need to cancel?',
+                linkLabel: 'Compare session fees',
+                link: FEES,
                 answer:
-                  'The fees are on the Coaching page. Sessions are paid for in advance, and I ask for 24 hours’ notice to move one.'
+                  'Please pay in advance and give me 24 hours’ notice to move or cancel a session.'
               }
             ]
           }),
@@ -275,16 +433,12 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             items: [
               { icon: 'phone', label: 'Ring me', value: PHONE, link: PHONE_LINK },
               { icon: 'mail', label: 'Email', value: EMAIL, link: EMAIL_LINK },
-              { icon: 'map-pin', label: 'Studio', value: 'Unit 4, Foundry Yard, Calder Bridge', link: NO_LINK }
+              { icon: 'map-pin', label: 'Studio', value: STUDIO, link: NO_LINK }
             ],
             hoursLabel: 'Training hours',
-            hours: [
-              { day: 'Monday to Friday', time: '6:30 am to 7:30 pm' },
-              { day: 'Saturday', time: '8:00 am to 12:30 pm' },
-              { day: 'Sunday', time: 'Closed' }
-            ],
-            directionsLabel: '',
-            directionsLink: NO_LINK,
+            hours: HOURS,
+            directionsLabel: 'Directions and meeting points',
+            directionsLink: WHERE,
             actionLabel: 'Request a consultation',
             actionStyle: 'primary',
             actionLink: pageLink('contact')
@@ -297,20 +451,20 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           b.place('intro.page', {
             eyebrow: 'Coaching',
             heading: 'Three places to train, one clear plan',
-            lead: 'Three places to train, sessions that run the same way every time, and programmes with a clear shape. Here is how it all fits together.',
+            lead: 'One week you might be here in Calder Bridge. The next you might be away with work. We can make a plan for both.',
             facts: [
-              { icon: 'clock', label: '45 or 60 minute sessions' },
+              { icon: 'clock', label: '45 or 60 minutes' },
               { icon: 'layers', label: 'Studio, outdoors or online' }
             ],
-            actionLabel: 'Request a consultation',
-            actionLink: pageLink('contact')
+            actionLabel: 'Skip to fees',
+            actionLink: { type: 'anchor', target: 'fees' }
           }, { variant: { layout: 'headline', facts: 'plain' } }),
           b.place(
             'features.alternating',
             {
               eyebrow: 'Where you train',
-              heading: 'Choose where to train',
-              lead: 'You can stay with one or mix them. The plan travels with you.',
+              heading: 'Which would suit your week?',
+              lead: 'We can work in the studio, meet in the park or stay in touch by video. You can mix them across a month.',
               items: [
                 {
                   eyebrow: 'In person',
@@ -319,10 +473,11 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'Anyone who likes equipment, company and a little structure',
                   duration: '45 or 60 minutes',
                   format: 'In person, one to one',
+                  fee: `${RATE.short} or ${RATE.hour}`,
                   image: sampleImage('trainer-space'),
-                  side: 'end',
-                  linkLabel: '',
-                  link: NO_LINK
+                  side: 'auto',
+                  linkLabel: 'Find the studio',
+                  link: WHERE
                 },
                 {
                   eyebrow: 'In person',
@@ -331,22 +486,24 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   suits: 'People who prefer fresh air, or want to keep the kit simple',
                   duration: '60 minutes',
                   format: 'In person, one to one or in a pair',
+                  fee: OUTDOOR_FEE,
                   image: sampleImage('trainer-outdoor'),
-                  side: 'start',
-                  linkLabel: '',
-                  link: NO_LINK
+                  side: 'auto',
+                  linkLabel: 'Where we meet',
+                  link: WHERE
                 },
                 {
                   eyebrow: 'Online',
                   title: 'Online coaching',
-                  text: 'A written plan for the equipment you have, a live video session when you want one, and a weekly check-in by video or message. You send me your notes and I change the plan when it needs changing.',
+                  text: 'A written plan for the equipment you have, with a choice of a live video session or a shorter weekly check-in. You send me your notes and I change the plan when it needs changing.',
                   suits: 'Busy weeks, travel, or living too far from the studio',
-                  duration: '45 minutes, or a weekly check-in',
+                  duration: '45 minutes live or 20 minutes a week',
                   format: 'Video call and a shared plan',
+                  fee: `${RATE.video} live or ${RATE.plan} a month`,
                   image: sampleImage('trainer-online'),
-                  side: 'end',
-                  linkLabel: '',
-                  link: NO_LINK
+                  side: 'auto',
+                  linkLabel: 'Set up for a video call',
+                  link: { ...WHERE, anchor: 'online' }
                 }
               ]
             },
@@ -356,8 +513,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             'content.steps',
             {
               eyebrow: 'How a session works',
-              heading: 'Every session has the same simple shape',
-              lead: 'Whatever the format, a session with me runs like this. Here is an hour, so you always know what comes next.',
+              heading: 'An hour with me',
+              lead: 'Here’s what we do in a full studio session. In a shorter session we keep the same beginning and end.',
               steps: [
                 {
                   icon: 'message-circle',
@@ -396,8 +553,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           b.place('data.table', {
             eyebrow: 'Programme structure',
             heading: 'How a twelve-week programme is shaped',
-            lead: 'The details change from person to person. The shape stays the same.',
-            caption: 'A typical programme, in outline',
+            lead: 'We start with movements you already know. Each week we add a little, then make time to look back.',
+            caption: 'A typical twelve weeks',
+            note: 'A missed week doesn’t put you behind. We use the first session back to adjust the plan.',
             table: {
               columns: [
                 { id: 'col_0', label: 'Stage' },
@@ -410,13 +568,13 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                 row('row_4', 'Weeks 11 and 12: review', 'We look back over the notes together and decide what the next block should be.')
               ]
             }
-          }),
+          }, { variant: { layout: 'column' } }),
           b.place(
             'pricing.menu',
             {
               eyebrow: 'Fees',
               heading: 'What a session costs',
-              lead: 'What each kind of session costs, how long it lasts and how to ask about it.',
+              lead: 'Start with a free call. Then book one session at a time, or arrange a monthly check-in plan.',
               items: [
                 {
                   category: 'Getting started',
@@ -431,12 +589,12 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                 },
                 {
                   category: 'In person',
-                  name: 'One-to-one session, studio',
-                  description: 'A full session in the private studio.',
+                  name: 'One-to-one session',
+                  description: 'An hour in the private studio or outdoors in the park.',
                   duration: '60 min',
                   qualifier: '',
                   unit: 'per session',
-                  price: '£55',
+                  price: RATE.hour,
                   tags: '',
                   linkLabel: '',
                   link: NO_LINK
@@ -448,7 +606,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '45 min',
                   qualifier: '',
                   unit: 'per session',
-                  price: '£42',
+                  price: RATE.short,
                   tags: '',
                   linkLabel: '',
                   link: NO_LINK
@@ -460,7 +618,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '60 min',
                   qualifier: '',
                   unit: 'per person',
-                  price: '£30',
+                  price: RATE.outdoorPair,
                   tags: '',
                   linkLabel: '',
                   link: NO_LINK
@@ -472,7 +630,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '45 min',
                   qualifier: '',
                   unit: 'per session',
-                  price: '£36',
+                  price: RATE.video,
                   tags: '',
                   linkLabel: '',
                   link: NO_LINK
@@ -481,10 +639,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   category: 'Online',
                   name: 'Online Check-in programme',
                   description: 'A written plan, a weekly video check-in and changes whenever you need them.',
-                  duration: '',
+                  duration: '20 min a week',
                   qualifier: '',
                   unit: 'per month',
-                  price: '£95',
+                  price: RATE.plan,
                   tags: '',
                   linkLabel: '',
                   link: NO_LINK
@@ -504,10 +662,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   b.place('block.facts', {
                     heading: 'Your first session in brief',
                     items: [
-                      { icon: 'map-pin', label: 'Where', value: 'Unit 4, Foundry Yard, Calder Bridge, or a park or video call if you prefer', link: NO_LINK },
-                      { icon: 'clock', label: 'How long', value: 'About an hour, including time to talk', link: NO_LINK },
+                      { icon: 'map-pin', label: 'Where', value: `${STUDIO}, or a park or video call if you prefer`, link: WHERE },
+                      { icon: 'clock', label: 'How long', value: '45 or 60 minutes, including time to talk', link: NO_LINK },
                       { icon: 'user', label: 'What to wear', value: 'Whatever you normally move in, and trainers', link: NO_LINK },
-                      { icon: 'heart', label: 'What to bring', value: 'A bottle of water, and a note of any injuries or medication you want me to know about', link: NO_LINK },
+                      { icon: 'heart', label: 'What to bring', value: 'A bottle of water and any questions about your plan', link: NO_LINK },
                       { icon: 'phone', label: 'Running late?', value: PHONE, link: PHONE_LINK }
                     ]
                   })
@@ -583,7 +741,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             'content.text',
             {
               eyebrow: 'How I coach',
-              heading: 'Coaching you can ask questions of, plans you can follow, no performance',
+              heading: 'Ask me why we’re doing it',
               body: [
                 'I think a good session should end with you knowing what you did and why you did it. I explain each exercise, I show you before I ask you to try it, and you can ask me to stop or slow down at any point.',
                 'Your plan is written down, so it still works in a week when I am not in the room. I take notes on how each session went and we use them to decide what to change, rather than guessing.'
@@ -604,15 +762,15 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               image: sampleImage('trainer-space'),
               actionLabel: '',
               actionLink: NO_LINK,
-              linkLabel: 'See where and how we train',
-              link: { ...pageLink('coaching'), anchor: 'formats' }
+              linkLabel: 'Find the studio',
+              link: WHERE
             },
             { variant: { layout: 'media-end' } }
           ),
           b.place('cta.banner', {
             eyebrow: '',
-            heading: 'Which one is yours?',
-            lead: 'It is the first thing I will ask. Any answer is a good one.',
+            heading: 'What would you like to lift?',
+            lead: 'A barbell, a bag of groceries, your own child. Tell me why it matters to you.',
             primaryLabel: 'Ask for a 20-minute call',
             primaryLink: pageLink('contact'),
             secondaryLabel: 'Read the questions people ask',
@@ -626,32 +784,32 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
       ),
       kitPage(
         {
-          key: 'client-stories',
-          title: 'Client stories',
-          route: '/client-stories/',
-          description: 'How coaching goes in practice, what a typical first month looks like, and where clients’ own words will appear.'
+          key: 'example-plan',
+          title: 'Example plan',
+          route: '/example-plan/',
+          description: 'See how a movement can change over twelve weeks, with a closer look at the first month of coaching.'
         },
         (b) => [
           b.place('intro.page', {
-            eyebrow: 'Client stories',
+            eyebrow: 'Example plan',
             heading: 'Twelve weeks, written down',
-            lead: 'This is an example plan for an imaginary beginner, so you can see how the work builds. Real clients’ stories join it when they choose to share them.',
+            lead: 'One movement, four ways. Here’s how I might plan the first three months for someone learning to squat.',
             actionLabel: 'Request a consultation',
             actionLink: pageLink('contact')
           }, { variant: { layout: 'headline' } }),
           b.place(
             'content.progress',
             {
-              eyebrow: 'An example, not a client',
+              eyebrow: 'Two sessions a week',
               heading: 'From a sit-to-stand to a loaded squat',
-              lead: 'Two studio sessions a week for someone new to strength training. Yours would start wherever you are.',
+              lead: 'This is an example. There’s no deadline for moving on from one version to the next.',
               stages: [
-                { id: 'stage-1', when: 'Weeks 1 and 2', title: 'Sit to stand', description: 'From a bench, 2 sets of 8.', weeks: 2, level: 2, easier: false },
-                { id: 'stage-2', when: 'Weeks 3 to 5', title: 'Squat to the bench', description: 'Holding a light kettlebell, 3 sets of 8.', weeks: 3, level: 4, easier: false },
-                { id: 'stage-3', when: 'Weeks 6 to 9', title: 'Squat without the bench', description: 'A heavier kettlebell, 3 sets of 6.', weeks: 4, level: 8, easier: false },
-                { id: 'stage-4', when: 'Weeks 10 to 12', title: 'The same squat, slower', description: 'Slower on the way down, 3 sets of 8.', weeks: 3, level: 10, easier: false }
+                { id: 'stage-1', when: '', title: 'Sit to stand', description: 'From a bench, 2 sets of 8.', weeks: 2, level: 2, easier: false },
+                { id: 'stage-2', when: '', title: 'Squat to the bench', description: 'Holding a light kettlebell, 3 sets of 8.', weeks: 3, level: 4, easier: false },
+                { id: 'stage-3', when: '', title: 'Squat without the bench', description: 'A heavier kettlebell, 3 sets of 6.', weeks: 4, level: 8, easier: false },
+                { id: 'stage-4', when: '', title: 'The same squat, slower', description: 'Slower on the way down, 3 sets of 8.', weeks: 3, level: 10, easier: false }
               ],
-              note: 'A taller column is a harder week.',
+              note: 'Longer bars show the harder weeks.',
               actionLabel: '',
               actionLink: NO_LINK
             },
@@ -663,7 +821,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             body: [
               'Most people who get in touch are not trying to look like anyone else. They want to carry the shopping without thinking about it, keep up with grandchildren, get back to something they stopped doing, or simply feel less stiff. I would rather describe what we do together than tell you what you will get.',
               'Some weeks go well and some do not. Sleep, work and family all get a say, and the plan bends around them. A bad week means a shorter session and a lighter load, never a lecture.',
-              'I do not share clients’ names, photographs or results without their say-so, and I never publish before-and-after pictures. If you would like to read what other people have said, you will find it on this page once they have chosen to say it.'
+              'Here, week five could last another fortnight. We might spend longer with the bench, or go back to it after a week away. I write down what we decide and you keep a copy.'
             ].join('\n\n')
           }, { variant: { tone: 'muted' } }),
           b.place(
@@ -671,7 +829,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             {
               eyebrow: 'A typical first month',
               heading: 'What the first four weeks usually look like',
-              lead: 'Every person’s month is different, so treat this as a typical shape rather than a promise.',
+              lead: 'The notes I make after each session are yours to read and add to. We’ll use them to decide what comes next.',
               steps: [
                 {
                   icon: 'footprints',
@@ -685,7 +843,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   when: 'Week two',
                   title: 'We learn the movements',
                   description: 'Light loads and plenty of repetition of the main patterns: squatting, hinging, pushing, pulling and carrying. I mostly watch and make small adjustments.',
-                  note: 'Expect to feel it a little the day after.'
+                  note: 'We’ll note which version felt most comfortable.'
                 },
                 {
                   icon: 'trending-up',
@@ -708,7 +866,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             { variant: { tone: 'default', layout: 'split' } }
           ),
           // Empty until the owner adds real quotes with permission: an empty section shows nothing at all.
-          b.place('testimonials.grid', { eyebrow: '', heading: 'In their own words', lead: '', items: [] }, { variant: { tone: 'default' } }),
+          b.place('testimonials.grid', { eyebrow: '', heading: 'In their own words', items: [], showPortraits: false }, { variant: { layout: 'list', tone: 'default' } }),
           b.place('cta.banner', {
             eyebrow: '',
             heading: 'What would your first week look like?',
@@ -719,6 +877,82 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             altNote: 'Or ring me',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
+          }, { variant: { tone: 'brand', layout: 'question' } })
+        ]
+      ),
+      kitPage(
+        {
+          key: 'locations',
+          title: 'Where we train',
+          route: '/where-we-train/',
+          description: 'The studio entrance at Foundry Yard, meeting in the park and getting ready for a video session.'
+        },
+        (b) => [
+          b.place('contact.locations', {
+            eyebrow: 'Calder Bridge',
+            heading: 'Where we meet',
+            headingLevel: 'h1',
+            lead: 'I work by appointment. We’ll agree a time and a place on the phone and I’ll put both in writing.',
+            items: [
+              {
+                name: 'Foundry Yard',
+                address: STUDIO,
+                image: sampleImage('trainer-space'),
+                arrival: 'Walk through the red gates and follow the painted numbers round to the left. Ring the bell at number four. I’ll come to the door.',
+                hours: 'Weekdays and Saturday mornings',
+                access: 'Level entrance from the yard. There are bike stands by the gates and parking across the road.',
+                contactLabel: 'Ask about access',
+                contactLink: EMAIL_LINK
+              },
+              {
+                name: 'In the park',
+                address: 'Riverside Park, Calder Bridge',
+                image: sampleImage('trainer-outdoor'),
+                arrival: 'We usually meet by the bench just inside the river gate. If another park suits you better, let’s agree a meeting point when we book.',
+                hours: 'Mornings and evenings in daylight',
+                access: 'The riverside path is paved. Tell me what sort of ground you’re comfortable on and we’ll pick a route together.',
+                contactLabel: 'Check where to meet',
+                contactLink: PHONE_LINK
+              }
+            ]
+          }, { variant: { tone: 'opening', layout: 'pair', intro: 'headline' } }),
+          b.place('content.media', {
+            eyebrow: 'By video',
+            heading: 'Your living room will do',
+            body: [
+              'Choose a space where you feel comfortable moving. Let me know what you have to hand and we’ll use it. There’s no shopping list.',
+              'I’ll send you a link before we start. On our first call we’ll take a minute to get the view right at both ends.'
+            ],
+            points: [
+              { text: 'Charge your phone, tablet or laptop.' },
+              { text: 'Find a steady spot for the camera.' },
+              { text: 'Keep my number handy in case the connection drops.' }
+            ],
+            image: sampleImage('trainer-online'),
+            linkLabel: 'Compare video options',
+            link: FEES
+          }, { anchor: 'online' }),
+          b.place('content.checklist', {
+            eyebrow: 'In person',
+            heading: 'Before you set off',
+            lead: 'A few things to tick off before our first session. I’ll bring all the equipment.',
+            items: [
+              { title: 'Check our meeting point', note: 'Look for the time and place in my message. Call if you’re unsure.' },
+              { title: 'Bring water and trainers', note: 'Wear something you can move in. You can change at the studio.' },
+              { title: 'Pack a layer for the park', note: 'If the weather turns, we can move inside or switch to video for the same fee.' }
+            ],
+            note: 'If you’re running late, ring me when you can.'
+          }, { variant: { layout: 'thirds', tone: 'muted' } }),
+          b.place('cta.banner', {
+            heading: 'Lost at the gate?',
+            eyebrow: '',
+            lead: 'Give me a ring. I can walk out to meet you.',
+            primaryLabel: `Call ${PHONE}`,
+            primaryLink: PHONE_LINK,
+            altNote: 'Planning ahead?',
+            altLabel: 'Ask for a consultation',
+            altLink: pageLink('contact'),
+            facts: []
           }, { variant: { tone: 'brand', layout: 'question' } })
         ]
       ),
@@ -773,11 +1007,15 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               },
               {
                 question: 'What happens if it rains?',
+                linkLabel: 'Find our meeting points',
+                link: WHERE,
                 answer: 'We train outdoors in most weather. If it is not safe or pleasant, we move to the studio or to a video session instead, at the same fee.'
               },
               {
                 question: 'How do I pay, and what if I need to cancel?',
-                answer: 'The fees are on the Coaching page. Sessions are paid for in advance, and I ask for 24 hours’ notice to move one.'
+                linkLabel: 'Compare session fees',
+                link: FEES,
+                answer: 'Please pay in advance and give me 24 hours’ notice to move or cancel a session.'
               },
               {
                 question: 'Can I pause or stop whenever I want?',
@@ -810,16 +1048,12 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             items: [
               { icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
               { icon: 'mail', label: 'Email', value: EMAIL, link: EMAIL_LINK },
-              { icon: 'map-pin', label: 'Studio', value: 'Unit 4, Foundry Yard, Calder Bridge', link: NO_LINK }
+              { icon: 'map-pin', label: 'Studio', value: STUDIO, link: NO_LINK }
             ],
             hoursLabel: 'Training hours',
-            hours: [
-              { day: 'Monday to Friday', time: '6:30 am to 7:30 pm' },
-              { day: 'Saturday', time: '8:00 am to 12:30 pm' },
-              { day: 'Sunday', time: 'Closed' }
-            ],
-            directionsLabel: '',
-            directionsLink: NO_LINK,
+            hours: HOURS,
+            directionsLabel: 'Directions and meeting points',
+            directionsLink: WHERE,
             actionLabel: 'Request a consultation',
             actionLink: { ...pageLink('contact'), anchor: 'request' },
             actionStyle: 'primary',
@@ -828,9 +1062,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           { variant: { tone: 'opening', layout: 'large' } }
         ),
         b.place('contact.form', {
-          offlinePhone: PHONE,
+          privacyNotice: 'I use your details to reply and set up our first call. You won’t be added to a mailing list.',
+          offlinePhone: FORM_PHONE,
           offlineEmail: EMAIL,
-          offlineMessage: 'This form is not connected yet, so please ring or write.',
+          offlineMessage: 'Please call or email me for a consultation while the form is unavailable.',
           eyebrow: 'Consultation',
           heading: 'Request a consultation',
           lead: 'A few details are enough. I will reply to suggest a time for a 20-minute call.',
@@ -854,6 +1089,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             { label: 'Anything you would like me to know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: '' }
           ],
           submitLabel: 'Send enquiry',
+          successMessage: 'Thank you. I’ll be in touch to find a time for our call.',
           note: 'Please do not include health history or other sensitive details here. We can talk about them on the call.'
         }, { anchor: 'request' }),
         b.place(
@@ -899,6 +1135,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           route: '/programmes/',
           taxonomies: {},
           fields: {
+            linkText: { type: 'string', label: 'Programme link on Home', default: 'See programme' },
             sets: { type: 'string', label: 'Sessions a week', description: 'Set very large on the programme’s page, as a set is written down: 2, or 2 or 3.', default: '' },
             setLength: { type: 'string', label: 'Length of a session', description: 'After the multiplication sign: 60 min.', default: '' },
             setWords: { type: 'string', label: 'What the set is', default: '' },
@@ -919,160 +1156,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
         },
         entryLayout: 'service-entry-headline',
         archiveLayout: 'service-rows',
-        entries: [
-          {
-            entryId: 'en_progfoundations',
-            title: 'Foundations',
-            slug: 'foundations',
-            publishedAt: '2026-10-01',
-            draft: false,
-            excerpt: 'Eight weeks of two short sessions a week to learn the main movements and settle into a routine.',
-            featuredImage: sampleRef('trainer-coaching'),
-            values: {
-              sets: '2',
-              setLength: '45 min',
-              setWords: 'A week, for eight weeks',
-              duration: '8 weeks, two sessions a week',
-              format: 'In the studio, or online',
-              location: 'Unit 4, Foundry Yard, Calder Bridge, or by video',
-              level: 'Beginner, or returning after a break',
-              suits: 'People new to strength training, or coming back after a long break',
-              fee: '£42 a session',
-              feeNote: 'For a 45-minute session in the studio; £36 for one online. Sessions are paid for in advance.',
-              feeLink: { ...pageLink('coaching'), anchor: 'fees' },
-              feeLinkLabel: 'See all fees',
-              bookingLink: pageLink('contact'),
-              bookingLabel: 'Request a consultation'
-            },
-            body: [
-              'Foundations is where most people start. It is eight weeks, with two 45-minute sessions a week, to learn the movements that everything else is built on and to settle into a routine you can keep.',
-              '### What it covers',
-              'Squatting, hinging, pushing, pulling and carrying, each at a comfortable load, plus the mobility work that makes them feel easier. Nothing gets heavier until it feels steady.',
-              '### How it is structured',
-              '- **Weeks 1 and 2:** a movement check, then technique at light loads.',
-              '- **Weeks 3 to 6:** small, written increases, and your first routines to do on your own.',
-              '- **Weeks 7 and 8:** we look back over the notes together and decide what comes next.',
-              '### Practical arrangements',
-              'Coached by Nia Hargreaves, one to one. Sessions are in the private studio, or by video if you prefer. Wear what you normally move in and bring water. If you have an injury or a health condition, tell me first and I will say whether it makes sense to check with your GP or physiotherapist.',
-              '### Your next step',
-              'Request a consultation and we will arrange a short call to see whether Foundations suits you.'
-            ].join('\n\n')
-          },
-          {
-            entryId: 'en_progstrengthblock',
-            title: 'Strength Block',
-            slug: 'strength-block',
-            publishedAt: '2026-10-02',
-            draft: false,
-            excerpt: 'Twelve weeks of steady, progressive lifting built around a handful of main lifts, with a review at the end.',
-            featuredImage: sampleRef('trainer-strength'),
-            values: {
-              sets: '2 or 3',
-              setLength: '60 min',
-              setWords: 'A week, for twelve weeks',
-              duration: '12 weeks, two or three sessions a week',
-              format: 'In the studio',
-              location: 'Unit 4, Foundry Yard, Calder Bridge',
-              level: 'Some experience of lifting',
-              suits: 'People who already train and want a structure to follow',
-              fee: '£55 a session',
-              feeNote: 'For a 60-minute session in the studio; £42 for a 45-minute one. Sessions are paid for in advance.',
-              feeLink: { ...pageLink('coaching'), anchor: 'fees' },
-              feeLinkLabel: 'See all fees',
-              bookingLink: pageLink('contact'),
-              bookingLabel: 'Request a consultation'
-            },
-            body: [
-              'Strength Block is twelve weeks of steady, progressive lifting for people who already know their way around a barbell or a kettlebell and would like a plan with a clear shape.',
-              '### What it covers',
-              'A handful of main lifts, practised often, with a few accessory exercises to support them. Loads change according to the notes we keep, not a fixed table.',
-              '### How it is structured',
-              '- **Weeks 1 to 4:** settle in and set working loads.',
-              '- **Weeks 5 to 10:** gradual, written increases, with an easier week built in when you need it.',
-              '- **Weeks 11 and 12:** consolidate, then review what the next block should be.',
-              '### Practical arrangements',
-              'Coached by Nia Hargreaves, one to one, in the private studio. Sessions are 60 minutes, two or three a week. Bring trainers and water.',
-              '### Your next step',
-              'Request a consultation and tell me what you have been doing, so we can plan the first weeks around it.'
-            ].join('\n\n')
-          },
-          {
-            entryId: 'en_progsteadyoutdoors',
-            title: 'Steady Outdoors',
-            slug: 'steady-outdoors',
-            publishedAt: '2026-10-03',
-            draft: false,
-            excerpt: 'Six weeks of walking, carrying and bodyweight work in the park, with two short routines to do on your own.',
-            featuredImage: sampleRef('trainer-outdoor'),
-            values: {
-              sets: '1',
-              setLength: '60 min',
-              setWords: 'A week in the park, for six weeks, and two short routines of your own',
-              duration: '6 weeks, one session a week',
-              format: 'Outdoors, one to one or in a pair',
-              location: 'A park in Calder Bridge, agreed when we book',
-              level: 'All levels',
-              suits: 'People who prefer fresh air and simple equipment',
-              fee: '£30 a person',
-              feeNote: 'For a 60-minute session outdoors in a pair. Sessions are paid for in advance.',
-              feeLink: { ...pageLink('coaching'), anchor: 'fees' },
-              feeLinkLabel: 'See all fees',
-              bookingLink: pageLink('contact'),
-              bookingLabel: 'Request a consultation'
-            },
-            body: [
-              'Steady Outdoors takes training out of the studio for six weeks. One 60-minute session a week in the park, plus two short routines to do on your own, with very little kit.',
-              '### What it covers',
-              'Loaded carries, step-ups, rows on a bar or a tree, bodyweight squats and lunges, and a good deal of walking and talking in between.',
-              '### How it is structured',
-              '- **Weeks 1 and 2:** find your pace and learn the basic movements.',
-              '- **Weeks 3 to 5:** a little more distance, a little more load.',
-              '- **Week 6:** a longer session and a look back over what we did.',
-              '### Practical arrangements',
-              'Coached by Nia Hargreaves, one to one or with a friend or partner. We train in all but the worst weather and move to the studio or a video call if we have to. Wear layers and shoes you can walk in.',
-              '### Your next step',
-              'Request a consultation and let me know where you live, so we can pick a park that suits you.'
-            ].join('\n\n')
-          },
-          {
-            entryId: 'en_progonlinecheckin',
-            title: 'Online Check-in',
-            slug: 'online-check-in',
-            publishedAt: '2026-10-04',
-            draft: false,
-            excerpt: 'A written plan you follow in your own time, with a weekly video check-in and changes whenever your week changes.',
-            featuredImage: sampleRef('trainer-online'),
-            values: {
-              sets: '1',
-              setLength: '20 min',
-              setWords: 'A video check-in a week, and you train in your own time',
-              duration: 'Rolling, month to month',
-              format: 'Online: a shared plan and a weekly video check-in',
-              location: 'Wherever you train, at home or in a gym',
-              level: 'All levels',
-              suits: 'Busy schedules, regular travel, or living out of the area',
-              fee: '£95 a month',
-              feeNote: 'Paid monthly in advance.',
-              feeLink: { ...pageLink('coaching'), anchor: 'fees' },
-              feeLinkLabel: 'See all fees',
-              bookingLink: pageLink('contact'),
-              bookingLabel: 'Request a consultation'
-            },
-            body: [
-              'Online Check-in is for people who would like a coach and a plan but cannot, or would rather not, come to the studio. You train when it suits you, and we speak once a week.',
-              '### What it covers',
-              'A written plan for the equipment you have, with short video notes on anything unfamiliar, and a plan that changes as your weeks do.',
-              '### How it is structured',
-              '- **Each week:** a 20-minute video check-in, and a plan for the week ahead.',
-              '- **Between check-ins:** message me if something hurts or does not make sense.',
-              '- **Every month:** a review, and a decision about whether to carry on, change format or stop.',
-              '### Practical arrangements',
-              'Coached by Nia Hargreaves. You need a phone, tablet or laptop with a camera, and space to move. There is no long contract: pause or stop at any monthly review.',
-              '### Your next step',
-              'Request a consultation and tell me what you have at home, so I can plan the first fortnight around it.'
-            ].join('\n\n')
-          }
-        ] as unknown as KitEntry[]
+        entries: PROGRAMME_LIST
       }
     ]
   },
@@ -1085,7 +1169,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           { label: 'Coaching', link: pageLink('coaching'), sub: false },
           { label: 'Programmes', link: PROGRAMMES, sub: false },
           { label: 'About', link: pageLink('about'), sub: false },
-          { label: 'Client stories', link: pageLink('client-stories'), sub: false },
+          { label: 'Example plan', link: pageLink('example-plan'), sub: false },
+          { label: 'Where we train', link: WHERE, sub: false },
           { label: 'FAQs', link: pageLink('faqs'), sub: false }
         ],
         ctaLabel: 'Request a consultation',
@@ -1099,25 +1184,25 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Personal training and online coaching in Calder Bridge.',
+        linksHeading: 'Training',
+        links2Heading: 'Getting started',
         links: [
           { label: 'Coaching', link: pageLink('coaching'), column: '1' },
           { label: 'Programmes', link: PROGRAMMES, column: '1' },
-          { label: 'About', link: pageLink('about'), column: '1' },
-          { label: 'Client stories', link: pageLink('client-stories'), column: '1' },
-          { label: 'FAQs', link: pageLink('faqs'), column: '1' },
-          { label: 'Contact', link: pageLink('contact'), column: '1' }
+          { label: 'Example plan', link: pageLink('example-plan'), column: '1' },
+          { label: 'Fees', link: FEES, column: '1' },
+          { label: 'About Nia', link: pageLink('about'), column: '2' },
+          { label: 'Where we train', link: WHERE, column: '2' },
+          { label: 'FAQs', link: pageLink('faqs'), column: '2' },
+          { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         contact: [
-          { label: 'Unit 4, Foundry Yard\nCalder Bridge', link: NO_LINK },
+          { label: STUDIO, link: WHERE },
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: EMAIL_LINK }
         ],
         hoursHeading: 'Training hours',
-        hours: [
-          { days: 'Monday to Friday', times: '6:30 am to 7:30 pm' },
-          { days: 'Saturday', times: '8:00 am to 12:30 pm' },
-          { days: 'Sunday', times: 'Closed' }
-        ],
+        hours: HOURS.map(({ day, time }) => ({ days: day, times: time })),
         copyright: '© {year} {siteName}.'
       })
     ]

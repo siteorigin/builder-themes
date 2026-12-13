@@ -9,6 +9,10 @@
 				"type": "url",
 				"target": "https://example.com"
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"position": "inset"
 		}
 	},
 	"long": {
@@ -31,6 +35,180 @@
 				"base": {
 					"maxWidth": "44rem",
 					"gap": "2rem"
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"opening": "",
+			"turn": "",
+			"closing": "",
+			"signature": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "من أين نبدأ؟",
+			"opening": "قد لا تجد الكلمات المناسبة في البداية.",
+			"turn": "خذ وقتك.",
+			"closing": "يمكن أن نبدأ بسؤال صغير.",
+			"signature": "سلمى",
+			"actionLabel": "اطلب مكالمة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"center": {
+		"props": {
+			"opening": "I’ll ask what brought you here, and what you hope might be different.\n\nPerhaps all you know is that something isn’t right.",
+			"closing": "You don’t have to tell me your whole story the first time.",
+			"signature": "Eleanor",
+			"actionLabel": "Ask for a first call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"variants": {
+			"position": "center",
+			"tone": "muted"
+		}
+	},
+	"start": {
+		"props": {
+			"opening": "I’ll ask what brought you here, and what you hope might be different.\n\nPerhaps all you know is that something isn’t right.",
+			"closing": "You don’t have to tell me your whole story the first time.",
+			"signature": "Eleanor",
+			"actionLabel": "Ask for a first call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"variants": {
+			"position": "start",
+			"tone": "inverse"
+		}
+	},
+	"one-sentence": {
+		"props": {
+			"heading": "",
+			"opening": "",
+			"turn": "Take as long as you need.",
+			"closing": "",
+			"signature": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"no-link": {
+		"props": {
+			"opening": "I’ll ask what brought you here, and what you hope might be different.\n\nPerhaps all you know is that something isn’t right.",
+			"closing": "You don’t have to tell me your whole story the first time.",
+			"signature": "Eleanor",
+			"actionLabel": "Ask for a first call",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"postscript": {
+		"props": {
+			"opening": "I’ll ask what brought you here, and what you hope might be different.\n\nPerhaps all you know is that something isn’t right.",
+			"closing": "You don’t have to tell me your whole story the first time.",
+			"signature": "Eleanor",
+			"actionLabel": "Ask for a first call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"position": "center"
+		},
+		"slots": {
+			"postscript": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "P.S. If you prefer, we can have that first conversation by phone."
+				}
+			]
+		}
+	},
+	"attachment": {
+		"props": {
+			"opening": "I’ll ask what brought you here, and what you hope might be different.\n\nPerhaps all you know is that something isn’t right.",
+			"closing": "You don’t have to tell me your whole story the first time.",
+			"signature": "Eleanor",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"slots": {
+			"postscript": [
+				{
+					"component": "block.download",
+					"props": {
+						"heading": "Before your appointment",
+						"headingLevel": "h3",
+						"files": [
+							{
+								"id": "guide",
+								"title": "Finding the room",
+								"description": "A guide to the entrance and lift.",
+								"format": "PDF",
+								"size": "",
+								"file": {
+									"type": "url",
+									"target": "https://example.com/room.pdf"
+								},
+								"paperNote": ""
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"narrow": {
+		"props": {
+			"opening": "I’ll ask what brought you here, and what you hope might be different.\n\nPerhaps all you know is that something isn’t right.",
+			"closing": "You don’t have to tell me your whole story the first time.",
+			"signature": "Eleanor",
+			"actionLabel": "Ask for a first call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "23rem"
 				}
 			}
 		}

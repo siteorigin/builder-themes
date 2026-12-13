@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "Recent articles in a grid, masonry, a reading column, rows with pictures, a featured first entry or a text list. Choose which details to show and add a link to the full archive. On an article page the feed leaves the current entry out.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -37,7 +37,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -93,14 +94,14 @@
 			"type": "string",
 			"label": "Category",
 			"default": "",
-			"description": "Only entries in this category, by its name or ID. Empty: every category.",
+			"description": "Show entries with this category. Use a name or ID. Leave empty to include all entries.",
 			"group": "Entries shown"
 		},
 		"tag": {
 			"type": "string",
 			"label": "Tag",
 			"default": "",
-			"description": "Only entries with this tag, by its name or ID. Empty: every tag.",
+			"description": "Show entries with this tag. Use a name or ID. Leave empty to include all entries.",
 			"group": "Entries shown"
 		},
 		"count": {
@@ -131,7 +132,30 @@
 				}
 			],
 			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
-			"group": "Layout options"
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "featured"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				}
+			]
 		},
 		"imageShape": {
 			"type": "enum",
@@ -163,8 +187,24 @@
 					"label": "Portrait (3:4)"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
-			"group": "Layout options"
+			"description": "Standard uses a wide crop by default. Masonry keeps the original proportions by default. Other layouts start in landscape.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showImages",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
 		},
 		"showExcerpt": {
 			"type": "boolean",
@@ -192,16 +232,58 @@
 		},
 		"showReadMore": {
 			"type": "boolean",
-			"label": "Read more",
+			"label": "Show a reading cue",
 			"default": false,
-			"description": "A “Read more” link under each entry, to the same page as its title.",
+			"description": "Add a short invitation under the text. Each article remains one link.",
 			"group": "Each entry shows"
 		},
 		"readMoreLabel": {
 			"type": "string",
-			"label": "Read more wording",
+			"label": "Reading cue",
 			"default": "Read more",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"maxLength": 88,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			]
+		},
+		"archiveLink": {
+			"type": "link",
+			"label": "Archive link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Choose the collection index or a page listing all the articles.",
+			"group": "Archive"
+		},
+		"archiveLabel": {
+			"type": "string",
+			"label": "Archive link label",
+			"default": "",
+			"maxLength": 88,
+			"group": "Archive"
+		},
+		"showImages": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -267,7 +349,8 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"readMoreLabel"
+		"readMoreLabel",
+		"archiveLabel"
 	],
 	"outline": {
 		"root": {
@@ -280,6 +363,9 @@
 					"id": "eyebrow",
 					"tag": "p",
 					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
 						"$prop": "eyebrow"
 					}
 				},
@@ -301,6 +387,9 @@
 					"id": "lead",
 					"tag": "p",
 					"text": {
+						"$prop": "lead"
+					},
+					"when": {
 						"$prop": "lead"
 					}
 				},
@@ -347,7 +436,8 @@
 													"label": {
 														"$item": "title"
 													},
-													"appearance": "plain"
+													"appearance": "plain",
+													"itemHeading": true
 												},
 												{
 													"kind": "element",
@@ -396,6 +486,20 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "link",
+					"id": "archive",
+					"label": {
+						"$prop": "archiveLabel"
+					},
+					"link": {
+						"$prop": "archiveLink"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "archiveLabel"
+					}
 				}
 			]
 		}
@@ -414,7 +518,8 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -455,23 +560,27 @@
 					"css": "--posts-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns each picture takes beside its words, in the side by side layouts and for the featured layout’s first post.",
+					"description": "How many of twelve columns the picture takes beside its text. Narrow placements keep enough room for the words.",
 					"min": 3,
 					"max": 8,
 					"step": 1,
 					"default": 5,
 					"presets": [
 						{
-							"value": 4,
-							"label": "Wide text"
+							"label": "Wide text",
+							"value": 4
 						},
 						{
-							"value": 5,
-							"label": "Original"
+							"label": "Standard",
+							"value": 5
 						},
 						{
-							"value": 6,
-							"label": "Equal"
+							"label": "Equal",
+							"value": 6
+						},
+						{
+							"label": "Wide picture",
+							"value": 8
 						}
 					]
 				}
@@ -505,7 +614,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectPosition"
 			]
 		},
 		"cardBody": {
@@ -522,7 +632,8 @@
 			"label": "Category",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardTitle": {
@@ -530,7 +641,8 @@
 			"label": "Card title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardMeta": {
@@ -546,7 +658,8 @@
 			"label": "Card excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {
@@ -555,6 +668,31 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"archive": {
+			"nodeId": "archive",
+			"label": "Archive link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"radius"
 			]
 		}
 	},
@@ -565,13 +703,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -606,5 +747,27 @@
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"archiveLabel": {
+			"has": [
+				"archiveLink"
+			]
+		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"examples": [
+		{
+			"description": "Three notes from the practice",
+			"props": {
+				"heading": "From the practice",
+				"count": 3,
+				"showReadMore": true,
+				"readMoreLabel": "Read the note",
+				"showAuthor": false
+			}
+		}
+	]
 }

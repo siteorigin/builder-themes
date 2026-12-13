@@ -81,7 +81,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us a little about what you are hoping for and we will find a time that suits you. You do not need a referral.",
+			"default": "Tell us which days work for you and whether you would prefer a morning or afternoon visit. We’ll reply with available times.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -90,7 +90,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add both a label and a link to show this action."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -105,7 +106,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add both a label and a link to show this action."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -119,10 +121,26 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "The phone is answered Monday to Friday, 8.30am to 5pm.",
+			"default": "We answer the phone Monday to Friday, 8.30am to 5pm.",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
+		},
+		"secondaryStyle": {
+			"type": "enum",
+			"label": "Secondary action style",
+			"default": "secondary",
+			"options": [
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				},
+				{
+					"value": "text",
+					"label": "Text link with arrow"
+				}
+			],
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
@@ -189,7 +207,7 @@
 									},
 									"appearance": "primary",
 									"when": {
-										"$prop": "primaryLabel"
+										"$prop": "primaryLink"
 									}
 								},
 								{
@@ -203,7 +221,7 @@
 									},
 									"appearance": "secondary",
 									"when": {
-										"$prop": "secondaryLabel"
+										"$prop": "secondaryLink"
 									}
 								}
 							]
@@ -389,5 +407,17 @@
 				"note": "We are open Monday to Friday, with late appointments on Wednesdays."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		}
+	}
 }

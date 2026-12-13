@@ -2,7 +2,7 @@
 	"componentId": "block.table",
 	"contractVersion": 1,
 	"name": "Readable table block",
-	"description": "A table with comfortable cells, hairline rules between rows and a quiet header, with an optional caption, for a column, a sidebar or a design of its own. Compact tightens the cells for a narrow place. A wide table scrolls inside its own region rather than the page.",
+	"description": "A table for a column, card or sidebar, with an optional caption. Choose the row spacing and add light bands across longer lists. The first column can name each row and stay in view when the table scrolls sideways.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -19,7 +19,8 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is.",
+			"maxLength": 180
 		},
 		"table": {
 			"type": "table",
@@ -176,7 +177,7 @@
 	},
 	"variantAxes": {
 		"density": {
-			"label": "Density",
+			"label": "Cell spacing",
 			"prop": "variant_density",
 			"default": "default",
 			"options": {
@@ -185,6 +186,19 @@
 				},
 				"compact": {
 					"label": "Compact"
+				}
+			}
+		},
+		"rows": {
+			"label": "Row style",
+			"prop": "variant_rows",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Fine rules"
+				},
+				"banded": {
+					"label": "Alternate shading"
 				}
 			}
 		}
@@ -275,5 +289,8 @@
 				"rowHeaders": true
 			}
 		}
+	],
+	"copyFields": [
+		"caption"
 	]
 }

@@ -19,7 +19,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -70,7 +71,8 @@
 			"type": "string",
 			"label": "Label for who it suits",
 			"default": "Who it suits",
-			"description": "The small label before each row’s “who it suits” line. Reword it for the site’s own voice, or in another language."
+			"description": "The small label before each row’s “who it suits” line. Reword it for the site’s own voice, or in another language.",
+			"maxLength": 72
 		},
 		"items": {
 			"type": "list",
@@ -85,20 +87,20 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "Service",
+					"default": "Review your progress",
 					"sampleDefault": true
 				},
 				"text": {
 					"type": "string",
 					"label": "What it is",
-					"default": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"default": "Bring your notes from the week and we’ll work through what felt easy and what got in the way.",
 					"multiline": true,
 					"sampleDefault": true
 				},
 				"suits": {
 					"type": "string",
 					"label": "Who it suits",
-					"default": "Who this is for, in a sentence.",
+					"default": "Anyone returning for a follow-up.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -126,8 +128,12 @@
 				"side": {
 					"type": "enum",
 					"label": "Picture side",
-					"default": "end",
+					"default": "auto",
 					"options": [
+						{
+							"value": "auto",
+							"label": "Alternate automatically"
+						},
 						{
 							"value": "end",
 							"label": "Picture after the text"
@@ -141,7 +147,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -150,6 +157,13 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"fee": {
+					"type": "string",
+					"default": "",
+					"maxLength": 80,
+					"label": "Fee",
+					"description": "Optional. Include the currency and unit, for example “£45 per visit”."
 				}
 			},
 			"default": [
@@ -165,12 +179,13 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				},
 				{
 					"id": "item-2",
@@ -184,16 +199,17 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "start",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"fee": ""
 				}
 			],
 			"max": 6,
-			"min": 1,
+			"min": 0,
 			"titleField": "title",
 			"sampleDefault": true
 		}
@@ -205,9 +221,11 @@
 		"items.eyebrow",
 		"items.title",
 		"items.text",
+		"suitsLabel",
 		"items.suits",
 		"items.duration",
 		"items.format",
+		"items.fee",
 		"items.image",
 		"items.linkLabel"
 	],
@@ -293,7 +311,10 @@
 													"text": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"itemHeading": true,
+													"when": {
+														"$item": "title"
+													}
 												},
 												{
 													"kind": "text",
@@ -352,6 +373,17 @@
 													},
 													"when": {
 														"$item": "format"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-fee",
+													"tag": "span",
+													"text": {
+														"$item": "fee"
+													},
+													"when": {
+														"$item": "fee"
 													}
 												},
 												{
@@ -540,6 +572,15 @@
 			"styleControls": [
 				"objectPosition",
 				"aspectRatio",
+				"scale",
+				"transition"
+			],
+			"list": "items"
+		},
+		"rowFrame": {
+			"nodeId": "rowFrame",
+			"label": "Picture frame",
+			"styleControls": [
 				"radius"
 			],
 			"list": "items"
@@ -552,13 +593,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -580,6 +624,19 @@
 					"label": "Wide"
 				}
 			}
+		},
+		"details": {
+			"label": "Practical details",
+			"prop": "variant_details",
+			"default": "card",
+			"options": {
+				"card": {
+					"label": "Overlapping visit card"
+				},
+				"inline": {
+					"label": "Under the description"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -595,7 +652,8 @@
 						"suits": "Complete beginners.",
 						"duration": "60 minutes",
 						"format": "In the car",
-						"side": "end"
+						"side": "end",
+						"fee": ""
 					},
 					{
 						"eyebrow": "Lesson two",
@@ -604,10 +662,14 @@
 						"suits": "Learners who can already move off and stop.",
 						"duration": "90 minutes",
 						"format": "In the car",
-						"side": "start"
+						"side": "start",
+						"fee": ""
 					}
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"rowImage"
 	]
 }

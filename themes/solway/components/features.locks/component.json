@@ -85,7 +85,7 @@
 				"description": {
 					"type": "string",
 					"label": "What it is",
-					"default": "Say plainly what this involves.",
+					"default": "We talk through the length and shape before we cut.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -117,6 +117,29 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"drawing": {
+					"type": "enum",
+					"label": "Drawing",
+					"default": "auto",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Automatic"
+						},
+						{
+							"value": "cut",
+							"label": "Straight cut"
+						},
+						{
+							"value": "coloured",
+							"label": "Strands of colour"
+						},
+						{
+							"value": "plaited",
+							"label": "Plait"
+						}
+					]
 				}
 			},
 			"default": [
@@ -124,23 +147,24 @@
 					"id": "kind-1",
 					"question": "The shape?",
 					"title": "Cutting",
-					"description": "Say plainly what this involves."
+					"description": "We look at how your hair falls, agree on a length and shape, then cut and dry it."
 				},
 				{
 					"id": "kind-2",
 					"question": "The colour?",
 					"title": "Colour",
-					"description": "Say plainly what this involves."
+					"description": "Bring a photograph or a colour you like. We’ll look at swatches together."
 				},
 				{
 					"id": "kind-3",
 					"question": "The finish?",
 					"title": "Styling",
-					"description": "Say plainly what this involves."
+					"description": "A loose plait, a pinned-up style or a blow-dry for an evening out."
 				}
 			],
 			"sampleDefault": true,
-			"description": "The first is drawn as a cut lock, the second as a coloured one and the third as a plait; after that they start again."
+			"description": "Choose a drawing for each appointment, or leave it on Automatic to repeat the three locks in order.",
+			"titleField": "title"
 		}
 	},
 	"copyFields": [
@@ -373,6 +397,51 @@
 				"minHeight"
 			],
 			"list": "kinds"
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Length and format",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "kinds"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "kinds"
+		},
+		"suits": {
+			"nodeId": "suits",
+			"label": "Who it suits",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "kinds"
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Appointments",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"variantAxes": {
@@ -385,10 +454,26 @@
 					"label": "Page background"
 				},
 				"opening": {
-					"label": "Opening colour"
+					"label": "Opening ground"
 				},
 				"muted": {
 					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"side": {
+			"label": "Drawings",
+			"prop": "variant_side",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "From the start edge"
+				},
+				"end": {
+					"label": "From the end edge"
 				}
 			}
 		}

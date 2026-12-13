@@ -46,6 +46,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"side": "start"
 		}
 	},
 	"long": {
@@ -143,6 +147,353 @@
 					"rowGap": "3rem"
 				}
 			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "ماذا تريد أن تغيّر؟",
+			"kinds": [
+				{
+					"id": "hair-0",
+					"title": "قص الشعر",
+					"question": "الشكل؟",
+					"duration": "٤٥ دقيقة",
+					"description": "نحدد الطول قبل البدء.",
+					"suits": "موعد الصباح",
+					"linkLabel": "احجز الآن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "hair-1",
+					"title": "صبغة",
+					"question": "اللون؟",
+					"duration": "٤٥ دقيقة",
+					"description": "نختار اللون معاً.",
+					"suits": "موعد الصباح",
+					"linkLabel": "احجز الآن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "hair-2",
+					"title": "تصفيف",
+					"question": "التسريحة؟",
+					"duration": "٤٥ دقيقة",
+					"description": "ضفيرة أو تسريحة للمساء.",
+					"suits": "موعد الصباح",
+					"linkLabel": "احجز الآن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"suitsLabel": "مناسب لمن يفضل"
+		},
+		"variants": {
+			"tone": "opening",
+			"side": "start"
+		},
+		"lang": "ar"
+	},
+	"rtl-reversed": {
+		"props": {
+			"heading": "موعدك القادم",
+			"kinds": [
+				{
+					"id": "hair-0",
+					"title": "قص الشعر",
+					"question": "الشكل؟",
+					"duration": "٤٥ دقيقة",
+					"description": "نحدد الطول قبل البدء.",
+					"suits": "موعد الصباح",
+					"linkLabel": "احجز الآن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "hair-1",
+					"title": "صبغة",
+					"question": "اللون؟",
+					"duration": "٤٥ دقيقة",
+					"description": "نختار اللون معاً.",
+					"suits": "موعد الصباح",
+					"linkLabel": "احجز الآن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "hair-2",
+					"title": "تصفيف",
+					"question": "التسريحة؟",
+					"duration": "٤٥ دقيقة",
+					"description": "ضفيرة أو تسريحة للمساء.",
+					"suits": "موعد الصباح",
+					"linkLabel": "احجز الآن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"suitsLabel": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"side": "end"
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"suitsLabel": "",
+			"kinds": []
+		}
+	},
+	"cleared": {
+		"props": {
+			"kinds": [
+				{
+					"id": "empty",
+					"question": "",
+					"title": "",
+					"description": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one": {
+		"props": {
+			"kinds": [
+				{
+					"id": "kind-3",
+					"question": "The finish?",
+					"title": "Occasion hair",
+					"description": "Plaits and pinned-up styles.",
+					"suits": "A party.",
+					"duration": "45 minutes",
+					"format": "Wash, dry and style",
+					"linkLabel": "See styling prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					},
+					"drawing": "plaited"
+				}
+			],
+			"heading": "",
+			"suitsLabel": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"reordered": {
+		"props": {
+			"kinds": [
+				{
+					"id": "kind-3",
+					"question": "The finish?",
+					"title": "Occasion hair",
+					"description": "Plaits and pinned-up styles.",
+					"suits": "A party.",
+					"duration": "45 minutes",
+					"format": "Wash, dry and style",
+					"linkLabel": "See styling prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					},
+					"drawing": "plaited"
+				},
+				{
+					"id": "kind-1",
+					"question": "The shape?",
+					"title": "Cutting and styling",
+					"description": "Cuts for every length and texture.",
+					"suits": "A tidy-up or a change.",
+					"duration": "30 to 90 minutes",
+					"format": "Consultation, wash, cut and blow-dry",
+					"linkLabel": "See cutting prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					},
+					"drawing": "cut"
+				},
+				{
+					"id": "kind-2",
+					"question": "The colour?",
+					"title": "Colour",
+					"description": "Balayage, highlights and gloss.",
+					"suits": "Covering regrowth.",
+					"duration": "30 minutes to 3 hours",
+					"format": "Consultation, colour and blow-dry",
+					"linkLabel": "See colour prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					},
+					"drawing": "coloured"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"side": "end"
+		}
+	},
+	"sparse": {
+		"props": {
+			"kinds": [
+				{
+					"id": "first",
+					"title": "A wash",
+					"linkLabel": "More",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "blank",
+					"title": ""
+				},
+				{
+					"id": "last",
+					"title": "A colour",
+					"duration": "45 minutes"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"side": "start"
+		}
+	},
+	"six-services": {
+		"props": {
+			"kinds": [
+				{
+					"id": "appointment-0",
+					"question": "The shape?",
+					"title": "Cut and finish",
+					"description": "Cuts for every length and texture.",
+					"suits": "A tidy-up or a change.",
+					"duration": "30 to 90 minutes",
+					"format": "Consultation, wash, cut and blow-dry",
+					"linkLabel": "See cutting prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"id": "appointment-1",
+					"question": "The colour?",
+					"title": "Full colour",
+					"description": "Balayage, highlights and gloss.",
+					"suits": "Covering regrowth.",
+					"duration": "30 minutes to 3 hours",
+					"format": "Consultation, colour and blow-dry",
+					"linkLabel": "See colour prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"id": "appointment-2",
+					"question": "The finish?",
+					"title": "Plait",
+					"description": "Plaits and pinned-up styles.",
+					"suits": "A party.",
+					"duration": "45 minutes",
+					"format": "Wash, dry and style",
+					"linkLabel": "See styling prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"id": "appointment-3",
+					"question": "The shape?",
+					"title": "Fringe trim",
+					"description": "Cuts for every length and texture.",
+					"suits": "A tidy-up or a change.",
+					"duration": "30 to 90 minutes",
+					"format": "Consultation, wash, cut and blow-dry",
+					"linkLabel": "See cutting prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"id": "appointment-4",
+					"question": "The colour?",
+					"title": "Highlights",
+					"description": "Balayage, highlights and gloss.",
+					"suits": "Covering regrowth.",
+					"duration": "30 minutes to 3 hours",
+					"format": "Consultation, colour and blow-dry",
+					"linkLabel": "See colour prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"id": "appointment-5",
+					"question": "The finish?",
+					"title": "Occasion hair",
+					"description": "Plaits and pinned-up styles.",
+					"suits": "A party.",
+					"duration": "45 minutes",
+					"format": "Wash, dry and style",
+					"linkLabel": "See styling prices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"side": "end"
+		}
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1"
+		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "What would you like to change?",
+			"headingLevel": "h1",
+			"lead": "",
+			"suitsLabel": "",
+			"kinds": []
 		}
 	}
 }

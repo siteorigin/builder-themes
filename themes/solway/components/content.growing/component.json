@@ -60,8 +60,9 @@
 				"text": {
 					"type": "string",
 					"label": "Answer",
-					"default": "An answer",
-					"sampleDefault": true
+					"default": "Walking home.",
+					"sampleDefault": true,
+					"maxLength": 160
 				}
 			},
 			"default": [
@@ -83,7 +84,9 @@
 				}
 			],
 			"description": "Each is set larger than the one before, so finish on a short one.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"titleField": "text",
+			"max": 8
 		},
 		"text": {
 			"type": "string",
@@ -197,7 +200,33 @@
 			"label": "Answers",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"growth": {
+					"kind": "number",
+					"css": "--growing-peak",
+					"label": "Largest line (%)",
+					"description": "Size of the final line as a percentage of the space available. Long words scale down to fit.",
+					"min": 9,
+					"max": 16,
+					"step": 1,
+					"default": 14,
+					"presets": [
+						{
+							"value": 9,
+							"label": "Gentle"
+						},
+						{
+							"value": 14,
+							"label": "Standard"
+						},
+						{
+							"value": 16,
+							"label": "Bold"
+						}
+					]
+				}
+			}
 		},
 		"answer": {
 			"nodeId": "answer",
@@ -227,10 +256,26 @@
 					"label": "Page background"
 				},
 				"opening": {
-					"label": "Opening colour"
+					"label": "Opening ground"
 				},
 				"muted": {
 					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"align": {
+			"label": "Words",
+			"prop": "variant_align",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "At the start"
+				},
+				"center": {
+					"label": "Centred"
 				}
 			}
 		}

@@ -1,0 +1,596 @@
+{
+	"componentId": "content.checklist",
+	"contractVersion": 1,
+	"name": "First visit checklist",
+	"description": "A list visitors can tick off on this page or print. Use it to prepare for a first appointment, a class or a call. Add a note or a download below the list. The boxes send nothing.",
+	"category": "content",
+	"tags": [
+		"preparation",
+		"first visit",
+		"checklist",
+		"what to bring",
+		"packing",
+		"arrival",
+		"appointment",
+		"print"
+	],
+	"icon": "list-checks",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 88
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Before you come"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "Tick things off as you go. Nothing is sent to us.",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Checklist",
+			"itemLabel": "Item",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Task",
+					"default": "Check the route",
+					"sampleDefault": true,
+					"maxLength": 170
+				},
+				"note": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "prep-1",
+					"title": "Check the entrance",
+					"note": "Use the blue door beside the library. Ring the bell for reception."
+				},
+				{
+					"id": "prep-2",
+					"title": "Make a note of your questions",
+					"note": "A few words on your phone are enough."
+				},
+				{
+					"id": "prep-3",
+					"title": "Leave time to settle in",
+					"note": "Come five minutes early if you’d like to look around before we start."
+				}
+			],
+			"titleField": "title",
+			"min": 0,
+			"max": 12,
+			"sampleDefault": true
+		},
+		"showNotes": {
+			"type": "boolean",
+			"label": "Show details",
+			"default": true,
+			"description": "Turn this off to keep the list short and retain the details for later."
+		},
+		"note": {
+			"type": "string",
+			"label": "After the list",
+			"default": "",
+			"multiline": true,
+			"description": "For example, who to ask for help with the arrangements."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.note",
+		"note"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"kind": "number",
+					"css": "--checklist-split",
+					"label": "Heading width",
+					"description": "The share of twelve columns used by the introduction when it sits beside the checklist.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Wide"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Checklist and note",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"boxSize": {
+					"kind": "number",
+					"css": "--checklist-box",
+					"label": "Box size",
+					"description": "The width of the tick box in pixels. The whole row can be tapped.",
+					"min": 20,
+					"max": 32,
+					"step": 2,
+					"default": 24,
+					"presets": [
+						{
+							"value": 20,
+							"label": "Small"
+						},
+						{
+							"value": 24,
+							"label": "Standard"
+						},
+						{
+							"value": 32,
+							"label": "Large"
+						}
+					]
+				}
+			}
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Task row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"border",
+				"minHeight"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Task",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "After the list",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Heading beside list"
+				},
+				"column": {
+					"label": "Reading column"
+				},
+				"across": {
+					"label": "Two columns"
+				},
+				"thirds": {
+					"label": "Three columns"
+				}
+			}
+		}
+	},
+	"slots": {
+		"after": {
+			"label": "Below the list",
+			"description": "Add a guide, an access note or a way to get in touch.",
+			"primitives": [
+				"text",
+				"link"
+			],
+			"componentIds": [
+				"block.download",
+				"block.callout",
+				"block.facts"
+			],
+			"max": 1
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and checklist",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"examples": [
+		{
+			"description": "Getting ready for an online appointment",
+			"props": {
+				"heading": "Before the video call",
+				"items": [
+					{
+						"id": "link",
+						"title": "Find the link in your confirmation email",
+						"note": ""
+					},
+					{
+						"id": "sound",
+						"title": "Check the sound",
+						"note": "Plug in your headphones if you’re using them."
+					}
+				]
+			}
+		}
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"checklist",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"checklist__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"checklist__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__eyebrow"
+								],
+								"part": "eyebrow",
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"checklist__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": "color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse))"
+									}
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"checklist__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "ul",
+								"classes": [
+									"checklist__list"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"checklist__item"
+										],
+										"each": "items",
+										"children": [
+											{
+												"tag": "label",
+												"classes": [
+													"checklist__row"
+												],
+												"part": "row",
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"checklist__copy"
+														],
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"checklist__title"
+																],
+																"part": "title",
+																"text": {
+																	"field": "title"
+																},
+																"rules": {
+																	"base": {
+																		"textStyle": "text.h3"
+																	}
+																}
+															},
+															{
+																"tag": "span",
+																"classes": [
+																	"checklist__detail"
+																],
+																"part": "detail",
+																"text": {
+																	"field": "note"
+																},
+																"rules": {
+																	"base": {
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": "color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse))"
+																	}
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__note"
+								],
+								"part": "note",
+								"text": {
+									"prop": "note"
+								},
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": "color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse))"
+									}
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"checklist__after"
+								],
+								"slot": "after"
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true
+}

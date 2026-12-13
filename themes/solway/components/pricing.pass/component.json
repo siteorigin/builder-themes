@@ -2,7 +2,7 @@
 	"componentId": "pricing.pass",
 	"contractVersion": 1,
 	"name": "A pass, drawn class by class",
-	"description": "A pass or package drawn as what it buys: one mark for each class or session, with a class that uses more than one drawn as a longer mark. A visitor picks how many of the second kind they would take and sees what is left. Use for class passes, session blocks and credits, with the price beside it.",
+	"description": "Draw a pass with one mark per credit. Longer marks stand for classes that cost more than one credit. Let visitors choose a mix or show them one example, with a price and a link to book.",
 	"category": "pricing",
 	"tags": [
 		"pass",
@@ -18,7 +18,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What ten classes buy",
+			"default": "How the class pass works",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -56,7 +56,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Say how the pass is used, in a sentence.",
+			"default": "Bring your pass to each class. We’ll mark off a credit when you arrive.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -103,18 +103,27 @@
 		},
 		"secondCount": {
 			"type": "number",
-			"label": "Second kind, to start with",
+			"label": "Starting number of the second kind",
 			"default": 2,
 			"min": 0,
-			"max": 10,
+			"max": 20,
 			"step": 1,
-			"description": "How many the drawing shows before a visitor picks."
+			"description": "The number shown first, up to what fits on the pass. In a fixed mix this stays the same."
 		},
 		"question": {
 			"type": "string",
 			"label": "Question over the numbers",
 			"default": "How many of each?",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "mix",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"price": {
 			"type": "string",
@@ -125,7 +134,7 @@
 		"terms": {
 			"type": "string",
 			"label": "What the price is for",
-			"default": "for ten classes",
+			"default": "for the pass",
 			"sampleDefault": true
 		},
 		"actionLabel": {
@@ -295,7 +304,33 @@
 			"styleControls": [
 				"rowGap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"markSize": {
+					"kind": "number",
+					"css": "--pass-limit",
+					"label": "Maximum mark size",
+					"min": 6,
+					"max": 16,
+					"step": 1,
+					"default": 12,
+					"description": "The widest a single mark can grow, in rem. Marks shrink together to fit the row.",
+					"presets": [
+						{
+							"label": "Small",
+							"value": 6
+						},
+						{
+							"label": "Standard",
+							"value": 12
+						},
+						{
+							"label": "Large",
+							"value": 16
+						}
+					]
+				}
+			}
 		},
 		"tally": {
 			"nodeId": "tally",
@@ -376,6 +411,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"mix": {
+			"label": "Class mix",
+			"prop": "variant_mix",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Visitor can choose"
+				},
+				"fixed": {
+					"label": "Show a set mix"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -397,5 +445,12 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

@@ -45,5 +45,73 @@
 				}
 			}
 		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "هل هذه زيارتك الأولى؟",
+			"lead": "لنا وقت لأسئلتك.",
+			"large": "٤٠ دقيقة",
+			"largeText": "للبالغين",
+			"small": "٢٠ دقيقة",
+			"smallText": "للأطفال",
+			"note": "في العيادة",
+			"primaryLabel": "طلب موعد",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"large": "",
+			"largeText": "",
+			"small": "",
+			"smallText": "",
+			"note": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"page-with-no-link": {
+		"props": {
+			"heading": "Time to ask",
+			"lead": "",
+			"large": "One hour",
+			"largeText": "for the consultation",
+			"small": "20 min",
+			"smallText": "for a return visit",
+			"primaryLabel": "Choose a time"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-times": {
+		"props": {
+			"heading": "Bring your questions.",
+			"lead": "A guide for adults and children.",
+			"large": "",
+			"largeText": "",
+			"small": "",
+			"smallText": ""
+		}
+	},
+	"long-labels": {
+		"props": {
+			"heading": "First time here?",
+			"lead": "Choose a time that works for you.",
+			"large": "About forty to sixty minutes",
+			"largeText": "A longer appointment with time to talk things through",
+			"small": "Up to thirty minutes",
+			"smallText": "For younger visitors with a parent or carer present",
+			"note": "Ask about arranging both visits on the same morning."
+		}
 	}
 }

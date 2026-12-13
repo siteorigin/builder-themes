@@ -319,5 +319,1515 @@
 		"props": {
 			"plans": []
 		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "باقات الاشتراك",
+			"lead": "اختر ما يناسبك.",
+			"plans": [
+				{
+					"id": "0-membership",
+					"name": "أيام الأسبوع",
+					"badge": "",
+					"description": "من الاثنين إلى الجمعة، من ١٣:٣٠–١٥:٣٠",
+					"monthlyPrice": "٨٩ ج.م.",
+					"monthlyNote": "شهرياً",
+					"annualPrice": "٨٩٠ ج.م.",
+					"annualNote": "سنوياً",
+					"features": [],
+					"actionLabel": "احجز",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "1-membership",
+					"name": "كل يوم",
+					"badge": "الأكثر طلباً",
+					"description": "من الاثنين إلى الجمعة، من ١٣:٣٠–١٥:٣٠",
+					"monthlyPrice": "٨٩ ج.م.",
+					"monthlyNote": "شهرياً",
+					"annualPrice": "٨٩٠ ج.م.",
+					"annualNote": "سنوياً",
+					"features": [],
+					"actionLabel": "احجز",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "2-membership",
+					"name": "للطلاب",
+					"badge": "",
+					"description": "من الاثنين إلى الجمعة، من ١٣:٣٠–١٥:٣٠",
+					"monthlyPrice": "٨٩ ج.م.",
+					"monthlyNote": "شهرياً",
+					"annualPrice": "٨٩٠ ج.م.",
+					"annualNote": "سنوياً",
+					"features": [],
+					"actionLabel": "احجز",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"monthlyLabel": "شهري",
+			"annualLabel": "سنوي",
+			"switchLabel": "الدفع"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "auto"
+		},
+		"lang": "ar"
+	},
+	"maximum": {
+		"props": {
+			"plans": [
+				{
+					"id": "option-0",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "£1,250.00",
+					"monthlyNote": "Per month.",
+					"annualPrice": "£12,500.00",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-1",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-2",
+					"name": "Concession",
+					"badge": "",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-3",
+					"name": "Student",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-4",
+					"name": "Weekend",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "£1,250.00",
+					"monthlyNote": "Per month.",
+					"annualPrice": "£12,500.00",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-5",
+					"name": "Evenings",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "auto"
+		}
+	},
+	"stack": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stack"
+		}
+	},
+	"pairs": {
+		"props": {
+			"plans": [
+				{
+					"id": "option-0",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "£1,250.00",
+					"monthlyNote": "Per month.",
+					"annualPrice": "£12,500.00",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-1",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-2",
+					"name": "Concession",
+					"badge": "",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-3",
+					"name": "Student",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pairs",
+			"tone": "muted"
+		}
+	},
+	"no-link": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cleared",
+					"name": "",
+					"badge": "",
+					"description": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "No destination",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"partial": {
+		"props": {
+			"plans": [
+				{
+					"id": "cleared",
+					"name": "",
+					"badge": "",
+					"description": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "Book a class",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/classes"
+					}
+				},
+				{
+					"id": "name",
+					"name": "Training by arrangement",
+					"badge": "",
+					"description": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plain",
+					"name": "",
+					"badge": "",
+					"description": "Ask at reception for class times.",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"narrow": {
+		"props": {
+			"plans": [
+				{
+					"id": "option-0",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "£1,250.00",
+					"monthlyNote": "Per month.",
+					"annualPrice": "£12,500.00",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-1",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-2",
+					"name": "Concession",
+					"badge": "",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-3",
+					"name": "Student",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "29rem"
+				}
+			}
+		}
+	},
+	"four-prices": {
+		"props": {
+			"plans": [
+				{
+					"id": "option-0",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "£1,250.00",
+					"monthlyNote": "Per month.",
+					"annualPrice": "£12,500.00",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-1",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-2",
+					"name": "Concession",
+					"badge": "",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "option-3",
+					"name": "Student",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "auto"
+		}
+	},
+	"cleared": {
+		"props": {
+			"plans": [
+				{
+					"id": "cleared",
+					"name": "",
+					"badge": "",
+					"description": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"annual": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Concession",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"variants": {
+			"period": "annual",
+			"tone": "muted"
+		}
+	},
+	"both": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Concession",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"variants": {
+			"period": "both",
+			"tone": "inverse"
+		}
+	},
+	"one": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "£1,250.00",
+					"monthlyNote": "Per month.",
+					"annualPrice": "£12,500.00",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		},
+		"variants": {
+			"period": "monthly"
+		}
+	},
+	"annual-only": {
+		"props": {
+			"lead": "",
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"mixed-offers": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Concession",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"long-labels": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Concession",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			],
+			"monthlyLabel": "Pay at the beginning of each month",
+			"annualLabel": "Pay once for the whole year"
+		}
+	},
+	"blank-labels": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Concession",
+					"badge": "",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			],
+			"monthlyLabel": "",
+			"annualLabel": "",
+			"switchLabel": ""
+		}
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1"
+		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "Memberships",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"monthlyLabel": "",
+			"annualLabel": "",
+			"switchLabel": "",
+			"plans": []
+		}
 	}
 }

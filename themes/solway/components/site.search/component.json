@@ -2,7 +2,7 @@
 	"componentId": "site.search",
 	"contractVersion": 1,
 	"name": "Site search",
-	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as links with a passage of each page. Works in the exported website on any static host. Pages set to Hide from site search are never listed.",
+	"description": "Find pages and articles by their titles or words. Add short suggested searches and a way to ask when nothing matches. The search follows site settings, including which pages to hide.",
 	"category": "content",
 	"tags": [
 		"search",
@@ -11,10 +11,12 @@
 		"search box",
 		"lookup",
 		"index",
-		"portfolio",
-		"projects",
 		"directory",
-		"pages"
+		"pages",
+		"help",
+		"questions",
+		"articles",
+		"suggestions"
 	],
 	"icon": "search",
 	"properties": {
@@ -22,7 +24,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -74,35 +77,39 @@
 			"type": "string",
 			"label": "Search box label",
 			"default": "",
-			"description": "Empty: the search box label of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "Label above the box. Leave blank for the site’s own wording.",
+			"group": "Search box",
+			"maxLength": 140
 		},
 		"placeholder": {
 			"type": "string",
 			"label": "Placeholder",
 			"default": "",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 100
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "Submit button. Leave blank for the site’s own wording.",
+			"group": "Search box",
+			"maxLength": 64
 		},
 		"clearLabel": {
 			"type": "string",
 			"label": "Clear button name",
 			"default": "",
-			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "Visible once something is typed. Leave blank for the site’s own wording.",
+			"group": "Search box",
+			"maxLength": 64
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Message for an empty search",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the empty-search message of the site’s visitor text, in the page’s language.",
+			"description": "Shown after an empty search. Leave blank for the site’s own wording.",
 			"group": "Messages"
 		},
 		"noResultsMessage": {
@@ -110,13 +117,65 @@
 			"label": "Advice when nothing matches",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the no-results advice of the site’s visitor text, in the page’s language.",
+			"description": "Shown when nothing matches. Leave blank for the site’s own wording.",
+			"group": "Messages"
+		},
+		"suggestions": {
+			"type": "list",
+			"label": "Suggested searches",
+			"itemLabel": "Suggestion",
+			"titleField": "query",
+			"group": "Search box",
+			"description": "Short searches a visitor can try in one tap. Choose terms that appear on this site.",
+			"fields": {
+				"query": {
+					"type": "string",
+					"label": "Search terms",
+					"default": "",
+					"maxLength": 64
+				}
+			},
+			"default": [],
+			"min": 0,
+			"max": 6
+		},
+		"resultsLimit": {
+			"type": "number",
+			"label": "Results to show",
+			"default": 20,
+			"min": 1,
+			"max": 20,
+			"step": 1,
+			"group": "Results"
+		},
+		"showExcerpts": {
+			"type": "boolean",
+			"label": "Show matching passages",
+			"default": true,
+			"group": "Results"
+		},
+		"helpLabel": {
+			"type": "string",
+			"label": "Help link label",
+			"default": "",
+			"maxLength": 96,
+			"group": "Messages"
+		},
+		"helpLink": {
+			"type": "link",
+			"label": "Help link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Offer a way to ask when there are no matches or the search is unavailable.",
 			"group": "Messages"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"lead",
+		"helpLabel"
 	],
 	"outline": {
 		"root": {
@@ -170,8 +229,35 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"kind": "number",
+					"css": "--search-split",
+					"label": "Heading width",
+					"description": "The share of twelve columns used by the introduction when it sits beside the search.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -267,6 +353,84 @@
 				"paddingBlock",
 				"rowGap"
 			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Search and results",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"clear": {
+			"nodeId": "clear",
+			"label": "Clear button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingInline"
+			]
+		},
+		"suggestions": {
+			"nodeId": "suggestions",
+			"label": "Suggestions",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"suggestion": {
+			"nodeId": "suggestion",
+			"label": "Suggestion",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"background",
+				"radius",
+				"border"
+			],
+			"list": "suggestions"
+		},
+		"resultTitle": {
+			"nodeId": "resultTitle",
+			"label": "Result title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"passage": {
+			"nodeId": "passage",
+			"label": "Matching passage",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Status",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"help": {
+			"nodeId": "help",
+			"label": "Help link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -276,15 +440,65 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "One column"
+				},
+				"rail": {
+					"label": "Heading beside the search"
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and search",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"content"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"examples": [
+		{
+			"description": "A search with common queries",
+			"props": {
+				"heading": "What do you need to know?",
+				"lead": "",
+				"suggestions": [
+					{
+						"query": "Fees"
+					},
+					{
+						"query": "Opening hours"
+					},
+					{
+						"query": "Access"
+					}
+				]
+			}
+		}
+	]
 }

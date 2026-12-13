@@ -9,14 +9,14 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'The time you will have',
+		heading = 'How long is a visit?',
 		headingLevel = 'h2',
 		lead = '',
 		firstTitle = 'First visit',
 		firstMinutes = '45',
 		firstPrice = '£65',
-		firstNote = 'Time to talk, be examined and agree a plan.',
-		nextTitle = 'Each one after',
+		firstNote = 'We’ll talk about what brings you in and agree on a plan.',
+		nextTitle = 'Follow-up visit',
 		nextMinutes = '30',
 		nextPrice = '£50',
 		nextNote = 'In person or by video.',
@@ -24,7 +24,9 @@
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_scale = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -32,20 +34,23 @@
 		class: className = ''
 	} = $props();
 
+	// Read Arabic and Persian digits for the scale. Keep the original words and digits on the page.
+	const digits = (value) => String(value ?? '').replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16));
+	const duration = (visit) => Number.parseInt(digits(visit.length), 10);
 	const visits = $derived([
 		{ key: 'first', title: firstTitle, length: firstMinutes, price: firstPrice, note: firstNote },
 		{ key: 'next', title: nextTitle, length: nextMinutes, price: nextPrice, note: nextNote }
-	].filter((visit) => parseInt(visit.length, 10) > 0));
+	].filter((visit) => duration(visit) > 0));
 	/** A visit's length, kept between five minutes and eight hours so one mistyped figure cannot squeeze out the other. */
-	const minutes = (visit) => Math.min(480, Math.max(5, parseInt(visit.length, 10)));
+	const minutes = (visit) => variant_scale === 'equal' ? 1 : Math.min(480, Math.max(5, duration(visit)));
 	/** A length typed as a number alone, which takes the word after it; one typed as "45 min" already has its own. */
-	const bare = (visit) => /^\s*\d+\s*$/.test(visit.length);
+	const bare = (visit) => /^\s*\d+\s*$/.test(digits(visit.length));
 	const tracks = $derived(visits.map((visit) => `minmax(min(18rem, 45%), ${minutes(visit)}fr)`).join(' '));
 	const longest = $derived(Math.max(...visits.map(minutes), 1));
 	const acts = $derived(has(actionLabel) && has(actionLink));
 </script>
 
-{#if visits.length || so_text}
+{#if visits.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section class={['visits', 'so-section', `visits--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['visits__inner', 'so-container', so_o?.container]}>
 		{#if has(heading) || has(lead)}
@@ -54,22 +59,29 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['visits__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<ol class={['visits__list', so_o?.list]} role="list" style:--visits-tracks={tracks}>
-			{#each visits as visit (visit.key)}
-				<li class={['visits__visit', so_o?.visit]} style:--visits-share={minutes(visit) / longest}>
-					<p class={['visits__time', so_o?.time]}><span data-so-text={so_text?.(`${visit.key}Minutes`)}>{visit.length}</span>{bare(visit) ? ` ${unit}` : ''}</p>
-					<div class="visits__words">
-						{#if has(visit.title) || has(visit.price)}
-							<p class="visits__what">
-								{#if has(visit.title)}<span data-so-text={so_text?.(`${visit.key}Title`)} class={['visits__title', so_o?.title]}>{visit.title}</span>{/if}
-								{#if has(visit.price)}<span data-so-text={so_text?.(`${visit.key}Price`)} class={['visits__price', so_o?.price]}>{visit.price}</span>{/if}
-							</p>
+		{#if visits.length}
+			<ol class={['visits__list', so_o?.list]} role="list" style:--visits-tracks={tracks}>
+				{#each visits as visit (visit.key)}
+					<li class={['visits__visit', so_o?.visit]} style:--visits-share={minutes(visit) / longest}>
+						<p class={['visits__time', so_o?.time]}>
+							<span data-so-text={so_text?.(`${visit.key}Minutes`)}>{visit.length}</span>
+							{#if bare(visit) && has(unit)}<span data-so-text={so_text?.('unit')} class:visits__long-unit={unit.length > 12}>{unit}</span>{/if}
+						</p>
+						{#if has(visit.title) || has(visit.price) || has(visit.note)}
+							<div class="visits__words">
+								{#if has(visit.title) || has(visit.price)}
+									<p class="visits__what">
+										{#if has(visit.title)}<span data-so-text={so_text?.(`${visit.key}Title`)} class={['visits__title', so_o?.title]}>{visit.title}</span>{/if}
+										{#if has(visit.price)}<span data-so-text={so_text?.(`${visit.key}Price`)} class={['visits__price', so_o?.price]}>{visit.price}</span>{/if}
+									</p>
+								{/if}
+								{#if has(visit.note)}<p data-so-text={so_text?.(`${visit.key}Note`)} class={['visits__note', so_o?.note]}>{visit.note}</p>{/if}
+							</div>
 						{/if}
-						{#if has(visit.note)}<p data-so-text={so_text?.(`${visit.key}Note`)} class={['visits__note', so_o?.note]}>{visit.note}</p>{/if}
-					</div>
-				</li>
-			{/each}
-		</ol>
+					</li>
+				{/each}
+			</ol>
+		{/if}
 		{#if acts}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink>{/if}
 	</div>
 </section>
@@ -77,6 +89,7 @@
 
 <style>
 	.visits {
+		--visits-quiet: var(--so-color-muted);
 		align-content: center;
 		padding-block: var(--so-space-2xl);
 		background: var(--so-color-background);
@@ -84,6 +97,16 @@
 	}
 	.visits:where(.visits--tone-muted) {
 		background: var(--so-color-surface-alt);
+	}
+	.visits:where(.visits--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--visits-quiet: var(--so-color-on-inverse);
+	}
+	.visits:where(.visits--tone-opening) {
+		background: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
+		--visits-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
 	}
 	.visits__inner {
 		display: grid;
@@ -103,13 +126,24 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: balance;
 	}
+	.visits__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.visits__lead {
-		color: var(--so-color-muted);
+		max-width: 27em;
+		color: var(--visits-quiet);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
 	.visits__list {
+		--visits-height: 17;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xs);
 		width: 100%;
 		margin: 0;
@@ -124,15 +158,25 @@
 		justify-content: space-between;
 		gap: var(--so-space-lg);
 		min-width: 0;
-		min-height: calc(17rem * var(--visits-share));
+		min-height: calc(var(--visits-height) * 1rem * var(--visits-share));
 		padding: var(--so-space-lg);
 		border-radius: var(--so-radius-md);
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	/* Keep the second block separate from an opening or a dark ground. The first uses the drawing ink
+	   on the opening, including when the brand colour is the opening itself. */
+	:where(.visits--tone-opening, .visits--tone-inverse) .visits__visit {
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
 	}
 	.visits__visit:where(:first-child) {
 		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+	:where(.visits--tone-opening) .visits__visit:where(:first-child) {
+		background: var(--so-color-opening-figure, var(--so-color-brand));
+		color: var(--so-color-on-opening-figure, var(--so-color-on-brand));
 	}
 	.visits__time {
 		font-family: var(--so-text-h1-family);
@@ -140,8 +184,16 @@
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
-		font-variant-numeric: lining-nums;
-		overflow-wrap: normal;
+		font-variant-numeric: lining-nums tabular-nums;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+	.visits__long-unit {
+		display: block;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		hyphens: auto;
 	}
 	.visits__words {
 		display: grid;
@@ -152,21 +204,21 @@
 		flex-wrap: wrap;
 		align-items: baseline;
 		justify-content: space-between;
-		gap: 0 var(--so-space-md);
+		gap: var(--so-space-2xs) var(--so-space-md);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 	}
 	.visits__note {
-		max-width: 34em;
+		max-width: 27em;
 	}
 	@media (min-width: 768px) {
 		.visits__list {
 			grid-template-columns: var(--visits-tracks);
 		}
 		.visits__visit {
-			min-height: 17rem;
+			min-height: calc(var(--visits-height) * 1rem);
 		}
 	}
 </style>

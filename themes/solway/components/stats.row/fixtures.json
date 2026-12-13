@@ -341,5 +341,549 @@
 				}
 			}
 		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "45",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk things through"
+				},
+				{
+					"id": "stat1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Follow-up appointment",
+					"context": ""
+				},
+				{
+					"id": "stat2",
+					"value": "£65",
+					"unit": "",
+					"label": "First appointment fee",
+					"context": "A written plan is included"
+				},
+				{
+					"id": "stat3",
+					"value": "£45",
+					"unit": "",
+					"label": "Follow-up fee",
+					"context": ""
+				},
+				{
+					"id": "stat4",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to move an appointment",
+					"context": ""
+				},
+				{
+					"id": "stat5",
+					"value": "2",
+					"unit": "days",
+					"label": "Time to reply",
+					"context": "Monday to Friday"
+				},
+				{
+					"id": "stat6",
+					"value": "1",
+					"unit": "flight of stairs",
+					"label": "Up to the studio",
+					"context": "A lift is available by the front desk"
+				},
+				{
+					"id": "stat7",
+					"value": "6",
+					"unit": "places",
+					"label": "Group session",
+					"context": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"five": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "45",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk things through"
+				},
+				{
+					"id": "stat1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Follow-up appointment",
+					"context": ""
+				},
+				{
+					"id": "stat2",
+					"value": "£65",
+					"unit": "",
+					"label": "First appointment fee",
+					"context": "A written plan is included"
+				},
+				{
+					"id": "stat3",
+					"value": "£45",
+					"unit": "",
+					"label": "Follow-up fee",
+					"context": ""
+				},
+				{
+					"id": "stat4",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to move an appointment",
+					"context": ""
+				}
+			],
+			"note": "For appointments at the practice."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"two": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "45",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk things through"
+				},
+				{
+					"id": "stat1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Follow-up appointment",
+					"context": ""
+				}
+			],
+			"heading": "",
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"list": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "45",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk things through"
+				},
+				{
+					"id": "stat1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Follow-up appointment",
+					"context": ""
+				},
+				{
+					"id": "stat2",
+					"value": "£65",
+					"unit": "",
+					"label": "First appointment fee",
+					"context": "A written plan is included"
+				},
+				{
+					"id": "stat3",
+					"value": "£45",
+					"unit": "",
+					"label": "Follow-up fee",
+					"context": ""
+				}
+			],
+			"eyebrow": "Your visit"
+		},
+		"variants": {
+			"layout": "list"
+		}
+	},
+	"list-dark": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "45",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk things through"
+				},
+				{
+					"id": "stat1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Follow-up appointment",
+					"context": ""
+				},
+				{
+					"id": "stat2",
+					"value": "£65",
+					"unit": "",
+					"label": "First appointment fee",
+					"context": "A written plan is included"
+				},
+				{
+					"id": "stat3",
+					"value": "£45",
+					"unit": "",
+					"label": "Follow-up fee",
+					"context": ""
+				},
+				{
+					"id": "stat4",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to move an appointment",
+					"context": ""
+				},
+				{
+					"id": "stat5",
+					"value": "2",
+					"unit": "days",
+					"label": "Time to reply",
+					"context": "Monday to Friday"
+				},
+				{
+					"id": "stat6",
+					"value": "1",
+					"unit": "flight of stairs",
+					"label": "Up to the studio",
+					"context": "A lift is available by the front desk"
+				},
+				{
+					"id": "stat7",
+					"value": "6",
+					"unit": "places",
+					"label": "Group session",
+					"context": ""
+				}
+			],
+			"note": "Monday to Friday, excluding public holidays."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "list"
+		}
+	},
+	"blanks": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk things through"
+				},
+				{
+					"id": "stat1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Follow-up appointment",
+					"context": ""
+				},
+				{
+					"id": "stat2",
+					"value": "£65",
+					"unit": "",
+					"label": "",
+					"context": "A written plan is included"
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "45",
+					"unit": "minutes",
+					"label": "",
+					"context": "Time to talk things through"
+				}
+			]
+		}
+	},
+	"long-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "£1,250.50",
+					"unit": "per course",
+					"label": "First appointment",
+					"context": "Time to talk things through"
+				},
+				{
+					"id": "stat1",
+					"value": "£1,250.50",
+					"unit": "per course",
+					"label": "Follow-up appointment",
+					"context": ""
+				},
+				{
+					"id": "stat2",
+					"value": "£1,250.50",
+					"unit": "per course",
+					"label": "First appointment fee",
+					"context": "A written plan is included"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"wide": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "45",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk things through"
+				},
+				{
+					"id": "stat1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Follow-up appointment",
+					"context": ""
+				},
+				{
+					"id": "stat2",
+					"value": "£65",
+					"unit": "",
+					"label": "First appointment fee",
+					"context": "A written plan is included"
+				},
+				{
+					"id": "stat3",
+					"value": "£45",
+					"unit": "",
+					"label": "Follow-up fee",
+					"context": ""
+				},
+				{
+					"id": "stat4",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to move an appointment",
+					"context": ""
+				},
+				{
+					"id": "stat5",
+					"value": "2",
+					"unit": "days",
+					"label": "Time to reply",
+					"context": "Monday to Friday"
+				},
+				{
+					"id": "stat6",
+					"value": "1",
+					"unit": "flight of stairs",
+					"label": "Up to the studio",
+					"context": "A lift is available by the front desk"
+				},
+				{
+					"id": "stat7",
+					"value": "6",
+					"unit": "places",
+					"label": "Group session",
+					"context": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:columnWidth": 18
+				}
+			}
+		}
+	},
+	"compact": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk, assess and plan."
+				},
+				{
+					"id": "item-2",
+					"value": "45",
+					"unit": "minutes",
+					"label": "Follow-up sessions",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to change a booking",
+					"context": "So someone else can have the time."
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:columnWidth": 8
+				}
+			}
+		}
+	},
+	"narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "45",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk things through"
+				},
+				{
+					"id": "stat1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Follow-up appointment",
+					"context": ""
+				},
+				{
+					"id": "stat2",
+					"value": "£65",
+					"unit": "",
+					"label": "First appointment fee",
+					"context": "A written plan is included"
+				},
+				{
+					"id": "stat3",
+					"value": "£45",
+					"unit": "",
+					"label": "Follow-up fee",
+					"context": ""
+				},
+				{
+					"id": "stat4",
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to move an appointment",
+					"context": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "22rem"
+				}
+			}
+		}
+	},
+	"rtl-list": {
+		"props": {
+			"heading": "التفاصيل العملية",
+			"note": "تسري هذه الأرقام على الجلسات الفردية.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "٤٥–٦٠",
+					"unit": "دقيقة",
+					"label": "الموعد الأول",
+					"context": "وقت للحديث والتقييم."
+				},
+				{
+					"id": "item-2",
+					"value": "٤٥",
+					"unit": "دقيقة",
+					"label": "جلسات المتابعة",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "٢٤",
+					"unit": "ساعة",
+					"label": "إشعار التغيير",
+					"context": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "list",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"long-list": {
+		"props": {
+			"items": [
+				{
+					"id": "stat0",
+					"value": "£1,250.50",
+					"unit": "per course",
+					"label": "First appointment",
+					"context": "Time to talk things through"
+				},
+				{
+					"id": "stat1",
+					"value": "£1,250.50",
+					"unit": "per course",
+					"label": "Follow-up appointment",
+					"context": ""
+				},
+				{
+					"id": "stat2",
+					"value": "£1,250.50",
+					"unit": "per course",
+					"label": "First appointment fee",
+					"context": "A written plan is included"
+				}
+			]
+		},
+		"variants": {
+			"layout": "list"
+		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "The practical details",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"note": ""
+		}
 	}
 }

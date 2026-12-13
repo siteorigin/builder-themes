@@ -5,17 +5,38 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"text": "A heading for the wider column",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"text": "A second paragraph, to show how the column holds more than one.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
@@ -38,29 +59,64 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"text": "A heading for the wider column",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"text": "A second paragraph, to show how the column holds more than one.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the other column"
+					"text": "A heading for the other column",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "The second column holds its own writing, level with the first."
+					"text": "The second column holds its own writing, level with the first.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -74,29 +130,64 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"text": "A heading for the wider column",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"text": "A second paragraph, to show how the column holds more than one.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "Beside a hairline"
+					"text": "Beside a hairline",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A fine line runs down the gap between the columns."
+					"text": "A fine line runs down the gap between the columns.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -111,29 +202,64 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"text": "A heading for the wider column",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"text": "A second paragraph, to show how the column holds more than one.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
 				{
 					"kind": "text",
 					"tag": "h3",
-					"text": "Second on a wide screen"
+					"text": "Second on a wide screen",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "On a phone it still follows the first column."
+					"text": "On a phone it still follows the first column.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -148,27 +274,62 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"text": "A heading for the wider column",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"text": "A second paragraph, to show how the column holds more than one.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. "
+					"text": "More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. ",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. "
+					"text": "More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. ",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
@@ -194,24 +355,52 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"text": "A heading for the wider column",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"text": "A second paragraph, to show how the column holds more than one.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A short paragraph."
+					"text": "A short paragraph.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -226,24 +415,52 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"text": "A heading for the wider column",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"text": "A second paragraph, to show how the column holds more than one.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A short paragraph on the dark ground."
+					"text": "A short paragraph on the dark ground.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -254,17 +471,38 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"text": "A heading for the wider column",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"text": "A second paragraph, to show how the column holds more than one.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -275,19 +513,40 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A long heading that runs on to show how the wider column wraps a heading onto several lines"
+					"text": "A long heading that runs on to show how the wider column wraps a heading onto several lines",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. "
+					"text": "Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. ",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. "
+					"text": "Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. ",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -302,19 +561,358 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "عنوان العمود الرئيسي"
+					"text": "عنوان العمود الرئيسي",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "فقرة من النص الرئيسي للصفحة."
+					"text": "فقرة من النص الرئيسي للصفحة.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "فقرة قصيرة في العمود الثاني."
+					"text": "فقرة قصيرة في العمود الثاني.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {}
+	},
+	"empty-preserved": {
+		"variants": {},
+		"props": {
+			"reserveEmpty": true
+		},
+		"slots": {},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 6
+				}
+			}
+		}
+	},
+	"single-end": {
+		"variants": {
+			"divider": "line",
+			"side": "end"
+		},
+		"props": {},
+		"slots": {
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "On your first visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Come to the blue door on Harbour Lane. The bell on the left rings at reception.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 6
+				}
+			}
+		}
+	},
+	"room-for-an-image": {
+		"variants": {
+			"side": "end",
+			"divider": "line"
+		},
+		"props": {
+			"reserveEmpty": true
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "On your first visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Come to the blue door on Harbour Lane. The bell on the left rings at reception.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 6
+				}
+			}
+		}
+	},
+	"opening": {
+		"variants": {
+			"tone": "opening",
+			"divider": "line",
+			"sticky": "pin-secondary"
+		},
+		"props": {
+			"dividerColor": {
+				"token": "color.brand"
+			}
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "On your first visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Come to the blue door on Harbour Lane. The bell on the left rings at reception.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.signup",
+					"props": {
+						"endpoint": "https://forms.example.com/f/sample",
+						"submitLabel": "Request a call"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"brand": {
+		"variants": {
+			"tone": "brand",
+			"divider": "line",
+			"side": "end"
+		},
+		"props": {},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "On your first visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Come to the blue door on Harbour Lane. The bell on the left rings at reception.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Allow ten minutes to find the studio.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"narrow-primary": {
+		"variants": {
+			"tone": "muted",
+			"side": "end",
+			"divider": "line"
+		},
+		"props": {},
+		"slots": {
+			"primary": [
+				{
+					"component": "block.signup",
+					"props": {
+						"endpoint": "https://forms.example.com/f/sample",
+						"submitLabel": "Request a call"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "On your first visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Come to the blue door on Harbour Lane. The bell on the left rings at reception.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"rtl-opening": {
+		"lang": "ar",
+		"variants": {
+			"tone": "opening",
+			"divider": "line",
+			"side": "end"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "عنوان العمود الرئيسي",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "فقرة من النص الرئيسي للصفحة.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "فقرة قصيرة في العمود الثاني.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}

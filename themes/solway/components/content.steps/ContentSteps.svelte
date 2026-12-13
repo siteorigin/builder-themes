@@ -5,10 +5,10 @@
 	 * know" note in a small tinted cell: what to bring, how long to allow, what you can say no to. Where the steps have
 	 * room the notes stand in a column of their own beside them, so reading down that column alone is the list of what to
 	 * prepare; across a page's width the whens take a column of their own before the line, like an itinerary's times.
-	 * Beside the heading puts the introduction in a rail at the start; Across sets three or four short stages side by side
-	 * from desktop, their notes on one line at the foot. A closing action follows the last stage. The numbers are the
+	 * Beside the heading puts the introduction in a rail at the start; Across sets up to four stages side by side,
+	 * their notes on one line at the foot. A closing action follows the last stage. The numbers are the
 	 * list's own (an ordered list), drawn in a marker; a step may give an icon instead. A stage with nothing to show is
-	 * left out, and steps with none are left out of the page; the editor's Edit (so_editing) keeps them, to be filled.
+	 * left out. An empty list keeps the page title.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -18,7 +18,7 @@
 		eyebrow = '',
 		heading = 'What to expect at your first appointment',
 		headingLevel = 'h2',
-		lead = 'Knowing what happens can make the first visit easier. Here is how it goes.',
+		lead = 'Here’s what to bring, who you’ll meet and how long to allow.',
 		steps,
 		noteLabel = 'Good to know',
 		showIcons = false,
@@ -27,6 +27,7 @@
 		actionStyle = 'secondary',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_notes = 'panel',
 		so_text,
 		so_editing,
 		so_oi,
@@ -37,12 +38,10 @@
 		class: className = ''
 	} = $props();
 
+	const hasAction = $derived(has(actionLabel) && has(actionLink));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/**
-	 * Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none; with no
-	 * section heading the titles take its level themselves.
-	 */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	/** A stage with something to show: a when, a title, words or a note. */
 	const usable = (step) => has(step?.when) || has(step?.title) || has(step?.description) || has(step?.note);
 	/** The stages a visitor sees, numbered among themselves; in the editor's Edit every stage stays, so an empty one can be filled. */
@@ -54,11 +53,9 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<!-- Steps with no stage to show are left out of the page, introduction and action and all; in Edit they stay to be
-     filled. -->
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
-	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
+	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, `steps--notes-${variant_notes}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['steps__inner', so_o?.container]}>
@@ -71,11 +68,12 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if shown.length || has(actionLabel)}
+		{#if shown.length || hasAction}
 			<div class={['steps__body', so_o?.body]}>
 				{#if shown.length}
 					<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
-					<ol role="list" class={['steps__list', shown.some((step) => has(step.note)) && 'steps__list--noted', shown.some((step) => has(step.when)) && 'steps__list--timed']}>
+					<ol role="list" style:--steps-across={shown.length >= 5 ? 3 : shown.length}
+						class={['steps__list', shown.length > 1 && 'steps__list--several', shown.some((step) => has(step.note)) && 'steps__list--noted', shown.some((step) => has(step.when)) && 'steps__list--timed']}>
 						{#each steps ?? [] as step (step.id)}
 							{#if shown.includes(step)}
 								{@const i = shown.indexOf(step)}
@@ -107,7 +105,7 @@
 						{/each}
 					</ol>
 				{/if}
-				{#if has(actionLabel)}
+				{#if hasAction}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
@@ -117,7 +115,7 @@
 {/if}
 
 <style>
-/* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
+	/* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
 	.steps {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -134,8 +132,10 @@
 	}
 	.steps__inner {
 		--steps-split: 4;
-		--steps-marker: 2.5rem;
+		--steps-size: 2.5;
+		--steps-marker: calc(var(--steps-size) * 1rem);
 		--steps-when: 9.5rem;
+		container: itinerary / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -143,7 +143,7 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
+	/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
 	.steps__intro {
 		display: flex;
 		flex-direction: column;
@@ -178,7 +178,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		max-width: 34em;
+		max-width: 27em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
 	}
@@ -233,7 +233,7 @@
 		height: var(--steps-marker);
 		/* The opening ground again: the numbers and the page's first colour read as one family. */
 		color: var(--so-color-on-opening, var(--so-color-brand-strong));
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		border-radius: calc(var(--so-radius-lg) * 4);
 		font-size: var(--so-text-lead-size);
 	}
@@ -246,7 +246,7 @@
 	:where(.steps--tone-inverse) .steps__marker {
 		color: var(--so-color-on-inverse);
 		background: var(--so-color-inverse);
-		border-color: var(--so-color-accent);
+		border: 1px solid var(--so-color-accent);
 	}
 
 	.steps__copy {
@@ -282,7 +282,7 @@
 		text-wrap: balance;
 	}
 	.steps__text {
-		max-width: 34em;
+		max-width: 27em;
 		color: var(--so-color-muted);
 	}
 	:where(.steps--tone-inverse) .steps__text {
@@ -297,7 +297,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 34em;
+		max-width: 27em;
 		padding: var(--so-space-sm) var(--so-space-md);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -318,14 +318,33 @@
 		color: var(--so-color-accent);
 	}
 
+	.steps:where(.steps--tone-opening) {
+		background: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	:where(.steps--tone-opening) :is(.steps__eyebrow, .steps__when, .steps__note-label) {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
+	:where(.steps--tone-opening) :is(.steps__marker, .steps__note) {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+	}
+	:where(.steps--tone-opening) :is(.steps__lead, .steps__text) {
+		color: inherit;
+	}
+	:where(.steps--notes-plain) .steps__note {
+		padding: 0;
+		background: none;
+	}
 	/* The action starts on the stages' words, where the eye finishes reading. */
 	:where(.steps__body) :global(.steps__action) {
-		margin-inline-start: calc(var(--steps-marker) + var(--so-space-md));
+		--steps-indent: calc(var(--steps-marker) + var(--so-space-md));
+		margin-inline-start: var(--steps-indent);
+		max-width: calc(100% - var(--steps-indent));
 	}
 
 	/* Room enough: the notes stand in a column of their own beside the stages, level with each stage's start, so the
 	   column reads as the list of what to prepare. Across does the same wherever it falls back to a timeline (below
-	   desktop, or with two stages or more than four). The columns are the list's, shared by every stage through a subgrid:
+	   two columns, or with a single stage). The columns are the list's, shared by every stage through a subgrid:
 	   the words take the width of the longest stage up to a reading measure, the notes a third of the rest at most, and
 	   the two sit together at the start rather than at opposite edges. */
 	@container steps-body (min-width: 40rem) {
@@ -346,7 +365,7 @@
 			align-self: start;
 		}
 		:where(.steps--layout-default .steps__body:has(.steps__list--noted), .steps--layout-split .steps__body:has(.steps__list--noted), .steps--layout-row .steps__body:has(.steps__list--noted)) :global(.steps__action) {
-			margin-inline-start: calc(var(--steps-marker) + var(--so-space-xl));
+			--steps-indent: calc(var(--steps-marker) + var(--so-space-xl));
 		}
 	}
 
@@ -399,73 +418,79 @@
 			inset-inline-start: calc(var(--steps-when) + var(--so-space-xl) + var(--steps-marker) / 2 - 0.5px);
 		}
 		:where(.steps--layout-default .steps__body:has(.steps__list--timed)) :global(.steps__action) {
-			margin-inline-start: calc(var(--steps-when) + var(--steps-marker) + var(--so-space-xl) * 2);
+			--steps-indent: calc(var(--steps-when) + var(--steps-marker) + var(--so-space-xl) * 2);
 		}
 	}
 
-	/* Across: from desktop, and when the steps have the room (about 12rem a stage), three or four stages run in a row, the hairline passing
-	   through the markers from one stage to the next, and the notes start on one line under the longest description.
-	   Two stages, or five and more, stay a timeline: two read better as rows, more are too narrow to read. */
-	@media (min-width: 1024px) {
-		@container steps-body (min-width: 50rem) {
-			:where(.steps--layout-row) .steps__list:where(:has(> :nth-child(3)):not(:has(> :nth-child(5)))) {
-				display: grid;
-				grid-auto-flow: column;
-				grid-template-columns: none;
-				grid-auto-columns: minmax(0, 1fr);
-				grid-template-rows: auto auto auto;
-				justify-content: normal;
-				column-gap: var(--so-space-xl);
-			}
-			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__step {
-				grid-column: auto;
-				grid-row: span 3;
-				grid-template-rows: subgrid;
-				grid-template-columns: minmax(0, 1fr);
-				padding-block-end: 0;
-				row-gap: var(--so-space-md);
-			}
-			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__marker {
-				grid-column: 1;
-				grid-row: 1;
-			}
-			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__copy {
-				grid-column: 1;
-				grid-row: 2;
-				padding-block-start: 0;
-			}
-			/* The notes in the row share one height, the tallest's, their words at the top, so the cells end on one line. */
-			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__note {
-				grid-column: 1;
-				grid-row: 3;
-				align-self: stretch;
-				justify-content: start;
-			}
-			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__step:where(:not(:last-child))::after {
-				inset-block: calc(var(--steps-marker) / 2 - 0.5px) auto;
-				inset-inline: calc(var(--steps-marker) + var(--so-space-xs)) calc(var(--so-space-xl) * -1 + var(--so-space-xs));
-				width: auto;
-				height: 1px;
-			}
-			:where(.steps--layout-row .steps__body:has(> .steps__list > :nth-child(3)):not(:has(> .steps__list > :nth-child(5)))) :global(.steps__action) {
-				margin-inline-start: 0;
-			}
+	/* Across. Two to four stages share a line. Longer visits wrap after the third, with
+	   the timeline breaking at the same point. Subgrids keep each line of notes aligned. */
+	@container steps-body (min-width: 50rem) {
+		:where(.steps--layout-row) .steps__list:where(.steps__list--several) {
+			display: grid;
+			grid-template-columns: repeat(var(--steps-across), minmax(0, 1fr));
+			gap: var(--so-space-xl);
+		}
+		:where(.steps--layout-row .steps__list--several) .steps__step {
+			grid-column: auto;
+			grid-row: span 3;
+			grid-template-rows: subgrid;
+			grid-template-columns: minmax(0, 1fr);
+			padding-block-end: 0;
+			row-gap: var(--so-space-md);
+		}
+		:where(.steps--layout-row .steps__list--several) .steps__marker {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		:where(.steps--layout-row .steps__list--several) .steps__copy {
+			grid-column: 1;
+			grid-row: 2;
+			padding-block-start: 0;
+		}
+		:where(.steps--layout-row .steps__list--several) .steps__note {
+			grid-column: 1;
+			grid-row: 3;
+			align-self: stretch;
+		}
+		:where(.steps--layout-row .steps__list--several) .steps__step:where(:not(:last-child))::after {
+			inset-block: calc(var(--steps-marker) / 2 - 0.5px) auto;
+			inset-inline: calc(var(--steps-marker) + var(--so-space-xs)) calc(var(--so-space-xl) * -1 + var(--so-space-xs));
+			width: auto;
+			height: 1px;
+		}
+		:where(.steps--layout-row .steps__list:has(:nth-child(5))) .steps__step:where(:nth-child(3))::after {
+			display: none;
+		}
+		:where(.steps--layout-row .steps__body:has(.steps__list--several)) :global(.steps__action) {
+			--steps-indent: 0px;
+		}
+	}
+	@container steps-body (width < 28rem) {
+		:where(.steps__body) :global(.steps__action) {
+			--steps-indent: 0px;
+			width: 100%;
 		}
 	}
 
-	/* Beside the heading: from desktop the introduction is a rail and the timeline runs beside it. */
+	/* A narrow placement must still leave room for the words beside each marker. */
 	@media (min-width: 1024px) {
 		:where(.steps--layout-split) .steps__inner {
 			flex-direction: row;
-			gap: var(--so-grid-gutter);
+			flex-wrap: wrap;
+			column-gap: var(--so-grid-gutter);
 		}
 		:where(.steps--layout-split) .steps__intro {
-			flex: 0 0 calc((100% - var(--so-grid-gutter)) * var(--steps-split) / 12);
+			flex: 1 0 max(min(100%, 18rem), (100% - var(--so-grid-gutter)) * var(--steps-split) / 12);
 			min-width: 0;
 			max-width: none;
 		}
 		:where(.steps--layout-split) .steps__body {
-			flex: 1 1 0;
+			flex: 1 1 min(100%, 23rem);
+		}
+		@container itinerary (width >= 52rem) {
+			:where(.steps--layout-split) .steps__intro {
+				flex-grow: 0;
+			}
 		}
 	}
 </style>

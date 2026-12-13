@@ -3,7 +3,7 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to basket"
 		}
 	},
 	"dropdowns-and-no-extras": {
@@ -20,7 +20,7 @@
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A sentence of your own after the built-in controls, such as how an order is sent."
+					"text": "Order by Wednesday and we’ll put your mat aside for Saturday’s class. Bring your order number to reception."
 				}
 			]
 		}
@@ -63,7 +63,7 @@
 				{
 					"component": "shop.purchase",
 					"props": {
-						"buttonLabel": "A button label"
+						"buttonLabel": "Add to the order"
 					}
 				}
 			]
@@ -71,10 +71,10 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more",
+			"loadingMessage": "Looking on the shelves…",
+			"emptyMessage": "We haven’t found anything to match. Try a shorter name.",
+			"errorMessage": "We couldn’t reach the shop. Try again or ask us at the studio.",
+			"retryLabel": "Try the shop again",
 			"headingLevel": "h2"
 		}
 	},
@@ -82,7 +82,7 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to basket"
 		},
 		"overrides": {
 			"columns": {
@@ -94,7 +94,238 @@
 				"base": {
 					"gap": "28px"
 				}
+			},
+			"extra": {
+				"base": {
+					"gap": "24px"
+				}
 			}
+		},
+		"slots": {
+			"details": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We keep a few spares beside the door."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Ask before class to try one."
+				}
+			]
+		}
+	},
+	"collect": {
+		"props": {
+			"note": "Pick up at reception after class. We can also put a mat aside for you to try.",
+			"enquiryLabel": "Ask about a mat",
+			"enquiryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"showPurchase": false,
+			"showVendor": true,
+			"showCompareAt": false,
+			"frame": "portrait"
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "reversed"
+		}
+	},
+	"pickup": {
+		"props": {
+			"note": "Pick up at reception after class. We can also put a mat aside for you to try.",
+			"enquiryLabel": "Ask about a mat",
+			"enquiryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"frame": "fit",
+			"thumbnailsBeside": true,
+			"optionStyle": "swatches",
+			"quantityLabel": "How many mats",
+			"buttonLabel": "Add to basket"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"empty": {
+		"props": {
+			"buttonLabel": " ",
+			"emptyMessage": "",
+			"loadingMessage": "",
+			"errorMessage": "",
+			"retryLabel": "",
+			"enquiryLabel": "Ask the studio",
+			"note": "  ",
+			"enquiryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"quantityLabel": "  ",
+			"showVendor": false
+		},
+		"variants": {
+			"content": "own-gallery"
+		}
+	},
+	"rtl": {
+		"props": {
+			"note": "استلم الطلب من الاستوديو بعد الحصة.",
+			"enquiryLabel": "اسألنا عن الاستلام",
+			"enquiryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"buttonLabel": "أضف إلى السلة",
+			"quantityLabel": "العدد",
+			"optionStyle": "swatches",
+			"thumbnailsBeside": true
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"long": {
+		"props": {
+			"note": "Need a different length or colour? Call before your next class and we’ll bring the samples down from the studio. You’re welcome to try them at reception before you order.",
+			"enquiryLabel": "Ask about a mat",
+			"enquiryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"buttonLabel": "Add to my order to pick up at reception when I come to class",
+			"optionStyle": "dropdowns"
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 8
+				}
+			}
+		}
+	},
+	"narrow-gallery": {
+		"props": {
+			"note": "Pick up at reception after class. We can also put a mat aside for you to try.",
+			"enquiryLabel": "Ask about a mat",
+			"enquiryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"frame": "portrait",
+			"thumbnailsBeside": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "reversed"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 4
+				}
+			}
+		}
+	},
+	"only-details": {
+		"props": {
+			"showVendor": true
+		},
+		"variants": {
+			"layout": "stacked",
+			"content": "own-gallery"
+		}
+	},
+	"new-product": {
+		"props": {
+			"showPurchase": false,
+			"showDescription": false
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "opening",
+			"content": "blocks"
+		}
+	},
+	"only-price": {
+		"props": {
+			"note": "Pick up at reception after class. We can also put a mat aside for you to try.",
+			"enquiryLabel": "Ask about a mat",
+			"enquiryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"content": "blocks"
+		},
+		"slots": {
+			"details": [
+				{
+					"component": "shop.price",
+					"variants": {
+						"layout": "large"
+					}
+				}
+			]
+		}
+	},
+	"all-blocks": {
+		"props": {
+			"note": "Pick up at reception after class. We can also put a mat aside for you to try.",
+			"enquiryLabel": "Ask about a mat",
+			"enquiryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "opening",
+			"content": "blocks",
+			"layout": "reversed"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"props": {
+						"frame": "fit"
+					},
+					"variants": {
+						"thumbnails": "beside"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"variants": {
+						"layout": "large"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "swatches"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"variants": {
+						"layout": "stacked"
+					}
+				}
+			]
 		}
 	}
 }

@@ -45,5 +45,118 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"text": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "ارفع يدك لنتوقف.",
+			"text": "خذ وقتك واسأل متى شئت.",
+			"actionLabel": "خطط لزيارتك",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "opening",
+			"side": "end"
+		},
+		"lang": "ar"
+	},
+	"reverse": {
+		"props": {
+			"text": "We’ll put the instruments down. Take your time, ask a question or tell us you’ve had enough for today.",
+			"actionLabel": "Plan your first visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"side": "start"
+		}
+	},
+	"dark": {
+		"props": {
+			"text": "We’ll put the instruments down. Take your time, ask a question or tell us you’ve had enough for today.",
+			"actionLabel": "Plan your first visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"text": "We’ll put the instruments down. Take your time, ask a question or tell us you’ve had enough for today.",
+			"actionLabel": "Plan your first visit",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"heading": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"action-only": {
+		"props": {
+			"text": "",
+			"actionLabel": "Plan your first visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"heading": ""
+		},
+		"variants": {
+			"side": "start"
+		}
+	},
+	"narrow": {
+		"props": {
+			"text": "We’ll put the instruments down. Take your time, ask a question or tell us you’ve had enough for today.",
+			"actionLabel": "Plan your first visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"side": "start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "27rem"
+				}
+			}
+		}
+	},
+	"no-link": {
+		"props": {
+			"heading": "",
+			"text": "",
+			"actionLabel": "Find out more",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

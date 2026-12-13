@@ -15,6 +15,7 @@
 		lead = '',
 		variant_tone = 'opening',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -23,6 +24,7 @@
 	} = $props();
 </script>
 
+{#if has(heading) || has(first) || has(second) || has(third) || has(lead) || so_editing}
 <section class={['harder', 'so-section', `harder--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['harder__inner', 'so-container', so_o?.container]}>
 		{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['harder__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
@@ -43,12 +45,14 @@
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['harder__lead', so_o?.lead]}>{lead}</p>{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.harder {
 		padding-block: var(--so-space-2xl) var(--so-space-lg);
 		container-type: inline-size;
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		align-content: center;
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		overflow: clip;
 	}
@@ -96,7 +100,7 @@
 		text-wrap: balance;
 	}
 	.harder__lead {
-		max-width: 36em;
+		max-width: 27em;
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
@@ -107,9 +111,15 @@
 			column-gap: var(--so-space-lg);
 		}
 		.harder__scene:where(:nth-child(n)) {
-			flex-direction: column;
-			align-items: start;
-			justify-content: end;
+			/* Line up the feet and the first lines even when one caption wraps. */
+			display: grid;
+			grid-row: span 2;
+			grid-template-rows: subgrid;
+			justify-items: start;
+			align-items: end;
+		}
+		.harder__name {
+			align-self: start;
 		}
 		.harder__drawing {
 			height: calc(min(30cqi, 24rem) * var(--harder-tall));

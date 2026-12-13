@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Timetable",
-	"description": "A weekly timetable of sessions grouped by day, each with a time, title, details, place, level and format as plain words, and an optional link. A week layout sets each day as a column from desktop and a day-by-day list on phones; a list layout hangs the days in a rail; a board sets each session as a full-width line led by its starting time in large type. It shows only what the owner writes, never live capacity.",
+	"description": "A timetable for the week, as a list or a departure board, or grouped by class. Add a time, level, location, short details and an optional link per session. Visitors can filter sessions. A day with no sessions can carry its own note. Show where to ask about places, as availability is confirmed separately.",
 	"category": "content",
 	"tags": [
 		"timetable",
@@ -26,7 +26,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -64,7 +65,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose the level in the page outline. Use Heading 1 for the page title only. It also uses the page title style.",
 			"group": "Text"
 		},
 		"lead": {
@@ -77,14 +78,15 @@
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
+			"label": "Sessions",
 			"itemLabel": "Session",
 			"fields": {
 				"day": {
 					"type": "string",
 					"label": "Day",
 					"default": "",
-					"description": "The day this session is on, such as Monday. A run of sessions in a row with the same day is listed under it as a heading, in the order they are in. A session that names a day and nothing else is shown as a day with no sessions."
+					"description": "The day this session is on, such as Monday. A run of sessions in a row with the same day is listed under it as a heading, in the order they are in. A session that names a day and nothing else is shown as a day with no sessions.",
+					"maxLength": 80
 				},
 				"time": {
 					"type": "string",
@@ -92,13 +94,12 @@
 					"default": "9:00–10:00",
 					"description": "As visitors should read it, such as 9:00–10:00 or 6 pm. Clock times are marked up as times.",
 					"sampleDefault": true,
-					"required": true
+					"maxLength": 80
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Session title",
-					"required": true,
+					"default": "Morning flow",
 					"sampleDefault": true
 				},
 				"details": {
@@ -118,19 +119,22 @@
 					"type": "string",
 					"label": "Level",
 					"default": "",
-					"description": "Who it suits, such as Beginner or All levels. Shown as words, never colour alone."
+					"description": "Who it suits, such as Beginner or All levels. Shown as words, never colour alone.",
+					"maxLength": 80
 				},
 				"format": {
 					"type": "string",
 					"label": "Format",
 					"default": "",
-					"description": "How it runs, such as Mat, Reformer, In person or Online."
+					"description": "How it runs, such as Mat, Reformer, In person or Online.",
+					"maxLength": 80
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
 					"default": "",
-					"description": "The words of the link, such as Details. Shown only with its link."
+					"description": "The words of the link, such as Details. Shown only with its link.",
+					"maxLength": 80
 				},
 				"link": {
 					"type": "link",
@@ -272,19 +276,29 @@
 			"type": "string",
 			"label": "Level to mark",
 			"default": "",
-			"description": "Sessions at this level, such as Beginner, sit on a tint so they are found at a glance. Type it as the sessions have it. Empty: none is marked."
+			"description": "Sessions at this level, such as Beginner, sit on a tint so they are found at a glance. Type it as the sessions have it. Empty: none is marked.",
+			"maxLength": 88
 		},
 		"emptyLabel": {
 			"type": "string",
 			"label": "Empty day words",
 			"default": "No sessions",
 			"group": "Text",
-			"description": "Shown under a day that has no sessions."
+			"description": "Shown under a day that has no sessions.",
+			"maxLength": 88
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Empty timetable message",
+			"default": "",
+			"multiline": true,
+			"description": "Replaces the introduction and keeps the action when there are no days to show. Leave blank to hide an empty timetable unless it supplies the page title.",
+			"group": "Text"
 		},
 		"note": {
 			"type": "string",
 			"label": "Note under the timetable",
-			"default": "Timetable shown for information. Book through the studio; places are confirmed when you do.",
+			"default": "Contact the studio to check availability and reserve a place.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
@@ -294,7 +308,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 88
 		},
 		"actionLink": {
 			"type": "link",
@@ -321,6 +336,72 @@
 			],
 			"description": "Filled for the page's appointment or enquiry action; outlined for a way to read more, so the filled button always means the next step.",
 			"group": "Action"
+		},
+		"filterBy": {
+			"type": "enum",
+			"label": "Filter sessions by",
+			"default": "none",
+			"group": "Finding a class",
+			"description": "Offer a filter when there are at least two choices. The full timetable always prints.",
+			"options": [
+				{
+					"value": "none",
+					"label": "No filter"
+				},
+				{
+					"value": "day",
+					"label": "Day"
+				},
+				{
+					"value": "level",
+					"label": "Level"
+				},
+				{
+					"value": "format",
+					"label": "Format"
+				},
+				{
+					"value": "place",
+					"label": "Place"
+				},
+				{
+					"value": "title",
+					"label": "Class name"
+				}
+			]
+		},
+		"allLabel": {
+			"type": "string",
+			"label": "All sessions label",
+			"default": "",
+			"maxLength": 70,
+			"description": "Leave blank to use the site’s word for all.",
+			"group": "Finding a class",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "filterBy",
+						"equals": "none"
+					}
+				}
+			]
+		},
+		"alignWeek": {
+			"type": "boolean",
+			"label": "Line up weekdays",
+			"default": true,
+			"description": "Give each day a column in the Classes view on wide screens. Turn off for a shorter, packed list.",
+			"group": "Finding a class",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "classes"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -329,6 +410,7 @@
 		"lead",
 		"emptyLabel",
 		"note",
+		"items.day",
 		"items.time",
 		"items.title",
 		"items.details",
@@ -336,7 +418,9 @@
 		"items.level",
 		"items.format",
 		"items.linkLabel",
-		"actionLabel"
+		"actionLabel",
+		"allLabel",
+		"emptyMessage"
 	],
 	"outline": {
 		"buttonsOnly": true,
@@ -566,6 +650,13 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"filters": {
+			"nodeId": "filters",
+			"label": "Filter buttons",
+			"styleControls": [
+				"gap"
+			]
 		}
 	},
 	"variantAxes": {
@@ -575,13 +666,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -591,16 +685,16 @@
 			"default": "week",
 			"options": {
 				"week": {
-					"label": "Week: a column for each day on desktop"
+					"label": "Week by day"
 				},
 				"list": {
-					"label": "List: days in a rail beside their sessions"
+					"label": "Days beside sessions"
 				},
 				"board": {
-					"label": "Board: a wide line for each session, its time in large type"
+					"label": "Board with large times"
 				},
 				"classes": {
-					"label": "Classes: each class named once, its times beside it by weekday"
+					"label": "Times by class"
 				}
 			}
 		}
@@ -649,5 +743,12 @@
 				"layout": "list"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

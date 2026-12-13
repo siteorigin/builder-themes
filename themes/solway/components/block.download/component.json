@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a form, a price list or a guide, each a row with the format in a small tile, the name, the size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "List downloadable files or tell visitors where to find paper copies. Choose a file and give it a name. Without a file, only rows with a collection note appear.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Downloads"
+			"default": "Forms and guides"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -62,21 +62,23 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "File name",
+					"default": "First visit guide",
 					"required": true,
 					"sampleDefault": true
 				},
 				"format": {
 					"type": "string",
 					"label": "Format",
-					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP."
+					"default": "",
+					"description": "The file’s format, such as PDF, DOCX or ZIP.",
+					"maxLength": 12
 				},
 				"size": {
 					"type": "string",
 					"label": "Size",
 					"default": "",
-					"description": "As it should read, such as 240 KB or 2.4 MB."
+					"description": "As it should read, such as 240 KB or 2.4 MB.",
+					"maxLength": 32
 				},
 				"description": {
 					"type": "string",
@@ -91,36 +93,45 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Choose a document from the library, so it downloads under its own file name."
+					"description": "Choose a document from the library. Without one, add a collection note or leave the row out."
+				},
+				"paperNote": {
+					"type": "string",
+					"label": "Collection note",
+					"default": "",
+					"description": "Only shown if there is no file. Say where a printed copy is available.",
+					"multiline": true
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"title": "New client form",
-					"format": "PDF",
-					"size": "180 KB",
-					"description": "Fill this in before your first visit if you would like to save time on the day.",
-					"file": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"title": "Fees and cancellations",
-					"format": "PDF",
-					"size": "96 KB",
+					"title": "First visit guide",
+					"format": "",
+					"size": "",
 					"description": "",
 					"file": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"paperNote": "Pick up a copy at reception."
+				},
+				{
+					"id": "item-2",
+					"title": "Fees and cancellations",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					},
+					"paperNote": "Ask for the price list when you arrive."
 				}
 			],
 			"max": 12,
 			"titleField": "title",
-			"min": 1,
+			"min": 0,
 			"sampleDefault": true
 		}
 	},
@@ -129,7 +140,8 @@
 		"files.title",
 		"files.format",
 		"files.size",
-		"files.description"
+		"files.description",
+		"files.paperNote"
 	],
 	"outline": {
 		"root": {
@@ -167,12 +179,23 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-card",
+											"id": "fileRow",
 											"tag": "div",
 											"link": {
 												"$item": "file"
 											},
 											"children": [
+												{
+													"kind": "text",
+													"id": "tile",
+													"tag": "span",
+													"text": {
+														"$item": "format"
+													},
+													"when": {
+														"$item": "file"
+													}
+												},
 												{
 													"kind": "text",
 													"id": "title",
@@ -182,34 +205,33 @@
 													}
 												},
 												{
-													"kind": "element",
-													"id": "tile",
-													"tag": "p",
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-format",
-															"tag": "span",
-															"text": {
-																"$item": "format"
-															}
-														}
-													]
-												},
-												{
 													"kind": "text",
-													"id": "md-size",
-													"tag": "p",
+													"id": "size",
+													"tag": "span",
 													"text": {
 														"$item": "size"
+													},
+													"when": {
+														"$item": "file"
 													}
 												},
 												{
 													"kind": "text",
-													"id": "md-description",
+													"id": "description",
 													"tag": "p",
 													"text": {
 														"$item": "description"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "paperNote",
+													"tag": "p",
+													"text": {
+														"$item": "paperNote"
+													},
+													"unless": {
+														"$item": "file"
 													}
 												}
 											]
@@ -226,7 +248,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Card",
+			"label": "Downloads",
 			"styleControls": [
 				"background",
 				"color",
@@ -266,12 +288,14 @@
 				"paddingBlock",
 				"minHeight",
 				"columnGap"
-			]
+			],
+			"list": "files"
 		},
 		"tile": {
 			"nodeId": "tile",
 			"label": "File tile",
 			"styleControls": [
+				"color",
 				"background",
 				"border",
 				"radius",
@@ -284,7 +308,8 @@
 				"transitionEasing",
 				"width",
 				"height"
-			]
+			],
+			"list": "files"
 		},
 		"title": {
 			"nodeId": "title",
@@ -292,7 +317,38 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "files"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			],
+			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "File size",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			],
+			"list": "files"
+		},
+		"paperNote": {
+			"nodeId": "paperNote",
+			"label": "Collection note",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			],
+			"list": "files"
 		}
 	},
 	"variantAxes": {
@@ -302,7 +358,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Plain"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -316,20 +372,21 @@
 	"insertAs": "element",
 	"examples": [
 		{
-			"description": "A dental practice: forms",
+			"description": "A practice with a printed guide at reception",
 			"props": {
-				"heading": "Forms to fill in",
+				"heading": "Visiting the practice",
 				"files": [
 					{
-						"id": "f1",
-						"title": "Medical history",
-						"format": "PDF",
-						"size": "120 KB",
-						"description": "Please complete before your first appointment.",
+						"id": "item-1",
+						"title": "First visit guide",
+						"format": "",
+						"size": "",
+						"description": "",
 						"file": {
 							"type": "none",
 							"target": ""
-						}
+						},
+						"paperNote": "Pick up a copy at reception."
 					}
 				]
 			}
