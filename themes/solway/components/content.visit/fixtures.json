@@ -984,5 +984,474 @@
 				}
 			}
 		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "زيارتك الأولى",
+			"lead": "",
+			"textLabel": "ما نفعله",
+			"noteLabel": "ما يمكنك فعله",
+			"actionLabel": "احجز موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"actionStyle": "primary",
+			"steps": [
+				{
+					"id": "stage-1",
+					"when": "في البداية",
+					"title": "اتصل بنا",
+					"description": "نتفق على الوقت الذي يناسبك.",
+					"note": "أخبرنا إذا كنت تفضل غرفة هادئة."
+				},
+				{
+					"id": "stage-2",
+					"when": "في الموعد",
+					"title": "تحدث مع الفريق",
+					"description": "يمكنك إحضار شخص معك.",
+					"note": ""
+				},
+				{
+					"id": "stage-3",
+					"when": "في الموعد",
+					"title": "اتفق على الخطوة التالية",
+					"description": "خذ وقتك في التفكير.",
+					"note": "يمكنك طرح أسئلتك في أي وقت."
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"rtl-mat": {
+		"props": {
+			"heading": "زيارتك الأولى",
+			"lead": "",
+			"textLabel": "ما نفعله",
+			"noteLabel": "ما يمكنك فعله",
+			"actionLabel": "احجز موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"actionStyle": "primary",
+			"steps": [
+				{
+					"id": "stage-1",
+					"when": "في البداية",
+					"title": "اتصل بنا",
+					"description": "نتفق على الوقت الذي يناسبك.",
+					"note": "أخبرنا إذا كنت تفضل غرفة هادئة."
+				},
+				{
+					"id": "stage-2",
+					"when": "في الموعد",
+					"title": "تحدث مع الفريق",
+					"description": "يمكنك إحضار شخص معك.",
+					"note": ""
+				},
+				{
+					"id": "stage-3",
+					"when": "في الموعد",
+					"title": "اتفق على الخطوة التالية",
+					"description": "خذ وقتك في التفكير.",
+					"note": "يمكنك طرح أسئلتك في أي وقت."
+				}
+			]
+		},
+		"variants": {
+			"layout": "mat"
+		},
+		"lang": "ar"
+	},
+	"rtl-mirror": {
+		"props": {
+			"heading": "زيارتك الأولى",
+			"lead": "",
+			"textLabel": "ما نفعله",
+			"noteLabel": "ما يمكنك فعله",
+			"actionLabel": "احجز موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"actionStyle": "primary",
+			"steps": [
+				{
+					"id": "stage-1",
+					"when": "في البداية",
+					"title": "اتصل بنا",
+					"description": "نتفق على الوقت الذي يناسبك.",
+					"note": "أخبرنا إذا كنت تفضل غرفة هادئة."
+				},
+				{
+					"id": "stage-2",
+					"when": "في الموعد",
+					"title": "تحدث مع الفريق",
+					"description": "يمكنك إحضار شخص معك.",
+					"note": ""
+				},
+				{
+					"id": "stage-3",
+					"when": "في الموعد",
+					"title": "اتفق على الخطوة التالية",
+					"description": "خذ وقتك في التفكير.",
+					"note": "يمكنك طرح أسئلتك في أي وقت."
+				}
+			]
+		},
+		"variants": {
+			"layout": "mirror",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"one": {
+		"props": {
+			"heading": "We start at the mirror",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "In the chair",
+					"title": "Bring a photo if you like",
+					"description": "We agree on the length and price together.",
+					"note": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "mirror"
+		}
+	},
+	"first-in-glass": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "Ask",
+					"description": "We reply to agree a time and tell you who you will see.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "When you arrive",
+					"title": "Settle in",
+					"description": "There is a private space to change if you need one.",
+					"note": ""
+				}
+			],
+			"mirrorStage": 1
+		},
+		"variants": {
+			"layout": "mirror",
+			"tone": "opening"
+		},
+		"overrides": {
+			"mirrorPanel": {
+				"base": {
+					"var:bulbScale": 1.35
+				}
+			}
+		}
+	},
+	"last-in-glass": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "Ask",
+					"description": "We reply to agree a time and tell you who you will see.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "When you arrive",
+					"title": "Settle in",
+					"description": "There is a private space to change if you need one.",
+					"note": ""
+				}
+			],
+			"mirrorStage": 7
+		},
+		"variants": {
+			"layout": "mirror"
+		},
+		"overrides": {
+			"mirrorPanel": {
+				"base": {
+					"var:bulbScale": 0.65
+				}
+			}
+		}
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "Ask",
+					"description": "We reply to agree a time and tell you who you will see.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "When you arrive",
+					"title": "Settle in",
+					"description": "There is a private space to change if you need one.",
+					"note": ""
+				}
+			],
+			"showLabels": true,
+			"textLabel": "At the desk"
+		},
+		"variants": {
+			"layout": "phrase"
+		}
+	},
+	"short-column": {
+		"props": {
+			"heading": "You do not have to",
+			"lead": "",
+			"actionLabel": "Arrange a short call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"actionStyle": "text",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "",
+					"title": "know where to begin.",
+					"description": "We start with a 15-minute call, and I will ask the first question.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "",
+					"title": "tell me everything.",
+					"description": "You choose how much to say, in the first session and in every one after it.",
+					"note": ""
+				},
+				{
+					"id": "item-3",
+					"when": "",
+					"title": "decide today.",
+					"description": "Book another session, take time to think, or leave it there.",
+					"note": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "phrase",
+			"tone": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "28rem"
+				}
+			}
+		}
+	},
+	"no-notes": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "Ask",
+					"description": "We reply to agree a time and tell you who you will see.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "When you arrive",
+					"title": "Settle in",
+					"description": "There is a private space to change if you need one.",
+					"note": ""
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "sheet"
+		}
+	},
+	"notes-only": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "Ask",
+					"description": "",
+					"note": "Say if you have any access needs."
+				},
+				{
+					"id": "item-2",
+					"when": "When you arrive",
+					"title": "Settle in",
+					"description": "",
+					"note": "Come a few minutes early, in clothes you can move in."
+				},
+				{
+					"id": "item-3",
+					"when": "In the room",
+					"title": "Talk and move",
+					"description": "",
+					"note": "Stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"when": "Before you leave",
+					"title": "Agree a plan",
+					"description": "",
+					"note": "Choose what to go ahead with."
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "muted"
+		}
+	},
+	"titles-only": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "",
+					"title": "Ask",
+					"description": "",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "",
+					"title": "Settle in",
+					"description": "",
+					"note": ""
+				},
+				{
+					"id": "item-3",
+					"when": "",
+					"title": "Talk and move",
+					"description": "",
+					"note": ""
+				},
+				{
+					"id": "item-4",
+					"when": "",
+					"title": "Agree a plan",
+					"description": "",
+					"note": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "aloud"
+		}
+	},
+	"without-labels": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "Ask",
+					"description": "We reply to agree a time and tell you who you will see.",
+					"note": "Say if you have any access needs."
+				},
+				{
+					"id": "item-2",
+					"when": "When you arrive",
+					"title": "Settle in",
+					"description": "There is a private space to change if you need one.",
+					"note": "Come a few minutes early, in clothes you can move in."
+				},
+				{
+					"id": "item-3",
+					"when": "In the room",
+					"title": "Talk and move",
+					"description": "Your physiotherapist asks what has been happening, then looks at how you move, explaining each step first.",
+					"note": "Stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"when": "Before you leave",
+					"title": "Agree a plan",
+					"description": "We explain what we found and write down any exercises.",
+					"note": "Choose what to go ahead with."
+				}
+			],
+			"showLabels": false,
+			"textLabel": "What we do"
+		},
+		"variants": {
+			"layout": "questions",
+			"tone": "opening"
+		}
+	},
+	"timing-only": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "",
+					"description": "",
+					"note": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "phrase"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [],
+			"textLabel": "",
+			"noteLabel": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"empty-stage": {
+		"props": {
+			"steps": [
+				{
+					"id": "none",
+					"title": "",
+					"when": " ",
+					"description": "",
+					"note": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "mirror"
+		}
 	}
 }

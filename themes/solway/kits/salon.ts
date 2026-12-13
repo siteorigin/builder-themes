@@ -477,6 +477,7 @@ export const SALON_KIT: SiteKit = siteKit(
           'content.visit',
           {
             heading: 'From your message to the mirror',
+            mirrorStage: 3,
             lead: '',
             steps: [
               { id: 's-1', when: 'Before you come', title: 'You tell us what you would like', description: 'And which days suit you. A rough idea is enough.', note: 'A picture of the look you like helps.' },

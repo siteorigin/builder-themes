@@ -6,7 +6,7 @@
 	 *   sheet: an assessment sheet: each stage beside what the practice does and, marked with a highlighter, what you can do.
 	 *   aloud: two accounts at once: the title a plain sentence to read aloud to a child, a bracket joining them, the fuller
 	 *          words for an adult beside it.
-	 *   mirror: the stages of the first "when", then the first of the next inside a lit mirror, then the rest.
+	 *   mirror: one stage inside a lit mirror, with the ones before and after on its two sides.
 	 *   mat: the stages stand along a mat unrolled across the floor; on a phone it runs down the screen.
 	 *   questions: the title a question in the largest type, the answer in a narrow column at the far side.
 	 * On a phone each keeps its own form. A stage with nothing to show is left out, and a telling with none is left out of
@@ -21,6 +21,8 @@
 		headingLevel = 'h2',
 		lead = 'What happens, from asking for a time to going home.',
 		steps,
+		showLabels = true,
+		mirrorStage = 0,
 		textLabel = '',
 		noteLabel = '',
 		actionLabel = '',
@@ -41,12 +43,16 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each stage's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
-	const usable = (step) => has(step?.when) || has(step?.title) || has(step?.description) || has(step?.note);
+	const hasStory = (step) => has(step?.title) || has(step?.description) || has(step?.note);
+	const usable = (step) => (showLabels && has(step?.when)) || hasStory(step);
 	const shown = $derived((Array.isArray(steps) ? steps : []).filter((step) => so_editing || usable(step)));
+	const hasWords = $derived(shown.some((step) => has(step.description)));
+	const hasNotes = $derived(shown.some((step) => has(step.note)));
 	const key = (step) => String(step?.when ?? '').trim().toLowerCase();
-	/** The mirror holds the first stage of the second "when" (with one "when", the middle stage). -1 in every other telling. */
+	/** Unless a stage is chosen, the mirror holds the first stage of the second "when" (with one "when", the middle stage). -1 in every other telling. */
 	const mirror = $derived.by(() => {
-		if (variant_layout !== 'mirror' || shown.length < 2) return -1;
+		if (variant_layout !== 'mirror' || !shown.length) return -1;
+		if (mirrorStage > 0) return Math.min(shown.length, Math.round(mirrorStage)) - 1;
 		const turn = shown.findIndex((step) => key(step) !== key(shown[0]));
 		return turn < 1 ? Math.floor(shown.length / 2) : turn;
 	});
@@ -61,7 +67,7 @@
 	};
 	/** Round the mirror a "when" is said once, over the first stage it names. */
 	const opens = (step) => {
-		if (variant_layout !== 'mirror') return true;
+		if (variant_layout !== 'mirror' || !hasStory(step)) return true;
 		const at = shown.indexOf(step);
 		return at < 1 || key(step) !== key(shown[at - 1]);
 	};
@@ -72,7 +78,7 @@
 	class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['visit__inner', so_o?.container]}>
+	<div class={['visit__inner', hasIntro && 'visit__inner--intro', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['visit__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="visit__eyebrow">{eyebrow}</p>{/if}
@@ -83,12 +89,21 @@
 			</div>
 		{/if}
 		<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
-		<ol role="list" class={['visit__list', mirror >= 0 && 'visit__list--mirrored', variant_layout !== 'sheet' && so_o?.telling, variant_layout === 'mat' && so_o?.mat]}>
+		<ol role="list" class={[
+			'visit__list',
+			hasWords && 'visit__list--words',
+			hasNotes && 'visit__list--notes',
+			mirror >= 0 && 'visit__list--mirrored',
+			mirror === 0 && 'visit__list--first',
+			mirror >= 0 && mirror === shown.length - 1 && 'visit__list--last',
+			variant_layout !== 'sheet' && so_o?.telling,
+			variant_layout === 'mat' && so_o?.mat
+		]}>
 			{#each steps ?? [] as step (step.id)}
 				{#if shown.includes(step)}
 					{@const i = shown.indexOf(step)}
 					<li class={['visit__stage', i === mirror && 'visit__stage--mirror', mirror >= 0 && i > mirror && 'visit__stage--after', so_o?.stage, so_oi?.[step.id]?.stage, i === mirror && so_o?.mirrorPanel]} style:--stage-row={row(i)}>
-						{#if has(step.when) && opens(step)}
+						{#if showLabels && has(step.when) && opens(step)}
 							<p data-so-text={so_text?.('steps.when', step.id)} class={['visit__when', so_o?.stepWhen, so_oi?.[step.id]?.stepWhen]}>{step.when}</p>
 						{/if}
 						{#if has(step.title) || so_editing}
@@ -96,13 +111,13 @@
 						{/if}
 						{#if has(step.description)}
 							<div class="visit__said">
-								{#if has(textLabel)}<p data-so-text={so_text?.('textLabel')} class="visit__label">{textLabel}</p>{/if}
+								{#if showLabels && has(textLabel)}<p data-so-text={so_text?.('textLabel')} class="visit__label">{textLabel}</p>{/if}
 								<p data-so-text={so_text?.('steps.description', step.id)} class={['visit__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p>
 							</div>
 						{/if}
 						{#if has(step.note)}
 							<div class="visit__yours">
-								{#if has(noteLabel)}<p data-so-text={so_text?.('noteLabel')} class="visit__label">{noteLabel}</p>{/if}
+								{#if showLabels && has(noteLabel)}<p data-so-text={so_text?.('noteLabel')} class="visit__label">{noteLabel}</p>{/if}
 								<p class={['visit__note', so_o?.stepNote, so_oi?.[step.id]?.stepNote]}><span data-so-text={so_text?.('steps.note', step.id)} class="visit__note-words">{step.note}</span></p>
 							</div>
 						{/if}
@@ -110,7 +125,7 @@
 				{/if}
 			{/each}
 		</ol>
-		{#if has(actionLabel)}
+		{#if has(actionLabel) && has(actionLink)}
 			<div class="visit__close">
 				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'text' ? 'text' : actionStyle === 'primary' ? 'primary' : 'secondary'} class={['visit__action', so_o?.action]}>{actionLabel}</SoLink>
 			</div>
@@ -126,7 +141,6 @@
 		--visit-label: var(--so-color-brand);
 		--visit-mark: var(--so-color-opening, var(--so-color-surface-alt));
 		--visit-on-mark: var(--so-color-on-opening, var(--so-color-text));
-		container: visit-section / inline-size;
 		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -161,7 +175,7 @@
 	}
 	.visit__intro {
 		display: grid;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		max-width: 44rem;
 	}
 	.visit__eyebrow {
@@ -183,7 +197,7 @@
 		text-wrap: balance;
 	}
 	.visit__lead {
-		max-width: 34em;
+		max-width: 27em;
 		color: var(--visit-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -198,6 +212,7 @@
 		min-width: 0;
 	}
 	.visit__stage {
+		--visit-bulb-scale: 1;
 		display: grid;
 		align-content: start;
 		gap: var(--so-space-xs);
@@ -209,7 +224,7 @@
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.visit__when,
 	.visit__label {
@@ -220,13 +235,12 @@
 	}
 	.visit__text,
 	.visit__note {
-		max-width: 34em;
+		max-width: 27em;
 		color: var(--visit-quiet);
 	}
 	.visit__close {
 		display: grid;
 		justify-items: start;
-		gap: var(--so-space-lg);
 	}
 	/* Phrase: the sentence's start stands still and large while its endings pass beside it, in the same size and face, so
 	   each reads on from it. On a phone it stands over them and the endings step in. */
@@ -247,33 +261,37 @@
 	}
 	.visit__list:where(.visit--layout-phrase *) {
 		gap: var(--so-space-2xl);
-		padding-inline-start: var(--so-space-lg);
+		padding-inline-start: var(--so-space-xl);
 	}
 	.visit__stage:where(.visit--layout-phrase *) {
-		gap: var(--so-space-sm);
-	}
-	:is(.visit__when, .visit__label):where(.visit--layout-phrase *) {
-		display: none;
+		gap: var(--so-space-xs);
 	}
 	:is(.visit__text, .visit__note):where(.visit--layout-phrase *) {
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
 	.visit__close:where(.visit--layout-phrase *) {
-		padding-inline-start: var(--so-space-lg);
+		padding-inline-start: var(--so-space-xl);
 	}
-	@container visit-section (min-width: 60rem) {
-		.visit__inner:where(.visit--layout-phrase > *) {
-			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--visit-split) / 12) minmax(0, 1fr);
-			column-gap: var(--so-grid-gutter);
-		}
+	.visit__inner--intro:where(.visit--layout-phrase > *) {
+		grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--visit-split) / 12) minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+	}
+	:is(.visit__intro, .visit__list, .visit__close):where(.visit--layout-phrase *) {
+		grid-column: 1 / -1;
+	}
+	@container visit (min-width: 60rem) {
 		.visit__intro:where(.visit--layout-phrase *) {
 			position: sticky;
-			inset-block-start: 8rem;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			align-self: start;
+			grid-column: 1;
+			grid-row: 1;
+		}
+		.visit__intro:where(.visit--layout-phrase *:has(~ .visit__close)) {
 			grid-row: 1 / span 2;
 		}
-		:is(.visit__list, .visit__close):where(.visit--layout-phrase *) {
+		:is(.visit__list, .visit__close):where(.visit--layout-phrase .visit__inner--intro > *) {
 			grid-column: 2;
 		}
 		:is(.visit__heading, .visit__title):where(.visit--layout-phrase *) {
@@ -281,7 +299,7 @@
 			line-height: var(--so-text-display-line-height);
 		}
 		.visit__list:where(.visit--layout-phrase *) {
-			gap: var(--so-space-3xl);
+			gap: var(--so-space-2xl);
 			padding: 0;
 		}
 		.visit__close:where(.visit--layout-phrase *) {
@@ -296,8 +314,8 @@
 		border-block-start: 2px solid currentColor;
 	}
 	.visit__stage:where(.visit--layout-sheet *) {
-		gap: var(--so-space-sm);
-		padding-block: var(--so-space-lg);
+		gap: var(--so-space-xs);
+		padding-block: var(--so-space-xl);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 	}
 	:is(.visit__title):where(.visit--layout-sheet *) {
@@ -312,23 +330,28 @@
 		margin-block-end: var(--so-space-2xs);
 	}
 	.visit__note:where(.visit--layout-sheet *) {
-		color: inherit;
+		color: var(--visit-on-mark);
 		line-height: 1.85;
 	}
 	.visit__note-words:where(.visit--layout-sheet *) {
-		padding: 0.2em 0.35em;
-		margin-inline-start: -0.35em;
+		padding: var(--so-space-2xs) var(--so-space-xs);
+		margin-inline-start: calc(-1 * var(--so-space-xs));
 		-webkit-box-decoration-break: clone;
 		box-decoration-break: clone;
 		background: var(--visit-mark);
-		color: var(--visit-on-mark);
 	}
 	@container visit (min-width: 48rem) {
 		.visit__stage:where(.visit--layout-sheet *) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 5fr) var(--visit-words,) var(--visit-notes,);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-xl);
 			padding-block: var(--so-space-xl);
+		}
+		.visit__list--words:where(.visit--layout-sheet *) {
+			--visit-words: minmax(0, 4fr);
+		}
+		.visit__list--notes:where(.visit--layout-sheet *) {
+			--visit-notes: minmax(0, 4fr);
 		}
 		.visit__when:where(.visit--layout-sheet *) {
 			grid-column: 1;
@@ -347,7 +370,10 @@
 			grid-column: 2;
 		}
 		.visit__yours:where(.visit--layout-sheet *) {
-			grid-column: 3;
+			grid-column: -2;
+		}
+		.visit__title:where(.visit--layout-sheet *:first-child) {
+			grid-row: 1 / -1;
 		}
 	}
 
@@ -355,7 +381,7 @@
 	.visit__list:where(.visit--layout-aloud *) {
 		position: relative;
 		gap: var(--so-space-2xl);
-		padding-block: var(--so-space-lg);
+		padding-block: var(--so-space-xl);
 		padding-inline-start: var(--so-space-xl);
 	}
 	.visit__list:where(.visit--layout-aloud *)::before {
@@ -380,7 +406,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	@container visit (min-width: 48rem) {
-		.visit__stage:where(.visit--layout-aloud *) {
+		.visit__stage:where(.visit--layout-aloud :is(.visit__list--words, .visit__list--notes) > *) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			grid-template-rows: auto auto 1fr;
 			column-gap: var(--so-space-2xl);
@@ -398,7 +424,7 @@
 		}
 		.visit__said:where(.visit--layout-aloud *) {
 			grid-row: 2;
-			padding-block-start: 0.4em;
+			padding-block-start: var(--so-space-xs);
 		}
 		.visit__yours:where(.visit--layout-aloud *) {
 			grid-row: 3;
@@ -407,14 +433,14 @@
 
 	/* Mirror: the one stage that happens in front of it, in the glass, bulbs alight down the frame; what comes before and
 	   after stands plainly on each side. */
-	.visit__list--mirrored {
-		gap: var(--so-space-xl);
+	.visit__inner:where(:has(> .visit__list--mirrored > :only-child)) {
+		max-width: var(--so-container-reading);
 	}
 	.visit__when:where(.visit--layout-mirror *) {
 		margin-block-end: var(--so-space-xs);
 	}
 	.visit__stage--mirror {
-		--bulb: var(--so-space-lg);
+		--bulb: min(7cqi, calc(var(--so-space-lg) * var(--visit-bulb-scale)));
 		align-content: center;
 		padding: var(--so-space-3xl) calc(var(--bulb) * 2 + var(--so-space-md));
 		min-height: 24rem;
@@ -437,9 +463,20 @@
 	}
 	@container visit (min-width: 60rem) {
 		.visit__list--mirrored {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 3fr);
+			--wing: minmax(0, 3fr);
+			--glass: minmax(0, 5fr);
+			grid-template-columns: var(--wing) var(--glass) var(--wing);
 			gap: var(--so-space-xl) var(--so-space-2xl);
 			align-items: center;
+		}
+		.visit__list--first {
+			grid-template-columns: var(--glass) var(--wing);
+		}
+		.visit__list--last {
+			grid-template-columns: var(--wing) var(--glass);
+		}
+		.visit__list--first:where(.visit__list--last) {
+			grid-template-columns: var(--glass);
 		}
 		.visit__stage:where(.visit__list--mirrored > *) {
 			grid-column: 1;
@@ -448,8 +485,11 @@
 		.visit__stage--mirror:where(.visit__list--mirrored > *) {
 			grid-column: 2;
 		}
+		.visit__stage--mirror:where(.visit__list--first > *) {
+			grid-column: 1;
+		}
 		.visit__stage--after:where(.visit__list--mirrored > *) {
-			grid-column: 3;
+			grid-column: -2;
 		}
 		.visit__stage--mirror {
 			min-height: 34rem;
@@ -498,7 +538,7 @@
 	:where(.visit--layout-mat) .visit__list {
 		--roll: calc(clamp(4rem, 20cqi, 5rem) * var(--visit-roll-scale));
 		--radius: calc(var(--roll) / 2);
-		--rim: calc(var(--roll) * .22);
+		--rim: min(calc(var(--roll) * .22), var(--so-container-gutter));
 		--grain: 180deg;
 		--foam: var(--so-color-brand);
 		--light: var(--so-color-on-brand);
@@ -561,10 +601,10 @@
 		flex-direction: column;
 		min-inline-size: 0;
 		padding-block-end: 0;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		hyphens: auto;
 	}
-	:where(.visit--layout-mat) .visit__stage:where(:last-child) {
+	:where(.visit--layout-mat) .visit__stage:where(:last-child:not(:only-child)) {
 		padding-block-start: var(--so-space-xl);
 	}
 	:where(.visit--layout-mat) .visit__title {
@@ -607,7 +647,7 @@
 		:where(.visit--layout-mat .visit__list:has(> :nth-child(5)):not(:has(> :nth-child(7)))) .visit__stage {
 			flex-basis: 26%;
 		}
-		:where(.visit--layout-mat) .visit__stage:where(:last-child) {
+		:where(.visit--layout-mat) .visit__stage:where(:last-child:not(:only-child)) {
 			flex-grow: 4;
 			padding-block-start: 0;
 		}
