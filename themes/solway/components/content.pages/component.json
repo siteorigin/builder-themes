@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page directory",
-	"description": "A directory of this site’s pages: a framed card for each page chosen, in order, with its picture, its title as the link and its description, the whole card a single target. Cards can be grouped under categories, which adds a filter once there are two or more. Use for a services index, a guides section or a set of locations.",
+	"description": "Link to selected pages with cards or a ruled directory. Titles, descriptions and pictures can follow the linked pages. Show categories as labels, filters or both. Each entry is one link named by its title.",
 	"category": "content",
 	"tags": [
 		"pages",
@@ -19,7 +19,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -80,13 +81,15 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": ""
+					"default": "",
+					"description": "Leave blank to use a linked page’s title. Other links need a title."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"description": "Leave blank to follow the linked page’s description."
 				},
 				"image": {
 					"type": "image",
@@ -94,12 +97,15 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "Leave blank to use the linked page’s sharing image."
 				},
 				"group": {
 					"type": "string",
 					"label": "Category",
-					"default": ""
+					"default": "",
+					"maxLength": 96,
+					"description": "Give related pages the same category. The filter appears once there are two or more categories."
 				}
 			},
 			"default": [],
@@ -112,12 +118,96 @@
 				"description": "description",
 				"image": "image"
 			}
+		},
+		"allowFiltering": {
+			"type": "boolean",
+			"label": "Let visitors filter by category",
+			"default": true,
+			"description": "Show a filter for two or more categories. Above eight categories a single selector saves space."
+		},
+		"showGroups": {
+			"type": "boolean",
+			"label": "Label each page with its category",
+			"default": true
+		},
+		"showDescriptions": {
+			"type": "boolean",
+			"label": "Show descriptions",
+			"default": true
+		},
+		"showImages": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": false
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "square",
+					"label": "Square (1:1)"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showImages",
+						"equals": true
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": "square"
+				}
+			]
+		},
+		"allLabel": {
+			"type": "string",
+			"label": "All categories label",
+			"default": "",
+			"description": "Leave blank for the site’s own wording.",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "allowFiltering",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"allLabel"
 	],
 	"outline": {
 		"root": {
@@ -181,6 +271,17 @@
 											},
 											"children": [
 												{
+													"kind": "text",
+													"id": "cardGroup",
+													"text": {
+														"$item": "group"
+													},
+													"tag": "p",
+													"when": {
+														"$prop": "showGroups"
+													}
+												},
+												{
 													"kind": "link",
 													"id": "cardTitle",
 													"link": {
@@ -189,7 +290,8 @@
 													"label": {
 														"$item": "title"
 													},
-													"appearance": "plain"
+													"appearance": "plain",
+													"itemHeading": true
 												},
 												{
 													"kind": "text",
@@ -197,6 +299,9 @@
 													"tag": "p",
 													"text": {
 														"$item": "description"
+													},
+													"when": {
+														"$prop": "showDescriptions"
 													}
 												}
 											]
@@ -266,11 +371,8 @@
 			"label": "Card grid",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"gap"
+				"gap",
+				"maxWidth"
 			]
 		},
 		"card": {
@@ -290,7 +392,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -301,26 +404,30 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectPosition"
 			],
 			"list": "items"
 		},
 		"cardBody": {
 			"nodeId": "cardBody",
-			"label": "Card text",
+			"label": "Words",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
 				"rowGap"
-			]
+			],
+			"list": "items"
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
 			"label": "Card title",
 			"styleControls": [
 				"textStyle",
-				"color"
-			]
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -329,7 +436,35 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
+		},
+		"cardGroup": {
+			"nodeId": "cardGroup",
+			"label": "Category",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"radius"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -346,6 +481,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -359,6 +497,9 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"directory": {
+					"label": "Ruled directory"
 				}
 			}
 		}
@@ -390,5 +531,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"cardImage"
 	]
 }
