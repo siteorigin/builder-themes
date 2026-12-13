@@ -1079,5 +1079,1173 @@
 				]
 			}
 		}
+	},
+	"compact": {
+		"variants": {
+			"density": "compact"
+		}
+	},
+	"grouped": {
+		"variants": {
+			"density": "compact",
+			"tone": "inverse"
+		},
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Feature"
+					},
+					{
+						"id": "c1",
+						"label": "Starter"
+					},
+					{
+						"id": "c2",
+						"label": "Team"
+					},
+					{
+						"id": "c3",
+						"label": "Business"
+					}
+				],
+				"rows": [
+					{
+						"id": "storage",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Storage and workspace"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Projects"
+								}
+							],
+							"c1": [
+								{
+									"text": "Unlimited"
+								}
+							],
+							"c2": [
+								{
+									"text": "Unlimited"
+								}
+							],
+							"c3": [
+								{
+									"text": "Unlimited"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "File storage per workspace"
+								}
+							],
+							"c1": [
+								{
+									"text": "10 GB"
+								}
+							],
+							"c2": [
+								{
+									"text": "100 GB"
+								}
+							],
+							"c3": [
+								{
+									"text": "1 TB"
+								}
+							]
+						}
+					},
+					{
+						"id": "support",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Reporting and support"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version history"
+								}
+							],
+							"c1": [
+								{
+									"text": "30 days"
+								}
+							],
+							"c2": [
+								{
+									"text": "1 year"
+								}
+							],
+							"c3": [
+								{
+									"text": "Unlimited"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Guest access"
+								}
+							],
+							"c1": [
+								{
+									"text": "Free"
+								}
+							],
+							"c2": [
+								{
+									"text": "Free"
+								}
+							],
+							"c3": [
+								{
+									"text": "Free"
+								}
+							]
+						}
+					},
+					{
+						"id": "r5",
+						"cells": {
+							"c0": [
+								{
+									"text": "Support"
+								}
+							],
+							"c1": [
+								{
+									"text": "Email"
+								}
+							],
+							"c2": [
+								{
+									"text": "Email"
+								}
+							],
+							"c3": [
+								{
+									"text": "Priority"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"cell-links": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Feature"
+					},
+					{
+						"id": "c1",
+						"label": "Starter"
+					},
+					{
+						"id": "c2",
+						"label": "Team"
+					},
+					{
+						"id": "c3",
+						"label": "Business"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Details",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/details"
+									}
+								}
+							],
+							"c1": [
+								{
+									"text": "Unlimited"
+								}
+							],
+							"c2": [
+								{
+									"text": "Unlimited"
+								}
+							],
+							"c3": [
+								{
+									"text": "Unlimited"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "File storage per workspace"
+								}
+							],
+							"c1": [
+								{
+									"text": "Plan",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/plans"
+									}
+								}
+							],
+							"c2": [
+								{
+									"text": "100 GB"
+								}
+							],
+							"c3": [
+								{
+									"text": "1 TB"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version history"
+								}
+							],
+							"c1": [
+								{
+									"text": "30 days"
+								}
+							],
+							"c2": [
+								{
+									"text": "1 year"
+								}
+							],
+							"c3": [
+								{
+									"text": "Unlimited"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Guest access"
+								}
+							],
+							"c1": [
+								{
+									"text": "Free"
+								}
+							],
+							"c2": [
+								{
+									"text": "Free"
+								}
+							],
+							"c3": [
+								{
+									"text": "Free"
+								}
+							]
+						}
+					},
+					{
+						"id": "r5",
+						"cells": {
+							"c0": [
+								{
+									"text": "Support"
+								}
+							],
+							"c1": [
+								{
+									"text": "Email"
+								}
+							],
+							"c2": [
+								{
+									"text": "Email"
+								}
+							],
+							"c3": [
+								{
+									"text": "Priority"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"no-row-heads": {
+		"props": {
+			"rowHeaders": false,
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Release"
+					},
+					{
+						"id": "c1",
+						"label": "Column 1"
+					},
+					{
+						"id": "c2",
+						"label": "Column 2"
+					},
+					{
+						"id": "c3",
+						"label": "Column 3"
+					},
+					{
+						"id": "c4",
+						"label": "Column 4"
+					},
+					{
+						"id": "c5",
+						"label": "Column 5"
+					},
+					{
+						"id": "c6",
+						"label": "Column 6"
+					},
+					{
+						"id": "c7",
+						"label": "Column 7"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.1"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 1.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 1.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 1.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 1.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 1.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 1.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 1.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.2"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 2.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 2.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 2.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 2.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 2.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 2.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 2.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.3"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 3.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 3.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 3.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 3.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 3.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 3.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 3.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.4"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 4.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 4.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 4.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 4.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 4.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 4.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 4.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r5",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.5"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 5.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 5.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 5.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 5.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 5.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 5.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 5.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r6",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.6"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 6.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 6.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 6.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 6.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 6.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 6.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 6.7"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"narrow-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "المواصفات",
+			"heading": "الحدود حسب الخطة",
+			"caption": "حدود مساحة العمل",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "الميزة"
+					},
+					{
+						"id": "c1",
+						"label": "المبتدئ"
+					},
+					{
+						"id": "c2",
+						"label": "الفريق"
+					}
+				],
+				"rows": [
+					{
+						"id": "a",
+						"cells": {
+							"c0": [
+								{
+									"text": "المشاريع"
+								}
+							],
+							"c1": [
+								{
+									"text": "غير محدودة"
+								}
+							],
+							"c2": [
+								{
+									"text": "غير محدودة"
+								}
+							]
+						}
+					},
+					{
+						"id": "b",
+						"cells": {
+							"c0": [
+								{
+									"text": "التخزين"
+								}
+							],
+							"c1": [
+								{
+									"text": "10 جيجابايت"
+								}
+							],
+							"c2": [
+								{
+									"text": "100 جيجابايت"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"density": "compact",
+			"tone": "muted"
+		}
+	},
+	"no-data": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Feature"
+					},
+					{
+						"id": "c1",
+						"label": "Starter"
+					},
+					{
+						"id": "c2",
+						"label": "Team"
+					},
+					{
+						"id": "c3",
+						"label": "Business"
+					}
+				],
+				"rows": []
+			},
+			"emptyMessage": "The new rates will appear here on Monday."
+		}
+	},
+	"one-column": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Feature"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Projects"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"compact-wide": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Release"
+					},
+					{
+						"id": "c1",
+						"label": "Column 1"
+					},
+					{
+						"id": "c2",
+						"label": "Column 2"
+					},
+					{
+						"id": "c3",
+						"label": "Column 3"
+					},
+					{
+						"id": "c4",
+						"label": "Column 4"
+					},
+					{
+						"id": "c5",
+						"label": "Column 5"
+					},
+					{
+						"id": "c6",
+						"label": "Column 6"
+					},
+					{
+						"id": "c7",
+						"label": "Column 7"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.1"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 1.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 1.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 1.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 1.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 1.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 1.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 1.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.2"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 2.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 2.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 2.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 2.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 2.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 2.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 2.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.3"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 3.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 3.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 3.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 3.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 3.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 3.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 3.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.4"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 4.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 4.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 4.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 4.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 4.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 4.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 4.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r5",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.5"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 5.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 5.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 5.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 5.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 5.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 5.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 5.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r6",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.6"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 6.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 6.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 6.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 6.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 6.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 6.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 6.7"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"density": "compact",
+			"tone": "muted"
+		}
+	},
+	"with-note": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Storage is shared by everyone in the workspace. "
+						},
+						{
+							"text": "See how we count files",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/storage"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"unbroken-label": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Feature"
+					},
+					{
+						"id": "c1",
+						"label": "Starter"
+					},
+					{
+						"id": "c2",
+						"label": "Team"
+					},
+					{
+						"id": "c3",
+						"label": "Business"
+					}
+				],
+				"rows": [
+					{
+						"id": "r12",
+						"cells": {
+							"c0": [
+								{
+									"text": "FilesUnderVersionControlIncludingArchivedAttachments"
+								}
+							],
+							"c1": [
+								{
+									"text": "1,200"
+								}
+							],
+							"c2": [
+								{
+									"text": "25,000"
+								}
+							],
+							"c3": [
+								{
+									"text": "Unlimited"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
 	}
 }

@@ -8,13 +8,17 @@
 	 * The table, its column headings, its row headings and its other cells are parts of their own: their classes go to
 	 * the runtime Table, which gives each to its elements.
 	 */
+	import { has } from '../runtime/util.js';
 	import SoTable from '../runtime/Table.svelte';
 
 	let {
 		caption = 'Add-ons',
 		table,
 		rowHeaders = true,
+		emptyMessage = '',
+		so_editing = undefined,
 		variant_density = 'default',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -24,7 +28,11 @@
 </script>
 
 <div class={['table-block', `table-block--density-${variant_density}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+	{#if so_editing || table?.rows?.length}
+		<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+	{:else if has(emptyMessage)}
+		<p data-so-text={so_text?.('emptyMessage')}>{emptyMessage}</p>
+	{/if}
 </div>
 
 <style>
@@ -36,7 +44,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	:where(.table-block--density-compact) {
+	.table-block:where(.table-block--density-compact) {
 		--so-table-cell-padding-block: var(--so-space-xs);
 		--so-table-cell-padding-inline: var(--so-space-md);
 	}
