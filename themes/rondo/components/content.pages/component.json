@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page list",
-	"description": "Ruled index rows linking to pages of this site in the order you choose. Each row shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"description": "A ruled project index, paired case studies or a compact directory. Link the pages in order and use their titles, descriptions and sharing images or set your own.",
 	"category": "content",
 	"tags": [
 		"portfolio",
@@ -114,7 +114,60 @@
 				"title": "title",
 				"description": "description",
 				"image": "image"
-			}
+			},
+			"description": "A blank title, description or picture follows the linked page. Give pages a category to let visitors filter the list."
+		},
+		"showFilters": {
+			"type": "boolean",
+			"label": "Show category filters",
+			"default": true,
+			"description": "Appears when the list has at least two categories.",
+			"group": "Layout"
+		},
+		"showDescriptions": {
+			"type": "boolean",
+			"label": "Show descriptions",
+			"default": true,
+			"group": "Layout",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "compact"
+					},
+					"value": false
+				}
+			]
+		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"group": "Layout",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "compact"
+					},
+					"value": false
+				}
+			]
+		},
+		"phoneImages": {
+			"type": "boolean",
+			"label": "Keep pictures on phones",
+			"default": false,
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPictures",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -332,6 +385,14 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -361,6 +422,9 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"compact": {
+					"label": "Compact directory"
 				}
 			}
 		}
