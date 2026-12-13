@@ -18,11 +18,15 @@
 		heading = 'Compare the rooms',
 		headingLevel = 'h2',
 		lead = '',
-		caption = 'Rooms at Alder House. Rates are illustrative.',
+		caption = 'Room sizes and example rates for two guests',
 		table,
 		rowHeaders = true,
+		note = '',
+		variant_layout = 'rail',
+		variant_density = 'default',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -30,30 +34,56 @@
 		class: className = ''
 	} = $props();
 
+	const showTable = $derived(has(table?.columns) && (has(table?.rows) || so_editing));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+
+	// Browsers can stop scrolling when only the first letters of a focused link show.
+	// Keep the whole link and its focus outline clear of the pinned row heading.
+	function reveal(event) {
+		const region = event.currentTarget;
+		if (region.scrollWidth <= region.clientWidth || !event.target.closest('td')) return;
+		const head = region.querySelector('th[scope="row"]');
+		const pinned = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().width : 0;
+		const rtl = getComputedStyle(region).direction === 'rtl';
+		const box = region.getBoundingClientRect();
+		const link = event.target.getBoundingClientRect();
+		const left = box.left + (rtl ? 0 : pinned) + 5;
+		const right = box.right - (rtl ? pinned : 0) - 5;
+		if (link.left < left) region.scrollLeft += link.left - left;
+		else if (link.right > right) region.scrollLeft += link.right - right;
+	}
 </script>
 
-<section
-	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['data-table__inner', hasIntro && 'data-table__inner--rail', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['data-table__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="data-table__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['data-table__heading', so_o?.heading]}>{heading}</svelte:element>
+{#if showTable || hasIntro || so_editing}
+	<section
+		class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, `data-table--density-${variant_density}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['data-table__wrap', so_o?.wrap]}>
+			<div class={['data-table__inner', variant_layout === 'rail' && hasIntro && showTable && 'data-table__inner--rail', so_o?.container]}>
+				{#if hasIntro}
+					<div class={['data-table__rail', so_o?.rail]}>
+						<div class={['data-table__intro', so_o?.intro]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['data-table__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['data-table__heading', so_o?.heading]}>{heading}</svelte:element>
+							{/if}
+							{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__lead', so_o?.lead]}>{lead}</p>{/if}
+						</div>
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if showTable}
+					<div class={['data-table__sheet', so_o?.sheet]}>
+						<SoTable {table} {caption} onfocusin={reveal} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={['data-table__label', so_o?.columnHead]} groupHeadClass={so_o?.groupHead} rowHeadClass={['data-table__name', so_o?.rowHead]} cellClass={['data-table__cell', so_o?.cell]} />
+						{#if has(note)}<p data-so-text={so_text?.('note')} class={['data-table__note', so_o?.note]}>{note}</p>{/if}
+					</div>
+				{/if}
 			</div>
-		{/if}
-		{#if has(table?.columns)}
-			<div class="data-table__sheet">
-				<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={['data-table__label', so_o?.columnHead]} rowHeadClass={['data-table__name', so_o?.rowHead]} cellClass={['data-table__cell', so_o?.cell]} />
-			</div>
-		{/if}
-	</div>
-</section>
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens; the runtime Table paints its pinned row headings on the same
@@ -66,6 +96,7 @@
 		--so-table-cell-padding-inline: var(--so-space-md);
 		min-width: 0;
 		max-width: 100%;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -84,15 +115,31 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.data-table:where(.data-table--density-compact) {
+		--so-table-cell-padding-block: var(--so-space-xs);
+		--so-table-cell-padding-inline: var(--so-space-sm);
+	}
+	.data-table:where(.data-table--density-roomy) {
+		--so-table-cell-padding-block: var(--so-space-lg);
+		--so-table-cell-padding-inline: var(--so-space-md);
+	}
+	.data-table__wrap {
+		container-type: inline-size;
+		inline-size: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
 	.data-table__inner {
+		--data-table-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
 		min-width: 0;
-		max-width: var(--so-container-content);
-		margin-inline: auto;
 	}
 
+	.data-table__rail {
+		min-width: 0;
+	}
 	.data-table__intro {
 		display: flex;
 		flex-direction: column;
@@ -132,6 +179,16 @@
 
 	.data-table__sheet {
 		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+	}
+	.data-table__note {
+		max-inline-size: var(--so-container-reading);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--data-table-muted);
 	}
 
 	/*
@@ -174,18 +231,32 @@
 		vertical-align: baseline !important;
 	}
 
-	@media (min-width: 1024px) {
-		.data-table__inner:where(.data-table__inner--rail) {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-			align-items: start;
+	@media screen {
+		@container (min-width: 56rem) {
+			.data-table__inner:where(.data-table__inner--rail) {
+				display: grid;
+				grid-template-columns: repeat(12, minmax(0, 1fr));
+				column-gap: var(--so-grid-gutter);
+				align-items: start;
+			}
+			.data-table__inner:where(.data-table__inner--rail) > :where(.data-table__rail) {
+				grid-column: 1 / span var(--data-table-split);
+			}
+			.data-table__inner:where(.data-table__inner--rail) > :where(.data-table__sheet) {
+				grid-column: calc(var(--data-table-split) + 1) / -1;
+			}
 		}
-		.data-table__inner:where(.data-table__inner--rail) > :where(.data-table__intro) {
-			grid-column: 1 / span 4;
+	}
+	/* Keep the table's name within its visible width as wide rows move beneath it. */
+	@media screen {
+		:where(.data-table__sheet) :global(.so-table__scroll) {
+			container-type: inline-size;
 		}
-		.data-table__inner:where(.data-table__inner--rail) > :where(.data-table__sheet) {
-			grid-column: 5 / -1;
+		:where(.data-table__sheet) :global(.so-table__caption) {
+			position: sticky;
+			inset-inline-start: 0;
+			max-inline-size: 100cqi;
+			overflow-wrap: anywhere;
 		}
 	}
 </style>
