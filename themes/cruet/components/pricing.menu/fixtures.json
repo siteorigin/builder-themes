@@ -1932,5 +1932,496 @@
 				}
 			}
 		}
+	},
+	"full-list": {
+		"props": {
+			"items": [
+				{"id": "dish-1", "category": "To start", "name": "Olives", "price": "$3"},
+				{"id": "dish-2", "category": "To start", "name": "Toasted almonds", "price": "$4"},
+				{"id": "dish-3", "category": "To start", "name": "White beans", "price": "$5"},
+				{"id": "dish-4", "category": "To start", "name": "Herb labneh", "price": "$6"},
+				{"id": "dish-5", "category": "To start", "name": "Buttered radishes", "price": "$7"},
+				{"id": "dish-6", "category": "To start", "name": "Pepper spread", "price": "$8"},
+				{"id": "dish-7", "category": "To start", "name": "Smoked fish", "price": "$9"},
+				{"id": "dish-8", "category": "To start", "name": "House pickles", "price": "$10"},
+				{"id": "dish-9", "category": "To start", "name": "Fried chickpeas", "price": "$11"},
+				{"id": "dish-10", "category": "To start", "name": "Stuffed dates", "price": "$12"},
+				{"id": "dish-11", "category": "Bread", "name": "Rosemary focaccia", "price": "$2"},
+				{"id": "dish-12", "category": "Bread", "name": "Sourdough", "price": "$3"},
+				{"id": "dish-13", "category": "Bread", "name": "Oat loaf", "price": "$4"},
+				{"id": "dish-14", "category": "Bread", "name": "Fennel seed rolls", "price": "$5"},
+				{"id": "dish-15", "category": "Bread", "name": "Walnut rye", "price": "$6"},
+				{"id": "dish-16", "category": "Bread", "name": "Olive flatbread", "price": "$7"},
+				{"id": "dish-17", "category": "Bread", "name": "Cheese twist", "price": "$8"},
+				{"id": "dish-18", "category": "Bread", "name": "Toasted pita", "price": "$9"},
+				{"id": "dish-19", "category": "Bread", "name": "Garlic bread", "price": "$10"},
+				{"id": "dish-20", "category": "Bread", "name": "Spelt toast", "price": "$11"},
+				{"id": "dish-21", "category": "Salads", "name": "Endive and orange", "price": "$7"},
+				{"id": "dish-22", "category": "Salads", "name": "Potato salad", "price": "$8"},
+				{"id": "dish-23", "category": "Salads", "name": "Cucumber and dill", "price": "$9"},
+				{"id": "dish-24", "category": "Salads", "name": "Plum and fennel", "price": "$10"},
+				{"id": "dish-25", "category": "Salads", "name": "Mixed greens", "price": "$11"},
+				{"id": "dish-26", "category": "Salads", "name": "Winter slaw", "price": "$12"},
+				{"id": "dish-27", "category": "Salads", "name": "Roasted tomatoes", "price": "$13"},
+				{"id": "dish-28", "category": "Salads", "name": "Quinoa and mint", "price": "$14"},
+				{"id": "dish-29", "category": "Salads", "name": "Peas and ricotta", "price": "$15"},
+				{"id": "dish-30", "category": "Salads", "name": "Figs and basil", "price": "$16"},
+				{"id": "dish-31", "category": "From the garden", "name": "Grilled leeks", "price": "$14"},
+				{"id": "dish-32", "category": "From the garden", "name": "Braised cabbage", "price": "$15"},
+				{"id": "dish-33", "category": "From the garden", "name": "Carrot fritters", "price": "$16"},
+				{"id": "dish-34", "category": "From the garden", "name": "Stuffed squash", "price": "$17"},
+				{"id": "dish-35", "category": "From the garden", "name": "Cauliflower steak", "price": "$18"},
+				{"id": "dish-36", "category": "From the garden", "name": "Onion tart", "price": "$19"},
+				{"id": "dish-37", "category": "From the garden", "name": "Eggplant with herbs", "price": "$20"},
+				{"id": "dish-38", "category": "From the garden", "name": "Lentil stew", "price": "$21"},
+				{"id": "dish-39", "category": "From the garden", "name": "Turnip pie", "price": "$22"},
+				{"id": "dish-40", "category": "From the garden", "name": "Spiced pumpkin", "price": "$23"},
+				{"id": "dish-41", "category": "Pasta", "name": "Orecchiette", "price": "$18"},
+				{"id": "dish-42", "category": "Pasta", "name": "Mushroom ravioli", "price": "$19"},
+				{"id": "dish-43", "category": "Pasta", "name": "Lemon spaghetti", "price": "$20"},
+				{"id": "dish-44", "category": "Pasta", "name": "Potato gnocchi", "price": "$21"},
+				{"id": "dish-45", "category": "Pasta", "name": "Braised beef pappardelle", "price": "$22"},
+				{"id": "dish-46", "category": "Pasta", "name": "Baked rigatoni", "price": "$23"},
+				{"id": "dish-47", "category": "Pasta", "name": "Spinach lasagne", "price": "$24"},
+				{"id": "dish-48", "category": "Pasta", "name": "Squash tortelli", "price": "$25"},
+				{"id": "dish-49", "category": "Pasta", "name": "Seafood linguine", "price": "$26"},
+				{"id": "dish-50", "category": "Pasta", "name": "Penne with peas", "price": "$27"},
+				{"id": "dish-51", "category": "From the sea", "name": "Grilled bream", "price": "$21"},
+				{"id": "dish-52", "category": "From the sea", "name": "Fish pie", "price": "$22"},
+				{"id": "dish-53", "category": "From the sea", "name": "Poached cod", "price": "$23"},
+				{"id": "dish-54", "category": "From the sea", "name": "Mackerel and lemon", "price": "$24"},
+				{"id": "dish-55", "category": "From the sea", "name": "Steamed mussels", "price": "$25"},
+				{"id": "dish-56", "category": "From the sea", "name": "Tuna skewers", "price": "$26"},
+				{"id": "dish-57", "category": "From the sea", "name": "Baked hake", "price": "$27"},
+				{"id": "dish-58", "category": "From the sea", "name": "Garlic prawns", "price": "$28"},
+				{"id": "dish-59", "category": "From the sea", "name": "Smoked trout", "price": "$29"},
+				{"id": "dish-60", "category": "From the sea", "name": "Salmon and dill", "price": "$30"},
+				{"id": "dish-61", "category": "From the grill", "name": "Salt chicken", "price": "$24"},
+				{"id": "dish-62", "category": "From the grill", "name": "Lamb chops", "price": "$25"},
+				{"id": "dish-63", "category": "From the grill", "name": "Beef short rib", "price": "$26"},
+				{"id": "dish-64", "category": "From the grill", "name": "Pork skewers", "price": "$27"},
+				{"id": "dish-65", "category": "From the grill", "name": "Steak and eggs", "price": "$28"},
+				{"id": "dish-66", "category": "From the grill", "name": "Lamb shoulder", "price": "$29"},
+				{"id": "dish-67", "category": "From the grill", "name": "Pepper steak", "price": "$30"},
+				{"id": "dish-68", "category": "From the grill", "name": "Sausage and mash", "price": "$31"},
+				{"id": "dish-69", "category": "From the grill", "name": "Duck and cherries", "price": "$32"},
+				{"id": "dish-70", "category": "From the grill", "name": "Half chicken", "price": "$33"},
+				{"id": "dish-71", "category": "On the side", "name": "New potatoes", "price": "$4"},
+				{"id": "dish-72", "category": "On the side", "name": "Green beans", "price": "$5"},
+				{"id": "dish-73", "category": "On the side", "name": "Sautéed chard", "price": "$6"},
+				{"id": "dish-74", "category": "On the side", "name": "Butter rice", "price": "$7"},
+				{"id": "dish-75", "category": "On the side", "name": "Beets", "price": "$8"},
+				{"id": "dish-76", "category": "On the side", "name": "Broccoli", "price": "$9"},
+				{"id": "dish-77", "category": "On the side", "name": "Crisp potatoes", "price": "$10"},
+				{"id": "dish-78", "category": "On the side", "name": "Corn on the cob", "price": "$11"},
+				{"id": "dish-79", "category": "On the side", "name": "Charred greens", "price": "$12"},
+				{"id": "dish-80", "category": "On the side", "name": "Baked onions", "price": "$13"},
+				{"id": "dish-81", "category": "Dessert", "name": "Apple cake", "price": "$7"},
+				{"id": "dish-82", "category": "Dessert", "name": "Rice pudding", "price": "$8"},
+				{"id": "dish-83", "category": "Dessert", "name": "Pear tart", "price": "$9"},
+				{"id": "dish-84", "category": "Dessert", "name": "Chocolate pot", "price": "$10"},
+				{"id": "dish-85", "category": "Dessert", "name": "Passion fruit ice", "price": "$11"},
+				{"id": "dish-86", "category": "Dessert", "name": "Berry trifle", "price": "$12"},
+				{"id": "dish-87", "category": "Dessert", "name": "Lemon posset", "price": "$13"},
+				{"id": "dish-88", "category": "Dessert", "name": "Vanilla custard", "price": "$14"},
+				{"id": "dish-89", "category": "Dessert", "name": "Burnt sugar cream", "price": "$15"},
+				{"id": "dish-90", "category": "Dessert", "name": "Cheese plate", "price": "$16"},
+				{"id": "dish-91", "category": "Hot drinks", "name": "Espresso", "price": "$3"},
+				{"id": "dish-92", "category": "Hot drinks", "name": "Filter coffee", "price": "$4"},
+				{"id": "dish-93", "category": "Hot drinks", "name": "Flat white", "price": "$5"},
+				{"id": "dish-94", "category": "Hot drinks", "name": "Cappuccino", "price": "$6"},
+				{"id": "dish-95", "category": "Hot drinks", "name": "Latte", "price": "$7"},
+				{"id": "dish-96", "category": "Hot drinks", "name": "Hot chocolate", "price": "$8"},
+				{"id": "dish-97", "category": "Hot drinks", "name": "Breakfast tea", "price": "$9"},
+				{"id": "dish-98", "category": "Hot drinks", "name": "Rooibos", "price": "$10"},
+				{"id": "dish-99", "category": "Hot drinks", "name": "Chamomile", "price": "$11"},
+				{"id": "dish-100", "category": "Hot drinks", "name": "Mint tea", "price": "$12"}
+			],
+			"heading": "The lunch menu",
+			"eyebrow": "Served 12–3 pm",
+			"headingLevel": "h6",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"board-price-ranges": {
+		"variants": {
+			"layout": "board",
+			"tone": "default"
+		},
+		"props": {
+			"items": [
+				{"id": "a", "category": "Supper", "name": "Hake", "price": "Market price, ask your server about tonight’s fish and the suggested portion for your table"},
+				{"id": "b", "category": "Supper", "name": "Stuffed squash", "price": "$120–$145", "tags": "For two, Shareable"},
+				{"id": "c", "category": "Supper", "name": "Garden leaves", "price": "$0.00", "description": "Served with every main."},
+				{"id": "d", "category": "Supper", "name": "Bread", "price": "", "tags": "Included"},
+				{"id": "e", "category": "Dessert", "name": "Fig tart", "price": "€1.200,95"},
+				{"id": "f", "category": "Dessert", "name": "Lemon sorbet", "price": "R 1 375,50", "tags": "Small batch"},
+				{"id": "g", "category": "Dessert", "name": "Chocolate torte", "price": "$1,250.00", "description": "Whole cakes only."}
+			]
+		}
+	},
+	"folio-price-ranges": {
+		"variants": {
+			"layout": "folio",
+			"tone": "default"
+		},
+		"props": {
+			"items": [
+				{"id": "a", "category": "Supper", "name": "Hake", "price": "Market price, ask your server about tonight’s fish and the suggested portion for your table"},
+				{"id": "b", "category": "Supper", "name": "Stuffed squash", "price": "$120–$145", "tags": "For two, Shareable"},
+				{"id": "c", "category": "Supper", "name": "Garden leaves", "price": "$0.00", "description": "Served with every main."},
+				{"id": "d", "category": "Supper", "name": "Bread", "price": "", "tags": "Included"},
+				{"id": "e", "category": "Dessert", "name": "Fig tart", "price": "€1.200,95"},
+				{"id": "f", "category": "Dessert", "name": "Lemon sorbet", "price": "R 1 375,50", "tags": "Small batch"},
+				{"id": "g", "category": "Dessert", "name": "Chocolate torte", "price": "$1,250.00", "description": "Whole cakes only."}
+			]
+		}
+	},
+	"cabinet-price-ranges": {
+		"variants": {
+			"layout": "cabinet",
+			"tone": "default"
+		},
+		"props": {
+			"items": [
+				{"id": "a", "category": "Supper", "name": "Hake", "price": "Market price, ask your server about tonight’s fish and the suggested portion for your table"},
+				{"id": "b", "category": "Supper", "name": "Stuffed squash", "price": "$120–$145", "tags": "For two, Shareable"},
+				{"id": "c", "category": "Supper", "name": "Garden leaves", "price": "$0.00", "description": "Served with every main."},
+				{"id": "d", "category": "Supper", "name": "Bread", "price": "", "tags": "Included"},
+				{"id": "e", "category": "Dessert", "name": "Fig tart", "price": "€1.200,95"},
+				{"id": "f", "category": "Dessert", "name": "Lemon sorbet", "price": "R 1 375,50", "tags": "Small batch"},
+				{"id": "g", "category": "Dessert", "name": "Chocolate torte", "price": "$1,250.00", "description": "Whole cakes only."}
+			]
+		}
+	},
+	"columns-price-ranges": {
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{"id": "a", "category": "Supper", "name": "Hake", "price": "Market price, ask your server about tonight’s fish and the suggested portion for your table"},
+				{"id": "b", "category": "Supper", "name": "Stuffed squash", "price": "$120–$145", "tags": "For two, Shareable"},
+				{"id": "c", "category": "Supper", "name": "Garden leaves", "price": "$0.00", "description": "Served with every main."},
+				{"id": "d", "category": "Supper", "name": "Bread", "price": "", "tags": "Included"},
+				{"id": "e", "category": "Dessert", "name": "Fig tart", "price": "€1.200,95"},
+				{"id": "f", "category": "Dessert", "name": "Lemon sorbet", "price": "R 1 375,50", "tags": "Small batch"},
+				{"id": "g", "category": "Dessert", "name": "Chocolate torte", "price": "$1,250.00", "description": "Whole cakes only."}
+			]
+		}
+	},
+	"set-price-ranges": {
+		"variants": {
+			"layout": "set",
+			"tone": "default"
+		},
+		"props": {
+			"items": [
+				{"id": "a", "category": "Supper", "name": "Hake", "price": "Market price, ask your server about tonight’s fish and the suggested portion for your table"},
+				{"id": "b", "category": "Supper", "name": "Stuffed squash", "price": "$120–$145", "tags": "For two, Shareable"},
+				{"id": "c", "category": "Supper", "name": "Garden leaves", "price": "$0.00", "description": "Served with every main."},
+				{"id": "d", "category": "Supper", "name": "Bread", "price": "", "tags": "Included"},
+				{"id": "e", "category": "Dessert", "name": "Fig tart", "price": "€1.200,95"},
+				{"id": "f", "category": "Dessert", "name": "Lemon sorbet", "price": "R 1 375,50", "tags": "Small batch"},
+				{"id": "g", "category": "Dessert", "name": "Chocolate torte", "price": "$1,250.00", "description": "Whole cakes only."}
+			]
+		}
+	},
+	"unpriced-folio": {
+		"variants": {
+			"layout": "folio",
+			"prices": "hide"
+		},
+		"props": {
+			"heading": "A sample menu",
+			"items": [
+				{"id": "a", "category": "Supper", "name": "Hake", "price": "Market price, ask your server about tonight’s fish and the suggested portion for your table"},
+				{"id": "b", "category": "Supper", "name": "Stuffed squash", "price": "$120–$145", "tags": "For two, Shareable"},
+				{"id": "c", "category": "Supper", "name": "Garden leaves", "price": "$0.00", "description": "Served with every main."},
+				{"id": "d", "category": "Supper", "name": "Bread", "price": "", "tags": "Included"},
+				{"id": "e", "category": "Dessert", "name": "Fig tart", "price": "€1.200,95"},
+				{"id": "f", "category": "Dessert", "name": "Lemon sorbet", "price": "R 1 375,50", "tags": "Small batch"},
+				{"id": "g", "category": "Dessert", "name": "Chocolate torte", "price": "$1,250.00", "description": "Whole cakes only."}
+			]
+		}
+	},
+	"unpriced-board": {
+		"variants": {
+			"layout": "board",
+			"prices": "hide",
+			"tone": "inverse"
+		},
+		"props": {
+			"showNav": false
+		}
+	},
+	"category-names": {
+		"variants": {
+			"layout": "single",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"customMarks": true,
+			"markColor": {
+				"token": "color.brand"
+			},
+			"navLabel": "Jump to a course",
+			"items": [
+				{"id": "none", "name": "   ", "price": "", "description": "", "category": "Blank"},
+				{"id": "a", "category": "Supper", "name": "Hake", "price": "Market price, ask your server about tonight’s fish and the suggested portion for your table"},
+				{"id": "b", "category": "Supper", "name": "Stuffed squash", "price": "$120–$145", "tags": "For two, Shareable"},
+				{"id": "c", "category": " supper ", "name": "Garden leaves", "price": "$0.00", "description": "Served with every main."},
+				{"id": "d", "category": "", "name": "Bread", "price": "", "tags": "Included"},
+				{"id": "e", "category": "Dessert to take home for the whole family, only by advance order", "name": "Fig tart", "price": "€1.200,95", "tags": "Seasonal، For sharing，Limited supply、Weekend only"},
+				{"id": "f", "category": "DESSERT TO TAKE HOME FOR THE WHOLE FAMILY, ONLY BY ADVANCE ORDER", "name": "Lemon sorbet", "price": "R 1 375,50", "tags": "Small batch"}
+			]
+		}
+	},
+	"no-destinations": {
+		"variants": {
+			"layout": "excerpt"
+		},
+		"props": {
+			"eyebrow": "From the menus",
+			"heading": "What the kitchen is cooking",
+			"lead": "A few plates from each menu, with their prices.",
+			"note": "Please tell your server about any allergy before you order.",
+			"linkLabel": "See the menu",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLinkLabel": "See the drinks list",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": [
+				{
+					"id": "x1",
+					"category": "Dinner, from 5 pm",
+					"name": "Roasted honeynut squash",
+					"price": "$13",
+					"description": "Browned butter, toasted seeds and sage.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "x2",
+					"category": "Dinner, from 5 pm",
+					"name": "Handmade pappardelle",
+					"price": "$22",
+					"description": "Slow-cooked fennel and tomato ragù, parmesan and torn basil.",
+					"tags": ""
+				},
+				{
+					"id": "x3",
+					"category": "Dinner, from 5 pm",
+					"name": "Catch of the day",
+					"price": "Market price",
+					"description": "Whatever came in this morning, grilled with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "x4",
+					"category": "Weekend lunch, from noon",
+					"name": "Fish sandwich",
+					"price": "$15",
+					"description": "Pan-fried white fish, pickled onion and tartare on a soft roll.",
+					"tags": ""
+				}
+			],
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta in a tomato and fennel sauce"
+			}
+		}
+	},
+	"painted-marks": {
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"customMarks": true,
+			"markColor": {
+				"token": "color.on-inverse"
+			}
+		}
+	},
+	"rtl-board": {
+		"lang": "ar",
+		"props": {
+			"heading": "قائمة العشاء",
+			"eyebrow": "من الخامسة مساءً",
+			"lead": "نطبخ على دفعات صغيرة ونغيّر الأطباق مع السوق.",
+			"note": "",
+			"items": [
+				{"id": "r1", "category": "مقبلات", "name": "زيتون دافئ بقشر البرتقال", "price": "$6", "description": "زيتون أخضر وأسود مع الزعتر.", "tags": "موسمي"},
+				{"id": "r2", "category": "مقبلات", "name": "جبنة ريكوتا مخفوقة على خبز مشوي", "price": "$11", "description": "عسل محلي وفلفل أسود.", "tags": ""},
+				{"id": "r3", "category": "أطباق رئيسية", "name": "لحم مطهو ببطء", "price": "$28", "description": "بولينتا ناعمة وصلصة الطبخ.", "tags": ""},
+				{"id": "r4", "category": "أطباق رئيسية", "name": "سمك اليوم", "price": "سعر السوق، اسأل النادل", "description": "ما وصل هذا الصباح.", "tags": ""}
+			]
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "inverse"
+		}
+	},
+	"rtl-folio": {
+		"lang": "ar",
+		"variants": {
+			"layout": "folio",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "قائمة العشاء",
+			"eyebrow": "من الخامسة مساءً",
+			"lead": "نطبخ على دفعات صغيرة ونغيّر الأطباق مع السوق.",
+			"note": "",
+			"items": [
+				{"id": "r1", "category": "مقبلات", "name": "زيتون دافئ بقشر البرتقال", "price": "$6", "description": "زيتون أخضر وأسود مع الزعتر.", "tags": "موسمي"},
+				{"id": "r2", "category": "مقبلات", "name": "جبنة ريكوتا مخفوقة على خبز مشوي", "price": "$11", "description": "عسل محلي وفلفل أسود.", "tags": ""},
+				{"id": "r3", "category": "أطباق رئيسية", "name": "لحم مطهو ببطء", "price": "$28", "description": "بولينتا ناعمة وصلصة الطبخ.", "tags": ""},
+				{"id": "r4", "category": "أطباق رئيسية", "name": "سمك اليوم", "price": "سعر السوق، اسأل النادل", "description": "ما وصل هذا الصباح.", "tags": ""},
+				{"id": "extra", "category": "حلويات", "name": "كعكة", "price": "١٢–١٥", "tags": "موسمي، للمشاركة"}
+			]
+		}
+	},
+	"rtl-excerpt": {
+		"lang": "ar",
+		"variants": {
+			"layout": "excerpt"
+		},
+		"props": {
+			"heading": "قائمة العشاء",
+			"eyebrow": "من الخامسة مساءً",
+			"lead": "نطبخ على دفعات صغيرة ونغيّر الأطباق مع السوق.",
+			"note": "",
+			"items": [
+				{
+					"id": "r1",
+					"category": "مقبلات",
+					"name": "زيتون دافئ بقشر البرتقال",
+					"price": "$6",
+					"description": "زيتون أخضر وأسود مع الزعتر.",
+					"tags": "موسمي"
+				},
+				{
+					"id": "r2",
+					"category": "مقبلات",
+					"name": "جبنة ريكوتا مخفوقة على خبز مشوي",
+					"price": "$11",
+					"description": "عسل محلي وفلفل أسود.",
+					"tags": ""
+				},
+				{
+					"id": "r3",
+					"category": "أطباق رئيسية",
+					"name": "لحم مطهو ببطء",
+					"price": "$28",
+					"description": "بولينتا ناعمة وصلصة الطبخ.",
+					"tags": ""
+				},
+				{
+					"id": "r4",
+					"category": "أطباق رئيسية",
+					"name": "سمك اليوم",
+					"price": "سعر السوق، اسأل النادل",
+					"description": "ما وصل هذا الصباح.",
+					"tags": ""
+				}
+			],
+			"image": {
+				"assetId": "@media:dish-fish",
+				"alt": "A crisp-skinned white fish fillet on braised greens"
+			},
+			"linkLabel": "القائمة الكاملة",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		}
+	},
+	"zoom-picture": {
+		"variants": {
+			"layout": "excerpt",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "From the menus",
+			"heading": "What the kitchen is cooking",
+			"lead": "A few plates from each menu, with their prices.",
+			"note": "Please tell your server about any allergy before you order.",
+			"linkLabel": "Read the dinner menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menus#dinner"
+			},
+			"secondaryLinkLabel": "Read the weekend lunch menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus#lunch"
+			},
+			"items": [
+				{
+					"id": "x1",
+					"category": "Dinner, from 5 pm",
+					"name": "Roasted honeynut squash",
+					"price": "$13",
+					"description": "Browned butter, toasted seeds and sage.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "x2",
+					"category": "Dinner, from 5 pm",
+					"name": "Handmade pappardelle",
+					"price": "$22",
+					"description": "Slow-cooked fennel and tomato ragù, parmesan and torn basil.",
+					"tags": ""
+				},
+				{
+					"id": "x3",
+					"category": "Dinner, from 5 pm",
+					"name": "Catch of the day",
+					"price": "Market price",
+					"description": "Whatever came in this morning, grilled with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "x4",
+					"category": "Weekend lunch, from noon",
+					"name": "Fish sandwich",
+					"price": "$15",
+					"description": "Pan-fried white fish, pickled onion and tartare on a soft roll.",
+					"tags": ""
+				}
+			],
+			"image": {
+				"assetId": "@media:dining-room",
+				"alt": "Wooden tables beside a tall window in the afternoon light"
+			}
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"scale": 1.04,
+					"transition": {
+						"transitions": [
+							{
+								"property": "movement",
+								"duration": "300ms",
+								"easing": "smooth"
+							}
+						]
+					}
+				}
+			}
+		}
 	}
 }
