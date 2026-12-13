@@ -234,6 +234,18 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             [{ text: 'Slow, heavy or bitter? Grind ' }, { text: 'coarser', strong: true }, { text: '.' }]
           ] }]
         }, { variant: { layout: 'counter' } }),
+        b.place('stats.row', {
+          eyebrow: 'Filter coffee',
+          heading: 'How many pots in a bag?',
+          lead: 'Our pour-over recipe uses 20 g of coffee and 320 g of water.',
+          items: [
+            { value: '12', unit: 'pots', label: '250 g bag', context: 'With 10 g left for the next pot.' },
+            { value: '50', unit: 'pots', label: '1 kg bag', context: 'Fifty measures of 20 g.' }
+          ],
+          note: 'These are full pots. Allow a little extra if you’re adjusting your grinder.',
+          sourceLabel: 'Choose a coffee',
+          sourceLink: collectionRoute('single-origin')
+        }, { variant: { layout: 'split', mark: 'bar', tone: 'muted' } }),
         HELP(b)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The roastery behind {siteName}.' }, (b) => [
