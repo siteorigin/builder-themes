@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A tour of programmes or services under one heading: rows separated by hairlines, each a short label, a title and text beside a picture, on whichever side the row says. A missing picture leaves a quiet panel.",
+	"description": "Tour a programme in rows of text and pictures. Set the picture side for each row. Rows without a picture tuck their title beside the description on wider screens.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Three regular things, what each is like and how to join in.",
+			"default": "There’s always room at the table. Stop in for lunch, a repair or a morning in the garden.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -85,14 +85,14 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
+					"default": "A place at the Wednesday table",
 					"required": true,
 					"sampleDefault": true
 				},
 				"text": {
 					"type": "string",
 					"label": "Text",
-					"default": "Say what this is and why it matters, in two or three sentences.",
+					"default": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -123,7 +123,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"description": "Name the destination. Add the label and link together."
 				},
 				"link": {
 					"type": "link",
@@ -137,14 +138,14 @@
 			"default": [
 				{
 					"id": "item-1",
-					"eyebrow": "Mornings",
-					"title": "Drop-in cafe",
-					"text": "Weekday mornings are for sitting down. Hot drinks, a quiet table and a volunteer at the counter who knows who to ask if you need something.",
+					"eyebrow": "Wednesdays · 12:00–14:00",
+					"side": "end",
+					"title": "A place at the Wednesday table",
+					"text": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -153,14 +154,14 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Afternoons",
-					"title": "Learning together",
-					"text": "Short classes and drop-in help with reading, computers and forms. Tutors are volunteers and every session has a plan you can follow or ignore.",
+					"eyebrow": "Thursdays · 18:00–20:30",
+					"side": "start",
+					"title": "Repair workshop",
+					"text": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "start",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -169,14 +170,14 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Evenings",
-					"title": "Groups that meet weekly",
-					"text": "Choir, youth club and a walking group. Each has a named contact, so you can ask a question before you turn up.",
+					"eyebrow": "Saturdays · 10:00–13:00",
+					"side": "end",
+					"title": "Garden group",
+					"text": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -200,6 +201,20 @@
 		"items.image",
 		"items.linkLabel"
 	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"rows",
+					"row",
+					"rowCopy",
+					"rowLink"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -322,6 +337,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -452,7 +475,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"

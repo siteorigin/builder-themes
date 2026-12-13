@@ -1,133 +1,209 @@
 {
-	"long-copy": {
+	"at-the-hall": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Open Hands Initiative",
 			"items": [
 				{
-					"id": "item-1",
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "A text link",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/repair-workshop"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Garden group",
+					"description": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "A text link",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/garden-group"
 					}
 				},
 				{
 					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "Advice desk",
+					"description": "Bring the form you’re stuck on. A volunteer will go through it with you.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "A text link",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/advice-desk"
 					}
 				},
 				{
 					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "Hall hire",
+					"description": "Use the hall for a meeting, a class or a celebration. Ask us about a rate for local groups.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "A text link",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-6",
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-7",
-					"title": "Seventh card",
-					"description": "A sentence or two about the seventh card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-8",
-					"title": "Eighth card",
-					"description": "A sentence or two about the eighth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/hall-hire"
 					}
 				}
 			],
 			"featured": {
-				"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-				"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+				"title": "A place at the Wednesday table",
+				"description": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
 				"image": {
-					"assetId": null,
-					"alt": ""
+					"assetId": "@media:charity-meal",
+					"alt": "Neighbours passing bread and serving soup at a long table"
 				},
-				"linkLabel": "A text link",
+				"linkLabel": "Join the Wednesday table",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/a-place-at-the-wednesday-table"
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A shared kitchen, a repair bench and a garden for everyone in the neighbourhood",
+			"lead": "You can stay for the whole session or help for ten minutes on the way home from school. If you haven’t visited before, ask at the hatch for Mara. She’ll show you around and introduce you to the people running the session.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Wednesday lunch and a place in the kitchen for anyone who wants to cook with us",
+					"description": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook. Don’t worry if you have to get back to work by one. Let us know and we’ll set aside a portion for you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Ask about cooking and sharing a meal on Wednesdays",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/a-place-at-the-wednesday-table"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "What we can mend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Garden group",
+					"description": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join a garden day",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden-group"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Advice desk",
+					"description": "Bring the form you’re stuck on. A volunteer will go through it with you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Ask for help with a form",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/advice-desk"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Hall hire",
+					"description": "Use the hall for a meeting, a class or a celebration. Ask us about a rate for local groups.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "View room hire rates",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/hall-hire"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Youth club",
+					"description": "A space for teenagers to play table tennis, make music and plan the next outing.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Check youth club times",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/youth-club"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Choir",
+					"description": "No audition. Drop in for a warm-up and a song before deciding whether to join.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join a rehearsal",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/choir"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Toddler group",
+					"description": "There’s a play mat by the window and plenty of space to park a buggy.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Plan a play session",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/toddler-group"
+					}
+				}
+			],
+			"featured": {
+				"title": "Neighbourhood supper club and family kitchen",
+				"description": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
+				"image": {
+					"assetId": "@media:charity-meal",
+					"alt": "Neighbours passing bread and serving soup at a long table"
+				},
+				"linkLabel": "Meet the cooks and see next week’s menu",
+				"link": {
+					"type": "url",
+					"target": "https://example.org/a-place-at-the-wednesday-table"
 				}
 			}
 		}
@@ -136,9 +212,9 @@
 		"props": {
 			"items": [
 				{
-					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"id": "item-2",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -169,10 +245,10 @@
 					"assetId": null,
 					"alt": ""
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -184,10 +260,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -198,10 +274,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -212,10 +288,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -226,10 +302,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				},
 				{
@@ -240,10 +316,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Check youth club times",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-youth-club-times"
 					}
 				}
 			]
@@ -259,10 +335,10 @@
 					"assetId": null,
 					"alt": ""
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -274,10 +350,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -288,10 +364,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -302,10 +378,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -316,10 +392,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				},
 				{
@@ -330,10 +406,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Check youth club times",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-youth-club-times"
 					}
 				},
 				{
@@ -344,10 +420,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a rehearsal",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-rehearsal"
 					}
 				}
 			]
@@ -366,10 +442,10 @@
 					"assetId": null,
 					"alt": ""
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -381,10 +457,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -395,10 +471,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -409,10 +485,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				}
 			]
@@ -446,10 +522,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -460,10 +536,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				}
 			]
@@ -482,10 +558,10 @@
 					"assetId": null,
 					"alt": ""
 				},
-				"linkLabel": "A long link label that wraps",
+				"linkLabel": "Ask about joining the weekday café team",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/ask-about-joining-the-weekday-ca"
 				}
 			},
 			"items": [
@@ -497,10 +573,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -511,10 +587,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -525,10 +601,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				}
 			]
@@ -545,10 +621,10 @@
 					"assetId": "@media:charity-portrait",
 					"alt": "Portrait of the volunteer coordinator in a community garden"
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -560,10 +636,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -574,10 +650,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -588,10 +664,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -602,10 +678,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				}
 			]
@@ -637,10 +713,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -651,10 +727,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -665,10 +741,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -679,10 +755,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				},
 				{
@@ -693,10 +769,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Check youth club times",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-youth-club-times"
 					}
 				}
 			]
@@ -713,10 +789,10 @@
 					"assetId": null,
 					"alt": ""
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -728,10 +804,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -742,10 +818,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -756,10 +832,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -770,10 +846,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				},
 				{
@@ -784,10 +860,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Check youth club times",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-youth-club-times"
 					}
 				},
 				{
@@ -798,10 +874,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Plan a play session",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/plan-a-play-session"
 					}
 				},
 				{
@@ -812,10 +888,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a rehearsal",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-rehearsal"
 					}
 				}
 			]
@@ -832,10 +908,10 @@
 					"assetId": null,
 					"alt": ""
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -847,10 +923,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -861,10 +937,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -875,10 +951,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -889,10 +965,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				},
 				{
@@ -903,10 +979,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Check youth club times",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-youth-club-times"
 					}
 				},
 				{
@@ -917,10 +993,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Plan a play session",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/plan-a-play-session"
 					}
 				},
 				{
@@ -931,10 +1007,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a rehearsal",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-rehearsal"
 					}
 				},
 				{
@@ -945,10 +1021,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "See the walking route",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-the-walking-route"
 					}
 				},
 				{
@@ -959,10 +1035,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "See the next film",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-the-next-film"
 					}
 				}
 			]
@@ -979,10 +1055,10 @@
 					"assetId": null,
 					"alt": ""
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -994,10 +1070,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -1008,10 +1084,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -1022,10 +1098,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -1036,10 +1112,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				},
 				{
@@ -1050,10 +1126,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Check youth club times",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-youth-club-times"
 					}
 				},
 				{
@@ -1064,10 +1140,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Plan a play session",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/plan-a-play-session"
 					}
 				},
 				{
@@ -1078,10 +1154,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a rehearsal",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-rehearsal"
 					}
 				},
 				{
@@ -1092,10 +1168,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "See the walking route",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-the-walking-route"
 					}
 				},
 				{
@@ -1106,10 +1182,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "See the next film",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-the-next-film"
 					}
 				}
 			]
@@ -1132,10 +1208,10 @@
 					"assetId": null,
 					"alt": ""
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -1147,10 +1223,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -1161,10 +1237,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -1175,10 +1251,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -1189,10 +1265,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				},
 				{
@@ -1203,10 +1279,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Check youth club times",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-youth-club-times"
 					}
 				},
 				{
@@ -1217,10 +1293,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a rehearsal",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-rehearsal"
 					}
 				}
 			]
@@ -1247,10 +1323,10 @@
 					"assetId": null,
 					"alt": ""
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -1262,10 +1338,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -1276,10 +1352,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -1290,10 +1366,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -1304,10 +1380,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				},
 				{
@@ -1318,10 +1394,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Check youth club times",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-youth-club-times"
 					}
 				},
 				{
@@ -1332,10 +1408,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Plan a play session",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/plan-a-play-session"
 					}
 				},
 				{
@@ -1346,10 +1422,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a rehearsal",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-rehearsal"
 					}
 				},
 				{
@@ -1360,10 +1436,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "See the walking route",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-the-walking-route"
 					}
 				},
 				{
@@ -1374,10 +1450,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "See the next film",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-the-next-film"
 					}
 				}
 			]
@@ -1400,10 +1476,10 @@
 					"assetId": null,
 					"alt": ""
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -1415,10 +1491,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -1429,10 +1505,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -1443,10 +1519,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -1457,10 +1533,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				},
 				{
@@ -1471,10 +1547,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Check youth club times",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-youth-club-times"
 					}
 				},
 				{
@@ -1485,10 +1561,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a rehearsal",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-rehearsal"
 					}
 				}
 			]
@@ -1515,10 +1591,10 @@
 					"assetId": "@media:charity-portrait",
 					"alt": "Portrait of the volunteer coordinator in a community garden"
 				},
-				"linkLabel": "See opening times",
+				"linkLabel": "Check café hours",
 				"link": {
 					"type": "url",
-					"target": "https://example.com/link"
+					"target": "https://example.org/check-caf-hours"
 				}
 			},
 			"items": [
@@ -1530,10 +1606,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "What we can mend",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/what-we-can-mend"
 					}
 				},
 				{
@@ -1544,10 +1620,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Join a garden day",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/join-a-garden-day"
 					}
 				},
 				{
@@ -1558,10 +1634,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-for-help-with-a-form"
 					}
 				},
 				{
@@ -1572,10 +1648,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "Find out more",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/view-room-hire-rates"
 					}
 				}
 			]
@@ -1601,6 +1677,418 @@
 					"rowGap": "48px"
 				}
 			}
+		}
+	},
+	"at-capacity": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A place at the Wednesday table",
+					"description": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join the Wednesday table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/a-place-at-the-wednesday-table"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "What we can mend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Garden group",
+					"description": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join a garden day",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden-group"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Advice desk",
+					"description": "Bring the form you’re stuck on. A volunteer will go through it with you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Ask for help with a form",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/advice-desk"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Hall hire",
+					"description": "Use the hall for a meeting, a class or a celebration. Ask us about a rate for local groups.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "View room hire rates",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/hall-hire"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Youth club",
+					"description": "A space for teenagers to play table tennis, make music and plan the next outing.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Check youth club times",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/youth-club"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Choir",
+					"description": "No audition. Drop in for a warm-up and a song before deciding whether to join.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join a rehearsal",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/choir"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Toddler group",
+					"description": "There’s a play mat by the window and plenty of space to park a buggy.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Plan a play session",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/toddler-group"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"cleared-middle": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "What we can mend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join the Wednesday table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "",
+					"description": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join a garden day",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden-group"
+					}
+				}
+			]
+		}
+	},
+	"cleared-section": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join the Wednesday table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"includeFeatured": false
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"heading": "هذا الأسبوع في القاعة",
+			"lead": "تعرّف على جيرانك في الحديقة والمطبخ.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "مائدة الأربعاء",
+					"description": "نطبخ معًا من العاشرة ونتناول الغداء من 12:00–14:00.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "انضم إلى الغداء",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/a-place-at-the-wednesday-table"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "ورشة الإصلاح",
+					"description": "أحضر كرسيّاً أو قطعة ملابس لتتعلم كيف تصلحها.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "مواعيد الورشة",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				}
+			],
+			"featured": {
+				"title": "حديقة الحي",
+				"description": "انضم إلينا صباح السبت في الحديقة.",
+				"image": {
+					"assetId": "@media:charity-garden",
+					"alt": "نباتات خضراء في الحديقة"
+				},
+				"linkLabel": "مواعيد الحديقة",
+				"link": {
+					"type": "url",
+					"target": "https://example.org/a-place-at-the-wednesday-table"
+				}
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"picture-alone": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "Tables and chairs set out in the hall"
+					},
+					"linkLabel": "Join the Wednesday table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"includeFeatured": false
+		}
+	},
+	"feature-alone": {
+		"props": {
+			"featured": {
+				"title": "A place at the Wednesday table",
+				"description": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
+				"image": {
+					"assetId": "@media:charity-meal",
+					"alt": "Neighbours passing bread and serving soup at a long table"
+				},
+				"linkLabel": "Join the Wednesday table",
+				"link": {
+					"type": "url",
+					"target": "https://example.org/a-place-at-the-wednesday-table"
+				}
+			},
+			"items": []
+		}
+	},
+	"even-cells": {
+		"props": {
+			"includeFeatured": false,
+			"items": [
+				{
+					"id": "item-2",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "What we can mend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Garden group",
+					"description": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join a garden day",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden-group"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Advice desk",
+					"description": "Bring the form you’re stuck on. A volunteer will go through it with you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Ask for help with a form",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/advice-desk"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Hall hire",
+					"description": "Use the hall for a meeting, a class or a celebration. Ask us about a rate for local groups.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "View room hire rates",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/hall-hire"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Youth club",
+					"description": "A space for teenagers to play table tennis, make music and plan the next outing.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Check youth club times",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/youth-club"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"photo-cards": {
+		"props": {
+			"featured": {
+				"title": "A place at the Wednesday table",
+				"description": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "Join the Wednesday table",
+				"link": {
+					"type": "url",
+					"target": "https://example.org/a-place-at-the-wednesday-table"
+				}
+			},
+			"items": [
+				{
+					"id": "item-2",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer working on a toaster at the repair bench"
+					},
+					"linkLabel": "What we can mend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Garden group",
+					"description": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "Lettuce and kale in a raised bed"
+					},
+					"linkLabel": "Join a garden day",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden-group"
+					}
+				}
+			]
 		}
 	}
 }

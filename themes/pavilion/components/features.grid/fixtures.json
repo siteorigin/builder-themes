@@ -1,127 +1,239 @@
 {
-	"long-copy": {
+	"at-the-hall": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Open Hands Initiative",
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "users",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"linkLabel": "A text link",
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests, with a named person to welcome you.",
+					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/weekly-groups"
 					}
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "calendar-days",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
-					"linkLabel": "A text link",
+					"title": "One-off events",
+					"description": "Open days, talks and seasonal gatherings. Dates are listed with the time and place.",
+					"linkLabel": "Check event dates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/one-off-events"
 					}
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "hand-heart",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
-					"linkLabel": "A text link",
+					"title": "Volunteering",
+					"description": "Roles of a few hours a month or more, with a short induction before you start.",
+					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/volunteering"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A shared kitchen, a repair bench and a garden for everyone in the neighbourhood",
+			"lead": "You can stay for the whole session or help for ten minutes on the way home from school. If you haven’t visited before, ask at the hatch for Mara. She’ll show you around and introduce you to the people running the session.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"title": "Wednesday lunch and a place in the kitchen for anyone who wants to cook with us",
+					"description": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook. Don’t worry if you have to get back to work by one. Let us know and we’ll set aside a portion for you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Ask about cooking and sharing a meal on Wednesdays",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/a-place-at-the-wednesday-table"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "wrench",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "What we can mend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "sprout",
+					"title": "Garden group",
+					"description": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join a garden day",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden-group"
 					}
 				},
 				{
 					"id": "item-4",
-					"icon": "sparkles",
+					"icon": "book-open",
+					"title": "Advice desk",
+					"description": "Bring the form you’re stuck on. A volunteer will go through it with you.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
-					"linkLabel": "A text link",
+					"linkLabel": "Ask for help with a form",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/advice-desk"
 					}
 				},
 				{
 					"id": "item-5",
-					"icon": "sparkles",
+					"icon": "calendar-days",
+					"title": "Hall hire",
+					"description": "Use the hall for a meeting, a class or a celebration. Ask us about a rate for local groups.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
-					"linkLabel": "A text link",
+					"linkLabel": "View room hire rates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/hall-hire"
 					}
 				},
 				{
 					"id": "item-6",
-					"icon": "sparkles",
+					"icon": "heart",
+					"title": "Youth club",
+					"description": "A space for teenagers to play table tennis, make music and plan the next outing.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
-					"linkLabel": "A text link",
+					"linkLabel": "Check youth club times",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/youth-club"
 					}
 				},
 				{
 					"id": "item-7",
-					"icon": "sparkles",
+					"icon": "music",
+					"title": "Choir",
+					"description": "No audition. Drop in for a warm-up and a song before deciding whether to join.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Seventh card",
-					"description": "A sentence or two about the first card.",
-					"linkLabel": "A text link",
+					"linkLabel": "Join a rehearsal",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/choir"
 					}
 				},
 				{
 					"id": "item-8",
-					"icon": "sparkles",
+					"icon": "users",
+					"title": "Toddler group",
+					"description": "There’s a play mat by the window and plenty of space to park a buggy.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Eighth card",
-					"description": "A sentence or two about the second card.",
-					"linkLabel": "A text link",
+					"linkLabel": "Plan a play session",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/toddler-group"
+					}
+				},
+				{
+					"id": "item-9",
+					"icon": "map-pin",
+					"title": "Walking group",
+					"description": "Take the short route along the canal, with a bench at the halfway point.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "See the walking route",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/walking-group"
+					}
+				},
+				{
+					"id": "item-10",
+					"icon": "calendar-days",
+					"title": "Film night",
+					"description": "We put out the folding chairs once a month for a film chosen by the audience.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "See the next film",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/film-night"
+					}
+				},
+				{
+					"id": "item-11",
+					"icon": "sprout",
+					"title": "Seed swap",
+					"description": "Bring a few packets to exchange or just pick up something new to grow.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Bring seeds to swap",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/seed-swap"
+					}
+				},
+				{
+					"id": "item-12",
+					"icon": "map-pin",
+					"title": "Lifts and transport",
+					"description": "Let us know where you’re coming from. We can help you plan a route to the hall.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Arrange a lift",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/lifts-and-transport"
 					}
 				}
 			]
@@ -131,14 +243,14 @@
 		"props": {
 			"items": [
 				{
-					"id": "item-1",
-					"icon": "sparkles",
+					"id": "item-2",
+					"icon": "wrench",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -168,10 +280,10 @@
 					},
 					"title": "Weekly groups",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/choose-a-weekly-group"
 					}
 				},
 				{
@@ -183,10 +295,10 @@
 					},
 					"title": "One-off events",
 					"description": "Open days, talks and seasonal gatherings.",
-					"linkLabel": "Read more",
+					"linkLabel": "Check event dates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-event-dates"
 					}
 				},
 				{
@@ -198,10 +310,10 @@
 					},
 					"title": "Volunteering",
 					"description": "Roles of a few hours a month or more.",
-					"linkLabel": "Read more",
+					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/explore-volunteer-roles"
 					}
 				},
 				{
@@ -213,10 +325,10 @@
 					},
 					"title": "Learning and skills",
 					"description": "Classes and drop-in help for everyday paperwork.",
-					"linkLabel": "Read more",
+					"linkLabel": "See available classes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-available-classes"
 					}
 				},
 				{
@@ -228,10 +340,10 @@
 					},
 					"title": "Find us",
 					"description": "Where the hall is and how to get there.",
-					"linkLabel": "Read more",
+					"linkLabel": "Plan your journey",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/plan-your-journey"
 					}
 				}
 			]
@@ -250,10 +362,10 @@
 					},
 					"title": "Weekly groups",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/choose-a-weekly-group"
 					}
 				},
 				{
@@ -265,10 +377,10 @@
 					},
 					"title": "One-off events",
 					"description": "Open days, talks and seasonal gatherings.",
-					"linkLabel": "Read more",
+					"linkLabel": "Check event dates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-event-dates"
 					}
 				},
 				{
@@ -280,10 +392,10 @@
 					},
 					"title": "Volunteering",
 					"description": "Roles of a few hours a month or more.",
-					"linkLabel": "Read more",
+					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/explore-volunteer-roles"
 					}
 				},
 				{
@@ -295,10 +407,10 @@
 					},
 					"title": "Learning and skills",
 					"description": "Classes and drop-in help for everyday paperwork.",
-					"linkLabel": "Read more",
+					"linkLabel": "See available classes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-available-classes"
 					}
 				},
 				{
@@ -310,10 +422,10 @@
 					},
 					"title": "Find us",
 					"description": "Where the hall is and how to get there.",
-					"linkLabel": "Read more",
+					"linkLabel": "Plan your journey",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/plan-your-journey"
 					}
 				},
 				{
@@ -325,10 +437,10 @@
 					},
 					"title": "Ways to give",
 					"description": "Give money, time or things we can use.",
-					"linkLabel": "Read more",
+					"linkLabel": "See what we need",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-what-we-need"
 					}
 				},
 				{
@@ -340,10 +452,10 @@
 					},
 					"title": "Contact",
 					"description": "Write, call or come in and ask.",
-					"linkLabel": "Read more",
+					"linkLabel": "Contact the hall",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/contact-the-hall"
 					}
 				}
 			]
@@ -365,10 +477,10 @@
 					},
 					"title": "Weekly groups",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/choose-a-weekly-group"
 					}
 				},
 				{
@@ -380,10 +492,10 @@
 					},
 					"title": "One-off events",
 					"description": "Open days, talks and seasonal gatherings.",
-					"linkLabel": "Read more",
+					"linkLabel": "Check event dates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-event-dates"
 					}
 				},
 				{
@@ -395,10 +507,10 @@
 					},
 					"title": "Volunteering",
 					"description": "Roles of a few hours a month or more.",
-					"linkLabel": "Read more",
+					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/explore-volunteer-roles"
 					}
 				}
 			]
@@ -422,10 +534,10 @@
 					},
 					"title": "Weekly groups",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/choose-a-weekly-group"
 					}
 				},
 				{
@@ -437,10 +549,10 @@
 					},
 					"title": "One-off events",
 					"description": "Open days, talks and seasonal gatherings.",
-					"linkLabel": "Read more",
+					"linkLabel": "Check event dates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-event-dates"
 					}
 				},
 				{
@@ -452,10 +564,10 @@
 					},
 					"title": "Volunteering",
 					"description": "Roles of a few hours a month or more.",
-					"linkLabel": "Read more",
+					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/explore-volunteer-roles"
 					}
 				},
 				{
@@ -467,10 +579,10 @@
 					},
 					"title": "Learning and skills",
 					"description": "Classes and drop-in help for everyday paperwork.",
-					"linkLabel": "Read more",
+					"linkLabel": "See available classes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-available-classes"
 					}
 				},
 				{
@@ -482,10 +594,10 @@
 					},
 					"title": "Find us",
 					"description": "Where the hall is and how to get there.",
-					"linkLabel": "Read more",
+					"linkLabel": "Plan your journey",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/plan-your-journey"
 					}
 				},
 				{
@@ -497,10 +609,10 @@
 					},
 					"title": "Ways to give",
 					"description": "Give money, time or things we can use.",
-					"linkLabel": "Read more",
+					"linkLabel": "See what we need",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-what-we-need"
 					}
 				}
 			]
@@ -553,10 +665,10 @@
 					},
 					"title": "Third",
 					"description": "Short sentence.",
-					"linkLabel": "Read more",
+					"linkLabel": "Ask about the garden",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/ask-about-the-garden"
 					}
 				}
 			]
@@ -585,10 +697,10 @@
 					},
 					"title": "Weekly groups",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/choose-a-weekly-group"
 					}
 				},
 				{
@@ -600,10 +712,10 @@
 					},
 					"title": "One-off events",
 					"description": "Open days, talks and seasonal gatherings.",
-					"linkLabel": "Read more",
+					"linkLabel": "Check event dates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-event-dates"
 					}
 				},
 				{
@@ -615,10 +727,10 @@
 					},
 					"title": "Volunteering",
 					"description": "Roles of a few hours a month or more.",
-					"linkLabel": "Read more",
+					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/explore-volunteer-roles"
 					}
 				}
 			]
@@ -638,10 +750,10 @@
 					},
 					"title": "Weekly groups",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/choose-a-weekly-group"
 					}
 				},
 				{
@@ -653,10 +765,10 @@
 					},
 					"title": "One-off events",
 					"description": "Open days, talks and seasonal gatherings.",
-					"linkLabel": "Read more",
+					"linkLabel": "Check event dates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-event-dates"
 					}
 				},
 				{
@@ -668,10 +780,10 @@
 					},
 					"title": "Volunteering",
 					"description": "Roles of a few hours a month or more.",
-					"linkLabel": "Read more",
+					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/explore-volunteer-roles"
 					}
 				},
 				{
@@ -683,10 +795,10 @@
 					},
 					"title": "Learning and skills",
 					"description": "Classes and drop-in help for everyday paperwork.",
-					"linkLabel": "Read more",
+					"linkLabel": "See available classes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-available-classes"
 					}
 				},
 				{
@@ -698,10 +810,10 @@
 					},
 					"title": "Find us",
 					"description": "Where the hall is and how to get there.",
-					"linkLabel": "Read more",
+					"linkLabel": "Plan your journey",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/plan-your-journey"
 					}
 				},
 				{
@@ -713,10 +825,10 @@
 					},
 					"title": "Lunch club",
 					"description": "A shared hot meal every Wednesday.",
-					"linkLabel": "Read more",
+					"linkLabel": "See the lunch menu",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-the-lunch-menu"
 					}
 				},
 				{
@@ -728,10 +840,10 @@
 					},
 					"title": "Lifts and transport",
 					"description": "Help getting to appointments and events.",
-					"linkLabel": "Read more",
+					"linkLabel": "Arrange a lift",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/arrange-a-lift"
 					}
 				}
 			]
@@ -751,10 +863,10 @@
 					},
 					"title": "Weekly groups",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/choose-a-weekly-group"
 					}
 				},
 				{
@@ -766,10 +878,10 @@
 					},
 					"title": "One-off events",
 					"description": "Open days, talks and seasonal gatherings.",
-					"linkLabel": "Read more",
+					"linkLabel": "Check event dates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-event-dates"
 					}
 				},
 				{
@@ -781,10 +893,10 @@
 					},
 					"title": "Volunteering",
 					"description": "Roles of a few hours a month or more.",
-					"linkLabel": "Read more",
+					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/explore-volunteer-roles"
 					}
 				},
 				{
@@ -796,10 +908,10 @@
 					},
 					"title": "Learning and skills",
 					"description": "Classes and drop-in help for everyday paperwork.",
-					"linkLabel": "Read more",
+					"linkLabel": "See available classes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-available-classes"
 					}
 				}
 			]
@@ -819,10 +931,10 @@
 					},
 					"title": "Weekly groups",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/choose-a-weekly-group"
 					}
 				},
 				{
@@ -833,7 +945,7 @@
 					},
 					"title": "One-off events",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Check event dates",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -847,10 +959,10 @@
 					},
 					"title": "Volunteering",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/explore-volunteer-roles"
 					}
 				}
 			]
@@ -960,10 +1072,10 @@
 					},
 					"title": "Weekly groups",
 					"description": "Regular meetings for different ages and interests.",
-					"linkLabel": "Read more",
+					"linkLabel": "Choose a weekly group",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/choose-a-weekly-group"
 					}
 				},
 				{
@@ -975,10 +1087,10 @@
 					},
 					"title": "One-off events",
 					"description": "Open days, talks and seasonal gatherings.",
-					"linkLabel": "Read more",
+					"linkLabel": "Check event dates",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/check-event-dates"
 					}
 				},
 				{
@@ -990,10 +1102,10 @@
 					},
 					"title": "Volunteering",
 					"description": "Roles of a few hours a month or more.",
-					"linkLabel": "Read more",
+					"linkLabel": "Explore volunteer roles",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/explore-volunteer-roles"
 					}
 				},
 				{
@@ -1005,10 +1117,10 @@
 					},
 					"title": "Learning and skills",
 					"description": "Classes and drop-in help for everyday paperwork.",
-					"linkLabel": "Read more",
+					"linkLabel": "See available classes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/see-available-classes"
 					}
 				},
 				{
@@ -1020,10 +1132,10 @@
 					},
 					"title": "Find us",
 					"description": "Where the hall is and how to get there.",
-					"linkLabel": "Read more",
+					"linkLabel": "Plan your journey",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.org/plan-your-journey"
 					}
 				}
 			]
@@ -1034,6 +1146,387 @@
 					"rowGap": "48px"
 				}
 			}
+		}
+	},
+	"at-capacity": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"title": "A place at the Wednesday table",
+					"description": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join the Wednesday table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/a-place-at-the-wednesday-table"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "wrench",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "What we can mend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "sprout",
+					"title": "Garden group",
+					"description": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join a garden day",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden-group"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "book-open",
+					"title": "Advice desk",
+					"description": "Bring the form you’re stuck on. A volunteer will go through it with you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Ask for help with a form",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/advice-desk"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "calendar-days",
+					"title": "Hall hire",
+					"description": "Use the hall for a meeting, a class or a celebration. Ask us about a rate for local groups.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "View room hire rates",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/hall-hire"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "heart",
+					"title": "Youth club",
+					"description": "A space for teenagers to play table tennis, make music and plan the next outing.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Check youth club times",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/youth-club"
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "music",
+					"title": "Choir",
+					"description": "No audition. Drop in for a warm-up and a song before deciding whether to join.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join a rehearsal",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/choir"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "users",
+					"title": "Toddler group",
+					"description": "There’s a play mat by the window and plenty of space to park a buggy.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Plan a play session",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/toddler-group"
+					}
+				},
+				{
+					"id": "item-9",
+					"icon": "map-pin",
+					"title": "Walking group",
+					"description": "Take the short route along the canal, with a bench at the halfway point.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "See the walking route",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/walking-group"
+					}
+				},
+				{
+					"id": "item-10",
+					"icon": "calendar-days",
+					"title": "Film night",
+					"description": "We put out the folding chairs once a month for a film chosen by the audience.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "See the next film",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/film-night"
+					}
+				},
+				{
+					"id": "item-11",
+					"icon": "sprout",
+					"title": "Seed swap",
+					"description": "Bring a few packets to exchange or just pick up something new to grow.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Bring seeds to swap",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/seed-swap"
+					}
+				},
+				{
+					"id": "item-12",
+					"icon": "map-pin",
+					"title": "Lifts and transport",
+					"description": "Let us know where you’re coming from. We can help you plan a route to the hall.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Arrange a lift",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/lifts-and-transport"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"cleared-middle": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"icon": "wrench",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "What we can mend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				},
+				{
+					"id": "item-1",
+					"icon": "users",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join the Wednesday table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "sprout",
+					"title": "",
+					"description": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join a garden day",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden-group"
+					}
+				}
+			]
+		}
+	},
+	"cleared-section": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Join the Wednesday table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"heading": "هذا الأسبوع في القاعة",
+			"lead": "تعرّف على جيرانك في الحديقة والمطبخ.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"title": "مائدة الأربعاء",
+					"description": "نطبخ معًا من العاشرة ونتناول الغداء من 12:00–14:00.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "انضم إلى الغداء",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/a-place-at-the-wednesday-table"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "wrench",
+					"title": "ورشة الإصلاح",
+					"description": "أحضر كرسيّاً أو قطعة ملابس لتتعلم كيف تصلحها.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "مواعيد الورشة",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"picture-alone": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "Tables and chairs set out in the hall"
+					},
+					"linkLabel": "Join the Wednesday table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"photo-cards": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"title": "A place at the Wednesday table",
+					"description": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and serving soup at a long table"
+					},
+					"linkLabel": "Join the Wednesday table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/a-place-at-the-wednesday-table"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "wrench",
+					"title": "Repair workshop",
+					"description": "Bring a jumper or a wobbly chair to mend alongside a volunteer.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer working on a toaster at the repair bench"
+					},
+					"linkLabel": "What we can mend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair-workshop"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "sprout",
+					"title": "Garden group",
+					"description": "Tend the raised beds, from the first seedlings to the last of the winter kale.",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "Lettuce and kale in a raised bed"
+					},
+					"linkLabel": "Join a garden day",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden-group"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	}
 }
