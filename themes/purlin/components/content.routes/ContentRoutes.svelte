@@ -154,7 +154,6 @@
 	:where(.routes--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.routes--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.routes--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
-	:where(.routes--tone-brand) { background-color: var(--so-color-sign, var(--so-color-brand)); color: var(--so-color-on-sign, var(--so-color-on-brand)); --so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent)); }
 	:where(.routes) {
 		--routes-quiet: var(--so-color-muted);
 		--routes-ink: var(--so-surface-ink, var(--so-color-brand));
@@ -164,6 +163,14 @@
 		--routes-ink: currentColor;
 	}
 	:where(.routes--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 		--routes-quiet: color-mix(in srgb, currentColor 88%, transparent);
 		--routes-ink: currentColor;
 	}
