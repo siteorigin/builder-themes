@@ -503,7 +503,7 @@
 						<path class="so-header__icon-open" d="M4 7h16M4 12h16M4 17h16" />
 						<path class="so-header__icon-close" d="M6 6l12 12M18 6L6 18" />
 					</svg>
-					<span lang={textLang('menu')}>{text().menu}</span>
+					<span class="so-header__toggle-text" lang={textLang('menu')}>{text().menu}</span>
 				</summary>
 			</details>
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
@@ -689,6 +689,10 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
+	/* The Builder can add cart and light/dark buttons directly to this row. */
+	:where(.so-header__inner) > :global(button) {
+		align-self: center;
+	}
 	/* On a phone the brand, search and menu button sit closer, so a long firm name keeps more of the bar's width. */
 	@media (max-width: 767.98px) {
 		.so-header__inner {
@@ -808,6 +812,7 @@
 	.so-header__menu {
 		display: none;
 		flex: none;
+		max-width: 100%;
 		align-self: center;
 	}
 	.so-header__toggle {
@@ -830,8 +835,12 @@
 		background: color-mix(in srgb, currentColor 6%, transparent);
 	}
 	.so-header__toggle-icon {
+		flex: none;
 		width: 20px;
 		height: 20px;
+	}
+	.so-header__toggle-text {
+		overflow-wrap: anywhere;
 	}
 	.so-header__icon-close {
 		display: none;
@@ -1062,6 +1071,7 @@
 		/* Allow a second line when the shop and appearance controls also need room. */
 		.so-header__inner {
 			flex-wrap: wrap;
+			justify-content: flex-end;
 			row-gap: var(--so-space-xs);
 		}
 		.so-header__brand {
@@ -1242,6 +1252,29 @@
 			color: var(--so-color-inverse);
 		}
 	}
+	/* With extra tools on a small phone, keep a full-size menu target beside them and its name for speech. */
+	@media (max-width: 399.98px) {
+		.so-header__inner:where(:has(> :global(button))) {
+			column-gap: var(--so-space-xs);
+		}
+		:where(.so-header__inner:has(> :global(button))) .so-header__brand {
+			flex-basis: 7rem;
+		}
+		:where(.so-header__inner:has(> :global(button))) .so-header__toggle {
+			justify-content: center;
+			width: 44px;
+			padding-inline: 0;
+		}
+		:where(.so-header__inner:has(> :global(button))) .so-header__toggle-text {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
+
 	/* The bar's own copy of the action, shown on a tablet or above a long index. */
 	.so-header__bar-slot {
 		display: none;
