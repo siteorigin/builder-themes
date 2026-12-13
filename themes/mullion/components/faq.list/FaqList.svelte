@@ -28,6 +28,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_eager = false,
 		so_editing,
 		so_oi,
 		so_o = undefined,
@@ -63,7 +64,7 @@
 		{#if hasPicture}
 			<figure class={['faq__picture', imageFit === 'contain' && 'faq__picture--whole', so_o?.picture]} style:--faq-shape={shape}>
 				<div class="faq__frame">
-					<SoImage {image} sizes={imageFit === 'contain' ? '(min-width: 1024px) 50vw, 100vw' : `${cropped(image, 4 / 5, '(min-width: 1024px) 50vw')}, ${cropped(image, 4 / 3, '100vw')}`} class={['faq__image', so_o?.image]} />
+					<SoImage {image} eager={so_eager} sizes={imageFit === 'contain' ? '(min-width: 1024px) 50vw, 100vw' : `${cropped(image, 4 / 5, '(min-width: 1024px) 50vw')}, ${cropped(image, 4 / 3, '100vw')}`} class={['faq__image', so_o?.image]} />
 				</div>
 				{#if has(image) && has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['faq__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 			</figure>

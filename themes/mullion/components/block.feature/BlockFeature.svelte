@@ -39,6 +39,7 @@
 		const over = Number(image?.width) / Number(image?.height) / slot;
 		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
 	};
+	const sizes = $derived(so_eager ? '100vw' : 'auto, 100vw');
 	const ratio = $derived(variant_shape === 'upright' ? 4 / 5 : variant_shape === 'square' ? 1 : 3 / 2);
 	const shown = $derived(has(title) || has(badge) || has(description) || has(image) || (has(linkLabel) && has(link)));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -53,7 +54,7 @@
 <div hidden={!shown && !so_editing} class={['feature', `feature--fit-${variant_fit}`, `feature--shape-${variant_shape}`, `feature--${ground}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(image)}
 		<div class={['feature__frame', so_o?.frame]}>
-			<SoImage {image} eager={so_eager} sizes={variant_fit === 'contain' ? 'auto, 100vw' : cropped(image, ratio, 'auto, 100vw')} class={['feature__image', so_o?.image]} />
+			<SoImage {image} eager={so_eager} sizes={variant_fit === 'contain' ? sizes : cropped(image, ratio, sizes)} class={['feature__image', so_o?.image]} />
 		</div>
 	{:else if showIcon && has(icon)}
 		<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />

@@ -19,6 +19,7 @@
 		variant_fit = 'cover',
 		variant_shape = 'default',
 		so_text,
+		so_eager = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -37,9 +38,10 @@
 	};
 	const slot = $derived(variant_shape === 'square' ? 1 : variant_shape === 'wide' ? 2 : 3 / 2);
 
-	const pictureSizes = (image) => {
-		const sizes = 'auto, (min-width: 768px) 60vw, 100vw';
-		return variant_fit === 'contain' ? sizes : cropped(image, slot, sizes);
+	const opening = $derived(so_eager && items?.find((item) => has(item.image)));
+	const pictureSizes = (item) => {
+		const sizes = (item === opening ? '' : 'auto, ') + '(min-width: 768px) 60vw, 100vw';
+		return variant_fit === 'contain' ? sizes : cropped(item.image, slot, sizes);
 	};
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// One level below the section, as the Builder writes it in the page outline.
@@ -72,7 +74,7 @@
 					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
 						{#if pictureFirst && (has(item.image) || so_editing === true)}
 							<div class="alternating__frame">
-								<SoImage image={item.image} sizes={pictureSizes(item.image)} class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+								<SoImage image={item.image} eager={item === opening} sizes={pictureSizes(item)} class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 							</div>
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
@@ -85,7 +87,7 @@
 						</div>
 						{#if !pictureFirst && (has(item.image) || so_editing === true)}
 							<div class="alternating__frame">
-								<SoImage image={item.image} sizes={pictureSizes(item.image)} class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+								<SoImage image={item.image} eager={item === opening} sizes={pictureSizes(item)} class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 							</div>
 						{/if}
 					</li>

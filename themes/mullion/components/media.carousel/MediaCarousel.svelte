@@ -22,6 +22,7 @@
 		variant_fit = 'cover',
 		so_editing,
 		so_text,
+		so_eager = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -43,6 +44,7 @@
 	const pictures = $derived(Array.isArray(slides) && slides.some((item) => has(item?.image)));
 	const show = (item) => so_editing === true || has(item?.image) || (has(item?.caption) && (!pictures || has(item.link)));
 	const shown = $derived((Array.isArray(slides) ? slides : []).filter(show));
+	const opening = $derived(so_eager && shown.find((item) => has(item.image)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
 	const sizes = $derived(
@@ -78,7 +80,7 @@
 								<figure class={['carousel__figure', so_o?.slideFigure, so_oi?.[item.id]?.slideFigure]}>
 									{#if has(item.image) || so_editing === true}
 										<div class={['carousel__frame', so_o?.frame, so_oi?.[item.id]?.frame]}>
-											<SoImage image={item.image} sizes={variant_fit === 'contain' ? sizes : cropped(item.image, 3 / 2, sizes)} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+											<SoImage image={item.image} eager={item === opening} sizes={variant_fit === 'contain' ? sizes : cropped(item.image, 3 / 2, sizes)} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 										</div>
 									{/if}
 									{#if has(item.caption)}

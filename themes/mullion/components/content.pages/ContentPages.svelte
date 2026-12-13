@@ -25,6 +25,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_eager = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -55,6 +56,7 @@
 	const categories = $derived(filterCategories(cards, 'group'));
 	const filtering = $derived(showFilters && categories.length > 1);
 	const active = $derived(filtering && categories.some((c) => c.key === chosen) ? chosen : null);
+	const opening = $derived(so_eager && cards.find((item) => has(item.image) && (active === null || filterKey(item.group) === active)));
 	const shown = $derived(active === null ? cards.length : cards.filter((item) => filterKey(item.group) === active).length);
 	// Back and Forward bring the category back as the visitor left it in that history entry; a fresh visit begins at All.
 	function remember(bar) {
@@ -105,8 +107,9 @@
 					{#if has(item.pageLink) && has(item.title)}
 						<li class={['page-list__card', so_o?.card, so_oi?.[item.id]?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
 							{#if showPictures && has(item.image)}
+								{@const width = item === opening ? sizes.replace(/^auto, /, '') : sizes}
 								<div class="page-list__frame">
-									<SoImage image={item.image} sizes={imageFit === 'contain' ? sizes : cropped(item.image, 3 / 2, sizes)} class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									<SoImage image={item.image} eager={item === opening} sizes={imageFit === 'contain' ? width : cropped(item.image, 3 / 2, width)} class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								</div>
 							{/if}
 							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</SoLink>

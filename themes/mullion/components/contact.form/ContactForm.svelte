@@ -58,6 +58,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_eager = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -524,14 +525,14 @@
 <section hidden={!offer && !has(eyebrow) && !has(heading) && !has(lead) && !has(directLabel) && !pictured} class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, pegged && 'so-form--pegged', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if pegged}
 		<div class={['so-form__ground', so_o?.ground]}>
-			<SoImage {image} sizes="(max-width: 767px) 300vw, 120vw" class="so-form__image" />
+			<SoImage {image} eager={so_eager} sizes="(max-width: 767px) 300vw, 120vw" class="so-form__image" />
 		</div>
 	{/if}
 	<div class={['so-form__inner', so_o?.container]}>
 		{#if pictured && !pegged}
 			<figure class={['so-form__picture', so_o?.picture, variant_layout === 'picture' && so_o?.pictureRail]}>
 				<div class={['so-form__plate', pictureFit === 'contain' && 'so-form__plate--whole', so_o?.plate]}>
-					<SoImage {image} sizes={`${cropped(image, 4 / 5, '(min-width: 1024px) 50vw')}, ${cropped(image, 5 / 4, '100vw')}`} class={['so-form__image', so_o?.pictureImage]} />
+					<SoImage {image} eager={so_eager} sizes={`${cropped(image, 4 / 5, '(min-width: 1024px) 50vw')}, ${cropped(image, 5 / 4, '100vw')}`} class={['so-form__image', so_o?.pictureImage]} />
 				</div>
 				{#if has(captionTitle) || has(caption)}
 					<figcaption class={['so-form__caption', so_o?.caption]}>

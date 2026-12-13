@@ -49,7 +49,7 @@
 			{#each finishes as finish (finish.id)}
 				{#if shown.includes(finish)}
 					<div class={['finishes__piece', so_o?.piece, so_oi?.[finish.id]?.piece]}>
-						<SoImage image={finish.image} eager={so_eager} sizes={finish === shown[0] ? '(min-width: 768px) 75vw, 100vw' : '(min-width: 768px) 40vw, 100vw'} class="finishes__image" />
+						<SoImage image={finish.image} eager={so_eager && finish === shown[0]} sizes={finish === shown[0] ? '(min-width: 768px) 75vw, 100vw' : '(min-width: 768px) 40vw, 100vw'} class="finishes__image" />
 					</div>
 				{/if}
 			{/each}

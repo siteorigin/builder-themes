@@ -24,6 +24,7 @@
 		variant_fit = 'cover',
 		variant_layout = 'default',
 		so_text,
+		so_eager = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -55,6 +56,7 @@
 	);
 	// A continuous baseline belongs under a complete run of pictures. Mixed rows keep their ticks above.
 	const pictured = $derived(has(items) && items.every((item) => has(item.image)));
+	const opening = $derived(so_eager && items?.find((item) => has(item.image)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// One level below the section, as the Builder writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
@@ -84,8 +86,9 @@
 				{#each items as item (item.id)}
 					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if has(item.image)}
+							{@const width = item === opening ? sizes.replace(/^auto, /, '') : sizes}
 							<div class={['features__frame', so_o?.imageFrame, so_oi?.[item.id]?.imageFrame]}>
-								<SoImage image={item.image} sizes={variant_fit === 'contain' ? sizes : cropped(item.image, 3 / 2, sizes)} class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								<SoImage image={item.image} eager={item === opening} sizes={variant_fit === 'contain' ? width : cropped(item.image, 3 / 2, width)} class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							</div>
 						{:else if showIcons && has(item.icon)}
 							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />

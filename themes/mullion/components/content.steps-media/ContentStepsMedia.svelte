@@ -18,6 +18,7 @@
 		variant_fit = 'cover',
 		variant_layout = 'default',
 		so_text,
+		so_eager = false,
 		so_editing,
 		so_oi,
 		so_o = undefined,
@@ -51,6 +52,7 @@
 	const toggle = (step) => variant_layout !== 'all' && panels.length > 1 && hasDetails(step);
 	const expanded = (step) => !toggle(step) || open === step.id;
 	const pictured = $derived(variant_layout !== 'all' && entries.every((step) => has(step.title) && hasPicture(step)));
+	const opening = $derived(so_eager && entries.find((step) => expanded(step) && has(step.image)));
 	const sizes = 'auto, (min-width: 1320px) 820px, (min-width: 768px) 66vw, 100vw';
 
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
@@ -65,8 +67,9 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 {#snippet print(step)}
+	{@const width = step === opening ? sizes.replace(/^auto, /, '') : sizes}
 	<figure class={['tour__figure', !expanded(step) && 'so-state-off']} id={pictureId(step)}>
-		<SoImage image={step.image} sizes={variant_fit === 'contain' ? sizes : cropped(step.image, 3 / 2, sizes)} class={['tour__picture', so_o?.picture]} />
+		<SoImage image={step.image} eager={step === opening} sizes={variant_fit === 'contain' ? width : cropped(step.image, 3 / 2, width)} class={['tour__picture', so_o?.picture]} />
 	</figure>
 {/snippet}
 

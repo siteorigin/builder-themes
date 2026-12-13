@@ -49,7 +49,7 @@
 			{#if has(shown)}
 				<div class={['room__finishes', so_o?.finishes]}>
 					{#each shown as finish (finish.id)}
-						<div class={['room__finish', `room__finish--${finish.id}`, so_o?.finish]}><SoImage image={finish.image} eager={so_eager} sizes={pictured ? '(min-width: 768px) 60vw, 100vw' : '100vw'} class="room__image" /></div>
+						<div class={['room__finish', `room__finish--${finish.id}`, so_o?.finish]}><SoImage image={finish.image} eager={so_eager && !pictured && finish === shown[0]} sizes={pictured ? '(min-width: 768px) 60vw, 100vw' : '100vw'} class="room__image" /></div>
 					{/each}
 				</div>
 			{/if}

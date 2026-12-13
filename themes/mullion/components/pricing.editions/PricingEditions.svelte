@@ -43,6 +43,7 @@
 	const picture = (item) => preview === 'prints' && has(item.image);
 	const filled = (item) => measured(item) || picture(item) || has(item.title) || has(item.price) || has(item.detail) || (has(item.actionLabel) && (has(item.actionLink) || so_editing));
 	const works = $derived((editions ?? []).filter(filled));
+	const opening = $derived(so_eager && works.find(picture));
 	const scaled = $derived(preview !== 'none' && works.length > 0 && works.every(measured));
 	const empty = $derived(!intro && !works.length && !has(note));
 	const rows = $derived(variant_layout === 'rows' || works.length < 2 || (!scaled && !works.every(picture)));
@@ -97,7 +98,7 @@
 										<SoImage
 											image={item.image}
 											sizes={rows ? '(min-width: 768px) 20vw, 30vw' : '(min-width: 768px) 42vw, 32vw'}
-											eager={so_eager && item.id === works[0].id}
+											eager={item === opening}
 											class={['editions__print', so_o?.picture, so_oi?.[item.id]?.picture]}
 										/>
 									{/if}

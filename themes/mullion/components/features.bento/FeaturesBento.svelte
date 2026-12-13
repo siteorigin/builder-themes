@@ -46,6 +46,8 @@
 		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
 	};
 
+	const opening = $derived(so_eager && !has(featured?.image) && items.find((item) => has(item.image)));
+	const cardSizes = '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw';
 	const hasFeature = $derived(
 		so_editing === true || has(featured?.image) || has(featured?.title) || has(featured?.description) || (has(featured?.linkLabel) && has(featured?.link))
 	);
@@ -103,7 +105,7 @@
 					</div>
 					{#if has(item.image)}
 						<div class="bento__frame">
-							<SoImage image={item.image} sizes={cropped(item.image, 3 / 2, 'auto, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')} class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							<SoImage image={item.image} eager={item === opening} sizes={cropped(item.image, 3 / 2, item === opening ? cardSizes : 'auto, ' + cardSizes)} class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 						</div>
 					{/if}
 				</li>

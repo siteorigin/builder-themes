@@ -21,6 +21,7 @@
 		variant_layout = 'staggered',
 		variant_fit = 'crop',
 		so_text,
+		so_eager = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -87,6 +88,9 @@
 	const labelled = $derived(sheet && shown.some((item) => has(item.caption) && !inViewer(item)));
 	// The one picture of a contact sheet set three frames wide and three high, counted from 1; with 0 they are all alike.
 	const picked = $derived(sheet ? Math.round(Number(pick) || 0) - 1 : -1);
+	// A contact sheet's chosen frame is its large picture. Give that one
+	// a head start when this gallery opens a page, the first otherwise.
+	const opening = $derived(so_eager && (shown[picked] ?? shown[0]));
 	// A story's uprights take turns at the two sides.
 	const uprights = $derived(shown.slice(1).filter((item) => tall(item.image)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
@@ -166,6 +170,7 @@
 									<!-- A picture that opens full size shows a smaller copy here where it has one large enough, so the full one loads only when opened. -->
 									<SoImage
 										image={item.action === 'image' ? shownCopy(item.image) : item.image}
+										eager={item === opening}
 										sizes={sizesOf(item.image, shown.indexOf(item))}
 										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 										data-appear={settle ? 'settle' : undefined}

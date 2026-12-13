@@ -46,6 +46,7 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const shown = (plan) => so_editing || has(plan.name) || has(plan.description) || has(plan.price) || has(plan.priceNote) || has(plan.features) || (has(plan.actionLabel) && has(plan.actionLink)) || (variant_layout !== 'default' && has(plan.image));
 	const services = $derived((plans ?? []).filter(shown));
+	const opening = $derived(so_eager && services.find((plan) => has(plan.image)));
 	const hasPlans = $derived(services.length > 0);
 	const layout = $derived.by(() => {
 		if (variant_layout === 'default' || !services.some((plan) => has(plan.image))) return 'default';
@@ -80,7 +81,7 @@
 					<li class={['pricing__plan', !shown(plan) && 'pricing__plan--empty', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						{#if layout !== 'default' && has(plan.image)}
 							<div class="pricing__frame">
-								<SoImage image={plan.image} sizes={imageSizes(plan.image)} eager={so_eager && plan.id === services[0]?.id} class={['pricing__image', so_o?.image, so_oi?.[plan.id]?.image]} />
+								<SoImage image={plan.image} sizes={imageSizes(plan.image)} eager={plan === opening} class={['pricing__image', so_o?.image, so_oi?.[plan.id]?.image]} />
 							</div>
 						{/if}
 						<div class="pricing__head">

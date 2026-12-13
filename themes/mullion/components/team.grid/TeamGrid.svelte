@@ -18,6 +18,7 @@
 		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
+		so_eager = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -38,6 +39,7 @@
 	const sizes = $derived(variant_layout === 'list' ? 'auto, 152px' : people?.length === 1
 		? 'auto, (min-width: 768px) 45vw, 100vw'
 		: 'auto, (min-width: 1024px) 33vw, (min-width: 400px) 50vw, 100vw');
+	const opening = $derived(so_eager && people?.find((person) => has(person.portrait)));
 	const ratio = $derived(pictureShape === 'square' ? 1 : 4 / 5);
 
 	// One level below the section, as the Builder writes it in the page outline.
@@ -60,10 +62,12 @@
 				{#each people as person (person.id)}
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if showPortraits && has(person.portrait)}
+							{@const width = person === opening ? sizes.replace(/^auto, /, '') : sizes}
 							<div class={['team__frame', pictureShape === 'square' && 'team__frame--square', pictureShape === 'whole' && 'team__frame--whole']}>
 								<SoImage
 									image={person.portrait}
-									sizes={pictureShape === 'whole' ? sizes : cropped(person.portrait, ratio, sizes)}
+									eager={person === opening}
+									sizes={pictureShape === 'whole' ? width : cropped(person.portrait, ratio, width)}
 									class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
 								/>
 							</div>

@@ -44,7 +44,7 @@
 		<figcaption hidden={!credit} class={['testimonial__attribution', so_o?.attribution]}>
 			{#if has(portrait)}
 				<div class={['testimonial__frame', so_o?.frame]}>
-					<SoImage image={portrait} eager={so_eager} sizes="auto, 3rem" class={['testimonial__portrait', so_o?.portrait]} />
+					<SoImage image={portrait} eager={so_eager} sizes="3rem" class={['testimonial__portrait', so_o?.portrait]} />
 				</div>
 			{:else if has(initials)}
 				<span data-so-text={so_text?.('initials')} class={['testimonial__initials', so_o?.initials]}>{initials}</span>

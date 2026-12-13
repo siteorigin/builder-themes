@@ -70,7 +70,7 @@
 
 	// Ask for one large source for both the original and its enlargements.
 	// Changing tabs can reuse the picture the visitor has already seen.
-	const sizes = $derived(notes.some((item) => !has(item.image)) ? '1600px' : 'auto, (min-width: 1280px) 1200px, 100vw');
+	const sizes = $derived(notes.some((item) => !has(item.image)) ? '1600px' : '(min-width: 1280px) 1200px, 100vw');
 </script>
 
 <section
@@ -144,7 +144,7 @@
 									>
 										{#if has(item.image)}
 											<div class="study__window">
-												<SoImage image={item.image} sizes="auto, (min-width: 768px) 36vw, 100vw" class={['study__detail', so_o?.detail, so_oi?.[item.id]?.detail]} />
+												<SoImage image={item.image} eager={so_eager && !picture && item === selected} sizes="(min-width: 768px) 36vw, 100vw" class={['study__detail', so_o?.detail, so_oi?.[item.id]?.detail]} />
 											</div>
 										{:else if picture}
 											{@const frame = area(item)}

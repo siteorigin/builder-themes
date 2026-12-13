@@ -68,6 +68,7 @@
 	};
 
 	const entries = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
+	const opening = $derived(so_eager && entries.find((item) => has(item.image)));
 	// Without any pictures, put every label on the same ruled index. Standard keeps its reading measure.
 	const layout = $derived(variant_layout === 'standard' || entries.some((item) => has(item.image)) ? variant_layout : 'text');
 	// A picture's width over its height, for a masonry row that sets its pictures to one height.
@@ -250,7 +251,7 @@
 							<article class={['posts__card', so_o?.card]}>
 								{#if pictured && has(item.image)}
 									<div class="posts__frame">
-										<SoImage image={item.image} eager={so_eager && i === 0} sizes={pictureSizes(item, i)} class={['posts__image', so_o?.cardImage]} />
+										<SoImage image={item.image} eager={item === opening} sizes={pictureSizes(item, i)} class={['posts__image', so_o?.cardImage]} />
 									</div>
 								{/if}
 								<div class={['posts__body', so_o?.cardBody]}>
