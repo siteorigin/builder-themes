@@ -4,9 +4,9 @@
  * entries the page lists, so a field an entry leaves empty leaves nothing behind.
  */
 import type { CollectionLayout } from '@catalogue/content';
-import { pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { archiveLayout, column, each, entryLayout, FIELD_GROUND, OTHERS, prose, QUIET, wayBack, ENTRY_LINK, entryTitle, type B } from './entry';
+import { closingBand, column, each, entryLayout, FIELD_GROUND, OTHERS, prose, QUIET, wayBack, ENTRY_LINK, entryTitle, type B } from './entry';
 
 /** Figures stand under each other, to the penny. */
 const FIGURES = 'font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end';
@@ -112,22 +112,61 @@ export const ACCOUNTANT_SERVICE_ENTRY = entryLayout({
   }
 });
 
-export const ACCOUNTANT_SERVICE_ARCHIVE = archiveLayout({
+/**
+ * One photograph of a receipt in three pieces, each as wide as the window: the machine, a stretch of paper as long as the
+ * list needs, and the torn end. Narrower windows hold the same pieces wider than themselves, so the paper stays readable.
+ */
+const ROLL = { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' }, tablet: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); width: 128%; margin-inline: -14%' }, phone: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); width: 160%; margin-inline: -30%' } };
+
+function receipt(b: B): string[] {
+  const line = 'display: grid; grid-template-columns: fit-content(80%) minmax(0, 1fr) auto; column-gap: var(--so-space-sm); align-items: baseline';
+  const service = b.el('service', 'div', { name: 'Service', ...ENTRY_LINK, styles: { base: { layout: 'stack', gap: tok('space.2xs'), color: 'inherit', textDecorationLine: 'none' } } }, [
+    b.el('service-line', 'div', { name: 'Line', styles: { base: { customCss: line }, phone: { customCss: 'display: block' } } }, [
+      b.text('service-title', 'h2', { $item: 'title' } as never, { name: 'Service', styles: entryTitle({ textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }) }),
+      b.el('service-dots', 'div', { name: 'Dots', styles: { base: { customCss: DOTS }, phone: { hidden: true } } }, []),
+      b.text('service-rhythm', 'p', { $item: 'field.rhythm' } as never, { name: 'How often', when: { $item: 'field.rhythm' } as never, styles: { textStyle: tok('text.body'), fontWeight: '600' } })
+    ]),
+    b.text('service-words', 'p', { $item: 'excerpt' } as never, { name: 'Summary', when: { $item: 'excerpt' } as never, styles: { textStyle: tok('text.body'), maxWidth: '32em', customCss: 'text-wrap: pretty' } })
+  ]);
+  const piece = (id: string, picture: string, aspectRatio: string) => b.image(id, { ...sampleImage(picture), decorative: true }, { name: 'Receipt', styles: { base: { width: 'fill', aspectRatio, objectFit: 'cover', customCss: 'display: block' } } });
+  return [
+    // The field in the photograph, so its ground and ink are the picture's and not the look's. The machine comes out from
+    // under the rule, where the page's heading ends.
+    b.el('receipt', 'section', { name: 'The services on one receipt', styles: { base: { background: '#FFD23F', color: '#17160F', customCss: 'overflow: hidden; border-width: 3px 0 0; border-style: solid; border-color: currentColor' } } }, [
+      b.el('roll', 'div', { name: 'Receipt', styles: ROLL }, [
+        piece('receipt-top', 'receipt-top', '2304/480'),
+        b.el('receipt-paper', 'div', { name: 'Paper', styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' } } }, [
+          b.image('receipt-middle', { ...sampleImage('receipt-middle'), decorative: true }, { name: 'Paper', styles: { base: { width: 'fill', height: '0', objectFit: 'fill', customCss: 'display: block; grid-column: 1; grid-row: 1; min-height: 100%' } } }),
+          b.el('receipt-words', 'div', { name: 'What is printed on it', styles: { base: { layout: 'stack', gap: tok('space.xl'), customCss: 'grid-column: 1; grid-row: 1; justify-self: center; width: 52%; max-width: 58rem' }, phone: { gap: tok('space.lg') } } }, [
+            b.text('lead', 'p', 'Take one service or several.', { name: 'Lead', styles: { textStyle: tok('text.lead') } }),
+            each(b, 'each', 'Services', { $archive: true }, service),
+            b.el('receipt-total', 'p', { name: 'What it comes to', styles: { base: { textStyle: tok('text.h3'), paddingBlock: tok('space.sm'), customCss: 'border-width: 3px 0 9px; border-style: solid none double; border-color: currentColor; text-wrap: balance' } } }, [
+              b.text('receipt-total-words', 'span', 'The price: agreed in writing before work starts')
+            ])
+          ])
+        ]),
+        piece('receipt-end', 'receipt-end', '2304/170')
+      ])
+    ])
+  ];
+}
+
+export const ACCOUNTANT_SERVICE_ARCHIVE = collectionLayout({
   id: 'accountant-service-archive',
   name: 'Services index',
-  description: 'A lead, then the services as a register on the strong field: each name as large as a page heading with how often it recurs, beside what it covers, then a consultation request.',
+  description: 'The services printed on one long receipt out of an old adding machine: each name with how often it recurs at the end of a dotted line, what it covers under it, and how the price is agreed where the total would be; then a consultation request.',
   tags: ['service', 'index', 'accounting'],
-  lead: 'Take one service or several. Each is agreed in writing before work starts.',
-  form: 'register',
-  tag: 'field.rhythm',
-  cue: 'See the service',
-  close: {
+  target: 'archive',
+  kind: 'structured'
+}, (b) => [
+  ...receipt(b),
+  closingBand(b, {
     heading: 'Not sure which you need?',
     lead: 'Many clients start with one service and add others later. Tell us where you are now and we will suggest a sensible place to begin.',
     primaryLabel: 'Request a consultation',
     primaryLink: pageLink('contact'),
     note: 'We reply by email.'
-  }
-});
+  }, true, true)
+]);
 
 export const ACCOUNTANT_COLLECTION_LAYOUTS: CollectionLayout[] = [ACCOUNTANT_SERVICE_ENTRY, ACCOUNTANT_SERVICE_ARCHIVE];
