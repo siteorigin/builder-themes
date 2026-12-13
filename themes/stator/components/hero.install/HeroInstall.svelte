@@ -40,6 +40,7 @@
 		copyFailedLabel = 'Not copied: the command is selected, copy it by hand',
 		note = 'Requires Node.js 20 or later.',
 		output = '',
+		stageOutput = 'rows',
 		image = { src: null, alt: '' },
 		frameTitle = '',
 		caption = '',
@@ -65,41 +66,52 @@
 	 * is drawn in Edit as visitors see it, its verdict and states marked. */
 	const typed = $derived(!String(output ?? '').includes('\n'));
 	const hasFigure = $derived(hasOutput || hasImage);
-	const overOutput = $derived(secondaryPlace === 'output' && has(secondaryLabel) && hasFigure);
+	const primary = $derived(has(primaryLabel) && (so_editing || has(primaryLink)));
+	const secondary = $derived(has(secondaryLabel) && (so_editing || has(secondaryLink)));
+	const overOutput = $derived(secondaryPlace === 'output' && secondary && hasFigure);
 
 	/** The output, each line cut at the words that say a state, so a passing, waiting or failing line can be told apart
 	 * at a glance. The words stay as they are written: the colour only repeats them. */
-	const STATES = { passing: 'good', passed: 'good', ok: 'good', safe: 'good', merged: 'go', done: 'good', pending: 'wait', waiting: 'wait', warning: 'wait', protected: 'wait', failing: 'bad', failed: 'bad', error: 'bad' };
+	const STATES = { passing: 'good', ready: 'good', passed: 'good', ok: 'good', safe: 'good', merged: 'go', done: 'good', pending: 'wait', waiting: 'wait', warning: 'wait', protected: 'wait', failing: 'bad', failed: 'bad', error: 'bad' };
 	const lines = $derived(
 		String(output ?? '')
 			.split('\n')
 			.map((line) => (/^[$>] /.test(line) ? [{ text: line, state: 'command' }] : worded(line)))
 	);
-	const worded = (line) => line.split(/(\b[a-z]+\b)/).map((text) => ({ text, state: STATES[text] }));
+	const worded = (line) => line.split(/(\b[a-z]+\b)/).map((text) => ({ text, state: Object.hasOwn(STATES, text) ? STATES[text] : undefined }));
 
 	/** On the stage, a line the tool prints alone under its command (a blank line after it) is its verdict, set large;
 	 * what follows a middle dot qualifies it and stays small under it. The lines after are its evidence, under it. */
 	const verdict = $derived.by(() => {
 		const text = String(output ?? '').split('\n');
 		const i = /^[$>] /.test(text[0]) ? 1 : 0;
-		return variant_layout === 'stage' && text[i]?.trim() && text[i + 1]?.trim() === '' ? i : -1;
+		return variant_layout === 'stage' && stageOutput !== 'plain' && text[i]?.trim() && text[i + 1]?.trim() === '' ? i : -1;
 	});
-	/** The evidence as a table, when it is one: the columns every line leaves a gap between. A phone shows one column:
-	 * what each line is about, large, and what was found under it. The line that names the columns is left out there. */
+	/** Identify columns by gaps shared by every line. Keep the exact spaces between cells so copying the
+	 * transcript preserves the command's output. A phone can put the values under the name with their labels. */
 	const table = $derived.by(() => {
-		const text = verdict < 0 ? [] : String(output).split('\n').slice(verdict + 2).filter((line) => line.trim());
-		const width = Math.max(0, ...text.map((line) => line.length));
+		if (verdict < 0 || stageOutput !== 'rows') return null;
+		const text = String(output).split('\n').slice(verdict + 2);
+		if (text.length < 2 || text.some((line) => !line.trim()) || !text.some((line) => /\S {2,}\S/.test(line))) return null;
+		const width = text.reduce((n, line) => Math.max(n, line.length), 0);
 		const gap = (at) => text.every((line) => (line[at] ?? ' ') === ' ');
-		const starts = Array.from({ length: width }, (_, at) => at).filter((at) => !gap(at) && (at === 0 || gap(at - 1)));
-		if (text.length < 2 || starts.length < 3) return null;
+		const starts = [];
+		for (let i = 0; i < width; i++) {
+			if (!gap(i) && (i === 0 || gap(i - 1))) starts.push(i);
+		}
+		// One value in each column, with a name and a state at the two ends. Leave ordinary prose alone.
+		if (starts.length < 3 || text.some((line) => starts.some((start, i) => !line.slice(start, starts[i + 1]).trim()))) return null;
 		const last = starts.at(-1);
-		const rows = text.map((line) => {
+		const plain = (line) => !/\d/.test(line) && worded(line.slice(last)).every((part) => !part.state);
+		const headings = plain(text[0]) && text.slice(1).every((line) => !plain(line));
+		return text.map((line, i) => {
 			const name = line.slice(0, starts[1]).trimEnd();
-			return { name: worded(name), between: line.slice(name.length, last), last: worded(line.slice(last)) };
+			const cells = starts.slice(1, -1).map((start, j) => ({
+				label: headings ? text[0].slice(start, starts[j + 2]).trim() : '',
+				text: line.slice(start, starts[j + 2])
+			}));
+			return { name: worded(name), gap: line.slice(name.length, starts[1]), cells, last: worded(line.slice(last)), head: headings && i === 0 };
 		});
-		// The first line names the columns when it alone holds no figure and no state.
-		const plain = (line, row) => !/\d/.test(line) && row.last.every((part) => !part.state);
-		return rows.map((row, i) => ({ ...row, head: i === 0 && plain(text[0], row) && text.slice(1).every((line, j) => !plain(line, rows[j + 1])) }));
 	});
 	/** The verdict's two halves, cut at its first middle dot. */
 	const halves = $derived.by(() => {
@@ -189,6 +201,11 @@
 
 {#snippet parts(line)}{#each line as part}{#if part.state}<span class={`install__state install__state--${part.state}`}>{part.text}</span>{:else}{part.text}{/if}{/each}{/snippet}
 {#snippet rows(some)}{#each some as line, i}{#if i}{'\n'}{/if}{@render parts(line)}{/each}{/snippet}
+
+<!-- Keep the contents of each row adjacent. The pre reads every space between spans. -->
+{#snippet outputRow(row, final)}
+	<span class={['install__row', row.head && 'install__row--head']}><span class="install__name">{@render parts(row.name)}</span><span class="install__between">{row.gap}</span>{#each row.cells as cell}<span class="install__cell" data-column={cell.label || undefined}>{cell.text}</span>{/each}<span class="install__last">{@render parts(row.last)}</span>{#if !final}<span class="install__end">{'\n'}</span>{/if}</span>
+{/snippet}
 
 <!-- The second action: a button beside the first, or a link over what the tool printed. -->
 {#snippet second()}
@@ -282,12 +299,12 @@
 				</div>
 			{/if}
 
-			{#if has(primaryLabel) || (has(secondaryLabel) && !overOutput)}
+			{#if primary || (secondary && !overOutput)}
 				<div class={['install__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
+					{#if primary}
 						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['install__action', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
-					{#if has(secondaryLabel) && !overOutput}
+					{#if secondary && !overOutput}
 						{@render second()}
 					{/if}
 				</div>
@@ -309,10 +326,10 @@
 						<!-- Output reads left to right whatever the page's direction. A line wider than the panel scrolls inside
 						     it, so the panel is focusable and named for the keyboard. -->
 						<div class="install__screen" dir="ltr" role="region" aria-label={has(frameTitle) ? frameTitle : 'Terminal output'} tabindex="0">
-							<pre class={['install__pre', so_o?.screen]}><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{#if verdict}<span class="install__asked">{@render rows(lines.slice(0, verdict))}{'\n'}</span>{/if}<span class="install__verdict" style:--verdict-length={verdictLength}>{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}{'\n\n'}</span><span class="install__evidence">{#if table}{#each table as row, i}<span class={['install__row', row.head && 'install__row--head']}>{@render parts(row.name)}<span class="install__between">{row.between}</span><span class="install__last">{@render parts(row.last)}</span>{#if i < table.length - 1}<span class="install__end">{'\n'}</span>{/if}</span>{/each}{:else}{@render rows(lines.slice(verdict + 2))}{/if}</span>{/if}{/if}</code></pre>
+							<pre class={['install__pre', so_o?.screen]}><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{#if verdict}<span class="install__asked">{@render rows(lines.slice(0, verdict))}{'\n'}</span>{/if}<span class="install__verdict" style:--verdict-length={verdictLength}>{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}<span class="install__break">{'\n\n'}</span></span><span class="install__evidence">{#if table}{#each table as row, i}{@render outputRow(row, i === table.length - 1)}{/each}{:else}{@render rows(lines.slice(verdict + 2))}{/if}</span>{/if}{/if}</code></pre>
 						</div>
 					{:else}
-						<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['install__media', so_o?.media]} />
+						<SoImage {image} eager={so_eager} sizes={variant_layout === 'stage' || variant_layout === 'centered' ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} class={['install__media', so_o?.media]} />
 					{/if}
 				</div>
 				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['install__caption', so_o?.caption]}>{caption}</figcaption>{/if}
@@ -402,7 +419,7 @@
 	.install__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 	}
 	:where(.install--layout-centered) .install__intro {
 		align-items: center;
@@ -452,7 +469,7 @@
 	.install__try {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 		width: 100%;
 		min-width: 0;
 	}
@@ -512,7 +529,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 		padding-block: var(--so-space-xs);
 		padding-inline-start: var(--so-space-md);
 		padding-inline-end: var(--so-space-xs);
@@ -632,13 +649,13 @@
 	.install__actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 	}
 	:where(.install--layout-centered) .install__actions {
 		justify-content: center;
 	}
 	/* On a phone each action is the row's width, as in the theme's other heroes. */
-	@media (max-width: 479px) {
+	@media (max-width: 479.98px) {
 		.install__actions {
 			flex-direction: column;
 			align-items: stretch;
@@ -652,7 +669,7 @@
 	.install__figure {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 		min-width: 0;
 	}
 	.install__frame {
@@ -688,6 +705,7 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
 	.install__screen {
+		min-height: 44px;
 		container-type: inline-size;
 		overflow-x: auto;
 		background: var(--so-color-inverse);
@@ -836,41 +854,34 @@
 		background: none;
 	}
 	:where(.install) :global(.install__second) {
+		max-width: 100%;
+		min-width: 0;
 		align-self: center;
 		min-height: 44px;
 		align-content: center;
 		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
+	}
+	/* The bar is clipped to the inside of the window, including its top edge. */
+	:where(.install__bar:not(:has(+ .install__screen))) :global(.install__second:where(:focus-visible)) {
+		outline-offset: -2px;
 	}
 	:where(.install__bar) :global(.install__second) {
 		margin-inline-start: auto;
 		font-family: var(--so-font-mono, ui-monospace, monospace);
 		font-size: var(--so-text-small-size);
 	}
-	:where(.install--layout-stage) .install__bar {
+	:where(.install--layout-stage) .install__bar:where(:has(+ .install__screen)) {
 		margin-block-end: var(--so-space-xs);
 		padding: 0;
 		border: 0;
 		background: none;
 	}
-	:where(.install--layout-stage .install__bar) .install__frame-title {
+	:where(.install--layout-stage .install__bar:has(+ .install__screen)) .install__frame-title {
 		color: inherit;
 	}
-	:where(.install--layout-stage .install__bar) :global(.install__second) {
+	:where(.install--layout-stage .install__bar:has(+ .install__screen)) :global(.install__second) {
 		color: inherit;
 		font-weight: var(--so-text-h3-weight);
-	}
-	/* From desktop the title keeps to the end of the first line, so the output starts at the top of its stage. */
-	@media (min-width: 1024px) {
-		:where(.install--layout-stage) .install__frame:where(:has(.install__screen)) {
-			position: relative;
-		}
-		:where(.install--layout-stage) .install__frame-title:where(:has(+ .install__screen)) {
-			position: absolute;
-			inset-block-start: 0;
-			inset-inline-end: 0;
-			max-width: 40%;
-			padding: 0;
-		}
 	}
 	.install__screen:where(.install--layout-stage *) {
 		outline-offset: 3px;
@@ -908,14 +919,22 @@
 		line-height: 1.15;
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h2-tracking);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	.install__break,
+	.install__dot {
+		display: none;
 	}
 	.install__aside {
 		display: block;
-		margin-block-end: -1.3em;
+		white-space: pre-wrap;
 	}
-	/* On a line of its own it needs no dot before it. */
-	.install__dot {
-		display: none;
+	@media (max-width: 1023.98px) {
+		.install__evidence {
+			display: block;
+			margin-block-start: var(--so-space-md);
+		}
 	}
 	/* A wide page: the verdict runs the width of the stage, as large as its characters allow, with the table it is drawn
 	   from under it at the end and what qualifies it at the start of the same lines. Without those lines it is a page's
@@ -923,7 +942,7 @@
 	@media (min-width: 1024px) {
 		.install__output:where(:has(> .install__evidence)) {
 			display: grid;
-			grid-template-columns: minmax(max-content, 1fr) auto;
+			grid-template-columns: minmax(0, 1fr) auto;
 			column-gap: var(--so-space-xl);
 		}
 		.install__result:where(:has(~ .install__evidence)) {
@@ -934,22 +953,14 @@
 			grid-column: 1 / -1;
 		}
 		.install__verdict {
-			margin-block: 0 var(--so-space-sm);
+			margin-block: 0 var(--so-space-md);
 			line-height: 1.1;
-		}
-		.install__aside {
-			margin-block-end: 0;
 		}
 		/* Room at the end for a solid mark's edge, which the panel would cut. */
 		.install__evidence {
 			grid-column: 2;
-			padding-inline-end: 0.3em;
+			padding-inline-end: var(--so-space-xs);
 			line-height: 1.4;
-		}
-		.install__frame-title:where(.install--layout-stage .install__frame:has(.install__evidence) > *) {
-			position: static;
-			max-width: none;
-			padding-block-end: var(--so-space-md);
 		}
 	}
 	/* The stage gives its table room to finish above a laptop's fold. */
@@ -959,7 +970,6 @@
 		}
 	}
 
-	/* The short gap that stands in for the middle columns on a phone. */
 	/* On a phone the actions follow the words, sharing a row while their labels fit, and the stage comes straight after, so
 	   the first step and what the tool found are both on the first screen; the command follows. */
 	@media (max-width: 767.98px) {
@@ -976,23 +986,33 @@
 			order: 2;
 			padding-block: var(--so-space-lg);
 		}
-		/* One column: a name to a line, as large as a name of 19 characters allows, and its state under it. */
+		/* A line for the name, then all its values. A header such as “ahead” travels with each number. */
 		.install__between,
 		.install__end,
 		.install__row--head {
 			display: none;
 		}
 		.install__row:where(:not(.install__row--head)) {
-			display: block;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			column-gap: var(--so-space-md);
+			margin-block-end: var(--so-space-md);
+			white-space: normal;
+			overflow-wrap: anywhere;
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
 		}
-		.install__evidence:where(:has(.install__between)) {
+		.install__name {
+			flex: 0 0 100%;
 			font-size: clamp(var(--so-text-lead-size), 100cqi / 11.5, calc(var(--so-text-h2-size) * 1.15));
-			line-height: 1.15;
+			line-height: 1.25;
+		}
+		.install__cell:where([data-column])::before {
+			content: attr(data-column) ' ';
 		}
 		.install__last {
-			display: block;
-			margin-block: 0.1em 0.55em;
-			font-size: 0.68em;
+			font-weight: var(--so-text-h3-weight);
 		}
 		.install__try:where(.install--layout-stage.install--has-figure *) {
 			order: 3;
