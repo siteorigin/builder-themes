@@ -203,7 +203,105 @@
 			"title": "اختر موعداً للمكالمة"
 		},
 		"variants": {
+			"tone": "inverse",
+			"layout": "media-start"
+		}
+	},
+	"rail": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar"
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"reversed": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"introPosition": "center"
+		},
+		"variants": {
+			"layout": "media-start",
 			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
+	},
+	"above": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "above",
+			"tone": "muted"
+		}
+	},
+	"pinned": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"introPosition": "sticky",
+			"size": "fixed",
+			"height": 920
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"empty-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "muted"
+		}
+	},
+	"narrow-placement": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "26rem",
+					"var:introShare": 3
+				}
+			}
 		}
 	}
 }

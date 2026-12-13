@@ -21,6 +21,8 @@
 		size = '16:9',
 		height = 480,
 		clickToLoad = true,
+		introPosition = 'top',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_editing,
@@ -38,6 +40,7 @@
 <section
 	class={[
 		'embed-section', 'so-section', `embed-section--tone-${variant_tone}`,
+		`embed-section--layout-${variant_layout}`, `embed-section--intro-${introPosition}`,
 		size === 'fixed' && 'embed-section--fixed',
 		size === 'fixed' && height <= 200 && 'embed-section--compact',
 		so_o?.root, className
@@ -80,15 +83,11 @@
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
-	.embed-section__main {
-		min-width: 0;
-	}
-	.embed-section__main:where(:empty) {
-		display: none;
-	}
 	.embed-section__inner {
 		--embed-section-split: 4;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		container-type: inline-size;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -96,6 +95,7 @@
 	}
 	.embed-section__intro {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		justify-items: start;
 		gap: var(--so-space-sm);
@@ -184,19 +184,51 @@
 			padding: var(--so-space-sm);
 		}
 	}
+	:where(.embed-section--layout-above) .embed-section__intro {
+		justify-items: center;
+		text-align: center;
+	}
+	.embed-section__intro,
+	.embed-section__main {
+		grid-column: 1 / -1;
+		min-width: 0;
+	}
+	/* A placement can be much narrower than the site. The two sides share
+	   one row only when the container has room and both have content. */
 	@media (min-width: 1024px) {
-		.embed-section__inner:where(:has(> .embed-section__intro)) {
+		:where(.embed-section--layout-default, .embed-section--layout-media-start) .embed-section__inner:where(:has(> .embed-section__intro):has(> .embed-section__main)) {
 			--embed-section-columns: max(2, var(--so-grid-columns));
 			--embed-section-rail: round(max(1, min(var(--embed-section-columns) - 1, var(--embed-section-columns) * var(--embed-section-split) / 12)), 1);
 			grid-template-columns: repeat(var(--embed-section-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 3%);
 			align-items: start;
 		}
-		.embed-section__intro {
-			grid-column: 1 / span var(--embed-section-rail);
+		@container (min-width: 46rem) {
+			:where(.embed-section--layout-default) .embed-section__intro:where(:not(:only-child)) {
+				grid-column: 1 / span var(--embed-section-rail);
+			}
+			:where(.embed-section--layout-default) .embed-section__main:where(:not(:only-child)) {
+				grid-column: calc(var(--embed-section-rail) + 1) / -1;
+			}
+			:where(.embed-section--layout-media-start) .embed-section__intro:where(:not(:only-child)) {
+				grid-column: calc(var(--embed-section-columns) - var(--embed-section-rail) + 1) / -1;
+				grid-row: 1;
+			}
+			:where(.embed-section--layout-media-start) .embed-section__main:where(:not(:only-child)) {
+				grid-column: 1 / span calc(var(--embed-section-columns) - var(--embed-section-rail));
+				grid-row: 1;
+			}
+			:where(.embed-section--intro-center:not(.embed-section--layout-above)) .embed-section__intro {
+				align-self: center;
+			}
 		}
-		:where(.embed-section__inner:has(> .embed-section__intro)) .embed-section__main {
-			grid-column: calc(var(--embed-section-rail) + 1) / -1;
+	}
+	@media screen and (min-width: 1024px) and (min-height: 480px) {
+		@container (min-width: 46rem) {
+			:where(.embed-section--intro-sticky:not(.embed-section--layout-above)) .embed-section__intro:where(:not(:only-child)) {
+				position: sticky;
+				top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+			}
 		}
 	}
 </style>

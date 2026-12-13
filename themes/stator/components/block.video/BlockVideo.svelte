@@ -169,7 +169,7 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--video-block-muted);
 	}
-	:where(.video-block__screen) :global(.so-video__note) {
+	.video-block__screen :global(:where(.so-video__note)) {
 		opacity: 1;
 	}
 	/* Keep the play label readable even over a white product screen on hover. */

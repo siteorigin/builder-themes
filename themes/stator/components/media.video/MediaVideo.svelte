@@ -24,6 +24,8 @@
 		transcript = [],
 		transcriptLabel = 'Transcript',
 		transcriptOpen = false,
+		introPosition = 'top',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_editing,
@@ -39,7 +41,11 @@
 
 {#if video || so_editing || has(transcript) || (headingLevel === 'h1' && has(heading))}
 <section
-	class={['video', 'so-section', `video--tone-${variant_tone}`, so_o?.root, className]}
+	class={[
+		'video', 'so-section', `video--tone-${variant_tone}`,
+		`video--layout-${variant_layout}`, `video--intro-${introPosition}`,
+		so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['video__inner', so_o?.container]}>
@@ -98,6 +104,8 @@
 	.video__inner {
 		--video-split: 4;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		container-type: inline-size;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -105,6 +113,7 @@
 	}
 	.video__intro {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		justify-items: start;
 		gap: var(--so-space-sm);
@@ -224,26 +233,63 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--video-muted);
 	}
-	:where(.video__screen) :global(.so-video__note) {
+	.video__screen :global(:where(.so-video__note)) {
 		opacity: 1;
 	}
 	/* Keep the play label readable even over a white product screen on hover. */
 	:where(.video__screen) :global(.so-video__poster) {
 		opacity: 0.62;
 	}
+	:where(.video--layout-above) .video__transcript {
+		width: 100%;
+		max-width: var(--so-container-reading);
+		margin-inline: auto;
+	}
+	:where(.video--layout-above) .video__intro {
+		justify-items: center;
+		text-align: center;
+	}
+	.video__intro,
+	.video__main {
+		grid-column: 1 / -1;
+		min-width: 0;
+	}
+	/* A placement can be much narrower than the site. The two sides share
+	   one row only when the container has room and both have content. */
 	@media (min-width: 1024px) {
-		.video__inner:where(:has(> .video__intro)) {
+		:where(.video--layout-default, .video--layout-media-start) .video__inner:where(:has(> .video__intro):has(> .video__main)) {
 			--video-columns: max(2, var(--so-grid-columns));
 			--video-rail: round(max(1, min(var(--video-columns) - 1, var(--video-columns) * var(--video-split) / 12)), 1);
 			grid-template-columns: repeat(var(--video-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 3%);
 			align-items: start;
 		}
-		.video__intro {
-			grid-column: 1 / span var(--video-rail);
+		@container (min-width: 46rem) {
+			:where(.video--layout-default) .video__intro:where(:not(:only-child)) {
+				grid-column: 1 / span var(--video-rail);
+			}
+			:where(.video--layout-default) .video__main:where(:not(:only-child)) {
+				grid-column: calc(var(--video-rail) + 1) / -1;
+			}
+			:where(.video--layout-media-start) .video__intro:where(:not(:only-child)) {
+				grid-column: calc(var(--video-columns) - var(--video-rail) + 1) / -1;
+				grid-row: 1;
+			}
+			:where(.video--layout-media-start) .video__main:where(:not(:only-child)) {
+				grid-column: 1 / span calc(var(--video-columns) - var(--video-rail));
+				grid-row: 1;
+			}
+			:where(.video--intro-center:not(.video--layout-above)) .video__intro {
+				align-self: center;
+			}
 		}
-		:where(.video__inner:has(> .video__intro)) .video__main {
-			grid-column: calc(var(--video-rail) + 1) / -1;
+	}
+	@media screen and (min-width: 1024px) and (min-height: 480px) {
+		@container (min-width: 46rem) {
+			:where(.video--intro-sticky:not(.video--layout-above)) .video__intro:where(:not(:only-child)) {
+				position: sticky;
+				top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+			}
 		}
 	}
 </style>

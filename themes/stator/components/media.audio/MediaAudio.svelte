@@ -25,6 +25,8 @@
 		transcriptOpen = false,
 		showDownload = false,
 		downloadLabel = 'Download',
+		introPosition = 'top',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_editing,
@@ -45,7 +47,11 @@
 <!-- With nothing to play or read the section leaves a published page, unless its heading is the page’s title. -->
 {#if so_editing || (headingLevel === 'h1' && has(heading)) || src || has(transcript)}
 <section
-	class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]}
+	class={[
+		'audio', 'so-section', `audio--tone-${variant_tone}`,
+		`audio--layout-${variant_layout}`, `audio--intro-${introPosition}`,
+		so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['audio__inner', so_o?.container]}>
@@ -58,7 +64,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['audio__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(title) || has(artist) || src || has(transcript) || download}
+		{#if so_editing || src || has(transcript)}
 			<figure class={['audio__recording', so_o?.card]}>
 				{#if has(title) || has(artist)}
 					<figcaption class={['audio__caption', so_o?.captionGroup]}>
@@ -104,6 +110,7 @@
 	.audio__inner {
 		--audio-split: 4;
 		display: grid;
+		container-type: inline-size;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -251,19 +258,54 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: uppercase;
 	}
+	:where(.audio--layout-above) .audio__inner {
+		max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter));
+	}
+	:where(.audio--layout-above) .audio__intro {
+		justify-items: center;
+		text-align: center;
+	}
+	.audio__intro,
+	.audio__recording {
+		grid-column: 1 / -1;
+		min-width: 0;
+	}
+	/* A placement can be much narrower than the site. The two sides share
+	   one row only when the container has room and both have content. */
 	@media (min-width: 1024px) {
-		.audio__inner:where(:has(> .audio__intro)) {
+		:where(.audio--layout-default, .audio--layout-media-start) .audio__inner:where(:has(> .audio__intro):has(> .audio__recording)) {
 			--audio-columns: max(2, var(--so-grid-columns));
 			--audio-rail: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * var(--audio-split) / 12)), 1);
 			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 3%);
 			align-items: start;
 		}
-		.audio__intro {
-			grid-column: 1 / span var(--audio-rail);
+		@container (min-width: 46rem) {
+			:where(.audio--layout-default) .audio__intro:where(:not(:only-child)) {
+				grid-column: 1 / span var(--audio-rail);
+			}
+			:where(.audio--layout-default) .audio__recording:where(:not(:only-child)) {
+				grid-column: calc(var(--audio-rail) + 1) / -1;
+			}
+			:where(.audio--layout-media-start) .audio__intro:where(:not(:only-child)) {
+				grid-column: calc(var(--audio-columns) - var(--audio-rail) + 1) / -1;
+				grid-row: 1;
+			}
+			:where(.audio--layout-media-start) .audio__recording:where(:not(:only-child)) {
+				grid-column: 1 / span calc(var(--audio-columns) - var(--audio-rail));
+				grid-row: 1;
+			}
+			:where(.audio--intro-center:not(.audio--layout-above)) .audio__intro {
+				align-self: center;
+			}
 		}
-		:where(.audio__inner:has(> .audio__intro)) .audio__recording {
-			grid-column: calc(var(--audio-rail) + 1) / -1;
+	}
+	@media screen and (min-width: 1024px) and (min-height: 480px) {
+		@container (min-width: 46rem) {
+			:where(.audio--intro-sticky:not(.audio--layout-above)) .audio__intro:where(:not(:only-child)) {
+				position: sticky;
+				top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+			}
 		}
 	}
 </style>

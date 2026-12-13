@@ -344,7 +344,8 @@
 			"transcriptOpen": true
 		},
 		"variants": {
-			"tone": "inverse"
+			"tone": "inverse",
+			"layout": "media-start"
 		}
 	},
 	"long-label": {
@@ -419,6 +420,331 @@
 				"base": {
 					"aspectRatio": "1/1"
 				}
+			}
+		}
+	},
+	"rail": {
+		"props": {
+			"eyebrow": "Walkthrough",
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"reversed": {
+		"props": {
+			"eyebrow": "Walkthrough",
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true,
+			"introPosition": "center"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
+	},
+	"above": {
+		"props": {
+			"eyebrow": "Walkthrough",
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true,
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "above",
+			"tone": "muted"
+		}
+	},
+	"pinned": {
+		"props": {
+			"eyebrow": "Walkthrough",
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true,
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"empty-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true,
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "muted"
+		}
+	},
+	"narrow-placement": {
+		"props": {
+			"eyebrow": "Walkthrough",
+			"heading": "Taskline in two minutes",
+			"lead": "A short tour of the board, the timeline and the review queue.",
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true,
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "26rem",
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"title-alone": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "The Taskline story",
+			"title": "Episode 1",
+			"url": {
+				"url": ""
 			}
 		}
 	}
