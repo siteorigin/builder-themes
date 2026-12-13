@@ -33,6 +33,7 @@ const VARIATIONS: StyleVariation[] = [
     tags: ['warm', 'sand', 'brown', 'craft', 'home'],
     tokens: {
       'space.empty-rail': '0px',
+      'space.lost-shirts': '0px',
       'space.empty-table': 'clamp(13rem, 25vw, 23rem)',
       'color.background': '#fcf7f0',
       'color.surface': '#fffdf9',
@@ -72,6 +73,7 @@ const VARIATIONS: StyleVariation[] = [
     tags: ['fresh', 'blue', 'light', 'beauty', 'calm'],
     tokens: {
       'space.empty-rail': '0px',
+      'space.lost-shirts': '0px',
       'space.empty-jar': 'clamp(13rem, 25vw, 23rem)',
       'color.background': '#ffffff',
       'color.surface-alt': '#e9f3f5',
@@ -105,6 +107,8 @@ const VARIATIONS: StyleVariation[] = [
     tags: ['bright', 'orange', 'bold', 'coffee', 'food'],
     tokens: {
       'space.empty-rail': '0px',
+      'space.lost-shirts': '0px',
+      'space.lost-cups': 'clamp(12rem, 24vw, 22rem)',
       'space.empty-bag': 'clamp(13rem, 25vw, 23rem)',
       'color.background': '#fff7ec',
       'color.surface': '#fffdf8',
@@ -147,6 +151,9 @@ const VARIATIONS: StyleVariation[] = [
     tags: ['cool', 'dark', 'navy', 'blue', 'technical'],
     tokens: {
       'space.empty-rail': '0px',
+      'space.lost-shirts': '0px',
+      'space.lost-tapes': 'clamp(10rem, 21vw, 20rem)',
+      'space.empty-box': 'clamp(13rem, 25vw, 23rem)',
       'color.background': '#142944',
       'color.surface': '#1b3556',
       'color.surface-alt': '#1a3353',

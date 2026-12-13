@@ -79,8 +79,8 @@ const ALL_PANELS = (root = '') => {
  * the colours drawn on dark and brand grounds, the image viewer, the carousel controls, reduced motion and print.
  * A theme's stylesheet starts with its own title line, then this, then any rules of its own.
  */
-import { EMPTY_BAG, EMPTY_JAR, EMPTY_RAIL, EMPTY_TABLE } from './empty-cart';
-import { MISSING_DROP, MISSING_STOOL } from './not-found';
+import { EMPTY_BAG, EMPTY_BOX, EMPTY_JAR, EMPTY_RAIL, EMPTY_TABLE } from './empty-cart';
+import { MISSING_CUP, MISSING_DROP, MISSING_SHIRT, MISSING_STOOL, MISSING_TAPE } from './not-found';
 export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
@@ -747,7 +747,7 @@ const CART_SKIN = `.so-cart-page {
 `;
 
 /** How tall the empty cart's drawing stands: only one of them has a height in any one look. */
-const EMPTY_DRAWINGS = [[EMPTY_RAIL, 'rail'], [EMPTY_TABLE, 'table'], [EMPTY_JAR, 'jar'], [EMPTY_BAG, 'bag']] as const;
+const EMPTY_DRAWINGS = [[EMPTY_RAIL, 'rail'], [EMPTY_TABLE, 'table'], [EMPTY_JAR, 'jar'], [EMPTY_BAG, 'bag'], [EMPTY_BOX, 'box']] as const;
 const emptyHeight = (share: number): string => `${share} * (${EMPTY_DRAWINGS.map(([, id]) => `var(--so-space-empty-${id}, 0px)`).join(' + ')})`;
 const emptyGround = (share: number): string => `${EMPTY_DRAWINGS.map(([art, id]) => `${art} 50% 100% / auto calc(${share} * var(--so-space-empty-${id}, 0px)) no-repeat`).join(', ')}, var(--so-color-campaign, var(--so-color-surface-alt))`;
 
@@ -785,8 +785,16 @@ const ARCHIVE_SKIN = `.so-archive__grid.so-archive__grid .so-archive__card.so-ar
 }
 `;
 
+const LOST_DRAWINGS = [[MISSING_SHIRT, 'shirts'], [MISSING_STOOL, 'furniture'], [MISSING_DROP, 'drops'], [MISSING_CUP, 'cups'], [MISSING_TAPE, 'tapes']] as const;
+const lostHeight = LOST_DRAWINGS.map(([, id]) => `var(--so-space-lost-${id}, 0px)`).join(' + ');
+const lostGround = LOST_DRAWINGS.map(([art, id]) => `${art} 50% 100% / auto var(--so-space-lost-${id}, 0px) no-repeat`).join(', ');
+
 /** The page a wrong address shows: the same few words, as a poster on the shop's own ground, over its drawing when it has one. */
-const NOT_FOUND_SKIN = `.so-not-found.so-not-found.so-not-found { display: flex; align-items: flex-end; min-height: min(72svh, 48rem); padding-block-end: calc(var(--so-space-section) + var(--so-space-lost-furniture, 0px) + var(--so-space-lost-drops, 0px)); background: ${MISSING_STOOL} 50% 100% / auto var(--so-space-lost-furniture, 0px) no-repeat, ${MISSING_DROP} 50% 100% / auto var(--so-space-lost-drops, 0px) no-repeat, var(--so-color-campaign, var(--so-color-surface-alt)); }
+const NOT_FOUND_SKIN = `.so-not-found.so-not-found.so-not-found {
+  display: flex; align-items: flex-end; min-height: min(72svh, 48rem);
+  padding-block-end: calc(var(--so-space-section) + ${lostHeight});
+  background: ${lostGround}, var(--so-color-campaign, var(--so-color-surface-alt));
+}
 .so-not-found .so-not-found__inner.so-not-found__inner { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
 .so-not-found .so-not-found__heading.so-not-found__heading { font-size: clamp(3.25rem, 13vw, 13rem); line-height: 0.92; text-wrap: balance; }
 .so-not-found .so-not-found__message.so-not-found__message { max-width: 36ch; margin-block-start: var(--so-space-lg); }

@@ -227,6 +227,13 @@ export const BARROW_TOKENS: TokenDef[] = [
     description: 'How far campaign pictures and panels stand in from the screen’s edges. At 0 they run edge to edge.'
   },
   {
+    id: 'space.lost-shirts',
+    label: 'Wrong address: shirts',
+    group: 'space',
+    value: 'clamp(12rem, 24vw, 22rem)',
+    description: 'How tall the rail with a missing shirt stands under “Page not found”. At 0 there is no drawing.'
+  },
+  {
     id: 'space.lost-furniture',
     label: 'Wrong address: furniture',
     group: 'space',
@@ -239,6 +246,20 @@ export const BARROW_TOKENS: TokenDef[] = [
     group: 'space',
     value: '0px',
     description: 'How tall a drawing of clear drops with one gone stands under “Page not found”. At 0 there is none.'
+  },
+  {
+    id: 'space.lost-cups',
+    label: 'Wrong address: coffee cups',
+    group: 'space',
+    value: '0px',
+    description: 'How tall the counter with a missing cup stands under “Page not found”. At 0 there is no drawing.'
+  },
+  {
+    id: 'space.lost-tapes',
+    label: 'Wrong address: cassettes',
+    group: 'space',
+    value: '0px',
+    description: 'How tall the row with a missing tape stands under “Page not found”. At 0 there is no drawing.'
   },
   {
     id: 'space.empty-rail',
@@ -267,6 +288,13 @@ export const BARROW_TOKENS: TokenDef[] = [
     group: 'space',
     value: '0px',
     description: 'How tall a drawing of an empty coffee bag stands in an empty cart. At 0 there is none.'
+  },
+  {
+    id: 'space.empty-box',
+    label: 'Empty cart: shipping carton',
+    group: 'space',
+    value: '0px',
+    description: 'How tall the open carton stands in an empty cart. At 0 there is no drawing.'
   },
   {
     id: 'space.button-secondary-edge',
