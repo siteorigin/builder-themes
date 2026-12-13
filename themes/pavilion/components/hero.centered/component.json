@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.centered",
 	"contractVersion": 1,
-	"name": "Centered hero",
-	"description": "A type-first opening for a page: a start-aligned statement with the routes beneath it (one primary action and a quiet route) and one practical line on a hairline. No picture.",
+	"name": "Statement hero",
+	"description": "A large headline with an introduction, two actions and one practical line. Centre a short invitation or put the ways to take part beside a longer statement.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -10,7 +10,10 @@
 		"intro",
 		"headline",
 		"landing",
-		"top"
+		"top",
+		"centred",
+		"statement",
+		"type"
 	],
 	"icon": "text-align-center",
 	"properties": {
@@ -25,7 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Help with food, bills and company",
+			"default": "A place at the table",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -82,7 +85,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Drop in, ask a question, and we will help you find the next step.",
+			"default": "Bring a neighbour or come on your own. We cook together on Wednesdays and sit down to eat at noon.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -92,7 +95,8 @@
 			"label": "Primary button label",
 			"default": "",
 			"group": "Actions",
-			"maxLength": 72
+			"maxLength": 72,
+			"description": "Add both words and a destination to show this button."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -108,7 +112,8 @@
 			"label": "Secondary route label",
 			"default": "",
 			"group": "Actions",
-			"maxLength": 72
+			"maxLength": 72,
+			"description": "Add both words and a destination to show this link."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -122,10 +127,11 @@
 		"note": {
 			"type": "string",
 			"label": "Practical line",
-			"default": "Drop-in sessions run Tuesday to Saturday, 9:00 to 16:00.",
-			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
+			"default": "Millbrook Community Hall, 12 Cedar Lane · Lunch from noon to 2 pm",
+			"description": "One practical line under a rule. Use it for a time, a price or where to meet.",
 			"group": "Actions",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 240
 		}
 	},
 	"copyFields": [
@@ -136,6 +142,35 @@
 		"secondaryLabel",
 		"note"
 	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copyColumn",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copyColumn",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -278,7 +313,7 @@
 					"css": "--centered-heading-share",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the text, from desktop up, in Statement beside routes; the text takes the rest.",
+					"description": "The share of twelve columns for the heading in Statement beside routes on large screens.",
 					"min": 5,
 					"max": 8,
 					"step": 1,
@@ -414,7 +449,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page opening"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -435,8 +470,11 @@
 				"default": {
 					"label": "Statement above routes"
 				},
-				"start": {
+				"split": {
 					"label": "Statement beside routes"
+				},
+				"centered": {
+					"label": "Centred"
 				}
 			}
 		}

@@ -1,25 +1,22 @@
 <script>
 	/**
-	 * Type-first hero. The strong move: the statement is the whole picture. A start-aligned heading and lead on the
-	 * page's own left edge, the routes beneath it (one primary action, a quiet route after it) and one practical line
-	 * on a hairline under them. It is named for the centre it no longer takes: a block of text read from one edge is
-	 * easier to find than one centred. Layout "Statement beside routes" sets the heading in the first columns of the
-	 * page and the lead, actions and note in the last, from desktop up; a phone reads the same order either way.
+	 * The headline is the picture. Keep its practical line on a rule beneath it. A longer statement can
+	 * stand beside the ways to take part, but only while there is something on each side.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = 'Open Hands Initiative',
-		heading = 'Help with food, bills and company',
+		heading = 'A place at the table',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'Drop in, ask a question, and we will help you find the next step.',
+		lead = 'Bring a neighbour or come on your own. We cook together on Wednesdays and sit down to eat at noon.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'Drop-in sessions run Tuesday to Saturday, 9:00 to 16:00.',
+		note = 'Millbrook Community Hall, 12 Cedar Lane · Lunch from noon to 2 pm',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -36,7 +33,9 @@
 	const hasPrimary = $derived(has(primaryLabel) && has(primaryLink));
 	const hasSecondary = $derived(has(secondaryLabel) && has(secondaryLink));
 	const hasActions = $derived(hasPrimary || hasSecondary);
-	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
+	const hasCopy = $derived(has(lead) || hasActions || has(note));
+	const hasContent = $derived(has(eyebrow) || has(heading) || hasCopy);
+	const split = $derived(variant_layout === 'split' && has(heading) && hasCopy);
 	// Cleared of everything (and with no background picture), a published page leaves the section out; the editor keeps it.
 	const shown = $derived(hasContent || !!so_px?.root || !!so_editing);
 </script>
@@ -49,7 +48,7 @@
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 	<div class={['hero__container', so_o?.container]}>
 		{#if hasContent}
-			<div class={['hero__content', so_o?.content]}>
+			<div class={['hero__content', split && 'hero__content--paired', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<div class={['hero__title', so_o?.titleColumn]}>
@@ -61,7 +60,7 @@
 						>{heading}</svelte:element>
 					</div>
 				{/if}
-				{#if has(lead) || hasActions || has(note)}
+				{#if hasCopy}
 					<div class={['hero__copy', so_o?.copyColumn]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
@@ -113,7 +112,7 @@
 		color: var(--so-color-on-brand);
 	}
 
-	/* The Container part: the page's content width. Everything inside starts on its start edge. */
+	/* All three arrangements sit inside the same page margins. */
 	.hero__container {
 		width: 100%;
 		max-width: var(--so-container-content);
@@ -129,6 +128,19 @@
 		align-items: start;
 		gap: var(--so-space-xs);
 		max-width: 52rem;
+		overflow-wrap: anywhere;
+	}
+	:where(.hero--layout-centered) .hero__content {
+		margin-inline: auto;
+		align-items: center;
+		text-align: center;
+	}
+	:where(.hero--layout-centered) .hero__heading,
+	:where(.hero--layout-centered) .hero__lead {
+		text-wrap: balance;
+	}
+	:where(.hero--layout-centered) .hero__actions {
+		justify-content: center;
 	}
 
 	/* One over the other, the heading and the copy are lines of the one column; beside each other, columns of their own. */
@@ -186,6 +198,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
+		max-width: 100%;
 		gap: var(--so-space-xs) var(--so-space-lg);
 		width: 100%;
 		margin-block-start: var(--so-space-lg);
@@ -197,8 +210,9 @@
 		display: inline-block;
 		align-self: start;
 		width: auto;
+		max-width: 100%;
 		min-height: 44px;
-		padding-block: 0.8em;
+		padding-block: var(--so-space-sm);
 		color: var(--so-surface-ink, var(--so-color-brand));
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
@@ -211,7 +225,7 @@
 		display: inline-block;
 		content: '→';
 		content: '→' / '';
-		margin-inline-start: 0.4em;
+		margin-inline-start: var(--so-space-xs);
 	}
 	:where(.hero__actions) :global(.hero__route):where(:dir(rtl))::after {
 		content: '←';
@@ -250,6 +264,17 @@
 		color: color-mix(in srgb, var(--so-color-on-brand) 90%, var(--so-color-brand));
 	}
 
+	/* A section reduced to one note or one button needs no gap before it. */
+	:where(.hero__copy:only-child) .hero__actions:where(:first-child),
+	:where(.hero__copy:only-child) .hero__note:where(:first-child),
+	:where(.hero__copy:only-child) .hero__lead:where(:first-child) {
+		margin-block-start: 0;
+	}
+	:where(.hero__copy:only-child) .hero__note:where(:first-child) {
+		padding-block-start: 0;
+		border: none;
+	}
+
 	@media (min-width: 600px) {
 		.hero__actions {
 			flex-direction: row;
@@ -269,7 +294,7 @@
 	   last, from the heading's first line. Each column is as tall as its own words, so a tall heading never stretches the
 	   gaps between the lead, the actions and the note. */
 	@media (min-width: 1024px) {
-		:where(.hero--layout-start) .hero__content {
+		.hero__content:where(.hero__content--paired) {
 			display: grid;
 			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--centered-heading-share) / 12) minmax(0, 1fr);
 			align-items: start;
@@ -277,18 +302,18 @@
 			row-gap: 0;
 			max-width: none;
 		}
-		:where(.hero--layout-start) .hero__eyebrow {
+		:where(.hero__content--paired) .hero__eyebrow {
 			grid-column: 1;
 			grid-row: 1;
 			margin-block-end: var(--so-space-xs);
 		}
-		:where(.hero--layout-start) .hero__title {
+		:where(.hero__content--paired) .hero__title {
 			display: block;
 			grid-column: 1;
 			grid-row: 2;
 			min-width: 0;
 		}
-		:where(.hero--layout-start) .hero__copy {
+		:where(.hero__content--paired) .hero__copy {
 			display: flex;
 			flex-direction: column;
 			row-gap: inherit;
@@ -296,10 +321,10 @@
 			grid-row: 2;
 			min-width: 0;
 		}
-		:where(.hero--layout-start) .hero__heading {
+		:where(.hero__content--paired) .hero__heading {
 			max-width: 12em;
 		}
-		:where(.hero--layout-start) .hero__lead {
+		:where(.hero__content--paired) .hero__lead {
 			margin-block-start: var(--so-space-xs);
 		}
 	}
@@ -311,5 +336,9 @@
 	:where(.hero--tone-default) .hero__note,
 	:where(.hero--tone-default) .hero__lead {
 		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	:where(.hero--layout-centered .hero__actions) :global(.hero__route) {
+		align-self: center;
+		text-align: center;
 	}
 </style>

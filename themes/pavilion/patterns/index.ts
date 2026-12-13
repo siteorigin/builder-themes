@@ -33,7 +33,7 @@ const VISIT_ROWS = [
 export const PAVILION_PATTERNS: Pattern[] = [
   // Openings.
   pattern({ id: 'hero-with-routes', name: 'Opening with routes', description: 'A type-led opening with two buttons, then routes for each kind of visitor.', category: 'hero', tags: ['hero', 'routes', 'audiences', 'opening', 'home'] }, (b) => [
-    b.place('hero.centered', { eyebrow: '', heading: 'Help and company for the people next door', lead: 'Weekly sessions, a shared lunch and a garden on Cedar Lane, open to everyone nearby.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved'), secondaryLabel: 'About us', secondaryLink: pageLink('about'), note: '' }, { variant: { layout: 'start' } }),
+    b.place('hero.centered', { eyebrow: '', heading: 'Help and company for the people next door', lead: 'Weekly sessions, a shared lunch and a garden on Cedar Lane, open to everyone nearby.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved'), secondaryLabel: 'About us', secondaryLink: pageLink('about'), note: '' }, { variant: { layout: 'split' } }),
     b.place('routes.audience', { heading: 'Find your way in', items: ROUTES })
   ]),
   pattern({ id: 'hero-with-visit-information', name: 'Opening with practical information', description: 'A split opening with a statement and one action, then where, when and how to get there in a ruled panel.', category: 'hero', tags: ['hero', 'visit', 'practical', 'where and when', 'opening'] }, (b) => [

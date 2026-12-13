@@ -101,7 +101,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
 
   // Home pages.
   pageLayout({ id: 'home-routes', name: 'Home: routes', description: 'A type-led opening with two buttons, routes for each kind of visitor, what you do, the practical information and a closing call.', category: 'home', tags: ['home', 'routes', 'audiences', 'charity', 'community', 'organisation'] }, (b) => [
-    b.place('hero.centered', { eyebrow: '', heading: 'Help and company for the people next door', lead: 'Weekly sessions, a shared lunch and a garden on Cedar Lane, open to everyone nearby.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved'), secondaryLabel: 'About us', secondaryLink: pageLink('about'), note: '' }, { variant: { layout: 'start' } }),
+    b.place('hero.centered', { eyebrow: '', heading: 'Help and company for the people next door', lead: 'Weekly sessions, a shared lunch and a garden on Cedar Lane, open to everyone nearby.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved'), secondaryLabel: 'About us', secondaryLink: pageLink('about'), note: '' }, { variant: { layout: 'split' } }),
     b.place('routes.audience', {
       heading: 'Find your way in',
       lead: 'Choose the one that sounds most like you.',
