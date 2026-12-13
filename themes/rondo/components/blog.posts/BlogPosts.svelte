@@ -71,7 +71,7 @@
 	// The entries' titles sit a level under the section's heading; with no heading shown, they take the level it would
 	// have had, so the page's outline skips none.
 	const titleLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const entries = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
 	/**
 	 * The layout drawn: the one chosen, except that a pictured layout whose entries have no covers at all (a site made
 	 * without pictures, or a collection that has none yet) is drawn as the Text only index, whose ruled, numbered rows
@@ -131,8 +131,11 @@
 				{#each entries as item, index (item.id)}
 					{@const first = layout === 'featured' && index === 0}
 					{@const image = pictured && has(item.image)}
-					{@const meta = (showCategories && has(item.category)) || (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
-					<li class={['posts__item', first && 'posts__item--lead', pictured && !image && 'posts__item--bare']}>
+					{@const credits = (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
+					{@const meta = credits || (showCategories && has(item.category))}
+					{@const paired = image && index > 0 && layout !== 'masonry'}
+					{@const details = credits || (showCategories && String(item.category ?? '').length > 16)}
+					<li class={['posts__item', first && 'posts__item--lead', pictured && !image && 'posts__item--bare', paired && 'posts__item--paired', paired && details && 'posts__item--details']}>
 						<article
 							class={[
 								'posts__card',
@@ -378,7 +381,7 @@
 	/* The cue's words wrap within a bounded width rather than pushing the labels off the line; the arrow keeps its place. */
 	.posts__go {
 		flex: none;
-		max-inline-size: 12em;
+		max-inline-size: min(12em, 100%);
 		display: inline-flex;
 		align-items: baseline;
 		text-align: end;
@@ -491,6 +494,8 @@
 	.posts__more:where(.posts__go *) {
 		flex: 0 1 auto;
 		min-width: 0;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -1160,12 +1165,13 @@
 	/*
 	 * Each tile and each row of the Text only index is one link under any pointer: its title covers it (the picture, the
 	 * meta, the excerpt and the cue, which the link covers), and the keyboard's ring goes round the tile rather than
-	 * the title. Nothing else in a tile is a link, so nothing needs lifting above the cover. An index row's title is a
-	 * fingertip tall however short it is (WCAG 2.5.5's 44 px); a pictured tile is itself far larger.
+	 * the title. Nothing else in a tile is a link, so nothing needs lifting above the cover. Keep a short title itself a
+	 * fingertip tall too, even without the cover, so it works as an ordinary link in every layout.
 	 */
-	:where(.posts--layout-text .posts__card) :global(a.posts__title) {
+	:where(.posts__card) :global(a.posts__title) {
 		display: block;
 		min-height: 44px;
+		min-width: min(44px, 100%);
 		align-content: center;
 	}
 	.posts__card {
@@ -1276,56 +1282,68 @@
 	 * and the title, the premise across both, so three projects are read in two screens. Last, over each layout's own rules.
 	 */
 	@container posts (max-width: 479.98px) {
-		.posts__item:where(.posts:not(.posts--layout-text, .posts--layout-masonry) *):where(:not(:first-child, .posts__item--bare)) {
+		.posts__item--paired {
 			display: block;
 			grid-column: 1 / -1;
 			grid-row: auto;
 		}
-		.posts__card:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+		.posts__card:where(.posts__item--paired *) {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			grid-template-rows: auto 1fr auto;
 			gap: 0 var(--so-space-sm);
 		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare)) .posts__body {
+		:where(.posts__item--paired) .posts__body {
 			display: contents;
 		}
-		.posts__head:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *),
-		.posts__title-heading:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+		.posts__head:where(.posts__item--paired *),
+		.posts__title-heading:where(.posts__item--paired *) {
 			grid-column: 2;
 		}
 		/* The arrow keeps the labels' first line; a long list of labels wraps beside it. */
-		.posts__head:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+		.posts__head:where(.posts__item--paired *) {
 			flex-wrap: nowrap;
 			column-gap: var(--so-space-xs);
 		}
-		.posts__go:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+		.posts__go:where(.posts__item--paired *) {
 			padding-inline-start: 0;
 		}
-		.posts__labels:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+		.posts__labels:where(.posts__item--paired *) {
 			flex-basis: 0;
 		}
-		.posts__media:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+		.posts__media:where(.posts__item--paired *) {
 			grid-column: 1;
 			grid-row: 1 / span 2;
 			margin-block-start: 0;
 		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare)) .posts__text {
+		:where(.posts__item--paired) .posts__text {
 			grid-column: 1 / -1;
 			grid-row: 3;
 			margin-block-start: var(--so-space-sm);
 		}
+		/* A credit, date or long category deserves the full line above a small picture. The title still
+		   sits beside the picture, and the premise starts under both. */
+		:where(.posts__item--details) .posts__head {
+			grid-column: 1 / -1;
+			margin-block-end: var(--so-space-sm);
+		}
+		:where(.posts__item--details) .posts__title-heading {
+			margin-block-start: 0;
+		}
+		:where(.posts__item--details) .posts__media {
+			grid-row: 2;
+		}
 		/* Beside its picture the cue is the arrow alone; the title is the link. */
-		.posts__more:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+		.posts__more:where(.posts__item--paired *) {
 			display: none;
 		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare)) :global(.posts__title) {
+		:where(.posts__item--paired) :global(.posts__title) {
 			font-size: min(calc(var(--so-text-h2-size) * 0.76), 7.2cqi);
 		}
 	}
 	/* On the narrowest phones the labels need the arrow's place to keep their words whole. */
 	@container posts (max-width: 329.98px) {
-		.posts__go:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+		.posts__go:where(.posts__item--paired:not(.posts__item--details) *) {
 			display: none;
 		}
 	}
