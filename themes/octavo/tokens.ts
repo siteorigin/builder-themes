@@ -52,6 +52,8 @@ export const OCTAVO_TOKENS: TokenDef[] = [
 
   // Text styles. Headlines are heavy, tight and sans, cut to stand beside an illustration; reading text is a serif at 19px.
   { id: 'text.display', label: 'Lead headline', group: 'text', value: { family: display, size: 'clamp(2.375rem, 1.74rem + 2.75vw, 4.125rem)', lineHeight: '1', weight: 800, tracking: '-0.03em' } },
+  // A title set in the reading face on a book jacket or in the sky of a landscape.
+  { id: 'text.book', label: 'Book title', group: 'text', value: { family: body, size: 'clamp(4rem, 3rem + 4.75vw, 7.125rem)', lineHeight: '0.9', weight: 500, tracking: '-0.03em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.72rem + 2.35vw, 3.75rem)', lineHeight: '1.02', weight: 800, tracking: '-0.028em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.7rem, 1.46rem + 1.05vw, 2.375rem)', lineHeight: '1.08', weight: 800, tracking: '-0.022em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.3rem, 1.24rem + 0.28vw, 1.5rem)', lineHeight: '1.16', weight: 700, tracking: '-0.012em' } },

@@ -19,7 +19,7 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "A novel",
 			"group": "Text",
 			"sampleDefault": true
@@ -81,20 +81,45 @@
 				"alt": ""
 			},
 			"group": "Cover",
-			"description": "The book’s cover, shown whole in its own proportions (a trade cover is 2:3) and never cropped. Leave it empty and the entry is set on type alone, from the start edge."
+			"description": "A whole cover for the catalogue or jacket. For a landscape opening, choose wide art with a light, clear sky or put the title on paper."
 		},
 		"coverTitle": {
 			"type": "string",
 			"label": "Title on the cover",
 			"default": "",
 			"group": "Cover",
-			"description": "Typeset over the top of the cover’s artwork, for a cover picture with no lettering of its own. Leave it empty when the picture already carries the title."
+			"description": "Typeset over the top of the cover’s artwork, for a cover picture with no lettering of its own. Leave it empty when the picture already carries the title.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "landscape"
+					}
+				}
+			]
 		},
 		"coverAuthor": {
 			"type": "string",
 			"label": "Author on the cover",
 			"default": "",
-			"group": "Cover"
+			"group": "Cover",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "landscape"
+					}
+				}
+			]
+		},
+		"titlePanel": {
+			"type": "boolean",
+			"label": "Set lettering on paper",
+			"default": false,
+			"group": "Cover",
+			"description": "Keep words above a dark or busy picture. Long titles and unusually shaped covers get this space automatically."
 		},
 		"body": {
 			"type": "richtext",
@@ -149,18 +174,18 @@
 				},
 				{
 					"id": "fact-2",
-					"label": "Pages",
-					"value": "312"
+					"label": "Length",
+					"value": "288 pages"
 				},
 				{
 					"id": "fact-3",
 					"label": "Imprint",
-					"value": "Quay Row Books"
+					"value": "Quay Row Press"
 				},
 				{
 					"id": "fact-4",
 					"label": "Published",
-					"value": "3 March 2027"
+					"value": "March 12, 2026"
 				}
 			],
 			"group": "Details",
@@ -474,15 +499,7 @@
 										"part": "subtitle",
 										"rules": {
 											"base": {
-												"textStyle": "text.lead",
-												"color": {
-													"token": "color.muted"
-												}
-											},
-											"tone-inverse": {
-												"color": {
-													"token": "color.on-inverse"
-												}
+												"textStyle": "text.lead"
 											}
 										},
 										"text": {
@@ -541,7 +558,8 @@
 												],
 												"text": {
 													"field": "label"
-												}
+												},
+												"part": "factLabel"
 											},
 											{
 												"tag": "dd",
@@ -550,6 +568,19 @@
 												],
 												"text": {
 													"field": "value"
+												},
+												"part": "factValue",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.text"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
 												}
 											}
 										]
@@ -732,7 +763,7 @@
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -773,6 +804,24 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"factLabel": {
+			"nodeId": "factLabel",
+			"label": "Fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"factValue": {
+			"nodeId": "factValue",
+			"label": "Fact value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
 		},
 		"action": {
 			"nodeId": "action",
@@ -826,7 +875,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "retailers"
 		}
 	},
 	"handles": [
@@ -990,5 +1040,51 @@
 				"retailers": []
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"coverTitle": {
+			"variant": {
+				"layout": [
+					"cover-start",
+					"cover-end",
+					"jacket"
+				]
+			},
+			"has": [
+				"cover"
+			]
+		},
+		"coverAuthor": {
+			"variant": {
+				"layout": [
+					"cover-start",
+					"cover-end",
+					"jacket"
+				]
+			},
+			"has": [
+				"cover"
+			]
+		},
+		"facts.label": {
+			"has": [
+				"facts.value"
+			]
+		},
+		"facts.value": {
+			"has": [
+				"facts.label"
+			]
+		},
+		"retailers.label": {
+			"has": [
+				"retailers.link"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }
