@@ -10,27 +10,13 @@ import { ACROSS } from '../content-styles';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio creating calm, practical homes and small workplaces.';
 
-/** The picture from edge to edge of the window, close under the header, and the words across the band below it. */
+/** The title sits just below the model, as wide as the model itself. */
 const MODEL_FIRST = {
-  root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } },
-  container: { base: { layout: 'stack', gap: '0px' } },
-  figure: {
-    base: { order: -1, aspectRatio: '22/9', maxHeight: 'max(22rem, calc(100vh - 17.25rem))', width: 'calc(100% + 2 * var(--hero-bleed))', minHeight: '0px', marginInlineStart: 'calc(-1 * var(--hero-bleed))', marginInlineEnd: 'calc(-1 * var(--hero-bleed))' },
-    tablet: { aspectRatio: '16/9' },
-    phone: { aspectRatio: '1/1', overflow: 'hidden' }
-  },
+  container: { base: { rowGap: tok('space.sm') }, phone: { rowGap: tok('space.lg') } },
   // The card edge shows above and below the room, so it can't be taken for a real one. A phone holds the whole model, wall to wall, and the fingers in it.
   media: { base: { objectPosition: '50% 64%' }, tablet: { objectPosition: '50% 80%' }, phone: { objectPosition: '24% 50%' } },
-  content: {
-    base: {
-      layout: 'grid', gridTemplate: 'minmax(42%, 1fr) auto', align: 'center', columnGap: tok('space.2xl'), rowGap: tok('space.sm'),
-      width: 'fill', paddingBlockStart: tok('space.sm'), paddingBlockEnd: '0px', paddingInline: '0px'
-    },
-    tablet: { layout: 'stack' },
-    phone: { paddingBlockStart: tok('space.lg'), layout: 'stack' }
-  },
   // One line as wide as the model above it; a longer one wraps at the same size.
-  heading: { base: { textStyle: tok('text.display'), maxWidth: '100%', columnSpan: 'full', fontSize: 'clamp(2.5rem, 6.6vw, 5.5rem)', lineHeight: '1.02' }, phone: { fontSize: 'clamp(2.125rem, 10vw, 2.75rem)', lineHeight: '1.06' } },
+  heading: { base: { textStyle: tok('text.display'), maxWidth: '100%', fontSize: 'clamp(2.5rem, 6.6vw, 5.5rem)', lineHeight: '1.02' }, phone: { fontSize: 'clamp(2.125rem, 10vw, 2.75rem)', lineHeight: '1.06' } },
   lead: { base: { maxWidth: '40em' } }
 };
 
@@ -115,6 +101,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           primaryLabel: 'Start a project',
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
+          pictureFormat: 'panorama',
           image: sampleImage('model')
         }, { variant: { layout: 'media-start', tone: 'inverse' }, overrides: MODEL_FIRST }),
         // One change, made in card: the corner in the way, and the same corner after the scissors, larger and clear of it.

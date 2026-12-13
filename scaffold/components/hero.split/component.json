@@ -20,14 +20,16 @@
 			"label": "Eyebrow",
 			"default": "Short label",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "A headline that says what you offer",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -85,13 +87,15 @@
 			"default": "A sentence or two on who it is for and what happens next.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 64
 		},
 		"primaryLink": {
 			"type": "link",
@@ -106,7 +110,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 64
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -125,6 +130,35 @@
 				"alt": ""
 			},
 			"group": "Media"
+		},
+		"pictureFormat": {
+			"type": "enum",
+			"label": "Picture layout",
+			"default": "edge",
+			"options": [
+				{
+					"value": "edge",
+					"label": "To the edge"
+				},
+				{
+					"value": "inset",
+					"label": "Inset landscape"
+				},
+				{
+					"value": "portrait",
+					"label": "Inset portrait"
+				},
+				{
+					"value": "natural",
+					"label": "Original proportions"
+				},
+				{
+					"value": "panorama",
+					"label": "Full-width panorama"
+				}
+			],
+			"group": "Media",
+			"description": "A panorama runs above or below the words. The other layouts sit beside them on wide screens. Choose Original proportions for a picture that must stay whole."
 		}
 	},
 	"copyFields": [
@@ -246,7 +280,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+					"description": "How many columns the words take when the picture and words sit side by side. The panorama uses the full width.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -267,6 +301,10 @@
 						{
 							"value": 7,
 							"label": "Wide copy"
+						},
+						{
+							"value": 8,
+							"label": "Widest copy"
 						}
 					]
 				}
@@ -409,15 +447,18 @@
 			}
 		},
 		"layout": {
-			"label": "Layout",
+			"label": "Order",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Image last on wide screens"
+					"label": "Words first"
 				},
 				"media-start": {
-					"label": "Image first on wide screens"
+					"label": "Picture first"
+				},
+				"wide-start": {
+					"label": "Picture first on desktop"
 				}
 			}
 		}

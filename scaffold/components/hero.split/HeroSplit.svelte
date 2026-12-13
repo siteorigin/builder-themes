@@ -19,6 +19,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
+		pictureFormat = 'edge',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -44,6 +45,7 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
+		`hero--format-${pictureFormat}`,
 		so_o?.root,
 		className
 	]}
@@ -100,13 +102,16 @@
 	}
 	/*
 	 * The Container's split: how many of twelve columns the copy takes beside the picture. Plainly: side by side from
-	 * tablet up on twelve tracks, each across its share; stacked below.
+	 * tablet up on twelve tracks, each across its share. Stacked below and in the panorama layout.
 	 */
 	:where(.hero__container) {
 		--hero-split: 5;
 	}
 	@media (min-width: 768px) {
-		:where(.hero__container) {
+		:where(.hero--layout-wide-start .hero__content) {
+			order: 1;
+		}
+		:where(.hero:not(.hero--format-panorama) .hero__container) {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
