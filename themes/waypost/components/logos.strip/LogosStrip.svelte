@@ -256,15 +256,7 @@
 	}
 
 	@media (min-width: 1024px) {
-		.logos:where(.logos--images-original, .logos--images-paper) {
-		--logos-filter: none;
-		--logos-opacity: 1;
-	}
-	.logos:where(.logos--unruled) {
-		--logos-hair: transparent;
-	}
-
-	.logos__inner {
+		.logos__inner {
 			display: grid;
 			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--logos-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
