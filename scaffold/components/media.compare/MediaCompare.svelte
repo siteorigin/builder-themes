@@ -34,7 +34,7 @@
 	const text = visitorText();
 	const first = $derived(has(firstImage) || has(firstLabel) || has(firstCaption));
 	const second = $derived(has(secondImage) || has(secondLabel) || has(secondCaption));
-	const reveal = $derived(variant_layout === 'default' && has(firstImage) && has(secondImage));
+	const reveal = $derived((variant_layout === 'default' || variant_layout === 'split') && has(firstImage) && has(secondImage));
 	let position = $derived(Math.min(100, Math.max(0, startPosition)));
 </script>
 
@@ -101,6 +101,9 @@
 </section>
 
 <style>
+	:where(.compare__inner) {
+		--compare-share: 6;
+	}
 	:where(.compare--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -116,6 +119,20 @@
 
 	/* Only the behaviour of the divider. Outside the comparison each picture
 	   and its note stay together, in document order. */
+	@media (min-width: 768px) {
+		:where(.compare--layout-split .compare__inner:has(> .compare__intro + .compare__pair)) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.compare__inner > .compare__intro) {
+			grid-column: span var(--compare-share);
+			min-width: 0;
+		}
+		:where(.compare__inner > .compare__pair) {
+			grid-column: span calc(12 - var(--compare-share));
+			min-width: 0;
+		}
+	}
 	:where(.compare__range) {
 		display: none;
 	}

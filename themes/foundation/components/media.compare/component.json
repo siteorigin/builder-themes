@@ -160,6 +160,13 @@
 						"equals": "stack"
 					},
 					"value": "wide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					},
+					"value": "portrait"
 				}
 			],
 			"description": "Both pictures use the same crop. Adjust the focal point on each photo to keep the details aligned."
@@ -178,6 +185,13 @@
 					"when": {
 						"axis": "layout",
 						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
 					}
 				}
 			],
@@ -198,6 +212,13 @@
 						"axis": "layout",
 						"equals": "default"
 					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					}
 				}
 			],
 			"description": "Choose a site color for the seam between the two views. Its handle keeps a contrasting edge."
@@ -213,6 +234,13 @@
 					"when": {
 						"axis": "layout",
 						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
 					}
 				}
 			],
@@ -250,6 +278,9 @@
 				},
 				"stack": {
 					"label": "One above the other"
+				},
+				"split": {
+					"label": "Slider beside text"
 				}
 			}
 		}
@@ -269,14 +300,39 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--compare-share",
+					"kind": "number",
+					"label": "Text width",
+					"description": "Share of twelve columns for the introduction beside the slider. On small screens the text sits above both pictures.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide pictures"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide text"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -470,5 +526,19 @@
 	"clippedPictures": [
 		"firstImage",
 		"secondImage"
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Text and pictures",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"intro",
+				"pair"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
 	]
 }

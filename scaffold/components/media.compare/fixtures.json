@@ -27,5 +27,9 @@
 	"rtl": {
 		"lang": "ar",
 		"props": { "heading": "صورتان", "firstLabel": "الأولى", "secondLabel": "الثانية" }
+	},
+	"split": {
+		"props": {},
+		"variants": { "layout": "split" }
 	}
 }

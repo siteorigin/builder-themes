@@ -38,7 +38,7 @@
 	const text = visitorText();
 	const first = $derived(has(firstImage) || has(firstLabel) || has(firstCaption));
 	const second = $derived(has(secondImage) || has(secondLabel) || has(secondCaption));
-	const reveal = $derived(variant_layout === 'default' && has(firstImage) && has(secondImage));
+	const reveal = $derived((variant_layout === 'default' || variant_layout === 'split') && has(firstImage) && has(secondImage));
 	let position = $derived(Math.min(100, Math.max(0, startPosition)));
 </script>
 
@@ -132,10 +132,11 @@
 		display: none;
 	}
 	.compare__inner {
+		--compare-share: 6;
 		container: comparison / inline-size;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		row-gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -145,7 +146,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: var(--so-container-reading);
 	}
 	.compare__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -171,7 +172,7 @@
 		margin-block-start: var(--so-space-xs);
 	}
 	.compare__lead {
-		max-width: 620px;
+		max-width: 36em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -181,7 +182,6 @@
 	}
 	:where(.compare--tone-inverse) .compare__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 	.compare__pair {
 		display: grid;
@@ -190,8 +190,28 @@
 		gap: var(--so-space-xl);
 	}
 	@container comparison (min-width: 36rem) {
-		:where(.compare--layout-default, .compare--layout-pair) .compare__pair:where(:has(.compare__item + .compare__item)) {
+		:where(.compare--layout-default, .compare--layout-split, .compare--layout-pair) .compare__pair:where(:has(.compare__item + .compare__item)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* Use the space the section actually has. Leave the original pair at full
+	   width when there is no introduction, including on a page without images. */
+	:where(.compare--layout-split) .compare__inner:where(:has(> .compare__intro + .compare__pair)) {
+		--compare-columns: max(2, var(--so-grid-columns));
+		--compare-span: round(max(1, min(var(--compare-columns) - 1, var(--compare-columns) * var(--compare-share) / 12)), 1);
+		display: grid;
+		grid-auto-columns: minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+		align-items: center;
+	}
+	@container comparison (min-width: 52rem) {
+		:where(.compare--layout-split) .compare__intro:where(:has(+ .compare__pair)) {
+			grid-column: 1 / span var(--compare-span);
+			max-width: none;
+			padding-inline-end: var(--so-space-xl);
+		}
+		:where(.compare--layout-split .compare__intro) + .compare__pair {
+			grid-column: calc(1 + var(--compare-span)) / span calc(var(--compare-columns) - var(--compare-span));
 		}
 	}
 	.compare__item {
