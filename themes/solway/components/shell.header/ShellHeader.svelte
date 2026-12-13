@@ -168,16 +168,33 @@
 	 * one line. The script measures it (see measureFit): where the number's words would push a link onto a second line,
 	 * the phone link drops to its icon; where the links still do not fit, they fold into the menu (the compact header),
 	 * as on a phone or a tablet, and the call link and the action stay in the bar. Until the script has measured, and wherever it
-	 * never runs, an estimate from the words decides: links that would not fit even the widest row start folded.
+	 * never runs (the review captures, the catalogue's pictures), an estimate from the words makes the same choice for the
+	 * widest row: what each part takes there, from the sizes the row's styles give it.
 	 */
-	const crowded = $derived.by(() => {
-		const words = (value) => (typeof value === 'string' ? value.trim().length : 0);
-		let width = (nameShown ? words(name) * 11 : 0) + (logo?.src ? 200 : 0) + 24;
-		width += groups.reduce((sum, { item, children }) => sum + words(item?.label) * 8 + 24 + (children.length ? 20 : 0), 0);
-		if (ctaShown) width += words(ctaLabel) * 8 + 44;
-		if (phoneShown) width += 52;
-		if (searchRoute) width += 52;
-		return width > 1160;
+	const estimate = $derived.by(() => {
+		const chars = (value) => (typeof value === 'string' ? value.trim().length : 0);
+		// The widest row's content (the content width), less a little for words wider than the estimate takes them.
+		const room = 1160 - 16;
+		// The brand: the name in the display face, the logo at most 12rem beside it, or the house icon's square.
+		const brand = (nameShown ? chars(name) * 12.5 : 0) + (logo?.src ? 192 + (nameShown ? 12 : 0) : 0) || 44;
+		// Each link: its words, its padding, and a dropdown's button; the list's gap between them (wider on a row of their own).
+		const between = arrangement === 'below' ? 16 : 8;
+		const links = groups.length ? groups.reduce((sum, { item, children }) => sum + chars(item?.label) * 7.6 + 24 + (children.length ? 20 : 0), 0) + (groups.length - 1) * between : 0;
+		// The action: its words and padding (an outlined one is the visit card, with more), a long label at most 14rem in two lines.
+		const action = ctaShown ? (ctaLong ? 224 : chars(ctaLabel) * 7.7 + (ctaStyle === 'secondary' ? 50 : 34)) : 0;
+		const search = searchRoute ? chars(text().searchLink) * 7.6 + 44 : 0;
+		const phone = phoneShown ? chars(phoneLabel) * 7.8 + 44 : 0;
+		/** The row's width with the phone link this wide: each part, the brand's margin and the gap before each control. */
+		const width = (call) => {
+			const controls = [search, call, action].filter(Boolean);
+			const top = brand + controls.reduce((sum, w) => sum + 16 + w, 0);
+			// Links on a ruled row of their own beneath, which starts a little before the content's edge.
+			if (arrangement === 'below') return Math.max(top, links - 12);
+			return top + (links ? 16 + 16 + links : 0);
+		};
+		if (width(phone) <= room) return 'row';
+		if (phoneShown && width(44) <= room) return 'icon';
+		return 'menu';
 	});
 	// What the row measured as, once the script has measured it: 'row' (everything on one line), 'icon' (on one line
 	// with the phone link as its icon) or 'menu' (folded); null until then.
@@ -185,8 +202,10 @@
 	// On a tablet, whether the folded bar holds the phone number's words beside its icon on one line; until the script
 	// has measured, and wherever it never runs, the icon alone.
 	let phoneWords = $state(false);
-	const compact = $derived(hasMenu && (fit === null ? crowded : fit === 'menu'));
-	const phoneIcon = $derived(fit === 'icon');
+	const arranged = $derived(fit ?? estimate);
+	const compact = $derived(hasMenu && arranged === 'menu');
+	// A row with no links to fold that still cannot hold the number's words shows its icon.
+	const phoneIcon = $derived(arranged === 'icon' || (!hasMenu && arranged === 'menu'));
 
 	// The search link shows only while the site has a search page to lead to, and is marked as the current page there.
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
