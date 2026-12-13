@@ -82,7 +82,8 @@
 			"heading": "注目の記事",
 			"lead": "今月お読みいただきたい一本です。",
 			"readMoreLabel": "記事を読む"
-		}
+		},
+		"lang": "ja"
 	},
 	"rtl": {
 		"props": {
@@ -90,7 +91,8 @@
 			"heading": "من الممارسة",
 			"lead": "مقال نراه جديرًا بوقتك هذا الشهر.",
 			"readMoreLabel": "اقرأ المقال"
-		}
+		},
+		"lang": "ar"
 	},
 	"no-entry": {
 		"props": {

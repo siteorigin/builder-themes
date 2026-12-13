@@ -419,7 +419,8 @@
 					]
 				}
 			]
-		}
+		},
+		"lang": "ja"
 	},
 	"rtl": {
 		"props": {
@@ -456,7 +457,8 @@
 					]
 				}
 			]
-		}
+		},
+		"lang": "ar"
 	},
 	"register-page": {
 		"props": {
@@ -699,7 +701,8 @@
 		"variants": {
 			"opening": "all",
 			"tone": "muted"
-		}
+		},
+		"lang": "ar"
 	},
 	"no-items": {
 		"props": {

@@ -470,7 +470,8 @@
 					"featured": false
 				}
 			]
-		}
+		},
+		"lang": "ja"
 	},
 	"rtl": {
 		"props": {
@@ -502,6 +503,7 @@
 					"featured": false
 				}
 			]
-		}
+		},
+		"lang": "ar"
 	}
 }

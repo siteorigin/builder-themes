@@ -356,7 +356,8 @@
 					"context": "着手から最終レビューまで同じ担当です。"
 				}
 			]
-		}
+		},
+		"lang": "ja"
 	},
 	"rtl": {
 		"props": {
@@ -386,7 +387,8 @@
 					"context": "الشخص نفسه من التحديد حتى المراجعة."
 				}
 			]
-		}
+		},
+		"lang": "ar"
 	},
 	"ruled-terms": {
 		"variants": {
@@ -533,7 +535,8 @@
 		"variants": {
 			"tone": "inverse",
 			"layout": "ledger"
-		}
+		},
+		"lang": "ar"
 	},
 	"one-term": {
 		"props": {

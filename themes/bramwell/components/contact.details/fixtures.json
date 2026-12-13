@@ -323,7 +323,8 @@
 					}
 				}
 			]
-		}
+		},
+		"lang": "ja"
 	},
 	"rtl": {
 		"props": {
@@ -372,7 +373,8 @@
 					}
 				}
 			]
-		}
+		},
+		"lang": "ar"
 	},
 	"narrow-intro": {
 		"overrides": {
