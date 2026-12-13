@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing band: an eyebrow and heading in the start rail, then a line of copy, one primary button and an optional text link on the seam the page's other headed bands share.",
+	"description": "A closing invitation with a ruled heading and one or two actions. Set the buttons below or beside the deck, or choose a cover ink for a larger headline.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -18,7 +18,7 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Field Notes Quarterly",
 			"group": "Text",
 			"sampleDefault": true
@@ -65,7 +65,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "Each issue gathers six essays on everyday design and the places we live in. Start with the current one, or read back through the archive.",
 			"multiline": true,
 			"group": "Text",
@@ -75,7 +75,8 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a link to show the button to visitors."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -90,7 +91,7 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"description": "A quieter second action, shown as a text link with an arrow.",
+			"description": "Add a destination to show the quieter text link with an arrow.",
 			"group": "Actions"
 		},
 		"secondaryLink": {
@@ -272,6 +273,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -283,7 +292,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -359,6 +368,19 @@
 					"token": "color.text"
 				}
 			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
 			"tone-cover": {
 				"background": {
 					"token": "color.cover"
@@ -398,24 +420,6 @@
 							"cta__panel"
 						],
 						"part": "panel",
-						"rules": {
-							"tone-muted": {
-								"background": {
-									"token": "color.surface-alt"
-								},
-								"color": {
-									"token": "color.text"
-								}
-							},
-							"tone-inverse": {
-								"background": {
-									"token": "color.inverse"
-								},
-								"color": {
-									"token": "color.on-inverse"
-								}
-							}
-						},
 						"children": [
 							{
 								"tag": "div",
@@ -429,16 +433,32 @@
 										"classes": [
 											"cta__eyebrow"
 										],
+										"part": "eyebrow",
 										"rules": {
 											"base": {
 												"textStyle": "text.eyebrow",
 												"color": {
-													"token": "color.muted"
+													"token": "color.brand"
 												}
 											},
 											"tone-inverse": {
 												"color": {
 													"token": "color.accent"
+												}
+											},
+											"tone-cover": {
+												"color": {
+													"token": "color.on-cover"
+												}
+											},
+											"tone-cover-2": {
+												"color": {
+													"token": "color.on-cover-2"
+												}
+											},
+											"tone-cover-3": {
+												"color": {
+													"token": "color.on-cover-3"
 												}
 											}
 										},
@@ -455,13 +475,30 @@
 										"rules": {
 											"base": {
 												"textStyle": "text.h2"
+											},
+											"tone-cover": {
+												"textStyle": "text.h1"
+											},
+											"tone-cover-2": {
+												"textStyle": "text.h1"
+											},
+											"tone-cover-3": {
+												"textStyle": "text.h1"
 											}
 										},
 										"text": {
 											"prop": "heading",
 											"tagProp": "headingLevel"
 										}
-									},
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"cta__body"
+								],
+								"children": [
 									{
 										"tag": "p",
 										"classes": [
@@ -478,6 +515,21 @@
 											"tone-inverse": {
 												"color": {
 													"token": "color.on-inverse"
+												}
+											},
+											"tone-cover": {
+												"color": {
+													"token": "color.on-cover"
+												}
+											},
+											"tone-cover-2": {
+												"color": {
+													"token": "color.on-cover-2"
+												}
+											},
+											"tone-cover-3": {
+												"color": {
+													"token": "color.on-cover-3"
 												}
 											}
 										},
@@ -529,7 +581,7 @@
 					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft"
+					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"

@@ -209,5 +209,186 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"unfinished-actions": {
+		"props": {
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "row"
+		}
+	},
+	"long-actions": {
+		"props": {
+			"primaryLabel": "Request a large-print copy of the complete winter issue by post",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "ReadTheCompleteIssueWithOurEditorialNotesAndContributorsIndex",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "inverse"
+		}
+	},
+	"action-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "Browse the archive",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "muted"
+		}
+	},
+	"deck-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "We took a folding chair to each stop and stayed until dusk.",
+			"primaryLabel": "",
+			"secondaryLabel": ""
+		},
+		"variants": {
+			"layout": "row"
+		}
+	},
+	"cover-two-actions": {
+		"props": {
+			"primaryLabel": "Read the full story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "cover-2"
+		}
+	},
+	"cover-no-deck": {
+		"props": {
+			"primaryLabel": "Read the full story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"lead": ""
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "cover-3"
+		}
+	},
+	"cover-heading-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The winter issue is here",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": ""
+		},
+		"variants": {
+			"tone": "cover"
+		}
+	},
+	"rtl-row": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ملاحظات ميدانية",
+			"heading": "أربعة أعداد في السنة، تصل حين تكون جاهزة",
+			"lead": "يجمع كل عدد ستة مقالات عن التصميم اليومي والأماكن التي نعيش فيها.",
+			"primaryLabel": "اقرأ العدد الحالي",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "تصفح الأرشيف",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "cover-2"
+		}
+	},
+	"custom-ink": {
+		"props": {
+			"primaryLabel": "Read the full story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "muted"
+		},
+		"overrides": {
+			"eyebrow": {
+				"base": {
+					"color": {
+						"token": "color.text"
+					}
+				}
+			},
+			"lead": {
+				"base": {
+					"color": {
+						"token": "color.text"
+					}
+				}
+			}
+		}
 	}
 }

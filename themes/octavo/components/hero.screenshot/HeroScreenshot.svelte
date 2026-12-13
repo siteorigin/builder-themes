@@ -26,6 +26,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -35,66 +36,80 @@
 		class: className = ''
 	} = $props();
 
+	// Edit keeps unfinished buttons visible so the owner can give them a destination.
+	const primary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primary || secondary);
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
+
 	// A site shows no empty frame where an owner has chosen no picture; the editor does, so there is one to choose.
-	const picture = $derived(has(image) || !!so_text);
+	const picture = $derived(has(image) || so_editing);
 </script>
 
-<section
-	class={[
-		'hero',
-		'so-section',
-		`hero--tone-${variant_tone}`,
-		`hero--layout-${variant_layout}`,
-		`hero--frame-${variant_frame}`,
-		so_o?.root,
-		className
-	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['hero__container', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
-			<div class={['hero__intro', so_o?.content]}>
-				{#if has(eyebrow) || has(heading)}
-					<div class={['hero__title', so_o?.title]}>
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-						{#if has(heading)}
-							<svelte:element
-								this={headingLevel}
-								data-so-text={so_text?.('heading')}
-								data-appear={headingEntrance === 'words' ? 'words' : undefined}
-								class={['hero__heading', so_o?.heading]}
-							>{heading}</svelte:element>
+{#if hasCopy || picture || so_editing}
+	<section
+		class={[
+			'hero',
+			'so-section',
+			`hero--tone-${variant_tone}`,
+			`hero--layout-${variant_layout}`,
+			`hero--frame-${variant_frame}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['hero__container', so_o?.container]}>
+			{#if hasCopy}
+				<div class={['hero__intro', so_o?.content]}>
+					{#if has(eyebrow) || has(heading)}
+						<div class={['hero__title', so_o?.title]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element
+									this={headingLevel}
+									data-so-text={so_text?.('heading')}
+									data-appear={headingEntrance === 'words' ? 'words' : undefined}
+									class={['hero__heading', so_o?.heading]}
+								>{heading}</svelte:element>
+							{/if}
+						</div>
+					{/if}
+					{#if has(lead) || hasActions}
+						<div class={['hero__copy', so_o?.copy]}>
+							{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+							{#if hasActions}
+								<div class={['hero__actions', so_o?.actions]}>
+									{#if primary}
+										<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+									{/if}
+									{#if secondary}
+										<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+						</div>
+					{/if}
+				</div>
+			{/if}
+			{#if picture}
+				<figure class={['hero__figure', so_o?.figure]}>
+					<div class={['hero__frame', so_o?.frame]}>
+						{#if variant_frame === 'window' && has(frameTitle)}
+							<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
 						{/if}
+						<div class="hero__plate">
+							<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
+						</div>
 					</div>
-				{/if}
-				{#if has(lead) || has(primaryLabel) || has(secondaryLabel)}
-					<div class={['hero__copy', so_o?.copy]}>
-						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if has(primaryLabel) || has(secondaryLabel)}
-							<div class={['hero__actions', so_o?.actions]}>
-								{#if has(primaryLabel)}
-									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-								{/if}
-								{#if has(secondaryLabel)}
-									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-								{/if}
-							</div>
-						{/if}
-					</div>
-				{/if}
-			</div>
-		{/if}
-		{#if picture}<figure class={['hero__figure', so_o?.figure]}>
-			<div class={['hero__frame', so_o?.frame]}>
-				{#if variant_frame === 'window' && has(frameTitle)}
-					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
-				{/if}
-				<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
-			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>{/if}
-	</div>
-</section>
+					{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+				</figure>
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	:where(.hero--tone-default) {
@@ -115,16 +130,18 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		--hero-rule: color-mix(in srgb, currentColor 30%, transparent);
-		--hero-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+		--hero-muted: var(--so-color-on-inverse);
 		--hero-kicker: var(--so-color-accent);
 	}
 
 	.hero {
+		container-type: inline-size;
 		align-content: center;
 		padding-block: var(--so-space-2xl);
 	}
 	.hero__container {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -138,6 +155,7 @@
 	.hero__intro {
 		--hero-split: 7;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-md);
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid currentColor;
@@ -158,6 +176,7 @@
 	}
 	.hero__heading {
 		max-width: 20em;
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
@@ -176,25 +195,30 @@
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: baseline;
+		max-inline-size: 100%;
 		gap: var(--so-space-md) var(--so-space-lg);
+	}
+	.hero__actions:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-lg);
 	}
 	/* The text link keeps a 44px target. */
 	:where(.hero__actions) :global(.hero__action:where(.so-btn--text)) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
+		min-height: 44px;
 	}
 
 	/* The figure: a plate with hairline chrome and a caption. */
 	.hero__figure {
 		display: grid;
-		row-gap: var(--so-space-sm);
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xs);
 		min-width: 0;
 	}
 	.hero__frame {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		overflow: clip;
 		border: 1px solid var(--hero-rule);
 		border-radius: var(--so-radius-sm);
@@ -212,7 +236,11 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--hero-muted);
 	}
-	:where(.hero__frame) :global(.hero__media) {
+	.hero__plate {
+		min-inline-size: 0;
+		overflow: clip;
+	}
+	:where(.hero__plate) :global(.hero__media) {
 		width: 100%;
 		height: auto;
 		aspect-ratio: 3 / 2;
@@ -228,19 +256,19 @@
 		color: var(--hero-muted);
 	}
 
-	@media (min-width: 1024px) {
-		:where(.hero:not(.hero--layout-centered)) .hero__intro {
+	@container (min-width: 64rem) {
+		:where(.hero--layout-default) .hero__intro:where(:has(> :nth-child(2))) {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			--hero-line: calc(var(--hero-span) + 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.hero:not(.hero--layout-centered)) .hero__title {
+		:where(.hero--layout-default) .hero__title:where(:not(:only-child)) {
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
 		}
-		:where(.hero:not(.hero--layout-centered)) .hero__copy {
+		:where(.hero--layout-default) .hero__copy:where(:not(:only-child)) {
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
 			align-self: end;
