@@ -105,6 +105,7 @@
 	},
 	"empty": {
 		"props": {
+			"heading": "",
 			"eyebrow": "",
 			"lead": ""
 		}
@@ -190,7 +191,7 @@
 			"panel": {
 				"base": {
 					"gap": {
-						"token": "space.4xl"
+						"token": "space.3xl"
 					},
 					"minHeight": "34rem"
 				}
@@ -228,7 +229,7 @@
 			"panel": {
 				"base": {
 					"gap": {
-						"token": "space.4xl"
+						"token": "space.3xl"
 					},
 					"minHeight": "34rem"
 				}
@@ -266,10 +267,172 @@
 			"panel": {
 				"base": {
 					"gap": {
-						"token": "space.4xl"
+						"token": "space.3xl"
 					}
 				}
 			}
+		}
+	},
+	"only-secondary": {
+		"props": {
+			"primaryLabel": "Unlinked action",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Find us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"primaryLabel": "Book a table",
+			"secondaryLabel": "Find us",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"no-labels": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"primaryLabel": "  ",
+			"secondaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/book"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"ticket": {
+		"variants": {
+			"layout": "ticket",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Four places left",
+			"heading": "Supper in the orchard",
+			"lead": "Friday 18 September at seven. One table, four courses, £42 a person.",
+			"note": "Please ask for a place by Tuesday at noon.",
+			"primaryLabel": "Ask for a place",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/supper"
+			},
+			"secondaryLabel": "See the menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			}
+		}
+	},
+	"ticket-long": {
+		"variants": {
+			"layout": "ticket",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Weddings, rehearsal dinners, birthdays and office suppers of every size",
+			"heading": "Slow-braised short rib with horseradish gremolata, charred leeks and the last of the autumn squash, for forty",
+			"lead": "We cook one long menu from what the farms bring in that week and serve it family style at shared tables, so the dishes change, the plates go round and nobody leaves hungry. Dietary needs are easy to meet when you tell us the day before.",
+			"primaryLabel": "Ask about the long table for a party of forty or more guests",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/private-dining"
+			},
+			"secondaryLabel": "Read how a private supper works from first call to last course",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/process"
+			},
+			"note": "If you would like the room to yourselves, tell us how many guests you expect."
+		}
+	},
+	"ticket-one": {
+		"variants": {
+			"layout": "ticket"
+		},
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/private-dining"
+			},
+			"note": "We reply after lunch service."
+		}
+	},
+	"ticket-no-links": {
+		"variants": {
+			"layout": "ticket"
+		},
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"right-to-left": {
+		"variants": {
+			"layout": "ticket",
+			"tone": "inverse"
+		},
+		"lang": "ar",
+		"props": {
+			"eyebrow": "العشاء",
+			"heading": "احجز مكانك على الطاولة",
+			"lead": "كل يوم جمعة من السابعة حتى العاشرة",
+			"note": "أخبرنا عن أي حساسية عند الطلب",
+			"primaryLabel": "احجز الآن",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/reserve"
+			},
+			"secondaryLabel": "القائمة",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			}
+		}
+	},
+	"actions-only": {
+		"props": {
+			"primaryLabel": "Ask about the long table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/private-dining"
+			},
+			"secondaryLabel": "See the sample menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus"
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "centered"
 		}
 	}
 }

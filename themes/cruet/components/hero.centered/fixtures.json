@@ -66,6 +66,7 @@
 	},
 	"empty": {
 		"props": {
+			"heading": "",
 			"eyebrow": "",
 			"lead": "",
 			"note": ""
