@@ -1,124 +1,249 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"heading": "Extracts from letters about our first conversations and the annual meetings that followed",
+			"lead": "An extract from a longer letter. Include enough of the passage to make clear what was being discussed when it was written. Keep a reference to the original letter with the extract so a reader can understand the context of the remark.",
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "An extract from a longer letter. Include enough of the passage to make clear what was being discussed when it was written. Keep a reference to the original letter with the extract so a reader can understand the context of the remark.",
+					"name": "[A longer signature agreed by the person who wrote the letter]",
+					"role": "A first meeting about the family business, the people who work there and what they may need before a change of hands",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
 					},
 					"featured": true
 				},
 				{
 					"id": "item-2",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Second client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
 					},
 					"featured": false
 				},
 				{
 					"id": "item-3",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Third client",
-					"role": "Their role, organisation",
+					"quote": "A client’s own words about a conversation that mattered to them.",
+					"name": "[Third signature]",
+					"role": "A family conversation",
 					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
 					},
 					"featured": false
 				},
 				{
 					"id": "item-4",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fourth client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
 					},
 					"featured": false
 				},
 				{
 					"id": "item-5",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fifth client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
 					},
 					"featured": false
 				},
 				{
 					"id": "item-6",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Sixth client",
-					"role": "Their role, organisation",
+					"quote": "A client’s own words about a conversation that mattered to them.",
+					"name": "[Third signature]",
+					"role": "A family conversation",
 					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
 					},
 					"featured": false
 				},
 				{
 					"id": "item-7",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Seventh client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
 					},
 					"featured": false
 				},
 				{
 					"id": "item-8",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Eighth client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-9",
+					"quote": "A client’s own words about a conversation that mattered to them.",
+					"name": "[Third signature]",
+					"role": "A family conversation",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-10",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-11",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-12",
+					"quote": "A client’s own words about a conversation that mattered to them.",
+					"name": "[Third signature]",
+					"role": "A family conversation",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
 					},
 					"featured": false
 				}
-			]
+			],
+			"disclosure": "An extract from a longer letter. Include enough of the passage to make clear what was being discussed when it was written. Keep a reference to the original letter with the extract so a reader can understand the context of the remark."
 		}
 	},
 	"one-item": {
 		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "First client",
-					"role": "Their role, organisation",
-					"source": "",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
 					},
 					"featured": true
 				}
 			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"one-anonymous": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together."
+				}
+			]
+		},
+		"variants": {
+			"layout": "letters",
+			"tone": "muted"
 		}
 	},
 	"none-featured": {
@@ -126,37 +251,49 @@
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "First client",
-					"role": "Their role, organisation",
-					"source": "Where and when it was given",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
 					},
 					"featured": false
 				},
 				{
 					"id": "item-2",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Second client",
-					"role": "",
-					"source": "Where and when it was given",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
 					},
 					"featured": false
 				},
 				{
 					"id": "item-3",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Third client",
-					"role": "Their role, organisation",
+					"quote": "A client’s own words about a conversation that mattered to them.",
+					"name": "[Third signature]",
+					"role": "A family conversation",
 					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
 					},
 					"featured": false
 				}
@@ -165,50 +302,168 @@
 	},
 	"empty": {
 		"props": {
-			"lead": "",
 			"items": []
+		}
+	},
+	"no-disclosure": {
+		"props": {
+			"disclosure": ""
 		}
 	},
 	"portraits": {
 		"props": {
 			"items": [
 				{
-					"id": "t1",
-					"quote": "We came in worried about whether we could afford to stop work. We left with a plan we both understood, and someone we could ring.",
-					"name": "Client’s name",
-					"role": "Who they are",
-					"source": "Where and when it was given",
+					"id": "item-1",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
 					"portrait": {
-						"assetId": "@media:p-catherine-ashby",
-						"alt": ""
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
 					},
 					"featured": true
 				},
 				{
-					"id": "t2",
-					"quote": "They explained how they are paid before we had thought to ask.",
-					"name": "Client’s name",
-					"role": "Who they are",
-					"source": "",
+					"id": "item-2",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": "@media:p-benedict-oyelaran",
-						"alt": ""
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
 					},
 					"featured": false
 				},
 				{
-					"id": "t3",
-					"quote": "Every review starts with what has changed for us, not with the markets.",
-					"name": "Client’s name",
-					"role": "Who they are",
+					"id": "item-3",
+					"quote": "A client’s own words about a conversation that mattered to them.",
+					"name": "[Third signature]",
+					"role": "A family conversation",
 					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": "@media:p-hannah-lowe",
-						"alt": ""
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
 					},
 					"featured": false
 				}
 			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		}
+	},
+	"no-portraits": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A client’s own words about a conversation that mattered to them.",
+					"name": "[Third signature]",
+					"role": "A family conversation",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"featured": false
+				}
+			],
+			"showPortraits": false
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"two-signatures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"featured": false
+				}
+			],
+			"showMarks": false
 		}
 	},
 	"five-deep": {
@@ -216,68 +471,424 @@
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "We came in worried about whether we could afford to stop work. We left with a plan we both understood, and someone we could ring.",
-					"name": "Client’s name",
-					"role": "Who they are, with their permission",
-					"source": "",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
 					},
-					"featured": true
-				},
-				{
-					"id": "item-2",
-					"quote": "They explained how they are paid before we had thought to ask.",
-					"name": "Client’s name",
-					"role": "Who they are, with their permission",
-					"source": "",
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
 					},
 					"featured": false
 				},
 				{
-					"id": "item-3",
-					"quote": "Every review starts with what has changed for us, not with the markets.",
-					"name": "Client’s name",
-					"role": "Who they are, with their permission",
-					"source": "",
+					"id": "item-2",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"featured": true
+				},
+				{
+					"id": "item-3",
+					"quote": "A client’s own words about a conversation that mattered to them.",
+					"name": "[Third signature]",
+					"role": "A family conversation",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
 					},
 					"featured": false
 				},
 				{
 					"id": "item-4",
-					"quote": "A second sample quote to show how a fourth sits in the set.",
-					"name": "Client’s name",
-					"role": "Who they are, with their permission",
-					"source": "",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
 					},
 					"featured": false
 				},
 				{
 					"id": "item-5",
-					"quote": "A third short sample quote.",
-					"name": "Client’s name",
-					"role": "Who they are, with their permission",
-					"source": "",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"featured": true
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"letters": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A client’s own words about a conversation that mattered to them.",
+					"name": "[Third signature]",
+					"role": "A family conversation",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
 					},
 					"featured": false
 				}
 			]
 		},
 		"variants": {
+			"layout": "letters",
+			"tone": "default"
+		}
+	},
+	"source-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "",
+					"role": "",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"featured": true
+				}
+			]
+		},
+		"variants": {
+			"layout": "letters",
 			"tone": "inverse"
+		}
+	},
+	"last-large": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "[First signature]",
+					"role": "First meeting",
+					"source": "Letter to the office",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A client’s own words about a conversation that mattered to them.",
+					"name": "[Third signature]",
+					"role": "A family conversation",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"featured": true
+				}
+			]
+		}
+	},
+	"unfinished": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": " ",
+					"name": "[Name]",
+					"source": "Draft"
+				},
+				{
+					"id": "item-1",
+					"quote": "A client’s account of the question they brought to your first meeting and how you worked through it together.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:four-mandates",
+						"alt": "Four cloth-bound volumes, each thicker than the last, between brass bookends on a dark wooden shelf with a pair of folded spectacles"
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"long-words": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "FamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOffice",
+					"name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"role": "First meeting",
+					"source": "SourceReferenceSourceReferenceSourceReferenceSourceReferenceSourceReferenceSourceReferenceSourceReferenceSourceReferenceSourceReference",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short extract from a client’s letter after your first review.",
+					"name": "[Second signature]",
+					"role": "Annual review",
+					"source": "A note after the review",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "letters"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من رسائل العملاء",
+			"heading": "بكلماتهم",
+			"lead": "نموذج لعرض مقتطفات من رسائل العملاء بعد الحصول على موافقتهم.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "مقتطف من رسالة أحد العملاء عن لقاء العائلة في المكتب والأسئلة التي ناقشوها مع الفريق.",
+					"name": "[اسم صاحب الرسالة]",
+					"role": "اللقاء الأول",
+					"source": "من رسالة إلى المكتب",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter-ar"
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "صورة توضيحية"
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "هنا يمكن إضافة مقتطف آخر عن لقاء سنوي مع العائلة.",
+					"name": "[اسم صاحب الرسالة]",
+					"role": "مراجعة سنوية",
+					"source": "من رسالة إلى المكتب",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"disclosure": "[أضف الإفصاح الذي يصاحب رسائل العملاء هنا.]"
+		},
+		"variants": {
+			"layout": "letters",
+			"tone": "inverse"
+		}
+	},
+	"arabic-grid": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من رسائل العملاء",
+			"heading": "بكلماتهم",
+			"lead": "نموذج لعرض مقتطفات من رسائل العملاء بعد الحصول على موافقتهم.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "مقتطف من رسالة أحد العملاء عن لقاء العائلة في المكتب والأسئلة التي ناقشوها مع الفريق.",
+					"name": "[اسم صاحب الرسالة]",
+					"role": "اللقاء الأول",
+					"source": "من رسالة إلى المكتب",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/letter-ar"
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "صورة توضيحية"
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "هنا يمكن إضافة مقتطف آخر عن لقاء سنوي مع العائلة.",
+					"name": "[اسم صاحب الرسالة]",
+					"role": "مراجعة سنوية",
+					"source": "من رسالة إلى المكتب",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "last",
+					"quote": "هنا يمكن إضافة مقتطف آخر عن لقاء سنوي مع العائلة.",
+					"name": "[اسم صاحب الرسالة]",
+					"role": "مراجعة سنوية",
+					"source": "من رسالة إلى المكتب",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"disclosure": "[أضف الإفصاح الذي يصاحب رسائل العملاء هنا.]"
 		}
 	}
 }

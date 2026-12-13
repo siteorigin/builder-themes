@@ -1,8 +1,8 @@
 {
 	"componentId": "block.testimonial",
 	"contractVersion": 1,
-	"name": "Testimonial card",
-	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Signed quotation",
+	"description": "An extract from a letter with a signature, optional portrait or initials, source and accompanying note. Use alone or as part of a column.",
 	"category": "social-proof",
 	"tags": [
 		"testimonial",
@@ -18,21 +18,27 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
-			"default": "Your client’s own words go here: what changed for them, in a sentence or two.",
+			"default": "A short passage from a client’s letter in their own words, with their permission.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 1800,
+			"required": true
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Client’s name",
-			"sampleDefault": true
+			"default": "[Agreed name or initials]",
+			"sampleDefault": true,
+			"maxLength": 128,
+			"group": "Signature"
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "What we helped with",
-			"sampleDefault": true
+			"default": "[Context agreed with the client]",
+			"sampleDefault": true,
+			"maxLength": 180,
+			"group": "Signature"
 		},
 		"portrait": {
 			"type": "image",
@@ -40,20 +46,24 @@
 			"default": {
 				"assetId": null,
 				"alt": ""
-			}
+			},
+			"group": "Signature"
 		},
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "CN",
-			"description": "Shown in place of the portrait when there is none.",
-			"sampleDefault": true
+			"default": "",
+			"description": "Up to three letters, in place of a portrait.",
+			"maxLength": 3,
+			"group": "Signature"
 		},
 		"sourceLabel": {
 			"type": "string",
-			"label": "Source link label",
+			"label": "Source",
 			"default": "",
-			"description": "Where the quote first appeared, such as a review or a case study."
+			"description": "The name or date of a letter or review. Link it to a public copy if there is one.",
+			"maxLength": 160,
+			"group": "Signature"
 		},
 		"sourceLink": {
 			"type": "link",
@@ -61,14 +71,25 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"description": "Use the name of the source above to give the link a label.",
+			"group": "Signature"
 		},
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample quotation: replace it with a client’s own words, used with their written permission.",
+			"default": "[Add the disclosure your practice uses alongside client comments.]",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 1500,
+			"description": "Keep any approved disclosure with the quotation."
+		},
+		"showMarks": {
+			"label": "Add quotation marks",
+			"group": "Presentation",
+			"type": "boolean",
+			"default": true,
+			"description": "Use the marks for the language of the page. Turn this off for text which already has its own punctuation."
 		}
 	},
 	"copyFields": [
@@ -184,29 +205,51 @@
 			"nodeId": "attribution",
 			"label": "Attribution",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"portrait": {
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
+				"objectPosition",
 				"width",
-				"radius",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"radius"
 			]
 		},
 		"source": {
 			"nodeId": "source",
-			"label": "Source link"
+			"label": "Source link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		},
 		"disclosure": {
 			"nodeId": "disclosure",
 			"label": "Disclosure",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"name": {
+			"nodeId": "md-name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"role": {
+			"nodeId": "md-role",
+			"label": "Context",
+			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}
@@ -242,5 +285,205 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"initials": {
+			"lacks": [
+				"portrait"
+			],
+			"has": [
+				"quote"
+			]
+		},
+		"name": {
+			"has": [
+				"quote"
+			]
+		},
+		"role": {
+			"has": [
+				"quote"
+			]
+		},
+		"sourceLabel": {
+			"has": [
+				"quote"
+			]
+		},
+		"disclosure": {
+			"has": [
+				"quote"
+			]
+		}
+	},
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"testimonial"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "blockquote",
+				"classes": [
+					"testimonial__body"
+				],
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"testimonial__quote"
+						],
+						"part": "quote",
+						"rules": {
+							"base": {
+								"textStyle": "text.h3"
+							},
+							"size-featured": {
+								"textStyle": "text.h2"
+							}
+						},
+						"text": {
+							"prop": "quote"
+						}
+					}
+				]
+			},
+			{
+				"tag": "figcaption",
+				"classes": [
+					"testimonial__attribution"
+				],
+				"part": "attribution",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"testimonial__signature"
+						],
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"testimonial__who"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"testimonial__name"
+										],
+										"part": "name",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "name"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"testimonial__role"
+										],
+										"part": "role",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "role"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "span",
+						"classes": [
+							"testimonial__source"
+						],
+						"part": "source",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "sourceLabel"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"testimonial__disclosure"
+						],
+						"part": "disclosure",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "disclosure"
+						}
+					}
+				]
+			}
+		]
+	}
 }
