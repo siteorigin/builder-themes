@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"description": "A pair of columns with an optional hairline between them. Drag the split to match the site grid, switch which side comes first or pin the shorter column. At narrow widths the primary column comes first.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -13,7 +13,14 @@
 		"slots"
 	],
 	"icon": "columns-2",
-	"properties": {},
+	"properties": {
+		"reserveSpace": {
+			"type": "boolean",
+			"label": "Keep an empty column on wider screens",
+			"default": false,
+			"description": "Leave room for a background picture or an intentionally short column. Otherwise a single column fills the available space."
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -39,7 +46,7 @@
 					"css": "--split-share",
 					"kind": "number",
 					"label": "Primary width",
-					"description": "How many of twelve columns Primary takes beside Secondary, from tablet up; Secondary takes the rest.",
+					"description": "How many of twelve columns the primary column occupies, counted from its own side.",
 					"min": 3,
 					"max": 9,
 					"step": 1,
@@ -113,11 +120,11 @@
 	"slots": {
 		"primary": {
 			"label": "Primary",
-			"description": "The first column, or the second when Primary column says so, and on top on phones."
+			"description": "This column comes first on phones and can sit on either side on a wide screen."
 		},
 		"secondary": {
 			"label": "Secondary",
-			"description": "The other column, and underneath on phones."
+			"description": "Supporting content, below the primary column on phones."
 		}
 	},
 	"variantAxes": {
@@ -127,13 +134,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand colour"
 				}
 			}
 		},
@@ -151,15 +161,18 @@
 			}
 		},
 		"sticky": {
-			"label": "Secondary column",
+			"label": "Keep in view",
 			"prop": "variant_sticky",
 			"default": "flow",
 			"options": {
 				"flow": {
-					"label": "Scrolls with the page"
+					"label": "Neither column"
+				},
+				"pin-primary": {
+					"label": "Primary column"
 				},
 				"pin-secondary": {
-					"label": "Stays in view (sticky)"
+					"label": "Secondary column"
 				}
 			}
 		},
@@ -175,7 +188,92 @@
 					"label": "Second on wide screens"
 				}
 			}
+		},
+		"spacing": {
+			"label": "Spacing",
+			"prop": "variant_spacing",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				},
+				"spacious": {
+					"label": "Spacious"
+				},
+				"none": {
+					"label": "None"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"split",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.brand"
+				},
+				"color": {
+					"token": "color.on-brand"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"split__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"split__primary"
+						],
+						"part": "primary",
+						"slot": "primary"
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"split__secondary"
+						],
+						"part": "secondary",
+						"slot": "secondary"
+					}
+				]
+			}
+		]
+	}
 }

@@ -2,27 +2,366 @@
 	"text-in-band": {
 		"slots": {
 			"content": [
-				{ "kind": "text", "tag": "h2", "text": "A heading for the band" },
-				{ "kind": "text", "tag": "p", "text": "A paragraph of the author's own words goes here, set in the theme's reading text on the band's ground." }
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading for the band"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A paragraph of the author's own words goes here, set in the theme's reading text on the band's ground."
+				}
 			]
 		}
 	},
 	"muted-reading": {
-		"variants": { "tone": "muted", "width": "reading", "spacing": "compact" },
+		"variants": {
+			"tone": "muted",
+			"width": "reading",
+			"spacing": "compact"
+		},
 		"slots": {
 			"content": [
-				{ "kind": "text", "tag": "h2", "text": "A much longer heading that runs over two or three lines on a phone, to show how the band holds it" },
-				{ "kind": "text", "tag": "p", "text": "A longer passage that runs to three or four sentences, to show how the band holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should." }
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the band holds it"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the band holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+				}
 			]
 		}
 	},
 	"inverse-tall": {
-		"variants": { "tone": "inverse", "height": "tall", "position": "center" },
+		"variants": {
+			"tone": "inverse",
+			"height": "tall",
+			"position": "center"
+		},
 		"slots": {
 			"content": [
-				{ "kind": "text", "tag": "h2", "text": "Centred in a tall band" }
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Centred in a tall band"
+				}
 			]
 		}
 	},
-	"empty": {}
+	"empty": {},
+	"rtl": {
+		"props": {
+			"placement": "start",
+			"edges": "top"
+		},
+		"variants": {
+			"tone": "brand",
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "في طريقك إلى الميناء"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "اعبر الجسر سيراً على الأقدام وانزل الدرج المؤدي إلى الرصيف."
+				},
+				{
+					"kind": "link",
+					"label": "الاتجاهات",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"lang": "ar"
+	},
+	"brand-screen": {
+		"props": {
+			"placement": "end",
+			"edges": "top"
+		},
+		"variants": {
+			"tone": "brand",
+			"width": "reading",
+			"height": "screen",
+			"position": "end"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "After the last ferry"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Cross the bridge on foot and take the steps down to the quay. The entrance is under the lantern."
+				},
+				{
+					"kind": "link",
+					"label": "Get directions",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"spacious": {
+		"props": {
+			"placement": "start",
+			"edges": "bottom"
+		},
+		"variants": {
+			"spacing": "spacious",
+			"height": "medium",
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "After the last ferry"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Cross the bridge on foot and take the steps down to the quay. The entrance is under the lantern."
+				},
+				{
+					"kind": "link",
+					"label": "Get directions",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"flush": {
+		"props": {},
+		"variants": {
+			"width": "full",
+			"spacing": "none"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.callout"
+				}
+			]
+		}
+	},
+	"brand-actions": {
+		"props": {
+			"edges": "both"
+		},
+		"variants": {
+			"tone": "brand",
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "After the last ferry"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Cross the bridge on foot and take the steps down to the quay. The entrance is under the lantern."
+				},
+				{
+					"kind": "link",
+					"label": "Get directions",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Read the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/timetable"
+					},
+					"appearance": "secondary"
+				}
+			]
+		}
+	},
+	"two-blocks": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.audio",
+					"props": {
+						"title": "A short title for the recording",
+						"artist": "Who made it, or a subtitle",
+						"transcript": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "A first paragraph of the transcript."
+									}
+								]
+							},
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "A second paragraph of the transcript."
+									}
+								]
+							}
+						],
+						"showDownload": true
+					}
+				},
+				{
+					"component": "block.facts"
+				}
+			]
+		}
+	},
+	"nested-split": {
+		"props": {},
+		"variants": {
+			"width": "reading",
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "layout.split",
+					"slots": {
+						"primary": [
+							{
+								"kind": "text",
+								"tag": "h2",
+								"text": "After the last ferry"
+							},
+							{
+								"kind": "text",
+								"tag": "p",
+								"text": "Cross the bridge on foot and take the steps down to the quay. The entrance is under the lantern."
+							},
+							{
+								"kind": "link",
+								"label": "Get directions",
+								"appearance": "primary",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/enquire"
+								}
+							}
+						],
+						"secondary": [
+							{
+								"component": "block.facts"
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"narrow-custom": {
+		"props": {
+			"placement": "end",
+			"edges": "both"
+		},
+		"variants": {
+			"height": "tall",
+			"position": "end",
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "After the last ferry"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Cross the bridge on foot and take the steps down to the quay. The entrance is under the lantern."
+				},
+				{
+					"kind": "link",
+					"label": "Get directions",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			}
+		}
+	},
+	"unbroken": {
+		"props": {
+			"edges": "top"
+		},
+		"variants": {
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "TheOldFerryHouseByTheHarbour"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Find us at the main entrance. Each guest needs their own ticket."
+				},
+				{
+					"kind": "link",
+					"label": "CheckTheLastDepartureFromNorthPier",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	}
 }
