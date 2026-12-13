@@ -411,7 +411,8 @@
 	/* A box of its own, so the hover underline stays on the words. It counts no width, so it keeps to the title's last
 	   line, and draws in the room the title keeps at its end. */
 	:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__link) {
-		padding-inline-end: 1em;
+		/* The arrow's indent and glyph (1.25em) at its 0.8em size. */
+		padding-inline-end: calc(1.25em * 0.8);
 	}
 	:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__link::after) {
 		content: '\2192';

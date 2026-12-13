@@ -328,7 +328,8 @@
 	   hover. The arrow is a box of its own, so the hover underline stays on the words; it counts no width, so it keeps to
 	   the last word's line and never wraps alone, and draws in the room the title keeps at its end. */
 	:where(.posts__body) :global(.posts__title) {
-		padding-inline-end: 1em;
+		/* The arrow's indent and glyph (1.25em) at its 0.8em size. */
+		padding-inline-end: calc(1.25em * 0.8);
 	}
 	:where(.posts__body) :global(.posts__title::after) {
 		content: '\2192' / '';
