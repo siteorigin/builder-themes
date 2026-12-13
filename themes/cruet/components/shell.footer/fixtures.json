@@ -3147,5 +3147,707 @@
 				}
 			}
 		}
+	},
+	"full-lists": {
+		"props": {
+			"linksHeading": "Eat",
+			"links2Heading": "Explore",
+			"links3Heading": "Book",
+			"links4Heading": "Visit",
+			"links": [
+				{
+					"id": "p0",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p1",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p2",
+					"label": "The bar",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p3",
+					"label": "Suppliers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p4",
+					"label": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p5",
+					"label": "Lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/6"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p6",
+					"label": "Sunday lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/7"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p7",
+					"label": "Supper club",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/8"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p8",
+					"label": "The kitchen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/9"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p9",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/10"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p10",
+					"label": "Our garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/11"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p11",
+					"label": "In season",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/12"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p12",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/13"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p13",
+					"label": "Careers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/14"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p14",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/15"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p15",
+					"label": "At the market",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/16"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p16",
+					"label": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/17"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p17",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/18"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p18",
+					"label": "Group bookings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/19"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p19",
+					"label": "Gift vouchers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/20"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p20",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/21"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p21",
+					"label": "Catering",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/22"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p22",
+					"label": "Celebrations",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/23"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p23",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/24"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p24",
+					"label": "Find us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/25"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p25",
+					"label": "Hours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/26"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p26",
+					"label": "Access",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/27"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p27",
+					"label": "Directions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/28"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p28",
+					"label": "FAQs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/29"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p29",
+					"label": "Parking",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/30"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p30",
+					"label": "Search",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/31"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p31",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/32"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c0",
+					"label": "14 Juniper Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c1",
+					"label": "Harbour Quarter",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Enter from Dock Street",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Tuesday to Sunday",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Lunch from noon",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"label": "Dinner from five",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"label": "Closed on Mondays",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c7",
+					"label": "Kitchen closes at ten",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Cancellations",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "Deliveries",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/6"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "p0",
+					"label": "Juniper Table on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"icon": "instagram"
+				},
+				{
+					"id": "p1",
+					"label": "Juniper Table on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"icon": "facebook"
+				},
+				{
+					"id": "p2",
+					"label": "Juniper Table on YouTube",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"icon": "youtube"
+				},
+				{
+					"id": "p3",
+					"label": "Juniper Table on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"icon": "linkedin"
+				},
+				{
+					"id": "p4",
+					"label": "Juniper Table on Pinterest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"icon": "pinterest"
+				},
+				{
+					"id": "p5",
+					"label": "Juniper Table on X",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/6"
+					},
+					"icon": "x-twitter"
+				},
+				{
+					"id": "p6",
+					"label": "Juniper Table on TikTok",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/7"
+					},
+					"icon": "tiktok"
+				},
+				{
+					"id": "p7",
+					"label": "Juniper Table on Mastodon",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/8"
+					},
+					"icon": "mastodon"
+				},
+				{
+					"id": "p8",
+					"label": "Juniper Table on Threads",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/9"
+					},
+					"icon": "threads"
+				},
+				{
+					"id": "p9",
+					"label": "Juniper Table on Bluesky",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/10"
+					},
+					"icon": "bluesky"
+				},
+				{
+					"id": "p10",
+					"label": "Juniper Table on Vimeo",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/11"
+					},
+					"icon": "vimeo"
+				},
+				{
+					"id": "p11",
+					"label": "Juniper Table on Tripadvisor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/12"
+					},
+					"icon": "tripadvisor"
+				}
+			]
+		}
+	},
+	"contact-only": {
+		"variants": {
+			"layout": "letter",
+			"tone": "light"
+		},
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"contact": [
+				{
+					"id": "c0",
+					"label": "14 Juniper Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c1",
+					"label": "Harbour Quarter",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"links": [],
+			"copyright": "",
+			"social": []
+		}
+	},
+	"small-print-only": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"contact": [
+				{
+					"id": "c1",
+					"label": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"links": [
+				{
+					"id": "l1",
+					"label": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "1"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "p1",
+					"label": "Instagram",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"icon": "instagram"
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"copyright": "",
+			"links": [],
+			"social": [],
+			"contact": [],
+			"legal": []
+		}
+	},
+	"poster-unbroken": {
+		"variants": {
+			"layout": "poster",
+			"tone": "brand"
+		},
+		"props": {
+			"siteName": "Küchengemeinschaftsveranstaltungen",
+			"contact": [],
+			"links": [],
+			"tagline": "Ein langer Tisch für Menschen aus der Nachbarschaft."
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "letter",
+			"tone": "brand"
+		},
+		"props": {
+			"siteName": "مطبخ الميناء",
+			"tagline": "أطباق موسمية ومائدة طويلة في الحي القديم.",
+			"linksHeading": "المطعم",
+			"links": [
+				{
+					"id": "p0",
+					"label": "القائمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "العشاء",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "طلب طاولة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				}
+			],
+			"contactHeading": "للتواصل",
+			"contact": [
+				{
+					"id": "c1",
+					"label": "١٤ شارع الميناء",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"copyright": "© {year} مطبخ الميناء",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "الخصوصية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				}
+			]
+		}
 	}
 }
