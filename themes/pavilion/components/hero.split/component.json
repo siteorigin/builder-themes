@@ -209,6 +209,48 @@
 		"secondaryLabel",
 		"image"
 	],
+	"shownWhen": {
+		"dateLabel": {
+			"has": [
+				"dateDay"
+			]
+		},
+		"dateTime": {
+			"has": [
+				"dateDay"
+			]
+		},
+		"facts.label": {
+			"has": [
+				"facts.value"
+			]
+		},
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",

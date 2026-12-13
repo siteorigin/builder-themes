@@ -122,10 +122,10 @@
 			</figure>
 		{/if}
 		{#if detailed}
-			<dl class={['hero__details', pictured && ruled && so_o?.firstColumn, (pictured || banded) && beside && so_o?.secondColumn, stacks && so_o?.tabletFactsColumn, so_o?.facts]}>
+			<dl class={['hero__details', factRows.length >= 3 && 'hero__details--many', pictured && ruled && so_o?.firstColumn, (pictured || banded) && beside && so_o?.secondColumn, stacks && so_o?.tabletFactsColumn, so_o?.facts]}>
 				{#if dated}
 					<div class={['hero__date', so_o?.date]}>
-						<dt data-so-text={so_text?.('dateLabel')} class={['hero__date-label', so_o?.dateLabel]}>{dateLabel}</dt>
+						<dt data-so-text={so_text?.('dateLabel')} class={['hero__date-label', !has(dateLabel) && 'so-visually-hidden', so_o?.dateLabel]}>{dateLabel}</dt>
 						<dd class="hero__date-value">
 							<span data-so-text={so_text?.('dateDay')} class={['hero__day', so_o?.dateDay]}>{dateDay}</span>
 							{#if has(dateTime)}<span data-so-text={so_text?.('dateTime')} dir="auto" class={['hero__time', so_o?.dateTime]}>{dateTime}</span>{/if}
@@ -135,7 +135,7 @@
 				{#each facts ?? [] as fact (fact.id)}
 					{#if factRows.includes(fact)}
 						<div class={['hero__fact', has(fact.link) && 'hero__fact--route', LONG_WORD.test(String(fact.value ?? '')) && 'hero__fact--long', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-							<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
+							<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', !has(fact.label) && 'so-visually-hidden', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
 							<dd class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}><SoLink data-so-text={so_text?.('facts.value', fact.id)} link={fact.link} appearance="plain" class="hero__fact-link">{fact.value}</SoLink></dd>
 						</div>
 					{/if}
@@ -397,6 +397,12 @@
 		min-width: 0;
 		padding: var(--so-space-sm) var(--hero-pad);
 	}
+	.hero__fact--route {
+		min-height: 44px;
+	}
+	.hero__fact-value:where(.so-visually-hidden + *) {
+		grid-column: 1 / -1;
+	}
 	.hero__fact:where(:not(:first-child)) {
 		border-block-start: 1px solid var(--hero-rule);
 	}
@@ -423,9 +429,15 @@
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
+		/* The actual link also reaches 44px, even when an owner reduces the cell padding. */
+		padding-block: max(0px, (44px - 1lh) / 2);
+		margin-block: min(0px, (1lh - 44px) / 2);
+		min-width: min(44px, 100%);
+		min-height: 44px;
 	}
 	:where(.hero__fact--route) :global(.hero__fact-link)::before {
 		order: 1;
+		flex: none;
 	}
 	:where(.hero__fact--route) :global(.hero__fact-link)::after {
 		content: '';
@@ -1321,6 +1333,10 @@
 	.hero__content:where(.hero--layout-arch *) {
 		padding: var(--so-space-lg) 0 0;
 	}
+	/* Without a photograph the panel follows the words, clear of the actions, and wraps below its full-width date. */
+	.hero__board:where(.hero--layout-arch.hero--type *) {
+		gap: var(--so-space-lg);
+	}
 	.hero__details:where(.hero--layout-arch *) {
 		position: relative;
 		z-index: 1;
@@ -1328,7 +1344,7 @@
 		border-radius: var(--so-radius-board, var(--so-radius-lg));
 	}
 	.hero__figure:where(.hero--layout-arch *) {
-		border-radius: 50vw 50vw 0 0;
+		border-radius: var(--so-radius-pill) var(--so-radius-pill) 0 0;
 		object-position: 50% 62%;
 	}
 	@media (max-width: 767.98px) {
@@ -1382,9 +1398,11 @@
 			padding-block: 0 var(--so-space-lg);
 			padding-inline: 0 var(--so-space-xl);
 		}
+		.hero__details:where(.hero--layout-arch *) {
+			flex-flow: row wrap;
+		}
 		.hero__details:where(.hero--layout-arch.hero--pictured *) {
 			grid-area: 2 / 1;
-			flex-flow: row wrap;
 			margin-block-end: var(--so-space-xl);
 			margin-inline-end: calc(-1 * var(--so-space-2xl) * var(--hero-arch-overlap) / 100);
 		}
@@ -1393,7 +1411,7 @@
 			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-md);
 		}
 		.hero__fact:where(.hero--layout-arch *) {
-			flex: 1 1 0;
+			flex: 1 1 10rem;
 			padding: var(--so-space-md) var(--so-space-lg);
 			border-block-start: 1px solid var(--hero-rule);
 		}
@@ -1635,12 +1653,44 @@
 			grid-area: 2 / 1;
 			padding-block: var(--so-space-xl) var(--so-space-2xl);
 		}
-		.hero__details:where(.hero--layout-band.hero--layout-band *) {
+		.hero__details:where(.hero--layout-band *) {
 			grid-area: 2 / 2;
 			padding-block: var(--so-space-lg) var(--so-space-2xl);
 		}
-		.hero__content:where(.hero--layout-band *):where(:last-child) {
+		.hero__content:where(.hero--layout-band *):where(:last-child),
+		.hero__details:where(.hero--layout-band *):where(:not(.hero__content ~ *)) {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* These layouts put the words directly on the soft ground. The opening inks (light in Civic) belong
+	   to the opening ground only. */
+	.hero:where(.hero--tone-muted:is(.hero--layout-arch, .hero--layout-ledger, .hero--layout-stage, .hero--layout-aside)) {
+		--hero-title-muted: var(--so-color-muted);
+		--hero-link: var(--so-color-brand);
+		--hero-action: var(--so-color-brand);
+		--hero-action-ink: var(--so-color-on-brand);
+		--hero-action-hover: var(--so-color-brand-strong);
+	}
+	.hero:where(.hero--tone-muted.hero--layout-aside) {
+		--hero-cell-muted: var(--so-color-muted);
+	}
+
+	/* Three or four facts need the board's full width when the date would leave each only a sliver. */
+	@media (min-width: 768px) {
+		.hero__details--many:where(.hero--type:is(.hero--layout-default, .hero--layout-media-start, .hero--layout-wide, .hero--layout-bleed) *) {
+			flex-wrap: wrap;
+		}
+		.hero__date:where(.hero--type:is(.hero--layout-default, .hero--layout-media-start, .hero--layout-wide, .hero--layout-bleed) .hero__details--many *) {
+			flex-basis: 100%;
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero__details--many:where(.hero--pictured:is(.hero--layout-default, .hero--layout-media-start) *) {
+			flex-wrap: wrap;
+		}
+		.hero__date:where(.hero--pictured:is(.hero--layout-default, .hero--layout-media-start) .hero__details--many *) {
+			flex-basis: 100%;
 		}
 	}
 </style>
