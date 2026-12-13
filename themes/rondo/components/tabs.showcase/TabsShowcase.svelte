@@ -91,9 +91,7 @@
 						class={['tabs__panel', !has(tab.image) && 'tabs__panel--text', switchable && open !== tab.id && 'so-state-off']}
 						id={panelId(tab)}
 						hidden={!visible(tab)}
-						role={switchable ? 'tabpanel' : undefined}
-						aria-labelledby={switchable ? tabId(tab) : undefined}
-						tabindex={switchable ? 0 : undefined}
+						{...(switchable ? { role: 'tabpanel', 'aria-labelledby': tabId(tab), tabindex: 0 } : {})}
 					>
 						<div class="tabs__content">
 							{#if has(tab.label) && tab.label !== tab.heading}
