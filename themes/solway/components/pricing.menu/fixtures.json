@@ -2099,5 +2099,11 @@
 			"tone": "opening"
 		},
 		"lang": "ar"
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1"
+		}
 	}
 }

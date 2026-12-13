@@ -40,11 +40,8 @@
 
 	const hasAction = $derived(has(actionLabel) && has(actionLink));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/**
-	 * Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none; with no
-	 * section heading the titles take its level themselves.
-	 */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	/** A stage with something to show: a when, a title, words or a note. */
 	const usable = (step) => has(step?.when) || has(step?.title) || has(step?.description) || has(step?.note);
 	/** The stages a visitor sees, numbered among themselves; in the editor's Edit every stage stays, so an empty one can be filled. */

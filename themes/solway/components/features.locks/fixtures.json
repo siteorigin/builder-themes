@@ -480,5 +480,11 @@
 			"tone": "muted",
 			"side": "end"
 		}
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1"
+		}
 	}
 }

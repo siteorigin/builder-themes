@@ -25,8 +25,8 @@
 		class: className = ''
 	} = $props();
 
-	// Each name sits one level below the section's own heading.
-	const under = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const under = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	const usable = (kind) => has(kind?.title) || has(kind?.question) || has(kind?.description) || has(kind?.duration) ||
 		has(kind?.format) || has(kind?.suits) || (has(kind?.linkLabel) && has(kind?.link));
 	const shown = $derived((Array.isArray(kinds) ? kinds : []).filter((kind) => so_editing || usable(kind)));

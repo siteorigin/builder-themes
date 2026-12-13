@@ -41,8 +41,8 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each stage's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	const hasStory = (step) => has(step?.title) || has(step?.description) || has(step?.note);
 	const usable = (step) => (showLabels && has(step?.when)) || hasStory(step);
 	const shown = $derived((Array.isArray(steps) ? steps : []).filter((step) => so_editing || usable(step)));

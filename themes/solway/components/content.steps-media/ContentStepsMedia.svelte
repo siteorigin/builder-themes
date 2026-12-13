@@ -30,7 +30,8 @@
 	const uid = $props.id();
 	let chosen = $state(null);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(headingLevel.slice(1)) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	const hasDetails = (step) => has(step.description) || has(step.note);
 	const shown = $derived((steps ?? []).filter((step) => has(step.title) || hasDetails(step) || has(step.image) || so_editing));
 	// Don't turn a lone stage or a list of titles into controls with nothing to choose or reveal.

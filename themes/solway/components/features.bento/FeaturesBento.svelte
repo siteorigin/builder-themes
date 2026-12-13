@@ -34,9 +34,9 @@
 		class: className = ''
 	} = $props();
 
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	const hasAction = $derived(has(featuredLinkLabel) && has(featuredLink));
 	const hasCopy = $derived(has(featuredTitle) || has(featuredDescription) || hasAction);
 	const hasFeatured = $derived(hasCopy || has(featuredImage));

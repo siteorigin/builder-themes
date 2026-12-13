@@ -1698,5 +1698,55 @@
 		"variants": {
 			"tone": "opening"
 		}
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Page 3",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": ""
+				}
+			]
+		}
 	}
 }

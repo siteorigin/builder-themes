@@ -37,12 +37,8 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
-
-	/**
-	 * Each category's heading sits one level below the section's (Heading 6 at most), so the outline skips none; with no
-	 * section heading the categories take its level themselves.
-	 */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '');
 	const priced = (value) => /[\p{L}\p{N}]/u.test(words(value));

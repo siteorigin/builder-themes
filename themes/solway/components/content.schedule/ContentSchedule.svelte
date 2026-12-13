@@ -55,11 +55,8 @@
 
 	const hasAction = $derived(has(actionLabel) && has(actionLink));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/**
-	 * Each day's heading sits one level below the section's (Heading 6 at most), so the outline skips none; with no
-	 * section heading the days take its level themselves.
-	 */
-	const dayHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const dayHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '');
 	// Match digits in a copy. The visitor sees the original words, punctuation and numerals.

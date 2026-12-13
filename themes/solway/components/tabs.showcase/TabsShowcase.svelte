@@ -37,8 +37,8 @@
 	} = $props();
 
 	const uid = $props.id();
-	/** Each panel's heading sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	const hasAction = (tab) => has(tab.actionLabel) && has(tab.actionLink);
 	const hasText = (tab) => tab.copy?.some((block) => block.spans ? block.spans.some((span) => has(span.text)) : has(block));
 	const hasWords = (tab) => has(tab.heading) || hasText(tab) || hasAction(tab);

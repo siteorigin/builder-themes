@@ -53,7 +53,8 @@
 	const total = $derived(plan.flat().length);
 	// Each column needs room for a two-digit week. Each stage also needs a readable measure under its bars.
 	const columns = $derived(variant_view !== 'rows' && total <= 16 && plan.every((weeks) => weeks.length * 6 >= total));
-	const itemHeading = $derived('h' + Math.min(Number(headingLevel.slice(1)) + (has(heading) ? 1 : 0), 6));
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	const single = $derived(has(weekLabel) ? weekLabel : 'Week');
 	const describe = (weeks) => weeks.map((week) => {
 		const effort = Number((week.height * 10).toFixed(1));

@@ -30,10 +30,8 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
-
-	/** Each plan's name sits one level below the section's heading (Heading 6 at most); with the section's heading
-	 * cleared it takes that heading's level itself, so the outline skips none either way. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	/** A plan with something to show: a name, words, a price, what it includes or an action. */
 	const usable = (plan) =>
 		has(plan?.name) || has(plan?.description) || has(plan?.price) || has(plan?.priceNote) || has(plan?.features) ||

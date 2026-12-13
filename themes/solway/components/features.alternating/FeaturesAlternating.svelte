@@ -33,9 +33,8 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each row's title sits one level below the section's heading (Heading 6 at most); with the section's heading
-	 * cleared it takes that heading's level itself, so the outline skips none either way. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	/** A row with something to show: a name, words, a picture, a detail or an action. */
 	const usable = (item) =>
 		has(item?.eyebrow) || has(item?.title) || has(item?.text) || has(item?.suits) || has(item?.duration) ||

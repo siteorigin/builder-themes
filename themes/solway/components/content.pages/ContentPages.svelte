@@ -35,7 +35,8 @@
 	} = $props();
 
 	const uid = $props.id();
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	const text = visitorText();
 	const all = $derived(has(allLabel) ? allLabel : text().filterAll);
 	const cards = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));

@@ -502,5 +502,30 @@
 			"entry": "en_unknown",
 			"items": []
 		}
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1",
+			"items": [
+				{
+					"id": "e",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/e"
+					},
+					"title": "A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
 	}
 }

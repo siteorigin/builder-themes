@@ -495,5 +495,11 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1"
+		}
 	}
 }
