@@ -1,4 +1,21 @@
 {
+	"wednesday-lunch": {
+		"props": {
+			"eyebrow": "Open Hands Initiative",
+			"heading": "Join us for Wednesday lunch",
+			"lead": "We eat together from noon to two at Millbrook Community Hall, 12 Cedar Lane. Call or email so we can set you a place.",
+			"primaryLabel": "Plan your visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "Ask about the menu",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -108,7 +125,7 @@
 				"type": "url",
 				"target": "https://example.com/dates"
 			},
-			"secondaryLabel": "Read the visitor guide before your first visit to the hall, with directions and access details",
+			"secondaryLabel": "Read the guide to getting here and using the step-free entrance",
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/visit"
@@ -837,6 +854,243 @@
 		},
 		"variants": {
 			"layout": "peg"
+		}
+	},
+	"centered-call": {
+		"props": {
+			"eyebrow": "Open Hands Initiative",
+			"heading": "Join us for Wednesday lunch",
+			"lead": "We eat together from noon to two at Millbrook Community Hall, 12 Cedar Lane. Call or email so we can set you a place.",
+			"primaryLabel": "Plan your visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "Ask about the menu",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "muted"
+		}
+	},
+	"centered-link-only": {
+		"props": {
+			"eyebrow": "Open Hands Initiative",
+			"heading": "Join us for Wednesday lunch",
+			"lead": "We eat together from noon to two at Millbrook Community Hall, 12 Cedar Lane. Call or email so we can set you a place.",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "Ask about the menu",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse"
+		}
+	},
+	"centered-long": {
+		"props": {
+			"eyebrow": "Open Hands Initiative",
+			"heading": "Join us for Wednesday lunch",
+			"lead": "We eat together from noon to two at Millbrook Community Hall, 12 Cedar Lane. Call or email so we can set you a place.",
+			"primaryLabel": "Ask for directions from Millbrook railway station to the hall",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "Ask about the menu",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"doorway-actions-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "Plan your visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "Ask about the menu",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "doorway",
+			"tone": "inverse"
+		}
+	},
+	"rtl-default": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مرحباً بالجميع",
+			"heading": "انضم إلينا لتناول الغداء يوم الأربعاء",
+			"lead": "نلتقي عند الظهر في قاعة الحي. تعال مع صديق أو بمفردك وسنعرّفك على الجيران.",
+			"primaryLabel": "خطّط لزيارتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "اسأل عن وجبة هذا الأسبوع",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"rtl-start": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مرحباً بالجميع",
+			"heading": "انضم إلينا لتناول الغداء يوم الأربعاء",
+			"lead": "نلتقي عند الظهر في قاعة الحي. تعال مع صديق أو بمفردك وسنعرّفك على الجيران.",
+			"primaryLabel": "خطّط لزيارتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "اسأل عن وجبة هذا الأسبوع",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "default"
+		}
+	},
+	"rtl-centered": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مرحباً بالجميع",
+			"heading": "انضم إلينا لتناول الغداء يوم الأربعاء",
+			"lead": "نلتقي عند الظهر في قاعة الحي. تعال مع صديق أو بمفردك وسنعرّفك على الجيران.",
+			"primaryLabel": "خطّط لزيارتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "اسأل عن وجبة هذا الأسبوع",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "default"
+		}
+	},
+	"rtl-band": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مرحباً بالجميع",
+			"heading": "انضم إلينا لتناول الغداء يوم الأربعاء",
+			"lead": "نلتقي عند الظهر في قاعة الحي. تعال مع صديق أو بمفردك وسنعرّفك على الجيران.",
+			"primaryLabel": "خطّط لزيارتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "اسأل عن وجبة هذا الأسبوع",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "band",
+			"tone": "default"
+		}
+	},
+	"rtl-answer": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مرحباً بالجميع",
+			"heading": "انضم إلينا لتناول الغداء يوم الأربعاء",
+			"lead": "نلتقي عند الظهر في قاعة الحي. تعال مع صديق أو بمفردك وسنعرّفك على الجيران.",
+			"primaryLabel": "خطّط لزيارتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "اسأل عن وجبة هذا الأسبوع",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "answer",
+			"tone": "default"
+		}
+	},
+	"rtl-doorway": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مرحباً بالجميع",
+			"heading": "انضم إلينا لتناول الغداء يوم الأربعاء",
+			"lead": "نلتقي عند الظهر في قاعة الحي. تعال مع صديق أو بمفردك وسنعرّفك على الجيران.",
+			"primaryLabel": "خطّط لزيارتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "اسأل عن وجبة هذا الأسبوع",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "doorway",
+			"tone": "inverse"
+		}
+	},
+	"rtl-peg": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مرحباً بالجميع",
+			"heading": "انضم إلينا لتناول الغداء يوم الأربعاء",
+			"lead": "نلتقي عند الظهر في قاعة الحي. تعال مع صديق أو بمفردك وسنعرّفك على الجيران.",
+			"primaryLabel": "خطّط لزيارتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"secondaryLabel": "اسأل عن وجبة هذا الأسبوع",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "peg",
+			"tone": "default"
 		}
 	}
 }

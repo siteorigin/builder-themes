@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Document rows or a two-column resource list. A library document downloads with its original name. A web link opens the resource, and a name without a file stays plain.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -64,19 +64,22 @@
 					"label": "Name",
 					"default": "File name",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 180
 				},
 				"format": {
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP."
+					"description": "Short formats such as PDF appear on a tile when there’s room. A longer description sits under the name.",
+					"maxLength": 40
 				},
 				"size": {
 					"type": "string",
 					"label": "Size",
 					"default": "",
-					"description": "As it should read, such as 240 KB or 2.4 MB."
+					"description": "As it should read, such as 240 KB or 2.4 MB.",
+					"maxLength": 40
 				},
 				"description": {
 					"type": "string",
@@ -91,7 +94,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Choose a document from the library, so it downloads under its own file name."
+					"description": "Choose a document to download from Assets or link to a resource on the web. Without a destination the name is plain text."
 				}
 			},
 			"default": [
@@ -142,6 +145,65 @@
 		"files.size",
 		"files.description"
 	],
+	"shownWhen": {
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"heading"
+				]
+			]
+		},
+		"files.title": {
+			"parts": [
+				[
+					"root",
+					"list",
+					"row",
+					"title"
+				]
+			]
+		},
+		"files.format": {
+			"has": [
+				"files.title"
+			],
+			"parts": [
+				[
+					"root",
+					"list",
+					"row",
+					"tile"
+				]
+			]
+		},
+		"files.size": {
+			"has": [
+				"files.title"
+			],
+			"parts": [
+				[
+					"root",
+					"list",
+					"row",
+					"size"
+				]
+			]
+		},
+		"files.description": {
+			"has": [
+				"files.title"
+			],
+			"parts": [
+				[
+					"root",
+					"list",
+					"row",
+					"description"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -178,7 +240,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-card",
+											"id": "row",
 											"tag": "div",
 											"link": {
 												"$item": "file"
@@ -209,7 +271,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-size",
+													"id": "size",
 													"tag": "p",
 													"text": {
 														"$item": "size"
@@ -217,7 +279,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-description",
+													"id": "description",
 													"tag": "p",
 													"text": {
 														"$item": "description"
@@ -225,7 +287,10 @@
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "title"
+									}
 								}
 							]
 						}
@@ -253,7 +318,8 @@
 				"transitionDuration",
 				"transitionEasing",
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"hidden"
 			]
 		},
 		"heading": {
@@ -278,8 +344,12 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
-			]
+				"minHeight",
+				"radius",
+				"background",
+				"color"
+			],
+			"list": "files"
 		},
 		"tile": {
 			"nodeId": "tile",
@@ -295,9 +365,40 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing",
-				"width",
-				"height"
-			]
+				"textStyle",
+				"color"
+			],
+			"list": "files",
+			"variables": {
+				"tileSize": {
+					"css": "--file-size",
+					"kind": "number",
+					"label": "Tile size",
+					"description": "Side length in pixels for short formats when the file tile fits. Longer text can always wrap.",
+					"min": 56,
+					"max": 96,
+					"step": 4,
+					"default": 64,
+					"presets": [
+						{
+							"value": 56,
+							"label": "Small"
+						},
+						{
+							"value": 64,
+							"label": "Standard"
+						},
+						{
+							"value": 80,
+							"label": "Large"
+						},
+						{
+							"value": 96,
+							"label": "Largest"
+						}
+					]
+				}
+			}
 		},
 		"title": {
 			"nodeId": "title",
@@ -305,7 +406,17 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "File size",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
 		},
 		"description": {
 			"nodeId": "description",
@@ -314,7 +425,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "files"
 		}
 	},
 	"variantAxes": {
@@ -331,6 +443,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "File tiles"
+				},
+				"compact": {
+					"label": "Compact list"
+				},
+				"grid": {
+					"label": "Two columns"
 				}
 			}
 		}

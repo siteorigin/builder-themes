@@ -14,10 +14,10 @@
 	},
 	"evening": {
 		"props": {
-			"eyebrow": "Outdoors",
+			"eyebrow": "Repair workshop",
 			"heading": "Repair workshop fixer",
 			"hours": "One Thursday evening a month, 17:30 to 21:00",
-			"lead": "Welcome people to Saturday garden days, hand out tools and keep the break table going.",
+			"lead": "Set out the benches, work alongside visitors and help put the tools away.",
 			"actionLabel": "Offer to volunteer",
 			"actionLink": {
 				"type": "url",
@@ -40,15 +40,9 @@
 	},
 	"over-noon-in-words": {
 		"props": {
-			"eyebrow": "Outdoors",
-			"heading": "Garden day host",
+			"heading": "Sunday shift",
 			"hours": "Sundays, 11 am – 2 pm",
-			"lead": "Welcome people to Saturday garden days, hand out tools and keep the break table going.",
-			"actionLabel": "Offer to volunteer",
-			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/"
-			}
+			"lead": "Set up the welcome desk and greet the first arrivals."
 		}
 	},
 	"no-hours": {
@@ -66,10 +60,10 @@
 	},
 	"overnight": {
 		"props": {
-			"eyebrow": "Outdoors",
-			"heading": "Garden day host",
+			"eyebrow": "At the hall",
+			"heading": "Night shift",
 			"hours": "Fridays, 22:00 to 06:00",
-			"lead": "Welcome people to Saturday garden days, hand out tools and keep the break table going.",
+			"lead": "Take over the welcome desk from the evening hosts.",
 			"actionLabel": "Offer to volunteer",
 			"actionLink": {
 				"type": "url",
@@ -204,6 +198,83 @@
 				"base": {
 					"maxWidth": "14rem"
 				}
+			}
+		}
+	},
+	"arabic-hours": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "صباح السبت",
+			"heading": "استقبال المتطوعين",
+			"hours": "كل سبت، ٠٩:٣٠–١٣:٣٠",
+			"lead": "رتب الأدوات ورحّب بالجميع.",
+			"actionLabel": "اسأل عن التطوع",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"over-noon": {
+		"props": {
+			"heading": "Lunch shift",
+			"hours": "11:30 to 1:30 pm"
+		}
+	},
+	"pm-to-nine": {
+		"props": {
+			"heading": "Workshop host",
+			"hours": "6 pm to 9"
+		}
+	},
+	"full-face": {
+		"props": {
+			"heading": "Hall opening hours",
+			"hours": "08:00 to 20:00"
+		},
+		"variants": {
+			"tone": "page"
+		}
+	},
+	"too-long": {
+		"props": {
+			"heading": "Market day",
+			"hours": "06:00 to 21:00"
+		}
+	},
+	"invalid-hours": {
+		"props": {
+			"heading": "Evening shift",
+			"hours": "17:30 to 24:45"
+		}
+	},
+	"invalid-half": {
+		"props": {
+			"heading": "Lunch shift",
+			"hours": "12 pm to 14 pm"
+		}
+	},
+	"clock-off": {
+		"props": {
+			"heading": "Help at the hall",
+			"hours": "9:00–11:00 or 14:00–17:00",
+			"showClock": false
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"hours": "",
+			"actionLabel": "Ask about the shift",
+			"actionLink": {
+				"type": "none",
+				"target": ""
 			}
 		}
 	}

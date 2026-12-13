@@ -72,36 +72,225 @@
 					"label": "Swatches"
 				}
 			],
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"showVendor": {
 			"type": "boolean",
 			"label": "Show vendor",
 			"default": false
 		},
+		"fit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "contain",
+			"options": [
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				},
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				}
+			],
+			"description": "Fill the frame trims the edges to fit.",
+			"group": "Built-in gallery",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "square",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "wide",
+					"label": "Landscape"
+				}
+			],
+			"group": "Built-in gallery",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
+		"thumbnails": {
+			"type": "enum",
+			"label": "Thumbnails",
+			"default": "below",
+			"options": [
+				{
+					"value": "below",
+					"label": "Below"
+				},
+				{
+					"value": "beside",
+					"label": "Beside"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": "beside"
+				}
+			],
+			"group": "Built-in gallery",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
 		"showThumbnails": {
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in gallery",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
+		"showCompareAt": {
+			"type": "boolean",
+			"label": "Show the regular price on sale",
+			"default": true,
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"showQuantity": {
 			"type": "boolean",
 			"label": "Show quantity",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"showDescription": {
 			"type": "boolean",
 			"label": "Show description",
 			"default": true
 		},
+		"quantityLabel": {
+			"type": "string",
+			"label": "Quantity label",
+			"default": "",
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 72,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showQuantity",
+						"equals": false
+					}
+				}
+			],
+			"group": "Built-in arrangement"
+		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Add to cart label",
 			"default": "",
 			"group": "Built-in arrangement",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 72,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Order note",
+			"default": "",
+			"description": "A line about collection or delivery, shown after the controls.",
+			"maxLength": 240,
+			"multiline": true
+		},
+		"descriptionLabel": {
+			"type": "string",
+			"label": "Description heading",
+			"default": "",
+			"description": "Add a heading to put the description in a disclosure. Leave it blank for the full text.",
+			"maxLength": 100,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDescription",
+						"equals": true
+					}
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -129,7 +318,25 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 72
+		}
+	},
+	"copyFields": [
+		"note"
+	],
+	"shownWhen": {
+		"note": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"columns",
+					"detailsColumn",
+					"details",
+					"note"
+				]
+			]
 		}
 	},
 	"parts": {
@@ -215,11 +422,24 @@
 				"marginBlockStart"
 			]
 		},
+		"detailsColumn": {
+			"nodeId": "detailsColumn",
+			"label": "Order column",
+			"styleControls": [
+				"marginBlockStart"
+			]
+		},
 		"details": {
 			"nodeId": "details",
-			"label": "Details column",
+			"label": "Order panel",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"radius",
+				"border",
+				"shadow"
 			]
 		},
 		"title": {
@@ -296,6 +516,72 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"compare": {
+			"nodeId": "compare",
+			"label": "Regular price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"quantity": {
+			"nodeId": "quantity",
+			"label": "Quantity",
+			"styleControls": [
+				"border",
+				"radius"
+			]
+		},
+		"stock": {
+			"nodeId": "stock",
+			"label": "Stock",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"thumbnails": {
+			"nodeId": "thumbnails",
+			"label": "Thumbnails",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"legend": {
+			"nodeId": "legend",
+			"label": "Option name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"swatch": {
+			"nodeId": "swatch",
+			"label": "Swatch",
+			"styleControls": [
+				"radius",
+				"border",
+				"width",
+				"height"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Order note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"descriptionLabel": {
+			"nodeId": "descriptionLabel",
+			"label": "Description heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -306,7 +592,7 @@
 			"variable": "galleryShare",
 			"between": [
 				"galleryColumn",
-				"details"
+				"detailsColumn"
 			],
 			"of": 12,
 			"sizing": "space"
@@ -315,11 +601,11 @@
 	"slots": {
 		"gallery": {
 			"label": "Gallery column",
-			"description": "Shown with your own gallery or your own blocks."
+			"description": "Place a gallery here with Your own gallery or Your own blocks. Visitors see the product pictures until you fill this column."
 		},
 		"details": {
 			"label": "Details column",
-			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
+			"description": "After the controls, or in their place with Your own blocks. If you leave it empty, visitors see the built-in controls."
 		}
 	},
 	"variantAxes": {
@@ -365,6 +651,19 @@
 				},
 				"stacked": {
 					"label": "Stacked"
+				}
+			}
+		},
+		"surface": {
+			"label": "Details",
+			"prop": "variant_surface",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "Light panel"
+				},
+				"plain": {
+					"label": "On the section"
 				}
 			}
 		}

@@ -2,7 +2,7 @@
 	"componentId": "block.table",
 	"contractVersion": 1,
 	"name": "Table",
-	"description": "A table with named columns and an optional caption, such as a price list, a timetable or a comparison, with no heading or section of its own. Every cell keeps its column header, and a wide table scrolls sideways on a phone. A block: it goes inside a column, a grid cell or a component’s slot, or into a design that supplies the heading and spacing around it.",
+	"description": "Timetables, opening hours or comparisons with row and group headings. Keep row names in view as a wide table scrolls. Choose ruled or striped rows or a coloured heading. Fits a column, grid cell or slot.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -14,7 +14,10 @@
 		"schedule",
 		"comparison",
 		"specifications",
-		"block"
+		"block",
+		"programme",
+		"groups",
+		"hours"
 	],
 	"icon": "table",
 	"properties": {
@@ -22,7 +25,8 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is.",
+			"maxLength": 300
 		},
 		"table": {
 			"type": "table",
@@ -31,76 +35,76 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
+						"id": "c0",
 						"label": "Session"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "c1",
+						"label": "Day"
 					},
 					{
-						"id": "col_price",
-						"label": "Cost",
+						"id": "c2",
+						"label": "Time",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "row_1",
+						"id": "r0",
 						"cells": {
-							"col_item": [
+							"c0": [
 								{
-									"text": "Drop-in lunch"
+									"text": "Shared table"
 								}
 							],
-							"col_when": [
+							"c1": [
 								{
-									"text": "Tuesdays, 12:00 to 13:30"
+									"text": "Wednesday"
 								}
 							],
-							"col_price": [
+							"c2": [
 								{
-									"text": "Free"
+									"text": "12:00–14:00"
 								}
 							]
 						}
 					},
 					{
-						"id": "row_2",
+						"id": "r1",
 						"cells": {
-							"col_item": [
+							"c0": [
 								{
-									"text": "Garden morning"
+									"text": "Repair workshop"
 								}
 							],
-							"col_when": [
+							"c1": [
 								{
-									"text": "Thursdays, 10:00 to 12:00"
+									"text": "Thursday"
 								}
 							],
-							"col_price": [
+							"c2": [
 								{
-									"text": "Free"
+									"text": "18:00–20:30"
 								}
 							]
 						}
 					},
 					{
-						"id": "row_3",
+						"id": "r2",
 						"cells": {
-							"col_item": [
+							"c0": [
 								{
-									"text": "Repair cafe"
+									"text": "Garden day"
 								}
 							],
-							"col_when": [
+							"c1": [
 								{
-									"text": "First Saturday, 10:00 to 14:00"
+									"text": "Saturday"
 								}
 							],
-							"col_price": [
+							"c2": [
 								{
-									"text": "Donation"
+									"text": "10:00–13:00"
 								}
 							]
 						}
@@ -112,7 +116,75 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": true
+			"default": true,
+			"description": "Turn on if the first column names each row. It stays in view when the table scrolls."
+		},
+		"emptyText": {
+			"type": "string",
+			"label": "Empty table message",
+			"default": "No entries yet.",
+			"description": "Shown under the column headings only while there are no rows. Clear to leave just the headings.",
+			"maxLength": 160
+		}
+	},
+	"shownWhen": {
+		"caption": {
+			"parts": [
+				[
+					"root"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"table-block",
+			"so-surface"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"table-block__caption"
+				],
+				"text": {
+					"prop": "caption"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.h3"
+					}
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"table-block__empty"
+				],
+				"text": {
+					"prop": "emptyText"
+				},
+				"rules": {
+					"base": {
+						"color": {
+							"token": "color.muted"
+						}
+					}
+				}
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				},
+				"fontSize": "var(--so-text-small-size)"
+			}
 		}
 	},
 	"parts": {
@@ -127,7 +199,8 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"maxWidth"
+				"maxWidth",
+				"hidden"
 			]
 		},
 		"table": {
@@ -188,6 +261,22 @@
 				},
 				"compact": {
 					"label": "Compact"
+				}
+			}
+		},
+		"treatment": {
+			"label": "Table style",
+			"prop": "variant_treatment",
+			"default": "ruled",
+			"options": {
+				"ruled": {
+					"label": "Hairlines"
+				},
+				"striped": {
+					"label": "Alternate rows"
+				},
+				"brand": {
+					"label": "Brand header"
 				}
 			}
 		}
@@ -273,5 +362,8 @@
 				}
 			}
 		}
+	],
+	"copyFields": [
+		"caption"
 	]
 }

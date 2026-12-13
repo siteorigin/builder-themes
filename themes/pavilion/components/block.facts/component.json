@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A board of practical details with labels beside or above the values, or in a grid. Highlight a key date, make a number callable or add a full-width note.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -63,16 +63,17 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Label",
-					"required": true,
-					"sampleDefault": true
+					"default": "Detail",
+					"sampleDefault": true,
+					"description": "Leave blank to give the value the whole row.",
+					"maxLength": 100
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "Value",
+					"default": "",
 					"multiline": true,
-					"sampleDefault": true
+					"description": "A new line starts a new line in the panel. A row with no value is left out."
 				},
 				"link": {
 					"type": "link",
@@ -81,45 +82,69 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Makes the value a link, such as a telephone number or a map."
+					"description": "Optional: makes the value a link, such as an email address or a map."
+				},
+				"emphasis": {
+					"type": "enum",
+					"label": "Row colour",
+					"default": "plain",
+					"options": [
+						{
+							"value": "plain",
+							"label": "Panel"
+						},
+						{
+							"value": "accent",
+							"label": "Highlight"
+						},
+						{
+							"value": "brand",
+							"label": "Brand"
+						}
+					],
+					"description": "Pick out a detail such as the next session or the entrance to use."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
 					"label": "Where",
-					"value": "The Old Schoolroom, Mill Lane",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"emphasis": "plain"
 				},
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Saturdays\nTen o’clock to noon",
+					"value": "Saturdays, 10:00–13:00",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"emphasis": "plain"
 				},
 				{
 					"id": "item-3",
-					"label": "Cost",
-					"value": "Free; donations welcome",
+					"label": "Bring",
+					"value": "Gloves if you have them",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"emphasis": "plain"
 				},
 				{
 					"id": "item-4",
-					"label": "Access",
-					"value": "Step-free entrance at the side door",
+					"label": "Meet",
+					"value": "At the raised beds by the hall",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"emphasis": "plain"
 				}
 			],
 			"max": 16,
@@ -133,6 +158,39 @@
 		"items.label",
 		"items.value"
 	],
+	"shownWhen": {
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"heading"
+				]
+			]
+		},
+		"items.label": {
+			"has": [
+				"items.value"
+			],
+			"parts": [
+				[
+					"root",
+					"list",
+					"row",
+					"label"
+				]
+			]
+		},
+		"items.value": {
+			"parts": [
+				[
+					"root",
+					"list",
+					"row",
+					"value"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -154,7 +212,7 @@
 				},
 				{
 					"kind": "element",
-					"id": "md-facts",
+					"id": "list",
 					"tag": "dl",
 					"children": [
 						{
@@ -180,60 +238,47 @@
 														"$item": "label"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "label"
+											}
 										},
 										{
 											"kind": "element",
-											"id": "md-value",
+											"id": "value",
 											"tag": "dd",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-none",
-													"tag": "span",
-													"text": "—",
-													"unless": {
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
 														"$item": "value"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "link"
 													}
 												},
 												{
-													"kind": "element",
-													"id": "md-shown",
+													"kind": "text",
+													"id": "md-value",
 													"tag": "span",
-													"when": {
+													"text": {
 														"$item": "value"
 													},
-													"children": [
-														{
-															"kind": "link",
-															"id": "md-link",
-															"link": {
-																"$item": "link"
-															},
-															"label": {
-																"$item": "value"
-															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "value",
-															"tag": "span",
-															"text": {
-																"$item": "value"
-															},
-															"unless": {
-																"$item": "link"
-															}
-														}
-													]
+													"unless": {
+														"$item": "link"
+													}
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "value"
+									}
 								}
 							]
 						}
@@ -255,7 +300,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"hidden"
 			]
 		},
 		"heading": {
@@ -267,6 +313,40 @@
 				"maxWidth"
 			]
 		},
+		"list": {
+			"nodeId": "list",
+			"label": "Facts",
+			"styleControls": [
+				"columnGap",
+				"rowGap"
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--facts-share",
+					"kind": "number",
+					"label": "Label width",
+					"description": "Share of each row for the label when it sits beside the value, as a percentage.",
+					"min": 20,
+					"max": 50,
+					"step": 1,
+					"default": 34,
+					"presets": [
+						{
+							"value": 25,
+							"label": "Short labels"
+						},
+						{
+							"value": 34,
+							"label": "One third"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						}
+					]
+				}
+			}
+		},
 		"row": {
 			"nodeId": "row",
 			"label": "Fact",
@@ -275,7 +355,9 @@
 				"paddingBlock",
 				"border",
 				"gap",
-				"minHeight"
+				"minHeight",
+				"paddingInline",
+				"radius"
 			],
 			"list": "items"
 		},

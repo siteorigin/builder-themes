@@ -12,11 +12,13 @@
 		eyebrow = 'Contact',
 		heading = 'How to reach us',
 		headingLevel = 'h2',
-		lead = 'Email is the quickest way to reach us. We usually reply within two working days.',
+		lead = 'Ask about a session, a seat at the table or the way in from Cedar Lane. We check messages on weekdays.',
+		showIcons = true,
 		items,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_layout = 'beside',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -38,7 +40,7 @@
 
 {#if shown}
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['contact__inner', so_o?.container]}>
@@ -46,7 +48,7 @@
 			<div class={['contact__content', so_o?.content]}>
 				{#if hasIntro}
 					<div class={['contact__intro', so_o?.intro]}>
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['contact__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 						{#if has(heading)}
 							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
@@ -63,11 +65,19 @@
 				{#each items ?? [] as item (item.id)}
 					{#if methods.includes(item)}
 						<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-							<div class="contact__mark" aria-hidden="true">
-								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
-							</div>
-							<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class="contact__value">{item.value}</SoLink>
+							{#if showIcons && has(item.icon)}
+								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} /></div>
+							{/if}
+							{#if has(item.label)}
+								<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>
+							{/if}
+							<SoLink
+								data-so-text={so_text?.('items.value', item.id)}
+								link={item.link}
+								appearance="link"
+								dir={item.link?.href?.startsWith('tel:') ? 'ltr' : 'auto'}
+								class={['contact__value', so_o?.value, so_oi?.[item.id]?.value]}
+							>{item.value}</SoLink>
 						</li>
 					{/if}
 				{/each}
@@ -101,12 +111,14 @@
 	}
 	.contact {
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 	}
 	.contact__inner {
 		--contact-split: 5;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -121,8 +133,8 @@
 	.contact__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
-		max-width: 32rem;
+		gap: var(--so-space-xs);
+		max-width: min(100%, 32rem);
 	}
 	.contact__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -131,7 +143,6 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		color: var(--so-surface-ink, var(--so-color-brand));
-		margin-block-end: calc(var(--so-space-xs) - var(--so-space-sm));
 	}
 	.contact__heading {
 		font-family: var(--so-text-h2-family);
@@ -142,6 +153,7 @@
 		text-transform: var(--so-text-h2-transform);
 	}
 	.contact__lead {
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -152,40 +164,51 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 
-	/* The ruled list: one hairline round it, one between methods. */
+	/* A compact list above or below other reading material, or pairs of cells under an open heading. */
+	.contact__inner:where(.contact--layout-stacked *) {
+		max-width: var(--so-container-reading);
+	}
 	.contact__list {
+		container: methods / inline-size;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		overflow: hidden;
+		overflow: clip;
 		border: 1px solid var(--contact-rule);
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-board, var(--so-radius-md));
 		background: var(--contact-panel);
 		min-width: 0;
 	}
+	/* The panel stays light even on a dark opening ground. Unlinked values inherit its ink. */
+	.contact__list:where(.contact--tone-opening *) {
+		color: var(--so-color-text);
+	}
 	.contact__method {
 		display: grid;
-		grid-template-columns: minmax(1.5rem, auto) minmax(0, 1fr);
-		column-gap: var(--so-space-sm);
-		row-gap: var(--so-space-2xs);
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'label' 'value';
+		column-gap: var(--so-space-md);
 		align-items: center;
+		align-content: center;
+		min-width: 0;
 		padding: var(--so-space-md);
+	}
+	.contact__method:where(:has(> .contact__icon)) {
+		grid-template-columns: minmax(1.5rem, auto) minmax(0, 1fr);
+		grid-template-areas: 'icon label' 'icon value';
 	}
 	.contact__method:where(:not(:first-child)) {
 		border-block-start: 1px solid var(--contact-rule);
 	}
-	/* The icon's cell, as wide as the icon and never narrower than the first column at rest. */
-	.contact__mark {
-		grid-column: 1;
-		grid-row: 1;
-	}
 	.contact__icon {
+		grid-area: icon;
 		display: grid;
 		place-items: center;
+		align-self: start;
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	.contact__label {
-		grid-column: 2;
-		grid-row: 1;
+		grid-area: label;
+		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
@@ -194,45 +217,68 @@
 		color: var(--so-color-muted);
 	}
 	:where(.contact__list) :global(.contact__value) {
-		grid-column: 2;
-		grid-row: 2;
+		grid-area: value;
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
-		/* Body type, as the practical-information panel sets its values: the two often sit one above the other. */
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		min-width: 0;
+		max-width: 100%;
 		overflow-wrap: anywhere;
 	}
-	/* A value with a destination is the theme's text link, its underline at full strength as on the info panel. */
 	:where(.contact__list) :global(a.contact__value) {
 		text-decoration-color: currentColor;
-		/* A full 44px target; the negative margin hands the room back to the row. */
 		min-height: 44px;
-		margin-block: -0.4rem;
+		min-width: min(100%, 44px);
+		margin-block: calc(-1 * var(--so-space-xs));
 	}
 
-	@media (min-width: 768px) {
-		.contact__method {
-			grid-template-columns: minmax(1.5rem, auto) 9rem minmax(0, 1fr);
-			column-gap: var(--so-space-md);
+	/* Use a single row only when this list, inside its share of the section, has room for all three cells. */
+	@container methods (min-width: 34rem) {
+		.contact__method:where(:not(.contact--layout-grid *)) {
+			grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+			grid-template-areas: 'label value';
 			padding-inline: var(--so-space-lg);
 		}
-		.contact__label {
-			grid-column: 2;
+		.contact__method:where(:not(.contact--layout-grid *):has(> .contact__icon)) {
+			grid-template-columns: minmax(1.5rem, auto) minmax(0, 9rem) minmax(0, 1fr);
+			grid-template-areas: 'icon label value';
 		}
-		:where(.contact__list) :global(.contact__value) {
-			grid-column: 3;
-			grid-row: 1;
+		.contact__method:where(:not(.contact--layout-grid *):not(:has(> .contact__label))) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'value';
+		}
+		.contact__method:where(:not(.contact--layout-grid *):not(:has(> .contact__label)):has(> .contact__icon)) {
+			grid-template-columns: minmax(1.5rem, auto) minmax(0, 1fr);
+			grid-template-areas: 'icon value';
+		}
+		.contact__icon:where(:not(.contact--layout-grid *)) {
+			align-self: center;
 		}
 	}
-	/* From desktop the heading, lead and action are a rail beside the list. */
+	@media (min-width: 768px) {
+		.contact__list:where(.contact--layout-grid *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.contact__method:where(.contact--layout-grid *) {
+			padding: var(--so-space-lg);
+		}
+		.contact__method:where(.contact--layout-grid *:nth-child(2)) {
+			border-block-start: 0;
+		}
+		.contact__method:where(.contact--layout-grid *:nth-child(even)) {
+			border-inline-start: 1px solid var(--contact-rule);
+		}
+		.contact__method:where(.contact--layout-grid *:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
 	@media (min-width: 1024px) {
-		.contact__inner:where(:has(> .contact__content + .contact__list)) {
+		.contact__inner:where(.contact--layout-beside *:has(> .contact__content + .contact__list)) {
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;

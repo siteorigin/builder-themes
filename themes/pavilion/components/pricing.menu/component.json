@@ -1,36 +1,37 @@
 {
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
-	"name": "Menu / price list",
-	"description": "A fee schedule: items grouped by category, each with its price, a short description and small labels such as 45 min or Online, in ruled panels.",
+	"name": "Fees by category",
+	"description": "Group sessions, services or menu items under shared headings, with rates, short labels and an optional enquiry button.",
 	"category": "conversion",
 	"tags": [
-		"menu",
+		"fees",
 		"price list",
-		"dishes",
+		"menu",
+		"sessions",
+		"tuition",
+		"workshops",
 		"services",
+		"rates",
+		"categories",
+		"programmes",
+		"timetable",
 		"food",
-		"drinks",
-		"restaurant",
-		"cafe",
-		"bakery",
-		"salon",
-		"spa",
-		"clinic",
-		"treatments",
-		"rates"
+		"cafe"
 	],
 	"icon": "list",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Fee schedule"
+			"default": "Fee schedule",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "What each option costs and what it includes. Add your own amounts.",
+			"default": "Most workshop fees include materials. Tell us which session you’re interested in and we’ll confirm the cost.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -93,7 +94,8 @@
 					"type": "string",
 					"label": "Price",
 					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none.",
+					"maxLength": 80
 				},
 				"description": {
 					"type": "string",
@@ -105,57 +107,49 @@
 					"type": "string",
 					"label": "Badges",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Separate short labels with commas, for example Tuesdays, 45 min."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"category": "Sessions",
+					"category": "Workshop sessions",
 					"name": "Single session",
-					"price": "Set a fee",
-					"description": "What it covers and who it is for.",
-					"tags": "45 min"
+					"price": "Per visit",
+					"description": "Choose a project when you arrive.",
+					"tags": "Tools provided, 2 hours"
 				},
 				{
 					"id": "item-2",
-					"category": "Sessions",
-					"name": "Full term",
-					"price": "Set a fee",
-					"description": "What it covers and who it is for.",
-					"tags": "Online"
+					"category": "Workshop sessions",
+					"name": "Weekly place",
+					"price": "Per term",
+					"description": "Keep a workbench each week and store your project between sessions.",
+					"tags": "Once a week"
 				},
 				{
 					"id": "item-3",
-					"category": "Sessions",
-					"name": "Taster visit",
-					"price": "Set a fee",
-					"description": "What it covers and who it is for.",
-					"tags": ""
+					"category": "Group bookings",
+					"name": "School visit",
+					"price": "By quote",
+					"description": "Tell us the age range, group size and preferred dates.",
+					"tags": "Weekdays"
 				},
 				{
 					"id": "item-4",
-					"category": "Groups and events",
-					"name": "Group booking",
-					"price": "Set a fee",
-					"description": "What it covers and who it is for.",
-					"tags": ""
+					"category": "Group bookings",
+					"name": "Club session",
+					"price": "By quote",
+					"description": "Work on one shared project or bring a repair for each person.",
+					"tags": "At the hall"
 				},
 				{
 					"id": "item-5",
-					"category": "Groups and events",
-					"name": "Family morning",
-					"price": "Set a fee",
-					"description": "What it covers and who it is for.",
-					"tags": ""
-				},
-				{
-					"id": "item-6",
-					"category": "Groups and events",
-					"name": "Hall hire",
-					"price": "Ask us",
-					"description": "What it covers and who it is for.",
-					"tags": ""
+					"category": "Group bookings",
+					"name": "Visiting workshop",
+					"price": "By quote",
+					"description": "Tell us about the space you have and what you would like to make.",
+					"tags": "At your venue"
 				}
 			],
 			"max": 100,
@@ -167,7 +161,22 @@
 			"label": "Note under the list",
 			"default": "",
 			"multiline": true,
-			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+			"description": "Explain what is included or what someone should mention when asking for a quote."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"maxLength": 72,
+			"description": "Add a label and a destination to show a single button below the list."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [
@@ -177,8 +186,20 @@
 		"note",
 		"items.name",
 		"items.price",
-		"items.description"
+		"items.description",
+		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"action"
+				]
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -231,6 +252,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -263,6 +292,15 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"board": {
+			"nodeId": "board",
+			"label": "Price list",
+			"styleControls": [
+				"border",
+				"radius",
+				"background"
 			]
 		},
 		"item": {
@@ -298,6 +336,17 @@
 				"maxWidth"
 			]
 		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Item labels",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"border",
+				"radius"
+			]
+		},
 		"note": {
 			"nodeId": "note",
 			"label": "Note",
@@ -305,6 +354,22 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},
@@ -315,7 +380,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -331,10 +396,29 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "One column, categories beside"
+					"label": "Categories beside"
+				},
+				"stacked": {
+					"label": "Categories above"
 				},
 				"columns": {
 					"label": "Two columns"
+				}
+			}
+		},
+		"badges": {
+			"label": "Item labels",
+			"prop": "variant_badges",
+			"default": "outline",
+			"options": {
+				"outline": {
+					"label": "Outline"
+				},
+				"soft": {
+					"label": "Soft tint"
+				},
+				"highlight": {
+					"label": "Highlight"
 				}
 			}
 		}

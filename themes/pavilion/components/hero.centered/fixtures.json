@@ -1,33 +1,33 @@
 {
 	"with-actions": {
 		"props": {
-			"primaryLabel": "Get help",
+			"primaryLabel": "Join us for lunch",
 			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/help"
+				"type": "email",
+				"target": "hello@openhands.example"
 			},
-			"secondaryLabel": "Volunteer with us",
+			"secondaryLabel": "How to find the hall",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/volunteer"
+				"target": "https://example.org/visit"
 			}
 		}
 	},
 	"beside-routes": {
 		"props": {
-			"primaryLabel": "Get help",
+			"primaryLabel": "Join us for lunch",
 			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/help"
+				"type": "email",
+				"target": "hello@openhands.example"
 			},
-			"secondaryLabel": "Volunteer with us",
+			"secondaryLabel": "How to find the hall",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/volunteer"
+				"target": "https://example.org/visit"
 			}
 		},
 		"variants": {
-			"layout": "start"
+			"layout": "split"
 		}
 	},
 	"long-copy": {
@@ -48,20 +48,20 @@
 			"note": "Open Tuesday to Saturday, 9:00 to 16:00, with a quieter hour from 9:00 to 10:00 on Wednesdays. Step-free access at the side door; ask at the desk for the portable ramp."
 		},
 		"variants": {
-			"layout": "start"
+			"layout": "split"
 		}
 	},
 	"brand-with-actions": {
 		"props": {
-			"primaryLabel": "Get help",
+			"primaryLabel": "Join us for lunch",
 			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/help"
+				"type": "email",
+				"target": "hello@openhands.example"
 			},
-			"secondaryLabel": "Volunteer with us",
+			"secondaryLabel": "How to find the hall",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/volunteer"
+				"target": "https://example.org/visit"
 			}
 		},
 		"variants": {
@@ -77,10 +77,10 @@
 	},
 	"link-cleared": {
 		"props": {
-			"primaryLabel": "Get help",
+			"primaryLabel": "Join us for lunch",
 			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/help"
+				"type": "email",
+				"target": "hello@openhands.example"
 			},
 			"secondaryLabel": "Volunteer with us",
 			"secondaryLink": {
@@ -107,7 +107,7 @@
 			"note": "Open Tuesday to Saturday, 9:00 to 16:00, with a quieter hour from 9:00 to 10:00 on Wednesdays. Step-free access at the side door; ask at the desk for the portable ramp."
 		},
 		"variants": {
-			"layout": "start"
+			"layout": "split"
 		},
 		"overrides": {
 			"content": {
@@ -135,7 +135,7 @@
 			"note": "Open Tuesday to Saturday, 9:00 to 16:00, with a quieter hour from 9:00 to 10:00 on Wednesdays. Step-free access at the side door; ask at the desk for the portable ramp."
 		},
 		"variants": {
-			"layout": "start"
+			"layout": "split"
 		},
 		"overrides": {
 			"content": {
@@ -147,19 +147,19 @@
 	},
 	"every-control": {
 		"props": {
-			"primaryLabel": "Get help",
+			"primaryLabel": "Join us for lunch",
 			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/help"
+				"type": "email",
+				"target": "hello@openhands.example"
 			},
-			"secondaryLabel": "Volunteer with us",
+			"secondaryLabel": "How to find the hall",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/volunteer"
+				"target": "https://example.org/visit"
 			}
 		},
 		"variants": {
-			"layout": "start"
+			"layout": "split"
 		},
 		"overrides": {
 			"content": {
@@ -183,6 +183,127 @@
 					"maxWidth": "240px"
 				}
 			}
+		}
+	},
+	"centred-lunch": {
+		"props": {
+			"primaryLabel": "Join us for lunch",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "How to find the hall",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "brand"
+		}
+	},
+	"rtl-centred": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "قاعة الحي",
+			"heading": "مكان لك على مائدة الأربعاء",
+			"lead": "تعال وحدك أو مع جيرانك. نبدأ الطبخ في العاشرة ونجلس معاً عند الظهر.",
+			"note": "تفتح القاعة كل يوم أربعاء من العاشرة صباحاً",
+			"primaryLabel": "احجز مكانك",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "الطريق إلى القاعة",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse"
+		}
+	},
+	"split-without-title": {
+		"props": {
+			"eyebrow": "This Wednesday",
+			"heading": "",
+			"primaryLabel": "Join us for lunch",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "How to find the hall",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		}
+	},
+	"split-only-title": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": ""
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"actions-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"primaryLabel": "Join us for lunch",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "How to find the hall",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"long-unbroken-route": {
+		"props": {
+			"primaryLabel": "Join us for lunch",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "Mittwochsmittagstischgemeinschaftsveranstaltungsinformationen",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"centred-heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Lunch is on the table",
+			"lead": "",
+			"note": ""
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "muted"
 		}
 	}
 }

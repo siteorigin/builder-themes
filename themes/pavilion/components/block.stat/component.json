@@ -20,26 +20,31 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "6",
-			"sampleDefault": true
+			"default": "2",
+			"sampleDefault": true,
+			"description": "Use a figure you can verify. Clearing it takes the whole block off the published page.",
+			"maxLength": 48
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": "weeks"
+			"default": "hours",
+			"sampleDefault": true,
+			"maxLength": 48
 		},
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "Length of the course",
+			"default": "Time at the shared table",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "A sample figure: replace it with your own, and say where it comes from.",
+			"default": "Lunch runs from noon to 2 pm on Wednesdays.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Optional. Give the date, source or context for this number."
 		}
 	},
 	"copyFields": [
@@ -48,6 +53,23 @@
 		"label",
 		"footnote"
 	],
+	"shownWhen": {
+		"unit": {
+			"has": [
+				"value"
+			]
+		},
+		"label": {
+			"has": [
+				"value"
+			]
+		},
+		"footnote": {
+			"has": [
+				"value"
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -136,7 +158,177 @@
 						"$prop": "footnote"
 					}
 				}
-			]
+			],
+			"when": {
+				"$prop": "value"
+			}
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"stat"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "dl",
+				"classes": [
+					"stat__figure"
+				],
+				"part": "figure",
+				"children": [
+					{
+						"tag": "dt",
+						"classes": [
+							"stat__label"
+						],
+						"part": "label",
+						"text": {
+							"prop": "label"
+						},
+						"rules": {
+							"base": {
+								"color": {
+									"token": "color.muted"
+								},
+								"textStyle": "text.eyebrow"
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								},
+								"opacity": 0.82
+							}
+						}
+					},
+					{
+						"tag": "dd",
+						"classes": [
+							"stat__reading"
+						],
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"stat__value"
+								],
+								"part": "value",
+								"text": {
+									"prop": "value"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.stat"
+									}
+								}
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"stat__unit"
+								],
+								"part": "unit",
+								"text": {
+									"prop": "unit"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h3"
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"stat__bare",
+					"stat__reading"
+				],
+				"part": "figure",
+				"children": [
+					{
+						"tag": "span",
+						"classes": [
+							"stat__value"
+						],
+						"part": "value",
+						"text": {
+							"prop": "value"
+						},
+						"rules": {
+							"base": {
+								"textStyle": "text.stat"
+							}
+						}
+					},
+					{
+						"tag": "span",
+						"classes": [
+							"stat__unit"
+						],
+						"part": "unit",
+						"text": {
+							"prop": "unit"
+						},
+						"rules": {
+							"base": {
+								"textStyle": "text.h3"
+							}
+						}
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"stat__footnote"
+				],
+				"part": "footnote",
+				"text": {
+					"prop": "footnote"
+				},
+				"rules": {
+					"base": {
+						"color": {
+							"token": "color.muted"
+						},
+						"fontSize": "var(--so-text-small-size)"
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						},
+						"opacity": 0.82
+					}
+				}
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
 		}
 	},
 	"parts": {
@@ -224,12 +416,12 @@
 	"insertAs": "element",
 	"examples": [
 		{
-			"description": "A fact about a programme, in a row beside others",
+			"description": "The length of a garden session",
 			"props": {
-				"label": "Length of the programme",
-				"value": "12",
-				"unit": "weeks",
-				"footnote": "Starts in January; sessions are on Thursday evenings."
+				"label": "Garden morning",
+				"value": "3",
+				"unit": "hours",
+				"footnote": "Saturdays from 10 am to 1 pm. Stay as long as you like."
 			}
 		}
 	]

@@ -17,7 +17,9 @@
 	 * page number in a picture book, on a ground of its own on the other, the sides changing from one to the next. The
 	 * grounds go round the look's own colours, so a day is read by its light as well as its clock.
 	 */
-	import { has } from '../runtime/util.js';
+	import { filterCategories, has } from '../runtime/util.js';
+	import { fill, visitorText } from '../runtime/visitor-text.js';
+	import { rememberSearch } from '../runtime/search-history.js';
 	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
@@ -27,6 +29,9 @@
 		headingLevel = 'h2',
 		lead = 'Doors open half an hour before the first session. Rooms are step-free and signed from the entrance.',
 		items,
+		filterDays = false,
+		allDaysLabel = '',
+		alternatePictures = true,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -47,20 +52,20 @@
 	/** Each session's title sits one level below its day's heading (Heading 6 at most); a run with no day takes the
 	 * days' own level, so the titles are found by heading as the days are. */
 	const sessionHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(dayHeading)?.[1] ?? 2) + 1, 6)}`);
-	/** A value's words, a number a collection's field gives among them. */
+	/** The picture book gives a short time its own line. */
 	const book = $derived(variant_layout === 'book');
 	/** A time's first figures and the rest of it ("8:00", "to 9:00"), so the start can be set large. */
 	const clockParts = (time) => {
-		const start = /^\s*\p{Nd}{1,2}(?:[:.]\p{Nd}{2})?/u.exec(time)?.[0].trim() ?? '';
+		const start = /^\s*\p{Nd}{1,2}(?:[:.]\p{Nd}{2})?(?![\p{Nd}:.])/u.exec(time)?.[0].trim() ?? '';
 		return [start, time.trim().slice(start.length).trim()];
 	};
-	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
+	const words = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '');
 	/**
 	 * Words that only join a date to its time ("at", "um", "à", "a las", "kl.", "в", "في", "lúc"), dropped where the
 	 * two meet. One not listed stays with the date, which groups the same; only its heading reads a word longer.
 	 */
 	const JOINING =
-		'at|um|à|a|a las|a la|a les|alle|alle ore|ore|om|às|kl\\.?|klo|kello|kell|o|ob|op|u|v|w|la|pada|pukul|nang|στις|г\\.|г\\. в|в|р\\. о|о|у|во|ag|am|në|روجی|रोजी|ರಂದು|នៅ\u200bម៉ោង|នៅម៉ោង|في|ساعت|ଠାରେ|کو|בשעה|को|এ|அன்று|เวลา|lúc';
+		'at|um|à|a|a las|a la|a les|alle|alle ore|ore|om|às|kl\\.?|klo|kello|kell|o|ob|op|u|v|w|la|pada|pukul|nang|στις|в|о|у|во|ag|am|në|روجی|रोजी|ರಂದು|នៅ\u200bម៉ោង|នៅម៉ោង|في|ساعت|ଠାରେ|کو|בשעה|को|এ|அன்று|เวลา|lúc';
 	const JOIN_END = new RegExp(`[\\s,]+(?:${JOINING})[\\s,]*$`, 'iu');
 	const JOIN_START = new RegExp(`^[\\s,]*(?:${JOINING})\\s+`, 'iu');
 	/** A morning or afternoon mark some languages write before the time ("오전 9:30"), which belongs to the time. */
@@ -73,7 +78,8 @@
 	 * beside a date.
 	 */
 	const dateAndTime = (text) => {
-		const clock = /\p{Nd}{1,2}(?:[:.]| ?h ?)\p{Nd}{2}/u.exec(text);
+		// A dotted calendar date (18.03.2027) must not supply a spurious 18.03 start.
+		const clock = /(?<![\p{Nd}.])\p{Nd}{1,2}(?:[:.]|\s?h\s?)\p{Nd}{2}(?!\p{Nd}|\.\p{Nd})/u.exec(text);
 		if (!clock) return null;
 		let before = text.slice(0, clock.index);
 		const after = text.slice(clock.index + clock[0].length);
@@ -91,7 +97,7 @@
 			date = after.slice(mark.length).replace(JOIN_START, '');
 		} else return null;
 		for (let i = 0; i < 3; i++) date = date.replace(JOIN_END, '');
-		date = date.replace(/^[\s,]+|[\s,(/:]+$/gu, '');
+		date = date.replace(/^[\s,،]+|[\s,،(/:]+$/gu, '');
 		time = time.replace(JOIN_START, '').trim();
 		if (time.endsWith(')') && !time.includes('(')) time = time.slice(0, -1);
 		return has(date) && has(time) ? { date, time } : null;
@@ -119,11 +125,42 @@
 		}
 		return runs;
 	});
-	/** A schedule with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	/** The action shows only with both its words and somewhere to go: a label whose link was cleared is left out. */
 	const hasAction = $derived(has(actionLabel) && has(actionLink));
 	const shown = $derived(hasIntro || has(days) || hasAction || !!so_editing);
+
+	// A second run of the same day keeps its position and shares the first run’s filter.
+	const text = visitorText();
+	const choices = $derived(filterDays ? filterCategories(days, 'label') : []);
+	const filtering = $derived(choices.length > 1);
+	let chosen = $state(null);
+	const active = $derived(filtering && choices.some((choice) => choice.key === chosen) ? chosen : null);
+	const included = (day) => active === null || day.key === active;
+	const count = $derived(days.reduce((total, day) => total + (included(day) ? day.items.length : 0), 0));
+
+	// Returning from a session restores the same day. A fresh visit always shows the whole programme.
+	function remember(bar) {
+		return rememberSearch(bar, {
+			capture: () => ({ day: chosen }),
+			restore: (saved) => {
+				chosen = typeof saved.day === 'string' ? saved.day : null;
+			}
+		});
+	}
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
+
+{#snippet timeOfDay(time)}
+	{#if book && !so_editing}
+		{@const [start, rest] = clockParts(time)}
+		{#if start}<bdi dir="ltr" class="schedule__start">{start}</bdi>{' '}{/if}
+		{#if rest}<span class={['schedule__rest', !start && 'schedule__rest--alone']}>{rest}</span>{/if}
+	{:else if CLOCK_RANGE.test(time)}
+		{#each time.split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}
+	{:else}
+		{time}
+	{/if}
+{/snippet}
 
 {#if shown}
 <section
@@ -133,7 +170,7 @@
 	<div class={['schedule__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['schedule__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="schedule__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['schedule__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading) || has(lead)}
 					<div class={['schedule__opening', so_o?.introColumns]}>
 						{#if has(heading)}
@@ -152,16 +189,27 @@
 		{/if}
 		{#if has(days) || hasAction}
 			<div class={['schedule__body', so_o?.body]}>
+				{#if filtering}
+					<div class={['schedule__filters', 'so-filter', choices.length === 2 && 'schedule__filters--pair', so_o?.filters]} role="group" aria-label={text().filterLabel} {@attach remember}>
+						<button type="button" class="so-filter__pill" aria-pressed={active === null} onclick={() => (chosen = null)}>
+							{#if has(allDaysLabel)}<span data-so-text={so_text?.('allDaysLabel')}>{allDaysLabel}</span>{:else}{text().filterAll}{/if}
+						</button>
+						{#each choices as choice (choice.key)}
+							<button type="button" class="so-filter__pill" aria-pressed={active === choice.key} onclick={() => (chosen = choice.key)}>{choice.label}</button>
+						{/each}
+						<p class="so-visually-hidden" role="status">{fill(count === 1 ? text().filterOne : text().filterMany, { count })}</p>
+					</div>
+				{/if}
 				{#if has(days)}
 					<div class={['schedule__days', days.length > 1 && 'schedule__days--several']}>
 						{#each days as day (day.id)}
-							<div class={['schedule__day', so_o?.panel]}>
+							<div class={['schedule__day', !included(day) && 'so-state-off', so_o?.panel]}>
 								{#if has(day.label)}
 									<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
 								{/if}
 								<ol class="schedule__items" role="list">
 									{#each day.items as { item, time, at } (item.id)}
-										<li class={['schedule__item', book && `schedule__item--ground-${at % 7}`, book && at % 2 === 1 && 'schedule__item--turned', book && item.image?.src && 'schedule__item--pictured', so_o?.item]}>
+										<li class={['schedule__item', book && `schedule__item--ground-${at % 7}`, book && alternatePictures && at % 2 === 1 && 'schedule__item--turned', book && item.image?.src && 'schedule__item--pictured', so_o?.item]}>
 											{#if book && item.image?.src}
 												<div class={['schedule__figure', so_o?.photoFrame]}><SoImage image={item.image} sizes="(min-width: 768px) 58vw, 100vw" fallbackAlt="" class={['schedule__picture', so_o?.picture]} /></div>
 											{/if}
@@ -171,7 +219,7 @@
 													{#if has(time) || has(words(item.length))}
 														<p class={['schedule__time', so_o?.time]}>
 															<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
-															{#if has(time)}<bdi data-so-text={so_text?.('items.time', item.id)}>{#if book && !so_editing}{@const [start, rest] = clockParts(time)}{#if start}<span class="schedule__start">{start}</span>{' '}{/if}{#if rest}<span class={['schedule__rest', !start && 'schedule__rest--alone']}>{rest}</span>{/if}{:else}{time}{/if}</bdi>{/if}
+															{#if has(time)}<bdi class="schedule__clock" data-so-text={so_text?.('items.time', item.id)}>{@render timeOfDay(time)}</bdi>{/if}
 															{#if has(time) && has(words(item.length))}<span class="so-visually-hidden">, </span>{/if}
 															{#if has(words(item.length))}<span data-so-text={so_text?.('items.length', item.id)} class={['schedule__length', so_o?.length]}>{item.length}</span>{/if}
 														</p>
@@ -236,6 +284,7 @@
 		--schedule-quiet: currentColor;
 	}
 	.schedule {
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -304,8 +353,51 @@
 
 	.schedule__body {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		justify-items: start;
+	}
+	.schedule__filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs);
+		margin: 0;
+		max-width: 100%;
+	}
+	:where(.schedule__filters) .so-filter__pill {
+		max-width: 100%;
+		min-height: 44px;
+		overflow-wrap: anywhere;
+	}
+	.schedule__filters:where(.schedule--tone-opening *) {
+		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.schedule__filters:where(.schedule--layout-book *) {
+		padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
+	}
+	/* Two-day programmes are common. Keep both dates together even on a phone. */
+	@media (max-width: 599.98px) {
+		.schedule__filters:where(.schedule__filters--pair) {
+			display: grid;
+			grid-template-columns: minmax(0, 0.86fr) repeat(2, minmax(0, 1fr));
+			width: 100%;
+		}
+		:where(.schedule__filters--pair) .so-filter__pill {
+			justify-content: center;
+			text-wrap: balance;
+			padding-inline: var(--so-space-xs);
+		}
+	}
+	:where(:global(:root:not(.so-js))) .schedule__filters {
+		display: none;
+	}
+	@media print {
+		.schedule__filters {
+			display: none;
+		}
 	}
 	.schedule__days {
 		display: grid;
@@ -361,7 +453,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: calc(2 * var(--so-space-sm));
+		column-gap: var(--so-space-lg);
 		row-gap: var(--so-space-2xs);
 		min-width: 0;
 		/* Clips the place's hairline when the place wraps under the time (below). */
@@ -369,15 +461,20 @@
 	}
 	.schedule__time {
 		display: flex;
+		max-width: 100%;
+		min-width: 0;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: var(--so-space-sm);
+		column-gap: var(--so-space-xs);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		font-variant-numeric: tabular-nums;
 		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.schedule__clock {
+		max-width: 100%;
 	}
 	.schedule__length {
 		font-family: var(--so-text-small-family);
@@ -411,6 +508,7 @@
 	:where(.schedule__title) :global(a.schedule__link) {
 		--schedule-reach: max(0px, (44px - 1lh) / 2);
 		display: block;
+		min-height: 44px;
 		padding-block: var(--schedule-reach);
 		margin-block: calc(-1 * var(--schedule-reach));
 		color: inherit;
@@ -427,7 +525,7 @@
 	}
 	/* Inline, so the link's underline reaches it and a wrapped title's ring follows its lines. */
 	.schedule__link-text {
-		border-radius: 2px;
+		border-radius: var(--so-radius-sm);
 	}
 	.schedule__link-text:where(:global(a.schedule__link:focus-visible) > *) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
@@ -549,6 +647,10 @@
 		background: var(--so-color-opening, var(--so-color-background));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
+	/* A light timetable keeps its own ink when the title stands on a dark opening. */
+	.schedule__day:where(.schedule--tone-opening *) {
+		color: var(--so-color-text);
+	}
 	.schedule__intro:where(.schedule--tone-opening *) {
 		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
 		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
@@ -578,7 +680,7 @@
 	}
 	@media (min-width: 768px) {
 		.schedule:where(.schedule--tone-opening) {
-			padding-block-start: var(--so-space-2xl);
+			padding-block-start: var(--so-space-section);
 		}
 	}
 
@@ -652,18 +754,23 @@
 		--schedule-ground: var(--so-color-surface-alt);
 	}
 	.schedule__figure {
-		position: relative;
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		min-width: 0;
+		min-height: 0;
 		aspect-ratio: 3 / 2;
 		overflow: hidden;
 	}
 	:where(.schedule__figure) :global(.schedule__picture) {
-		position: absolute;
-		inset: 0;
+		contain: size;
+		min-height: 0;
+		min-width: 0;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 	}
 	.schedule__when:where(.schedule--layout-book *) {
+		container-type: inline-size;
 		flex-direction: column;
 		overflow: visible;
 		align-items: start;
@@ -672,7 +779,7 @@
 	}
 	.schedule__session:where(.schedule--layout-book *) {
 		gap: var(--so-space-xs);
-		padding: var(--so-space-sm) var(--so-container-gutter) var(--so-space-xl);
+		padding: var(--so-space-md) var(--so-container-gutter) var(--so-space-xl);
 	}
 	.schedule__time:where(.schedule--layout-book *) {
 		flex-direction: row;
@@ -683,12 +790,12 @@
 	}
 	.schedule__start {
 		/* design-lint-allow literal-font-size: the display size, held to the column so a time is never cut when a reader enlarges text */
-		font-size: calc(2.7 * min(var(--so-text-display-size), 10vw));
+		font-size: min(34cqi, 2.7 * var(--so-text-display-size), 27vw);
 		line-height: 0.86;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		white-space: nowrap;
-		margin-inline-end: 0.04em;
+		margin-inline-end: var(--so-space-2xs);
 	}
 	.schedule__rest {
 		display: inline-block;
@@ -765,8 +872,8 @@
 			display: block;
 		}
 		.schedule__start {
-			/* design-lint-allow literal-font-size: the display size, held to the column so a time is never cut when a reader enlarges text */
-			font-size: calc(1.75 * min(var(--so-text-display-size), 6.85vw * (12 - var(--schedule-picture-share)) / 5));
+			font-size: min(34cqi, 1.75 * var(--so-text-display-size));
+			margin-inline-end: 0;
 		}
 		.schedule__rest {
 			margin-block-start: var(--so-space-xs);
@@ -774,20 +881,18 @@
 	}
 	@media (min-width: 1024px) {
 		.schedule__start {
-			/* design-lint-allow literal-font-size: the display size, held to the column so a time is never cut when a reader enlarges text */
-			font-size: calc(2.2 * min(var(--so-text-display-size), 5.7vw * (12 - var(--schedule-picture-share)) / 5));
+			font-size: min(34cqi, 2.2 * var(--so-text-display-size));
 		}
 		.schedule__opening:where(.schedule--layout-book *):where(:has(> .schedule__lead-column)) {
 			display: grid;
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--schedule-heading-share) / 12) minmax(0, 1fr);
-			column-gap: var(--so-space-2xl);
+			column-gap: var(--so-space-xl);
 			align-items: end;
 		}
 	}
 	@media (min-width: 1200px) {
 		.schedule__start {
-			/* design-lint-allow literal-font-size: the display size, held to the column so a time is never cut when a reader enlarges text */
-			font-size: calc(2.4 * min(var(--so-text-display-size), 5.6vw * (12 - var(--schedule-picture-share)) / 5));
+			font-size: min(34cqi, 2.4 * var(--so-text-display-size));
 		}
 	}
 </style>

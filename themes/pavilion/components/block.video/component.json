@@ -2,7 +2,7 @@
 	"componentId": "block.video",
 	"contractVersion": 1,
 	"name": "Compact video",
-	"description": "One video that fills the width it is given, with an optional caption: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A film, class or recorded talk with a caption and an optional transcript. YouTube and Vimeo load on request. MP4 and WebM files play with controls or as a silent loop. Fits a column, grid cell or slot.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -15,7 +15,9 @@
 		"block",
 		"column",
 		"mp4",
-		"webm"
+		"webm",
+		"transcript",
+		"film club"
 	],
 	"icon": "square-play",
 	"insertAs": "element",
@@ -65,12 +67,162 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"maxLength": 300
+			"maxLength": 300,
+			"description": "A brief credit, running time or note for viewers."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Include what is said and any important sounds and actions. For a video with speech, also provide captions in the video itself."
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60,
+			"description": "Clear the label to show the full transcript without a button."
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with transcript open",
+			"default": false,
+			"description": "Visitors can still close it."
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"transcript"
 	],
+	"shownWhen": {
+		"caption": {
+			"parts": [
+				[
+					"root",
+					"caption"
+				]
+			]
+		},
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
+		},
+		"transcript": {
+			"parts": [
+				[
+					"root",
+					"transcript"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"video-block"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "figcaption",
+				"classes": [
+					"video-block__notes"
+				],
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"video-block__caption"
+						],
+						"part": "caption",
+						"text": {
+							"prop": "caption"
+						},
+						"rules": {
+							"base": {
+								"fontSize": "var(--so-text-small-size)",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						}
+					},
+					{
+						"tag": "details",
+						"classes": [
+							"video-block__transcript"
+						],
+						"children": [
+							{
+								"tag": "summary",
+								"classes": [
+									"video-block__summary"
+								],
+								"part": "transcriptLabel",
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"video-block__label"
+										],
+										"text": {
+											"prop": "transcriptLabel"
+										}
+									}
+								],
+								"rules": {
+									"base": {
+										"textStyle": "text.button"
+									}
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"video-block__transcript-text"
+								],
+								"part": "transcript",
+								"text": {
+									"prop": "transcript",
+									"rich": true
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"tone-default": {
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -99,7 +251,25 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"color",
 				"maxWidth"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},

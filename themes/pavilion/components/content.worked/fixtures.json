@@ -119,7 +119,8 @@
 			"actionLink": {
 				"type": "url",
 				"target": "https://example.com/ask"
-			}
+			},
+			"openSolutions": true
 		},
 		"overrides": {
 			"root": {
@@ -153,6 +154,12 @@
 				"base": {
 					"maxWidth": "220px"
 				}
+			},
+			"solution": {
+				"base": {
+					"maxWidth": "190px",
+					"paddingInline": "24px"
+				}
 			}
 		}
 	},
@@ -180,6 +187,447 @@
 					"description": "Ringed as one."
 				}
 			]
+		}
+	},
+	"two-lines": {
+		"props": {
+			"heading": "Checking a division",
+			"lead": "Try multiplication to check your answer.",
+			"steps": [
+				{
+					"id": "a",
+					"working": "36 ÷ 4 = ~8~",
+					"title": "Check the first answer",
+					"description": "Four lots of eight make 32. We need one more group of four."
+				},
+				{
+					"id": "b",
+					"working": "36 ÷ 4 = *9*",
+					"title": "Try nine",
+					"description": "Four lots of nine make 36. The answer checks out."
+				}
+			]
+		}
+	},
+	"single-working": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"steps": [
+				{
+					"id": "step-0",
+					"working": "[4] [4] [4] = *12*",
+					"title": "",
+					"description": ""
+				}
+			]
+		}
+	},
+	"long-boxes": {
+		"props": {
+			"heading": "What changes in the past tense?",
+			"lead": "Look for the word at the end of each sentence.",
+			"numbered": false,
+			"steps": [
+				{
+					"id": "step-0",
+					"working": "[I go] [to the park]",
+					"title": "Today",
+					"description": "I go to the park."
+				},
+				{
+					"id": "step-1",
+					"working": "*[I went]* [to the park]",
+					"title": "Yesterday",
+					"description": "I went to the park."
+				},
+				{
+					"id": "step-2",
+					"working": "[I was walking through the park]",
+					"title": "While something else happened",
+					"description": "I was walking through the park when it started raining."
+				}
+			]
+		}
+	},
+	"rtl-working": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "كيف نراجع الإجابة؟",
+			"eyebrow": "في الدرس",
+			"lead": "نستخدم الضرب للتحقق من القسمة.",
+			"slipLabel": "إجابة غير صحيحة",
+			"steps": [
+				{
+					"id": "step-0",
+					"working": "٣٦ ÷ ٤ = ~٨~",
+					"title": "لنجرب أولاً",
+					"description": "أربعة في ثمانية يساوي اثنين وثلاثين."
+				},
+				{
+					"id": "step-1",
+					"working": "٣٦ ÷ ٤ = *٩*",
+					"title": "الجواب الصحيح",
+					"description": "أربعة في تسعة يساوي ستة وثلاثين."
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "Four ways to make twenty",
+			"lead": "Start with groups of the same size and compare your drawings.",
+			"steps": [
+				{
+					"id": "step-0",
+					"working": "20",
+					"title": "Start with twenty",
+					"description": "Draw twenty dots."
+				},
+				{
+					"id": "step-1",
+					"working": "[10] [10]",
+					"title": "Two groups of ten",
+					"description": ""
+				},
+				{
+					"id": "step-2",
+					"working": "[5] [5] [5] [5]",
+					"title": "Four groups of five",
+					"description": ""
+				},
+				{
+					"id": "step-3",
+					"working": "[4][4][4][4][4]",
+					"title": "Five groups of four",
+					"description": ""
+				},
+				{
+					"id": "step-4",
+					"working": "2 × 10 = 20",
+					"title": "Count in tens",
+					"description": ""
+				},
+				{
+					"id": "step-5",
+					"working": "4 × 5 = 20",
+					"title": "Count in fives",
+					"description": ""
+				},
+				{
+					"id": "step-6",
+					"working": "5 × 4 = 20",
+					"title": "Count in fours",
+					"description": ""
+				},
+				{
+					"id": "step-7",
+					"working": "1 × 20 = *20*",
+					"title": "One group of twenty",
+					"description": "Each drawing has the same total."
+				}
+			]
+		}
+	},
+	"long-fraction": {
+		"props": {
+			"heading": "A large fraction",
+			"lead": "",
+			"steps": [
+				{
+					"id": "step-0",
+					"working": "123456789/246913578 = *1/2*",
+					"title": "Reduce the fraction",
+					"description": "The bottom number is twice the top number."
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"steps": [],
+			"actionLabel": "Enquire",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"eight-questions": {
+		"props": {
+			"eyebrow": "Multiplication",
+			"heading": "Count in sevens",
+			"lead": "Try each number on paper, then check your answer.",
+			"steps": [
+				{
+					"id": "question-0",
+					"working": "2 × 7 = [ ]",
+					"title": "Seven groups of 2",
+					"description": "Draw seven pairs, then add one to each group for the next question.",
+					"solution": "14. 2 × 7 = 14."
+				},
+				{
+					"id": "question-1",
+					"working": "3 × 7 = [ ]",
+					"title": "Seven groups of 3",
+					"description": "",
+					"solution": "21. 3 × 7 = 21."
+				},
+				{
+					"id": "question-2",
+					"working": "4 × 7 = [ ]",
+					"title": "Seven groups of 4",
+					"description": "",
+					"solution": "28. 4 × 7 = 28."
+				},
+				{
+					"id": "question-3",
+					"working": "5 × 7 = [ ]",
+					"title": "Seven groups of 5",
+					"description": "",
+					"solution": "35. 5 × 7 = 35."
+				},
+				{
+					"id": "question-4",
+					"working": "6 × 7 = [ ]",
+					"title": "Seven groups of 6",
+					"description": "",
+					"solution": "42. 6 × 7 = 42."
+				},
+				{
+					"id": "question-5",
+					"working": "7 × 7 = [ ]",
+					"title": "Seven groups of 7",
+					"description": "",
+					"solution": "49. 7 × 7 = 49."
+				},
+				{
+					"id": "question-6",
+					"working": "8 × 7 = [ ]",
+					"title": "Seven groups of 8",
+					"description": "",
+					"solution": "56. 8 × 7 = 56."
+				},
+				{
+					"id": "question-7",
+					"working": "9 × 7 = [ ]",
+					"title": "Seven groups of 9",
+					"description": "",
+					"solution": "63. 9 × 7 = 63."
+				}
+			]
+		}
+	},
+	"all-answers": {
+		"props": {
+			"eyebrow": "Multiplication",
+			"heading": "Count in sevens",
+			"lead": "Try each number on paper, then check your answer.",
+			"steps": [
+				{
+					"id": "question-0",
+					"working": "2 × 7 = [ ]",
+					"title": "Seven groups of 2",
+					"description": "Draw seven pairs, then add one to each group for the next question.",
+					"solution": "14. 2 × 7 = 14."
+				},
+				{
+					"id": "question-1",
+					"working": "3 × 7 = [ ]",
+					"title": "Seven groups of 3",
+					"description": "",
+					"solution": "21. 3 × 7 = 21."
+				},
+				{
+					"id": "question-2",
+					"working": "4 × 7 = [ ]",
+					"title": "Seven groups of 4",
+					"description": "",
+					"solution": "28. 4 × 7 = 28."
+				},
+				{
+					"id": "question-3",
+					"working": "5 × 7 = [ ]",
+					"title": "Seven groups of 5",
+					"description": "",
+					"solution": "35. 5 × 7 = 35."
+				},
+				{
+					"id": "question-4",
+					"working": "6 × 7 = [ ]",
+					"title": "Seven groups of 6",
+					"description": "",
+					"solution": "42. 6 × 7 = 42."
+				},
+				{
+					"id": "question-5",
+					"working": "7 × 7 = [ ]",
+					"title": "Seven groups of 7",
+					"description": "",
+					"solution": "49. 7 × 7 = 49."
+				},
+				{
+					"id": "question-6",
+					"working": "8 × 7 = [ ]",
+					"title": "Seven groups of 8",
+					"description": "",
+					"solution": "56. 8 × 7 = 56."
+				},
+				{
+					"id": "question-7",
+					"working": "9 × 7 = [ ]",
+					"title": "Seven groups of 9",
+					"description": "",
+					"solution": "63. 9 × 7 = 63."
+				}
+			],
+			"openSolutions": true,
+			"numbered": false
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"show-an-example": {
+		"props": {
+			"eyebrow": "Writing club",
+			"heading": "Join two ideas",
+			"lead": "Use “because” to tell us why they stayed inside.",
+			"solutionLabel": "Read one possible sentence",
+			"steps": [
+				{
+					"id": "item-1",
+					"working": "We stayed in *because* [ ]",
+					"title": "Finish the sentence",
+					"description": "What might you see through the window?",
+					"solution": "We stayed in because it was raining."
+				}
+			]
+		}
+	},
+	"only-question": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"numbered": false,
+			"steps": [
+				{
+					"id": "item-1",
+					"working": "3/4 of 20 = [ ]",
+					"title": "",
+					"description": "",
+					"solution": "15. Divide 20 by four, then multiply by three."
+				}
+			]
+		}
+	},
+	"only-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Read it back",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"working": "",
+					"title": "What’s another word for fast?",
+					"description": "",
+					"solution": "Quick or speedy."
+				}
+			]
+		}
+	},
+	"blank-label": {
+		"props": {
+			"solutionLabel": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"working": "3 × [ ] = 18",
+					"title": "Fill the box",
+					"description": "",
+					"solution": "6 × 3 = 18"
+				}
+			]
+		}
+	},
+	"empty-solution": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"working": "12 ÷ 3 = [ ]",
+					"title": "A task to take home",
+					"description": "",
+					"solution": "   "
+				}
+			]
+		}
+	},
+	"no-question": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"working": "",
+					"title": "",
+					"description": "",
+					"solution": "This answer belongs to a deleted question."
+				}
+			]
+		}
+	},
+	"rtl-answers": {
+		"props": {
+			"eyebrow": "تدريب",
+			"heading": "حاول بنفسك",
+			"lead": "افتح الإجابة بعد المحاولة.",
+			"solutionLabel": "تحقق من إجابتك",
+			"steps": [
+				{
+					"id": "item-1",
+					"working": "١٢ ÷ ٣ = [ ]",
+					"title": "ما ناتج القسمة؟",
+					"description": "وزّع اثنتي عشرة كرة بالتساوي على ثلاثة صناديق.",
+					"solution": "أربع كرات في كل صندوق."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-answer": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"working": "18 ÷ 3 = [ ]",
+					"title": "Share out the counters",
+					"description": "",
+					"solution": "Six.\nPut one counter in each box until all eighteen have a place. Put one counter in each box until all eighteen have a place. Put one counter in each box until all eighteen have a place. Put one counter in each box until all eighteen have a place. Put one counter in each box until all eighteen have a place. Put one counter in each box until all eighteen have a place. ThreeteamsofsixteenplayersThreeteamsofsixteenplayersThreeteamsofsixteenplayersThreeteamsofsixteenplayersThreeteamsofsixteenplayers"
+				}
+			],
+			"solutionLabel": "Check the first step, then look at the whole solution together",
+			"openSolutions": true
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:workingShare": 70
+				}
+			}
 		}
 	}
 }

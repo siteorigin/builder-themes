@@ -3,12 +3,14 @@
  * index) and the speaker page and index. They are built from elements bound to the entry (`{ $entry }`) or to the
  * row of a loop (`{ $item }`), on the theme's tokens, so a session reads like the rest of the site's ruled panels.
  *
- * Relations. A session names its speakers through a reference field. The Builder has no reverse relation, and a
- * reference gives only its entries' titles (docs/builder-gaps.md, "Reverse relations in entry layouts"), so a session
- * also keeps its speakers' introductions and a speaker their sessions, as lists of their own.
+ * Sessions choose speakers once. A linked reference gives the current profile address, even if the name changes.
+ * The slide reads its selected profiles from the speaker directory. The badge reads the same links on the programme
+ * to list just this speaker's sessions. Empty selections, draft entries and duplicate names need no special copy.
  */
+import type { CollectionQuery } from '@shared/collection-query';
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
+import { connectLists } from '../connections';
 import type { CollectionLayout } from '@catalogue/content';
 import { OPENING_LINK, TAP_TARGET, action, agendaIntro } from './dated';
 
@@ -25,7 +27,7 @@ const trackLink = (term: string) => ({ type: 'collection', target: '@collection:
 const ZONE = 'Central European Time (CET)';
 
 /** The forum's people, in the order their names sort. */
-const ALL_SPEAKERS = { collectionId: 'speakers', sort: [{ field: 'title', direction: 'asc' }] };
+const ALL_SPEAKERS: CollectionQuery = { collectionId: 'speakers', sort: [{ field: 'title', direction: 'asc' }] };
 const SPEAKER_FIELDS = { name: 'title', role: 'field.organisation', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' };
 
 /** The next step every page of the programme ends on. */
@@ -67,13 +69,13 @@ const moreOfTheTrack = (b: ContentBuilder): string[] =>
       { eyebrow: '', heading, lead: '', items: [], actionLabel: 'Full programme', actionLink: PROGRAMME },
       { id: `more-${term}`, variant: { tone: 'muted' } }
     );
-    (b.nodes[list] as unknown as { listSources: unknown }).listSources = {
+    connectLists(b, list, {
       items: {
         query: { collectionId: 'sessions', where: [{ field: 'terms.categories', op: 'eq', value: term }], sort: [{ field: 'field.start', direction: 'asc' }], excludeCurrent: true, limit: 4 },
         fields: { day: 'field.start', time: 'field.start', length: 'field.duration', title: 'title', link: 'entryLink', people: 'field.speakers', details: 'excerpt', place: 'field.room' },
         empty: ''
       }
-    };
+    });
     return b.el(`more-${term}-group`, 'div', { name: heading, when: { ref: { $entry: 'terms.categories' }, eq: label } as never }, [list]);
   });
 
@@ -92,7 +94,7 @@ const SESSION_LAYOUT = collectionLayout(
   },
   (b) => [
     b.el('article', 'article', { name: 'Session' }, [
-      b.place('hero.slide', {
+      connectLists(b, b.place('hero.slide', {
         backLabel: 'Programme',
         backLink: PROGRAMME,
         eyebrow: { $entry: 'categories' },
@@ -102,11 +104,17 @@ const SESSION_LAYOUT = collectionLayout(
         zone: 'CET',
         length: { $entry: 'field.duration' },
         room: { $entry: 'field.room' },
-        speakers: { $entry: 'field.introductions' },
+        onlyListed: true,
+        speakerLinks: { $entry: 'field.speakers.links' },
         // The forum's Register page says honestly whether ticketing is open yet, so the action promises details, not a
         // ticket. It is the header's Register under another name, so it is outlined.
         actionLabel: 'Registration details',
         actionLink: pageLink('register')
+      }), {
+        speakers: {
+          query: ALL_SPEAKERS,
+          fields: { name: 'title', role: 'field.role', organisation: 'field.organisation', portrait: 'featuredImage', link: 'entryLink' }
+        }
       }),
       reading(b, [
         b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead') } }),
@@ -189,8 +197,8 @@ const PROGRAMME_LAYOUT = collectionLayout(
 );
 
 /**
- * One speaker, as the badge they wear: portrait, name, role and organisation with the sessions they lead (a list the
- * entry keeps) printed under them; then the biography, a way into the whole programme, the other speakers and how to come.
+ * One speaker, as the badge they wear: portrait, name, role and organisation with their sessions from the
+ * programme printed under them, then the biography, a way into the whole programme, the other speakers and how to come.
  */
 const SPEAKER_LAYOUT = collectionLayout(
   {
@@ -209,7 +217,15 @@ const SPEAKER_LAYOUT = collectionLayout(
       role: { $entry: 'field.role' },
       organisation: { $entry: 'field.organisation' },
       portrait: { $entry: 'featuredImage' },
-      talks: { $entry: 'field.talks' }
+      speakerSlug: { $entry: 'slug' },
+      talksLabel: 'Sessions in Central European Time'
+    });
+    // The entry's slug identifies this speaker among the linked references on each session.
+    connectLists(b, band, {
+      talks: {
+        query: { collectionId: 'sessions', sort: [{ field: 'field.start', direction: 'asc' }] },
+        fields: { title: 'title', link: 'entryLink', when: 'field.start', room: 'field.room', speakers: 'field.speakers.links' }
+      }
     });
     const content = reading(b, [
       b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead') } }),
@@ -217,9 +233,9 @@ const SPEAKER_LAYOUT = collectionLayout(
       b.link('programme', { type: 'collection', target: 'sessions' } as never, 'See the whole programme', 'link', { name: 'Programme', styles: { fontWeight: 650, customCss: TAP_TARGET } } as never)
     ]);
     const others = b.place('team.grid', { eyebrow: '', heading: 'Also speaking', lead: '' }, { id: 'others', variant: { tone: 'muted' } });
-    (b.nodes[others] as unknown as { listSources: unknown }).listSources = {
+    connectLists(b, others, {
       people: { query: { ...ALL_SPEAKERS, excludeCurrent: true, limit: 4 }, fields: SPEAKER_FIELDS, empty: '' }
-    };
+    });
     return [b.el('article', 'article', { name: 'Speaker' }, [band, content]), others, comeAlong(b)];
   }
 );
@@ -244,13 +260,13 @@ const SPEAKERS_LAYOUT = collectionLayout(
       { eyebrow: '', heading: '', lead: '' },
       { id: 'speakers-grid', variant: { layout: 'panel' } }
     );
-    (b.nodes[grid] as unknown as { listSources: unknown }).listSources = {
+    connectLists(b, grid, {
       people: {
         query: ALL_SPEAKERS,
         fields: SPEAKER_FIELDS,
         empty: 'Speakers are announced here as they are confirmed.'
       }
-    };
+    });
     return [intro, grid, comeAlong(b)];
   }
 );

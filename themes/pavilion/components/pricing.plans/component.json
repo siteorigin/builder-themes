@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
-	"name": "Pricing",
-	"description": "Fees and options as one ruled panel, a column for each plan with its price, what it includes and an action. A plan can carry a label to point at it. There is no checkout.",
+	"name": "Fees and options",
+	"description": "Compare fees, inclusions and enquiry links on a joined board or in rows. A short badge can draw attention to one option.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -17,7 +17,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -60,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "What each option costs and what it includes. Add your own amounts and a way to enquire.",
+			"default": "Choose how often you’d like to use the workshop. Tell us the dates you have in mind and we’ll confirm the fee.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -79,19 +80,22 @@
 					"type": "string",
 					"label": "Before the price",
 					"default": "",
-					"description": "A word before the amount, such as From, for a price that starts there."
+					"description": "A word before the amount, such as From, for a price that starts there.",
+					"maxLength": 48
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Set a fee",
-					"sampleDefault": true
+					"default": "",
+					"maxLength": 48,
+					"description": "The fee, or the basis for a quote, such as Per visit. Leave blank to hide the prefix and period too."
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "",
-					"description": "What the price covers, such as per month or one visit."
+					"description": "What the price covers, such as per month or one visit.",
+					"maxLength": 60
 				},
 				"priceNote": {
 					"type": "string",
@@ -109,31 +113,23 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short label such as Weekly place. Only the first badged plan gets a different background.",
+					"maxLength": 64
 				},
 				"features": {
 					"type": "richtext",
 					"label": "Features",
-					"default": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "A feature"
-									}
-								]
-							]
-						}
-					],
+					"default": [],
 					"plainAs": "check",
 					"codeForm": "blocks",
-					"sampleDefault": true
+					"description": "Add one inclusion per line. Leave empty for a short offer."
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 72,
+					"description": "Add a label and a destination for the enquiry button."
 				},
 				"actionLink": {
 					"type": "link",
@@ -148,9 +144,9 @@
 				{
 					"id": "item-1",
 					"name": "Single session",
-					"price": "Set a fee",
-					"period": "per session",
-					"description": "Who this option suits and what it covers.",
+					"price": "Per visit",
+					"period": "",
+					"description": "Come to one workshop before deciding whether to join the term.",
 					"badge": "",
 					"features": [
 						{
@@ -158,74 +154,74 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "One session of your choice"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Time to try a project"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a visit",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
 					"id": "item-2",
 					"name": "Full term",
-					"price": "Set a fee",
-					"period": "per term",
-					"description": "Who this option suits and what it covers.",
-					"badge": "",
+					"price": "Per term",
+					"period": "",
+					"description": "Keep the same place at the workbench each week.",
+					"badge": "Weekly place",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place each week"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Tools and materials"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Room to leave work in progress"
 									}
 								],
 								[
 									{
-										"text": "A fourth thing it includes"
+										"text": "A review at the end of term"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about a term",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
 					"id": "item-3",
 					"name": "Group booking",
-					"price": "Ask us",
+					"price": "By quote",
 					"period": "",
-					"description": "Who this option suits and what it covers.",
+					"description": "Choose a project for your school, club or team.",
 					"badge": "",
 					"features": [
 						{
@@ -233,30 +229,30 @@
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A session for your group"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "A choice of projects"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Materials agreed in advance"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Request a group quote",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				}
 			],
-			"max": 6,
+			"max": 8,
 			"titleField": "name",
 			"sampleDefault": true
 		}
@@ -266,6 +262,7 @@
 		"heading",
 		"lead",
 		"plans.name",
+		"plans.badge",
 		"plans.pricePrefix",
 		"plans.price",
 		"plans.period",
@@ -274,6 +271,29 @@
 		"plans.features",
 		"plans.actionLabel"
 	],
+	"shownWhen": {
+		"plans.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan",
+					"action"
+				]
+			]
+		},
+		"plans.pricePrefix": {
+			"has": [
+				"plans.price"
+			]
+		},
+		"plans.period": {
+			"has": [
+				"plans.price"
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -326,7 +346,7 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-name",
+											"id": "planName",
 											"tag": "h3",
 											"text": {
 												"$item": "name"
@@ -335,15 +355,15 @@
 										},
 										{
 											"kind": "text",
-											"id": "md-badge",
-											"tag": "span",
+											"id": "badge",
+											"tag": "p",
 											"text": {
 												"$item": "badge"
 											}
 										},
 										{
 											"kind": "text",
-											"id": "md-description",
+											"id": "description",
 											"tag": "p",
 											"text": {
 												"$item": "description"
@@ -397,7 +417,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "md-action",
+											"id": "action",
 											"link": {
 												"$item": "actionLink"
 											},
@@ -444,6 +464,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -466,13 +494,10 @@
 			"nodeId": "grid",
 			"label": "Grid",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"columnGap",
-				"maxWidth"
+				"maxWidth",
+				"background",
+				"border",
+				"radius"
 			]
 		},
 		"plan": {
@@ -480,18 +505,10 @@
 			"label": "Plan card",
 			"styleControls": [
 				"background",
-				"border",
-				"radius",
-				"shadow",
+				"color",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"gap"
 			],
 			"list": "plans"
 		},
@@ -504,10 +521,46 @@
 			],
 			"list": "plans"
 		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius"
+			],
+			"list": "plans"
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Plan button",
 			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"background",
+				"border",
+				"radius",
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
@@ -522,13 +575,42 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "columns",
+			"options": {
+				"columns": {
+					"label": "Joined columns"
+				},
+				"rows": {
+					"label": "Wide rows"
+				}
+			}
+		},
+		"emphasis": {
+			"label": "First badged plan",
+			"prop": "variant_emphasis",
+			"default": "brand",
+			"options": {
+				"brand": {
+					"label": "Brand colour"
+				},
+				"tint": {
+					"label": "Soft tint"
+				},
+				"label": {
+					"label": "Label only"
 				}
 			}
 		}

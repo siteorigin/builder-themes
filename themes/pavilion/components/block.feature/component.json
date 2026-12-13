@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One panel with a picture or an icon, a tag, a title, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One activity or service with a picture or icon, a short badge and a link. Stack the picture above the details or place it alongside them in a wide column.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -30,10 +30,39 @@
 				"alt": ""
 			}
 		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "wide",
+					"label": "Wide"
+				}
+			],
+			"description": "Applies when you choose a picture. A picture alongside the words starts square.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "beside"
+					},
+					"value": "square"
+				}
+			]
+		},
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "Saturday walking group",
+			"default": "Community garden",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,20 +100,23 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Weekly",
-			"sampleDefault": true
+			"default": "Saturdays",
+			"sampleDefault": true,
+			"maxLength": 64
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A relaxed two-hour walk with tea afterwards. Meet at the hall at ten; all paces are welcome.",
+			"default": "Help plant and pick vegetables behind the hall from 10:00 to 13:00. Gloves and tools are in the shed.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
-			"default": ""
+			"default": "",
+			"description": "Name the destination. The link appears once you give it a label and an address.",
+			"maxLength": 72
 		},
 		"link": {
 			"type": "link",
@@ -102,6 +134,16 @@
 		"image",
 		"linkLabel"
 	],
+	"shownWhen": {
+		"linkLabel": {
+			"parts": [
+				[
+					"root",
+					"link"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -171,6 +213,9 @@
 			]
 		}
 	},
+	"clippedPictures": [
+		"image"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -191,7 +236,33 @@
 				"transitionEasing",
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--feature-picture",
+					"kind": "number",
+					"label": "Picture width (%)",
+					"description": "How much of the row the picture takes when beside the words. It stacks in a narrow column.",
+					"min": 25,
+					"max": 50,
+					"step": 5,
+					"default": 35,
+					"presets": [
+						{
+							"value": 25,
+							"label": "Small picture"
+						},
+						{
+							"value": 35,
+							"label": "Balanced"
+						},
+						{
+							"value": 50,
+							"label": "Equal space"
+						}
+					]
+				}
+			}
 		},
 		"icon": {
 			"nodeId": "icon",
@@ -261,6 +332,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture above"
+				},
+				"beside": {
+					"label": "Picture beside"
 				}
 			}
 		}

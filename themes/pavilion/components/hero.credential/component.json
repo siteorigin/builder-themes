@@ -2,7 +2,7 @@
 	"componentId": "hero.credential",
 	"contractVersion": 1,
 	"name": "Speaker badge",
-	"description": "A speaker as the badge they wear: it hangs from the top of the page on its lanyard with the portrait, the name and role, and the speaker's own sessions printed under them. For conference speakers, guests and tutors; a collection's entry fills all of it.",
+	"description": "A speaker badge with an optional lanyard, portrait, name, role and links to sessions. Use it for a speaker, guest or tutor, or connect it to a collection.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Back link label",
 			"default": "",
-			"group": "Back link"
+			"group": "Back link",
+			"maxLength": 72
 		},
 		"backLink": {
 			"type": "link",
@@ -101,19 +102,34 @@
 			"default": "Speaker",
 			"group": "Text",
 			"sampleDefault": true,
-			"description": "What the person is here as, such as Speaker or Host."
+			"description": "What the person is here as, such as Speaker or Host.",
+			"maxLength": 64
+		},
+		"showLanyard": {
+			"type": "boolean",
+			"label": "Show lanyard",
+			"default": true,
+			"description": "Turn off the straps and slot for a shorter profile card.",
+			"group": "Badge"
 		},
 		"talksLabel": {
 			"type": "string",
 			"label": "Words over the sessions",
 			"default": "Hear them at",
-			"group": "Sessions"
+			"group": "Sessions",
+			"maxLength": 72
+		},
+		"speakerSlug": {
+			"type": "string",
+			"label": "Limit to a speaker",
+			"default": "",
+			"group": "Sessions",
+			"description": "Leave blank to show the whole list. On a speaker page, connect this to the speaker’s slug and the sessions to your programme. Each session needs its linked speaker references."
 		},
 		"talks": {
 			"type": "list",
 			"label": "Sessions",
 			"itemLabel": "Session",
-			"max": 6,
 			"titleField": "title",
 			"group": "Sessions",
 			"fields": {
@@ -125,16 +141,33 @@
 				"title": {
 					"type": "string",
 					"label": "Session",
-					"default": "Session title",
+					"default": "Designing a public room that works for everyone",
 					"sampleDefault": true
 				},
 				"room": {
 					"type": "string",
 					"label": "Room",
 					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Session page",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Link the title to a session. Leave the link empty for plain text."
+				},
+				"speakers": {
+					"type": "richtext",
+					"label": "Linked speakers",
+					"default": [],
+					"description": "Only used with Limit to a speaker. Connect this to the speaker reference field’s links.",
+					"codeForm": "blocks"
 				}
 			},
-			"default": []
+			"default": [],
+			"description": "Add sessions yourself, or connect the list to a programme in start order. Fill the page link to make a session title clickable."
 		}
 	},
 	"copyFields": [
@@ -149,6 +182,65 @@
 		"talks.title",
 		"talks.room"
 	],
+	"shownWhen": {
+		"backLabel": {
+			"has": [
+				"backLink"
+			],
+			"parts": [
+				[
+					"root",
+					"back"
+				]
+			]
+		},
+		"talksLabel": {
+			"has": [
+				"talks"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"card",
+					"sessions",
+					"talksLabel"
+				]
+			]
+		},
+		"talks.when": {
+			"has": [
+				"talks.title"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"card",
+					"sessions",
+					"talkList",
+					"talk",
+					"talkWhen"
+				]
+			]
+		},
+		"talks.room": {
+			"has": [
+				"talks.title"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"card",
+					"sessions",
+					"talkList",
+					"talk",
+					"talkWhen"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -249,12 +341,15 @@
 															"tag": "li",
 															"children": [
 																{
-																	"kind": "text",
+																	"kind": "link",
 																	"id": "talkTitle",
-																	"tag": "p",
-																	"text": {
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
 																		"$item": "title"
 																	},
+																	"appearance": "plain",
 																	"when": {
 																		"$item": "title"
 																	}
@@ -281,13 +376,19 @@
 																		"$item": "room"
 																	}
 																}
-															]
+															],
+															"when": {
+																"$item": "title"
+															}
 														}
 													]
 												}
 											]
 										}
-									]
+									],
+									"unless": {
+										"$prop": "speakerSlug"
+									}
 								},
 								{
 									"kind": "text",
@@ -460,6 +561,55 @@
 			]
 		}
 	},
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"page": {
+					"label": "Page"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A speaker listing two sessions with links",
+			"props": {
+				"organisation": "Eastside Commons Cooperative",
+				"talks": [
+					{
+						"id": "item-1",
+						"when": "Thursday 18 March, 14:00 CET",
+						"title": "Designing a public room that works for everyone",
+						"room": "Main hall",
+						"link": {
+							"type": "url",
+							"target": "https://example.org/programme/designing-a-public-room"
+						}
+					},
+					{
+						"id": "item-2",
+						"when": "Friday 19 March, 14:15 CET",
+						"title": "Local partnerships for shared spaces",
+						"room": "Lecture room",
+						"link": {
+							"type": "url",
+							"target": "https://example.org/programme/local-partnerships"
+						}
+					}
+				]
+			}
+		}
+	]
 }

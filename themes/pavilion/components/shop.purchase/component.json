@@ -24,13 +24,45 @@
 			"type": "string",
 			"label": "Quantity label",
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 72,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				}
+			]
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 72
+		},
+		"note": {
+			"type": "string",
+			"label": "Order note",
+			"default": "",
+			"description": "A short line about collection or delivery. It stays below the button.",
+			"maxLength": 240,
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"note"
+	],
+	"shownWhen": {
+		"note": {
+			"parts": [
+				[
+					"root",
+					"note"
+				]
+			]
 		}
 	},
 	"parts": {
@@ -82,6 +114,30 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Order note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Quantity",
+			"prop": "variant_layout",
+			"default": "inline",
+			"options": {
+				"inline": {
+					"label": "Beside the button"
+				},
+				"stacked": {
+					"label": "Above the button"
+				}
+			}
 		}
 	}
 }

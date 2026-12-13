@@ -1,1 +1,63 @@
-{}
+{
+	"size-help": {
+		"props": {
+			"note": "For a roomier fit, choose the larger size."
+		},
+		"variants": {
+			"layout": "columns",
+			"presentation": "swatches"
+		}
+	},
+	"long-note": {
+		"props": {
+			"note": "Measure across the chest of a shirt you already wear. Compare that measurement with the width on the size chart before you choose."
+		},
+		"variants": {
+			"presentation": "dropdowns"
+		}
+	},
+	"narrow-swatches": {
+		"variants": {
+			"presentation": "swatches"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingInline": "2rem"
+				}
+			},
+			"options": {
+				"base": {
+					"gap": "1.5rem"
+				}
+			},
+			"swatch": {
+				"base": {
+					"width": "1.25rem",
+					"height": "1.25rem"
+				}
+			}
+		}
+	},
+	"empty-note": {
+		"props": {
+			"note": " "
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"note": "اختر المقاس الأكبر إذا كنت تفضّل القميص الواسع."
+		},
+		"variants": {
+			"presentation": "swatches",
+			"layout": "columns"
+		}
+	},
+	"rtl-dropdowns": {
+		"lang": "ar",
+		"variants": {
+			"presentation": "dropdowns"
+		}
+	}
+}

@@ -1,4 +1,48 @@
 {
+	"hall-enquiry": {
+		"props": {
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			],
+			"contacts": [
+				{
+					"id": "email",
+					"label": "Email",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "phone",
+					"label": "Call",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "visit",
+					"label": "Find us",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
 	"connected": {
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample"
@@ -2504,6 +2548,791 @@
 		"variants": {
 			"layout": "letterbox",
 			"tone": "inverse"
+		}
+	},
+	"disconnected-with-privacy": {
+		"props": {
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			],
+			"contacts": [
+				{
+					"id": "email",
+					"label": "Email",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "phone",
+					"label": "Call",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "visit",
+					"label": "Find us",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "wed",
+					"label": "Lunch",
+					"value": "Wednesdays, noon to two",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "thu",
+					"label": "Repairs",
+					"value": "Thursdays, 18:00 to 20:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "sat",
+					"label": "Garden",
+					"value": "Saturdays, 10:00 to 13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"endpoint": ""
+		}
+	},
+	"label-fallbacks": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"fields": [
+				{
+					"id": "field-email",
+					"label": "",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"hint": "Use an address you check regularly.",
+					"placeholder": "Email address"
+				},
+				{
+					"id": "field-topic",
+					"label": "",
+					"name": "topic",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose one group."
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"answers-with-hints": {
+		"props": {
+			"fields": [
+				{
+					"id": "field-email",
+					"label": "Email address",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"hint": "Use an address you check regularly."
+				},
+				{
+					"id": "field-topic",
+					"label": "Which group would you like to hear from?",
+					"name": "topic",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose one group."
+				},
+				{
+					"id": "field-topics",
+					"label": "Which sessions are you interested in?",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose all that interest you."
+				},
+				{
+					"id": "field-list",
+					"label": "Send me the monthly hall newsletter.",
+					"name": "list",
+					"type": "checkbox",
+					"required": false,
+					"hint": "You can still send a message without joining the list."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl-linked": {
+		"lang": "ar",
+		"props": {
+			"heading": "أرسل لنا رسالة",
+			"lead": "اسألنا عن أوقات الزيارة.",
+			"contacts": [
+				{
+					"id": "phone",
+					"label": "هاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "email",
+					"label": "بريد إلكتروني",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			],
+			"nextStep": "نردّ على سؤالك بالبريد الإلكتروني.",
+			"submitLabel": "إرسال",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "سنستخدم بياناتك للرد على رسالتك."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "field-email",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true
+				},
+				{
+					"id": "field-list",
+					"label": "أرغب في تلقي أخبار الحي.",
+					"name": "list",
+					"type": "checkbox",
+					"required": true
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"successMessage": "شكرًا، أُرسلت رسالتك.",
+			"errorMessage": "تعذّر إرسال الرسالة. حاول مرة أخرى."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "board"
+		}
+	},
+	"all-fields": {
+		"props": {
+			"fields": [
+				{
+					"id": "field-name",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "field-email",
+					"label": "Email address",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"hint": "Use an address you check regularly."
+				},
+				{
+					"id": "field-phone",
+					"label": "Daytime phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false
+				},
+				{
+					"id": "field-topic",
+					"label": "Which group would you like to hear from?",
+					"name": "topic",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose one group."
+				},
+				{
+					"id": "field-topics",
+					"label": "Which sessions are you interested in?",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose all that interest you."
+				},
+				{
+					"id": "field-meeting",
+					"label": "First visit",
+					"name": "meeting",
+					"type": "select",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					]
+				},
+				{
+					"id": "field-url",
+					"label": "Your group’s website",
+					"name": "url",
+					"type": "url",
+					"required": false
+				},
+				{
+					"id": "field-notes",
+					"label": "Your question",
+					"name": "notes",
+					"type": "textarea",
+					"required": false
+				},
+				{
+					"id": "field-attachment",
+					"label": "Room plan",
+					"name": "attachment",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf",
+					"hint": "A PDF of your room layout."
+				},
+				{
+					"id": "field-list",
+					"label": "Send me the monthly hall newsletter.",
+					"name": "list",
+					"type": "checkbox",
+					"required": false,
+					"hint": "You can still send a message without joining the list."
+				},
+				{
+					"id": "field-reply",
+					"label": "How should we reply?",
+					"name": "reply",
+					"type": "choice",
+					"required": false,
+					"options": [
+						{
+							"id": "email",
+							"label": "Email",
+							"value": "email"
+						},
+						{
+							"id": "phone",
+							"label": "Phone",
+							"value": "phone"
+						}
+					]
+				},
+				{
+					"id": "field-origin",
+					"label": "Page",
+					"name": "origin",
+					"type": "hidden",
+					"required": false
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			]
+		}
+	},
+	"netlify-enquiry": {
+		"props": {
+			"provider": "netlify",
+			"formName": "enquiry",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			]
+		}
+	},
+	"web3forms-unconnected": {
+		"props": {
+			"provider": "web3forms",
+			"accessKey": "",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			]
+		}
+	},
+	"mixed-twice": {
+		"props": {
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			],
+			"contacts": [
+				{
+					"id": "email",
+					"label": "Email",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "phone",
+					"label": "Call",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "visit",
+					"label": "Find us",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"after": [
+			{
+				"component": "contact.form",
+				"props": {
+					"privacyNotice": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+								}
+							]
+						}
+					],
+					"contacts": [
+						{
+							"id": "email",
+							"label": "Email",
+							"value": "hello@openhands.example",
+							"link": {
+								"type": "email",
+								"target": "hello@openhands.example"
+							}
+						},
+						{
+							"id": "phone",
+							"label": "Call",
+							"value": "+1 555 0134",
+							"link": {
+								"type": "tel",
+								"target": "+15550134"
+							}
+						},
+						{
+							"id": "visit",
+							"label": "Find us",
+							"value": "Millbrook Community Hall\n12 Cedar Lane",
+							"link": {
+								"type": "none",
+								"target": ""
+							}
+						}
+					],
+					"endpoint": "https://forms.example.com/f/sample",
+					"formName": "ask-again"
+				}
+			}
+		]
+	},
+	"single-column": {
+		"props": {
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			],
+			"contacts": [
+				{
+					"id": "email",
+					"label": "Email",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "phone",
+					"label": "Call",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "visit",
+					"label": "Find us",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"long-contacts": {
+		"props": {
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			],
+			"contacts": [
+				{
+					"id": "email",
+					"label": "ContactForAllOfOurVenueBookings",
+					"value": "ourneighbourhoodcommunitycentrebookings@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "phone",
+					"label": "",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "visit",
+					"label": "Find us",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "board"
+		}
+	},
+	"question-and-dates": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-visit",
+					"label": "Visit date",
+					"name": "visit",
+					"type": "date",
+					"required": true,
+					"minDate": "today",
+					"hint": "Today or later."
+				},
+				{
+					"id": "field-time",
+					"label": "Arrival time",
+					"name": "time",
+					"type": "time",
+					"required": false
+				},
+				{
+					"id": "field-count",
+					"label": "Number of visitors",
+					"name": "count",
+					"type": "number",
+					"required": true,
+					"minNumber": "1",
+					"maxNumber": "8",
+					"hint": "Up to eight people."
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "exercise"
+		}
+	},
+	"missing-agreement": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"fields": [
+				{
+					"id": "field-email",
+					"label": "",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"hint": "Use an address you check regularly.",
+					"placeholder": "Email address"
+				},
+				{
+					"id": "field-list",
+					"label": "",
+					"name": "list",
+					"type": "checkbox",
+					"required": true,
+					"hint": ""
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your details to reply to this enquiry. Please leave out private information about anyone else."
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"empty-fields": {
+		"props": {
+			"fields": [],
+			"endpoint": "https://forms.example.com/f/sample",
+			"contacts": [
+				{
+					"id": "email",
+					"label": "Email",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "phone",
+					"label": "Call",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "visit",
+					"label": "Find us",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"cleared-form": {
+		"props": {
+			"fields": [],
+			"heading": "",
+			"lead": "",
+			"eyebrow": ""
 		}
 	}
 }

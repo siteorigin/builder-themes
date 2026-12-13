@@ -91,9 +91,17 @@
 	// none before it stays at the top level.
 	const groups = $derived.by(() => {
 		const out = [];
+		let parent;
 		for (const item of Array.isArray(links) ? links : []) {
-			if (item?.sub === true && out.length) out[out.length - 1].children.push(item);
-			else out.push({ item, children: [] });
+			// A cleared heading ends the previous group. Its children still have a way onto the bar.
+			if (!item?.sub) parent = undefined;
+			if (!has(item?.label)) continue;
+			if (item.sub && parent) parent.children.push(item);
+			else {
+				const group = { item, children: [] };
+				out.push(group);
+				if (!item.sub) parent = group;
+			}
 		}
 		return out;
 	});
@@ -128,8 +136,6 @@
 	const ctaCurrent = $derived(
 		!hereItem && ctaShown && ctaRoute && ctaRoute !== '/' && current ? (ctaRoute === current ? 'page' : current.startsWith(ctaRoute + '/') ? 'true' : undefined) : undefined
 	);
-	// "You are here": the page or section shown, by its link's label (never Home).
-	const hereLabel = $derived(hereItem?.label ?? (ctaCurrent ? ctaLabel : ''));
 
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once; a
 	// logo shown alone names the link by its own alternative text.
@@ -342,7 +348,8 @@
 			el.classList.remove('so-header--folded', 'so-header--plain');
 			el.classList.add('so-header--inline');
 			const tops = [...nav.querySelectorAll(':scope > .so-header__list > .so-header__item')].map((li) => li.getBoundingClientRect().top);
-			fold = tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 1;
+			// One long label can run out of room without ever creating a second row of items.
+			fold = (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 1) || nav.scrollWidth > nav.clientWidth + 1;
 			fits = !fold;
 			el.className = `${was} so-header--measure`;
 			void el.offsetWidth;
@@ -511,7 +518,7 @@
 		</div>
 	{/if}
 	<div class={['so-header__inner', so_o?.container]}>
-		<div class="so-header__identity">
+		<div class={['so-header__identity', logo?.src && nameShown && 'so-header__identity--paired', nameShown && name.length > 26 && 'so-header__identity--long']}>
 			<!-- Without a visible name or a logo's own words, the link is still named for screen readers. -->
 			<a
 				class={['so-header__brand', `so-header__brand--${logoSize}`]}
@@ -520,11 +527,15 @@
 				lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 			>
 				{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
-				{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
+				{#if nameShown}
+					<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>
+				{:else if !logo?.src}
+					<span class={['so-header__name', so_o?.brand]}>{text().home}</span>
+				{/if}
 			</a>
 			<!-- Below desktop, where the links are folded away, the page or section shown, under the name (also when only
 			     the action leads there; on desktop the action marks itself). -->
-			{#if hereLabel}<span class={['so-header__here', ctaCurrent && 'so-header__here--action']}>{hereLabel}</span>{/if}
+			{#if hereItem?.label}<span class="so-header__here">{hereItem.label}</span>{/if}
 		</div>
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
@@ -726,21 +737,26 @@
 	}
 	/* The tag: the theme's date cue, ink on the highlight, leading the line (the dates, the day, the term). */
 	.so-header__notice-tag {
+		display: inline-block;
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		margin-inline-end: var(--so-space-xs);
-		padding: 0.1em var(--so-space-xs);
+		padding: 2px var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-accent);
 		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 		font-weight: var(--so-text-button-weight);
 		font-variant-numeric: tabular-nums;
-		white-space: nowrap;
 	}
 	/* The link is a 44 px target: its words padded by the same step on every side. Its focus ring is drawn that step
 	   back inside the padding, so it sits the usual 3 px from the words and stays on the dark band rather than spilling
 	   onto the light bar below or over the line above. */
 	:where(.so-header__notice-inner) :global(.so-header__notice-link) {
-		--so-header-notice-pad: calc((44px - 1lh) / 2);
+		--so-header-notice-pad: max(0px, (44px - 1lh) / 2);
 		display: inline-block;
+		min-width: 44px;
+		min-height: 44px;
+		max-width: 100%;
 		padding: var(--so-header-notice-pad);
 		margin-inline: calc(-1 * var(--so-header-notice-pad));
 		color: var(--so-color-on-inverse);
@@ -770,13 +786,7 @@
 		/* The tag and the link each run in the sentence as one piece, moving to the next line whole when they no longer
 		   fit, and wrapping inside only when longer than a line (large text). The link's margins take its padding back,
 		   so the lines stay where they are, and the band's own padding holds its focus ring. */
-		.so-header__notice-tag {
-			display: inline-block;
-			max-width: 100%;
-			white-space: normal;
-		}
 		:where(.so-header__notice-inner) :global(.so-header__notice-link) {
-			max-width: 100%;
 			margin-block: calc(-1 * var(--so-header-notice-pad));
 		}
 	}
@@ -832,21 +842,15 @@
 		margin-block-start: var(--so-space-xs);
 		pointer-events: none;
 	}
-	/* The action's own page has no link to mark. Below desktop its line shows under the name; on desktop the action
-	   itself is marked (below), so the bar keeps its height and the name stands alone. */
-	@media (max-width: 1023.98px) {
-		.so-header__here:where(.so-header:not(.so-header--inline) .so-header__here--action) {
-			display: block;
-		}
-	}
 	/* The identity: the logo and/or the name, at the section-title weight, a whole 44 px target. */
 	.so-header__brand {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-sm);
-		min-width: 0;
+		min-width: 44px;
+		max-width: calc(100% + 2 * var(--so-header-here-pad, 0px));
 		min-height: 44px;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		color: inherit;
 		font-family: var(--so-text-display-family);
 		font-size: calc(1.1 * var(--so-text-h3-size));
@@ -872,9 +876,10 @@
 	.so-header__brand:where(.so-header__brand--large) {
 		--so-header-mark: 48px;
 	}
-	/* On a narrow phone the name gives up its room before the menu button does. */
+	/* Keep the logo and name inside their share of the bar, even with a wide wordmark. */
 	.so-header__name {
-		flex-shrink: 1000;
+		min-width: 0;
+		text-wrap: balance;
 	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
@@ -882,6 +887,9 @@
 		max-width: 180px;
 		height: var(--so-header-mark);
 		object-fit: contain;
+	}
+	:where(.so-header__identity--paired) :global(.so-header__logo) {
+		max-width: min(35%, 180px);
 	}
 
 	/* The search link: a whole 44 × 44 target on the bar, quiet until it is pointed at or leads to the page shown. */
@@ -913,6 +921,7 @@
 	.so-header__menu {
 		display: none;
 		flex: none;
+		max-width: max(44px, 30%);
 	}
 	.so-header__toggle {
 		display: flex;
@@ -938,6 +947,7 @@
 		background: color-mix(in srgb, currentColor 7%, transparent);
 	}
 	.so-header__toggle-icon {
+		flex: none;
 		width: 22px;
 		height: 22px;
 	}
@@ -976,7 +986,8 @@
 	   submenu's panel it is underlined instead. */
 	:where(.so-header__item) > :global(.so-header__link) {
 		display: block;
-		padding-block: 0.75em;
+		min-height: 44px;
+		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-space-sm);
 		color: inherit;
 		font-family: var(--so-text-button-family);
@@ -1003,8 +1014,8 @@
 		inset-inline: var(--so-space-sm);
 		inset-block-end: 0;
 		border-block-end: 3px solid var(--so-header-tab);
-		border-start-start-radius: 2px;
-		border-start-end-radius: 2px;
+		border-start-start-radius: var(--so-radius-sm);
+		border-start-end-radius: var(--so-radius-sm);
 		pointer-events: none;
 	}
 	/* On desktop, and on a tablet whose links fit on the bar, the links fill the bar's height, so the tab stands on the
@@ -1149,6 +1160,8 @@
 	:where(.so-header__inner) > :global(.so-header__cta) {
 		flex: none;
 		align-self: center;
+		max-width: min(22rem, 36%);
+		overflow-wrap: anywhere;
 	}
 	:where(.so-header__inner) > :global(.so-header__cta:where(.so-btn--secondary)) {
 		--so-btn-fg: var(--so-header-ink);
@@ -1158,21 +1171,11 @@
 		--so-btn-fg: var(--so-header-fill-ink);
 		--so-btn-bg-hover: color-mix(in srgb, var(--so-header-fill) 86%, var(--so-header-ink));
 	}
-	/* On desktop, on the action's own page (or a page under it), its label is underlined: the "you are here" mark for
-	   a page no menu link leads to, in the button's own words, which a shape and not only a colour shows. */
-	@media (min-width: 1024px) {
-		:where(.so-header__inner) > :global(.so-header__cta:where([aria-current])) {
-			text-decoration-line: underline;
-			text-decoration-thickness: 2px;
-			text-underline-offset: 0.25em;
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:where(.so-header--inline .so-header__inner) > :global(.so-header__cta:where([aria-current])) {
-			text-decoration-line: underline;
-			text-decoration-thickness: 2px;
-			text-underline-offset: 0.25em;
-		}
+	/* The action remains visible with the menu closed. Mark it in place at every width. */
+	:where(.so-header__inner) > :global(.so-header__cta:where([aria-current])) {
+		text-decoration-line: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.25em;
 	}
 
 	/* The current page's link and any hover share the one tone shift: hover is a colour, never a fill on a bar link.
@@ -1522,6 +1525,16 @@
 		}
 	}
 
+	@media (max-width: 1023.98px) {
+		:where(.so-header:not(.so-header--inline)) .so-header__identity--paired {
+			flex-basis: min(9rem, 65%);
+		}
+		/* A long name and the menu stay together before the action takes the next line. */
+		:where(.so-header:not(.so-header--inline)) .so-header__identity--long {
+			flex-basis: min(13rem, 65%);
+		}
+	}
+
 	@media (forced-colors: active) {
 		:where(.so-header__list) > .so-header__item--current::after {
 			border-color: Highlight;
@@ -1569,7 +1582,7 @@
 			align-self: stretch;
 			align-items: center;
 			min-height: 72px;
-			padding-inline: var(--so-space-xl);
+			padding-inline: var(--so-space-lg);
 			border-radius: 0;
 		}
 		:where(.so-header:not(.so-header--folded) .so-header__inner) > :global(.so-header__cta:where(.so-btn--secondary)) {

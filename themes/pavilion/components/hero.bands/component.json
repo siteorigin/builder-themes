@@ -2,7 +2,7 @@
 	"componentId": "hero.bands",
 	"contractVersion": 1,
 	"name": "Banded opening",
-	"description": "An opening that says what a place does as full-width bands: each with a very large name, its day and time, and a picture out to the page's edge, all of it one link. For a charity, club, centre or venue with two to five things people come for.",
+	"description": "An opening with up to five full-width bands. Each carries a programme, its hours and an optional photograph. Choose a tone for the introduction above the bands.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -74,7 +75,9 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a label and a destination to show this button.",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -89,7 +92,9 @@
 			"type": "string",
 			"label": "Secondary link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a label and a destination to show this link.",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -99,6 +104,13 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"description": "Show just the words and times without losing the pictures.",
+			"group": "Bands"
 		},
 		"bands": {
 			"type": "list",
@@ -112,21 +124,23 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "What we do",
+					"default": "Share a meal",
 					"sampleDefault": true,
-					"description": "Two or three words: they are set as large as the page allows."
+					"description": "Two or three words work best. A longer title gives all the pictures their own row on phones."
 				},
 				"day": {
 					"type": "string",
 					"label": "Day",
 					"default": "",
-					"description": "Optional, such as Saturday."
+					"description": "Optional, such as Saturday.",
+					"maxLength": 48
 				},
 				"time": {
 					"type": "string",
 					"label": "Time",
 					"default": "",
-					"description": "Optional, such as 10:00 to 13:00."
+					"description": "Optional, such as 10:00 to 13:00.",
+					"maxLength": 64
 				},
 				"image": {
 					"type": "image",
@@ -189,7 +203,8 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"description": "Up to five programmes. Give a picture-only band meaningful alt text before adding a link."
 		}
 	},
 	"copyFields": [
@@ -203,6 +218,32 @@
 		"bands.time",
 		"bands.image"
 	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"head",
+					"intro",
+					"asideColumn",
+					"actions",
+					"primaryAction"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"head",
+					"intro",
+					"asideColumn",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -282,7 +323,7 @@
 													},
 													"appearance": "primary",
 													"when": {
-														"$prop": "primaryLabel"
+														"$prop": "primaryLink"
 													}
 												},
 												{
@@ -296,7 +337,7 @@
 													},
 													"appearance": "text",
 													"when": {
-														"$prop": "secondaryLabel"
+														"$prop": "secondaryLink"
 													}
 												}
 											]
@@ -619,7 +660,11 @@
 			"label": "Picture",
 			"styleControls": [
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "bands"
 		}
@@ -638,6 +683,84 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"muted": {
+					"label": "Soft background"
+				},
+				"page": {
+					"label": "Page"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"surface": {
+					"label": "Light"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A short weekly programme without photographs",
+			"variants": {
+				"tone": "page"
+			},
+			"props": {
+				"heading": "A week at Millbrook Community Hall",
+				"showPictures": false,
+				"bands": [
+					{
+						"id": "item-1",
+						"title": "Grow food",
+						"day": "Saturday",
+						"time": "10:00 to 13:00",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						},
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-2",
+						"title": "Share meals",
+						"day": "Wednesday",
+						"time": "12:00 to 14:00",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						},
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-3",
+						"title": "Fix things",
+						"day": "Thursday",
+						"time": "18:00 to 20:30",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						},
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	],
+	"clippedPictures": [
+		"picture"
+	]
 }

@@ -5,8 +5,8 @@
 	 * first thing a row offers: a small lime chip (the month in letters over the day) with the full date written out
 	 * beside it in a `<time>`. A date already past keeps its chip as a quiet label, without the lime.
 	 *
-	 * - Grid (and Masonry, Standard and the picture-beside layouts) draw cards: a hairline surface, the picture inset,
-	 *   a plain category label above the title, a short excerpt and an arrow. The whole card is the title's link.
+	 * - Grid (and Masonry, Standard and the picture-beside layouts) draw cards: a picture to the edges,
+	 *   a plain category label above the title, a short excerpt and an optional reading cue. The whole card is the title's link.
 	 * - Text only draws one ruled panel of date rows: the chip, the title, the category and the excerpt.
 	 * - Featured first leads with one larger card and sets the other entries beside it as compact date rows.
 	 *
@@ -19,6 +19,7 @@
 	 * the title's link once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
+	import { visitorLanguage } from '../runtime/visitor-text.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -32,13 +33,17 @@
 		tag = '',
 		count = 3,
 		columns = '3',
+		showImage = true,
 		imageShape = 'auto',
 		showExcerpt = true,
 		showDate = true,
+		showDateChip = true,
 		showAuthor = true,
 		showCategories = true,
 		showReadMore = false,
-		readMoreLabel = 'Read more',
+		readMoreLabel = 'Open article',
+		actionLabel = '',
+		actionLink = null,
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'grid',
@@ -65,22 +70,25 @@
 		4: '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
 	};
 
-	/** The month's letters over the day, in the page's language once it is known (the markup is first drawn in English). */
-	let language = $state('en');
-	$effect(() => {
-		const page = document.documentElement.lang;
-		if (page) language = page;
-	});
-	const chipOf = (item) => {
-		if (!showDate || !isDate(item.date)) return null;
-		const [year, month, day] = item.date.slice(0, 10).split('-').map(Number);
-		let letters = String(month);
+	const language = visitorLanguage();
+	/* Use the same calendar and numerals as the full date. Format the month on its own to keep
+	   suffixes such as 月. Read the day from the same calendar, without its surrounding words. */
+	const formatter = (options) => {
 		try {
-			letters = new Intl.DateTimeFormat(language, { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)));
+			return new Intl.DateTimeFormat([language(), 'en'], { ...options, timeZone: 'UTC' });
 		} catch {
-			// An unknown language tag: the month's number stands in for its letters.
+			return new Intl.DateTimeFormat('en', { ...options, timeZone: 'UTC' });
 		}
-		return { month: letters, day: String(day), past: item.date.slice(0, 10) < today };
+	};
+	const month = $derived(formatter({ month: 'short' }));
+	const day = $derived(formatter({ day: 'numeric' }));
+	const dateOf = (item) => showDate && (has(item.dateLabel) || isDate(item.date));
+	const chipOf = (item) => {
+		if (!showDate || !showDateChip || !isDate(item.date)) return null;
+		const date = item.date.slice(0, 10);
+		const instant = new Date(date + 'T00:00:00Z');
+		const number = day.formatToParts(instant).find((part) => part.type === 'day')?.value;
+		return number ? { month: month.format(instant), day: number, past: date < today } : null;
 	};
 	/**
 	 * Today, where the page is drawn: the day it is built, then the visitor's own day once its scripts take it over. A
@@ -100,13 +108,13 @@
 	 * level when the section has none, so the outline skips none.
 	 */
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const entries = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
 	const shown = $derived(entries.length > 0 || !!so_editing);
 	const rows = $derived(variant_layout === 'text');
 	const feature = $derived(variant_layout === 'featured');
 	const beside = $derived(BESIDE.includes(variant_layout));
 	/** Whether any entry has a picture: then the ones without get a typographic panel, so a row of cards keeps its rhythm. */
-	const pictured = $derived(!rows && entries.some((item) => has(item.image)));
+	const pictured = $derived(showImage && !rows && (feature ? has(entries[0]?.image) : entries.some((item) => has(item.image))));
 	const across = $derived(['2', '3', '4'].includes(String(columns)) ? String(columns) : '3');
 	const shape = $derived(SHAPE_CHOICES.includes(imageShape) ? imageShape : (SHAPES[variant_layout] ?? '4/3'));
 	const more = $derived(showReadMore && has(readMoreLabel));
@@ -135,10 +143,10 @@
 		<svelte:element this={itemHeading} class="posts__name">
 			<SoLink link={item.pageLink} appearance="plain" class={['posts__title', first && 'posts__title--lead', so_o?.cardTitle]}>{item.title}</SoLink>
 		</svelte:element>
-		{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
+		{#if dateOf(item) || (showAuthor && has(item.byline))}
 			<p class={['posts__meta', so_o?.cardMeta]}>
-				{#if showDate && has(item.dateLabel)}
-					<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+				{#if dateOf(item)}
+					<span>{#if isDate(item.date)}<time datetime={item.date}>{has(item.dateLabel) ? item.dateLabel : item.date}</time>{:else}{item.dateLabel}{/if}</span>
 				{/if}
 				{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
 			</p>
@@ -161,7 +169,7 @@
 		]}
 	>
 		{#if pictured}
-			<div class="posts__media">
+			<div class={['posts__media', so_o?.frame]}>
 				{#if has(item.image)}
 					<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
 				{:else}
@@ -235,6 +243,11 @@
 						{/each}
 					</ul>
 				{/if}
+				{#if has(actionLabel) && has(actionLink)}
+					<div class="posts__end">
+						<SoLink link={actionLink} data-so-text={so_text?.('actionLabel')} appearance="secondary" class={['posts__action', so_o?.action]}>{actionLabel}</SoLink>
+					</div>
+				{/if}
 			{/if}
 		</div>
 	</section>
@@ -246,6 +259,7 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		overflow-wrap: anywhere;
 		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
 	}
@@ -282,7 +296,7 @@
 		flex-direction: row;
 		flex-wrap: wrap;
 		align-items: flex-start;
-		gap: var(--so-space-xl) var(--so-space-2xl);
+		gap: var(--so-space-xl);
 	}
 	:where(.posts__inner--rail) > .posts__intro {
 		flex: 1 1 18rem;
@@ -307,7 +321,7 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.posts__lead {
 		margin-block-start: var(--so-space-xs);
@@ -340,7 +354,11 @@
 		min-width: 0;
 	}
 
-	/* A card: a white surface on a hairline, its picture inset (so nothing is clipped) and its text on the same edge. */
+	/* The archive link has a row of its own, including when the introduction sits beside the list. */
+	.posts__end {
+		flex-basis: 100%;
+	}
+	/* The card gains a full-bleed picture when the collection has them. */
 	.posts__card {
 		position: relative;
 		display: flex;
@@ -356,6 +374,7 @@
 	}
 	.posts__media {
 		position: relative;
+		overflow: hidden;
 		min-width: 0;
 	}
 	:where(.posts__card) :global(.posts__image) {
@@ -364,11 +383,6 @@
 		height: auto;
 		aspect-ratio: 4/3;
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
-	}
-	/* Masonry leaves each picture its own shape. */
-	:where(.posts--layout-masonry) :global(.posts__image) {
-		aspect-ratio: auto;
 	}
 
 	/* An entry with no picture, beside ones that have: its title's first letter on a soft ground, in the picture's shape. */
@@ -378,7 +392,8 @@
 		aspect-ratio: 4/3;
 		padding: var(--so-space-md);
 		background: color-mix(in srgb, var(--so-color-brand) 9%, var(--so-color-surface-alt));
-		border-radius: var(--so-radius-sm);
+		width: 100%;
+		min-height: 100%;
 	}
 	.posts__placeholder span {
 		font-family: var(--so-text-h1-family);
@@ -404,6 +419,11 @@
 		aspect-ratio: 3/4;
 	}
 
+	/* A crop chosen for another layout must not follow an entry into Masonry. */
+	:where(.posts--layout-masonry) :global(.posts__image) {
+		aspect-ratio: auto;
+	}
+
 	/* The date chip: the month's letters over the day, lime with ink on it. Always beside the date written out in a time element. */
 	.posts__chip {
 		display: inline-flex;
@@ -411,7 +431,10 @@
 		align-items: center;
 		justify-content: center;
 		flex: none;
-		min-width: 3.5rem;
+		min-width: min(3.5rem, 100%);
+		max-width: min(7rem, 100%);
+		text-align: center;
+		overflow-wrap: anywhere;
 		padding: var(--so-space-xs) var(--so-space-sm);
 		background: var(--so-color-accent);
 		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
@@ -433,7 +456,7 @@
 	}
 	.posts__chip-day {
 		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.posts__chip--over {
@@ -475,10 +498,10 @@
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	:where(.posts__body) :global(.posts__title--lead) {
 		font-family: var(--so-text-h2-family);
@@ -503,12 +526,12 @@
 	}
 	.posts__text {
 		color: var(--so-color-muted);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.posts__more {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.4em;
+		gap: var(--so-space-xs);
 		margin-block-start: auto;
 		padding-block-start: var(--so-space-xs);
 		/* Set as the theme's other text actions are (text buttons, Blog featured's cue), not in the excerpt's size. */
@@ -544,10 +567,14 @@
 		outline: 2px solid var(--so-color-focus);
 		outline-offset: 2px;
 	}
-	/* On a dark band the ring is drawn inside the card or row instead, on its own white surface, where it keeps its
-	   contrast (outside, the focus colour sits on the dark ground). A row at the panel's end follows its corners. */
-	:where(.posts--tone-inverse) .posts__card:where(:has(:global(a.posts__title:focus-visible))),
-	:where(.posts--tone-inverse) .posts__row:where(:has(:global(a.posts__title:focus-visible))) {
+	/* Draw a row’s ring on the shared white panel. A pictured card has its ring outside the crop. */
+	:where(.posts--tone-inverse) .posts__card:where(:has(:global(a.posts__title:focus-visible))) {
+		outline-color: var(--so-color-on-inverse);
+	}
+	:where(.posts--tone-opening) .posts__card:where(:has(:global(a.posts__title:focus-visible))) {
+		outline-color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.posts__row:where(:has(:global(a.posts__title:focus-visible))) {
 		outline-offset: -4px;
 	}
 	:where(.posts__list--rows > .posts__item:first-child) .posts__row {
@@ -574,9 +601,10 @@
 	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px): its box reaches above and
 	   below the line by as much as it falls short, so the words keep their place in the card. This rule is the title's
 	   only reach, in place of the one above. */
-	@media (max-width: 767.98px) {
+	@media (any-pointer: coarse), (max-width: 767.98px) {
 		:where(.posts__name) :global(a.posts__title) {
 			--posts-reach: max(0px, (44px - 1lh) / 2);
+			min-height: 44px;
 			padding-block: var(--posts-reach);
 			margin-block: calc(-1 * var(--posts-reach));
 		}
@@ -894,11 +922,11 @@
 	}
 	:where(.posts__card:has(.posts__media)) .posts__media {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-self: stretch;
 	}
 	:where(.posts__card:has(.posts__media)) :global(.posts__image) {
 		min-height: 100%;
-		border-radius: 0;
 	}
 	:where(.posts__card:has(.posts__media)) .posts__body {
 		padding: var(--so-space-lg);
@@ -915,7 +943,8 @@
 		background: var(--so-color-opening, var(--so-color-background));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
-	.posts__intro:where(.posts--tone-opening *) {
+	.posts__intro:where(.posts--tone-opening *),
+	.posts__end:where(.posts--tone-opening *) {
 		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
 		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
 		--so-surface-ink-secondary: currentColor;
@@ -934,10 +963,5 @@
 	}
 	.posts__lead:where(.posts--tone-opening *) {
 		color: var(--so-color-on-opening-muted, var(--so-color-muted));
-	}
-	@media (min-width: 768px) {
-		.posts:where(.posts--tone-opening) {
-			padding-block-start: var(--so-space-2xl);
-		}
 	}
 </style>

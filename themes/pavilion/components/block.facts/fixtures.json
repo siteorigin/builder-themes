@@ -1,4 +1,564 @@
 {
+	"garden-day": {
+		"props": {
+			"heading": "Saturday in the garden",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Saturdays, 10:00–13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Bring",
+					"value": "Gloves if you have them",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-4",
+					"label": "Meet",
+					"value": "At the raised beds by the hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-5",
+					"label": "Questions",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-6",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"grid": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Saturdays, 10:00–13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-3",
+					"label": "Bring",
+					"value": "Gloves if you have them",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-4",
+					"label": "Meet",
+					"value": "At the raised beds by the hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-5",
+					"label": "Questions",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-6",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"short-grid": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Saturdays, 10:00–13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-3",
+					"label": "Bring",
+					"value": "Gloves if you have them",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"five": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Saturdays, 10:00–13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-3",
+					"label": "Bring",
+					"value": "Gloves if you have them",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-4",
+					"label": "Meet",
+					"value": "At the raised beds by the hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-5",
+					"label": "Questions",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "brand"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"note": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Saturdays, 10:00–13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-3",
+					"label": "Bring",
+					"value": "Gloves if you have them",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-4",
+					"label": "Meet",
+					"value": "At the raised beds by the hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-5",
+					"label": "",
+					"value": "Pick up a spare pair of gloves at the hall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				}
+			]
+		}
+	},
+	"empty-values": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "When",
+					"value": " ",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-2",
+					"label": "Contact",
+					"value": "",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "brand"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "item-5",
+					"label": "Questions",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "brand"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "معلومات الزيارة",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "المكان",
+					"value": "قاعة الحي",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-2",
+					"label": "الموعد",
+					"value": "السبت، ١٠:٠٠–١٣:٠٠",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "الهاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-4",
+					"label": "الاتصال",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "brand"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"max": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Saturdays, 10:00–13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-3",
+					"label": "Bring",
+					"value": "Gloves if you have them",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-4",
+					"label": "Meet",
+					"value": "At the raised beds by the hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-5",
+					"label": "Questions",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-6",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-7",
+					"label": "Cook with us",
+					"value": "Wednesdays at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-8",
+					"label": "Shared table",
+					"value": "Wednesdays, 12:00–14:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-9",
+					"label": "Mending hour",
+					"value": "Bring one item to mend",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-10",
+					"label": "Repair workshop",
+					"value": "Thursdays, 18:00–20:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-11",
+					"label": "Meet the gardeners",
+					"value": "By the raised beds",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-12",
+					"label": "Seed swap",
+					"value": "Bring labelled packets",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-13",
+					"label": "Garden day",
+					"value": "Saturdays, 10:00–13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-14",
+					"label": "Tool library",
+					"value": "Ask for a pencil and a return card",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-15",
+					"label": "Kitchen team",
+					"value": "Through the side door",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-16",
+					"label": "Volunteers",
+					"value": "Tell us what you’d like to try",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -33,29 +593,185 @@
 			]
 		}
 	},
-	"one-item": {
-		"props": {
-			"items": [
-				{
-					"id": "item-1",
-					"label": "Only fact",
-					"value": "Only value",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
-		}
-	},
 	"empty": {
 		"props": {
 			"heading": "",
 			"items": []
 		}
 	},
-	"every-control": {
+	"narrow-column": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Saturdays, 10:00–13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-3",
+					"label": "Bring",
+					"value": "Gloves if you have them",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-4",
+					"label": "Meet",
+					"value": "At the raised beds by the hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-5",
+					"label": "Questions",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-6",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
 		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "250px"
+				}
+			}
+		}
+	},
+	"long-link": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Contact",
+					"value": "saturday.gardening.working.group@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "saturday.gardening.working.group@openhands.example"
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-2",
+					"label": "Schedule",
+					"value": "All the sessions and events at Millbrook Community Hall this month",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme"
+					},
+					"emphasis": "brand"
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"every-control": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Saturdays, 10:00–13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-3",
+					"label": "Bring",
+					"value": "Gloves if you have them",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-4",
+					"label": "Meet",
+					"value": "At the raised beds by the hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-5",
+					"label": "Questions",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-6",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:labelShare": 25
+				}
+			},
 			"row": {
 				"base": {
 					"minHeight": "96px"

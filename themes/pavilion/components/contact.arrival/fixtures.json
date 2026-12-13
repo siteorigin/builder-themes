@@ -1,0 +1,1297 @@
+{
+	"how-to-arrive": {
+		"props": {
+			"actionLabel": "Ask about access",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "See the shared table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"meet-at-the-door": {
+		"props": {
+			"image": {
+				"assetId": "@media:community-faith-entrance",
+				"alt": "A ramp and double doors at the brick hall"
+			},
+			"caption": "A bench stands beside the entrance.",
+			"heading": "Your first Sunday",
+			"lead": "Come a few minutes before the gathering and say hello.",
+			"venue": "Cedar Hall",
+			"address": "12 Cedar Lane",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "From the car park",
+					"detail": "Follow the ramp up to the double doors.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "users",
+					"title": "Meet a welcomer",
+					"detail": "Ask for a quiet seat or a place to sit with your family.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"size": "page",
+			"tone": "muted"
+		}
+	},
+	"by-tram": {
+		"props": {
+			"eyebrow": "Venue",
+			"heading": "From the tram to your seat",
+			"venue": "The Quay Hall",
+			"address": "12 Cedar Lane\nAlder Bridge",
+			"lead": "A short walk from the tram stop to the front door.",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "Tram",
+					"detail": "Take tram 4 to Cedar Lane. Walk along the lane to the hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-6",
+					"icon": "accessibility",
+					"title": "Access",
+					"detail": "Step-free from the street, with lifts and accessible toilets on each floor.",
+					"linkLabel": "Ask the organisers about access",
+					"link": {
+						"type": "email",
+						"target": "hello@commonground.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"picture-above": {
+		"props": {
+			"image": {
+				"assetId": "@media:community-faith-entrance",
+				"alt": "A ramp and double doors at the brick hall"
+			},
+			"caption": "A bench stands beside the entrance.",
+			"heading": "Your first Sunday",
+			"lead": "Come a few minutes before the gathering and say hello.",
+			"venue": "Cedar Hall",
+			"address": "12 Cedar Lane",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "From the car park",
+					"detail": "Follow the ramp up to the double doors.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "users",
+					"title": "Meet a welcomer",
+					"detail": "Ask for a quiet seat or a place to sit with your family.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "A bench stands beside the entrance.",
+			"heading": "Your first Sunday",
+			"lead": "Come a few minutes before the gathering and say hello.",
+			"venue": "Cedar Hall",
+			"address": "12 Cedar Lane",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "From the car park",
+					"detail": "Follow the ramp up to the double doors.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "users",
+					"title": "Meet a welcomer",
+					"detail": "Ask for a quiet seat or a place to sit with your family.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showMap": true
+		}
+	},
+	"no-drawing": {
+		"props": {
+			"showMap": false
+		}
+	},
+	"no-icons": {
+		"props": {
+			"showIcons": false
+		}
+	},
+	"no-venue": {
+		"props": {
+			"venue": "",
+			"address": ""
+		}
+	},
+	"just-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"venue": "",
+			"address": "",
+			"items": [],
+			"image": {
+				"assetId": "@media:community-faith-entrance",
+				"alt": "A ramp and double doors at the brick hall"
+			}
+		}
+	},
+	"only-address": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"venue": "",
+			"address": "12 Cedar Lane",
+			"items": []
+		}
+	},
+	"just-directions": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"venue": "",
+			"address": "",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "See the shared table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				},
+				{
+					"id": "route-6",
+					"icon": "accessibility",
+					"title": "Access",
+					"detail": "Contact us before you come to talk through the route from the street to your seat.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-note": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"venue": "",
+			"address": "",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "",
+					"title": "",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "See the shared table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				}
+			]
+		}
+	},
+	"caption-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"venue": "",
+			"address": "",
+			"items": [],
+			"caption": "This note belongs to a photograph."
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"venue": "",
+			"address": "",
+			"items": []
+		}
+	},
+	"only-title": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Plan your visit",
+			"lead": "",
+			"venue": "",
+			"address": "",
+			"items": []
+		}
+	},
+	"only-action": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"venue": "",
+			"address": "",
+			"items": [],
+			"actionLabel": "Ask about access",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
+	"no-destination": {
+		"props": {
+			"actionLabel": "Contact the hall",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "See the shared table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-label": {
+		"props": {
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				}
+			]
+		}
+	},
+	"no-directions": {
+		"props": {
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "",
+					"linkLabel": "See the shared table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				}
+			]
+		}
+	},
+	"large-sign": {
+		"props": {
+			"actionLabel": "Ask about access",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"routeColor": {
+				"token": "color.inverse"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			},
+			"drawing": {
+				"base": {
+					"var:pinSize": 100
+				}
+			}
+		}
+	},
+	"small-sign": {
+		"props": {
+			"actionLabel": "Ask about access",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"routeColor": {
+				"token": "color.accent"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			},
+			"drawing": {
+				"base": {
+					"var:pinSize": 60
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"actionLabel": "Ask about access",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"heading": "Getting to the community hall on your first morning in the garden",
+			"venue": "MillbrookCommunityLearningCentreAndNeighbourhoodWorkshop",
+			"address": "Workshop entrance\n12 Cedar Lane, behind the hall\nMillbrookNeighbourhoodArtsAndGardeningDistrict",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "By train from the other side of the city",
+					"detail": "Take the exit nearest the ticket office. Cross the square and take the first left. Walk to the end of the lane, then look for a brick building with a bench outside.",
+					"linkLabel": "DownloadTheCommunityHallTravelAndAccessGuide",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-4",
+					"icon": "bus",
+					"title": "From the bus",
+					"detail": "Tell us which direction you are coming from and we’ll help you choose a stop.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "الزيارة الأولى",
+			"heading": "كيف تصل إلى القاعة؟",
+			"lead": "اتبع الطريق من المحطة حتى نهاية الشارع.",
+			"venue": "قاعة الحي",
+			"address": "شارع الأرز ١٢",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "من المحطة",
+					"detail": "اسلك الممر بجوار الحديقة.",
+					"linkLabel": "خريطة الحي",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "في الحديقة",
+					"detail": "نلتقي بجوار المدخل الخلفي.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "راسلنا",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"size": "page",
+			"tone": "inverse"
+		}
+	},
+	"missing-icon": {
+		"props": {
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "See the shared table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-contact": {
+		"props": {
+			"items": [
+				{
+					"id": "route-8",
+					"icon": "phone",
+					"title": "If you get lost",
+					"detail": "Give us a call and tell us which landmark you can see.",
+					"linkLabel": "Call the hall",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			],
+			"headingLevel": "h6"
+		}
+	},
+	"cropped-entrance": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-portrait",
+				"alt": "Mara at the garden"
+			},
+			"caption": "Look for Mara.",
+			"heading": "Your first Sunday",
+			"lead": "Come a few minutes before the gathering and say hello.",
+			"venue": "Cedar Hall",
+			"address": "12 Cedar Lane",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "From the car park",
+					"detail": "Follow the ramp up to the double doors.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "users",
+					"title": "Meet a welcomer",
+					"detail": "Ask for a quiet seat or a place to sit with your family.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "1 / 1",
+					"objectPosition": "50% 25%"
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"image": {
+				"assetId": "@media:community-faith-entrance",
+				"alt": "A ramp and double doors at the brick hall"
+			},
+			"caption": "A bench stands beside the entrance.",
+			"heading": "Your first Sunday",
+			"lead": "Come a few minutes before the gathering and say hello.",
+			"venue": "Cedar Hall",
+			"address": "12 Cedar Lane",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "See the shared table",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "users",
+					"title": "Meet a welcomer",
+					"detail": "Ask for a quiet seat or a place to sit with your family.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Ask about access",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			},
+			"row": {
+				"base": {
+					"paddingBlock": "space.md"
+				}
+			},
+			"title": {
+				"base": {
+					"textStyle": "text.h2"
+				}
+			}
+		}
+	},
+	"routes-1": {
+		"props": {
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "beside"
+		}
+	},
+	"routes-2": {
+		"props": {
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		}
+	},
+	"routes-3": {
+		"props": {
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		}
+	},
+	"routes-4": {
+		"props": {
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-4",
+					"icon": "bus",
+					"title": "From the bus",
+					"detail": "Tell us which direction you are coming from and we’ll help you choose a stop.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stacked"
+		}
+	},
+	"routes-5": {
+		"props": {
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-4",
+					"icon": "bus",
+					"title": "From the bus",
+					"detail": "Tell us which direction you are coming from and we’ll help you choose a stop.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-5",
+					"icon": "bike",
+					"title": "Bringing your bike",
+					"detail": "Ask where to leave it while you are in the hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		}
+	},
+	"routes-6": {
+		"props": {
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-4",
+					"icon": "bus",
+					"title": "From the bus",
+					"detail": "Tell us which direction you are coming from and we’ll help you choose a stop.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-5",
+					"icon": "bike",
+					"title": "Bringing your bike",
+					"detail": "Ask where to leave it while you are in the hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-6",
+					"icon": "accessibility",
+					"title": "Access",
+					"detail": "Contact us before you come to talk through the route from the street to your seat.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"routes-7": {
+		"props": {
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-4",
+					"icon": "bus",
+					"title": "From the bus",
+					"detail": "Tell us which direction you are coming from and we’ll help you choose a stop.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-5",
+					"icon": "bike",
+					"title": "Bringing your bike",
+					"detail": "Ask where to leave it while you are in the hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-6",
+					"icon": "accessibility",
+					"title": "Access",
+					"detail": "Contact us before you come to talk through the route from the street to your seat.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-7",
+					"icon": "users",
+					"title": "Meeting a group",
+					"detail": "Ask your group leader to meet you in the entrance.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "beside"
+		}
+	},
+	"routes-8": {
+		"props": {
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-4",
+					"icon": "bus",
+					"title": "From the bus",
+					"detail": "Tell us which direction you are coming from and we’ll help you choose a stop.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-5",
+					"icon": "bike",
+					"title": "Bringing your bike",
+					"detail": "Ask where to leave it while you are in the hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-6",
+					"icon": "accessibility",
+					"title": "Access",
+					"detail": "Contact us before you come to talk through the route from the street to your seat.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-7",
+					"icon": "users",
+					"title": "Meeting a group",
+					"detail": "Ask your group leader to meet you in the entrance.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-8",
+					"icon": "phone",
+					"title": "If you get lost",
+					"detail": "Give us a call and tell us which landmark you can see.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		}
+	},
+	"no-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": ""
+		}
+	},
+	"level-four": {
+		"props": {
+			"headingLevel": "h4"
+		}
+	},
+	"rtl-venue": {
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "الزيارة الأولى",
+			"heading": "كيف تصل إلى القاعة؟",
+			"lead": "اتبع الطريق من المحطة حتى نهاية الشارع.",
+			"venue": "قاعة الحي",
+			"address": "شارع الأرز ١٢",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "من المحطة",
+					"detail": "اسلك الممر بجوار الحديقة.",
+					"linkLabel": "خريطة الحي",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "في الحديقة",
+					"detail": "نلتقي بجوار المدخل الخلفي.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "راسلنا",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"caption": "مقاعد بجوار الباب.",
+			"image": {
+				"assetId": "@media:community-faith-entrance",
+				"alt": "A ramp and double doors at the brick hall"
+			}
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"unbroken-heading": {
+		"props": {
+			"actionLabel": "Ask about access",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"heading": "TheCommunityGroupWherePeopleGatherForGardeningAndMakingInMillbrook",
+			"venue": "MillbrookCommunityLearningCentreAndNeighbourhoodWorkshop",
+			"address": "Workshop entrance\n12 Cedar Lane, behind the hall\nMillbrookNeighbourhoodArtsAndGardeningDistrict",
+			"items": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "By train from the other side of the city",
+					"detail": "Take the exit nearest the ticket office. Cross the square and take the first left. Walk to the end of the lane, then look for a brick building with a bench outside.",
+					"linkLabel": "DownloadTheCommunityHallTravelAndAccessGuide",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-4",
+					"icon": "bus",
+					"title": "From the bus",
+					"detail": "Tell us which direction you are coming from and we’ll help you choose a stop.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"size": "page",
+			"tone": "inverse"
+		}
+	}
+}

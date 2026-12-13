@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"description": "A shared heading or picture above two columns. Drag to divide the width, swap sides or pin a short note next to a longer article. On phones Primary always reads first. A single column takes the full width.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -10,10 +10,33 @@
 		"aside",
 		"layout",
 		"container",
-		"slots"
+		"slots",
+		"sidebar",
+		"sticky",
+		"panel",
+		"two columns"
 	],
 	"icon": "columns-2",
-	"properties": {},
+	"properties": {
+		"edgeColor": {
+			"type": "token",
+			"label": "Edge colour",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.accent"
+			},
+			"description": "The top edge of the highlighted panel. Its text keeps the colours of the light board.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "divider",
+						"equals": "marked"
+					}
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -23,7 +46,8 @@
 				"paddingInline",
 				"background",
 				"color",
-				"minHeight"
+				"minHeight",
+				"hidden"
 			]
 		},
 		"container": {
@@ -39,7 +63,7 @@
 					"css": "--split-share",
 					"kind": "number",
 					"label": "Primary width",
-					"description": "How many of twelve columns Primary takes beside Secondary, from tablet up; Secondary takes the rest.",
+					"description": "How many of twelve columns Primary takes when both columns have content. Starts at seven.",
 					"min": 3,
 					"max": 9,
 					"step": 1,
@@ -68,6 +92,16 @@
 					]
 				}
 			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Above both columns",
+			"styleControls": [
+				"gap",
+				"maxWidth",
+				"color",
+				"hidden"
+			]
 		},
 		"primary": {
 			"nodeId": "primary",
@@ -111,13 +145,17 @@
 		}
 	],
 	"slots": {
+		"intro": {
+			"label": "Above both columns",
+			"description": "Optional. A shared heading, picture or short introduction."
+		},
 		"primary": {
 			"label": "Primary",
-			"description": "The first column, or the second when Primary column says so, and on top on phones."
+			"description": "The main content, always first on phones."
 		},
 		"secondary": {
 			"label": "Secondary",
-			"description": "The other column, and underneath on phones."
+			"description": "Use a short list, contact details or a callout. A short column can stay in view while the article scrolls."
 		}
 	},
 	"variantAxes": {
@@ -127,13 +165,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
 				}
 			}
 		},
@@ -150,6 +191,9 @@
 				},
 				"panel": {
 					"label": "Secondary in a ruled panel"
+				},
+				"marked": {
+					"label": "Secondary with a highlighted edge"
 				}
 			}
 		},
@@ -176,6 +220,25 @@
 				},
 				"end": {
 					"label": "Second on wide screens"
+				}
+			}
+		},
+		"spacing": {
+			"label": "Spacing",
+			"prop": "variant_spacing",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				},
+				"spacious": {
+					"label": "Spacious"
+				},
+				"none": {
+					"label": "None"
 				}
 			}
 		}

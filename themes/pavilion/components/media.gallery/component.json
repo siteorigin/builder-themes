@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "A responsive grid of images with optional captions. Each image can do nothing when clicked, open full size, or link to a page such as a case study, and the images can settle in as they scroll into view.",
+	"description": "Show a week in pictures as a grid, pairs, a joined board or a wide lead photograph. Add captions and choose which pictures open full size or lead to another page.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -17,7 +17,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -78,7 +79,8 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"maxLength": 360
 				},
 				"action": {
 					"type": "enum",
@@ -105,12 +107,14 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Choose Follow link above to open this destination."
 				}
 			},
 			"default": [],
 			"max": 24,
-			"titleField": "caption"
+			"titleField": "caption",
+			"description": "Empty pictures stay available in the editor and are left out of the published section. Give a picture a caption or alternative text to make it a link."
 		},
 		"imageEntrance": {
 			"type": "enum",
@@ -132,8 +136,54 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"images.caption"
 	],
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"lead"
+				]
+			]
+		},
+		"images.caption": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"item",
+					"caption"
+				]
+			],
+			"has": [
+				"images.image"
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -214,6 +264,119 @@
 			]
 		}
 	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"gallery",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"gallery__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"gallery__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"gallery__eyebrow"
+								],
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"gallery__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"gallery__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -262,11 +425,6 @@
 			"nodeId": "grid",
 			"label": "Grid",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"gap"
 			]
 		},
@@ -288,12 +446,21 @@
 			],
 			"list": "images"
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"border"
+			],
+			"list": "images"
+		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
-				"aspectRatio",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -307,7 +474,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "images"
 		}
 	},
 	"variantAxes": {
@@ -326,6 +494,47 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"grid": {
+					"label": "Grid"
+				},
+				"pairs": {
+					"label": "Pairs"
+				},
+				"featured": {
+					"label": "Wide first picture"
+				},
+				"board": {
+					"label": "Joined board"
+				}
+			}
+		},
+		"crop": {
+			"label": "Picture crop",
+			"prop": "variant_crop",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"wide": {
+					"label": "Wide"
+				}
+			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

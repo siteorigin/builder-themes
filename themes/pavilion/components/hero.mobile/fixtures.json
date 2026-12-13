@@ -431,5 +431,102 @@
 				}
 			}
 		}
+	},
+	"page-with-action": {
+		"props": {
+			"heading": "A morning at Little Oaks",
+			"lead": "The things we make, the stories we tell and the time we spend outside.",
+			"actionLabel": "Plan a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"tone": "page"
+		}
+	},
+	"rtl-soft": {
+		"props": {
+			"heading": "التعلّم باللعب",
+			"lead": "وقت للرسم والقصص واللعب في الحديقة.",
+			"items": [
+				{
+					"id": "a",
+					"title": "الرسم",
+					"text": "ورق وألوان وفرش.",
+					"drawing": "brush"
+				},
+				{
+					"id": "b",
+					"title": "القصص",
+					"text": "نقرأ معاً ونتحدث عن الصور.",
+					"drawing": "book"
+				},
+				{
+					"id": "c",
+					"title": "في الخارج",
+					"text": "نسقي النباتات ونراقبها وهي تنمو.",
+					"drawing": "can"
+				}
+			],
+			"actionLabel": "راسلنا",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"first-item-cleared": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"title": "",
+					"text": "",
+					"drawing": "brush"
+				},
+				{
+					"id": "b",
+					"title": "Making",
+					"text": "Paper, paint and brushes, always set out.",
+					"drawing": "brush"
+				}
+			],
+			"heading": "",
+			"lead": "The things we make, the stories we tell and the time we spend outside.",
+			"actionLabel": "Plan a visit",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"words-alone": {
+		"props": {
+			"heading": "A morning at Little Oaks",
+			"lead": "The things we make, the stories we tell and the time we spend outside.",
+			"actionLabel": "Plan a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"items": []
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": []
+		}
 	}
 }

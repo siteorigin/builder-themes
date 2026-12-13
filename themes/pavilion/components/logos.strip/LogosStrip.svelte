@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Logo strip, in Pavilion's language, and quiet: a short label beside a hairline-ruled row of names or logos, every
-	 * logo one height and one grey, a logo without a picture shown as its name in plain type. It is optional by design:
+	 * logo one height and grey by default, a logo without a picture shown as its name in plain type. It is optional by design:
 	 * a site places it only with names its owner has leave to show, and with no logos it draws nothing at all (the
 	 * editor still shows its label, so there is something to select and fill).
 	 *
@@ -9,15 +9,17 @@
 	 * Its Speed and Direction have nothing to move, and are kept for the contract.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		heading = 'Names we work with',
+		heading = 'Where we meet',
 		logos,
 		speed = 'standard',
 		direction = 'start',
 		variant_tone = 'default',
 		variant_layout = 'wrap',
+		variant_treatment = 'mono',
 		so_text,
 		so_oi,
 		so_editing,
@@ -38,7 +40,7 @@
 
 {#if shown}
 	<section
-		class={['logos', 'so-section', `logos--tone-${variant_tone}`, `logos--layout-${variant_layout}`, longLabel && 'logos--long-label', so_o?.root, className]}
+		class={['logos', 'so-section', `logos--tone-${variant_tone}`, `logos--layout-${variant_layout}`, `logos--treatment-${variant_treatment}`, longLabel && 'logos--long-label', so_o?.root, className]}
 		id={so_id}
 		data-appear={so_appear}
 		data-appear-stagger={so_stagger}
@@ -46,15 +48,18 @@
 		<div class={['logos__inner', so_o?.container]}>
 			{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
 			{#if has(logos)}
-				<ul class={['logos__row', so_o?.row]}>
+				<ul role="list" class={['logos__row', 'so-surface', so_o?.row]}>
 					{#each logos as logo (logo.id)}
 						{#if filled(logo) || so_editing}
-							<li class={['logos__item', so_o?.tile]}>
-								{#if has(logo.logo)}
-									<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-								{:else}
-									<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-								{/if}
+							{@const named = has(logo.name) || (has(logo.logo?.alt) && !logo.logo?.decorative)}
+							<li class={['logos__item', so_o?.tile, so_oi?.[logo.id]?.tile]}>
+								<SoLink appearance="plain" link={named ? logo.link : null} aria-label={has(logo.link) && has(logo.logo) && has(logo.name) ? logo.name : undefined} class="logos__mark">
+									{#if has(logo.logo)}
+										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+									{:else}
+										<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+									{/if}
+								</SoLink>
 							</li>
 						{/if}
 					{/each}
@@ -123,17 +128,28 @@
 		min-height: 44px;
 	}
 
-	/* One height and one grey for every logo, whatever its proportions or colours. */
+	/* Keep even a long venue name inside its cell, including when its destination is cleared. */
+	:where(.logos__item) :global(.logos__mark) {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		min-width: min(100%, 44px);
+		max-width: 100%;
+	}
+	:where(.logos__item) :global(a.logos__mark) {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	/* One height for every logo, whatever its proportions or colours. */
 	:where(.logos__item) :global(.logos__image) {
 		width: auto;
 		height: 32px;
 		min-height: 0;
-		max-width: 120px;
+		max-width: min(100%, 120px);
 		object-fit: contain;
 		filter: grayscale(1) contrast(1.15) opacity(0.7);
-	}
-	:where(.logos--tone-inverse .logos__item) :global(.logos__image) {
-		filter: brightness(0) invert(1) opacity(0.72);
 	}
 	/* A name with no picture, in plain heading type. */
 	.logos__wordmark {
@@ -144,7 +160,8 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		/* The muted ink, quieter than the text and still readable on every ground (4.5:1 and over). */
 		color: var(--so-color-muted);
-		overflow-wrap: break-word;
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	:where(.logos--tone-inverse) .logos__wordmark {
 		color: var(--so-color-on-inverse);
@@ -169,9 +186,6 @@
 	:where(.logos--layout-ticker) .logos__wordmark {
 		color: var(--so-color-muted);
 		opacity: 1;
-	}
-	:where(.logos--layout-ticker) :global(.logos__image) {
-		filter: grayscale(1) contrast(1.15) opacity(0.7);
 	}
 
 	@media (min-width: 768px) {
@@ -238,7 +252,7 @@
 		color: var(--so-color-text);
 		opacity: 1;
 	}
-	:where(.logos--tone-inverse:not(.logos--layout-ticker) .logos__item) :global(.logos__image) {
-		filter: grayscale(1) contrast(1.15) opacity(0.7);
+	:where(.logos--treatment-colour .logos__item) :global(.logos__image) {
+		filter: none;
 	}
 </style>

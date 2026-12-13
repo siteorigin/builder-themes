@@ -11,6 +11,7 @@
 	 */
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import { visitorText } from '../runtime/visitor-text.js';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
@@ -20,9 +21,11 @@
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
+		openTranscript = false,
 		showDownload = false,
 		downloadLabel = 'Download',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -31,16 +34,24 @@
 		class: className = ''
 	} = $props();
 
+	const text = visitorText();
+	// A cleared rich-text editor can leave a blank paragraph.
+	const hasWords = (spans) => spans.some((span) => has(span.text));
+	const hasTranscript = $derived(transcript.some((block) => {
+		if (block?.spans) return hasWords(block.spans);
+		if (block?.items) return block.items.some(hasWords);
+		return has(block);
+	}));
 	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
 	/** A link that saves a library recording under its own file name, when the placement offers one. */
-	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
-	// Nothing to show: no title, no artist, no recording and no transcript. Visitors see nothing; Edit keeps the box and a note.
-	const empty = $derived(!has(title) && !has(artist) && !src && !has(transcript));
+	const download = $derived(showDownload && has(downloadLabel) && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
+	const empty = $derived(!src && !hasTranscript);
 </script>
 
-<figure class={['audio-block', `audio-block--tone-${variant_tone}`, empty && 'audio-block--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if empty}<p class="audio-block__note">Add a recording, a title or a transcript to this block.</p>{/if}
+{#if !empty || so_editing}
+<figure class={['audio-block', `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if empty}<p class="audio-block__note">Add a recording or a transcript to publish this block.</p>{/if}
 	{#if has(title) || has(artist) || src}
 		<div class={['audio-block__main', so_o?.main]}>
 			{#if has(title) || has(artist)}
@@ -50,25 +61,34 @@
 				</div>
 			{/if}
 			{#if src}
-				<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+				<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : text().audioLabel}></audio>
 			{/if}
 		</div>
 	{/if}
-	{#if has(transcript)}
-		<details class="audio-block__transcript">
-			<summary data-so-text={so_text?.('transcriptLabel')} class={['audio-block__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
+	{#if hasTranscript}
+		<details class="audio-block__transcript" open={openTranscript || !has(transcriptLabel)}>
+			<summary
+				hidden={!has(transcriptLabel)}
+				data-so-text={so_text?.('transcriptLabel')}
+				class={['audio-block__summary', so_o?.transcriptLabel]}
+			>
+				<span class="audio-block__label">{transcriptLabel}</span>
+				<svg class="audio-block__chevron" viewBox="0 0 20 20" aria-hidden="true">
+					<path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" />
+				</svg>
+			</summary>
 			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio-block__transcript-text', so_o?.transcript]} />
 		</details>
 	{/if}
 	{#if download}
 		<p class="audio-block__download-row">
-			<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class={['audio-block__download', so_o?.download]}>{has(downloadLabel) ? downloadLabel : 'Download'}</SoLink>
+			<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class={['audio-block__download', so_o?.download]}>{downloadLabel}</SoLink>
 		</p>
 	{/if}
 </figure>
+{/if}
 
 <style>
-	/* design-lint-allow-component selector-weight: the runtime's own recording player and transcript elements are styled by two-class rules (their class and Svelte's scope class), so reaching them from this block takes the block's class too; none of them is a part, and the block's own parts are one class. */
 	/* One column of rows. Plain sits on the page; Card and Dark are the one ruled panel, clipped to its corners. */
 	.audio-block {
 		display: flex;
@@ -77,6 +97,7 @@
 		width: 100%;
 		min-width: 0;
 		margin: 0;
+		overflow-wrap: anywhere;
 	}
 	.audio-block:where(.audio-block--tone-default) {
 		color: var(--so-color-text);
@@ -84,7 +105,7 @@
 	.audio-block:where(.audio-block--tone-card, .audio-block--tone-inverse) {
 		gap: 0;
 		overflow: hidden;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-board, var(--so-radius-md));
 	}
 	.audio-block:where(.audio-block--tone-card) {
 		border: var(--so-border-default);
@@ -113,7 +134,7 @@
 	}
 	.audio-block__title {
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-body-size);
+		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
@@ -145,35 +166,41 @@
 	:where(.audio-block--tone-inverse) .audio-block__transcript {
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent);
 	}
-	.audio-block__summary {
+	.audio-block__summary:where(:not([hidden])) {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-md);
 		min-height: 44px;
 		padding-block: var(--so-space-xs);
-		/* The turned chevron's corner reaches past its box. */
 		padding-inline-end: var(--so-space-xs);
-		font-weight: var(--so-text-eyebrow-weight);
+		cursor: pointer;
+	}
+	.audio-block__summary {
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		line-height: var(--so-text-button-line-height);
+		font-weight: var(--so-text-button-weight);
+	}
+	.audio-block__summary:where(:focus-visible) {
+		outline: 2px solid currentColor;
+		outline-offset: -2px;
+	}
+	.audio-block__chevron {
+		flex: none;
+		width: 1.1em;
+		height: 1.1em;
+	}
+	:where(.audio-block__transcript[open]) .audio-block__chevron {
+		transform: rotate(180deg);
+	}
+	@media print {
+		.audio-block__chevron {
+			display: none;
+		}
 	}
 	:where(.audio-block--tone-card, .audio-block--tone-inverse) .audio-block__summary {
 		padding-inline: var(--so-space-md);
-	}
-	/* The chevron: drawn, so it needs no icon; it flips at once when the transcript opens, with no motion. */
-	.audio-block__summary::after {
-		content: '';
-		flex: none;
-		width: 0.5em;
-		height: 0.5em;
-		margin-block-end: 0.2em;
-		border: 0 solid currentColor;
-		border-inline-end-width: 2px;
-		border-block-end-width: 2px;
-		transform: rotate(45deg);
-	}
-	:where(.audio-block__transcript[open]) .audio-block__summary::after {
-		margin-block: 0.2em 0;
-		transform: rotate(-135deg);
 	}
 	:where(.audio-block--tone-card, .audio-block--tone-inverse) :global(.audio-block__transcript-text) {
 		padding: var(--so-space-2xs) var(--so-space-md) var(--so-space-md);
@@ -181,7 +208,7 @@
 	:where(.audio-block--tone-default) :global(.audio-block__transcript-text) {
 		padding-block-end: var(--so-space-md);
 	}
-	.audio-block :global(.audio-block__transcript-text) {
+	:where(.audio-block) :global(.audio-block__transcript-text) {
 		max-width: 34em;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-body-line-height);
@@ -197,7 +224,7 @@
 	:where(.audio-block--tone-inverse) .audio-block__download-row {
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent);
 	}
-	.audio-block :global(.audio-block__download) {
+	:where(.audio-block) :global(.audio-block__download) {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
@@ -212,8 +239,5 @@
 	}
 	:where(.audio-block--tone-inverse) .audio-block__note {
 		color: var(--so-color-on-inverse);
-	}
-	:global(:where(html:not([data-so-editing]))) .audio-block--empty {
-		display: none !important;
 	}
 </style>

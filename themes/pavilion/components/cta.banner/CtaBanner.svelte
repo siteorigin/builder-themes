@@ -2,7 +2,7 @@
 	/**
 	 * Call to action: a calm ruled panel with an eyebrow, a heading, a line of copy, one primary button and an optional
 	 * text link. Its tone colours the panel rather than the band (the band stays the page's ground); the inverse tone is
-	 * the closing band. By default the copy and the action sit side by side from desktop up; "start" stacks them; "band"
+	 * the closing band. By default the copy and the action sit side by side from desktop up; "start" and "centered" stack them; "band"
 	 * drops the panel and lets the tone colour the whole band, edge to edge under one hairline, with the action at the
 	 * band's end edge on the copy's last line, wherever the copy ends, which is how a kit's page ends above the dark
 	 * footer: in the soft
@@ -16,10 +16,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Get involved',
-		heading = 'Come to a welcome session',
+		eyebrow = 'Open Hands Initiative',
+		heading = 'Join us for Wednesday lunch',
 		headingLevel = 'h2',
-		lead = 'No booking and nothing to bring. Someone will meet you at the door and show you round.',
+		lead = 'We eat together from noon to two at Millbrook Community Hall, 12 Cedar Lane. Call or email so we can set you a place.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
@@ -51,7 +51,7 @@
 
 {#snippet copy()}
 	<div class={['cta__copy', so_o?.content]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['cta__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		{#if has(heading)}
 			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
 		{/if}
@@ -230,6 +230,8 @@
 
 	/* One primary action, and a quieter text link: stacked on a phone, in a row from tablet up. */
 	.cta__actions {
+		min-width: 0;
+		max-width: 100%;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
@@ -242,6 +244,7 @@
 	/* The text link keeps the base stylesheet's inline layout, so a label that wraps keeps its arrow on its last word;
 	   padding gives it a 44 px target around one line. */
 	:where(.cta__actions) :global(.cta__link) {
+		min-height: 44px;
 		padding-block: max(0px, (44px - 1lh) / 2);
 	}
 	@media (min-width: 768px) {
@@ -337,6 +340,20 @@
 		.cta__actions:where(.cta__panel--link-only *) {
 			justify-content: flex-start;
 		}
+	}
+
+	/* A short invitation with both actions kept together, including when only the text link is set. */
+	:where(.cta--layout-centered) .cta__panel,
+	:where(.cta--layout-centered) .cta__copy {
+		align-items: center;
+		text-align: center;
+	}
+	:where(.cta--layout-centered) .cta__actions {
+		align-items: center;
+		justify-content: center;
+	}
+	:where(.cta--layout-centered .cta__actions, .cta--layout-doorway .cta__actions) :global(.cta__link) {
+		text-align: center;
 	}
 
 	/*
@@ -469,7 +486,7 @@
 		color: var(--so-color-muted);
 	}
 	.cta__copy:where(.cta--layout-answer *) {
-		gap: var(--so-space-md);
+		gap: var(--so-space-sm);
 		max-width: 44rem;
 	}
 	.cta__heading:where(.cta--layout-answer *) {
@@ -563,8 +580,8 @@
 		max-width: 46rem;
 		margin-inline: auto;
 		padding: calc(var(--cta-spring) * 0.8) var(--so-space-sm) var(--so-space-2xl);
-		border-start-start-radius: 50% var(--cta-spring);
-		border-start-end-radius: 50% var(--cta-spring);
+		border-start-start-radius: min(50%, var(--so-radius-pill)) var(--cta-spring);
+		border-start-end-radius: min(50%, var(--so-radius-pill)) var(--cta-spring);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 		text-align: center;

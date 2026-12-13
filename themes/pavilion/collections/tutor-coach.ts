@@ -1,21 +1,15 @@
 /**
  * Collection layouts for the Clear Path Learning kit: one programme's page, and the programmes index.
  *
- * The programme page puts what a parent or learner needs first: the title and one-line summary, a ruled panel of the
- * facts (subject, learner level, format), then what the programme works on, how a session runs, and a plain next step
- * to the enquiry page. The index is one ruled directory (picture, subject, title and summary, format) whose
- * rows still read when an entry has no picture. Both read the entry through `{ $entry: field }` and
- * `{ $item: field }` bindings and use only core tokens.
+ * A programme opens on a marked line, then shows what the learner will practise, who the programme is for and how a
+ * session runs. A final band links to the enquiry page and the first-lesson guide. The index is one ruled
+ * directory (picture, subject, title and summary, format) whose rows still read when an entry has no picture.
+ * Both read the entry through `{ $entry: field }` and `{ $item: field }` bindings and use only core tokens.
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { ENTRY_COLUMNS, ENTRY_COLUMNS_PHONE, ENTRY_PICTURE, OPENING, OPENING_LINK, agendaIntro, entryNeighbours, linkedTitle } from './dated';
-
-const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px';
-
-/** A ruled panel: a white surface on one hairline. */
-const PANEL = { layout: 'stack', background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.md'), overflow: 'hidden' };
+import { ENTRY_COLUMNS, ENTRY_COLUMNS_PHONE, ENTRY_PICTURE, TAP_TARGET, agendaIntro, emptyNote, entryNeighbours, linkedTitle } from './dated';
 
 export const PROGRAMME_LAYOUT = collectionLayout(
   {
@@ -27,7 +21,7 @@ export const PROGRAMME_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    // The programme's own marked line opens its page, on the same paper as Home and Approach.
+    // The programme opens on the same squared paper as Home and Approach.
     const opening = b.place('hero.marked', {
       backLabel: 'All programmes',
       backLink: { type: 'collection', target: '@collection:programmes' },
@@ -55,7 +49,7 @@ export const PROGRAMME_LAYOUT = collectionLayout(
             b.rich('objectives-body', { $entry: 'field.objectives' }, { name: 'Objectives', styles: { textStyle: tok('text.h3') } })
           ]),
           b.rich('body', { $entry: 'body' }, { name: 'Overview', when: { $entry: 'body' } }),
-          b.el('who', 'p', { name: 'Who it is for', styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), fontWeight: 650, color: tok('color.brand') } } }, [
+          b.el('who', 'p', { name: 'Who it is for', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), fontWeight: 650, color: tok('color.brand') } } }, [
             b.text('level', 'span', { $entry: 'terms.levels' }, { name: 'Learner level', when: { $entry: 'terms.levels' } }),
             b.text('between', 'span', '·', { name: 'Dot between', when: { $entry: 'terms.levels' } }),
             b.text('format', 'span', { $entry: 'field.format' }, { name: 'Format', when: { $entry: 'field.format' } })
@@ -90,13 +84,13 @@ export const PROGRAMME_LAYOUT = collectionLayout(
         lead: 'Tell us about the learner and what you hope lessons will help with. We reply to say whether this programme suits, or what might suit better.',
         primaryLabel: 'Ask about lessons',
         primaryLink: pageLink('contact'),
-        secondaryLabel: 'See all programmes',
-        secondaryLink: { type: 'collection', target: '@collection:programmes' }
+        secondaryLabel: 'Your first lesson',
+        secondaryLink: pageLink('first-lesson')
       },
       { variant: { layout: 'band' } }
     );
 
-    // The other programmes as two ruled cards, as on every detail page of the theme, at the content width.
+    // A link to each neighbouring programme at the content width.
     const nav = entryNeighbours(b, { newer: 'Another programme', older: 'Another programme' }, false, 'content', true);
 
     // The neighbours come before the closing band, so the band is the last thing above the footer.
@@ -177,12 +171,14 @@ export const PROGRAMMES_LAYOUT = collectionLayout(
         heading: 'Ask before you choose',
         lead: 'Describe the learner and what is difficult at the moment. We will say honestly whether lessons are likely to help.',
         primaryLabel: 'Ask about lessons',
-        primaryLink: pageLink('contact')
+        primaryLink: pageLink('contact'),
+        secondaryLabel: 'Your first lesson',
+        secondaryLink: pageLink('first-lesson')
       },
       { variant: { layout: 'band' } }
     );
 
-    return [lead, list, close];
+    return [lead, list, emptyNote(b, 'none', { collectionId: 'programmes' }, 'There are no programmes listed at the moment. Ask which subjects and levels we can offer.'), close];
   }
 );
 

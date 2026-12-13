@@ -296,5 +296,97 @@
 				}
 			}
 		}
+	},
+	"page-with-action": {
+		"props": {
+			"heading": "Starting at Little Oaks",
+			"lead": "Meet us and see the rooms before you choose a start date.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"tone": "page"
+		}
+	},
+	"rtl-soft": {
+		"props": {
+			"heading": "خطوات البداية",
+			"lead": "تعرّف إلى المكان ثم اختر معنا موعد البداية.",
+			"steps": [
+				{
+					"id": "a",
+					"title": "رتب زيارة",
+					"description": "اتصل بنا لاختيار موعد."
+				},
+				{
+					"id": "b",
+					"title": "تعال إلى القاعة",
+					"description": "قابل الفريق واسألنا عن يومك الأول."
+				},
+				{
+					"id": "c",
+					"title": "اختر يوماً",
+					"description": "سنتفق على موعد مناسب لك."
+				}
+			],
+			"actionLabel": "راسلنا",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"first-item-cleared": {
+		"props": {
+			"steps": [
+				{
+					"id": "a",
+					"title": "",
+					"description": ""
+				},
+				{
+					"id": "b",
+					"title": "Arrange a visit",
+					"description": "Phone or email, and say when you would like to come."
+				}
+			],
+			"heading": "",
+			"lead": "Meet us and see the rooms before you choose a start date.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"words-alone": {
+		"props": {
+			"heading": "Starting at Little Oaks",
+			"lead": "Meet us and see the rooms before you choose a start date.",
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			},
+			"steps": []
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"steps": []
+		}
 	}
 }

@@ -13,7 +13,7 @@
 		eyebrow = '',
 		heading = 'Plan your visit',
 		headingLevel = 'h2',
-		lead = 'What you need to know before you come.',
+		lead = 'The shared table is open to everyone. Let us know if you’re coming for lunch or joining the cooks.',
 		items = [],
 		actionLabel = '',
 		actionLink = null,
@@ -35,15 +35,26 @@
 	/** A value's lines: a new line in the text is a line break in the panel. */
 	const lines = (value) => String(value ?? '').split(/\r?\n/).filter((line) => line.trim() !== '');
 	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
-	const shown = $derived(hasIntro || rows.length > 0 || has(actionLabel) || !!so_editing);
-	/**
-	 * Only the heading and lead to show (every row empty, no action): they take the section alone at the reading
-	 * measure rather than the start columns beside a blank panel. While editing the layout holds, so the rows can be filled.
-	 */
-	const introOnly = $derived(hasIntro && rows.length === 0 && !has(actionLabel) && !so_editing);
+	const action = $derived(has(actionLabel) && has(actionLink));
+	const shown = $derived(hasIntro || rows.length || action || !!so_editing);
+	// A mixed list can include a note without a label. Keep a definition list for full pairs.
+	const defined = $derived(rows.every((item) => has(item.label)));
+	const three = $derived(rows.length === 3 || (rows.length >= 5 && rows.length !== 8));
+	// The introduction and its action use the full width when there are no facts.
+	const introOnly = $derived(hasIntro && !rows.length);
+	const clockRange = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
 
-{#snippet value(text)}{#each lines(text) as line, i (i)}{#if i > 0}<br />{/if}{line}{/each}{/snippet}
+{#snippet value(text)}
+	{#each lines(text) as line, i (i)}
+		{#if i > 0}<br />{/if}
+		{#if clockRange.test(line)}
+			{#each line.split(clockRange) as run, j (j)}{#if j % 2}<bdo dir="ltr">{run}</bdo>{:else}{run}{/if}{/each}
+		{:else}
+			<bdi>{line}</bdi>
+		{/if}
+	{/each}
+{/snippet}
 
 {#if shown}
 <section
@@ -54,7 +65,7 @@
 		{#if hasIntro}
 			<div class={['info__intro-column', so_o?.introColumn]}>
 				<div class={['info__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="info__eyebrow">{eyebrow}</p>{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['info__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['info__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
@@ -63,12 +74,14 @@
 			</div>
 		{/if}
 		{#if rows.length}
-			<dl class={['info__list', so_o?.list]}>
-				{#each items ?? [] as item (item.id)}
+			<svelte:element this={defined ? 'dl' : 'ul'} role={defined ? undefined : 'list'} class={['info__list', three && 'info__list--three', so_o?.list]}>
+				{#each items as item (item.id)}
 					{#if rows.includes(item)}
-						<div class={['info__row', so_o?.row, so_oi?.[item.id]?.row]}>
-							<dt data-so-text={so_text?.('items.label', item.id)} class={['info__label', so_o?.rowLabel, so_oi?.[item.id]?.rowLabel]}>{item.label}</dt>
-							<dd class="info__answer">
+						<svelte:element this={defined ? 'div' : 'li'} class={['info__row', item.emphasis === 'brand' && 'info__row--brand', item.emphasis === 'accent' && 'info__row--accent', so_o?.row, so_oi?.[item.id]?.row]}>
+							{#if has(item.label)}
+								<svelte:element this={defined ? 'dt' : 'p'} data-so-text={so_text?.('items.label', item.id)} class={['info__label', so_o?.rowLabel, so_oi?.[item.id]?.rowLabel]}>{item.label}</svelte:element>
+							{/if}
+							<svelte:element this={defined ? 'dd' : 'div'} class="info__answer">
 								<div class={['info__value', so_o?.rowValue, so_oi?.[item.id]?.rowValue]}>
 									{#if has(item.link)}
 										<SoLink link={item.link} appearance="link" class="info__link"><span data-so-text={so_text?.('items.value', item.id)}>{@render value(item.value)}</span></SoLink>
@@ -76,15 +89,15 @@
 										<span data-so-text={so_text?.('items.value', item.id)}>{@render value(item.value)}</span>
 									{/if}
 								</div>
-							</dd>
-						</div>
+							</svelte:element>
+						</svelte:element>
 					{/if}
 				{/each}
-			</dl>
+			</svelte:element>
 		{/if}
-		{#if has(actionLabel)}
+		{#if action}
 			<div class="info__actions">
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['info__action', so_o?.action]}>{actionLabel}</SoLink>
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={variant_tone === 'inverse' ? 'light' : 'primary'} class={['info__action', so_o?.action]}>{actionLabel}</SoLink>
 			</div>
 		{/if}
 	</div>
@@ -94,6 +107,7 @@
 <style>
 	.info {
 		align-content: center;
+		overflow-wrap: anywhere;
 		--info-cell: var(--so-color-surface);
 		--info-rule: var(--so-color-border);
 		--info-label: var(--so-surface-ink, var(--so-color-brand));
@@ -146,7 +160,7 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.info__lead:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-xs);
@@ -166,25 +180,27 @@
 
 	/* The panel: rows divided by the 1px between them. */
 	.info__list {
+		--info-label-share: 34;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 1px;
 		background: var(--info-rule);
 		border: 1px solid var(--info-rule);
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
 		overflow: hidden;
 		min-width: 0;
 	}
 	.info__row {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-2xs);
+		row-gap: var(--so-space-xs);
 		padding: var(--so-space-md) var(--so-space-lg);
 		background: var(--info-cell);
 	}
 	.info__label {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
+		line-height: calc(var(--so-text-body-size) * var(--so-text-body-line-height));
 		font-weight: var(--so-text-eyebrow-weight);
 		color: var(--so-color-muted);
 	}
@@ -203,21 +219,66 @@
 	/* The row's padding gives the link its room: it is a fingertip tall without moving the text. */
 	:where(.info__value) :global(.info__link) {
 		display: inline-block;
+		outline-color: currentColor;
 		/* A full-strength underline: on the panel it is the only sign that the row can be tapped. */
 		text-decoration-color: currentColor;
 		/* Tabular figures widen the hyphens and dots of an email address or a web address; a link keeps the face's own. */
 		font-variant-numeric: normal;
-		padding-block: 0.45em;
-		margin-block: -0.45em;
+		max-width: 100%;
+		min-width: min(44px, 100%);
+		min-height: 44px;
+		vertical-align: top;
+		padding-block: max(0px, (44px - 1lh) / 2);
+		margin-block: min(0px, (1lh - 44px) / 2);
 	}
 
 	@media (min-width: 640px) {
-		.info__row {
-			grid-template-columns: min(11em, 42%) minmax(0, 1fr);
+		.info__row:where(:has(> .info__label)):where(:not(.info--layout-grid *)) {
+			grid-template-columns: min(12em, var(--info-label-share) * 1%) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
+			align-items: start;
 		}
-		.info__label {
-			padding-block-start: 0.2em;
+	}
+
+	/* A marked row carries both colours, including the value when it is a link. */
+	.info__row:where(.info__row--brand) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.info__row:where(.info__row--accent) {
+		background: var(--so-color-accent);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+	}
+	.info__label:where(.info__row--brand *, .info__row--accent *),
+	:where(.info__row--brand, .info__row--accent) :global(.info__link) {
+		color: inherit;
+	}
+
+	/* Keep complete rows. A pair shares the last row after three, and a lone fact fills its own. */
+	.info__row:where(.info--layout-grid *) {
+		align-content: start;
+		padding: var(--so-space-lg);
+	}
+	@media (min-width: 640px) {
+		.info__list:where(.info--layout-grid *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.info__row:where(.info--layout-grid :last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.info__list:where(.info--layout-grid .info__list--three) {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+		.info__row:where(.info--layout-grid .info__list--three > *) {
+			grid-column: span 2;
+		}
+		.info__row:where(.info--layout-grid .info__list--three > :nth-child(3n+1):last-child) {
+			grid-column: 1 / -1;
+		}
+		.info__row:where(.info--layout-grid .info__list--three:has(> :nth-child(3n+2):last-child) > :nth-last-child(-n+2)) {
+			grid-column: span 3;
 		}
 	}
 

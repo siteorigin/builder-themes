@@ -2,7 +2,7 @@
 	"componentId": "info.panel",
 	"contractVersion": 1,
 	"name": "Practical information",
-	"description": "The practical facts a visitor needs, in one ruled panel of label and value rows (where, when, cost, access, contact), with an optional action. A row with no value is left out, and a value can be a link.",
+	"description": "A visitor’s practical questions in one board. Put the facts beside a heading, in rows or in a grid. Choose a colour for a key detail and link a value to a map, email or phone.",
 	"category": "content",
 	"tags": [
 		"practical",
@@ -22,7 +22,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -65,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "What you need to know before you come.",
+			"default": "The shared table is open to everyone. Let us know if you’re coming for lunch or joining the cooks.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -81,7 +82,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Detail",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Leave blank to give the value the whole row."
 				},
 				"value": {
 					"type": "string",
@@ -98,13 +100,33 @@
 						"target": ""
 					},
 					"description": "Optional: makes the value a link, such as an email address or a map."
+				},
+				"emphasis": {
+					"type": "enum",
+					"label": "Row colour",
+					"default": "plain",
+					"options": [
+						{
+							"value": "plain",
+							"label": "Panel"
+						},
+						{
+							"value": "accent",
+							"label": "Highlight"
+						},
+						{
+							"value": "brand",
+							"label": "Brand"
+						}
+					],
+					"description": "Pick out a detail such as the next session or the entrance to use."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
 					"label": "Where",
-					"value": "Riverside Hall\nMill Lane",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -113,7 +135,7 @@
 				{
 					"id": "item-2",
 					"label": "When",
-					"value": "Sundays from 10:30 to 12:00\nDoors open at 10:00",
+					"value": "Wednesdays, 12:00–14:00\nDoors open at 11:30 for lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -121,8 +143,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Cost",
-					"value": "Free to attend. Tea and coffee are on us.",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -130,8 +152,8 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Access",
-					"value": "Step-free entrance from the car park. Accessible toilets on the ground floor.",
+					"label": "Entrance",
+					"value": "Use the door on Cedar Lane. Look for the long table.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,10 +162,10 @@
 				{
 					"id": "item-5",
 					"label": "Contact",
-					"value": "office@riverside-hall.example",
+					"value": "hello@openhands.example",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "hello@openhands.example"
 					}
 				}
 			]
@@ -151,7 +173,9 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
-			"default": ""
+			"default": "",
+			"maxLength": 72,
+			"description": "Add a label and a destination to show this button."
 		},
 		"actionLink": {
 			"type": "link",
@@ -170,6 +194,31 @@
 		"items.value",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"items.label": {
+			"has": [
+				"items.value"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"row",
+					"rowLabel"
+				]
+			]
+		},
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -327,6 +376,14 @@
 				"paddingBlock"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -352,7 +409,33 @@
 				"background",
 				"border",
 				"radius"
-			]
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--info-label-share",
+					"kind": "number",
+					"label": "Label width (%)",
+					"description": "Share of a wide row used for its label. Labels stack over values on a phone and in the grid.",
+					"min": 20,
+					"max": 45,
+					"step": 1,
+					"default": 34,
+					"presets": [
+						{
+							"value": 20,
+							"label": "Short labels"
+						},
+						{
+							"value": 34,
+							"label": "One third"
+						},
+						{
+							"value": 45,
+							"label": "Long labels"
+						}
+					]
+				}
+			}
 		},
 		"row": {
 			"nodeId": "row",
@@ -422,7 +505,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -442,6 +525,9 @@
 				},
 				"stacked": {
 					"label": "Heading above the panel"
+				},
+				"grid": {
+					"label": "Grid of facts"
 				}
 			}
 		}

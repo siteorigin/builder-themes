@@ -11,5 +11,35 @@
 		"variants": {
 			"thumbnails": "beside"
 		}
+	},
+	"portrait": {
+		"props": {
+			"fit": "cover"
+		},
+		"variants": {
+			"frame": "portrait",
+			"thumbnails": "beside"
+		}
+	},
+	"wide": {
+		"variants": {
+			"frame": "wide"
+		},
+		"overrides": {
+			"thumbnails": {
+				"base": {
+					"gap": "1rem"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"fit": "cover"
+		},
+		"variants": {
+			"thumbnails": "beside"
+		}
 	}
 }

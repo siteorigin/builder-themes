@@ -82,5 +82,54 @@
 				}
 			}
 		}
+	},
+	"words-only": {
+		"props": {
+			"showImage": false,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false,
+			"showExcerpt": false,
+			"moreLabel": "Read the story"
+		}
+	},
+	"quiet-date": {
+		"props": {
+			"showDateChip": false,
+			"moreLabel": "Read the garden notes"
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من الحديقة",
+			"heading": "كيف نجمع بذور الموسم المقبل؟",
+			"lead": "يشارك فريق الحديقة قصص البذور والأشخاص الذين يعتنون بها."
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "inverse"
+		}
+	},
+	"close-crop": {
+		"variants": {
+			"layout": "standard"
+		},
+		"overrides": {
+			"pictureColumn": {
+				"base": {
+					"aspectRatio": "16 / 9"
+				}
+			},
+			"cardImage": {
+				"base": {
+					"scale": 1.15
+				}
+			}
+		}
 	}
 }

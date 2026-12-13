@@ -17,13 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
-			"sampleDefault": true
+			"default": "Open Hands",
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
+			"default": "How long is a session?",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,54 +73,58 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100",
-					"sampleDefault": true
+					"default": "2",
+					"sampleDefault": true,
+					"description": "A number or a range. Clear the value to leave this figure off the published page.",
+					"maxLength": 48
 				},
 				"unit": {
 					"type": "string",
 					"label": "Unit",
-					"default": ""
+					"default": "",
+					"maxLength": 48
 				},
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "What this figure counts",
+					"default": "Session length",
 					"sampleDefault": true
 				},
 				"context": {
 					"type": "string",
 					"label": "Context",
-					"default": ""
+					"default": "",
+					"description": "A date, a starting time or a short note on how you measured this figure."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"value": "2",
+					"unit": "hours",
+					"label": "Preparing lunch",
+					"context": "Wednesdays from 10 am"
 				},
 				{
 					"id": "item-2",
 					"value": "2",
-					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"unit": "hours",
+					"label": "Shared table",
+					"context": "Wednesdays from noon"
 				},
 				{
 					"id": "item-3",
-					"value": "3",
-					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
+					"value": "2½",
+					"unit": "hours",
+					"label": "Repair workshop",
+					"context": "Thursdays from 6 pm"
 				},
 				{
 					"id": "item-4",
-					"value": "4",
-					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"value": "3",
+					"unit": "hours",
+					"label": "Garden morning",
+					"context": "Saturdays from 10 am"
 				}
 			],
 			"max": 8,
@@ -129,9 +134,10 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "These are the full sessions at Millbrook Community Hall. At the garden you can drop in for part of the morning.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Tell readers where the figures come from, when you measured them and what they include."
 		}
 	},
 	"copyFields": [
@@ -144,6 +150,53 @@
 		"items.label",
 		"items.context"
 	],
+	"shownWhen": {
+		"items.unit": {
+			"has": [
+				"items.value"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"body",
+					"grid",
+					"figure",
+					"unit"
+				]
+			]
+		},
+		"items.label": {
+			"has": [
+				"items.value"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"body",
+					"grid",
+					"figure",
+					"label"
+				]
+			]
+		},
+		"items.context": {
+			"has": [
+				"items.value"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"body",
+					"grid",
+					"figure",
+					"context"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -191,7 +244,7 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-figure",
+									"id": "figure",
 									"tag": "div",
 									"when": {
 										"$item": "value"
@@ -227,7 +280,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-unit",
+													"id": "unit",
 													"tag": "span",
 													"text": {
 														"$item": "unit"
@@ -237,7 +290,7 @@
 										},
 										{
 											"kind": "text",
-											"id": "md-context",
+											"id": "context",
 											"tag": "dd",
 											"text": {
 												"$item": "context"
@@ -251,7 +304,7 @@
 				},
 				{
 					"kind": "text",
-					"id": "md-note",
+					"id": "note",
 					"tag": "p",
 					"text": {
 						"$prop": "note"
@@ -299,6 +352,10 @@
 						{
 							"value": 5,
 							"label": "Figures a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
 						}
 					]
 				}
@@ -309,6 +366,14 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -377,6 +442,24 @@
 			],
 			"list": "items"
 		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
 		"note": {
 			"nodeId": "note",
 			"label": "Note",
@@ -408,7 +491,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -434,5 +517,19 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "Volunteer shifts with times for each session",
+			"props": {
+				"eyebrow": "Open Hands",
+				"heading": "A shift at the hall",
+				"lead": "Choose a kitchen, workshop or garden session.",
+				"note": "Allow an extra ten minutes to meet the host on your first visit."
+			},
+			"variants": {
+				"layout": "split"
+			}
+		}
+	]
 }

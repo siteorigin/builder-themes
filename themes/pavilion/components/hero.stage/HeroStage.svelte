@@ -3,7 +3,7 @@
 	 * Dates on the stage: the dates of an event as giant numbers standing on the stage, with the crew still at work on
 	 * them: one more coat of paint, one last push upright, a sweep of the boards. Each number has its day and its words
 	 * on the front of the stage under it. On a desktop the heading is beside the introduction and the buttons, over the
-	 * numbers; on a phone each number stands on a stage of its own.
+	 * numbers; on a phone a pair shares a stage unless a date is written out in full.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -18,6 +18,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		days,
+		variant_tone = 'opening',
 		so_text,
 		so_editing,
 		so_oi = undefined,
@@ -39,12 +40,14 @@
 	/** A range of figures reads from its first day whichever way the page runs. */
 	const figures = (date) => !/\p{L}/u.test(String(date));
 	const total = $derived(dates.reduce((sum, item) => sum + length(item), 0));
+	// A full month or a phrase needs a line of its own. Keep the crew and let the words wrap.
+	const longDate = $derived(dates.some((item) => length(item) > 7));
 </script>
 
 <!-- The crew, each drawn to stand on the foot of a 120 by 240 frame, the number to the left. -->
 {#snippet crew(job, date)}
 	<!-- A figure one ends in a narrow upright: whoever is at it stands closer. -->
-	<svg class={['stage__crew', /1$/.test(String(date)) && 'stage__crew--close']} viewBox="0 0 120 240" aria-hidden="true">
+	<svg class={['stage__crew', /[1١۱]$/.test(String(date)) && 'stage__crew--close']} viewBox="0 0 120 240" aria-hidden="true">
 		{#if job === 'paint'}
 			<path class="stage__rig" d="M68 118L104 240M60 118L26 240M50 154h30M40 188h52M32 220h66" />
 			<path class="stage__legs" d="M62 106L58 148M72 106L78 148" />
@@ -74,7 +77,7 @@
 
 {#if shown}
 <section
-	class={['stage', 'so-section', so_o?.root, className]}
+	class={['stage', 'so-section', `stage--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['stage__inner', so_o?.container]}>
@@ -100,12 +103,12 @@
 			</div>
 		{/if}
 		{#if dates.length}
-			<ul role="list" class={['stage__days', so_o?.list]} style:--stage-letters={total} style:--stage-count={dates.length}>
+			<ul role="list" class={['stage__days', longDate && 'stage__days--long', so_o?.list]} style:--stage-letters={total} style:--stage-count={dates.length}>
 				{#each days as item (item.id)}
 					{#if dates.includes(item)}
 						<li class={['stage__day', so_o?.day, so_oi?.[item.id]?.day]} style:--stage-own={length(item)}>
 							<div class="stage__set">
-								<p class={['stage__date', item.crew === 'push' && 'stage__date--tipped', so_o?.date, so_oi?.[item.id]?.date]}><span data-so-text={so_text?.('days.date', item.id)} dir={figures(item.date) ? 'ltr' : undefined}>{item.date}</span></p>
+								<p class={['stage__date', !longDate && item.crew === 'push' && 'stage__date--tipped', so_o?.date, so_oi?.[item.id]?.date]}><span data-so-text={so_text?.('days.date', item.id)} dir={figures(item.date) ? 'ltr' : 'auto'}>{item.date}</span></p>
 								{#if item.crew !== 'none'}{@render crew(item.crew ?? 'paint', item.date)}{/if}
 							</div>
 							<div class={['stage__front', so_o?.front, so_oi?.[item.id]?.front]}>
@@ -123,18 +126,37 @@
 
 <style>
 	.stage {
-		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
-		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
-		--so-surface-ink-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
-		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+		--stage-ground: var(--so-color-background);
+		--stage-highlight: var(--so-color-brand);
+		--stage-secondary: var(--so-color-muted);
 		isolation: isolate;
 		align-content: center;
 		overflow: clip;
 		padding-inline: var(--so-container-gutter);
 		padding-block: var(--so-space-xl) 0;
-		background: var(--so-color-opening, var(--so-color-background));
+		background: var(--stage-ground);
+		color: var(--so-color-text);
+		overflow-wrap: anywhere;
+	}
+	.stage:where(.stage--tone-opening) {
+		--stage-ground: var(--so-color-opening, var(--so-color-background));
+		--stage-highlight: var(--so-color-board-link, var(--so-color-brand));
+		--stage-secondary: var(--so-color-on-opening-muted, var(--so-color-muted));
+		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-surface-ink-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
 		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.stage:where(.stage--tone-muted) {
+		--stage-ground: var(--so-color-surface-alt);
+	}
+	.stage:where(:not(.stage--tone-opening)) {
+		padding-block-start: var(--so-space-section);
+	}
+	.stage:where(:not(:has(.stage__days))) {
+		padding-block-end: var(--so-space-xl);
 	}
 	.stage__inner {
 		display: flex;
@@ -167,7 +189,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-board-link, var(--so-color-brand));
+		color: var(--stage-highlight);
 	}
 	.stage__heading {
 		font-family: var(--so-text-h1-family);
@@ -177,11 +199,11 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.stage__lead {
 		max-width: 32em;
-		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+		color: var(--stage-secondary);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		text-wrap: pretty;
@@ -195,12 +217,13 @@
 	:where(.stage__actions) :global(.stage__route) {
 		display: inline-flex;
 		align-items: center;
+		min-width: min(100%, 44px);
 		min-height: 44px;
 		font-weight: var(--so-text-eyebrow-weight);
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
 	}
-	:where(.stage__actions) :global(:is(.stage__route, .stage__action):where(:focus-visible)) {
+	:where(.stage--tone-opening .stage__actions) :global(:is(.stage__route, .stage__action):where(:focus-visible)) {
 		outline-color: var(--so-color-on-opening, var(--so-color-text));
 	}
 
@@ -230,7 +253,7 @@
 		letter-spacing: var(--so-text-display-tracking);
 		font-variant-numeric: lining-nums;
 		white-space: nowrap;
-		color: var(--so-color-board-link, var(--so-color-brand));
+		color: var(--stage-highlight);
 	}
 	@supports (text-box: trim-both cap alphabetic) {
 		.stage__date {
@@ -255,20 +278,21 @@
 		position: relative;
 		width: 0.46em;
 		height: auto;
-		margin-inline-start: -0.04em;
+		/* Seat the roller against the ink, keeping the same space reserved for the crew on every date. */
+		inset-inline-start: -0.04em;
 		overflow: visible;
 		fill: none;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
 	.stage__crew--close {
-		margin-inline-start: -0.14em;
+		inset-inline-start: -0.14em;
 	}
 	.stage__crew:where(:dir(rtl)) {
 		scale: -1 1;
 	}
 	.stage__rig {
-		stroke: color-mix(in srgb, currentColor 78%, var(--so-color-opening, var(--so-color-background)));
+		stroke: color-mix(in srgb, currentColor 78%, var(--stage-ground));
 		stroke-width: 6;
 	}
 	/* A little of the ground's own ink in each colour keeps the crew clear of it, light or dark. */
@@ -310,6 +334,7 @@
 		position: relative;
 		display: flex;
 		flex-wrap: wrap;
+		min-width: 0;
 		align-items: baseline;
 		gap: 0 var(--so-space-sm);
 		padding-block: var(--so-space-sm) var(--so-space-md);
@@ -325,6 +350,7 @@
 		background: var(--so-color-inverse);
 	}
 	.stage__name {
+		max-width: 100%;
 		padding-block-start: var(--so-space-xs);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -332,13 +358,14 @@
 		font-weight: var(--so-text-h3-weight);
 	}
 	.stage__note {
+		max-width: 100%;
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 	}
 
 	/* On a phone two dates share the stage side by side, so both are in the first screen; a third begins another. */
 	@media (max-width: 767.98px) {
-		.stage {
+		.stage:where(.stage--tone-opening) {
 			padding-block-start: var(--so-space-lg);
 		}
 		.stage__inner {
@@ -364,6 +391,7 @@
 		}
 		.stage__front {
 			flex-direction: column;
+			align-items: flex-start;
 			padding-block-end: var(--so-space-lg);
 		}
 	}
@@ -395,6 +423,30 @@
 		}
 		.stage__front {
 			padding-block: var(--so-space-md) var(--so-space-lg);
+		}
+	}
+	/* Written-out dates keep a readable size, even on a narrow phone. */
+	.stage__days--long {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.stage__set:where(.stage__days--long *) {
+		--stage-size: var(--so-text-display-size);
+		gap: var(--so-space-sm);
+	}
+	.stage__date:where(.stage__days--long *) {
+		min-width: 0;
+		line-height: var(--so-text-display-line-height);
+		text-box: normal;
+		white-space: normal;
+		text-wrap: balance;
+	}
+	@media (min-width: 768px) {
+		.stage__days--long {
+			grid-template-columns: repeat(var(--stage-count), minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		.stage__set:where(.stage__days--long *) {
+			--stage-size: min(var(--so-text-display-size), 15cqi / var(--stage-count));
 		}
 	}
 	@media (forced-colors: active) {

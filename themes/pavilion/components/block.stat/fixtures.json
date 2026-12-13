@@ -1,4 +1,12 @@
 {
+	"garden": {
+		"props": {
+			"label": "Garden morning",
+			"value": "3",
+			"unit": "hours",
+			"footnote": "Saturdays from 10 am to 1 pm. Stay as long as you like."
+		}
+	},
 	"long-copy": {
 		"props": {
 			"value": "1,250",
@@ -17,6 +25,71 @@
 		"props": {
 			"label": "",
 			"footnote": ""
+		}
+	},
+	"without-unit": {
+		"props": {
+			"label": "The kitchen opens at",
+			"value": "10 am",
+			"unit": "",
+			"footnote": "Wednesdays at Millbrook Community Hall."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"one-number": {
+		"props": {
+			"label": "",
+			"unit": "",
+			"footnote": "",
+			"value": "12:00"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl-duration": {
+		"lang": "ar",
+		"props": {
+			"label": "مدة العمل في الحديقة",
+			"value": "٣",
+			"unit": "ساعات",
+			"footnote": "نلتقي كل سبت من العاشرة صباحاً حتى الواحدة ظهراً."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-unit": {
+		"props": {
+			"value": "10–12",
+			"unit": "Wednesday mornings",
+			"label": "Preparing lunch",
+			"footnote": "Join us in the kitchen before we set the table."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "15rem"
+				}
+			}
+		}
+	},
+	"cleared-figure": {
+		"props": {
+			"value": ""
+		}
+	},
+	"zero-cost": {
+		"props": {
+			"label": "Cost per person",
+			"value": "0",
+			"unit": "",
+			"footnote": "Tell us you’re coming so we can lay a place."
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

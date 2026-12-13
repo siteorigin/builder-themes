@@ -101,7 +101,7 @@
 				{
 					"id": "c1",
 					"term": "Where",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -109,8 +109,8 @@
 				},
 				{
 					"id": "c2",
-					"term": "Open",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"term": "Lunch",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -119,10 +119,10 @@
 				{
 					"id": "c3",
 					"term": "Email",
-					"label": "hello@example.org",
+					"label": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
@@ -237,7 +237,7 @@
 				{
 					"id": "c1",
 					"term": "Where",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -245,8 +245,8 @@
 				},
 				{
 					"id": "c2",
-					"term": "Open",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"term": "Lunch",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -255,10 +255,10 @@
 				{
 					"id": "c3",
 					"term": "Email",
-					"label": "hello@example.org",
+					"label": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
@@ -442,7 +442,7 @@
 			"contact": [
 				{
 					"id": "c1",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -450,11 +450,12 @@
 				},
 				{
 					"id": "c2",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"term": "Lunch"
 				}
 			],
 			"legal": [
@@ -600,7 +601,7 @@
 				{
 					"id": "c1",
 					"term": "Where",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -608,8 +609,8 @@
 				},
 				{
 					"id": "c2",
-					"term": "Open",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"term": "Lunch",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -618,10 +619,10 @@
 				{
 					"id": "c3",
 					"term": "Email",
-					"label": "hello@example.org",
+					"label": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
@@ -800,7 +801,7 @@
 				{
 					"id": "c1",
 					"term": "Where",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -808,8 +809,8 @@
 				},
 				{
 					"id": "c2",
-					"term": "Open",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"term": "Lunch",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -818,10 +819,10 @@
 				{
 					"id": "c3",
 					"term": "Email",
-					"label": "hello@example.org",
+					"label": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
@@ -1000,7 +1001,7 @@
 				{
 					"id": "c1",
 					"term": "Where",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1008,8 +1009,8 @@
 				},
 				{
 					"id": "c2",
-					"term": "Open",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"term": "Lunch",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1018,10 +1019,10 @@
 				{
 					"id": "c3",
 					"term": "Email",
-					"label": "hello@example.org",
+					"label": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
@@ -1200,7 +1201,7 @@
 				{
 					"id": "c1",
 					"term": "Where",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1208,8 +1209,8 @@
 				},
 				{
 					"id": "c2",
-					"term": "Open",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"term": "Lunch",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1218,10 +1219,10 @@
 				{
 					"id": "c3",
 					"term": "Email",
-					"label": "hello@example.org",
+					"label": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
@@ -1400,7 +1401,7 @@
 				{
 					"id": "c1",
 					"term": "Where",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1408,8 +1409,8 @@
 				},
 				{
 					"id": "c2",
-					"term": "Open",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"term": "Lunch",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1418,10 +1419,10 @@
 				{
 					"id": "c3",
 					"term": "Email",
-					"label": "hello@example.org",
+					"label": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
@@ -1605,7 +1606,7 @@
 				{
 					"id": "c1",
 					"term": "Where",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1613,8 +1614,8 @@
 				},
 				{
 					"id": "c2",
-					"term": "Open",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"term": "Lunch",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1623,10 +1624,10 @@
 				{
 					"id": "c3",
 					"term": "Email",
-					"label": "hello@example.org",
+					"label": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
@@ -1827,7 +1828,7 @@
 				{
 					"id": "c1",
 					"term": "Where",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1835,8 +1836,8 @@
 				},
 				{
 					"id": "c2",
-					"term": "Open",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"term": "Lunch",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -1845,10 +1846,10 @@
 				{
 					"id": "c3",
 					"term": "Email",
-					"label": "hello@example.org",
+					"label": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
@@ -1996,7 +1997,7 @@
 				{
 					"id": "c1",
 					"term": "Where",
-					"label": "Community Hall, 14 Orchard Road",
+					"label": "Millbrook Community Hall, 12 Cedar Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -2004,8 +2005,8 @@
 				},
 				{
 					"id": "c2",
-					"term": "Open",
-					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"term": "Lunch",
+					"label": "Wednesdays, 12:00 to 14:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -2014,10 +2015,10 @@
 				{
 					"id": "c3",
 					"term": "Email",
-					"label": "hello@example.org",
+					"label": "hello@openhands.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.org"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
@@ -2180,6 +2181,240 @@
 		},
 		"variants": {
 			"drawing": "books"
+		}
+	},
+	"policy-only": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"contact": [],
+			"links": [],
+			"copyright": "",
+			"legal": [
+				{
+					"id": "one",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/terms"
+					}
+				}
+			]
+		}
+	},
+	"navigation-only": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"contact": [],
+			"links": [
+				{
+					"id": "n0",
+					"label": "What’s on",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "n1",
+					"label": "Bring a friend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "n2",
+					"label": "Our hall",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-2"
+					},
+					"column": "2"
+				},
+				{
+					"id": "n3",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-3"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [],
+			"links2Heading": "Visit"
+		}
+	},
+	"cleared-rows": {
+		"props": {
+			"contact": [
+				{
+					"id": "a",
+					"term": "Email",
+					"label": "",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "b",
+					"term": "",
+					"label": "Use the garden entrance",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"links": [
+				{
+					"id": "l",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/visit"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "l",
+					"label": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s",
+					"label": "Instagram",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"icon": "instagram"
+				}
+			]
+		}
+	},
+	"logo-alone": {
+		"props": {
+			"logo": {
+				"assetId": "@media:charity-hands",
+				"alt": "Hands passing a box of vegetables"
+			},
+			"showLogo": true,
+			"showSiteName": false,
+			"tagline": "",
+			"links": [
+				{
+					"id": "n0",
+					"label": "What’s on",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "n1",
+					"label": "Bring a friend",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "n2",
+					"label": "Our hall",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-2"
+					},
+					"column": "2"
+				},
+				{
+					"id": "n3",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/page-3"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [],
+			"links2Heading": "Visit"
+		},
+		"variants": {
+			"layout": "minimal"
+		}
+	},
+	"arabic-footer": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مركز الحي",
+			"logo": {
+				"assetId": "@media:charity-hands",
+				"alt": "Hands passing a box of vegetables"
+			},
+			"showLogo": true,
+			"tagline": "نلتقي كل أسبوع في الحديقة.",
+			"linksHeading": "عن المركز",
+			"links": [
+				{
+					"id": "l",
+					"label": "مواعيد العمل",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/visit"
+					}
+				}
+			],
+			"contactHeading": "اتصل بنا",
+			"contact": [
+				{
+					"id": "i",
+					"term": "الهاتف",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "j",
+					"term": "البريد",
+					"label": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "l",
+					"label": "الخصوصية",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/privacy"
+					}
+				}
+			],
+			"copyright": "© مركز الحي"
+		},
+		"variants": {
+			"tone": "light",
+			"drawing": "boots"
 		}
 	}
 }

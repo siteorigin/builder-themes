@@ -8,5 +8,49 @@
 		"props": {
 			"showSort": false
 		}
+	},
+	"drawer": {
+		"props": {
+			"summaryLabel": "Sort and filter"
+		}
+	},
+	"stacked": {
+		"props": {
+			"summaryLabel": "Choose a department, price range and availability"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"no-controls": {
+		"props": {
+			"showSort": false,
+			"showFilters": false
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"summaryLabel": "ترتيب وتصفية المنتجات"
+		}
+	},
+	"every-control": {
+		"overrides": {
+			"filters": {
+				"base": {
+					"gap": "2rem"
+				}
+			},
+			"option": {
+				"base": {
+					"minHeight": "4rem"
+				}
+			},
+			"group": {
+				"base": {
+					"gap": "1rem"
+				}
+			}
+		}
 	}
 }

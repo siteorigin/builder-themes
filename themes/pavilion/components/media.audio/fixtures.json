@@ -1,4 +1,31 @@
 {
+	"garden-note": {
+		"props": {
+			"eyebrow": "From the garden",
+			"heading": "The Saturday note",
+			"lead": "A short message for everyone coming to help in the garden this week.",
+			"cover": {
+				"assetId": "@media:charity-seeds",
+				"alt": "A wooden tray of seed envelopes beside seedlings in pots"
+			},
+			"title": "What to bring on Saturday",
+			"artist": "Mara Ellison · Open Hands Initiative",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring a pair of gloves if you have them. We’ll be at the raised beds beside the hall from ten. There are more gloves and a box of tools by the back door."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -55,10 +82,10 @@
 	},
 	"recording": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A title for the recording",
-			"artist": "Who made it",
+			"heading": "Guess the sound",
+			"lead": "Try to identify the sound, then open the description to find out.",
+			"title": "A dinosaur in the room",
+			"artist": "Listening game · Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -67,7 +94,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A sentence or two of what is said in the recording."
+							"text": "A low growl rises into a roar, then fades away."
 						}
 					]
 				}
@@ -89,10 +116,10 @@
 	},
 	"every-control": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A title for the recording",
-			"artist": "Who made it",
+			"heading": "Guess the sound",
+			"lead": "Try to identify the sound, then open the description to find out.",
+			"title": "A dinosaur in the room",
+			"artist": "Listening game · Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -101,7 +128,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A sentence or two of what is said in the recording."
+							"text": "A low growl rises into a roar, then fades away."
 						}
 					]
 				}
@@ -112,6 +139,153 @@
 			"card": {
 				"base": {
 					"maxWidth": "360px"
+				}
+			}
+		}
+	},
+	"without-title": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A low growl rises into a roar, then fades away."
+						}
+					]
+				}
+			],
+			"transcriptLabel": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"blank-transcript": {
+		"props": {
+			"title": "Recording coming soon",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "  "
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-download": {
+		"props": {
+			"title": "A dinosaur in the room",
+			"artist": "Listening game · Little Oaks",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A low growl rises into a roar, then fades away."
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"downloadLabel": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "من الحديقة",
+			"cover": {
+				"assetId": "@media:charity-seeds",
+				"alt": "A wooden tray of seed envelopes beside seedlings in pots"
+			},
+			"title": "ماذا نحضر يوم السبت؟",
+			"artist": "فريق الحديقة",
+			"transcriptLabel": "اقرأ النص",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "أحضر قفازات إن كانت لديك. نلتقي في الحديقة صباح السبت."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		}
+	},
+	"centered": {
+		"props": {
+			"title": "What to bring on Saturday",
+			"artist": "Mara Ellison · Open Hands Initiative",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring a pair of gloves if you have them. We’ll be at the raised beds beside the hall from ten. There are more gloves and a box of tools by the back door."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"eyebrow": "From the garden",
+			"heading": "The Saturday note",
+			"lead": "A short message for everyone coming to help in the garden this week.",
+			"cover": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "muted"
+		}
+	},
+	"wide-introduction": {
+		"props": {
+			"eyebrow": "From the garden",
+			"heading": "The Saturday note",
+			"lead": "A short message for everyone coming to help in the garden this week.",
+			"cover": {
+				"assetId": "@media:charity-seeds",
+				"alt": "A wooden tray of seed envelopes beside seedlings in pots"
+			},
+			"title": "What to bring on Saturday",
+			"artist": "Mara Ellison · Open Hands Initiative",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring a pair of gloves if you have them. We’ll be at the raised beds beside the hall from ten. There are more gloves and a box of tools by the back door."
+						}
+					]
+				}
+			],
+			"openTranscript": false
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
 				}
 			}
 		}

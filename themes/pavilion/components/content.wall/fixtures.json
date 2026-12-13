@@ -43,9 +43,9 @@
 	},
 	"pegs-times": {
 		"props": {
-			"eyebrow": "The Acorn room",
+			"eyebrow": "The Sapling room",
 			"heading": "A Saplings morning",
-			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"lead": "Bring boots and a spare pair of socks. We have aprons and towels.",
 			"items": [
 				{
 					"id": "item-1",
@@ -85,9 +85,9 @@
 	},
 	"pinned": {
 		"props": {
-			"eyebrow": "The Acorn room",
+			"eyebrow": "The Oak room",
 			"heading": "A project, from a question to the wall",
-			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"lead": "One morning in the garden gave us a question for the rest of the week.",
 			"items": [
 				{
 					"id": "item-1",
@@ -131,7 +131,7 @@
 	},
 	"pinned-page": {
 		"props": {
-			"eyebrow": "The Acorn room",
+			"eyebrow": "The Oak room",
 			"heading": "A project, from a question to the wall",
 			"lead": "Every child settles at their own pace. This is how it often goes.",
 			"items": [
@@ -312,7 +312,7 @@
 	},
 	"three-pinned": {
 		"props": {
-			"eyebrow": "The Acorn room",
+			"eyebrow": "The Oak room",
 			"heading": "A project, from a question to the wall",
 			"lead": "Every child settles at their own pace. This is how it often goes.",
 			"items": [
@@ -591,7 +591,7 @@
 	},
 	"every-control": {
 		"props": {
-			"eyebrow": "The Acorn room",
+			"eyebrow": "The Sapling room",
 			"heading": "A Saplings morning",
 			"lead": "Every child settles at their own pace. This is how it often goes.",
 			"items": [
@@ -701,6 +701,488 @@
 					"maxWidth": "140px"
 				}
 			}
+		}
+	},
+	"pictures": {
+		"props": {
+			"eyebrow": "The Oak room",
+			"heading": "A project, from a question to the wall",
+			"lead": "The children have been collecting, counting and printing oak leaves.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "Somebody asks",
+					"description": "Why is the oak dropping its leaves?",
+					"drawing": "question"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "We go and look",
+					"description": "Out to the garden with a bag for collecting.",
+					"drawing": "leaves"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "We make something of it",
+					"description": "Leaf prints and a counting chart.",
+					"drawing": "prints"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "It goes on the wall",
+					"description": "Children explain it to their families themselves.",
+					"drawing": "painting"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"drawingColor": {
+				"token": "color.brand"
+			}
+		},
+		"variants": {
+			"arrangement": "level",
+			"tone": "muted"
+		}
+	},
+	"small-pictures": {
+		"props": {
+			"eyebrow": "The Oak room",
+			"heading": "A project, from a question to the wall",
+			"lead": "The children have been collecting, counting and printing oak leaves.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "Somebody asks",
+					"description": "Why is the oak dropping its leaves?",
+					"drawing": "question"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "We go and look",
+					"description": "Out to the garden with a bag for collecting.",
+					"drawing": "leaves"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "We make something of it",
+					"description": "Leaf prints and a counting chart.",
+					"drawing": "prints"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "It goes on the wall",
+					"description": "Children explain it to their families themselves.",
+					"drawing": "painting"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"arrangement": "pinned"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:drawingSize": 60
+				}
+			}
+		}
+	},
+	"small-coats": {
+		"props": {
+			"eyebrow": "The Sapling room",
+			"heading": "A Saplings morning",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "9:00",
+					"title": "Paint, dough or the train",
+					"description": "Three things set out to choose from.",
+					"drawing": "apron"
+				},
+				{
+					"id": "item-2",
+					"time": "10:00",
+					"title": "Boots on",
+					"description": "Out to the mud kitchen and the sandpit.",
+					"drawing": "raincoat"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:drawingSize": 60
+				}
+			}
+		}
+	},
+	"rtl-routine": {
+		"lang": "ar",
+		"props": {
+			"heading": "صباح في الحضانة",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "8:00–8:45",
+					"title": "وقت اللعب",
+					"description": "نرسم أو نبني بيتاً.",
+					"drawing": "apron"
+				},
+				{
+					"id": "item-2",
+					"time": "9:00–10:00",
+					"title": "إلى الحديقة",
+					"description": "نسقي النباتات ونراقب الطيور.",
+					"drawing": "raincoat"
+				},
+				{
+					"id": "item-3",
+					"time": "10:00–10:30",
+					"title": "نغسل أيدينا",
+					"description": "نغني أغنية معاً.",
+					"drawing": "towel"
+				},
+				{
+					"id": "item-4",
+					"time": "10:30–11:00",
+					"title": "وقت الغداء",
+					"description": "نجلس حول المائدة.",
+					"drawing": "bib"
+				}
+			],
+			"actionLabel": "احجز زيارة",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"partial": {
+		"props": {
+			"heading": "A morning at the nursery",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "8:00–8:45",
+					"title": "",
+					"description": "",
+					"drawing": "apron"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "",
+					"description": "",
+					"drawing": "raincoat"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "",
+					"description": "Wash hands at the low sink.",
+					"drawing": "towel"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "Lunch together",
+					"description": "",
+					"drawing": "bib"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"items": [],
+			"actionLabel": "Apply",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"opening": {
+		"props": {
+			"eyebrow": "Settling in",
+			"heading": "The first few days",
+			"headingLevel": "h1",
+			"lead": "We start with short visits. Your child’s key adult will agree the next step with you at the end of each one.",
+			"items": [
+				{
+					"id": "with-you",
+					"title": "Two coats on the pegs",
+					"description": "Stay and play together. Show us a favourite game or song.",
+					"drawing": "two-coats"
+				},
+				{
+					"id": "break",
+					"title": "A short goodbye",
+					"description": "When you’re both ready, pop into the hall for a few minutes. We’ll tell you how it went.",
+					"drawing": "scarf"
+				},
+				{
+					"id": "lunch",
+					"title": "Stay for a meal",
+					"description": "We talk about food and routines in person before your child joins us for lunch.",
+					"drawing": "bib"
+				},
+				{
+					"id": "away",
+					"title": "A day of their own",
+					"description": "Build up to the hours you’ve agreed. We’ll catch up at the door when you collect.",
+					"drawing": "bag"
+				}
+			],
+			"actionLabel": "Meet the team",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/team"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"opening-pinned": {
+		"props": {
+			"eyebrow": "The Oak room",
+			"heading": "A project, from a question to the wall",
+			"lead": "One morning in the garden gave us a question for the rest of the week.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "Somebody asks",
+					"description": "Why is the oak dropping its leaves?",
+					"drawing": "question"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "We go and look",
+					"description": "Out to the garden with a bag for collecting.",
+					"drawing": "leaves"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "We make something of it",
+					"description": "Leaf prints and a counting chart.",
+					"drawing": "prints"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "It goes on the wall",
+					"description": "Children explain it to their families themselves.",
+					"drawing": "painting"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"arrangement": "pinned",
+			"tone": "opening"
+		}
+	},
+	"opening-rtl-routine": {
+		"lang": "ar",
+		"props": {
+			"heading": "صباح في الحضانة",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "8:00–8:45",
+					"title": "وقت اللعب",
+					"description": "نرسم أو نبني بيتاً.",
+					"drawing": "apron"
+				},
+				{
+					"id": "item-2",
+					"time": "9:00–10:00",
+					"title": "إلى الحديقة",
+					"description": "نسقي النباتات ونراقب الطيور.",
+					"drawing": "raincoat"
+				},
+				{
+					"id": "item-3",
+					"time": "10:00–10:30",
+					"title": "نغسل أيدينا",
+					"description": "نغني أغنية معاً.",
+					"drawing": "towel"
+				},
+				{
+					"id": "item-4",
+					"time": "10:30–11:00",
+					"title": "وقت الغداء",
+					"description": "نجلس حول المائدة.",
+					"drawing": "bib"
+				}
+			],
+			"actionLabel": "احجز زيارة",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"opening-small-pictures": {
+		"props": {
+			"eyebrow": "The Oak room",
+			"heading": "A project, from a question to the wall",
+			"lead": "The children have been collecting, counting and printing oak leaves.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "Somebody asks",
+					"description": "Why is the oak dropping its leaves?",
+					"drawing": "question"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "We go and look",
+					"description": "Out to the garden with a bag for collecting.",
+					"drawing": "leaves"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "We make something of it",
+					"description": "Leaf prints and a counting chart.",
+					"drawing": "prints"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "It goes on the wall",
+					"description": "Children explain it to their families themselves.",
+					"drawing": "painting"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"arrangement": "pinned",
+			"tone": "opening"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:drawingSize": 60
+				}
+			}
+		}
+	},
+	"opening-long-copy": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "From the neighbourhood nursery to the after-school club",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "You stay, they look round",
+					"description": "An hour on the rug together, with you beside them.",
+					"drawing": "two-coats"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "You pop out for a cup of tea",
+					"description": "Ten minutes in the hall, and your scarf stays behind.",
+					"drawing": "scarf"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "They stay for lunch and a sleep",
+					"description": "Their own routine, down to the blanket.",
+					"drawing": "blanket"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "A whole day",
+					"description": "You hear how it went at the door.",
+					"drawing": "bag"
+				},
+				{
+					"id": "item-5",
+					"time": "Every Wednesday afternoon",
+					"title": "Grandparents and neighbours come to read",
+					"description": "A much longer description that runs to several lines, to show how the row keeps its place when one part has a great deal more to say than the others.",
+					"drawing": "bib"
+				},
+				{
+					"id": "item-6",
+					"time": "",
+					"title": "Photographs",
+					"description": "",
+					"drawing": "towel"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "opening"
 		}
 	}
 }

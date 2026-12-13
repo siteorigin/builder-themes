@@ -1,4 +1,15 @@
 {
+	"shared-table": {
+		"props": {
+			"eyebrow": "Open Hands",
+			"openFirst": true,
+			"actionLabel": "Email the hosts",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -1051,6 +1062,759 @@
 					"minHeight": "96px"
 				}
 			}
+		}
+	},
+	"reading-column": {
+		"props": {
+			"eyebrow": "Open Hands",
+			"openFirst": true,
+			"actionLabel": "Email the hosts",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"oneAtATime": true
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"stacked-pencil": {
+		"props": {
+			"eyebrow": "FAQs",
+			"heading": "Questions and answers",
+			"lead": "About lessons, formats, fees and what to send.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Who are lessons for?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Learners at school and college, and adults coming back to a subject."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Do you guarantee better grades?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What is the difference between one-to-one, small group and online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One-to-one lessons are planned around a single learner. Small groups are a few learners at a similar level."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "What do lessons cost, and how often do we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fees are explained in the first conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "What should I send with my enquiry?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact details, the level and the format you prefer."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1",
+			"oneAtATime": true
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "stacked",
+			"drawing": "pencil"
+		}
+	},
+	"stops": {
+		"props": {
+			"heading": "The garden tour",
+			"lead": "Meet at the side gate on Saturday.",
+			"oneAtATime": true,
+			"openFirst": true,
+			"structuredData": false,
+			"items": [
+				{
+					"id": "item-1",
+					"question": "10 am · Greenhouse",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Collect a tray of seedlings."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "10.30 am · Kitchen garden",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Plant out the seedlings before we break for tea."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"grouped-lists": {
+		"props": {
+			"eyebrow": "Open Hands",
+			"openFirst": true,
+			"actionLabel": "Email the hosts",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"oneAtATime": true
+		},
+		"after": [
+			{
+				"component": "faq.list",
+				"props": {
+					"heading": "The garden tour",
+					"lead": "Meet at the side gate on Saturday.",
+					"oneAtATime": true,
+					"openFirst": true,
+					"structuredData": false,
+					"items": [
+						{
+							"id": "item-1",
+							"question": "10 am · Greenhouse",
+							"answer": [
+								{
+									"type": "p",
+									"spans": [
+										{
+											"text": "Collect a tray of seedlings."
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "item-2",
+							"question": "10.30 am · Kitchen garden",
+							"answer": [
+								{
+									"type": "p",
+									"spans": [
+										{
+											"text": "Plant out the seedlings before we break for tea."
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"variants": {
+					"layout": "stacked"
+				}
+			}
+		]
+	},
+	"maximum": {
+		"props": {
+			"heading": "On the day",
+			"eyebrow": "Visitor guide",
+			"lead": "",
+			"structuredData": false,
+			"openFirst": true,
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Visit 1 · The welcome desk",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Visit 2 · The kitchen",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Visit 3 · The long table",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Visit 4 · The tool shed",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Visit 5 · The allotment",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Visit 6 · The welcome desk",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Visit 7 · The kitchen",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Visit 8 · The long table",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"question": "Visit 9 · The tool shed",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"question": "Visit 10 · The allotment",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"question": "Visit 11 · The welcome desk",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-12",
+					"question": "Visit 12 · The kitchen",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-13",
+					"question": "Visit 13 · The long table",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-14",
+					"question": "Visit 14 · The tool shed",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-15",
+					"question": "Visit 15 · The allotment",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-16",
+					"question": "Visit 16 · The welcome desk",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-17",
+					"question": "Visit 17 · The kitchen",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-18",
+					"question": "Visit 18 · The long table",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-19",
+					"question": "Visit 19 · The tool shed",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-20",
+					"question": "Visit 20 · The allotment",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-21",
+					"question": "Visit 21 · The welcome desk",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-22",
+					"question": "Visit 22 · The kitchen",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-23",
+					"question": "Visit 23 · The long table",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-24",
+					"question": "Visit 24 · The tool shed",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-25",
+					"question": "Visit 25 · The allotment",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-26",
+					"question": "Visit 26 · The welcome desk",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-27",
+					"question": "Visit 27 · The kitchen",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-28",
+					"question": "Visit 28 · The long table",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-29",
+					"question": "Visit 29 · The tool shed",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-30",
+					"question": "Visit 30 · The allotment",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the sign by the path and ask for the host at the door."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"questions-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"openFirst": true,
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"actionLabel": "Email the hosts"
+		},
+		"variants": {
+			"drawing": "pencil",
+			"tone": "inverse"
+		}
+	},
+	"rtl-questions": {
+		"lang": "ar",
+		"variants": {
+			"layout": "stacked",
+			"drawing": "pencil",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "أسئلة عن الزيارة",
+			"eyebrow": "أيام الأربعاء",
+			"lead": "كيف تصل إلى المائدة وماذا تحضر معك.",
+			"actionLabel": "راسلنا",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"openFirst": true,
+			"items": [
+				{
+					"id": "item-1",
+					"question": "هل أحتاج إلى حجز مقعد؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يمكنك الحضور في أي وقت بين الظهر والساعة الثانية."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "هل يمكنني إحضار صديق؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نعم، سنجد مقعدين لكما بجانب بعضكما."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-wide-heading": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "First question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the first question."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"pencil-no-entries": {
+		"props": {
+			"eyebrow": "FAQs",
+			"heading": "Questions and answers",
+			"lead": "Ask about lessons, fees and what to bring.",
+			"items": [],
+			"openFirst": true,
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "opening",
+			"drawing": "pencil"
 		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "layout.section",
 	"contractVersion": 1,
 	"name": "Section",
-	"description": "A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none), its width (content, reading or full), its height (its content, medium, tall or the screen) and where the content sits in a band taller than it (the top, the middle or the bottom), which a Min height in its styles also makes room for. Give it a background picture with a scrim in its styles.",
+	"description": "A band for your own headings, pictures, buttons and blocks. Choose a reading column, the site width or the full page. Keep the content on the band or put it on a ruled panel with an optional highlight along the top.",
 	"category": "layout",
 	"tags": [
 		"section",
@@ -16,6 +16,73 @@
 	],
 	"icon": "square-dashed",
 	"properties": {},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"section",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"section__container"
+				],
+				"part": "container",
+				"slot": "content",
+				"rules": {
+					"frame-panel": {
+						"background": {
+							"token": "color.surface"
+						},
+						"color": {
+							"token": "color.text"
+						}
+					},
+					"frame-marked": {
+						"background": {
+							"token": "color.surface"
+						},
+						"color": {
+							"token": "color.text"
+						}
+					}
+				}
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.brand"
+				},
+				"color": {
+					"token": "color.on-brand"
+				}
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -159,6 +226,9 @@
 				},
 				"panel": {
 					"label": "Ruled panel"
+				},
+				"marked": {
+					"label": "Panel with a highlighted edge"
 				}
 			}
 		}

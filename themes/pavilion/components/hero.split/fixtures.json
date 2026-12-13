@@ -223,7 +223,7 @@
 			"note": "",
 			"facts": [],
 			"image": {
-				"src": null,
+				"assetId": null,
 				"alt": ""
 			},
 			"dateDay": ""
@@ -1685,6 +1685,268 @@
 				"base": {
 					"var:copyShare": 4,
 					"var:tabletCopyShare": 8
+				}
+			}
+		}
+	},
+	"four-facts": {
+		"props": {
+			"facts": [
+				{
+					"id": "hall",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane"
+				},
+				{
+					"id": "cost",
+					"label": "Cost",
+					"value": "Free to join"
+				},
+				{
+					"id": "tel",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "mail",
+					"label": "Email",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		}
+	},
+	"four-facts-with-picture": {
+		"props": {
+			"facts": [
+				{
+					"id": "hall",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane"
+				},
+				{
+					"id": "cost",
+					"label": "Cost",
+					"value": "Free to join"
+				},
+				{
+					"id": "tel",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "mail",
+					"label": "Email",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"arch-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مركز الحي",
+			"heading": "شاركنا غداء الأربعاء",
+			"lead": "نلتقي حول مائدة واحدة في قاعة الحي.",
+			"dateLabel": "كل أسبوع",
+			"dateDay": "الأربعاء",
+			"dateTime": "12:00 – 14:00",
+			"facts": [
+				{
+					"id": "a",
+					"label": "الهاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "b",
+					"label": "البريد الإلكتروني",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "arch",
+			"tone": "muted"
+		}
+	},
+	"ledger-contacts": {
+		"props": {
+			"heading": "Find the hall",
+			"lead": "The side door opens into the garden.",
+			"dateDay": "",
+			"facts": [
+				{
+					"id": "tel",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "mail",
+					"label": "Email",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "A crate of vegetables changes hands"
+			}
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "muted",
+			"size": "page"
+		}
+	},
+	"single-detail": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"dateDay": "",
+			"facts": [
+				{
+					"id": "tel",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "band"
+		}
+	},
+	"missing-detail-values": {
+		"props": {
+			"dateLabel": "",
+			"dateTime": "",
+			"facts": [
+				{
+					"id": "omit",
+					"label": "Phone",
+					"value": "  ",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "where",
+					"label": "",
+					"value": "Millbrook Community Hall"
+				}
+			]
+		},
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"narrow-contacts": {
+		"props": {
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "address",
+					"label": "Email",
+					"value": "hi@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hi@openhands.example"
+					}
+				},
+				{
+					"id": "phone",
+					"label": "Volunteer desk",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "site",
+					"label": "Online",
+					"value": "NeighbourhoodWorkshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/"
+					}
+				}
+			],
+			"dateDay": "18 March",
+			"dateLabel": "Doors open",
+			"dateTime": "8:30",
+			"heading": "At the hall",
+			"lead": "Send us a message or call before setting out."
+		},
+		"variants": {
+			"layout": "aside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
 				}
 			}
 		}

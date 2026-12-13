@@ -1,4 +1,42 @@
 {
+	"weekly-bench": {
+		"props": {
+			"planOne": {
+				"name": "Single session",
+				"price": "£7",
+				"period": "one visit",
+				"actionLabel": "Ask about a visit",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"planTwo": {
+				"name": "Full term",
+				"price": "£65",
+				"period": "per term",
+				"actionLabel": "Ask about a term",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"planThree": {
+				"name": "Group booking",
+				"price": "£110",
+				"period": "per group",
+				"actionLabel": "Ask about groups",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"highlightLabel": "Weekly place"
+		},
+		"variants": {
+			"highlight": "two"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -150,14 +188,16 @@
 			"features": [
 				{
 					"id": "item-1",
-					"feature": "What this option includes",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": ""
+					"feature": "Workshop visits",
+					"detail": "One bench per person.",
+					"one": "text",
+					"oneNote": "One",
+					"two": "text",
+					"twoNote": "Every week",
+					"three": "text",
+					"threeNote": "One group session",
+					"four": "text",
+					"fourNote": ""
 				}
 			]
 		}
@@ -174,48 +214,62 @@
 		"props": {
 			"planOne": {
 				"name": "Single session",
-				"price": "Set a fee",
-				"period": "per session",
-				"actionLabel": "",
+				"price": "£7",
+				"period": "one visit",
+				"actionLabel": "Ask about a visit",
 				"actionLink": {
-					"type": "none",
-					"target": ""
+					"type": "email",
+					"target": "hello@openhands.example"
 				}
 			},
 			"planTwo": {
 				"name": "Full term",
-				"price": "Set a fee",
-				"period": "per session",
-				"actionLabel": "",
+				"price": "£65",
+				"period": "per term",
+				"actionLabel": "Ask about a term",
 				"actionLink": {
-					"type": "none",
-					"target": ""
+					"type": "email",
+					"target": "hello@openhands.example"
 				}
 			},
 			"planThree": {
 				"name": "Group booking",
-				"price": "Set a fee",
-				"period": "per session",
-				"actionLabel": "",
+				"price": "£110",
+				"period": "per group",
+				"actionLabel": "Ask about groups",
 				"actionLink": {
-					"type": "none",
-					"target": ""
+					"type": "email",
+					"target": "hello@openhands.example"
 				}
 			},
 			"planFour": {
-				"name": "Sponsored place",
-				"price": "Set a fee",
-				"period": "per session",
-				"actionLabel": "",
+				"name": "Open bench",
+				"price": "£12",
+				"period": "per evening",
+				"actionLabel": "Ask about evenings",
 				"actionLink": {
-					"type": "none",
-					"target": ""
+					"type": "email",
+					"target": "hello@openhands.example"
 				}
 			},
+			"highlightLabel": "Evenings",
 			"features": [
 				{
-					"id": "f1",
-					"feature": "What this option includes",
+					"id": "item-1",
+					"feature": "Workshop visits",
+					"detail": "One bench per person.",
+					"one": "text",
+					"oneNote": "One",
+					"two": "text",
+					"twoNote": "Every week",
+					"three": "text",
+					"threeNote": "One group session",
+					"four": "text",
+					"fourNote": "Each Tuesday"
+				},
+				{
+					"id": "item-2",
+					"feature": "Shared tools",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -227,10 +281,679 @@
 					"fourNote": ""
 				},
 				{
-					"id": "f2",
-					"feature": "Another thing it includes",
+					"id": "item-3",
+					"feature": "Materials",
+					"detail": "For a project agreed in advance.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "By arrangement",
+					"four": "excluded",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "Space to store a project",
 					"detail": "",
 					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "item-5",
+					"feature": "Choose your own date",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				}
+			]
+		},
+		"variants": {
+			"highlight": "four",
+			"tone": "inverse"
+		}
+	},
+	"one-plan": {
+		"props": {
+			"planOne": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		}
+	},
+	"all-cleared": {
+		"props": {
+			"planOne": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"heading": "",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"middle-cleared": {
+		"props": {
+			"planTwo": {
+				"name": "",
+				"price": "£65",
+				"period": "per term",
+				"actionLabel": "Ask about a term",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"planOne": {
+				"name": "Single session",
+				"price": "£7",
+				"period": "one visit",
+				"actionLabel": "Ask about a visit",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"highlightLabel": "Private session"
+		},
+		"variants": {
+			"highlight": "three"
+		}
+	},
+	"no-actions": {
+		"props": {
+			"planOne": {
+				"name": "Single session",
+				"price": "£7",
+				"period": "one visit",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"planTwo": {
+				"name": "Full term",
+				"price": "£65",
+				"period": "per term",
+				"actionLabel": "Ask about a term",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"useWords": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"by-feature": {
+		"props": {
+			"planOne": {
+				"name": "Single session",
+				"price": "£7",
+				"period": "one visit",
+				"actionLabel": "Ask about a visit",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"planTwo": {
+				"name": "Full term",
+				"price": "£65",
+				"period": "per term",
+				"actionLabel": "Ask about a term",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"planThree": {
+				"name": "Group booking",
+				"price": "£110",
+				"period": "per group",
+				"actionLabel": "Ask about groups",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"planFour": {
+				"name": "Open bench",
+				"price": "£12",
+				"period": "per evening",
+				"actionLabel": "Ask about evenings",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"useWords": true,
+			"highlightLabel": "Group options"
+		},
+		"variants": {
+			"layout": "stack",
+			"highlight": "three"
+		}
+	},
+	"maximum": {
+		"props": {
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Workshop 1",
+					"detail": "One bench per person.",
+					"one": "text",
+					"oneNote": "One",
+					"two": "text",
+					"twoNote": "Every week",
+					"three": "text",
+					"threeNote": "One group session",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Workshop 2",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "Workshop 3",
+					"detail": "For a project agreed in advance.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "By arrangement",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "Workshop 4",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-5",
+					"feature": "Workshop 5",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-6",
+					"feature": "Workshop 6",
+					"detail": "One bench per person.",
+					"one": "text",
+					"oneNote": "One",
+					"two": "text",
+					"twoNote": "Every week",
+					"three": "text",
+					"threeNote": "One group session",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-7",
+					"feature": "Workshop 7",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-8",
+					"feature": "Workshop 8",
+					"detail": "For a project agreed in advance.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "By arrangement",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-9",
+					"feature": "Workshop 9",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-10",
+					"feature": "Workshop 10",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-11",
+					"feature": "Workshop 11",
+					"detail": "One bench per person.",
+					"one": "text",
+					"oneNote": "One",
+					"two": "text",
+					"twoNote": "Every week",
+					"three": "text",
+					"threeNote": "One group session",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-12",
+					"feature": "Workshop 12",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-13",
+					"feature": "Workshop 13",
+					"detail": "For a project agreed in advance.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "By arrangement",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-14",
+					"feature": "Workshop 14",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-15",
+					"feature": "Workshop 15",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-16",
+					"feature": "Workshop 16",
+					"detail": "One bench per person.",
+					"one": "text",
+					"oneNote": "One",
+					"two": "text",
+					"twoNote": "Every week",
+					"three": "text",
+					"threeNote": "One group session",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-17",
+					"feature": "Workshop 17",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-18",
+					"feature": "Workshop 18",
+					"detail": "For a project agreed in advance.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "By arrangement",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-19",
+					"feature": "Workshop 19",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-20",
+					"feature": "Workshop 20",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-21",
+					"feature": "Workshop 21",
+					"detail": "One bench per person.",
+					"one": "text",
+					"oneNote": "One",
+					"two": "text",
+					"twoNote": "Every week",
+					"three": "text",
+					"threeNote": "One group session",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-22",
+					"feature": "Workshop 22",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-23",
+					"feature": "Workshop 23",
+					"detail": "For a project agreed in advance.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "By arrangement",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-24",
+					"feature": "Workshop 24",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-25",
+					"feature": "Workshop 25",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-26",
+					"feature": "Workshop 26",
+					"detail": "One bench per person.",
+					"one": "text",
+					"oneNote": "One",
+					"two": "text",
+					"twoNote": "Every week",
+					"three": "text",
+					"threeNote": "One group session",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-27",
+					"feature": "Workshop 27",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-28",
+					"feature": "Workshop 28",
+					"detail": "For a project agreed in advance.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "By arrangement",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-29",
+					"feature": "Workshop 29",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-30",
+					"feature": "Workshop 30",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "قارن الخيارات",
+			"lead": "",
+			"note": "راسلنا للحصول على الرسوم.",
+			"useWords": true,
+			"highlightLabel": "أسبوعياً",
+			"includedLabel": "مشمول",
+			"excludedLabel": "غير مشمول",
+			"planOne": {
+				"name": "جلسة واحدة",
+				"price": "£7",
+				"period": "للزيارة",
+				"actionLabel": "جلسة",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"planTwo": {
+				"name": "فصل كامل",
+				"price": "£65",
+				"period": "للفصل",
+				"actionLabel": "فصل",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"planThree": {
+				"name": "حجز جماعي",
+				"price": "£110",
+				"period": "للمجموعة",
+				"actionLabel": "مجموعة",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"planFour": {
+				"name": "مساء",
+				"price": "£12",
+				"period": "لليلة",
+				"actionLabel": "المساء",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			},
+			"features": [
+				{
+					"id": "a",
+					"feature": "الأدوات المشتركة",
+					"one": "included",
 					"oneNote": "",
 					"two": "included",
 					"twoNote": "",
@@ -240,35 +963,22 @@
 					"fourNote": ""
 				},
 				{
-					"id": "f3",
-					"feature": "A third thing it includes",
-					"detail": "",
+					"id": "b",
+					"feature": "خزانة",
 					"one": "excluded",
 					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "",
-					"three": "text",
-					"threeNote": "A short note",
-					"four": "included",
-					"fourNote": ""
-				},
-				{
-					"id": "f4",
-					"feature": "Fourth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
+					"two": "included",
 					"twoNote": "",
 					"three": "excluded",
 					"threeNote": "",
-					"four": "text",
-					"fourNote": "A short note"
+					"four": "included",
+					"fourNote": ""
 				}
-			]
+			],
+			"featuresLabel": "ما يشمله"
 		},
 		"variants": {
-			"highlight": "four"
+			"highlight": "two"
 		}
 	}
 }

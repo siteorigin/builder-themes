@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Back link label",
 			"default": "",
-			"group": "Back link"
+			"group": "Back link",
+			"maxLength": 72
 		},
 		"backLink": {
 			"type": "link",
@@ -43,7 +44,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Shared supper: bring a dish",
+			"default": "Bring a dish to the shared supper",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -80,20 +81,39 @@
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
 			"group": "Text"
 		},
+		"dateStyle": {
+			"type": "enum",
+			"label": "Date display",
+			"default": "calendar",
+			"options": [
+				{
+					"value": "calendar",
+					"label": "Calendar leaf"
+				},
+				{
+					"value": "written",
+					"label": "As written"
+				}
+			],
+			"description": "The calendar separates the day and time. Choose As written for date ranges, time zones or wording that should stay together.",
+			"group": "Date and place"
+		},
 		"date": {
 			"type": "string",
 			"label": "Date and start time",
 			"default": "March 18, 2027 at 6:30 PM",
 			"group": "Date and place",
 			"sampleDefault": true,
-			"description": "Written out, with the time when there is one. The day's number leads; a date in figures alone is shown whole."
+			"description": "Written out, with the time when there is one. The day's number leads; a date in figures alone is shown whole.",
+			"maxLength": 80
 		},
 		"ends": {
 			"type": "string",
 			"label": "End",
 			"default": "",
 			"group": "Date and place",
-			"description": "Optional: when it finishes, written the same way. On the same day only the time is shown."
+			"description": "Optional: when it finishes, written the same way. On the same day only the time is shown.",
+			"maxLength": 96
 		},
 		"place": {
 			"type": "string",
@@ -113,7 +133,17 @@
 			"type": "string",
 			"label": "Words for a past event",
 			"default": "This event has taken place",
-			"group": "Date and place"
+			"group": "Date and place",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "past",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 72
 		},
 		"image": {
 			"type": "image",
@@ -136,6 +166,36 @@
 		"pastLabel",
 		"image"
 	],
+	"shownWhen": {
+		"backLabel": {
+			"has": [
+				"backLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"opening",
+					"words",
+					"back"
+				]
+			]
+		},
+		"pastLabel": {
+			"has": [
+				"past"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"opening",
+					"leaf",
+					"past"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -421,7 +481,11 @@
 			"label": "Picture",
 			"styleControls": [
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		}
 	},
@@ -439,6 +503,52 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "brand",
+			"options": {
+				"brand": {
+					"label": "Brand"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"page": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A community supper with a start and finish time",
+			"props": {
+				"heading": "Bring a dish to the shared supper",
+				"date": "Thursday 18 March 2027 at 6:30 pm",
+				"ends": "Thursday 18 March 2027 at 8:30 pm",
+				"place": "Main hall, Millbrook Community Hall"
+			}
+		},
+		{
+			"description": "A date range in the words of the organiser",
+			"variants": {
+				"tone": "muted"
+			},
+			"props": {
+				"heading": "Spring open days",
+				"dateStyle": "written",
+				"date": "18–20 March 2027",
+				"place": "Millbrook Community Hall",
+				"ends": "Daily from 10 am until 3 pm"
+			}
+		}
+	],
+	"clippedPictures": [
+		"media"
+	]
 }

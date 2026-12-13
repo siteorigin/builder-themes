@@ -1,4 +1,123 @@
 {
+	"monthly-and-annual": {
+		"props": {
+			"eyebrow": "At the hall",
+			"lead": "Choose a membership for the workbench. Compare monthly payments with paying for a year at a time.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Individual",
+					"description": "For one person using the workshop at the hall.",
+					"badge": "",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about joining",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Household",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Induction together"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "A shared project shelf"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about sharing",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Group",
+					"description": "Arrange a regular session for your club or team.",
+					"badge": "",
+					"monthlyPrice": "£100",
+					"annualPrice": "£1,000",
+					"monthlyNote": "1 session a month",
+					"annualNote": "12 sessions a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A group introduction"
+									}
+								],
+								[
+									{
+										"text": "Use of the workshop"
+									}
+								],
+								[
+									{
+										"text": "A project chosen together"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about groups",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -261,41 +380,42 @@
 				{
 					"id": "item-1",
 					"name": "Individual",
-					"description": "Who this option suits and what it covers.",
+					"description": "For one person using the workshop at the hall.",
 					"badge": "",
-					"monthlyPrice": "Set a fee",
-					"monthlyNote": "per month",
-					"annualPrice": "Set a fee",
-					"annualNote": "per year",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place at induction"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Use of shared tools"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Project storage"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about joining",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				}
-			]
+			],
+			"lead": "Choose a membership for the workbench. Compare monthly payments with paying for a year at a time."
 		}
 	},
 	"empty": {
@@ -311,83 +431,79 @@
 				{
 					"id": "item-1",
 					"name": "Individual",
-					"description": "Who this option suits and what it covers.",
+					"description": "For one person using the workshop at the hall.",
 					"badge": "",
-					"monthlyPrice": "Set a fee",
-					"monthlyNote": "per month",
-					"annualPrice": "Set a fee",
-					"annualNote": "per year",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place at induction"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Use of shared tools"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Project storage"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about joining",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
 					"id": "item-2",
 					"name": "Household",
-					"description": "Who this option suits and what it covers.",
-					"badge": "Suggested",
-					"monthlyPrice": "Set a fee",
-					"monthlyNote": "per month",
-					"annualPrice": "Set a fee",
-					"annualNote": "per year",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "Induction together"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Use of shared tools"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
-									}
-								],
-								[
-									{
-										"text": "A fourth thing it includes"
+										"text": "A shared project shelf"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about sharing",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				}
-			]
+			],
+			"lead": "Choose a membership for the workbench. Compare monthly payments with paying for a year at a time."
 		}
 	},
 	"four-plans": {
@@ -396,157 +512,1219 @@
 				{
 					"id": "item-1",
 					"name": "Individual",
-					"description": "Who this option suits and what it covers.",
+					"description": "For one person using the workshop at the hall.",
 					"badge": "",
-					"monthlyPrice": "Set a fee",
-					"monthlyNote": "per month",
-					"annualPrice": "Set a fee",
-					"annualNote": "per year",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place at induction"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Use of shared tools"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Project storage"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about joining",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
 					"id": "item-2",
 					"name": "Household",
-					"description": "Who this option suits and what it covers.",
-					"badge": "",
-					"monthlyPrice": "Set a fee",
-					"monthlyNote": "per month",
-					"annualPrice": "Set a fee",
-					"annualNote": "per year",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "Induction together"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Use of shared tools"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
-									}
-								],
-								[
-									{
-										"text": "A fourth thing it includes"
+										"text": "A shared project shelf"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about sharing",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
 					"id": "item-3",
 					"name": "Group",
-					"description": "Who this option suits and what it covers.",
+					"description": "Arrange a regular session for your club or team.",
 					"badge": "",
-					"monthlyPrice": "Set a fee",
-					"monthlyNote": "per month",
-					"annualPrice": "Set a fee",
-					"annualNote": "per year",
+					"monthlyPrice": "£100",
+					"annualPrice": "£1,000",
+					"monthlyNote": "1 session a month",
+					"annualNote": "12 sessions a year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A group introduction"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Use of the workshop"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "A project chosen together"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about groups",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
 					}
 				},
 				{
 					"id": "item-4",
-					"name": "Sponsored place",
-					"description": "Who this option suits and what it covers.",
+					"name": "Late opening",
+					"description": "Ask about this option when we plan your dates.",
 					"badge": "",
-					"monthlyPrice": "Set a fee",
-					"monthlyNote": "per month",
-					"annualPrice": "Set a fee",
-					"annualNote": "per year",
+					"monthlyPrice": "£30",
+					"annualPrice": "£300",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "What this option includes"
+										"text": "A place at induction"
 									}
 								],
 								[
 									{
-										"text": "Another thing it includes"
+										"text": "Use of shared tools"
 									}
 								],
 								[
 									{
-										"text": "A third thing it includes"
+										"text": "Project storage"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Enquire",
+					"actionLabel": "Ask about late opening",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@openhands.example"
+					}
+				}
+			],
+			"lead": "Choose a membership for the workbench. Compare monthly payments with paying for a year at a time."
+		}
+	},
+	"at-capacity": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Individual",
+					"description": "For one person using the workshop at the hall.",
+					"badge": "",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about joining",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Household",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Induction together"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "A shared project shelf"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about sharing",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Group",
+					"description": "Arrange a regular session for your club or team.",
+					"badge": "",
+					"monthlyPrice": "£100",
+					"annualPrice": "£1,000",
+					"monthlyNote": "1 session a month",
+					"annualNote": "12 sessions a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A group introduction"
+									}
+								],
+								[
+									{
+										"text": "Use of the workshop"
+									}
+								],
+								[
+									{
+										"text": "A project chosen together"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about groups",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Late opening",
+					"description": "Ask about this option when we plan your dates.",
+					"badge": "",
+					"monthlyPrice": "£30",
+					"annualPrice": "£300",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about late opening",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "School",
+					"description": "Ask about this option when we plan your dates.",
+					"badge": "Weekdays",
+					"monthlyPrice": "£75",
+					"annualPrice": "£750",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Induction together"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "A shared project shelf"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about school",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Staff team",
+					"description": "Ask about this option when we plan your dates.",
+					"badge": "",
+					"monthlyPrice": "£130",
+					"annualPrice": "£1,300",
+					"monthlyNote": "1 session a month",
+					"annualNote": "12 sessions a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A group introduction"
+									}
+								],
+								[
+									{
+										"text": "Use of the workshop"
+									}
+								],
+								[
+									{
+										"text": "A project chosen together"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about staff team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "muted",
+			"emphasis": "tint"
+		}
+	},
+	"label-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Individual",
+					"description": "For one person using the workshop at the hall.",
+					"badge": "",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about joining",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Household",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Induction together"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "A shared project shelf"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about sharing",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Group",
+					"description": "Arrange a regular session for your club or team.",
+					"badge": "",
+					"monthlyPrice": "£100",
+					"annualPrice": "£1,000",
+					"monthlyNote": "1 session a month",
+					"annualNote": "12 sessions a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A group introduction"
+									}
+								],
+								[
+									{
+										"text": "Use of the workshop"
+									}
+								],
+								[
+									{
+										"text": "A project chosen together"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about groups",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"emphasis": "label",
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"no-link": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Individual",
+					"description": "For one person using the workshop at the hall.",
+					"badge": "",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about joining",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "",
+					"description": "",
+					"badge": "Shared bench",
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "blank",
+					"name": "",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"actionLabel": ""
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "عضوية الورشة",
+			"lead": "اختر الوقت المناسب لك للانضمام إلينا في القاعة.",
+			"monthlyLabel": "شهرياً",
+			"annualLabel": "سنوياً",
+			"switchLabel": "فترة الاشتراك",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "فردي",
+					"description": "استخدم الأدوات المشتركة في الورشة.",
+					"badge": "",
+					"actionLabel": "طلب موعد",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"annualNote": "دفعة واحدة"
+				},
+				{
+					"id": "item-2",
+					"name": "عائلي",
+					"description": "استخدم الأدوات المشتركة في الورشة.",
+					"badge": "العائلة كلها",
+					"actionLabel": "اسأل عن العائلة",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"annualNote": "دفعة واحدة"
+				},
+				{
+					"id": "item-3",
+					"name": "للمجموعات",
+					"description": "استخدم الأدوات المشتركة في الورشة.",
+					"badge": "",
+					"actionLabel": "اسأل عن المجموعات",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"monthlyPrice": "£100",
+					"annualPrice": "£1,000",
+					"annualNote": "دفعة واحدة"
+				}
+			]
+		}
+	},
+	"annual-first": {
+		"props": {
+			"initialPeriod": "annual",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Individual",
+					"description": "For one person using the workshop at the hall.",
+					"badge": "",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about joining",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Household",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Induction together"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "A shared project shelf"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about sharing",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Group",
+					"description": "Arrange a regular session for your club or team.",
+					"badge": "",
+					"monthlyPrice": "£100",
+					"annualPrice": "£1,000",
+					"monthlyNote": "1 session a month",
+					"annualNote": "12 sessions a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A group introduction"
+									}
+								],
+								[
+									{
+										"text": "Use of the workshop"
+									}
+								],
+								[
+									{
+										"text": "A project chosen together"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about groups",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"both-periods": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Individual",
+					"description": "For one person using the workshop at the hall.",
+					"badge": "",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about joining",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Household",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Induction together"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "A shared project shelf"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about sharing",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "both",
+			"emphasis": "tint"
+		}
+	},
+	"mixed": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Household",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "",
+					"annualPrice": "£400",
+					"monthlyNote": "stale monthly note",
+					"annualNote": "96 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Induction together"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "A shared project shelf"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about sharing",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Group",
+					"description": "Arrange a regular session for your club or team.",
+					"badge": "",
+					"monthlyPrice": "£100",
+					"annualPrice": "£1,000",
+					"monthlyNote": "1 session a month",
+					"annualNote": "12 sessions a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A group introduction"
+									}
+								],
+								[
+									{
+										"text": "Use of the workshop"
+									}
+								],
+								[
+									{
+										"text": "A project chosen together"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about groups",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Individual",
+					"description": "For one person using the workshop at the hall.",
+					"badge": "",
+					"monthlyPrice": "£25",
+					"annualPrice": "",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "stale annual note",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about joining",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		}
+	},
+	"one-rate-each": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Individual",
+					"description": "For one person using the workshop at the hall.",
+					"badge": "",
+					"monthlyPrice": "£25",
+					"annualPrice": "",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "stale annual note",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about joining",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Household",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "",
+					"annualPrice": "£400",
+					"monthlyNote": "stale monthly note",
+					"annualNote": "96 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Induction together"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "A shared project shelf"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about sharing",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			],
+			"initialPeriod": "annual"
+		}
+	},
+	"same-labels": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Individual",
+					"description": "For one person using the workshop at the hall.",
+					"badge": "",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about joining",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Household",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Induction together"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "A shared project shelf"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about sharing",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			],
+			"monthlyLabel": "Rate",
+			"annualLabel": "Rate"
+		}
+	},
+	"long-labels": {
+		"props": {
+			"monthlyLabel": "Pay at the beginning of each month",
+			"annualLabel": "Pay for the whole year in advance",
+			"switchLabel": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Individual",
+					"description": "For one person using the workshop at the hall.",
+					"badge": "",
+					"monthlyPrice": "£25",
+					"annualPrice": "£250",
+					"monthlyNote": "4 visits a month",
+					"annualNote": "48 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A place at induction"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "Project storage"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about joining",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Household",
+					"description": "Share the workbench with someone you live with.",
+					"badge": "Shared bench",
+					"monthlyPrice": "£40",
+					"annualPrice": "£400",
+					"monthlyNote": "8 visits a month",
+					"annualNote": "96 visits a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Induction together"
+									}
+								],
+								[
+									{
+										"text": "Use of shared tools"
+									}
+								],
+								[
+									{
+										"text": "A shared project shelf"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about sharing",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"plans": [
+				{
+					"id": "blank",
+					"name": "",
+					"annualNote": "No price"
+				}
+			]
+		}
+	},
+	"narrow-board": {
+		"overrides": {
+			"grid": {
+				"base": {
+					"maxWidth": "30rem"
+				}
+			}
 		}
 	}
 }

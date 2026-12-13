@@ -28,5 +28,185 @@
 		"props": {
 			"lead": ""
 		}
+	},
+	"contact": {
+		"props": {
+			"heading": "Contact Open Hands",
+			"eyebrow": "Millbrook Community Hall",
+			"lead": "Ask about a session, directions to the hall or a way to lend a hand.",
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A hall set up with folding tables, chairs and a tea urn"
+			}
+		}
+	},
+	"blog": {
+		"props": {
+			"heading": "News from the hall",
+			"eyebrow": "Open Hands",
+			"lead": "What we’re planting, repairing and sharing on Cedar Lane."
+		}
+	},
+	"picture-and-caption": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A hall set up with folding tables, chairs and a tea urn"
+			},
+			"caption": "Meet by the tea urn, just inside the main doors.",
+			"heading": "Your first Wednesday",
+			"eyebrow": "Shared table",
+			"lead": "Come in any time between noon and two. We can make room for a friend, too."
+		}
+	},
+	"picture-first": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A hall set up with folding tables, chairs and a tea urn"
+			},
+			"caption": "Meet by the tea urn, just inside the main doors.",
+			"heading": "Your first Wednesday",
+			"eyebrow": "Shared table",
+			"lead": "Come in any time between noon and two. We can make room for a friend, too.",
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "inverse"
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A hall set up with folding tables, chairs and a tea urn"
+			},
+			"caption": "",
+			"heading": "Your first Wednesday",
+			"eyebrow": "Shared table",
+			"lead": "Come in any time between noon and two. We can make room for a friend, too."
+		},
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"reading": {
+		"props": {
+			"heading": "The first seeds of spring",
+			"eyebrow": "Garden diary",
+			"lead": "By the time the doors opened, the first trays of seedlings were already out in the sun.",
+			"image": {
+				"assetId": "@media:charity-planting",
+				"alt": "Volunteers planting seedlings in raised beds beside the hall"
+			},
+			"caption": "Volunteers in the kitchen garden, Saturday morning."
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "default"
+		}
+	},
+	"square-portrait": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-portrait",
+				"alt": "Mara Ellison in the community garden"
+			},
+			"pictureShape": "square",
+			"heading": "Meet Mara",
+			"eyebrow": "Volunteer coordinator",
+			"lead": "Mara pairs new volunteers with a neighbour who knows the ropes."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:titleShare": 8
+				}
+			}
+		}
+	},
+	"long-with-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A hall set up with folding tables, chairs and a tea urn"
+			},
+			"caption": "MillbrookCommunityHallVolunteerWelcomeEveningAndNeighbourhoodWorkshop",
+			"heading": "How to get involved in the community kitchen, garden and repair workshop",
+			"eyebrow": "Shared table",
+			"lead": "Come in any time between noon and two. We can make room for a friend, too."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:titleShare": 5
+				}
+			}
+		}
+	},
+	"cleared-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "Meet by the tea urn, just inside the main doors.",
+			"heading": "Your first Wednesday",
+			"eyebrow": "Shared table",
+			"lead": "Come in any time between noon and two. We can make room for a friend, too."
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A hall set up with folding tables, chairs and a tea urn"
+			},
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"pictureShape": "wide"
+		}
+	},
+	"title-only": {
+		"props": {
+			"heading": "Practical information",
+			"lead": "",
+			"eyebrow": ""
+		}
+	},
+	"empty-page": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "A caption left behind"
+		}
+	},
+	"rtl-with-picture": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "قاعة فيها طاولات وكراسٍ"
+			},
+			"heading": "زيارتك الأولى للقاعة",
+			"eyebrow": "المائدة المشتركة",
+			"lead": "تفضّل بزيارتنا ظهر يوم الأربعاء. نحتفظ دائمًا بمقعد إضافي على المائدة.",
+			"caption": "نلتقي قرب المدخل الرئيسي.",
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "inverse"
+		}
 	}
 }
