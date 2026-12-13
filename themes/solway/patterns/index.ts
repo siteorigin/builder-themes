@@ -53,7 +53,7 @@ export const SOLWAY_PATTERNS: Pattern[] = [
     b.place('cta.banner', { ...enquiryLinks, secondaryLabel: '', eyebrow: '', heading: 'Have a question first?', lead: 'Send us a message and we will reply. There is no need to book to ask.', facts: [] }, { variant: { layout: 'centered', tone: 'muted' } })
   ]),
   pattern({ id: 'faq-rail', name: 'Questions and an appointment panel', description: 'The questions people ask before booking, in a heading rail beside a hairline list, then the way to ask the rest.', category: 'conversion', tags: ['faq', 'questions', 'answers', 'before you book'] }, (b) => [
-    b.place('faq.list', { eyebrow: '' }),
+    b.place('faq.list', { eyebrow: '', startingState: 'first' }),
     b.place('cta.banner', { ...enquiryLinks, secondaryLabel: '' }, muted)
   ]),
   pattern({ id: 'contact-and-facts', name: 'Enquiry form with practical facts', description: 'The practical facts (where, how long, how to reach us) first, then an enquiry form that asks no medical history.', category: 'conversion', tags: ['contact', 'enquiry', 'form', 'facts', 'location', 'opening hours'] }, (b) => [

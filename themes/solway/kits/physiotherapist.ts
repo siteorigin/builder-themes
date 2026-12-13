@@ -558,7 +558,9 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } }),
         b.place('faq.list', {
           eyebrow: 'Questions',
-          heading: 'Questions people ask before they book',
+          heading: 'Before your first visit',
+          actionLabel: 'Ask reception',
+          actionLink: EMAIL_LINK,
           items: FAQ
         }),
         b.place('layout.split', {}, { slots: { primary: [homeFacts], secondary: [homeMap] } }),

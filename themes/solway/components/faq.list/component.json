@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "Questions and answers",
-	"description": "A heading rail beside a hairline list of questions from tablet up, stacked below. Each question is a native disclosure that opens with the keyboard, the whole row the target, with a chevron that turns; answers are set at a comfortable measure and are formatted text, so they can carry links and lists. Use for the questions a new client asks before they book.",
+	"description": "A ruled list beside the heading, a single column or a sequence of large sentences. Start with all answers closed, the first open or all open. For statements instead of questions, switch off FAQ structured data.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -19,7 +19,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -67,25 +68,25 @@
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Questions",
+			"itemLabel": "Question",
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Heading",
-					"default": "Question?",
+					"label": "Question or statement",
+					"default": "What should I bring?",
 					"required": true,
 					"sampleDefault": true
 				},
 				"answer": {
 					"type": "richtext",
-					"label": "Content",
+					"label": "Answer",
 					"default": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Answer."
+									"text": "Bring any notes you want to discuss. We have pens and paper here."
 								}
 							]
 						}
@@ -104,7 +105,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Anything that helps us understand what has been happening, such as referral letters, scan results and a list of any medicines you take."
+									"text": "Bring any letters or notes you want to discuss. It helps to write down your questions beforehand."
 								}
 							]
 						}
@@ -118,7 +119,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "A first appointment is longer than the ones that follow, so there is time to talk. We will confirm the length when you book."
+									"text": "We allow extra time for a first visit so we can talk things through. We’ll confirm how long to set aside when you book."
 								}
 							]
 						}
@@ -132,7 +133,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Yes. Many people find it easier to bring a friend or family member, and they are welcome in the room."
+									"text": "Yes. A friend or family member is welcome to join you."
 								}
 							]
 						}
@@ -155,13 +156,72 @@
 			],
 			"max": 30,
 			"titleField": "question",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"min": 0
 		},
 		"structuredData": {
 			"type": "boolean",
 			"label": "Include in FAQ structured data",
 			"default": true,
-			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+			"description": "Offer genuine questions and answers to search engines. Leave this off for a list of statements, such as how you work.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "reading"
+					},
+					"value": false
+				}
+			]
+		},
+		"startingState": {
+			"type": "enum",
+			"label": "Answers on arrival",
+			"default": "closed",
+			"options": [
+				{
+					"value": "closed",
+					"label": "All closed"
+				},
+				{
+					"value": "first",
+					"label": "First answer open"
+				},
+				{
+					"value": "all",
+					"label": "All open"
+				}
+			]
+		},
+		"oneAtATime": {
+			"type": "boolean",
+			"label": "Open one answer at a time",
+			"default": false,
+			"description": "Opening a question closes the previous one in this list. Leave this off to let visitors compare answers.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "startingState",
+						"equals": "all"
+					}
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Contact link label",
+			"default": "",
+			"maxLength": 88
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Contact link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Invite visitors with another question to contact you. Add a label to show the link below the introduction."
 		}
 	},
 	"copyFields": [
@@ -169,7 +229,8 @@
 		"heading",
 		"lead",
 		"items.question",
-		"items.answer"
+		"items.answer",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -204,6 +265,20 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLabel"
 					}
 				},
 				{
@@ -274,7 +349,7 @@
 					"css": "--faq-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest.",
+					"description": "How many of twelve columns the introduction takes when it sits beside the questions.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -291,6 +366,10 @@
 						{
 							"value": 5,
 							"label": "Questions a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal widths"
 						}
 					]
 				}
@@ -348,7 +427,7 @@
 		},
 		"question": {
 			"nodeId": "question",
-			"label": "Item heading",
+			"label": "Question or statement",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -364,6 +443,24 @@
 				"maxWidth"
 			],
 			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Contact link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -410,6 +507,9 @@
 				},
 				"reading": {
 					"label": "Large sentences that open"
+				},
+				"column": {
+					"label": "Single column"
 				}
 			}
 		}
@@ -449,5 +549,12 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

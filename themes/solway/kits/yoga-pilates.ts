@@ -587,7 +587,8 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
         ),
         b.place('faq.list', {
           eyebrow: 'Questions',
-          heading: 'Questions people ask before they come',
+          heading: 'Before your first class',
+          startingState: 'first',
           items: FAQ_ITEMS.map((f) => ({ question: f.question, answer: f.answer }))
         })
       ])

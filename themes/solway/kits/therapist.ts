@@ -177,7 +177,9 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         // 6. Questions people ask before they get in touch.
         b.place('faq.list', {
           eyebrow: 'Questions',
-          heading: 'Things people often ask before they get in touch',
+          heading: 'Before our first conversation',
+          actionLabel: 'Ask me a question',
+          actionLink: pageLink('contact'),
           items: FAQ_ITEMS.map((f) => ({ question: f.question, answer: f.answer }))
         }),
         // 7. The one action, with the call and email beside it.

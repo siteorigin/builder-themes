@@ -47,9 +47,18 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the fee for each kind of appointment with its length kept beside it, and the questions people ask about paying.', category: 'pricing', tags: ['pricing', 'prices', 'fees', 'passes', 'memberships'] }, (b) => [
     intro(b),
     b.place('pricing.menu', { eyebrow: '' }),
-    b.place('faq.list', { eyebrow: '', heading: 'Questions about fees and payment' }, muted)
+    b.place('faq.list', {
+      eyebrow: '',
+      heading: 'Questions about fees and payment',
+      startingState: 'first',
+      items: [
+        { question: 'When do I pay?', answer: ['You can pay at reception at the end of your visit.'] },
+        { question: 'Can I have a receipt?', answer: ['Yes. We can print a copy for you or send it by email.'] },
+        { question: 'How do I check the fee before I book?', answer: ['Ask the team which visit to choose. We will confirm the length and cost before you decide.'] }
+      ]
+    }, muted)
   ]),
-  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and the questions people ask before a first visit, each answered in a plain line or two.', category: 'faq', tags: ['faq', 'questions', 'answers', 'before you come'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and the questions people ask before a first visit, each answered in a plain line or two.', category: 'faq', tags: ['faq', 'questions', 'answers', 'before you come'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '', startingState: 'first' }, { variant: { layout: 'column' } })]),
 
   // Home pages, one for each kind of business: each is a service proposition and its visit card, then who, then how.
   pageLayout({ id: 'home-clinic', name: 'Home: clinic', description: 'For a practice with several practitioners: a hero with where, how long and how, the services, the team, the first visit, questions and an appointment panel.', category: 'home', tags: ['home', 'clinic', 'physiotherapy', 'dental', 'practice', 'team'] }, (b) => [

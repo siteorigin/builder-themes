@@ -265,7 +265,10 @@ export const SALON_KIT: SiteKit = siteKit(
         ),
         b.place('faq.list', {
           eyebrow: 'Before you book',
-          heading: 'Questions people ask',
+          heading: 'Planning a salon visit',
+          actionLabel: 'Email the salon',
+          actionLink: mailLink,
+          startingState: 'first',
           items: [
             {
               id: 'faq-1',

@@ -242,7 +242,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           b.place('testimonials.grid', { eyebrow: 'Client words', heading: 'In their own words', lead: '', items: [] }),
           b.place('faq.list', {
             eyebrow: 'Questions',
-            heading: 'Questions people ask before they start',
+            heading: 'What it’s like to start',
+            actionLabel: 'Send me a question',
+            actionLink: EMAIL_LINK,
+            startingState: 'first',
             items: [
               {
                 question: 'Do I need to be fit already?',

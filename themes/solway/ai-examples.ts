@@ -308,6 +308,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
         { question: 'How long is a first appointment?', answer: [{ type: 'p', spans: [{ text: 'About an hour, so there is time to talk and to agree what happens next.' }] }] },
         { question: 'What if I need to change my appointment?', answer: [{ type: 'p', spans: [{ text: 'Let us know at least 24 hours before and we will find another time.' }] }] }
       ],
+      startingState: 'first',
       structuredData: true
     }
   },

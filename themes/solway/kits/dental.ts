@@ -509,7 +509,9 @@ export const DENTAL_KIT: SiteKit = siteKit(
         // 7. The questions people ask first.
         b.place('faq.list', {
           eyebrow: 'Questions',
-          heading: 'Questions people ask before they come',
+          heading: 'Before your first appointment',
+          actionLabel: 'Ask reception',
+          actionLink: EMAIL_LINK,
           items: rows('faq', [
             {
               question: 'How do I ask for an appointment?',
