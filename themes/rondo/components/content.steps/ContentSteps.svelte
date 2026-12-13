@@ -464,4 +464,40 @@
 			grid-column: 1 / var(--steps-half);
 		}
 	}
+
+	/*
+	 * A pictured step on a phone: half the width is the picture and its title stands at the picture's foot, the sides
+	 * changing from step to step, the words across both beneath. Four pictures are seen in two screens.
+	 */
+	@media (max-width: 767.98px) {
+		.steps__step:where(.steps--layout-default *):where(:has(:global(.steps__picture))) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-sm);
+			row-gap: 0;
+			padding-block-end: var(--so-space-lg);
+			padding-inline-start: var(--so-space-md);
+		}
+		.steps__step:where(.steps--layout-default *):where(:has(:global(.steps__picture))):where(:last-child) {
+			padding-block-end: 0;
+		}
+		:where(.steps--layout-default .steps__step:has(:global(.steps__picture))) .steps__body {
+			display: contents;
+		}
+		.steps__track:where(.steps--layout-default .steps__step:has(:global(.steps__picture)):nth-child(even) *) {
+			order: 1;
+		}
+		.steps__title:where(.steps--layout-default .steps__step:has(:global(.steps__picture)) *) {
+			align-self: end;
+			font-size: calc(var(--so-text-h2-size) * 0.82);
+			line-height: 1.04;
+			text-wrap: balance;
+			overflow-wrap: break-word;
+		}
+		.steps__text:where(.steps--layout-default .steps__step:has(:global(.steps__picture)) *) {
+			grid-column: 1 / -1;
+			order: 2;
+			margin-block-start: var(--so-space-sm);
+		}
+	}
 </style>

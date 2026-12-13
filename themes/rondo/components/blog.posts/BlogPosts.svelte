@@ -1270,4 +1270,63 @@
 			column-gap: var(--so-space-2xl);
 		}
 	}
+
+	/*
+	 * On a phone the first entry keeps its full picture and the ones after it are set small: the picture beside the labels
+	 * and the title, the premise across both, so three projects are read in two screens. Last, over each layout's own rules.
+	 */
+	@container posts (max-width: 479.98px) {
+		.posts__item:where(.posts:not(.posts--layout-text, .posts--layout-masonry) *):where(:not(:first-child, .posts__item--bare)) {
+			display: block;
+			grid-column: 1 / -1;
+			grid-row: auto;
+		}
+		.posts__card:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: auto 1fr auto;
+			gap: 0 var(--so-space-sm);
+		}
+		:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare)) .posts__body {
+			display: contents;
+		}
+		.posts__head:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *),
+		.posts__title-heading:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+			grid-column: 2;
+		}
+		/* The arrow keeps the labels' first line; a long list of labels wraps beside it. */
+		.posts__head:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+			flex-wrap: nowrap;
+			column-gap: var(--so-space-xs);
+		}
+		.posts__go:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+			padding-inline-start: 0;
+		}
+		.posts__labels:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+			flex-basis: 0;
+		}
+		.posts__media:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			margin-block-start: 0;
+		}
+		:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare)) .posts__text {
+			grid-column: 1 / -1;
+			grid-row: 3;
+			margin-block-start: var(--so-space-sm);
+		}
+		/* Beside its picture the cue is the arrow alone; the title is the link. */
+		.posts__more:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+			display: none;
+		}
+		:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare)) :global(.posts__title) {
+			font-size: min(calc(var(--so-text-h2-size) * 0.76), 7.2cqi);
+		}
+	}
+	/* On the narrowest phones the labels need the arrow's place to keep their words whole. */
+	@container posts (max-width: 329.98px) {
+		.posts__go:where(.posts:not(.posts--layout-text, .posts--layout-masonry) .posts__item:not(:first-child, .posts__item--bare) *) {
+			display: none;
+		}
+	}
 </style>
