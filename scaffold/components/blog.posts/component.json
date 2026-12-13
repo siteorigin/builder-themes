@@ -37,12 +37,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Latest articles"
+			"default": "Latest articles",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -80,7 +82,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 520
 		},
 		"collection": {
 			"type": "string",
@@ -131,7 +134,45 @@
 				}
 			],
 			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
-			"group": "Layout options"
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "featured"
+					}
+				}
+			]
+		},
+		"thumbnails": {
+			"type": "boolean",
+			"label": "Thumbnails",
+			"default": true,
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					}
+				}
+			]
 		},
 		"imageShape": {
 			"type": "enum",
@@ -161,16 +202,45 @@
 				{
 					"value": "3/4",
 					"label": "Portrait (3:4)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
 				}
 			],
 			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
-			"group": "Layout options"
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				}
+			]
 		},
 		"showExcerpt": {
 			"type": "boolean",
 			"label": "Excerpt",
 			"default": true,
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					},
+					"value": false
+				}
+			]
 		},
 		"showDate": {
 			"type": "boolean",
@@ -201,7 +271,17 @@
 			"type": "string",
 			"label": "Read more wording",
 			"default": "Read more",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 80
 		},
 		"items": {
 			"type": "list",
@@ -261,13 +341,46 @@
 			"titleField": "title",
 			"min": 0,
 			"feed": "entries"
+		},
+		"showEmpty": {
+			"type": "boolean",
+			"label": "Keep section when empty",
+			"default": false,
+			"group": "Entries shown",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"prop": "headingLevel",
+						"equals": "h1"
+					},
+					"value": true
+				}
+			]
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Empty message",
+			"default": "There are no posts here yet.",
+			"group": "Entries shown",
+			"multiline": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showEmpty",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 300
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
-		"readMoreLabel"
+		"readMoreLabel",
+		"emptyMessage"
 	],
 	"outline": {
 		"root": {
@@ -587,6 +700,15 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Empty message",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -648,6 +770,9 @@
 				},
 				"text": {
 					"label": "Text only"
+				},
+				"index": {
+					"label": "Dated index"
 				}
 			}
 		}

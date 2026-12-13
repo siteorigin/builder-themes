@@ -21,10 +21,21 @@
 		category = '',
 		tag = '',
 		entry = '',
+		imageShape = 'auto',
+		framed = true,
+		showExcerpt = true,
+		showDate = true,
+		showAuthor = true,
+		showCategories = true,
+		showReadMore = false,
+		readMoreLabel = 'Read more',
+		showEmpty = false,
+		emptyMessage = 'There are no posts here yet.',
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'image-left',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -32,41 +43,55 @@
 		class: className = ''
 	} = $props();
 
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const entries = $derived((items ?? []).filter((item) => has(item?.pageLink) && has(item.title)));
+	const empty = $derived(!entries.length && showEmpty);
+	const shown = $derived(so_editing || entries.length || (empty && (hasIntro || has(emptyMessage))));
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 </script>
 
-<section
-	class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['featured-post__inner', so_o?.container]}>
-		<div class={['featured-post__intro', so_o?.intro]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
+{#if shown}
+	<section
+		class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, `featured-post--shape-${imageShape.replace('/', '-')}`, !framed && 'featured-post--plain', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['featured-post__inner', so_o?.container]}>
+			<div class={['featured-post__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+			{#each entries as item (item.id)}
+				<article class={['featured-post__card', so_o?.card]}>
+					{#if variant_layout !== 'text' && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['featured-post__image', so_o?.cardImage]} />{/if}
+					<div class={['featured-post__body', so_o?.cardBody]}>
+						{#if showCategories && has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+						<svelte:element class="featured-post__title-heading" this={itemHeading}>
+							<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+						</svelte:element>
+						{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
+							<p class={['featured-post__meta', so_o?.cardMeta]}>
+								{#if showDate && has(item.dateLabel)}
+									{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+								{/if}
+								{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
+							</p>
+						{/if}
+						{#if showExcerpt && has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+						{#if showReadMore && has(readMoreLabel)}
+							<span aria-hidden="true" class={['featured-post__more', so_o?.cardReadMore]}>{readMoreLabel}</span>
+						{/if}
+					</div>
+				</article>
+			{/each}
+			{#if empty && has(emptyMessage)}
+				<p data-so-text={so_text?.('emptyMessage')} class={['featured-post__notice', so_o?.notice]}>{emptyMessage}</p>
 			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
-		{#each entries as item (item.id)}
-			<article class={['featured-post__card', so_o?.card]}>
-				{#if has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['featured-post__image', so_o?.cardImage]} />{/if}
-				<div class={['featured-post__body', so_o?.cardBody]}>
-					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
-					{#if has(item.dateLabel) || has(item.byline)}
-						<p class={['featured-post__meta', so_o?.cardMeta]}>
-							{#if has(item.dateLabel)}
-								{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
-							{/if}
-							{#if has(item.byline)}<span>{item.byline}</span>{/if}
-						</p>
-					{/if}
-					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-				</div>
-			</article>
-		{/each}
-	</div>
-</section>
+	</section>
+{/if}
 
 <style>
 	/*
@@ -95,14 +120,17 @@
 		--featured-split: 6;
 	}
 	@media (min-width: 768px) {
-		:where(.featured-post--layout-image-left .featured-post__card) {
+		:where(:is(.featured-post--layout-image-left, .featured-post--layout-image-right) .featured-post__card) {
 			display: flex;
 		}
-		:where(.featured-post--layout-image-left .featured-post__card) :global(:where(.featured-post__image)) {
+		:where(.featured-post--layout-image-right .featured-post__card) :global(:where(.featured-post__image)) {
+			order: 1;
+		}
+		:where(:is(.featured-post--layout-image-left, .featured-post--layout-image-right) .featured-post__card) :global(:where(.featured-post__image)) {
 			flex: 0 0 calc(100% * var(--featured-split) / 12);
 			min-width: 0;
 		}
-		:where(.featured-post--layout-image-left .featured-post__card > .featured-post__body) {
+		:where(:is(.featured-post--layout-image-left, .featured-post--layout-image-right) .featured-post__card > .featured-post__body) {
 			flex: 1 1 0;
 			min-width: 0;
 		}

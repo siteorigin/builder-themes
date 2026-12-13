@@ -51,7 +51,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'legal', name: 'Policy', description: 'A privacy policy or terms: the whole of it in a few large lines first, then the full text.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => policyPage(b, POLICY)),
   // One feed: a featured post above a grid of the latest would show the newest post twice.
   pageLayout({ id: 'blog', name: 'Blog', description: "The newest post large at the top, and the ones before it under it: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
-    b.place('blog.posts', { heading: '{pageTitle}', headingLevel: 'h1', count: 7 }, { variant: { layout: 'featured' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } })
+    b.place('blog.posts', { heading: '{pageTitle}', headingLevel: 'h1', count: 7, showEmpty: true, emptyMessage: 'There are no articles here yet.' }, { variant: { layout: 'featured' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } })
   ]),
   pageLayout({ id: 'contact-visit', name: 'Contact: visit us', description: 'For somewhere people come to: the address at the size of a poster, when the door is open, and how to find it.', category: 'contact', tags: ['contact', 'visit', 'directions', 'phone', 'shop', 'studio'] }, (b) => visitPage(b)),
   pageLayout({ id: 'contact-letters', name: 'Contact: a letter', description: 'A short form on a wide card, with email addresses in a ruled list beside it. For a publication or a writer.', category: 'contact', tags: ['contact', 'form', 'publication', 'writer', 'blog'] }, (b) => [

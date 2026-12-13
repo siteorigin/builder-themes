@@ -376,14 +376,14 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'blog-featured',
     componentId: 'blog.featured',
     keywords: ['featured', 'blog', 'posts', 'lead', 'highlight', 'spotlight'],
-    description: "The newest blog post shown large. It fills itself from a collection's published entries: never send items. Choose which with collection, category and tag, or pin one post to lead with by its entryId with entry",
+    description: "The newest blog post shown large. It fills itself from a collection's published entries: never send items. Choose which with collection, category and tag, or pin a post with entry. Set the layout to image-left, image-right, standard for a picture above or text for just the words",
     props: { heading: 'From the journal' }
   },
   {
     id: 'blog-posts-latest',
     componentId: 'blog.posts',
     keywords: ['blog', 'posts', 'latest', 'related', 'articles', 'journal', 'studies', 'stories', 'grid', 'cards'],
-    description: "Cards for the newest blog posts. They fill themselves from a collection's published entries, newest first: never send items. Choose which with collection, category, tag and count, and how with the layout (standard, image-left, image-right, alternating, grid, masonry, featured, text); in a collection's layout it lists the other posts",
+    description: "Cards for the newest blog posts. They fill themselves from a collection's published entries, newest first: never send items. Choose which with collection, category, tag and count, and how with the layout (standard, image-left, image-right, alternating, grid, masonry, featured, index or text). Use index for a dated table of contents. In a collection layout it lists the other posts",
     variants: { layout: 'grid' },
     props: { heading: 'Latest articles', count: 3 }
   },
