@@ -114,6 +114,16 @@
 		background: var(--cutout-ground);
 		color: var(--cutout-ink);
 	}
+	.cutout:where(.cutout--tone-default) {
+		--so-surface-ink: var(--cutout-ink);
+		--so-surface-ink-text: var(--cutout-ground);
+		--so-surface-ink-hover: color-mix(in srgb, var(--cutout-ink) 88%, var(--cutout-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-opening-action, var(--so-color-brand));
+		--so-surface-action-text: var(--so-color-on-opening-action, var(--so-color-on-brand));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--cutout-ink));
+	}
 	.cutout:where(.cutout--tone-muted) {
 		--cutout-ground: var(--so-color-surface-alt);
 		--cutout-ink: var(--so-color-text);

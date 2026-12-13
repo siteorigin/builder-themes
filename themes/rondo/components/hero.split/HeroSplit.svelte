@@ -227,14 +227,14 @@
 	/* The copy stands on the field, which runs off both edges of a phone or a tablet and down behind the picture. What is
 	   drawn on it (the buttons, links and focus rings) takes the field's ink. */
 	.hero__copy {
-		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
-		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
-		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-ink: var(--hero-field-ink);
+		--so-surface-ink-text: var(--hero-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--hero-field-ink) 88%, var(--hero-field));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 		--so-surface-action: var(--so-color-field-action, var(--so-color-on-brand));
 		--so-surface-action-text: var(--so-color-on-field-action, var(--so-color-brand-strong));
-		--so-surface-action-hover: color-mix(in srgb, var(--so-color-field-action, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-color-field-action, var(--so-color-on-brand)) 88%, var(--hero-field));
 		position: relative;
 		z-index: 0;
 		display: flex;
@@ -753,24 +753,34 @@
 		font-size: min(var(--so-text-h2-size), 8cqi);
 		line-height: var(--so-text-h2-line-height);
 	}
-	.hero__copy:where(.hero--layout-advert:not(.hero--bare) *) {
+	.hero__copy:where(.hero--layout-advert *) {
 		margin-block: 0;
 		padding: var(--so-space-lg) 0 0;
 		color: inherit;
 	}
-	.hero__copy:where(.hero--layout-advert:not(.hero--bare) *)::before,
-	.hero__copy:where(.hero--layout-advert:not(.hero--bare) *)::after {
+	.hero__copy:where(.hero--layout-advert *)::before,
+	.hero__copy:where(.hero--layout-advert *)::after {
 		content: none;
 	}
-	/* The ground is the field's own colour on the brand tone, and the page's on the others. */
-	.hero__copy:where(.hero--layout-advert.hero--tone-brand:not(.hero--bare) *) {
+	/* Keep the same panel and action colours when the picture is cleared. */
+	.hero__copy:where(.hero--layout-advert.hero--tone-brand *) {
 		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 	}
-	.hero__copy:where(.hero--layout-advert:is(.hero--tone-default, .hero--tone-muted):not(.hero--bare) *) {
+	.hero__copy:where(.hero--layout-advert.hero--tone-default *) {
+		--so-surface-ink: var(--hero-ink);
+		--so-surface-ink-text: var(--hero-ground);
+		--so-surface-ink-hover: color-mix(in srgb, var(--hero-ink) 88%, var(--hero-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-opening-action, var(--so-color-brand));
+		--so-surface-action-text: var(--so-color-on-opening-action, var(--so-color-on-brand));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--hero-ink));
+	}
+	.hero__copy:where(.hero--layout-advert.hero--tone-muted *) {
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
@@ -780,7 +790,7 @@
 		--so-surface-action-text: initial;
 		--so-surface-action-hover: initial;
 	}
-	.hero__copy:where(.hero--layout-advert.hero--tone-inverse:not(.hero--bare) *) {
+	.hero__copy:where(.hero--layout-advert.hero--tone-inverse *) {
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));

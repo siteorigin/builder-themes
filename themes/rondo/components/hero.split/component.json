@@ -471,15 +471,18 @@
 		"rules": {
 			"base": {
 				"background": {
-					"token": "color.background"
+					"token": "color.opening"
 				},
 				"color": {
-					"token": "color.text"
+					"token": "color.on-opening"
 				}
 			},
 			"tone-muted": {
 				"background": {
 					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
 				}
 			},
 			"tone-inverse": {
@@ -537,6 +540,9 @@
 								"rules": {
 									"base": {
 										"textStyle": "text.display"
+									},
+									"layout-column": {
+										"textStyle": "text.h1"
 									}
 								},
 								"text": {
@@ -545,25 +551,96 @@
 								}
 							},
 							{
-								"tag": "p",
+								"tag": "div",
 								"classes": [
-									"hero__lead"
+									"hero__copy"
 								],
-								"part": "lead",
+								"part": "content",
 								"rules": {
-									"base": {
-										"textStyle": "text.lead",
+									"layout-default": {
+										"background": {
+											"token": "color.opening-field"
+										},
 										"color": {
-											"token": "color.on-field"
+											"token": "color.on-opening-field"
+										}
+									},
+									"layout-default+tone-brand": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"layout-media-start": {
+										"background": {
+											"token": "color.opening-field"
+										},
+										"color": {
+											"token": "color.on-opening-field"
+										}
+									},
+									"layout-media-start+tone-brand": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"layout-cover": {
+										"background": {
+											"token": "color.opening-field"
+										},
+										"color": {
+											"token": "color.on-opening-field"
+										}
+									},
+									"layout-cover+tone-brand": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"layout-column": {
+										"background": {
+											"token": "color.opening-field"
+										},
+										"color": {
+											"token": "color.on-opening-field"
+										}
+									},
+									"layout-column+tone-brand": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
 										}
 									}
 								},
-								"text": {
-									"prop": "lead"
-								}
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
 							}
-						],
-						"part": "content"
+						]
 					}
 				]
 			}

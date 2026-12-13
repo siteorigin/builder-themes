@@ -675,5 +675,31 @@
       "secondaryLabel": "Our projects",
       "secondaryLink": { "type": "url", "target": "https://example.com/work" }
     }
+  },
+  "advert-empty-colour": {
+    "props": {
+      "eyebrow": "A workshop",
+      "heading": "Marketing your finance team can follow",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "default", "layout": "advert" }
+  },
+  "advert-start-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "Start a project",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "inverse", "layout": "advert" }
   }
 }

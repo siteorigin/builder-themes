@@ -110,6 +110,16 @@
 		background: var(--fold-ground);
 		color: var(--fold-ink);
 	}
+	.fold:where(.fold--tone-default) {
+		--so-surface-ink: var(--fold-ink);
+		--so-surface-ink-text: var(--fold-ground);
+		--so-surface-ink-hover: color-mix(in srgb, var(--fold-ink) 88%, var(--fold-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-opening-action, var(--so-color-brand));
+		--so-surface-action-text: var(--so-color-on-opening-action, var(--so-color-on-brand));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--fold-ink));
+	}
 	.fold:where(.fold--tone-muted) {
 		--fold-ground: var(--so-color-surface-alt);
 		--fold-ink: var(--so-color-text);

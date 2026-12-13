@@ -105,6 +105,16 @@
 		background: var(--turn-ground);
 		color: var(--turn-ink);
 	}
+	.turn:where(.turn--tone-default) {
+		--so-surface-ink: var(--turn-ink);
+		--so-surface-ink-text: var(--turn-ground);
+		--so-surface-ink-hover: color-mix(in srgb, var(--turn-ink) 88%, var(--turn-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-opening-action, var(--so-color-brand));
+		--so-surface-action-text: var(--so-color-on-opening-action, var(--so-color-on-brand));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--turn-ink));
+	}
 	.turn:where(.turn--tone-muted) {
 		--turn-ground: var(--so-color-surface-alt);
 		--turn-ink: var(--so-color-text);

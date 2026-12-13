@@ -487,5 +487,139 @@
 				]
 			]
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"marks",
+			"so-section",
+			"marks--spacing-none"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"marks__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"marks__words"
+						],
+						"part": "words",
+						"children": [
+							{
+								"tag": "h1",
+								"classes": [
+									"marks__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"marks__strip"
+								],
+								"part": "strip",
+								"rules": {
+									"layout-default": {
+										"hidden": true
+									}
+								},
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"marks__note"
+										],
+										"part": "note",
+										"text": {
+											"prop": "note"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"marks__strip"
+				],
+				"part": "strip",
+				"rules": {
+					"layout-default": {
+						"background": {
+							"token": "color.brand"
+						},
+						"color": {
+							"token": "color.on-brand"
+						}
+					},
+					"layout-standing": {
+						"hidden": true
+					}
+				},
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"marks__note"
+						],
+						"part": "note",
+						"text": {
+							"prop": "note"
+						},
+						"rules": {
+							"base": {
+								"textStyle": "text.body"
+							}
+						}
+					}
+				]
+			}
+		]
 	}
 }
