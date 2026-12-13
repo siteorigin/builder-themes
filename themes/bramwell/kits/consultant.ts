@@ -103,6 +103,9 @@ const CASE_FIELDS = {
 
 const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
 
+/** The paint in the two pictures of the queue, so it belongs to them and not to the look. */
+const WALL = '#2B474F';
+
 const WALL_WORDS = 'grid-column: 1; grid-row: 1; align-self: start; display: grid; gap: 1rem; width: 60vw; padding-block-start: 7vw; padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
 
 /** What the firm is called in for, in one look: everybody with a quote, waiting at one door. Then the same wall afterwards. */
@@ -114,13 +117,17 @@ function theQueue(b: ContentBuilder): string[] {
       over
     ]);
   return [
-    b.el('queue', 'section', { name: 'Everybody waits at one door', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
-      b.el('queue-head', 'div', { name: 'Introduction', styles: { base: { paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
-        b.el('queue-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
-          b.text('queue-title', 'h1', 'Operations advice for growing businesses', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '8' } } }),
-          b.el('queue-more', 'div', { name: 'Text and action', styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start' }, desktop: { columnSpan: '4' } } }, [
-            b.text('queue-lead', 'p', 'In a growing firm, every quote ends up waiting for one person. We find out why, and change it.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } }),
-            b.link('queue-action', pageLink('contact') as never, 'Discuss your needs', 'light', { name: 'Action', styles: { background: tok('color.on-inverse'), color: tok('color.inverse'), borderColor: tok('color.on-inverse') } })
+    // The words stand on the wall the queue is leaning on: the same paint, carried on up from the top of the picture.
+    b.el('queue', 'section', { name: 'Everybody waits at one door', styles: { base: { background: WALL, color: '#F4F7F6' } } }, [
+      b.el('queue-head', 'div', { name: 'Introduction', styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden' } } }, [
+        b.image('queue-above', { ...sampleImage('queue-above'), decorative: true }, { name: 'The wall above', styles: { base: { width: 'fill', height: '0', objectFit: 'cover', objectPosition: '50% 100%', customCss: 'display: block; grid-column: 1; grid-row: 1; min-height: 100%' } } }),
+        b.el('queue-words', 'div', { name: 'Words', styles: { base: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.md'), paddingInline: tok('container.gutter'), customCss: 'grid-column: 1; grid-row: 1' }, desktop: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xs') } } }, [
+          b.el('queue-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+            b.text('queue-title', 'h1', 'Operations advice for growing businesses', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '9', customCss: 'font-size: clamp(3.5rem, 6.4vw, 5.75rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' } } }),
+            b.el('queue-more', 'div', { name: 'Text and action', styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start' }, desktop: { columnSpan: '3' } } }, [
+              b.text('queue-lead', 'p', 'In a growing firm, every quote ends up waiting for one person. We find out why, and change it.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } }),
+              b.link('queue-action', pageLink('contact') as never, 'Discuss your needs', 'light', { name: 'Action', styles: { background: '#F4F7F6', color: '#0D2B2F', borderColor: '#F4F7F6' } })
+            ])
           ])
         ])
       ]),

@@ -124,6 +124,7 @@ export const BRAMWELL_MEDIA: PackMediaSource[] = [
   photo("coat-rail", "One hook with nothing on it", "A family’s coats in a hallway, large to tiny, with one hook empty"),
   photo("sign-half-painted", "Hart and who", "A shop sign painted as far as “HART &”, a stepladder and a paint pot in front of it"),
   photo("fridge-note", "Ring Helen, on the fridge", "A torn note held to a cream fridge door by a wooden magnet: “Ring Helen about the lease”, Helen underlined twice"),
+  photo("queue-above", "The wall above the queue", "A plain dark teal wall"),
   photo("impeller-bore", "Into the bore", "The bright turned rim and dark opening of a machined aluminum impeller, its blades running out of the picture"),
   photo("kit-box", "One job, one box", "An open plywood box packed with shafts, seals, bolts and a bracket, one part lifted out beside it"),
   photo("first-part", "The first part", "A machined aluminum housing still clamped in the vise, with a square and a caliper ready to measure it"),
