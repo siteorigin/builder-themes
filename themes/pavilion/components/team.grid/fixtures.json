@@ -1,4 +1,55 @@
 {
+	"team-at-the-hall": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Mara Ellison",
+					"role": "Volunteer coordinator",
+					"bio": "Welcomes new volunteers and keeps the rota.",
+					"portrait": {
+						"assetId": "@media:charity-portrait",
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Daniel Osei",
+					"role": "Programmes",
+					"bio": "Plans the workshops and answers questions about sessions.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Ruth Hale",
+					"role": "Hall and garden",
+					"bio": "Looks after the building and organises the garden mornings.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -144,44 +195,47 @@
 			"people": [
 				{
 					"id": "item-1",
+					"name": "Mara Ellison",
+					"role": "Volunteer coordinator",
+					"bio": "Welcomes new volunteers and keeps the rota.",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"initials": "",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/first-person"
+						"target": "https://example.org/people/0"
 					}
 				},
 				{
 					"id": "item-2",
+					"name": "Daniel Osei",
+					"role": "Programmes",
+					"bio": "Plans the workshops and answers questions about sessions.",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "",
-					"bio": "",
+					"initials": "",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/second-person"
+						"target": "https://example.org/people/1"
 					}
 				},
 				{
 					"id": "item-3",
+					"name": "Ruth Hale",
+					"role": "Hall and garden",
+					"bio": "Looks after the building and organises the garden mornings.",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"initials": "",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/people/2"
 					}
 				}
 			]
@@ -298,11 +352,11 @@
 						"alt": ""
 					},
 					"name": "Imani Adeyemi",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/0"
 					}
 				},
 				{
@@ -312,11 +366,11 @@
 						"alt": ""
 					},
 					"name": "Tomas Brandt",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/1"
 					}
 				},
 				{
@@ -326,11 +380,11 @@
 						"alt": ""
 					},
 					"name": "Priya Raman",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/2"
 					}
 				},
 				{
@@ -340,20 +394,20 @@
 						"alt": ""
 					},
 					"name": "Elena Voss",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/3"
 					}
 				},
 				{
 					"id": "item-5",
 					"portrait": {
-						"assetId": "@media:conference-speaker-imani",
+						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second session speaker",
+					"name": "Mai Tran",
 					"role": "Speaker, housing and transport track",
 					"bio": "A sentence or two about this speaker and the session they lead.",
 					"link": {
@@ -364,10 +418,10 @@
 				{
 					"id": "item-6",
 					"portrait": {
-						"assetId": "@media:conference-speaker-tomas",
+						"assetId": null,
 						"alt": ""
 					},
-					"name": "Workshop lead",
+					"name": "Diana Ali",
 					"role": "Speaker, housing and transport track",
 					"bio": "A sentence or two about this speaker and the session they lead.",
 					"link": {
@@ -503,12 +557,12 @@
 						"assetId": "@media:conference-speaker-imani",
 						"alt": ""
 					},
-					"name": "Aisha Rahman",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/0"
 					}
 				},
 				{
@@ -517,12 +571,12 @@
 						"assetId": "@media:conference-speaker-tomas",
 						"alt": ""
 					},
-					"name": "Tomas Novak",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/1"
 					}
 				},
 				{
@@ -531,12 +585,12 @@
 						"assetId": "@media:conference-speaker-priya",
 						"alt": ""
 					},
-					"name": "Grace Okafor",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/2"
 					}
 				},
 				{
@@ -545,21 +599,21 @@
 						"assetId": "@media:conference-speaker-elena",
 						"alt": ""
 					},
-					"name": "Daniel Mensah",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/3"
 					}
 				},
 				{
 					"id": "item-5",
 					"portrait": {
-						"assetId": "@media:conference-speaker-imani",
+						"assetId": null,
 						"alt": ""
 					},
-					"name": "Lucia Ferreira",
+					"name": "Mai Tran",
 					"role": "Trustee",
 					"bio": "A sentence or two about this person and what they look after.",
 					"link": {
@@ -686,14 +740,14 @@
 			]
 		},
 		"overrides": {
-			"portrait": {
-				"base": {
-					"width": "6rem"
-				}
-			},
 			"bio": {
 				"base": {
 					"maxWidth": "9rem"
+				}
+			},
+			"frame": {
+				"base": {
+					"width": "6rem"
 				}
 			}
 		}
@@ -720,11 +774,6 @@
 			]
 		},
 		"overrides": {
-			"portrait": {
-				"base": {
-					"width": "6rem"
-				}
-			},
 			"bio": {
 				"base": {
 					"maxWidth": "9rem"
@@ -733,6 +782,11 @@
 			"profile": {
 				"base": {
 					"rowGap": "5rem"
+				}
+			},
+			"frame": {
+				"base": {
+					"width": "6rem"
 				}
 			}
 		}
@@ -815,14 +869,14 @@
 			]
 		},
 		"overrides": {
-			"portrait": {
-				"base": {
-					"width": "6rem"
-				}
-			},
 			"bio": {
 				"base": {
 					"maxWidth": "9rem"
+				}
+			},
+			"frame": {
+				"base": {
+					"width": "6rem"
 				}
 			}
 		}
@@ -933,14 +987,14 @@
 			]
 		},
 		"overrides": {
-			"portrait": {
-				"base": {
-					"width": "6rem"
-				}
-			},
 			"bio": {
 				"base": {
 					"maxWidth": "9rem"
+				}
+			},
+			"frame": {
+				"base": {
+					"width": "6rem"
 				}
 			}
 		}
@@ -958,11 +1012,11 @@
 						"alt": ""
 					},
 					"name": "Imani Adeyemi",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/0"
 					}
 				},
 				{
@@ -972,11 +1026,11 @@
 						"alt": ""
 					},
 					"name": "Tomas Brandt",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/1"
 					}
 				},
 				{
@@ -986,11 +1040,11 @@
 						"alt": ""
 					},
 					"name": "Priya Raman",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/2"
 					}
 				},
 				{
@@ -1000,39 +1054,11 @@
 						"alt": ""
 					},
 					"name": "Elena Voss",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
 					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"portrait": {
-						"assetId": "@media:conference-speaker-imani",
-						"alt": ""
-					},
-					"name": "Second session speaker",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"portrait": {
-						"assetId": "@media:conference-speaker-tomas",
-						"alt": ""
-					},
-					"name": "Workshop lead",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
-					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/3"
 					}
 				}
 			]
@@ -1052,12 +1078,12 @@
 						"assetId": "@media:conference-speaker-imani",
 						"alt": ""
 					},
-					"name": "Aisha Rahman",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/0"
 					}
 				},
 				{
@@ -1066,12 +1092,12 @@
 						"assetId": "@media:conference-speaker-tomas",
 						"alt": ""
 					},
-					"name": "Tomas Novak",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/1"
 					}
 				},
 				{
@@ -1080,12 +1106,12 @@
 						"assetId": "@media:conference-speaker-priya",
 						"alt": ""
 					},
-					"name": "Grace Okafor",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/2"
 					}
 				},
 				{
@@ -1094,21 +1120,21 @@
 						"assetId": "@media:conference-speaker-elena",
 						"alt": ""
 					},
-					"name": "Daniel Mensah",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/3"
 					}
 				},
 				{
 					"id": "item-5",
 					"portrait": {
-						"assetId": "@media:conference-speaker-imani",
+						"assetId": null,
 						"alt": ""
 					},
-					"name": "Lucia Ferreira",
+					"name": "Mai Tran",
 					"role": "Trustee",
 					"bio": "A sentence or two about this person and what they look after.",
 					"link": {
@@ -1401,14 +1427,14 @@
 			]
 		},
 		"overrides": {
-			"portrait": {
-				"base": {
-					"width": "6rem"
-				}
-			},
 			"bio": {
 				"base": {
 					"maxWidth": "9rem"
+				}
+			},
+			"frame": {
+				"base": {
+					"width": "6rem"
 				}
 			}
 		},
@@ -1427,12 +1453,12 @@
 						"assetId": "@media:conference-speaker-imani",
 						"alt": ""
 					},
-					"name": "Aisha Rahman",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/0"
 					}
 				},
 				{
@@ -1441,12 +1467,12 @@
 						"assetId": "@media:conference-speaker-tomas",
 						"alt": ""
 					},
-					"name": "Tomas Novak",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/1"
 					}
 				},
 				{
@@ -1455,12 +1481,12 @@
 						"assetId": "@media:conference-speaker-priya",
 						"alt": ""
 					},
-					"name": "Grace Okafor",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/2"
 					}
 				},
 				{
@@ -1469,21 +1495,21 @@
 						"assetId": "@media:conference-speaker-elena",
 						"alt": ""
 					},
-					"name": "Daniel Mensah",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/3"
 					}
 				},
 				{
 					"id": "item-5",
 					"portrait": {
-						"assetId": "@media:conference-speaker-imani",
+						"assetId": null,
 						"alt": ""
 					},
-					"name": "Lucia Ferreira",
+					"name": "Mai Tran",
 					"role": "Trustee",
 					"bio": "A sentence or two about this person and what they look after.",
 					"link": {
@@ -1509,12 +1535,12 @@
 						"assetId": "@media:conference-speaker-imani",
 						"alt": ""
 					},
-					"name": "Aisha Rahman",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/0"
 					}
 				},
 				{
@@ -1523,12 +1549,12 @@
 						"assetId": "@media:conference-speaker-tomas",
 						"alt": ""
 					},
-					"name": "Tomas Novak",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/1"
 					}
 				},
 				{
@@ -1537,12 +1563,12 @@
 						"assetId": "@media:conference-speaker-priya",
 						"alt": ""
 					},
-					"name": "Grace Okafor",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/2"
 					}
 				},
 				{
@@ -1551,21 +1577,21 @@
 						"assetId": "@media:conference-speaker-elena",
 						"alt": ""
 					},
-					"name": "Daniel Mensah",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/3"
 					}
 				},
 				{
 					"id": "item-5",
 					"portrait": {
-						"assetId": "@media:conference-speaker-imani",
+						"assetId": null,
 						"alt": ""
 					},
-					"name": "Lucia Ferreira",
+					"name": "Mai Tran",
 					"role": "Trustee",
 					"bio": "A sentence or two about this person and what they look after.",
 					"link": {
@@ -1633,11 +1659,11 @@
 						"alt": ""
 					},
 					"name": "Imani Adeyemi",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/0"
 					}
 				},
 				{
@@ -1647,11 +1673,11 @@
 						"alt": ""
 					},
 					"name": "Tomas Brandt",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/1"
 					}
 				},
 				{
@@ -1661,11 +1687,11 @@
 						"alt": ""
 					},
 					"name": "Priya Raman",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/2"
 					}
 				},
 				{
@@ -1675,39 +1701,11 @@
 						"alt": ""
 					},
 					"name": "Elena Voss",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
 					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"portrait": {
-						"assetId": "@media:conference-speaker-imani",
-						"alt": ""
-					},
-					"name": "Second session speaker",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"portrait": {
-						"assetId": "@media:conference-speaker-tomas",
-						"alt": ""
-					},
-					"name": "Workshop lead",
-					"role": "Speaker, housing and transport track",
-					"bio": "A sentence or two about this speaker and the session they lead.",
-					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/3"
 					}
 				}
 			]
@@ -1727,12 +1725,12 @@
 						"assetId": "@media:conference-speaker-imani",
 						"alt": ""
 					},
-					"name": "Aisha Rahman",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/0"
 					}
 				},
 				{
@@ -1741,12 +1739,12 @@
 						"assetId": "@media:conference-speaker-tomas",
 						"alt": ""
 					},
-					"name": "Tomas Novak",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/1"
 					}
 				},
 				{
@@ -1755,12 +1753,12 @@
 						"assetId": "@media:conference-speaker-priya",
 						"alt": ""
 					},
-					"name": "Grace Okafor",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/2"
 					}
 				},
 				{
@@ -1769,21 +1767,21 @@
 						"assetId": "@media:conference-speaker-elena",
 						"alt": ""
 					},
-					"name": "Daniel Mensah",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/3"
 					}
 				},
 				{
 					"id": "item-5",
 					"portrait": {
-						"assetId": "@media:conference-speaker-imani",
+						"assetId": null,
 						"alt": ""
 					},
-					"name": "Lucia Ferreira",
+					"name": "Mai Tran",
 					"role": "Trustee",
 					"bio": "A sentence or two about this person and what they look after.",
 					"link": {
@@ -2076,14 +2074,14 @@
 			]
 		},
 		"overrides": {
-			"portrait": {
-				"base": {
-					"width": "6rem"
-				}
-			},
 			"bio": {
 				"base": {
 					"maxWidth": "9rem"
+				}
+			},
+			"frame": {
+				"base": {
+					"width": "6rem"
 				}
 			}
 		},
@@ -2102,12 +2100,12 @@
 						"assetId": "@media:conference-speaker-imani",
 						"alt": ""
 					},
-					"name": "Aisha Rahman",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/0"
 					}
 				},
 				{
@@ -2116,12 +2114,12 @@
 						"assetId": "@media:conference-speaker-tomas",
 						"alt": ""
 					},
-					"name": "Tomas Novak",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/1"
 					}
 				},
 				{
@@ -2130,12 +2128,12 @@
 						"assetId": "@media:conference-speaker-priya",
 						"alt": ""
 					},
-					"name": "Grace Okafor",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/2"
 					}
 				},
 				{
@@ -2144,21 +2142,21 @@
 						"assetId": "@media:conference-speaker-elena",
 						"alt": ""
 					},
-					"name": "Daniel Mensah",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/3"
 					}
 				},
 				{
 					"id": "item-5",
 					"portrait": {
-						"assetId": "@media:conference-speaker-imani",
+						"assetId": null,
 						"alt": ""
 					},
-					"name": "Lucia Ferreira",
+					"name": "Mai Tran",
 					"role": "Trustee",
 					"bio": "A sentence or two about this person and what they look after.",
 					"link": {
@@ -2184,12 +2182,12 @@
 						"assetId": "@media:conference-speaker-imani",
 						"alt": ""
 					},
-					"name": "Aisha Rahman",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/0"
 					}
 				},
 				{
@@ -2198,12 +2196,12 @@
 						"assetId": "@media:conference-speaker-tomas",
 						"alt": ""
 					},
-					"name": "Tomas Novak",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/1"
 					}
 				},
 				{
@@ -2212,12 +2210,12 @@
 						"assetId": "@media:conference-speaker-priya",
 						"alt": ""
 					},
-					"name": "Grace Okafor",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/2"
 					}
 				},
 				{
@@ -2226,21 +2224,21 @@
 						"assetId": "@media:conference-speaker-elena",
 						"alt": ""
 					},
-					"name": "Daniel Mensah",
-					"role": "Trustee",
-					"bio": "A sentence or two about this person and what they look after.",
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.org/speakers/3"
 					}
 				},
 				{
 					"id": "item-5",
 					"portrait": {
-						"assetId": "@media:conference-speaker-imani",
+						"assetId": null,
 						"alt": ""
 					},
-					"name": "Lucia Ferreira",
+					"name": "Mai Tran",
 					"role": "Trustee",
 					"bio": "A sentence or two about this person and what they look after.",
 					"link": {
@@ -2293,6 +2291,1446 @@
 		},
 		"variants": {
 			"layout": "shelf"
+		}
+	},
+	"pictured-directory": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"panel-nine": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/3"
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Agnès Blanc",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/4"
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Rocha",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/5"
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Marion Lake",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/6"
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Juan Gutiérrez",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/7"
+					}
+				},
+				{
+					"id": "item-9",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Carter Green",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/8"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "opening"
+		}
+	},
+	"panel-without-objects": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/3"
+					}
+				}
+			],
+			"showObjects": false
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "inverse"
+		}
+	},
+	"shelf-without-objects": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/3"
+					}
+				}
+			],
+			"showObjects": false
+		},
+		"variants": {
+			"layout": "shelf"
+		}
+	},
+	"panel-seven": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/3"
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Agnès Blanc",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/4"
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Rocha",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/5"
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Marion Lake",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/6"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"four-across": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/3"
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Agnès Blanc",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/4"
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Rocha",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/5"
+					}
+				}
+			],
+			"columns": "four",
+			"shape": "arch"
+		}
+	},
+	"three-across": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/3"
+					}
+				}
+			],
+			"columns": "three",
+			"shape": "circle"
+		}
+	},
+	"two-across": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/3"
+					}
+				}
+			],
+			"columns": "two",
+			"shape": "portrait"
+		}
+	},
+	"maximum": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/3"
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Agnès Blanc",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/4"
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Rocha",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/5"
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Marion Lake",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/6"
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Juan Gutiérrez",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/7"
+					}
+				},
+				{
+					"id": "item-9",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Carter Green",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/8"
+					}
+				},
+				{
+					"id": "item-10",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mara Ellison",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/9"
+					}
+				},
+				{
+					"id": "item-11",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Daniel Kirk",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/10"
+					}
+				},
+				{
+					"id": "item-12",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Luke Hall",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/11"
+					}
+				},
+				{
+					"id": "item-13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sofia Torres",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/12"
+					}
+				},
+				{
+					"id": "item-14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Wei Chen",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/13"
+					}
+				},
+				{
+					"id": "item-15",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mona Gold",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/14"
+					}
+				},
+				{
+					"id": "item-16",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Fatima Hussain",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/15"
+					}
+				}
+			]
+		}
+	},
+	"cleared-name": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Mara Ellison",
+					"role": "Volunteer coordinator",
+					"bio": "Welcomes new volunteers and keeps the rota.",
+					"portrait": {
+						"assetId": "@media:charity-portrait",
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "",
+					"role": "Programmes",
+					"bio": "Plans the workshops and answers questions about sessions.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		}
+	},
+	"custom-initials": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Mara Ellison",
+					"role": "Volunteer coordinator",
+					"bio": "Welcomes new volunteers and keeps the rota.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "ME",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "江晨曦",
+					"role": "Programmes",
+					"bio": "Plans the workshops and answers questions about sessions.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "晨曦",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Ruth Rachel Ella Hale",
+					"role": "Hall and garden",
+					"bio": "Looks after the building and organises the garden mornings.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "RREH",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "فريق العمل",
+			"lead": "تعرّف على الأشخاص المسؤولين عن الأنشطة في القاعة.",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "مريم خليل",
+					"role": "تنسيق المتطوعين",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": "@media:charity-portrait",
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "سامي أحمد",
+					"role": "البرامج",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "سأ",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "رنا حسن",
+					"role": "القاعة والحديقة",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/2"
+					}
+				}
+			]
+		}
+	},
+	"rtl-panel": {
+		"lang": "ar",
+		"props": {
+			"heading": "فريق العمل",
+			"lead": "تعرّف على الأشخاص المسؤولين عن الأنشطة في القاعة.",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "مريم خليل",
+					"role": "تنسيق المتطوعين",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": "@media:charity-portrait",
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "سامي أحمد",
+					"role": "البرامج",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "سأ",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "رنا حسن",
+					"role": "القاعة والحديقة",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"rtl-shelf": {
+		"lang": "ar",
+		"props": {
+			"heading": "فريق العمل",
+			"lead": "تعرّف على الأشخاص المسؤولين عن الأنشطة في القاعة.",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "مريم خليل",
+					"role": "تنسيق المتطوعين",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": "@media:charity-portrait",
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "سامي أحمد",
+					"role": "البرامج",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "سأ",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "رنا حسن",
+					"role": "القاعة والحديقة",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "inverse"
+		}
+	},
+	"rtl-directory": {
+		"lang": "ar",
+		"props": {
+			"heading": "فريق العمل",
+			"lead": "تعرّف على الأشخاص المسؤولين عن الأنشطة في القاعة.",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "مريم خليل",
+					"role": "تنسيق المتطوعين",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": "@media:charity-portrait",
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "سامي أحمد",
+					"role": "البرامج",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "سأ",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "رنا حسن",
+					"role": "القاعة والحديقة",
+					"bio": "تواصل معنا لترتيب زيارتك إلى القاعة.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"initials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/attend/2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"rtl-orphans": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/3"
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Agnès Blanc",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/4"
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Rocha",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/5"
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Marion Lake",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/6"
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Juan Gutiérrez",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/7"
+					}
+				},
+				{
+					"id": "item-9",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Carter Green",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/8"
+					}
+				},
+				{
+					"id": "item-10",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mara Ellison",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/9"
+					}
+				},
+				{
+					"id": "item-11",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Daniel Kirk",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/10"
+					}
+				}
+			]
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"slim-grid": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Convener",
+					"bio": "Brings local groups together to share a venue.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Programme chair",
+					"bio": "Plans the two days of talks and workshops.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Workshop host",
+					"bio": "Hosts the session on welcoming first-time visitors.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Venue host",
+					"bio": "Opens the hall and leads the building walk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/people/3"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
 		}
 	}
 }
