@@ -1,4 +1,65 @@
 {
+	"at-the-hall": {
+		"props": {
+			"eyebrow": "Shared table",
+			"heading": "Plan your visit",
+			"lead": "Join us for soup and bread. If you’d like to help make lunch, come an hour or two early.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Entrance",
+					"value": "Use the door on the garden side of the hall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			],
+			"actionLabel": "Ask about lunch",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
 	"with-action": {
 		"props": {
 			"eyebrow": "Riverside Hall",
@@ -588,6 +649,916 @@
 					"maxWidth": "160px"
 				}
 			}
+		}
+	},
+	"label-small": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Entrance",
+					"value": "Use the door on the garden side of the hall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:labelShare": 20
+				}
+			}
+		}
+	},
+	"label-wide": {
+		"props": {
+			"items": [
+				{
+					"id": "i-Phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Places",
+					"label": "Places",
+					"value": "Come in and take a seat.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Cooking",
+					"label": "What to bring",
+					"value": "Bring an apron if you have one. We have spares.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Bicycles",
+					"label": "Bicycles",
+					"value": "Lock your bike by the side entrance.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Changes",
+					"label": "Changes",
+					"value": "Visit the programme page before leaving home.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme"
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:labelShare": 45
+				}
+			}
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"three-facts": {
+		"props": {
+			"heading": "Wednesday lunch",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"four-facts": {
+		"props": {
+			"heading": "Wednesday lunch",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Entrance",
+					"value": "Use the door on the garden side of the hall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"five-facts": {
+		"props": {
+			"heading": "Wednesday lunch",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Entrance",
+					"value": "Use the door on the garden side of the hall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"six-facts": {
+		"props": {
+			"heading": "Wednesday lunch",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Entrance",
+					"value": "Use the door on the garden side of the hall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "i-Phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"seven-facts": {
+		"props": {
+			"heading": "Wednesday lunch",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Entrance",
+					"value": "Use the door on the garden side of the hall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "i-Phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Places",
+					"label": "Places",
+					"value": "Come in and take a seat.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"eight-facts": {
+		"props": {
+			"heading": "Wednesday lunch",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Entrance",
+					"value": "Use the door on the garden side of the hall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "i-Phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Places",
+					"label": "Places",
+					"value": "Come in and take a seat.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Cooking",
+					"label": "What to bring",
+					"value": "Bring an apron if you have one. We have spares.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"ten-facts": {
+		"props": {
+			"heading": "Wednesday lunch",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Entrance",
+					"value": "Use the door on the garden side of the hall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					}
+				},
+				{
+					"id": "i-Phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Places",
+					"label": "Places",
+					"value": "Come in and take a seat.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Cooking",
+					"label": "What to bring",
+					"value": "Bring an apron if you have one. We have spares.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Bicycles",
+					"label": "Bicycles",
+					"value": "Lock your bike by the side entrance.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Changes",
+					"label": "Changes",
+					"value": "Visit the programme page before leaving home.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/programme"
+					},
+					"emphasis": "plain"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"no-label": {
+		"props": {
+			"items": [
+				{
+					"id": "i-",
+					"label": "",
+					"value": "You can join the queue at either end of the hall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Millbrook Community Hall\n12 Cedar Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Wednesdays, 12:00–14:00\nCooking starts at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "item-3",
+					"label": "Cooking",
+					"value": "Meet by the kitchen at 10:00.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"note": {
+		"props": {
+			"heading": "Wednesday lunch",
+			"lead": "",
+			"items": [
+				{
+					"id": "i-",
+					"label": "",
+					"value": "Questions about the room? Ask us before you visit.",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "accent"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"missing-values": {
+		"props": {
+			"items": [
+				{
+					"id": "i-Address",
+					"label": "Address",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Cost",
+					"label": "Cost",
+					"value": " ",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				}
+			],
+			"actionLabel": "Visit",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"just-action": {
+		"props": {
+			"items": [],
+			"actionLabel": "Call the hall",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550134"
+			}
+		}
+	},
+	"incomplete-action": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": "Go",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"tiny-numbers": {
+		"props": {
+			"items": [
+				{
+					"id": "i-Room number",
+					"label": "Room number",
+					"value": "1",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/room"
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-Office",
+					"label": "Office",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "i-Quick access document translated into Norwegian",
+					"label": "Quick access document translated into Norwegian",
+					"value": "BesøksinformasjonOgTilgjengelighetForBevegelseshemmede.pdf",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/guide"
+					},
+					"emphasis": "accent"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "خطّط لزيارتك",
+			"lead": "تعال وتناول الغداء معنا.",
+			"items": [
+				{
+					"id": "i-المكان",
+					"label": "المكان",
+					"value": "قاعة الحي\n١٢ شارع الأرز",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "i-الوقت",
+					"label": "الوقت",
+					"value": "الأربعاء، 12:00–14:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "i-الدخول",
+					"label": "الدخول",
+					"value": "الدخول مجاني.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-البريد الإلكتروني",
+					"label": "البريد الإلكتروني",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-الهاتف",
+					"label": "الهاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				}
+			],
+			"actionLabel": "أرسل رسالة",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		}
+	},
+	"rtl-grid": {
+		"lang": "ar",
+		"props": {
+			"heading": "خطّط لزيارتك",
+			"lead": "تعال وتناول الغداء معنا.",
+			"items": [
+				{
+					"id": "i-المكان",
+					"label": "المكان",
+					"value": "قاعة الحي\n١٢ شارع الأرز",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/directions"
+					},
+					"emphasis": "brand"
+				},
+				{
+					"id": "i-الوقت",
+					"label": "الوقت",
+					"value": "الأربعاء، 12:00–14:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "accent"
+				},
+				{
+					"id": "i-الدخول",
+					"label": "الدخول",
+					"value": "الدخول مجاني.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-البريد الإلكتروني",
+					"label": "البريد الإلكتروني",
+					"value": "hello@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hello@openhands.example"
+					},
+					"emphasis": "plain"
+				},
+				{
+					"id": "i-الهاتف",
+					"label": "الهاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					},
+					"emphasis": "plain"
+				}
+			],
+			"actionLabel": "أرسل رسالة",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
 		}
 	}
 }

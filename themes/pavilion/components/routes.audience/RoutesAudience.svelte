@@ -424,6 +424,7 @@
 	}
 	/* The ring sits inside the cell, where the panel's clipping cannot cut it. */
 	:where(.routes__item) :global(.routes__route:where(:focus-visible)) {
+		outline-color: currentColor;
 		outline-offset: -4px;
 		border-radius: 0;
 	}
