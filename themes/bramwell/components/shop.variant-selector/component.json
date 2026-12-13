@@ -2,7 +2,7 @@
 	"componentId": "shop.variant-selector",
 	"contractVersion": 1,
 	"name": "Variant selector",
-	"description": "The options of the product in the Product details section around it, as buttons, dropdowns or swatches. Sold-out and unavailable choices say so.",
+	"description": "Offer the available choices as buttons, dropdowns or labelled swatches. Add a link to a size, finish or compatibility guide. Place in Product details with your own blocks.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -16,7 +16,23 @@
 	],
 	"icon": "list-checks",
 	"insertAs": "element",
-	"properties": {},
+	"properties": {
+		"guideLabel": {
+			"type": "string",
+			"label": "Guide label",
+			"default": "",
+			"maxLength": 100,
+			"description": "Add a destination to publish the guide."
+		},
+		"guideLink": {
+			"type": "link",
+			"label": "Guide link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -75,6 +91,15 @@
 				"width",
 				"height"
 			]
+		},
+		"guide": {
+			"nodeId": "guide",
+			"label": "Guide label",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -94,5 +119,39 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"guideLabel": {
+			"has": [
+				"guideLink"
+			]
+		}
+	},
+	"copyFields": [
+		"guideLabel"
+	],
+	"paint": {
+		"tag": "div",
+		"part": "root",
+		"classes": [
+			"variant-selector"
+		],
+		"children": [
+			{
+				"tag": "span",
+				"classes": [
+					"variant-selector__guide"
+				],
+				"part": "guide",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "guideLabel"
+				}
+			}
+		]
 	}
 }

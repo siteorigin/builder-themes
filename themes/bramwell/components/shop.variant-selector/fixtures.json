@@ -1,1 +1,86 @@
-{}
+{
+	"buttons-and-guide": {
+		"variants": {
+			"presentation": "buttons"
+		},
+		"props": {
+			"guideLabel": "Compare sizes and finishes",
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			}
+		}
+	},
+	"dropdown-guide": {
+		"variants": {
+			"presentation": "dropdowns"
+		},
+		"props": {
+			"guideLabel": "Which size is right for my installation?",
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			}
+		}
+	},
+	"swatches-guide": {
+		"variants": {
+			"presentation": "swatches"
+		},
+		"props": {
+			"guideLabel": "Compare sizes and finishes",
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			}
+		}
+	},
+	"no-link": {
+		"variants": {
+			"presentation": "buttons"
+		},
+		"props": {
+			"guideLabel": "Choose a finish",
+			"guideLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"no-label": {
+		"variants": {
+			"presentation": "swatches"
+		},
+		"props": {
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			}
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"presentation": "dropdowns"
+		},
+		"props": {
+			"guideLabel": "Compare the full set of sizes and finishes, with measurements and installation drawings",
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"presentation": "swatches"
+		},
+		"props": {
+			"guideLabel": "دليل المقاسات والألوان",
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			}
+		}
+	}
+}
