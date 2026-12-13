@@ -318,9 +318,9 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 @media (hover: hover) { :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
-.so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
-/* On a touch screen a text button is still a 44px target: the extra height is padding, centred on its words. */
-@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
+.so-btn--text { min-width: 44px; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
+/* On touch screens leave the extra padding on a text button even when the label wraps. */
+@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }

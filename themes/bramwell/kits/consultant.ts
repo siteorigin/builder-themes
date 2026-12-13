@@ -144,7 +144,7 @@ function theQueue(b: ContentBuilder): string[] {
           b.text('gone-title', 'h2', 'Now only the exceptions wait', { name: 'Heading', styles: { base: { color: '#F4F7F6', fontWeight: '600', customCss: 'font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, tablet: { customCss: 'font-size: 6vw; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, phone: { customCss: 'grid-column: 1; grid-row: 1; align-self: start; width: 49vw; padding-block: 9vw 7vw; padding-inline-start: var(--so-container-gutter); font-size: 7vw; line-height: 1; letter-spacing: -0.035em; text-wrap: balance' } } }),
           b.el('gone-more', 'div', { name: 'Example', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', color: '#F4F7F6' }, phone: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter'), customCss: 'grid-column: 1; grid-row: 2' } } }, [
             b.text('gone-text', 'p', 'At a regional installer, estimators now send quotes themselves, within limits the owner set.', { name: 'What happened', styles: { textStyle: tok('text.lead'), maxWidth: '24em', customCss: 'text-wrap: pretty' } }),
-            b.link('gone-link', entry('en_quotes'), 'Read the installer’s story', 'text', { name: 'Quoting case study', icon: 'arrow-right', styles: { customCss: 'color: inherit; min-height: 44px' } })
+            b.link('gone-link', entry('en_quotes'), 'Read the installer’s story', 'text', { name: 'Quoting case study', icon: 'arrow-right', styles: { customCss: 'color: inherit' } })
           ])
         ]), '1/1')
     ])
