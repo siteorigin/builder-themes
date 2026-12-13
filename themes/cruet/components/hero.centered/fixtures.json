@@ -80,5 +80,130 @@
 			"primaryLabel": "ランチのメニューを見る",
 			"primaryLink": { "type": "url", "target": "https://example.com/menu" }
 		}
+	},
+	"only-secondary": {
+		"props": {
+			"primaryLabel": "Unlinked action",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Find us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"primaryLabel": "Book a table",
+			"secondaryLabel": "Find us",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"no-labels": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"primaryLabel": "  ",
+			"secondaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/book"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"set-price": {
+		"props": {
+			"eyebrow": "Friday and Saturday",
+			"heading": "The supper menu",
+			"price": "Three courses · £28",
+			"lead": "Smoked trout, roast chicken with lemon, then the first apricot tart of summer.",
+			"headingEntrance": "words",
+			"primaryLabel": "Ask for a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/reserve"
+			},
+			"rulePlacement": "top"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:ruleSpacing": 150
+				}
+			}
+		}
+	},
+	"tight": {
+		"props": {
+			"eyebrow": "Saturday only",
+			"heading": "Brunch from nine",
+			"lead": "Eggs your way, a short pastry list and coffee that keeps coming.",
+			"note": "",
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"price": "£18 per person"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:ruleSpacing": 50
+				}
+			}
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أيام الأحد",
+			"heading": "غداء على الطاولة الطويلة",
+			"price": "ثلاثة أطباق · ٢٨ جنيهاً",
+			"lead": "من الظهر إلى الثالثة",
+			"note": "أخبرنا عن أي حساسية عند الطلب",
+			"primaryLabel": "احجز طاولة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/reserve"
+			},
+			"rulePlacement": "none"
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "brand"
+		}
+	},
+	"price-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"price": "A picnic for two, £25 including a bottle of pear juice and two slices of cake."
+		}
 	}
 }
