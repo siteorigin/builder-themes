@@ -72,5 +72,339 @@
 				}
 			}
 		}
+	},
+	"all-files": {
+		"props": {
+			"files": [
+				{
+					"id": "row-1",
+					"title": "Pattern 1",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Shoulder, sleeve and hem measurements for every size.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/size"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Pattern 2",
+					"format": "DOCX",
+					"size": "2.4 MB",
+					"description": "How to wash linen, brushed cotton and wool.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/wash"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "Pattern 3",
+					"format": "",
+					"size": "",
+					"description": "What to check when the parcel arrives.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/delivery"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "Pattern 4",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Shoulder, sleeve and hem measurements for every size.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/size"
+					}
+				},
+				{
+					"id": "row-5",
+					"title": "Pattern 5",
+					"format": "DOCX",
+					"size": "2.4 MB",
+					"description": "How to wash linen, brushed cotton and wool.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/wash"
+					}
+				},
+				{
+					"id": "row-6",
+					"title": "Pattern 6",
+					"format": "",
+					"size": "",
+					"description": "What to check when the parcel arrives.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/delivery"
+					}
+				},
+				{
+					"id": "row-7",
+					"title": "Pattern 7",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Shoulder, sleeve and hem measurements for every size.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/size"
+					}
+				},
+				{
+					"id": "row-8",
+					"title": "Pattern 8",
+					"format": "DOCX",
+					"size": "2.4 MB",
+					"description": "How to wash linen, brushed cotton and wool.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/wash"
+					}
+				},
+				{
+					"id": "row-9",
+					"title": "Pattern 9",
+					"format": "",
+					"size": "",
+					"description": "What to check when the parcel arrives.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/delivery"
+					}
+				},
+				{
+					"id": "row-10",
+					"title": "Pattern 10",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Shoulder, sleeve and hem measurements for every size.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/size"
+					}
+				},
+				{
+					"id": "row-11",
+					"title": "Pattern 11",
+					"format": "DOCX",
+					"size": "2.4 MB",
+					"description": "How to wash linen, brushed cotton and wool.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/wash"
+					}
+				},
+				{
+					"id": "row-12",
+					"title": "Pattern 12",
+					"format": "",
+					"size": "",
+					"description": "What to check when the parcel arrives.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/delivery"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"mark": "tile",
+			"tone": "inverse"
+		}
+	},
+	"plain": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Fit guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Shoulder, sleeve and hem measurements for every size.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/size"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Care by fabric",
+					"format": "DOCX",
+					"size": "2.4 MB",
+					"description": "How to wash linen, brushed cotton and wool.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/wash"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Delivery checklist",
+					"format": "",
+					"size": "",
+					"description": "What to check when the parcel arrives.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/delivery"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "single",
+			"mark": "text",
+			"tone": "muted"
+		}
+	},
+	"format": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "PrintedTemplatesForYourAutumnWardrobe",
+					"format": "OpenDocument",
+					"size": "1234567890bytes",
+					"description": "Shoulder, sleeve and hem measurements for every size.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/size"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"mark": "tile",
+			"tone": "default"
+		}
+	},
+	"mixed": {
+		"props": {
+			"files": [
+				{
+					"id": "row-0",
+					"title": "Fit guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Shoulder, sleeve and hem measurements for every size.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/size"
+					}
+				},
+				{
+					"id": "row-1",
+					"title": "Care by fabric",
+					"format": "DOCX",
+					"size": "2.4 MB",
+					"description": "How to wash linen, brushed cotton and wool.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/wash"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Fit guide",
+					"format": "PDF",
+					"size": "",
+					"description": "Shoulder, sleeve and hem measurements for every size.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"title": " ",
+					"format": "",
+					"size": "",
+					"description": "What to check when the parcel arrives.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/delivery"
+					}
+				}
+			],
+			"linkedOnly": true
+		},
+		"variants": {
+			"layout": "grid",
+			"mark": "text",
+			"tone": "default"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Fit guide",
+					"format": "PDF",
+					"size": "",
+					"description": "Shoulder, sleeve and hem measurements for every size.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Care by fabric",
+					"format": "PDF",
+					"size": "",
+					"description": "How to wash linen, brushed cotton and wool.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Delivery checklist",
+					"format": "PDF",
+					"size": "",
+					"description": "What to check when the parcel arrives.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"linkedOnly": true
+		},
+		"variants": {
+			"layout": "single",
+			"mark": "text",
+			"tone": "inverse"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "دليل المقاسات",
+					"format": "PDF",
+					"size": "١٨٠ كيلوبايت",
+					"description": "بإمكانك زيارة المعرض ٩:٣٠–١٧:٣٠",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/size"
+					}
+				}
+			],
+			"heading": "العناية بالملابس"
+		},
+		"variants": {
+			"layout": "single",
+			"mark": "tile",
+			"tone": "inverse"
+		},
+		"lang": "ar"
 	}
 }

@@ -1,8 +1,8 @@
 {
 	"componentId": "block.callout",
 	"contractVersion": 1,
-	"name": "Callout box",
-	"description": "A tinted box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Shop notice",
+	"description": "Keep a short piece of buying advice near a choice. Set it beside an icon, on a rule or across a strip, with an optional button or text link.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -13,25 +13,40 @@
 		"offer",
 		"cta",
 		"box",
-		"block"
+		"block",
+		"notice",
+		"fit",
+		"returns",
+		"buying guide"
 	],
 	"icon": "badge-info",
 	"properties": {
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "info"
+			"default": "ruler",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "note"
+					}
+				}
+			]
 		},
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short heading",
-			"sampleDefault": true
+			"default": "Between two sizes?",
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,22 +83,48 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "A sentence or two about the note, offer or next step.",
+			"default": "Measure a shirt you already own. If you plan to wear a jumper underneath, leave a little extra room.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 680
 		},
 		"actionLabel": {
 			"type": "string",
-			"label": "Button label",
-			"default": ""
+			"label": "Action label",
+			"default": "",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
-			"label": "Button link",
+			"label": "Action link",
 			"default": {
 				"type": "none",
 				"target": ""
 			}
+		},
+		"appearance": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Button"
+				},
+				{
+					"value": "text",
+					"label": "Text link"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "strip"
+					},
+					"value": "text"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -99,18 +140,18 @@
 			"tag": "div",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
 					"kind": "element",
 					"id": "content",
 					"tag": "div",
 					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
 						{
 							"kind": "text",
 							"id": "heading",
@@ -143,7 +184,7 @@
 							},
 							"appearance": "primary",
 							"when": {
-								"$prop": "actionLabel"
+								"$prop": "actionLink"
 							}
 						}
 					]
@@ -171,7 +212,8 @@
 				"transitionEasing",
 				"gap",
 				"maxWidth",
-				"minHeight"
+				"minHeight",
+				"hidden"
 			]
 		},
 		"icon": {
@@ -208,11 +250,21 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button",
+			"label": "Action",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"textStyle"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -232,18 +284,40 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "note",
+			"options": {
+				"note": {
+					"label": "Beside an icon"
+				},
+				"line": {
+					"label": "On a rule"
+				},
+				"strip": {
+					"label": "Across a strip"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "A dental clinic’s note for new patients",
+			"description": "Help someone choose a shirt size.",
 			"props": {
-				"icon": "stethoscope",
-				"heading": "Note: arrive ten minutes early for your first visit",
-				"text": "We need a few minutes to check your details. Parking is free behind the practice.",
-				"actionLabel": ""
+				"heading": "Between two sizes?",
+				"text": "Measure a shirt you already own. If you plan to wear a jumper underneath, leave a little extra room.",
+				"icon": "ruler"
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }
