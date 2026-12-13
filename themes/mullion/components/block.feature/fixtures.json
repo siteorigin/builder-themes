@@ -11,12 +11,12 @@
 	"picture": {
 		"props": {
 			"image": {
-				"assetId": "@media:ar-studio-1",
-				"alt": ""
+				"assetId": "@media:in-materials",
+				"alt": "Oak, blue limewash, linen and stone samples laid out beside a brass offcut"
 			},
 			"title": "Samples you can hold",
 			"badge": "",
-			"description": "Fabric, timber and tile samples arrive in a box for each room, so you choose them in your own light rather than ours.",
+			"description": "Choose the fabric, timber and tiles for each room in your own light. We send the samples to your home.",
 			"linkLabel": "How sampling works",
 			"link": {
 				"type": "url",
@@ -117,6 +117,55 @@
 	"empty": {
 		"props": {
 			"badge": "",
+			"description": "",
+			"title": "",
+			"icon": ""
+		}
+	},
+	"square": {
+		"variants": {
+			"shape": "square",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ph-ceramics-1",
+				"alt": "Two shades of glaze on handmade stoneware"
+			},
+			"title": "Tableware",
+			"badge": "Autumn collection",
+			"description": "A set of nesting bowls made from the same clay, with two glazes and a dry foot."
+		}
+	},
+	"upright": {
+		"variants": {
+			"shape": "upright",
+			"fit": "contain",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ph-ceramics-2",
+				"alt": "Stoneware vessel with a bare branch"
+			},
+			"title": "Branch vase",
+			"badge": "Stoneware, 2026",
+			"description": "The rim rolls out just enough to hold one long stem."
+		}
+	},
+	"unlinked": {
+		"props": {
+			"linkLabel": "Book a visit",
+			"link": {
+				"type": "none"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"title": "",
+			"badge": "",
+			"linkLabel": "",
 			"description": ""
 		}
 	}

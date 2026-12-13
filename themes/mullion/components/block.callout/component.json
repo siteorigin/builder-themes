@@ -1,8 +1,8 @@
 {
 	"componentId": "block.callout",
 	"contractVersion": 1,
-	"name": "Callout box",
-	"description": "A box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Callout",
+	"description": "A ruled note, with an optional icon, label and action. Place it beside an article or use it to draw attention to a booking date.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -69,7 +69,7 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "Every project starts with a conversation. Tell us about the place and the timing, and we will reply within two working days.",
+			"default": "Send us a few lines about the site and your timing. We’ll suggest a date for a first visit.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -93,6 +93,17 @@
 		"text",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"content",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -145,6 +156,90 @@
 			]
 		}
 	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"callout"
+		],
+		"part": "root",
+		"rules": {
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"callout__eyebrow"
+				],
+				"part": "eyebrow",
+				"rules": {
+					"base": {
+						"textStyle": "text.eyebrow",
+						"opacity": 0.78
+					}
+				},
+				"text": {
+					"prop": "eyebrow"
+				}
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"callout__content"
+				],
+				"part": "content",
+				"children": [
+					{
+						"tag": "h3",
+						"classes": [
+							"callout__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.h3"
+							}
+						},
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"callout__text"
+						],
+						"part": "text",
+						"rules": {
+							"base": {
+								"textStyle": "text.body",
+								"opacity": 0.78
+							}
+						},
+						"text": {
+							"prop": "text"
+						}
+					}
+				]
+			}
+		]
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -169,9 +264,18 @@
 		},
 		"icon": {
 			"nodeId": "icon",
-			"label": "Icon and rule",
+			"label": "Icon",
 			"styleControls": [
 				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"content": {
@@ -205,7 +309,12 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius"
 			]
 		}
 	},
@@ -216,13 +325,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Tinted"
+					"label": "Match the section"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Icon position",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Beside the note"
+				},
+				"stack": {
+					"label": "Above the note"
 				}
 			}
 		}

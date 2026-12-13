@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A service or project in one column, with a framed picture or small icon, heading, caption and optional link.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,8 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "file-text"
+			"default": "file-text",
+			"description": "Appears when there is no picture. Clear it for words alone."
 		},
 		"image": {
 			"type": "image",
@@ -70,13 +71,13 @@
 		},
 		"badge": {
 			"type": "string",
-			"label": "Badge",
+			"label": "Caption",
 			"default": ""
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "You see the scope, the timing and the price in writing before any work begins, so there are no surprises later.",
+			"default": "We agree on the work, timing and cost in writing before we begin.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -101,6 +102,16 @@
 		"image",
 		"linkLabel"
 	],
+	"shownWhen": {
+		"linkLabel": {
+			"parts": [
+				[
+					"root",
+					"link"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -170,6 +181,81 @@
 			]
 		}
 	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"feature"
+		],
+		"part": "root",
+		"rules": {
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "h3",
+				"classes": [
+					"feature__title"
+				],
+				"part": "title",
+				"rules": {
+					"base": {
+						"textStyle": "text.h3"
+					}
+				},
+				"text": {
+					"prop": "title",
+					"tagProp": "headingLevel"
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"feature__badge"
+				],
+				"part": "badge",
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"opacity": 0.78
+					}
+				},
+				"text": {
+					"prop": "badge"
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"feature__description"
+				],
+				"part": "description",
+				"rules": {
+					"base": {
+						"textStyle": "text.body",
+						"opacity": 0.78
+					}
+				},
+				"text": {
+					"prop": "description"
+				}
+			}
+		]
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -201,11 +287,20 @@
 				"height"
 			]
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background",
+				"border"
+			]
+		},
 		"image": {
 			"nodeId": "image",
 			"label": "Picture",
 			"styleControls": [
-				"aspectRatio",
 				"objectPosition",
 				"scale",
 				"transition",
@@ -224,12 +319,11 @@
 		},
 		"badge": {
 			"nodeId": "badge",
-			"label": "Badge",
+			"label": "Caption",
 			"styleControls": [
+				"textStyle",
 				"color",
-				"background",
-				"border",
-				"paddingInline"
+				"maxWidth"
 			]
 		},
 		"description": {
@@ -243,7 +337,12 @@
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Link"
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -253,7 +352,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Match the section"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -262,7 +361,39 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
+				}
+			}
+		},
+		"shape": {
+			"label": "Frame shape",
+			"prop": "variant_shape",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"upright": {
+					"label": "Upright"
+				}
+			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"clippedPictures": [
+		"image"
+	]
 }

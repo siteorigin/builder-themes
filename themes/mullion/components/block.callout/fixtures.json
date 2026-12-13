@@ -95,7 +95,58 @@
 	},
 	"empty": {
 		"props": {
-			"text": ""
+			"eyebrow": "",
+			"heading": "",
+			"icon": "",
+			"text": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none"
+			}
+		}
+	},
+	"stacked": {
+		"variants": {
+			"tone": "muted",
+			"layout": "stack"
+		},
+		"props": {
+			"eyebrow": "Open studio",
+			"heading": "Bring a plan or a photo",
+			"icon": "calendar",
+			"text": "We set Friday afternoons aside to talk through new projects. The first conversation takes half an hour.",
+			"actionLabel": "Ask for a Friday appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/visits"
+			}
+		}
+	},
+	"rtl-stacked": {
+		"lang": "ar",
+		"props": {
+			"heading": "الاستشارة الأولى مجانية",
+			"text": "أخبرنا عن الغرف التي تفكر فيها وسنقترح الخطوة التالية المناسبة، دون أي التزام.",
+			"actionLabel": "احجز مكالمة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"eyebrow": "Visits",
+			"heading": "The print room",
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "none"
+			},
+			"text": "Ask to see a proof in daylight."
 		}
 	}
 }

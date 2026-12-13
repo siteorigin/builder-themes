@@ -13,8 +13,6 @@ import type { ContrastPair } from '@shared/contrast';
  * edges of the fields to put right, are drawn in Errors on the light grounds and in Errors on dark sections
  * in dark ones; an edge needs 3:1, as a focus outline does.
  */
-/** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
-const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
 /** The surface under a field, a sheet of questions or a contact form on a dark section. */
 const darkField = { mix: ['color.on-inverse', 7, 'color.inverse'] as [string, number, string] };
 
@@ -40,6 +38,7 @@ export const MULLION_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `secondary-button-edge-${bg.slice(6)}`, use: `Secondary button edges on ${label}`, fg: 'color.button-secondary-edge', bg, state: 'rest', group: 'secondary-button-edge', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `text-${bg.slice(6)}`, use: `Text on ${label}`, fg: 'color.text', bg, state: 'rest', group: 'text' })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `muted-${bg.slice(6)}`, use: `Muted text on ${label}`, fg: 'color.muted', bg, state: 'rest', group: 'muted' })),
+  ...grounds.map(([bg, label]): ContrastPair => ({ id: `block-quiet-${bg.slice(6)}`, use: `Captions and notes on ${label}`, fg: 'color.text', bg, state: 'rest', group: 'text', opacity: 0.78 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `focus-${bg.slice(6)}`, use: `Keyboard focus outline on ${label}`, fg: 'color.focus', bg, state: 'rest', group: 'focus', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `control-edge-${bg.slice(6)}`, use: `Control edges on ${label}`, fg: 'color.text', bg, state: 'rest', group: 'control-edge', fixable: false, min: 3, opacity: 0.6 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-${bg.slice(6)}`, use: `Error messages on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error', fixable: false })),
@@ -67,9 +66,5 @@ export const MULLION_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   { id: 'search-match', use: 'Highlighted search terms on the page', fg: 'color.text', bg: { mix: ['color.accent', 28, 'color.background'] }, state: 'rest', group: 'text' },
   { id: 'search-match-soft', use: 'Highlighted search terms on alternate sections', fg: 'color.text', bg: { mix: ['color.accent', 28, 'color.surface-alt'] }, state: 'rest', group: 'text' },
-  { id: 'search-match-dark', use: 'Highlighted search terms on dark sections', fg: 'color.on-inverse', bg: { mix: ['color.accent', 28, 'color.inverse'] }, state: 'rest', group: 'dark-text' },
-  { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
-  { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
-  { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },
-  { id: 'callout-focus', use: 'Keyboard focus outline in callout boxes', fg: 'color.focus', bg: calloutTint, state: 'rest', group: 'focus', fixable: false, min: 3 }
+  { id: 'search-match-dark', use: 'Highlighted search terms on dark sections', fg: 'color.on-inverse', bg: { mix: ['color.accent', 28, 'color.inverse'] }, state: 'rest', group: 'dark-text' }
 ];
