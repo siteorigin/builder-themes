@@ -17,16 +17,18 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Your first Wednesday',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'An extra place is always set at the shared table. Here is what to expect at Millbrook Community Hall.',
 		items,
 		structuredData = true,
 		openFirst = false,
+		oneAtATime = false,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
 		variant_drawing = 'none',
+		variant_layout = 'beside',
 		so_text,
 		so_oi,
 		so_editing,
@@ -38,51 +40,61 @@
 	} = $props();
 
 	const action = $derived(has(actionLabel) && has(actionLink));
-	const pencil = $derived(variant_drawing === 'pencil' && (has(heading) || has(items)));
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || action || pencil);
+	// A native disclosure group belongs to this list alone, even on a page with several lists.
+	const uid = $props.id();
+	const questions = $derived((items ?? []).filter((item) => has(item.question) && has(item.answer)));
+	const pencil = $derived(variant_drawing === 'pencil' && has(heading));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || action);
 	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
-	const shown = $derived(hasIntro || has(items) || !!so_editing);
+	const shown = $derived(hasIntro || questions.length > 0 || !!so_editing);
 </script>
 
 {#if shown}
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, pencil && 'faq--pencil', so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, pencil && 'faq--pencil', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['faq__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['faq__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if action}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['faq__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
 				{#if pencil}
-		<svg class="faq__pencil" viewBox="0 0 320 590" aria-hidden="true">
-					<path class="faq__pencil-rubber" d="M26 252H94V268A34 34 0 0 1 26 268Z" />
-					<path class="faq__pencil-ferrule" d="M24 212H96V254H24Z" />
-					<path class="faq__pencil-groove" d="M24 226H96M24 240H96" />
-					<path class="faq__pencil-side" d="M60 214V160A102 102 0 1 1 234 232C198 268 174 300 174 356V400" />
-					<path class="faq__pencil-face" d="M60 214V160A102 102 0 1 1 234 232C198 268 174 300 174 356V400" />
-					<path class="faq__pencil-wood" d="M138 398Q150 412 162 398Q174 412 186 398Q198 412 210 398L174 494Z" />
-					<path class="faq__pencil-lead-point" d="M161 460H187L174 494Z" />
-					<path class="faq__pencil-dot" d="M174 522C190 520 199 531 197 544 195 558 183 566 170 564 156 562 149 551 151 539 153 527 163 522 176 522" /><path class="faq__pencil-scribble" d="M160 534C172 528 186 532 186 543 186 554 168 558 163 548 159 539 172 536 176 543" />
-				</svg>
+					<svg class="faq__pencil" viewBox="0 0 320 590" aria-hidden="true">
+						<path class="faq__pencil-rubber" d="M26 252H94V268A34 34 0 0 1 26 268Z" />
+						<path class="faq__pencil-ferrule" d="M24 212H96V254H24Z" />
+						<path class="faq__pencil-groove" d="M24 226H96M24 240H96" />
+						<path class="faq__pencil-side" d="M60 214V160A102 102 0 1 1 234 232C198 268 174 300 174 356V400" />
+						<path class="faq__pencil-face" d="M60 214V160A102 102 0 1 1 234 232C198 268 174 300 174 356V400" />
+						<path class="faq__pencil-wood" d="M138 398Q150 412 162 398Q174 412 186 398Q198 412 210 398L174 494Z" />
+						<path class="faq__pencil-lead-point" d="M161 460H187L174 494Z" />
+						<path class="faq__pencil-dot" d="M174 522C190 520 199 531 197 544 195 558 183 566 170 564 156 562 149 551 151 539 153 527 163 522 176 522" />
+						<path class="faq__pencil-scribble" d="M160 534C172 528 186 532 186 543 186 554 168 558 163 548 159 539 172 536 176 543" />
+					</svg>
 				{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if questions.length}
 			<div class={['faq__list', so_o?.list]}>
-				{#each items as item, n (item.id)}
-					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]} open={openFirst && n === 0}>
-						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-						</summary>
-						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-						</div>
-					</details>
+				{#each items as item (item.id)}
+					{#if questions.includes(item)}
+						<details
+							class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}
+							name={oneAtATime ? `faq-${uid}` : undefined}
+							open={openFirst && item === questions[0]}
+						>
+							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+							</summary>
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</div>
+						</details>
+					{/if}
 				{/each}
 			</div>
 		{/if}
@@ -95,6 +107,7 @@
 		--faq-rule: var(--so-color-border);
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		overflow-wrap: anywhere;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		/* With a minimum height taller than the content, the content sits in the middle. */
@@ -123,6 +136,10 @@
 		margin-inline: auto;
 	}
 
+	.faq__inner:where(.faq--layout-stacked *) {
+		max-width: var(--so-container-reading);
+	}
+
 	.faq__intro {
 		display: flex;
 		flex-direction: column;
@@ -145,11 +162,11 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.faq__lead {
 		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
+		max-width: 33em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -195,9 +212,9 @@
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h3-tracking);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	/* The mark: a plus drawn from two bars, which loses its upright bar when the row is open. */
 	.faq__summary::after {
@@ -226,22 +243,22 @@
 
 	.faq__answer {
 		max-width: 62ch;
-		padding-block-end: var(--so-space-lg);
+		padding-block-end: var(--so-space-md);
 	}
 
 	@media (min-width: 768px) {
-		.faq__inner {
+		.faq__inner:where(.faq--layout-beside *) {
 			flex-direction: row;
 			align-items: flex-start;
 		}
-		:where(.faq__inner > .faq__intro) {
+		:where(.faq--layout-beside .faq__inner > .faq__intro) {
 			flex: var(--faq-split) 1 0;
 		}
-		:where(.faq__inner > .faq__list) {
+		:where(.faq--layout-beside .faq__inner > .faq__list) {
 			flex: calc(12 - var(--faq-split)) 1 0;
 		}
 		/* A list with no heading beside it keeps the whole width. */
-		:where(.faq__inner > .faq__list:first-child) {
+		:where(.faq--layout-beside .faq__inner > .faq__list:first-child) {
 			flex: 1 1 0;
 		}
 	}
@@ -289,7 +306,7 @@
 
 	:where(.faq__intro) :global(.faq__action) {
 		align-self: flex-start;
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 	}
 	:where(.faq--tone-opening .faq__intro) :global(.faq__action) {
 		--so-btn-bg: var(--so-color-board-action, var(--so-color-brand));
@@ -305,17 +322,17 @@
 		container-type: inline-size;
 		position: relative;
 		min-height: 13rem;
-		padding-inline-end: 7.5rem;
+		padding-inline-end: min(34vw, 7.5rem);
 	}
 	.faq__heading:where(.faq--pencil *) {
-		font-size: min(var(--so-text-h1-size), 15cqi);
-		overflow-wrap: break-word;
+		font-size: clamp(var(--so-text-h2-size), 15cqi, var(--so-text-h1-size));
+		overflow-wrap: anywhere;
 	}
 	.faq__pencil {
 		position: absolute;
 		inset-block-start: 0;
 		inset-inline-end: 0;
-		width: 7rem;
+		width: min(31vw, 7rem);
 		height: auto;
 		fill: none;
 		stroke-linejoin: round;
@@ -358,13 +375,13 @@
 		stroke-linecap: round;
 	}
 	@media (min-width: 768px) {
-		.faq__intro:where(.faq--pencil *) {
+		.faq__intro:where(.faq--pencil.faq--layout-beside *) {
 			padding-inline-end: 0;
 		}
-		.faq__heading:where(.faq--pencil *) {
-			font-size: min(var(--so-text-h1-size), 13cqi);
+		.faq__heading:where(.faq--pencil.faq--layout-beside *) {
+			font-size: clamp(var(--so-text-h2-size), 13cqi, var(--so-text-h1-size));
 		}
-		.faq__pencil {
+		.faq__pencil:where(.faq--layout-beside *) {
 			position: static;
 			width: min(100%, 18rem);
 			margin-block-start: var(--so-space-md);
