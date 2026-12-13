@@ -239,14 +239,14 @@ strength of its column rules (`border.column`); Ink only also rules between sect
 Each kit ships in a look of its own, shared with no other kit, and opens on a first screen of its own composition, its
 loudest mark its own: the Review on its issue's cover, the lead story as its line over five great spans of the
 bridge, whole in the first screen, the
-Newsletter on a navy letter ("Dear gardener") signed at its foot, a tall field the color of its paper under it and a sun print of fennel opposite, or under the field on a phone (the field takes that side with no picture), the Institute on a statement over one rent at
-poster size and its bar figure. Inside, a page opens on its own business instead of a title band:
+Newsletter on a navy letter ("Dear gardener") signed at its foot, a tall field the color of its paper under it and a sun print of fennel opposite, or under the field on a phone (the field takes that side with no picture), the Institute on its city as rings round the
+terminal, drawn to scale on the brand color, the dearest rent in the one solid ring. Inside, a page opens on its own business instead of a title band:
 
 - Review: About is a spread (title beside the editor's letter), Issues the issue numbers as giant numerals, Subscribe the
   rates as headlines over the questions as a printed notice, Letters the form as a postcard with its postscript.
 - Newsletter: About a navy head with its own print over the letter, whose first sentence is as large as a headline, Sponsor the Fridays themselves as the rates, after a sample of the
   paragraph sold, Questions the readers and the writer answering each other across the page.
-- Institute: People five sentences, one a person, Data the city as rings round the terminal, to scale,
+- Institute: People five sentences, one a person, Data ten years of rents as four lines that cross, the cheapest streets now the dearest,
   each with its rent, over the tables with their sources in the margin and the newest year large,
   Contact a correction to finish as a sentence, then its desks.
 
@@ -263,7 +263,7 @@ a sentence of its own: the Review's four months, the Newsletter's "Until Friday,
 - `newsletter` (Newsprint): Fieldnotes, a fictional weekly email newsletter by one writer on gardening and weather. Pages: home (a
   sign-up as its lead, then the issues as a dated index), Archive (numbered issues, a collection), About, Sponsor (rates and the
   arrangement in numbers), FAQ. Collection: issues.
-- `institute` (Late edition): Harbour Policy Lab, a fictional five-person research group. Pages: home (a statement hero, a bar figure, then
+- `institute` (Late edition): Harbour Policy Lab, a fictional five-person research group. Pages: home (the city as rings round the terminal, each with its rent, then
   recent reports as an index, how the work is done on the soft paper, and a sign-up), Reports (collection, an entry with tables and figures), People (staff box), Data (tables with sources),
   Contact. Collection: reports.
 
