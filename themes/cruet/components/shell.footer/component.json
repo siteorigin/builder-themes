@@ -276,7 +276,7 @@
 			"default": [],
 			"max": 6,
 			"titleField": "label",
-			"description": "Add a label and destination for each policy, such as privacy or accessibility. These sit beside the copyright."
+			"description": "Add a label and destination for each policy, such as privacy or accessibility. A label without a link stays plain text."
 		},
 		"social": {
 			"type": "list",
@@ -563,9 +563,6 @@
 			]
 		},
 		"legal.label": {
-			"has": [
-				"legal.link"
-			],
 			"parts": [
 				[
 					"root",

@@ -51,12 +51,13 @@
 	/** Whether a link goes to the page being shown. */
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
 
-	// Keep plain addresses, opening times and page names. An icon or policy link needs a destination.
+	// Keep plain addresses, opening times and page names. An icon on its own needs a destination.
 	const namedItems = (items) => Array.isArray(items) ? items.filter((item) => has(item?.label)) : [];
 	const details = $derived(namedItems(contact));
-	const policies = $derived(namedItems(legal).filter((item) => has(item.link)));
+	const policies = $derived(namedItems(legal));
 	const profiles = $derived(namedItems(social).filter((item) => has(item.icon) && has(item.link)));
 	const oneRow = $derived(variant_layout === 'minimal');
+	const showHeadings = $derived(!oneRow && has(links));
 	/**
 	 * The columns of page links: each one that has links, in order, under its heading and named by it for screen
 	 * readers (by its number while it has none). A link with no column of its own is in the first. One row is a single
@@ -76,7 +77,7 @@
 	});
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
-	const contactShown = $derived(details.length > 0 && !oneRow);
+	const contactShown = $derived(!oneRow && has(contact) && details.length > 0);
 	const aboutShown = $derived(logoShown || named || has(tagline) || profiles.length > 0);
 	const printShown = $derived(has(copyright) || policies.length > 0);
 	// The letters of the name's longest word: scale down to the heading size, then let the name wrap.
@@ -112,7 +113,7 @@
 				{/if}
 				{#each columns as column (column.key)}
 					<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
-						{#if has(column.heading) && !oneRow}
+						{#if has(column.heading) && showHeadings}
 							{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
 							{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
 							{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
