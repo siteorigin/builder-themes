@@ -2,7 +2,7 @@
 	"componentId": "media.work",
 	"contractVersion": 1,
 	"name": "Work at its own size",
-	"description": "Hang a print at its own scale alongside others on the same wall, or show it whole at the available width. The label gives its title, dimensions and series.",
+	"description": "Hang a work at its own scale or put its label and price beside it in a ruled list. The picture stays whole at either size.",
 	"category": "media",
 	"tags": [
 		"art",
@@ -13,7 +13,9 @@
 		"scale",
 		"wall",
 		"index",
-		"picture"
+		"picture",
+		"catalogue",
+		"price"
 	],
 	"icon": "image",
 	"properties": {
@@ -92,6 +94,13 @@
 			"maxLength": 144,
 			"default": ""
 		},
+		"price": {
+			"type": "string",
+			"label": "Price or buying note",
+			"description": "Include the currency, or a short note such as Price on request.",
+			"default": "",
+			"maxLength": 96
+		},
 		"link": {
 			"type": "link",
 			"label": "Link",
@@ -159,6 +168,34 @@
 							"label": "Small works"
 						}
 					]
+				},
+				"pictureShare": {
+					"css": "--work-share",
+					"kind": "number",
+					"label": "Picture columns in a row",
+					"description": "Out of twelve columns. A small screen keeps room for the label.",
+					"min": 1,
+					"max": 4,
+					"step": 1,
+					"default": 2,
+					"presets": [
+						{
+							"value": 1,
+							"label": "Narrow"
+						},
+						{
+							"value": 2,
+							"label": "Original"
+						},
+						{
+							"value": 3,
+							"label": "Quarter"
+						},
+						{
+							"value": 4,
+							"label": "Third"
+						}
+					]
 				}
 			}
 		},
@@ -202,6 +239,15 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"slots": {
@@ -211,6 +257,19 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Label below"
+				},
+				"row": {
+					"label": "Ruled catalogue row"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -243,6 +302,7 @@
 	},
 	"copyFields": [
 		"heading",
-		"series"
+		"series",
+		"price"
 	]
 }

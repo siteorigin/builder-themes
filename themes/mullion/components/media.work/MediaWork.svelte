@@ -3,7 +3,7 @@
 	 * One work of several on a wall, at its own size: its width is so many centimetres of the wall's, so works placed in
 	 * one row keep their true proportion to each other and a small print really is the small one. The wall is two metres
 	 * across from tablet up and 90 cm on a phone (--work-wall). A work without its sizes hangs as if its longer side
-	 * were 40 cm. Its label stands under it, and the whole is one link, its name, when it leads somewhere.
+	 * were 40 cm. A catalogue row puts its label beside it. The name links the whole work when it leads somewhere.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -17,7 +17,9 @@
 		heading = 'Wading Birds, Low Tide',
 		headingLevel = 'h2',
 		series = '',
+		price = '',
 		link = { type: 'none', target: '' },
+		variant_layout = 'default',
 		variant_tone = 'default',
 		variant_size = 'default',
 		slot_details = undefined,
@@ -36,28 +38,36 @@
 	// The measurements set the scale. The file sets the shape, even when the artist measured the frame.
 	const shape = $derived(own || (measured ? Number(width) / Number(height) : 1));
 	const wide = $derived(measured ? Number(width) : 40 * Math.min(1, shape));
+	const label = $derived(has(heading) || measured || has(series) || has(price) || slot_details);
+	const row = $derived(variant_layout === 'row' && label);
+	const sizes = $derived(row ? '35vw' : variant_size === 'fit' ? '100vw' : `(min-width: 768px) ${Math.min(100, Math.ceil(wide))}vw, ${Math.min(100, Math.ceil(wide * 2.5))}vw`);
 </script>
 
-<article class={['work', `work--tone-${variant_tone}`, `work--size-${variant_size}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger} style:--work-width={wide}>
+<article class={['work', `work--layout-${variant_layout}`, `work--tone-${variant_tone}`, `work--size-${variant_size}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger} style:--work-width={wide}>
 	{#if has(image) || so_editing === true}
 		<div class={['work__picture', so_o?.picture]} style:--work-shape={shape}>
-			<SoImage {image} eager={so_eager} sizes={variant_size === 'fit' ? '100vw' : `(min-width: 768px) ${Math.min(100, Math.ceil(wide))}vw, ${Math.min(100, Math.ceil(wide * 2.5))}vw`} class="work__image" />
+			<SoImage {image} eager={so_eager} {sizes} class="work__image" />
 		</div>
 	{/if}
-	{#if has(heading) || measured || has(series) || slot_details}
+	{#if label}
 		<div class={['work__label', so_o?.label]}>
 			{#if has(heading)}
 				<svelte:element this={headingLevel} class={['work__heading', so_o?.heading]}>
 					<SoLink {link} appearance="plain" class="work__name" data-so-text={so_text?.('heading')}>{heading}</SoLink>
 				</svelte:element>
 			{/if}
-			{#if measured}<p class={['work__size', so_o?.size]}><bdi dir="ltr">{width} × {height}</bdi>{#if has(unit)}{' '}{unit}{/if}</p>{/if}
-			{#if has(series) || slot_details}
-				<div class={['work__facts', so_o?.facts]}>
-					{#if has(series)}<p data-so-text={so_text?.('series')}>{series}</p>{/if}
-					{#if slot_details}<div class="work__extra">{@render slot_details()}</div>{/if}
+			{#if measured || has(series) || slot_details}
+				<div class="work__description">
+					{#if measured}<p class={['work__size', so_o?.size]}><bdi dir="ltr">{width} × {height}</bdi>{#if has(unit)}{' '}{unit}{/if}</p>{/if}
+					{#if has(series) || slot_details}
+						<div class={['work__facts', so_o?.facts]}>
+							{#if has(series)}<p data-so-text={so_text?.('series')}>{series}</p>{/if}
+							{#if slot_details}<div class="work__extra">{@render slot_details()}</div>{/if}
+						</div>
+					{/if}
 				</div>
 			{/if}
+			{#if has(price)}<p data-so-text={so_text?.('price')} class={['work__price', so_o?.price]}>{price}</p>{/if}
 		</div>
 	{/if}
 </article>
@@ -65,6 +75,7 @@
 <style>
 	.work {
 		--work-muted: color-mix(in srgb, currentColor 78%, transparent);
+		--work-share: 2;
 		--work-wall: 90;
 		--work-wall-wide: 200;
 		position: relative;
@@ -145,10 +156,18 @@
 	.work:where(:has(:global(a.work__name))) {
 		row-gap: var(--so-space-2xs);
 	}
-	:where(.work) :global(.work__name)::after {
+	:where(.work) :global(.work__name:where(a))::before {
 		content: '';
 		position: absolute;
 		inset: 0;
+	}
+	:where(.work--layout-row) :global(.work__name:where(a))::after {
+		content: ' →';
+		content: ' →' / '';
+	}
+	:where(.work--layout-row) :global(.work__name:where(a:dir(rtl)))::after {
+		content: ' ←';
+		content: ' ←' / '';
 	}
 	:where(.work) :global(.work__name:where(a:focus-visible)) {
 		outline: 2px solid var(--so-color-focus);
@@ -162,6 +181,21 @@
 			text-decoration-line: underline;
 			text-underline-offset: 0.18em;
 		}
+	}
+	.work__description {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		row-gap: var(--so-space-2xs);
+	}
+	.work__price {
+		min-width: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		font-variant-numeric: tabular-nums;
 	}
 	.work__size,
 	.work__facts {
@@ -192,5 +226,48 @@
 	}
 	.work__picture:where(.work--size-fit *) {
 		width: 100%;
+	}
+	/* A price list has a place for the picture at the start of every line.
+	   Narrow rows keep all the words together beside the work. */
+	.work:where(.work--layout-row) {
+		container: work / inline-size;
+		width: 100%;
+		max-width: none;
+		padding-block: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+		break-inside: avoid;
+	}
+	.work:where(.work--layout-row:has(.work__picture):has(.work__label)) {
+		display: grid;
+		grid-template-columns: clamp(min(30%, 7rem), calc(100% * var(--work-share) / 12), 35%) minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+		align-items: center;
+	}
+	:where(.work--layout-row) .work__picture:where(:not(:only-child)) {
+		max-width: min(100%, calc(var(--work-shape, 1) * 14rem));
+		justify-self: center;
+	}
+	:where(.work--layout-row) .work__label {
+		width: 100%;
+	}
+	@container work (min-width: 48rem) {
+		.work__label {
+			flex-direction: row;
+			align-items: baseline;
+			column-gap: var(--so-grid-gutter);
+		}
+		.work__heading {
+			flex: 5 1 0;
+			font-size: var(--so-text-lead-size);
+			line-height: var(--so-text-lead-line-height);
+			letter-spacing: var(--so-text-lead-tracking);
+		}
+		.work__description {
+			flex: 3 1 0;
+		}
+		.work__price {
+			flex: 2 1 0;
+			text-align: end;
+		}
 	}
 </style>
