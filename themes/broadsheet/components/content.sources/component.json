@@ -1,0 +1,601 @@
+{
+	"componentId": "content.sources",
+	"contractVersion": 1,
+	"name": "Sources and notes",
+	"description": "Numbered endnotes for a report or an annotated reading list for an essay. Each entry can include a credit, publication details and a link to the original.",
+	"category": "content",
+	"tags": [
+		"sources",
+		"citations",
+		"references",
+		"bibliography",
+		"notes",
+		"endnotes",
+		"footnotes",
+		"reading list",
+		"research",
+		"further reading",
+		"methods",
+		"books"
+	],
+	"icon": "book-open",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Sources and notes",
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Use Heading 1 once, for the page title. The level sets the page outline.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "",
+			"group": "Text",
+			"multiline": true
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number the entries",
+			"default": true,
+			"group": "List",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": false
+				}
+			]
+		},
+		"start": {
+			"type": "number",
+			"label": "First number",
+			"default": 1,
+			"min": 1,
+			"max": 999,
+			"group": "List",
+			"description": "Continue numbering from an earlier list.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "numbered",
+						"equals": true
+					}
+				}
+			]
+		},
+		"items": {
+			"type": "list",
+			"label": "Sources",
+			"itemLabel": "Source",
+			"titleField": "title",
+			"max": 40,
+			"sampleDefault": true,
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Source title",
+					"sampleDefault": true,
+					"required": true,
+					"maxLength": 320
+				},
+				"credit": {
+					"type": "string",
+					"label": "Credit and publication details",
+					"default": "",
+					"maxLength": 400,
+					"description": "Author, date, edition, page range or archive reference."
+				},
+				"note": {
+					"type": "string",
+					"label": "Note",
+					"default": "",
+					"multiline": true
+				},
+				"linkText": {
+					"type": "string",
+					"label": "Link text",
+					"default": "",
+					"maxLength": 120,
+					"description": "Describe the destination, such as “Read the court transcript”. A link needs both text and a destination."
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "rent",
+					"title": "Rental listings near the terminal",
+					"credit": "Lena Ortiz and Sam Adeyemi, January 2016–2026",
+					"note": "We took the asking price of each one-bedroom apartment listed on three rental sites in the first week of January. Two ads for the same apartment counted once.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "riders",
+					"title": "The night bus survey",
+					"credit": "Ruth Kimani, October 2026",
+					"note": "On routes N1, N4, N7 and N9 we asked passengers why they were traveling after midnight. Each passenger gave one main reason.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "work",
+					"title": "Shift notices at the port",
+					"credit": "Tom Bell, summer 2026",
+					"note": "Forty terminal workers told us when they first saw their shift on the rota. We counted the days from that notice to the start of work.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"items.title",
+		"items.credit",
+		"items.note",
+		"items.linkText"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ol",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-sources",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "entry",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "title",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "credit",
+													"tag": "p",
+													"text": {
+														"$item": "credit"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "note",
+													"tag": "p",
+													"text": {
+														"$item": "note"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-link",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "link",
+															"label": {
+																"$item": "linkText"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"when": {
+																"$item": "link"
+															},
+															"appearance": "link"
+														}
+													],
+													"when": {
+														"$item": "linkText"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap",
+				"textAlign"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Source list",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Source",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"credit": {
+			"nodeId": "credit",
+			"label": "Publication details",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Source link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"underlineReveal",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "margin",
+			"options": {
+				"margin": {
+					"label": "Heading beside the list"
+				},
+				"stacked": {
+					"label": "Heading above the list"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"items.linkText": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"sources",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"sources__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"sources__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "h2",
+								"classes": [
+									"sources__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"sources__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ol",
+						"classes": [
+							"sources__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"sources__entry"
+								],
+								"part": "entry",
+								"each": "items",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"sources__title"
+										],
+										"part": "title",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"sources__credit"
+										],
+										"part": "credit",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												},
+												"textStyle": "text.small"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "credit"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"sources__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "note"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}
