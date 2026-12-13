@@ -5,7 +5,7 @@
  */
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
-export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, tone: 'default' | 'muted' | 'inverse' | 'cover' | 'cover-2' | 'cover-3' = 'default', anchor?: string, frame: 'band' | 'poster' = 'band'): string => {
+export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, tone: 'default' | 'muted' | 'inverse' | 'cover' | 'cover-2' | 'cover-3' = 'default', anchor?: string, frame: 'band' | 'poster' | 'card' | 'coupon' = 'band'): string => {
   // On its section's ground the signup takes the section's ink, so a cover ink asks nothing more of it.
   const own = tone.startsWith('cover') ? 'default' : tone;
   const signup = b.place('block.signup', { headingLevel: 'h2', ...props }, { variant: { tone: own, frame } });

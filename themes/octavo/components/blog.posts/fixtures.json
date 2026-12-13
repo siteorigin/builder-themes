@@ -502,5 +502,22 @@
 				}
 			}
 		}
+	},
+	"board-three": {
+		"props": {
+			"count": 6
+		},
+		"variants": {
+			"layout": "board"
+		}
+	},
+	"board-two": {
+		"props": {
+			"columns": "2",
+			"count": 4
+		},
+		"variants": {
+			"layout": "board"
+		}
 	}
 }

@@ -9,7 +9,8 @@
 	 * opening and bleeds. The other layouts are the same stories at other densities and all hang from 1px rules, so each
 	 * one is complete with no picture: Rows (kicker, title, deck, byline and date, with a thumbnail when there is one: a
 	 * landscape, a square, or a book's upright cover at the start), Ledger (the date at the start, for an archive), Grid
-	 * (3:2 covers) and Text (headlines only).
+	 * (3:2 covers), Text (headlines only) and Chequerboard (from edge to edge, a picture then a square of cover ink with
+	 * its headline, the next story the other way about).
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component draws what an entry
 	 * has and nothing it lacks (no empty wrappers, no stray separators). The whole card is the title's link: the title
@@ -280,7 +281,7 @@
 				<div class={['posts__run', so_o?.storyList]}>
 					<ul class={['posts__list', so_o?.list]}>
 						{#each entries as item (item.id)}
-							<li class="posts__item">{@render card(item, variant_layout === 'rows' ? 'row' : variant_layout)}</li>
+							<li class="posts__item">{@render card(item, variant_layout === 'rows' ? 'row' : variant_layout === 'board' ? 'grid' : variant_layout)}</li>
 						{/each}
 					</ul>
 				</div>
@@ -1646,6 +1647,112 @@
 		}
 		.posts__body:where(.posts--opener.posts--under .posts__card--lead:has(.posts__cue) > .posts__body) {
 			padding-block-start: var(--so-space-md);
+		}
+	}
+	/*
+	 * The chequerboard: pictures and squares of cover ink in turn, with no gaps, down to the section's foot. Narrow, a
+	 * story is one row of it, its picture and its headline changing sides.
+	 */
+	.posts__run:where(.posts--layout-board .posts__run) {
+		inline-size: calc(100cqi + 2 * var(--posts-gutter));
+		margin-inline: calc(50% - 50cqi - var(--posts-gutter));
+	}
+	.posts__run:where(.posts--layout-board .posts__run:last-child) {
+		margin-block-end: calc(-1 * var(--so-space-section));
+	}
+	.posts__list:where(.posts--layout-board .posts__list) {
+		gap: 0;
+	}
+	.posts__card:where(.posts--layout-board .posts__card) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-auto-rows: minmax(calc(50cqi + var(--posts-gutter)), auto);
+		align-content: stretch;
+		gap: 0;
+		padding: 0;
+		border: 0;
+	}
+	.posts__card:where(.posts--layout-board .posts__card--pictured) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	:where(.posts--layout-board .posts__card) :global(.posts__image) {
+		block-size: 0;
+		min-block-size: 100%;
+		aspect-ratio: auto;
+		border-radius: 0;
+	}
+	.posts__body:where(.posts--layout-board .posts__body) {
+		justify-content: flex-end;
+		padding: var(--so-space-md);
+		background-color: var(--so-color-cover, var(--so-color-brand));
+		color: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.posts__body:where(.posts--layout-board .posts__item:nth-child(3n + 2) .posts__body) {
+		background-color: var(--so-color-cover-2, var(--so-color-inverse));
+		color: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.posts__body:where(.posts--layout-board .posts__item:nth-child(3n + 3) .posts__body) {
+		background-color: var(--so-color-cover-3, var(--so-color-surface-alt));
+		color: var(--so-color-on-cover-3, var(--so-color-text));
+	}
+	.posts__body:where(.posts--layout-board .posts__item:nth-child(even) .posts__card--pictured .posts__body) {
+		order: -1;
+	}
+	:where(.posts--layout-board) :is(.posts__category, .posts__text, .posts__meta) {
+		color: inherit;
+	}
+	@container posts (max-width: 39.99rem) {
+		:where(.posts--layout-board) :is(.posts__text, .posts__date) {
+			display: none;
+		}
+		:where(.posts--layout-board) .posts__byline::after {
+			content: none;
+		}
+	}
+	/* Wider, each card is two equal halves, so the squares of one row of cards line up. */
+	@container posts (min-width: 40rem) {
+		.posts__list:where(.posts--layout-board .posts__list) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.posts__card:where(.posts--layout-board .posts__card) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-auto-rows: minmax(33cqi, 1fr);
+			block-size: 100%;
+		}
+		/* A last story with no neighbour fills its row, picture and words side by side. */
+		.posts__item:where(.posts--layout-board .posts__item:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+		.posts__card:where(.posts--layout-board .posts__item:last-child:nth-child(odd) .posts__card--pictured) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@container posts (min-width: 60rem) {
+		.posts__list:where(.posts--layout-board .posts__list) {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+		.posts__item:where(.posts--layout-board .posts__item, .posts--layout-board .posts__item:last-child:nth-child(odd)) {
+			grid-column: span 2;
+		}
+		.posts__card:where(.posts--layout-board .posts__card, .posts--layout-board .posts__item:last-child:nth-child(odd) .posts__card) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-auto-rows: minmax(23cqi, 1fr);
+		}
+		.posts__body:where(.posts--layout-board .posts__item:nth-child(n) .posts__card--pictured .posts__body) {
+			order: 0;
+			padding: var(--so-space-lg);
+		}
+		.posts__body:where(.posts--layout-board .posts__item:nth-child(3n + 2) .posts__card--pictured .posts__body) {
+			order: -1;
+		}
+		/* Two left over share the row; one alone has it, its picture the larger part. */
+		.posts__item:where(.posts--layout-board .posts__item:nth-child(3n + 1):nth-last-child(2), .posts--layout-board .posts__item:nth-child(3n + 2):last-child) {
+			grid-column: span 3;
+		}
+		.posts__item:where(.posts--layout-board .posts__item:nth-child(3n + 1):last-child) {
+			grid-column: 1 / -1;
+		}
+		.posts__card:where(.posts--layout-board .posts__item:nth-child(3n + 1):last-child .posts__card--pictured) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 		}
 	}
 </style>

@@ -63,7 +63,7 @@ export const CONTRIBUTED_ARTICLE_LAYOUT = collectionLayout(
       reading(b, { tags: 'More by', topics: true }),
       neighbours(b, 'stacked', DATED)
     ]),
-    related(b, 'More stories', 'grid')
+    related(b, 'More stories', 'board')
   ]
 );
 

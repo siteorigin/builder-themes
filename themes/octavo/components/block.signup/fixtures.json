@@ -355,5 +355,22 @@
 		"variants": {
 			"frame": "poster"
 		}
+	},
+	"index-card": {
+		"variants": {
+			"frame": "card"
+		},
+		"props": {
+			"eyebrow": "Next",
+			"heading": "A note when an episode is out"
+		}
+	},
+	"coupon": {
+		"variants": {
+			"frame": "coupon"
+		},
+		"props": {
+			"heading": "The next issue, by email"
+		}
 	}
 }

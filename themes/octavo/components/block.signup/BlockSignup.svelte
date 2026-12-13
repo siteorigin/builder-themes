@@ -4,7 +4,8 @@
 	 * Subscribe button are one shape on one baseline (stacking on a phone), with the privacy notice set under it. On a
 	 * wide section the kicker and heading hang in the page's start rail under its ink rule, and the promise, the notice and
 	 * the row start on the seam every headed band shares. It is a panel of its own (the soft or dark tones filling it,
-	 * never a card) or sits on its section's ground, the section carrying the tone. Any further fields the contract allows
+	 * never a card) or sits on its section's ground, the section carrying the tone. Two frames are paper things: an index
+	 * card on its pile, the kicker on its tab, and a coupon with a dashed edge to cut along. Any further fields the contract allows
 	 * stack above the button instead, and the row becomes an ordinary form.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
@@ -413,10 +414,10 @@
 	{/if}
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, `so-form--frame-${variant_frame}`, variant_frame === 'poster' && 'so-form--frame-band', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['so-form', `so-form--tone-${variant_tone}`, `so-form--frame-${variant_frame}`, (variant_frame === 'poster' || variant_frame === 'coupon') && 'so-form--frame-band', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.inner]}>
 		{#if has(eyebrow) || has(heading)}
-			<div class={['so-form__intro', so_o?.intro]}>
+			<div class={['so-form__intro', variant_frame === 'coupon' ? so_o?.couponIntro : so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 				{#if has(heading)}
@@ -611,6 +612,7 @@
 	}
 	.so-form__inner {
 		--signup-split: 3;
+		--coupon-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -1099,6 +1101,128 @@
 		/* The promise and the form start on the seam the rest of the page keeps. */
 		:where(.so-form--frame-poster .so-form__inner:has(> .so-form__intro)) > .so-form__well {
 			padding-block-start: 0;
+		}
+	}
+	/* An index card: the front one of a pile, straight, its kicker on the tab and a red line under its heading. */
+	.so-form:where(.so-form--frame-card) {
+		position: relative;
+		isolation: isolate;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 64rem;
+		margin-inline: auto;
+		padding: calc(var(--so-space-xl) + var(--so-space-xs)) 0 var(--so-space-md);
+		background-color: transparent;
+		color: var(--so-color-text);
+	}
+	.so-form:where(.so-form--frame-card)::before,
+	.so-form:where(.so-form--frame-card)::after {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: calc(var(--so-space-xl) + var(--so-space-xs)) 0 var(--so-space-md);
+		background-color: color-mix(in srgb, var(--so-color-surface) 84%, var(--so-color-text));
+		rotate: 1.4deg;
+	}
+	.so-form:where(.so-form--frame-card)::after {
+		background-color: color-mix(in srgb, var(--so-color-surface) 92%, var(--so-color-text));
+		rotate: -0.9deg;
+	}
+	.so-form__inner:where(.so-form--frame-card .so-form__inner) {
+		position: relative;
+		gap: var(--so-space-lg);
+		padding: var(--so-space-lg) clamp(var(--so-space-md), 5cqi, var(--so-space-2xl)) var(--so-space-xl);
+		background-color: var(--so-color-surface);
+	}
+	.so-form__intro:where(.so-form--frame-card .so-form__intro) {
+		margin-inline: calc(-1 * clamp(var(--so-space-md), 5cqi, var(--so-space-2xl)));
+		padding: 0 clamp(var(--so-space-md), 5cqi, var(--so-space-2xl)) var(--so-space-sm);
+		border-block-start: 0;
+		border-block-end: 2px solid var(--so-color-brand);
+	}
+	:where(.so-form--frame-card .so-form__intro) > * {
+		max-width: none;
+	}
+	:where(.so-form--frame-card) .so-form__eyebrow {
+		position: absolute;
+		inset-block-end: calc(100% - 1px);
+		inset-inline-start: clamp(var(--so-space-md), 5cqi, var(--so-space-2xl));
+		margin: 0;
+		padding: var(--so-space-xs) var(--so-space-md);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	:where(.so-form--frame-card, .so-form--frame-coupon) .so-form__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.1), 11cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	/* What is written on it is written on a line. */
+	.so-form__control:where(.so-form--frame-card .so-form__control) {
+		border-width: 0 0 2px;
+		border-radius: 0;
+		padding-inline: 0;
+		background-color: transparent;
+		color: var(--so-color-text);
+	}
+	.so-form__form:where(.so-form--frame-card .so-form__form, .so-form--frame-coupon .so-form__form) {
+		max-width: none;
+	}
+	/* A coupon: cut along the dashes, the offer on one side and what to fill in on the other. */
+	.so-form__inner:where(.so-form--frame-coupon .so-form__inner) {
+		position: relative;
+		gap: 0;
+		border: 2px dashed currentColor;
+	}
+	.so-form__inner:where(.so-form--frame-coupon .so-form__inner)::before {
+		content: '';
+		position: absolute;
+		inset-block-start: -1px;
+		inset-inline-start: var(--so-space-lg);
+		inline-size: 3rem;
+		block-size: 3rem;
+		translate: 0 -50%;
+		background-color: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='3.5' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='13' r='6'/%3E%3Ccircle cx='9' cy='35' r='6'/%3E%3Cpath fill='black' stroke='none' d='M13 15 46 35c-4 3-8 3-12 1L12 20zM13 33 46 13c-4-3-8-3-12-1L12 28z'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	.so-form__intro:where(.so-form--frame-coupon .so-form__intro) {
+		justify-content: center;
+		padding: var(--so-space-xl) clamp(var(--so-space-md), 4cqi, var(--so-space-xl)) var(--so-space-lg);
+		border-block-start: 0;
+	}
+	.so-form__well:where(.so-form--frame-coupon .so-form__well) {
+		justify-content: center;
+		padding: var(--so-space-lg) clamp(var(--so-space-md), 4cqi, var(--so-space-xl)) var(--so-space-xl);
+	}
+	.so-form__well:where(.so-form--frame-coupon .so-form__intro + .so-form__well) {
+		border-block-start: 2px dashed currentColor;
+	}
+	:where(.so-form--frame-coupon) .so-form__lead {
+		color: inherit;
+	}
+	@container so-signup (min-width: 56rem) {
+		.so-form__inner:where(.so-form--frame-card .so-form__inner) {
+			display: flex;
+			align-items: stretch;
+		}
+		.so-form__inner:where(.so-form--frame-coupon .so-form__inner:has(> .so-form__intro)) {
+			grid-template-columns: minmax(0, calc(var(--coupon-split) * 1fr)) minmax(0, calc((12 - var(--coupon-split)) * 1fr));
+			column-gap: 0;
+			align-items: stretch;
+		}
+		.so-form__intro:where(.so-form--frame-coupon .so-form__intro) {
+			grid-column: 1;
+			padding-block: var(--so-space-2xl);
+		}
+		.so-form__well:where(.so-form--frame-coupon .so-form__intro + .so-form__well) {
+			grid-column: 2;
+			padding-block: var(--so-space-2xl);
+			border-block-start: 0;
+			border-inline-start: 2px dashed currentColor;
 		}
 	}
 </style>

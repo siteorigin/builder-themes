@@ -857,6 +857,9 @@
 				},
 				"text": {
 					"label": "Headlines only"
+				},
+				"board": {
+					"label": "Chequerboard"
 				}
 			}
 		},
