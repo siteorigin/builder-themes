@@ -63,21 +63,17 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           linkLabel: 'All projects',
           link: collectionLink('projects')
         }, { variant: { layout: 'sequence' } }),
-        // How the practice works, as a short note rather than a picture: the work keeps the page's pictures.
-        b.place('content.text', {
-          eyebrow: 'How we work',
+        // The order the practice works in, drawn along one ground line: the field, the model, and only then the plan.
+        b.place('features.grid', {
+          eyebrow: '',
           heading: 'Site first, model second, plan last',
-          body: [
-            {
-              type: 'p',
-              spans: [
-                { text: 'A good plan comes from understanding light, the ground and how a household moves through a day. We start with the site and the brief, build a model, and only then draw rooms. Every study here began that way. The ' },
-                { text: 'four stages of a project', link: pageLink('process') },
-                { text: ' take that first model through planning and construction.' }
-              ]
-            }
+          lead: '',
+          items: [
+            { id: 'order-1', icon: 'compass', image: sampleImage('ar-first-site', 'One person alone on an empty field holds a string level to a peg, under the dotted path of the sun'), title: 'Site', description: 'We start with the light, the ground and how your household moves through a day.', linkLabel: '', link: NO_LINK },
+            { id: 'order-2', icon: 'box', image: sampleImage('ar-second-model', 'Two people bend down to look through a small model of a house on a trestle table'), title: 'Model', description: 'Then a model, small enough to pick up and rough enough to cut.', linkLabel: '', link: NO_LINK },
+            { id: 'order-3', icon: 'ruler', image: sampleImage('ar-third-plan', 'A person walks away unrolling a long strip of paper, a floor plan drawn on the end they have left standing'), title: 'Plan', description: 'Only then do we draw rooms. Every study here began that way.', linkLabel: 'The four stages of a project', link: pageLink('process') }
           ]
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { layout: 'line', tone: 'muted' }, overrides: { imageFrame: { base: { aspectRatio: '50/27' } } } }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'From the journal',

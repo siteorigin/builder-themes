@@ -95,12 +95,21 @@ export const ARTIST_KIT: SiteKit = siteKit(
           eyebrow: 'In the studio',
           heading: 'Cut, inked and painted by hand',
           body: ['Each piece starts as a drawing, becomes a carved block, and is finished in gouache so no two impressions are the same.', 'Two or three blocks are on the bench at once.'],
-          image: sampleImage('ac-studio', 'A printmaker’s desk with carved lino blocks, a brayer, an ink slab, brushes and gouache pots'),
+          image: sampleImage('ac-hand', 'An open hand held up, night-blue ink in every line of the palm and green and ochre paint on it'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: 'About the studio',
           link: pageLink('about')
-        }, { variant: { layout: 'media-end' } }),
+        }, {
+          // The hand comes up out of the next section's edge, on the wall's own colour; on a phone, out of a panel's.
+          variant: { layout: 'media-end' },
+          overrides: {
+            root: { base: { paddingBlockEnd: '0px' }, phone: { paddingBlockEnd: tok('space.2xl') } },
+            container: { base: { 'var:pictureShare': 5 } },
+            frame: { phone: { background: tok('color.surface-alt'), paddingBlock: `${tok('space.xl')} 0px`, paddingInline: tok('space.3xl') } },
+            media: { base: { aspectRatio: '7/10' } }
+          }
+        }),
         b.place('blog.posts', {
           eyebrow: 'Series',
           heading: 'Night Garden',
@@ -116,7 +125,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           showAuthor: false,
           linkLabel: 'All work',
           link: collectionLink('work')
-        }, { variant: { layout: 'masonry' } })
+        }, { variant: { layout: 'masonry', tone: 'muted' } })
       ]),
       kitPage({ key: 'commissions', title: 'Commissions', route: '/commissions/', description: 'How a commission works, from first message to delivery.' }, (b) => [
         b.place('hero.split', {

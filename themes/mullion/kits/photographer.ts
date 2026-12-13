@@ -91,13 +91,13 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             'Mira Field photographs people at work and at home, and the workshops that make things by hand. The conversation comes first, and the pictures are better for it.',
             'Most sessions run in the client’s own space, in the light that is already there.'
           ],
-          image: sampleImage('ph-coffee-2', 'Hands making a pour-over coffee, steam rising from the dripper'),
+          image: sampleImage('ph-bag-tea', 'A buckled canvas camera bag sitting on a kitchen chair at a table, a cup of tea poured out in front of it'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: 'More about Mira',
           link: pageLink('about')
         }, {
-          // A portrait of a person is shown upright and uncut, the picture and the copy in equal halves.
+          // The bag is the guest at the table, shown upright and uncut.
           variant: { layout: 'default' },
           overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '4/5' } } }
         })

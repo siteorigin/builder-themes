@@ -4,7 +4,8 @@
 	 * desktop the mark, title and line share columns across the rows and the link ends each row. Two and four columns hang
 	 * each item from its own rule; the pinned layout holds the heading in a rail beside the rows while they scroll. A picture
 	 * sits whole in a 3:2 slot, an icon is a small mark in the quiet ink. On a line, the items stand along one measured
-	 * line as dimensions do on a drawing, a tick at each, for stages that follow one another.
+	 * line as dimensions do on a drawing, a tick at each, for stages that follow one another. With pictures, the line
+	 * is the ground they stand on, running under all of them.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -46,7 +47,9 @@
 				? 'auto, (min-width: 768px) 50vw, 100vw'
 				: variant_layout === 'default'
 					? 'auto, (min-width: 1024px) 112px, 100vw'
-					: 'auto, (min-width: 1024px) 60vw, 100vw'
+					: variant_layout === 'line'
+						? 'auto, (min-width: 768px) 34vw, 100vw'
+						: 'auto, (min-width: 1024px) 60vw, 100vw'
 	);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
@@ -360,6 +363,28 @@
 		}
 		.features__card:where(.features--layout-line *):where(:last-child)::after {
 			inset-inline: auto 0;
+		}
+	}
+
+	/* With pictures, the line is the ground they stand on: it runs under them, edge to edge, and the words follow. */
+	.features__card:where(.features--layout-line *):where(:has(> .features__frame)) {
+		padding: 0 0 var(--so-space-xl);
+		border: 0;
+	}
+	.features__card:where(.features--layout-line *):where(:has(> .features__frame))::before,
+	.features__card:where(.features--layout-line *):where(:has(> .features__frame))::after {
+		content: none;
+	}
+	.features__frame:where(.features--layout-line *) {
+		margin-block-end: var(--so-space-sm);
+		border-block-end: 2px solid var(--features-rule);
+	}
+	@media (min-width: 768px) {
+		.features__card:where(.features--layout-line *):where(:has(> .features__frame)) {
+			padding-block-end: 0;
+		}
+		:where(.features--layout-line .features__card:has(> .features__frame) > :not(.features__frame)) {
+			padding-inline-end: var(--so-space-lg);
 		}
 	}
 </style>
