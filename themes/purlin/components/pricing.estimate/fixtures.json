@@ -1,0 +1,449 @@
+{
+	"quote": {
+		"props": {
+			"actionLabel": "Request a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "beds",
+					"title": "Weeding",
+					"detail": "Small beds up to two metres long.",
+					"rate": 18,
+					"basis": "quantity",
+					"unit": "per bed"
+				}
+			],
+			"maxUnits": 1,
+			"lead": "Example rates per bed.",
+			"resetLabel": "",
+			"currency": "£",
+			"actionLabel": "Ask us",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"fixed": {
+		"props": {
+			"items": [
+				{
+					"id": "visit",
+					"title": "Visit and set-up",
+					"detail": "Bringing tools to the garden and setting up.",
+					"rate": 35,
+					"basis": "fixed",
+					"unit": ""
+				}
+			],
+			"heading": "Example visit charge",
+			"lead": "",
+			"currency": "AU$",
+			"note": "For illustration only. Ask for the price for your garden."
+		}
+	},
+	"extras": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"title": "Hedge cut",
+					"detail": "",
+					"rate": 29.95,
+					"basis": "extra",
+					"unit": ""
+				},
+				{
+					"id": "b",
+					"title": "Sweep patio",
+					"detail": "",
+					"rate": 6.05,
+					"basis": "extra",
+					"unit": ""
+				},
+				{
+					"id": "c",
+					"title": "Lawn edges",
+					"detail": "",
+					"rate": 0,
+					"basis": "extra",
+					"unit": ""
+				}
+			],
+			"currency": "€",
+			"suffix": true,
+			"format": "comma",
+			"extraLabel": "Select",
+			"maxUnits": 25,
+			"lead": "Example prices for optional work.",
+			"itemised": true
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "muted"
+		}
+	},
+	"decimals": {
+		"props": {
+			"items": [
+				{
+					"id": "copper",
+					"title": "Small fitting",
+					"detail": "",
+					"rate": 0.1,
+					"basis": "quantity",
+					"unit": ""
+				},
+				{
+					"id": "box",
+					"title": "Large fitting",
+					"detail": "",
+					"rate": 0.2,
+					"basis": "quantity",
+					"unit": ""
+				},
+				{
+					"id": "delivery",
+					"title": "Delivery",
+					"detail": "",
+					"rate": 1.99,
+					"basis": "fixed",
+					"unit": ""
+				}
+			],
+			"currency": "USD",
+			"maxUnits": 25,
+			"heading": "Example materials",
+			"lead": "Rates for illustration only.",
+			"actionLabel": "Missing link"
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:listShare": 8
+				}
+			}
+		}
+	},
+	"stack": {
+		"props": {
+			"itemised": false,
+			"actionLabel": "Ask the office",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stack"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"title": "Taking away the garden waste after a day of heavy pruning and clearing work",
+					"detail": "Please tell us in advance about steps, long paths or restricted access so we can include any extra work in the written quote.",
+					"rate": 999999.99,
+					"basis": "quantity",
+					"unit": "per large green-waste bag filled to the marked line"
+				},
+				{
+					"id": "b",
+					"title": "FrontGardenAndBackGardenMaintenanceBeforeTheFirstAutumnStorm",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "extra",
+					"unit": "one garden, including the path and verge"
+				},
+				{
+					"id": "visit",
+					"title": "Visit and set-up",
+					"detail": "Bringing tools to the garden and setting up.",
+					"rate": 35,
+					"basis": "fixed",
+					"unit": ""
+				}
+			],
+			"maxUnits": 25,
+			"format": "space",
+			"currency": "NAD",
+			"totalLabel": "Illustrative subtotal for the whole garden including waste removal",
+			"quantityLabel": "Number of bags you would like taken away",
+			"extraLabel": "Add to the garden visit",
+			"resetLabel": "Remove all the optional items and begin a fresh estimate"
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:listShare": 6
+				}
+			}
+		}
+	},
+	"missing": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"title": "",
+					"detail": "",
+					"rate": 27,
+					"basis": "extra",
+					"unit": ""
+				},
+				{
+					"id": "b",
+					"title": "  ",
+					"detail": "",
+					"rate": 31,
+					"basis": "fixed",
+					"unit": ""
+				},
+				{
+					"id": "bags",
+					"title": "Garden waste",
+					"detail": "Bagged clippings and leaves to take away.",
+					"rate": 8.5,
+					"basis": "quantity",
+					"unit": "per bag"
+				},
+				{
+					"id": "visit",
+					"title": "Visit and set-up",
+					"detail": "Bringing tools to the garden and setting up.",
+					"rate": 35,
+					"basis": "fixed",
+					"unit": ""
+				},
+				{
+					"id": "paths",
+					"title": "Sweep paths",
+					"detail": "The front path and the steps to the door.",
+					"rate": 12,
+					"basis": "extra",
+					"unit": ""
+				}
+			],
+			"currency": "",
+			"quantityLabel": "",
+			"extraLabel": " ",
+			"fixedLabel": "",
+			"totalLabel": "",
+			"resetLabel": "",
+			"lead": "",
+			"note": "",
+			"heading": "",
+			"eyebrow": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"maximum": {
+		"props": {
+			"maxUnits": 25,
+			"items": [
+				{
+					"id": "n0",
+					"title": "Bed 1",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n1",
+					"title": "Bed 2",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n2",
+					"title": "Bed 3",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n3",
+					"title": "Bed 4",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n4",
+					"title": "Bed 5",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n5",
+					"title": "Bed 6",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n6",
+					"title": "Bed 7",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n7",
+					"title": "Bed 8",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n8",
+					"title": "Bed 9",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n9",
+					"title": "Bed 10",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n10",
+					"title": "Bed 11",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n11",
+					"title": "Bed 12",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n12",
+					"title": "Bed 13",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n13",
+					"title": "Bed 14",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n14",
+					"title": "Bed 15",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				},
+				{
+					"id": "n15",
+					"title": "Bed 16",
+					"detail": "",
+					"rate": 1000000,
+					"basis": "quantity",
+					"unit": "per visit"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "تكلفة زيارة الحديقة",
+			"eyebrow": "أسعار توضيحية",
+			"lead": "اختر الأعمال المطلوبة للحصول على تقدير.",
+			"currency": "ر.س",
+			"suffix": true,
+			"format": "space",
+			"fixedLabel": "مشمول",
+			"extraLabel": "إضافة",
+			"quantityLabel": "العدد",
+			"totalLabel": "المجموع التقديري",
+			"resetLabel": "ابدأ من جديد",
+			"note": "تبقى اختياراتك على هذه الصفحة.",
+			"actionLabel": "اطلب عرض سعر",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/garden"
+			},
+			"items": [
+				{
+					"id": "a",
+					"title": "رسوم الزيارة",
+					"detail": "",
+					"rate": 45,
+					"basis": "fixed",
+					"unit": ""
+				},
+				{
+					"id": "b",
+					"title": "تنظيف الممر",
+					"detail": "",
+					"rate": 12.5,
+					"basis": "extra",
+					"unit": ""
+				},
+				{
+					"id": "c",
+					"title": "إزالة الأعشاب",
+					"detail": "",
+					"rate": 25,
+					"basis": "quantity",
+					"unit": "لكل حوض"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	}
+}
