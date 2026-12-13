@@ -98,6 +98,12 @@
 					"label": "Point",
 					"default": "A short detail worth listing",
 					"sampleDefault": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"description": "Optional: a line about the point, under its words. In the Programme layout it keeps each title short."
 				}
 			},
 			"default": [
@@ -172,6 +178,7 @@
 		"body",
 		"image",
 		"points.text",
+		"points.detail",
 		"actionLabel",
 		"linkLabel"
 	],
@@ -327,7 +334,35 @@
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
-			"styleControls": []
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--media-points-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the points or body in a picture-free layout, from desktop up.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow heading"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -468,6 +503,12 @@
 				},
 				"programme": {
 					"label": "Words and a programme"
+				},
+				"wording": {
+					"label": "The owner’s wording beside the picture"
+				},
+				"portrait": {
+					"label": "A portrait beside an account"
 				}
 			}
 		}

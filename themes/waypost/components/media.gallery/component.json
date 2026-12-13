@@ -229,14 +229,42 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--gallery-rail-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "Number of columns taken by the introduction beside the first photograph on desktop.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide photo"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"heading": {
@@ -305,7 +333,16 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"tile": {
+			"nodeId": "tile",
+			"label": "Tile",
+			"list": "images",
+			"styleControls": [
+				"paddingBlock"
 			]
 		}
 	},
@@ -323,6 +360,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Heading on the page"
+				},
+				"panel": {
+					"label": "Heading on a panel of colour"
 				}
 			}
 		}

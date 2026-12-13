@@ -30,7 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short heading",
+			"default": "Arriving after eight?",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "A sentence or two about the note, offer or next step.",
+			"default": "Tell us when you ask for your dates and we will leave the porch light on and your key inside.",
 			"multiline": true,
 			"sampleDefault": true
 		},

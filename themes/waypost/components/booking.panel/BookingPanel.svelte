@@ -1,12 +1,11 @@
 <script>
 	/**
-	 * Booking panel: the deliberate end of a journey, on a dark ground of its own, a step lighter than the footer that
-	 * follows, so the close never reads as the footer's small print. The heading, the lead and exactly one primary action
-	 * stand at the start, with an honest note under them (what the button does and does not do) and, right under that,
-	 * the direct telephone and email: real tel: and mailto: links in the plain face, which stay when the booking link is
-	 * missing, so there is always a way to get in touch. A ruled list of practical details stands at the end, label over
-	 * value in the plain face, so the heading keeps the display scale to itself. The stacked layout puts the copy first and
-	 * the details beneath it in a row.
+	 * Booking panel: the deliberate end of a journey, built as the opening is: the heading at the display scale, the lead,
+	 * one primary action and an honest note (what the button does and does not do) beside it, and the particulars in a
+	 * ruled row across the foot, label over a value in the display face. The direct telephone and email stand in that same
+	 * row: real tel: and mailto: links, which stay when the booking link is missing, so there is always a way to get in
+	 * touch. Its dark ground is a step lighter than the footer that follows, so the close never reads as the footer's
+	 * small print. The stacked layout puts everything in one column, the heading over its copy.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -45,7 +44,10 @@
 	const secondaryAppearance = $derived(primaryShown ? 'secondary' : 'primary');
 	const hasContact = $derived(has(phone) || has(email));
 	const hasAside = $derived(facts.length > 0);
-	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note) || hasContact);
+	const hasTitle = $derived(has(eyebrow) || has(heading));
+	const hasRequest = $derived(has(lead) || hasActions || has(note));
+	const hasCopy = $derived(hasTitle || hasRequest);
+	const splitCopy = $derived(variant_layout !== 'stacked' && hasTitle && hasRequest);
 	// The runtime link reads a resolved href, so the dial string and the address are written as tel: and mailto: here.
 	const dial = $derived(String(phone ?? '').replace(/[^\d+]/g, ''));
 	const address = $derived(String(email ?? '').trim());
@@ -53,35 +55,35 @@
 	const mail = $derived(address ? { href: `mailto:${address}` } : null);
 </script>
 
-{#if hasCopy || hasAside}
+{#if hasCopy || hasAside || hasContact}
 	<section class={['booking', 'so-section', `booking--tone-${variant_tone}`, `booking--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
 		<div class={['booking__inner', so_o?.inner]}>
 			{#if hasCopy}
 				<div class={['booking__copy', so_o?.copy]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="booking__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['booking__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['booking__lead', so_o?.lead]}>{lead}</p>{/if}
-					{#if hasActions}
-						<div class={['booking__actions', so_o?.actions]}>
-							{#if primaryShown}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['booking__primary', so_o?.primary]}>{primaryLabel}</SoLink>{/if}
-							{#if secondaryShown}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['booking__secondary', so_o?.secondary]}>{secondaryLabel}</SoLink>{/if}
-						</div>
-					{/if}
-					{#if has(note)}<p data-so-text={so_text?.('note')} class={['booking__note', so_o?.note]}>{note}</p>{/if}
-					{#if hasContact}
-						<ul class={['booking__contact', so_o?.contact]}>
-							{#if has(phone)}
-								<li><span class="booking__contact-label">Telephone</span><SoLink link={tel} appearance="plain" class="booking__contact-link"><span data-so-text={so_text?.('phone')}>{phone}</span></SoLink></li>
-							{/if}
-							{#if has(email)}
-								<li><span class="booking__contact-label">Email</span><SoLink link={mail} appearance="plain" class="booking__contact-link"><span data-so-text={so_text?.('email')}>{email}</span></SoLink></li>
-							{/if}
-						</ul>
-					{/if}
+					<div class={['booking__layout', so_o?.copyLayout]}>
+						{#if hasTitle}
+							<div class={['booking__title', splitCopy && so_o?.titleColumn]}>
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="booking__eyebrow">{eyebrow}</p>{/if}
+								{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['booking__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+							</div>
+						{/if}
+						{#if hasRequest}
+							<div class={['booking__ask', splitCopy && so_o?.requestColumn]}>
+								{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['booking__lead', so_o?.lead]}>{lead}</p>{/if}
+								{#if hasActions}
+									<div class={['booking__actions', so_o?.actions]}>
+										{#if primaryShown}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['booking__primary', so_o?.primary]}>{primaryLabel}</SoLink>{/if}
+										{#if secondaryShown}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['booking__secondary', so_o?.secondary]}>{secondaryLabel}</SoLink>{/if}
+									</div>
+								{/if}
+								{#if has(note)}<p data-so-text={so_text?.('note')} class={['booking__note', so_o?.note]}>{note}</p>{/if}
+							</div>
+						{/if}
+					</div>
 				</div>
 			{/if}
-			{#if hasAside}
-				<div class="booking__aside">
+			{#if hasAside || hasContact}
+				<div class="booking__foot">
 					{#if facts.length}
 						<dl class={['booking__details', so_o?.details]}>
 							{#each details ?? [] as item (item.id)}
@@ -93,6 +95,16 @@
 								{/if}
 							{/each}
 						</dl>
+					{/if}
+					{#if hasContact}
+						<ul class={['booking__contact', so_o?.contact]}>
+							{#if has(phone)}
+								<li><span class="booking__label">Telephone</span><SoLink link={tel} appearance="plain" class="booking__contact-link"><span data-so-text={so_text?.('phone')}>{phone}</span></SoLink></li>
+							{/if}
+							{#if has(email)}
+								<li><span class="booking__label">Email</span><SoLink link={mail} appearance="plain" class="booking__contact-link"><span data-so-text={so_text?.('email')}>{email}</span></SoLink></li>
+							{/if}
+						</ul>
 					{/if}
 				</div>
 			{/if}
@@ -128,10 +140,9 @@
 		--booking-accent: var(--so-color-brand);
 	}
 
-	/* One gap each side of the rule between the copy and the details, on a phone. */
 	.booking__inner {
 		display: grid;
-		gap: var(--so-space-lg);
+		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
@@ -143,13 +154,27 @@
 	}
 	.booking__copy {
 		display: grid;
-		gap: var(--so-space-md);
-		align-content: start;
-		justify-items: start;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
 		min-width: 0;
 	}
-
-	.booking__eyebrow {
+	.booking__layout {
+		--booking-split: 7;
+		display: contents;
+	}
+	.booking__title,
+	.booking__ask {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		min-inline-size: 0;
+	}
+	.booking__ask {
+		gap: var(--so-space-md);
+		align-items: flex-start;
+	}
+	.booking__eyebrow,
+	.booking__label {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -158,13 +183,16 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--booking-accent);
 	}
+	.booking__label {
+		display: block;
+	}
 	.booking__heading {
-		max-width: 16em;
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
+		max-width: 15em;
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 0.86);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
 		text-wrap: balance;
 	}
 	.booking__lead {
@@ -174,11 +202,37 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: pretty;
 	}
 	.booking__actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-md);
+		gap: var(--so-space-sm);
+	}
+	/* One line: the close joins the footer under it on the same ground, ruled from it, with the heading at a section's
+	   size and the action at the end. For an inner page, where the full band would repeat Home's. */
+	.booking:where(.booking--layout-line) {
+		padding-block-end: 0;
+	}
+	.booking:where(.booking--layout-line.booking--tone-inverse) {
+		--booking-ground: var(--so-color-inverse);
+		--booking-accent: var(--so-color-accent);
+	}
+	.booking__inner:where(.booking--layout-line *) {
+		gap: var(--so-space-lg);
+		padding-block-end: var(--so-space-2xl);
+		border-block-end: 1px solid var(--booking-line);
+	}
+	.booking__heading:where(.booking--layout-line *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.booking__lead:where(.booking--layout-line *) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
 	}
 	/* The note is the same ink as the rest, at its own small size: it is never faded out of reach. */
 	.booking__note {
@@ -189,54 +243,61 @@
 		font-weight: var(--so-text-small-weight);
 	}
 
-	/* The direct contact, right under the action: a row of label-and-link pairs under a short rule of their own. */
-	.booking__contact {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-xs);
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid var(--booking-line);
-	}
-	/* On a phone each label sits on the line of its number or address, which wraps under it when it must. */
-	.booking__contact li {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		column-gap: var(--so-space-sm);
+	/* The foot: the particulars and the direct contact, each a small label over a value in the display face. A ruled
+	   column on a phone, one ruled row from a desktop up. */
+	.booking__foot {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
 	}
-	.booking__contact-label {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--booking-accent);
+	.booking__details,
+	.booking__contact {
+		display: grid;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
+	.booking__detail,
+	.booking__contact li {
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+		padding-block: var(--so-space-md);
+		border-block-start: 1px solid var(--booking-line);
+	}
+	.booking__value {
+		font-family: var(--so-text-h3-family);
+		font-size: calc(var(--so-text-h3-size) * 0.82);
+		line-height: 1.3;
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		font-variant-numeric: lining-nums tabular-nums;
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	/* A number and an address to copy stay in the text face, which keeps them short enough for one line. */
 	:where(.booking__contact) :global(.booking__contact-link) {
 		justify-self: start;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-button-weight);
-		font-variant-numeric: lining-nums tabular-nums;
+		line-height: 1.5;
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
 		overflow-wrap: anywhere;
 	}
-	/* On a touch screen, and on any phone-width window, each contact link is a full 44px row: the rows' own height
-	   spaces them, as the footer's links are. */
+	/* On a touch screen, and on any phone-width window, each contact link is a full 44px row. */
 	@media (pointer: coarse), (max-width: 599.98px) {
 		:where(.booking__contact) :global(.booking__contact-link) {
 			display: inline-flex;
 			align-items: center;
 			min-height: 44px;
 		}
-		.booking__contact {
+		.booking__contact li {
 			gap: 0;
+			padding-block-end: var(--so-space-xs);
 		}
 	}
 	@media (hover: hover) {
@@ -245,101 +306,92 @@
 		}
 	}
 
-	/* The practical side: a ruled list, label over value, under one rule. */
-	.booking__aside {
-		display: grid;
-		align-content: start;
-		gap: var(--so-space-lg);
-		min-width: 0;
-		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid var(--booking-line);
+	/* On a phone short particulars stand two to a line; an odd last one, or a lone pair with long words, has the width. */
+	@media (max-width: 767.98px) {
+		.booking__details:where(:has(> :nth-child(3))) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-md);
+		}
+		.booking__detail:where(:nth-child(odd):last-child) {
+			grid-column: 1 / -1;
+		}
+		:where(.booking__actions) > :global(*) {
+			flex: 1 1 auto;
+			min-height: 48px;
+		}
 	}
-	.booking__details {
-		display: grid;
-	}
-	.booking__detail {
-		display: grid;
-		align-content: start;
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-2xs);
-		padding-block: var(--so-space-sm);
-		border-block-end: 1px solid var(--booking-line);
-	}
-	.booking__detail:where(:first-child) {
-		padding-block-start: 0;
-	}
-	.booking__label {
-		display: block;
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--booking-accent);
-	}
-	/* Values in the plain face at reading size: the practical side informs, the heading leads. */
-	.booking__value {
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-button-weight);
-		font-variant-numeric: lining-nums tabular-nums;
-		text-wrap: pretty;
-		overflow-wrap: break-word;
-	}
-	/* Stacked: the details follow the copy as a row of facts. From tablet the contact methods stand side by side, each
-	   label over its link. */
 	@media (min-width: 768px) {
 		.booking {
 			padding-block: var(--so-space-3xl);
 		}
-		.booking__contact {
-			flex-direction: row;
-			flex-wrap: wrap;
-			gap: var(--so-space-sm) var(--so-space-xl);
+		.booking__inner {
+			gap: var(--so-space-2xl);
 		}
-		.booking__contact li {
-			display: grid;
-			gap: var(--so-space-2xs);
+		.booking__foot {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
 		}
-		:where(.booking--layout-stacked) .booking__aside {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: flex-start;
-			justify-content: space-between;
-			gap: var(--so-space-lg) var(--so-space-2xl);
-		}
-		:where(.booking--layout-stacked) .booking__details {
-			flex: 1 1 100%;
-			grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-			gap: var(--so-space-lg);
-		}
-		:where(.booking--layout-stacked) .booking__detail {
-			padding-block: 0;
-			border-block-end: 0;
+		.booking__foot:where(:has(> :only-child)) {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
-	/* Split: the copy at the start and the practical side at the end, hung from a hairline as tall as the details. */
+	/* From a desktop up: the heading at the start and the ask beside it, then every particular in one ruled row. The
+	   columns are as wide as their words need, so an address and a clock time sit in the same line. */
 	@media (min-width: 1024px) {
-		:where(.booking--layout-split) .booking__inner {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			column-gap: var(--so-space-3xl);
+		.booking {
+			padding-block: max(var(--so-space-section) * 0.9, 4.5rem) var(--so-space-3xl);
 		}
-		:where(.booking--layout-split) .booking__aside {
-			align-self: start;
-			padding-block-start: 0;
-			padding-inline-start: var(--so-space-xl);
+		:where(.booking--layout-split, .booking--layout-line) .booking__copy {
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.booking--layout-split, .booking--layout-line) .booking__layout:where(:has(> :nth-child(2))) {
+			display: flex;
+			column-gap: inherit;
+			align-items: flex-end;
+		}
+		:where(.booking__layout) .booking__title {
+			flex: var(--booking-split) 1 0px;
+			overflow-wrap: break-word;
+		}
+		:where(.booking__layout) .booking__ask {
+			flex: calc(12 - var(--booking-split)) 1 0px;
+			overflow-wrap: break-word;
+		}
+		.booking:where(.booking--layout-line) {
+			padding-block: var(--so-space-2xl) 0;
+		}
+		.booking__layout:where(.booking--layout-line *) {
+			align-items: flex-start;
+		}
+		.booking__foot,
+		.booking__foot:where(:has(> :only-child)) {
+			display: flex;
+			border-block-start: 1px solid var(--booking-line);
+		}
+		.booking__details {
+			display: flex;
+			flex: 1 1 0;
+		}
+		.booking__contact {
+			display: flex;
+			flex: 0 1 auto;
+			max-width: 60%;
+		}
+		.booking__detail,
+		.booking__contact li {
+			flex: 1 1 auto;
+			padding: var(--so-space-md) var(--so-space-lg) 0;
 			border-block-start: 0;
 			border-inline-start: 1px solid var(--booking-line);
 		}
-		:where(.booking--layout-split) .booking__inner:where(:has(> :only-child)) {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		:where(.booking--layout-split) .booking__aside:where(:only-child) {
+		.booking__detail:where(:first-child),
+		.booking__contact:where(:first-child) li:where(:first-child) {
 			padding-inline-start: 0;
 			border-inline-start: 0;
+		}
+		.booking__contact li:where(:last-child) {
+			padding-inline-end: 0;
 		}
 	}
 </style>

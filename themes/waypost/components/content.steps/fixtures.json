@@ -159,5 +159,79 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"heading-width-min": {
+		"props": {
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"heading-width-max": {
+		"props": {
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"list": {
+				"base": {
+					"rowGap": "30px"
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "20px",
+					"gap": "28px"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "17em"
+				}
+			}
+		}
 	}
 }

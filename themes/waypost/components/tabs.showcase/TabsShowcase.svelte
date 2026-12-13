@@ -23,6 +23,7 @@
 		tabs,
 		variant_tone = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -62,7 +63,7 @@
 					<SoLink
 						appearance="plain"
 						so_control
-						class="tabs__tab"
+						class={['tabs__tab', so_o?.tab, so_oi?.[tab.id]?.tab]}
 						role="tab"
 						id={tabId(tab)}
 						aria-selected={open === tab.id}
@@ -87,10 +88,18 @@
 						data-tab-label={label(tab, i)}
 					>
 						<div class={['tabs__content', so_o?.content]}>
-							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+							{#if has(tab.heading)}
+								<div class="tabs__title-cell">
+									<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class={['tabs__title', so_o?.title, so_oi?.[tab.id]?.title]}>{tab.heading}</svelte:element>
+								</div>
+							{/if}
+							{#if has(tab.copy)}
+								<div class="tabs__copy-cell">
+									<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.copy]} />
+								</div>
+							{/if}
 							{#if has(tab.actionLabel)}
-								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class={['tabs__action', so_o?.action, so_oi?.[tab.id]?.action]}>{tab.actionLabel}</SoLink>
 							{/if}
 						</div>
 						{#if has(tab.image)}
@@ -237,6 +246,10 @@
 		background: var(--tabs-plate);
 		color: var(--tabs-plate-ink);
 	}
+	.tabs__title-cell,
+	.tabs__copy-cell {
+		display: contents;
+	}
 	.tabs__title {
 		max-width: 14em;
 		font-family: var(--so-text-h3-family);
@@ -279,10 +292,12 @@
 			align-items: start;
 			flex: 1 1 100%;
 		}
-		:where(.tabs__panel--bare) .tabs__title {
+		:where(.tabs__panel--bare) .tabs__title-cell {
+			display: block;
 			grid-column: 1;
 		}
-		:where(.tabs__panel--bare) .tabs__copy {
+		:where(.tabs__panel--bare) .tabs__copy-cell {
+			display: block;
 			grid-column: 2;
 		}
 		:where(.tabs__panel--bare) :global(.tabs__action) {

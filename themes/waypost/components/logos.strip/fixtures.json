@@ -492,5 +492,171 @@
 		"props": {
 			"logos": []
 		}
+	},
+	"all-handles": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Valley Walks",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Heron Cycles",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Millstream Bakery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Aldermoor Taxis",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Stonebridge Kitchen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:labelShare": 5
+				}
+			},
+			"cell": {
+				"base": {
+					"paddingBlock": "22px",
+					"paddingInline": "24px",
+					"minHeight": "100px"
+				}
+			}
+		}
+	},
+	"labelShare-min": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Valley Walks",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Heron Cycles",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Millstream Bakery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Aldermoor Taxis",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Stonebridge Kitchen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:labelShare": 2
+				}
+			}
+		}
+	},
+	"labelShare-max": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Valley Walks",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Heron Cycles",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Millstream Bakery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Aldermoor Taxis",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Stonebridge Kitchen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:labelShare": 5
+				}
+			}
+		}
 	}
 }

@@ -278,5 +278,41 @@
 			"caption": "",
 			"frameTitle": ""
 		}
+	},
+	"all-handles": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"rowGap": "2rem"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "14em"
+				}
+			},
+			"frameTitle": {
+				"base": {
+					"paddingBlock": "1.5rem",
+					"paddingInline": "2rem"
+				}
+			}
+		}
 	}
 }

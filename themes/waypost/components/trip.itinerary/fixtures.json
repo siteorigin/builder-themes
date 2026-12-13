@@ -758,5 +758,75 @@
 				}
 			}
 		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Three days on the coast path",
+			"lead": "Luggage moves between guesthouses, so you carry only a day pack.",
+			"items": [
+				{
+					"time": "Day 1",
+					"title": "Harbour to the headland",
+					"place": "Start at the harbour car park",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 2",
+					"title": "The estuary and the marsh",
+					"place": "Marsh Lane trailhead",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A flatter day beside the reed beds, finishing at the old ferry stage."
+								}
+							]
+						}
+					],
+					"included": "Packed lunch"
+				},
+				{
+					"time": "Day 3",
+					"title": "Ridge and ruins",
+					"place": "Ferry stage",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The climb of the trip, rewarded with the long view back along the coast."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "Distances are approximate and the route may change with the weather."
+		},
+		"overrides": {
+			"node": {
+				"base": {
+					"width": "60%"
+				}
+			},
+			"stepContent": {
+				"base": {
+					"rowGap": "14px",
+					"paddingBlock": "28px"
+				}
+			}
+		}
 	}
 }

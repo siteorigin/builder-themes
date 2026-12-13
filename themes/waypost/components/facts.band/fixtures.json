@@ -362,5 +362,57 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"all-handles": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": "calendar"
+				}
+			],
+			"note": "Details are supplied by the owner and may change."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"marginBlockStart": "40px"
+				}
+			},
+			"inner": {
+				"base": {
+					"rowGap": "34px"
+				}
+			},
+			"icon": {
+				"base": {
+					"width": "34px"
+				}
+			}
+		},
+		"variants": {
+			"layout": "overlap",
+			"tone": "inverse"
+		}
 	}
 }

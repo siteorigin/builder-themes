@@ -47,7 +47,7 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "A line about what this site is for.",
+			"default": "A quiet place to stay, beside the river.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -254,7 +254,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -269,7 +270,33 @@
 			"label": "Columns",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"brandWidth": {
+					"css": "--footer-brand-width",
+					"kind": "number",
+					"label": "Brand width on desktop",
+					"description": "The percentage of the available width the brand takes from 1024 to 1279 pixels when there are links.",
+					"min": 30,
+					"max": 55,
+					"step": 1,
+					"default": 40,
+					"presets": [
+						{
+							"value": 35,
+							"label": "Wide links"
+						},
+						{
+							"value": 40,
+							"label": "Original"
+						},
+						{
+							"value": 50,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"logo": {
 			"nodeId": "logo",
@@ -315,13 +342,72 @@
 				"fontWeight",
 				"color"
 			]
+		},
+		"brandLayout": {
+			"nodeId": "brandLayout",
+			"label": "Brand and links",
+			"styleControls": [],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-split",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How many twelfths of the available width the brand takes beside the links from 1280 pixels up.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide links"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide brand"
+						}
+					]
+				}
+			}
+		},
+		"brandColumn": {
+			"nodeId": "brandColumn",
+			"label": "Brand column",
+			"styleControls": []
+		},
+		"links": {
+			"nodeId": "links",
+			"label": "Link columns",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"legal": {
+			"nodeId": "legal",
+			"label": "Policy links",
+			"styleControls": [
+				"gap"
+			]
 		}
 	},
 	"slots": {
 		"newsletter": {
 			"label": "Newsletter sign-up",
 			"description": "One Signup form, above the footer's small print.",
-			"componentIds": ["block.signup"],
+			"componentIds": [
+				"block.signup"
+			],
 			"max": 1
 		}
 	},
@@ -352,5 +438,19 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Brand and links",
+			"part": "brandLayout",
+			"variable": "brandShare",
+			"between": [
+				"brandColumn",
+				"links"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

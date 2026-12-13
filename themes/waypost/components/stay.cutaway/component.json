@@ -1,0 +1,416 @@
+{
+	"componentId": "stay.cutaway",
+	"contractVersion": 1,
+	"name": "House cut open",
+	"description": "A whole place to stay with its front wall taken off: one wide cut-out drawing of the house, with each room named under it. On a phone the visitor goes through the house sideways. For a holiday cottage, a cabin, a houseboat or a villa.",
+	"category": "content",
+	"tags": [
+		"stay",
+		"holiday",
+		"cottage",
+		"rooms",
+		"hero",
+		"illustration",
+		"floor plan"
+	],
+	"icon": "bed",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Sleeps five, and two dogs",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the actions",
+			"default": "",
+			"description": "One honest line about what the button does, such as: A request is not a confirmed booking.",
+			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Drawing of the house",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "One wide picture of the house with its front wall away, cut out on a transparent ground and trimmed close."
+		},
+		"rooms": {
+			"type": "list",
+			"label": "Rooms",
+			"itemLabel": "Room",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Room",
+					"required": true,
+					"sampleDefault": true
+				},
+				"text": {
+					"type": "string",
+					"label": "What is in it",
+					"default": ""
+				},
+				"width": {
+					"type": "number",
+					"label": "Share of the drawing",
+					"default": 25,
+					"min": 5,
+					"max": 100,
+					"description": "How much of the drawing’s width this room takes, so its name stands under it. The shares are compared with each other, so percentages are easiest."
+				}
+			},
+			"default": [],
+			"min": 0,
+			"max": 8,
+			"titleField": "name",
+			"description": "From the left of the drawing to its right."
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"note",
+		"rooms.name",
+		"rooms.text",
+		"image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "title",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						}
+					]
+				},
+				{
+					"kind": "repeat",
+					"id": "md-rooms",
+					"list": "rooms",
+					"children": [
+						{
+							"kind": "element",
+							"id": "room",
+							"tag": "li",
+							"children": [
+								{
+									"kind": "text",
+									"id": "roomName",
+									"tag": "p",
+									"text": {
+										"$item": "name"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "roomText",
+									"tag": "p",
+									"text": {
+										"$item": "text"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "copy",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--cutaway-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the words, from tablet up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Heading side",
+			"styleControls": []
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Drawing",
+			"styleControls": [
+				"opacity"
+			]
+		},
+		"rooms": {
+			"nodeId": "rooms",
+			"label": "Rooms",
+			"styleControls": [
+				"color"
+			]
+		},
+		"room": {
+			"nodeId": "room",
+			"label": "Room",
+			"styleControls": [
+				"color"
+			],
+			"list": "rooms"
+		},
+		"roomName": {
+			"nodeId": "roomName",
+			"label": "Room name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"roomText": {
+			"nodeId": "roomText",
+			"label": "Room detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Words",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and words",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"title",
+				"copy"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {}
+}

@@ -312,6 +312,14 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Search form",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
 		}
 	},
 	"variantAxes": {

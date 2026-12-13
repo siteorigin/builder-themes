@@ -368,5 +368,66 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "From first look to the front door",
+			"lead": "Four short steps, in the order they happen. Nothing is booked until the owner confirms.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Look at the rooms",
+					"description": "Read the room details and look at every picture before you choose.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Send your dates",
+					"description": "Tell us when you would like to stay. A request is not a confirmed booking.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The owner replies",
+					"description": "You hear from a person at the house, usually within a day, with what is free.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Arrive",
+					"description": "Check-in is from mid-afternoon. A fire is lit in the lounge when the evenings turn cool.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House at dusk"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"step": {
+				"base": {
+					"paddingBlock": "28px",
+					"paddingInline": "22px",
+					"columnGap": "26px"
+				}
+			},
+			"stepTitle": {
+				"base": {
+					"paddingBlock": "18px",
+					"paddingInline": "16px",
+					"minHeight": "78px"
+				}
+			}
+		}
 	}
 }

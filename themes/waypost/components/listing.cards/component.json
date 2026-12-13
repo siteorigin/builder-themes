@@ -28,6 +28,7 @@
 		"lead",
 		"cardCue",
 		"imageLabel",
+		"actionLabel",
 		"factLabel1",
 		"factLabel2",
 		"factLabel3",
@@ -42,7 +43,8 @@
 		"items.fact3",
 		"items.fact4",
 		"items.price",
-		"items.priceNote"
+		"items.priceNote",
+		"items.line"
 	],
 	"outline": {
 		"root": {
@@ -146,6 +148,17 @@
 												"$item": "link"
 											},
 											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "line",
+											"tag": "p",
+											"text": {
+												"$item": "line"
+											},
+											"when": {
+												"$item": "line"
+											}
 										},
 										{
 											"kind": "text",
@@ -340,6 +353,20 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "secondary",
+					"when": {
+						"$prop": "actionLabel"
+					}
 				}
 			]
 		}
@@ -424,6 +451,22 @@
 			"default": "",
 			"description": "Optional words shown with every card's picture (on its corner in a grid, under it in rows), such as Illustrative rendering. Empty shows none."
 		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action",
+			"description": "A link under the list, such as “See all six properties” where the list shows only some of them. Empty hides it."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
 		"factLabel1": {
 			"type": "string",
 			"label": "Fact 1 label",
@@ -464,6 +507,22 @@
 			],
 			"description": "Plan shows each entry's plan whole on a white sheet in place of its picture, for homes chosen by their layout."
 		},
+		"firstEntry": {
+			"type": "enum",
+			"label": "First entry",
+			"default": "same",
+			"options": [
+				{
+					"value": "same",
+					"label": "Like the others"
+				},
+				{
+					"value": "wide",
+					"label": "Opens the list, as wide as it is"
+				}
+			],
+			"description": "Opens the list on its first entry: a picture as wide as the list, then that entry’s line set large beside its price. Needs a picture."
+		},
 		"items": {
 			"type": "list",
 			"label": "Entries",
@@ -485,6 +544,22 @@
 						"alt": ""
 					},
 					"description": "Optional. A floorplan, shown whole in place of the picture when the list leads with plans."
+				},
+				"wide": {
+					"type": "image",
+					"label": "Wide picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Optional. Used when this entry opens the list, such as the best room. Without one the entry’s own picture is used."
+				},
+				"line": {
+					"type": "string",
+					"label": "Opening line",
+					"default": "",
+					"multiline": true,
+					"description": "Optional. One sentence, set large when this entry opens the list."
 				},
 				"title": {
 					"type": "string",
@@ -594,7 +669,7 @@
 					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
 					"fact1": "2 adults",
 					"fact2": "King",
-					"fact3": "34 m²",
+					"fact3": "28 m²",
 					"price": "From £165 a night",
 					"priceNote": "Illustrative rate",
 					"status": "",
@@ -620,8 +695,8 @@
 					"summary": "Exposed beams, a reading corner and a rain shower under the roof.",
 					"fact1": "2 adults, 1 child",
 					"fact2": "King and single",
-					"fact3": "52 m²",
-					"price": "From £240 a night",
+					"fact3": "42 m²",
+					"price": "From £245 a night",
 					"priceNote": "Illustrative rate",
 					"status": "",
 					"link": {
@@ -645,9 +720,9 @@
 					"kicker": "Double room",
 					"summary": "Doors to a small terrace and the walled garden, on the ground floor.",
 					"fact1": "2 adults",
-					"fact2": "Double",
-					"fact3": "28 m²",
-					"price": "From £140 a night",
+					"fact2": "Twin or super-king",
+					"fact3": "24 m²",
+					"price": "From £145 a night",
 					"priceNote": "Illustrative rate",
 					"status": "",
 					"link": {
@@ -716,7 +791,33 @@
 			"label": "Entries",
 			"styleControls": [
 				"columnGap"
-			]
+			],
+			"variables": {
+				"pictureWidthScale": {
+					"css": "--listing-picture-scale",
+					"kind": "number",
+					"label": "Listing picture width",
+					"description": "Percentage of the usual picture width when a listing places its picture beside the text.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrower"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Wider"
+						}
+					]
+				}
+			}
 		},
 		"item": {
 			"nodeId": "item",
@@ -749,7 +850,8 @@
 			"label": "Text block",
 			"styleControls": [
 				"gap",
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"kicker": {
@@ -831,9 +933,129 @@
 			"nodeId": "plan",
 			"label": "Plan",
 			"styleControls": [
-				"radius"
+				"radius",
+				"maxWidth"
 			],
 			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Price and link",
+			"list": "items",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
+		},
+		"introLayout": {
+			"nodeId": "introLayout",
+			"label": "Introduction layout",
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--listing-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "Share of twelve taken by the heading beside the lead on desktop.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"scene": {
+			"nodeId": "scene",
+			"label": "Opening picture frame",
+			"styleControls": []
+		},
+		"view": {
+			"nodeId": "view",
+			"label": "Opening picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			],
+			"list": "items"
+		},
+		"tell": {
+			"nodeId": "tell",
+			"label": "Opening words",
+			"styleControls": [],
+			"variables": {
+				"lineShare": {
+					"css": "--listing-line-split",
+					"kind": "number",
+					"label": "Line width",
+					"description": "How many of twelve columns the opening line takes beside the price, from tablet up.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide line"
+						}
+					]
+				}
+			}
+		},
+		"line": {
+			"nodeId": "line",
+			"label": "Opening line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"terms": {
+			"nodeId": "terms",
+			"label": "Opening particulars",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -847,6 +1069,9 @@
 				},
 				"rows": {
 					"label": "Ruled rows"
+				},
+				"column": {
+					"label": "Particulars in a column of colour"
 				}
 			}
 		},
@@ -945,6 +1170,32 @@
 				"factLabel3": "Size",
 				"factLabel4": "Tenure"
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "introLayout",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Line and price",
+			"part": "tell",
+			"variable": "lineShare",
+			"between": [
+				"line",
+				"terms"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

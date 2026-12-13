@@ -164,7 +164,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "Prices are illustrative and may change. Replace them with your own.",
+			"default": "Prices are illustrative and may change.",
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
 			"sampleDefault": true
@@ -195,7 +195,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-split",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns each category takes beside its dishes in the default layout, from desktop up.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide menu"
+						},
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -235,7 +261,9 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"gap",
+				"paddingInline"
 			]
 		},
 		"name": {
@@ -269,6 +297,20 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Category and dishes",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"items": {
+			"nodeId": "items",
+			"label": "Dishes",
+			"styleControls": [
+				"columnGap"
 			]
 		}
 	},

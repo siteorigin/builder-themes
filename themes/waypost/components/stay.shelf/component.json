@@ -1,0 +1,235 @@
+{
+	"componentId": "stay.shelf",
+	"contractVersion": 1,
+	"name": "What to bring",
+	"description": "The one thing guests must remember to pack, set large beside a cut-out picture of it, over a shelf of everything that is already there. The shelf runs the whole width of the window, and on a phone it is put up in two halves, one over the other. For a holiday cottage, a hut, a boat or a campsite.",
+	"category": "content",
+	"tags": [
+		"stay",
+		"packing",
+		"amenities",
+		"bring",
+		"holiday",
+		"cottage",
+		"shelf",
+		"illustration"
+	],
+	"icon": "bed",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Bring beach towels",
+			"sampleDefault": true,
+			"description": "One plain instruction: the thing people forget."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "The rest is here.",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "What to bring",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Best as a picture cut out on a transparent ground, trimmed close."
+		},
+		"shelf": {
+			"type": "image",
+			"label": "What is there",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A very wide picture, about ten times as wide as it is tall, cut out on a transparent ground and running to both of its ends. Leave a gap at its middle: a phone shows it in two halves."
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"image",
+		"shelf"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "words",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight",
+				"rowGap"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--shelf-split",
+					"kind": "number",
+					"label": "Words width",
+					"description": "How many of twelve columns the words take beside the picture, from tablet up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide words"
+						}
+					]
+				}
+			}
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Words",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"bring": {
+			"nodeId": "bring",
+			"label": "What to bring",
+			"styleControls": []
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"opacity"
+			]
+		},
+		"boards": {
+			"nodeId": "boards",
+			"label": "Shelf",
+			"styleControls": []
+		},
+		"run": {
+			"nodeId": "run",
+			"label": "Shelf picture",
+			"styleControls": [
+				"opacity"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Words and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"words",
+				"bring"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {}
+}

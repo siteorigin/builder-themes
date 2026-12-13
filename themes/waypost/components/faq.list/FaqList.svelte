@@ -4,7 +4,9 @@
 	 * to its formatted text (questions and answers, a syllabus, an itinerary), and a plus that turns to a minus marks it
 	 * at the end of the row.
 	 *
-	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
+	 * Pairs and Beside show every answer at once, for a page with few questions and short answers.
+	 *
+	 * In Rows each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
 	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
 	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
 	 */
@@ -19,6 +21,7 @@
 		items,
 		structuredData = true,
 		variant_tone = 'default',
+		variant_layout = 'rows',
 		so_text,
 		so_editing,
 		so_oi,
@@ -31,16 +34,20 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const hasItems = $derived(has(items));
+	/** Pairs and Beside show every answer, so nothing is opened or closed and each question heads its own answer. */
+	const open = $derived(variant_layout !== 'rows');
+	/** One level below the section's heading (Heading 6 at most), or its own level when none is shown, never above Heading 2. */
+	const questionHeading = $derived(`h${Math.min(Math.max(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 2), 6)}`);
 </script>
 
 {#if hasIntro || hasItems || so_editing}
 	<section
-		class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
+		class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, open && 'faq--open', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['faq__inner', so_o?.container]}>
 			{#if hasIntro}
-				<div class={['faq__intro', so_o?.intro]}>
+				<div class={['faq__intro', variant_layout !== 'beside' && so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -51,6 +58,14 @@
 			{#if hasItems}
 				<div class={['faq__list', so_o?.list]}>
 					{#each items as item (item.id)}
+						{#if open}
+							<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+								<svelte:element this={questionHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
+								<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+								</div>
+							</div>
+						{:else}
 						<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
@@ -60,6 +75,7 @@
 								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
 							</div>
 						</details>
+						{/if}
 					{/each}
 				</div>
 			{:else if !hasIntro}
@@ -280,6 +296,69 @@
 		.faq__list {
 			flex: calc(12 - var(--faq-split)) 1 0;
 			min-width: 0;
+		}
+	}
+
+	/*
+	 * Every answer showing. Pairs keeps the heading's rail and sets each question over its answer, two to a row; Beside runs
+	 * the whole width, the question large at the start and its answer level with it.
+	 */
+	.faq__inner:where(.faq--layout-beside *) {
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-xl);
+	}
+	.faq__intro:where(.faq--layout-beside *) {
+		position: static;
+		flex: none;
+	}
+	.faq__intro:where(.faq--open *) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.faq__list:where(.faq--layout-beside *) {
+		flex: none;
+	}
+	.faq__list:where(.faq--open *) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+		border: 0;
+	}
+	.faq__item:where(.faq--open *) {
+		border: 0;
+		min-inline-size: 0;
+	}
+	.faq__question:where(.faq--open *) {
+		display: block;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	.faq__answer:where(.faq--open *) {
+		max-inline-size: 34em;
+		padding: 0;
+		padding-block-start: var(--so-space-xs);
+	}
+	.faq__question:where(.faq--layout-beside *) {
+		font-size: calc(var(--so-text-h2-size) * 0.85);
+		line-height: var(--so-text-h2-line-height);
+	}
+	@media (min-width: 768px) {
+		.faq__list:where(.faq--layout-pairs *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.faq__item:where(.faq--layout-beside *) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-space-xl);
+			align-items: first baseline;
+		}
+		.faq__answer:where(.faq--layout-beside *) {
+			padding-block-start: 0;
 		}
 	}
 </style>

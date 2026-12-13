@@ -1,0 +1,381 @@
+{
+	"cottage": {
+		"props": {
+			"rooms": [
+				{
+					"id": "r1",
+					"title": "Main bedroom",
+					"beds": "One double bed",
+					"text": "The window looks out to sea.",
+					"size": 145,
+					"drawing": {
+						"assetId": "@media:sw-bed-double",
+						"alt": "A double bed with a timber headboard, white linen and a sea-green throw"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-main",
+						"alt": "The main bedroom with a double bed under a beamed ceiling"
+					}
+				},
+				{
+					"id": "r2",
+					"title": "Twin bedroom",
+					"beds": "Two single beds",
+					"text": "They share a bedside table.",
+					"size": 200,
+					"drawing": {
+						"assetId": "@media:sw-bed-twin",
+						"alt": "Two single beds with blue striped covers, and a pine bedside cupboard with a lamp between them"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-twin",
+						"alt": "A twin bedroom with two single beds and a shared bedside table"
+					}
+				},
+				{
+					"id": "r3",
+					"title": "Attic bedroom",
+					"beds": "One single bed",
+					"text": "It is under the eaves, up a steep stair.",
+					"size": 103,
+					"drawing": {
+						"assetId": "@media:sw-bed-single",
+						"alt": "A single bed with a low timber headboard and a patchwork quilt"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-attic",
+						"alt": "An attic bedroom with a single bed tucked under the eaves"
+					}
+				}
+			],
+			"note": "There is one bathroom, with a roll-top bath, for everyone."
+		}
+	},
+	"no-photographs": {
+		"props": {
+			"rooms": [
+				{
+					"id": "r1",
+					"title": "Main bedroom",
+					"beds": "One double bed",
+					"text": "The window looks out to sea.",
+					"size": 145,
+					"drawing": {
+						"assetId": "@media:sw-bed-double",
+						"alt": "A double bed with a timber headboard, white linen and a sea-green throw"
+					}
+				},
+				{
+					"id": "r2",
+					"title": "Twin bedroom",
+					"beds": "Two single beds",
+					"text": "They share a bedside table.",
+					"size": 200,
+					"drawing": {
+						"assetId": "@media:sw-bed-twin",
+						"alt": "Two single beds with blue striped covers, and a pine bedside cupboard with a lamp between them"
+					}
+				},
+				{
+					"id": "r3",
+					"title": "Attic bedroom",
+					"beds": "One single bed",
+					"text": "It is under the eaves, up a steep stair.",
+					"size": 103,
+					"drawing": {
+						"assetId": "@media:sw-bed-single",
+						"alt": "A single bed with a low timber headboard and a patchwork quilt"
+					}
+				}
+			],
+			"note": "There is one bathroom, with a roll-top bath, for everyone."
+		}
+	},
+	"no-drawings": {
+		"props": {
+			"rooms": [
+				{
+					"id": "r1",
+					"title": "Main bedroom",
+					"beds": "One double bed",
+					"text": "The window looks out to sea.",
+					"size": 145,
+					"photo": {
+						"assetId": "@media:sw-bedroom-main",
+						"alt": "The main bedroom with a double bed under a beamed ceiling"
+					}
+				},
+				{
+					"id": "r2",
+					"title": "Twin bedroom",
+					"beds": "Two single beds",
+					"text": "They share a bedside table.",
+					"size": 200,
+					"photo": {
+						"assetId": "@media:sw-bedroom-twin",
+						"alt": "A twin bedroom with two single beds and a shared bedside table"
+					}
+				},
+				{
+					"id": "r3",
+					"title": "Attic bedroom",
+					"beds": "One single bed",
+					"text": "It is under the eaves, up a steep stair.",
+					"size": 103,
+					"photo": {
+						"assetId": "@media:sw-bedroom-attic",
+						"alt": "An attic bedroom with a single bed tucked under the eaves"
+					}
+				}
+			]
+		}
+	},
+	"words-only": {
+		"props": {
+			"rooms": [
+				{
+					"id": "r1",
+					"title": "Main bedroom",
+					"beds": "One double bed",
+					"text": "The window looks out to sea.",
+					"size": 145
+				},
+				{
+					"id": "r2",
+					"title": "Twin bedroom",
+					"beds": "Two single beds",
+					"text": "They share a bedside table.",
+					"size": 200
+				},
+				{
+					"id": "r3",
+					"title": "Attic bedroom",
+					"beds": "One single bed",
+					"text": "It is under the eaves, up a steep stair.",
+					"size": 103
+				}
+			],
+			"note": "There is one bathroom, with a roll-top bath, for everyone."
+		}
+	},
+	"one-room": {
+		"props": {
+			"heading": "One bedroom",
+			"lead": "The house sleeps two.",
+			"rooms": [
+				{
+					"id": "r1",
+					"title": "Main bedroom",
+					"beds": "One double bed",
+					"text": "The window looks out to sea.",
+					"size": 145,
+					"drawing": {
+						"assetId": "@media:sw-bed-double",
+						"alt": "A double bed with a timber headboard, white linen and a sea-green throw"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-main",
+						"alt": "The main bedroom with a double bed under a beamed ceiling"
+					}
+				}
+			]
+		}
+	},
+	"six-rooms": {
+		"props": {
+			"heading": "Who’s sleeping where in the farmhouse and the old dairy?",
+			"lead": "Ten people, in six bedrooms.",
+			"rooms": [
+				{
+					"id": "x0",
+					"title": "Bedroom over the kitchen garden",
+					"beds": "One double bed",
+					"text": "The window looks out to sea.",
+					"size": 145,
+					"drawing": {
+						"assetId": "@media:sw-bed-double",
+						"alt": "A double bed with a timber headboard, white linen and a sea-green throw"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-main",
+						"alt": "The main bedroom with a double bed under a beamed ceiling"
+					}
+				},
+				{
+					"id": "x1",
+					"title": "Children’s room",
+					"beds": "Two single beds",
+					"text": "They share a bedside table.",
+					"size": 200,
+					"drawing": {
+						"assetId": "@media:sw-bed-twin",
+						"alt": "Two single beds with blue striped covers, and a pine bedside cupboard with a lamp between them"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-twin",
+						"alt": "A twin bedroom with two single beds and a shared bedside table"
+					}
+				},
+				{
+					"id": "x2",
+					"title": "Box room",
+					"beds": "One single bed",
+					"text": "It is under the eaves, up a steep stair.",
+					"size": 103,
+					"drawing": {
+						"assetId": "@media:sw-bed-single",
+						"alt": "A single bed with a low timber headboard and a patchwork quilt"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-attic",
+						"alt": "An attic bedroom with a single bed tucked under the eaves"
+					}
+				},
+				{
+					"id": "x3",
+					"title": "Dairy double",
+					"beds": "One double bed",
+					"text": "The window looks out to sea.",
+					"size": 145,
+					"drawing": {
+						"assetId": "@media:sw-bed-double",
+						"alt": "A double bed with a timber headboard, white linen and a sea-green throw"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-main",
+						"alt": "The main bedroom with a double bed under a beamed ceiling"
+					}
+				},
+				{
+					"id": "x4",
+					"title": "Dairy twin",
+					"beds": "Two single beds",
+					"text": "They share a bedside table.",
+					"size": 200,
+					"drawing": {
+						"assetId": "@media:sw-bed-twin",
+						"alt": "Two single beds with blue striped covers, and a pine bedside cupboard with a lamp between them"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-twin",
+						"alt": "A twin bedroom with two single beds and a shared bedside table"
+					}
+				},
+				{
+					"id": "x5",
+					"title": "Hayloft",
+					"beds": "One single bed",
+					"text": "It is under the eaves, up a steep stair.",
+					"size": 103,
+					"drawing": {
+						"assetId": "@media:sw-bed-single",
+						"alt": "A single bed with a low timber headboard and a patchwork quilt"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-attic",
+						"alt": "An attic bedroom with a single bed tucked under the eaves"
+					}
+				}
+			],
+			"note": "There is one bathroom, with a roll-top bath, for everyone."
+		}
+	},
+	"all-handles": {
+		"props": {
+			"rooms": [
+				{
+					"id": "r1",
+					"title": "Main bedroom",
+					"beds": "One double bed",
+					"text": "The window looks out to sea.",
+					"size": 145,
+					"drawing": {
+						"assetId": "@media:sw-bed-double",
+						"alt": "A double bed with a timber headboard, white linen and a sea-green throw"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-main",
+						"alt": "The main bedroom with a double bed under a beamed ceiling"
+					}
+				},
+				{
+					"id": "r2",
+					"title": "Twin bedroom",
+					"beds": "Two single beds",
+					"text": "They share a bedside table.",
+					"size": 200,
+					"drawing": {
+						"assetId": "@media:sw-bed-twin",
+						"alt": "Two single beds with blue striped covers, and a pine bedside cupboard with a lamp between them"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-twin",
+						"alt": "A twin bedroom with two single beds and a shared bedside table"
+					}
+				},
+				{
+					"id": "r3",
+					"title": "Attic bedroom",
+					"beds": "One single bed",
+					"text": "It is under the eaves, up a steep stair.",
+					"size": 103,
+					"drawing": {
+						"assetId": "@media:sw-bed-single",
+						"alt": "A single bed with a low timber headboard and a patchwork quilt"
+					},
+					"photo": {
+						"assetId": "@media:sw-bedroom-attic",
+						"alt": "An attic bedroom with a single bed tucked under the eaves"
+					}
+				}
+			],
+			"note": "There is one bathroom, with a roll-top bath, for everyone."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "4rem",
+					"minHeight": "90rem"
+				}
+			},
+			"intro": {
+				"base": {
+					"paddingBlock": "6rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			},
+			"rooms": {
+				"base": {
+					"maxWidth": "64rem",
+					"columnGap": "5rem",
+					"var:floorDepth": 150,
+					"var:photoHeight": 60
+				}
+			},
+			"text": {
+				"base": {
+					"paddingBlock": "3rem"
+				}
+			},
+			"beds": {
+				"base": {
+					"maxWidth": "6rem"
+				}
+			},
+			"detail": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
+	}
+}

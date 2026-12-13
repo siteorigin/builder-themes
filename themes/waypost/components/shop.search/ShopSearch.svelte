@@ -76,7 +76,7 @@
 			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
-		<form class="shop-search__form" role="search" onsubmit={submit}>
+		<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
 			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
 			<input
 				class={['shop-search__field', so_o?.field]}

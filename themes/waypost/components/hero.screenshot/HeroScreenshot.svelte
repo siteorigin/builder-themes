@@ -104,7 +104,7 @@
 		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if strip}
-					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
 				{/if}
 				{#if has(image)}
 					<SoImage {image} eager={so_eager} sizes="(min-width: 1520px) 1520px, 100vw" class={['hero__media', so_o?.media]} />

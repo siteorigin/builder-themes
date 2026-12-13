@@ -26,7 +26,7 @@
 		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
-		note = 'Rates are illustrative and leave out local taxes. Replace them with your own.',
+		note = 'Rates are illustrative and leave out local taxes.',
 		variant_tone = 'default',
 		variant_highlight = 'none',
 		so_text,
@@ -86,7 +86,7 @@
 					<tbody>
 						{#each features as row (row.id)}
 							<tr class="compare__row">
-								<th scope="row" class="compare__feature">
+								<th scope="row" class={['compare__feature', so_o?.featureCell, so_oi?.[row.id]?.featureCell]}>
 									<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</p>
 									{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</p>{/if}
 								</th>

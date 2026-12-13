@@ -275,5 +275,52 @@
 				}
 			]
 		}
+	},
+	"category-width-min": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:categoryShare": 2
+				}
+			}
+		}
+	},
+	"category-width-max": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:categoryShare": 5
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {},
+		"variants": {
+			"layout": "columns"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:categoryShare": 4
+				}
+			},
+			"group": {
+				"base": {
+					"rowGap": "38px"
+				}
+			},
+			"items": {
+				"base": {
+					"columnGap": "57px"
+				}
+			},
+			"item": {
+				"base": {
+					"gap": "20px",
+					"paddingInline": "22px"
+				}
+			}
+		}
 	}
 }

@@ -1,6 +1,6 @@
 /**
- * The Stonewater Residences kit: a residential development on a waterfront (fictional). Home leads with an illustrative
- * rendering and the development's facts; Development explains the scheme, shows the masterplan and the amenities;
+ * The Stonewater Residences kit: a residential development on a waterfront (fictional). Home leads with the plan of one
+ * home, the other three a choice away, and an illustrative rendering of the buildings; Development explains the scheme, shows the masterplan and the amenities;
  * Homes lists the four home types with the same facts in the same order on every card; each home has a page with its
  * floorplan; Location gives concrete distances; Progress is a dated log (a collection, so every update has a page and
  * the index is generated); Enquire asks for details or the brochure.
@@ -13,16 +13,21 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, pictureList, pictures, PLAN_CARD_FIELDS, contactFields } from './shared';
+import { entryLink, listFrom, listing, listingFields, pictureList, pictures, PLAN_CARD_FIELDS, contactFields } from './shared';
 
 const NONE = { type: 'none', target: '' };
+const NO_PICTURE = { assetId: null, alt: '' };
 const RENDER = 'Illustrative rendering';
+
+/** The four homes' entry IDs, so the pages can link to each. */
+const ID = { quayOne: 'en_srquayone', quayTwo: 'en_srquaytwo', terraceThree: 'en_srterracethree', roofFour: 'en_srrooffour' };
 
 const HOMES = [
   listing(
     {
       title: 'Quay One',
       slug: 'quay-one',
+      entryId: ID.quayOne,
       kicker: 'One-bedroom apartment',
       excerpt: 'A one-bedroom apartment: the living room and its balcony on one side of the hall, the bedroom on the other.',
       image: 'sr-unit-a',
@@ -33,8 +38,16 @@ const HOMES = [
       facts: [['Type', 'Apartment'], ['Bedrooms', '1'], ['Floor area', '54 m²'], ['Outdoor space', 'Balcony']],
       gallery: [['sr-unit-a', `${RENDER}: the living space and balcony`]],
       galleryKeepsImage: true,
-      body: ['Quay One is the smallest home in the development. The living space and kitchen share one room that opens to the balcony.'],
-      extra: { plan: { assetId: sampleRef('sr-plan-a'), alt: 'Plan of Quay One, one floor' }, plans: pictures([['sr-plan-a', 'Quay One, one floor', 'The front door opens into a hall. The open-plan living, kitchen and dining room is to one side, with the balcony off it; the bedroom, the bathroom and a store are on the other.']]) }
+      body: ['Quay One is the smallest home in the development. Its kitchen runs along one wall of the living room.'],
+      extra: {
+        plan: { assetId: sampleRef('sr-plan-a'), alt: 'Plan of Quay One, one floor' },
+        plans: pictures([['sr-plan-a', 'Quay One, one floor', 'The front door opens into the hall. The bedroom is across the hall from the living room, with the bathroom and a store beside it.']]),
+        planDetails: [{
+          id: 'd1', plan: 1, x: 60, y: 14, width: 36.5, height: 40,
+          title: 'A store by the bedroom door',
+          text: 'It is 2.4 m long and sits between the bedroom and the bathroom.'
+        }]
+      }
     },
     0
   ),
@@ -42,6 +55,7 @@ const HOMES = [
     {
       title: 'Quay Two',
       slug: 'quay-two',
+      entryId: ID.quayTwo,
       kicker: 'Two-bedroom apartment',
       excerpt: 'A two-bedroom apartment; the main bedroom has an en-suite and a walk-in wardrobe.',
       image: 'sr-unit-b',
@@ -52,8 +66,16 @@ const HOMES = [
       facts: [['Type', 'Apartment'], ['Bedrooms', '2'], ['Floor area', '76 m²'], ['Outdoor space', 'Balcony']],
       gallery: [['sr-unit-b', `${RENDER}: the living and dining space`]],
       galleryKeepsImage: true,
-      body: ['The front door opens into a hall and the living, kitchen and dining room, which leads out to the balcony. Bedroom 1, with its en-suite and wardrobe, is off the hall; a short passage leads to bedroom 2 and the bathroom.'],
-      extra: { plan: { assetId: sampleRef('sr-plan-b'), alt: 'Plan of Quay Two, one floor' }, plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The hall opens into the living, kitchen and dining room, with the balcony off it. Bedroom 1, with its en-suite and a walk-in wardrobe, is off the hall; a passage leads to bedroom 2, the bathroom and a store.']]) }
+      body: ['The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space.'],
+      extra: {
+        plan: { assetId: sampleRef('sr-plan-b'), alt: 'Plan of Quay Two, one floor' },
+        plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The second bedroom, a store and the shared bathroom all open off the passage.']]),
+        planDetails: [{
+          id: 'd1', plan: 1, x: 59, y: 30, width: 37.5, height: 26.5,
+          title: 'Two doors off the main bedroom',
+          text: 'One leads to the en-suite shower room. The other opens into the walk-in wardrobe.'
+        }]
+      }
     },
     1
   ),
@@ -61,6 +83,7 @@ const HOMES = [
     {
       title: 'Terrace Three',
       slug: 'terrace-three',
+      entryId: ID.terraceThree,
       kicker: 'Three-bedroom townhouse',
       excerpt: 'A townhouse on two floors: the kitchen, living room and garden terrace below, three bedrooms above.',
       image: 'sr-unit-c',
@@ -71,8 +94,16 @@ const HOMES = [
       facts: [['Type', 'Townhouse'], ['Bedrooms', '3'], ['Floor area', '104 m²'], ['Floors', '2'], ['Outdoor space', 'Garden terrace']],
       gallery: [['sr-unit-c', `${RENDER}: the kitchen and garden terrace`]],
       galleryKeepsImage: true,
-      body: ['Terrace Three has its own front door, with the kitchen and living space on the ground floor and three bedrooms above.'],
-      extra: { plan: { assetId: sampleRef('sr-plan-c'), alt: 'Plan of Terrace Three, both floors' }, plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'Ground floor: the hall leads to the kitchen and dining room, the living room with the garden terrace beyond, a cloakroom and a utility room. First floor: three bedrooms, the bathroom and a store off the landing.']]) }
+      body: ['Terrace Three has its own front door. On the ground floor, a wide opening connects the living room to the kitchen and dining area.'],
+      extra: {
+        plan: { assetId: sampleRef('sr-plan-c'), alt: 'Plan of Terrace Three, both floors' },
+        plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'The cloakroom is off the hall and the utility room opens off the kitchen. Upstairs, three bedrooms, a bathroom and a store lead off the landing.']]),
+        planDetails: [{
+          id: 'd1', plan: 1, x: 0.5, y: 59, width: 29.5, height: 40.5,
+          title: 'Kitchen and garden terrace',
+          text: 'From the dining area you can step straight out onto the garden terrace.'
+        }]
+      }
     },
     2
   ),
@@ -80,82 +111,120 @@ const HOMES = [
     {
       title: 'Roof Four',
       slug: 'roof-four',
+      entryId: ID.roofFour,
       kicker: 'Three-bedroom penthouse',
       excerpt: 'A top-floor penthouse; the living room opens onto the roof terrace, and the main bedroom has an en-suite.',
       image: 'sr-unit-d',
-      card: ['3', '128 m²', 'Roof terrace'],
+      card: ['3', '117 m²', 'Roof terrace'],
       price: 'Price on request',
       priceNote: '',
       status: 'Under construction',
-      facts: [['Type', 'Penthouse'], ['Bedrooms', '3'], ['Floor area', '128 m²'], ['Outdoor space', 'Roof terrace']],
+      facts: [['Type', 'Penthouse'], ['Bedrooms', '3'], ['Floor area', '117 m²'], ['Outdoor space', 'Roof terrace']],
       gallery: [['sr-unit-d', `${RENDER}: the roof terrace`]],
       galleryKeepsImage: true,
-      body: ['Roof Four takes the top floor, with a lift to its own lobby and a roof terrace that faces the water.'],
-      extra: { plan: { assetId: sampleRef('sr-plan-d'), alt: 'Plan of Roof Four, top floor' }, plans: pictures([['sr-plan-d', 'Roof Four, top floor', 'The entrance hall leads into the living, kitchen and dining room, which opens onto the roof terrace. A gallery serves three bedrooms (the first with an en-suite) and the bathroom; a utility room and a store are off the hall.']]) }
+      body: ['Roof Four takes the top floor. The lift opens into its own lobby, and the entrance hall leads through to the living room and kitchen.'],
+      extra: {
+        plan: { assetId: sampleRef('sr-plan-d'), alt: 'Plan of Roof Four, top floor' },
+        plans: pictures([['sr-plan-d', 'Roof Four, top floor', 'A gallery leads to three bedrooms and the bathroom. The main bedroom has an en-suite. A utility room and a store open off the entrance hall.']]),
+        planDetails: [{
+          id: 'd1', plan: 1, x: 41, y: 62, width: 36, height: 30,
+          title: 'Living room and roof terrace',
+          text: 'The living room opens onto a terrace facing the water. It measures 7 m by 3 m.'
+        }]
+      }
     },
     3
   )
 ];
 
 // Each seeded update says it is a sample in its own excerpt, so the framing travels with it to the archive and its page.
-const update = (title: string, date: string, excerpt: string, image: string, body: string[]) => ({
+const update = (title: string, date: string, excerpt: string, image: string, inside: { image: string; alt: string }, body: string[]) => ({
   title,
   publishedAt: date,
   draft: false,
   excerpt: `Illustrative update. ${excerpt}`,
   featuredImage: `@media:${image}`,
   body: body.join('\n\n'),
-  values: { gallery: [] }
+  values: { inside: { assetId: sampleRef(inside.image), alt: inside.alt }, gallery: [] }
 });
 
 export const STONEWATER_KIT: SiteKit = siteKit(
   {
     id: 'stonewater',
     name: 'Stonewater Residences',
-    description: 'For a new-build residential development or property developer: it leads with the building and its masterplan, then plan-led homes with floorplans and labelled renderings, the location, a dated construction progress log and a brochure enquiry page.',
+    description: 'For a new-build residential development or property developer: it opens on the building with one home’s plan laid into it, then every home at one scale, with floorplans and labelled renderings, the masterplan, the location, a dated construction progress log and a brochure enquiry page.',
     siteTypes: ['business'],
     tags: ['property developer', 'new build', 'residential development', 'apartments', 'off-plan', 'floorplans', 'real estate', 'construction updates'],
     siteDescription: '{siteName} is a waterfront residential development. See the homes, the location and how building is going.',
-    variation: 'city',
+    variation: 'slate',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place('hero.panorama', {
-          eyebrow: 'A waterfront development of four home types',
+        // One picture: the building as it will stand, and one home out of it laid into its corner at a size to be read.
+        b.place('hero.inset', {
           heading: 'Limestone homes by the water',
           headingLevel: 'h1',
-          lead: 'Apartments, a townhouse and a penthouse above a waterfront promenade.',
-          image: sampleImage('sr-hero'),
-          caption: RENDER,
+          lead: 'Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.',
           primaryLabel: 'See the homes',
           primaryLink: pageLink('homes'),
           secondaryLabel: 'Request the brochure',
           secondaryLink: pageLink('book'),
-          note: 'Details may change as the scheme develops.',
-          factsLabel: 'The development',
-          facts: [
-            { id: 'a1', label: 'Stage', value: 'Under construction' },
-            { id: 'a2', label: 'Bedrooms', value: '1 to 3' },
-            { id: 'a3', label: 'Sizes', value: '54 to 128 m²' },
-            { id: 'a4', label: 'Prices', value: 'On request' }
-          ]
-        // A drawing sheet: the title strip on the limestone's sand, the rendering under it, the stage and sizes ruled beside it.
-        }, { variant: { layout: 'sheet', tone: 'sand' } }),
-        // The scheme is told by its drawing, at the drawing's own ratio: the plan's thin lines are this kit's place cue.
-        b.place('floorplan.sheet', {
-          eyebrow: 'The scheme',
-          heading: 'A building that steps down to the promenade',
+          image: sampleImage('sr-close'),
+          caption: RENDER,
+          drawing: sampleImage('sr-home-d'),
+          drawingName: 'Roof Four',
+          drawingText: '117 m²',
+          drawingLinkLabel: 'See the plan',
+          drawingLink: entryLink(ID.roofFour)
+        }),
+        // Nobody can visit a home that isn't built, so here is the next best thing: its plan at full size underfoot.
+        b.place('hero.ground', {
+          heading: 'Lie down where your bed will be',
           headingLevel: 'h2',
-          lead: 'Three blocks of limestone and timber around a courtyard garden. Blocks A and B face the water either side of the garden, which opens onto the promenade; Block C runs along the access road behind it, beside the residents’ cycle store and parking.',
-          items: [{ id: 'm1', label: 'The site', image: sampleImage('sr-masterplan'), caption: 'Blocks A and B either side of the courtyard garden, Block C behind it on the access road', downloadLabel: '', downloadLink: NONE }],
-          note: 'The masterplan is illustrative, not to scale, and may change.'
+          lead: 'The homes are still going up, so we chalk each plan on the promenade at full size. This one is Roof Four.',
+          primaryLabel: 'Walk round a home',
+          primaryLink: pageLink('book'),
+          secondaryLabel: 'See the homes',
+          secondaryLink: pageLink('homes'),
+          note: 'Thursday to Sunday, 10am to 4pm, if it is dry.',
+          image: sampleImage('sr-chalk')
+        }),
+        // Then all four, a choice away from each other and all at one scale.
+        b.place('hero.plans', {
+          eyebrow: '',
+          heading: 'Four homes, drawn to one scale',
+          headingLevel: 'h2',
+          lead: 'Choose one to see its plan. The larger the drawing, the larger the home.',
+          homes: [
+            { id: 'h1', name: 'Quay One', size: '54 m²', plan: sampleImage('sr-home-a'), width: 9.5, text: 'One bedroom and a balcony.', link: entryLink(ID.quayOne), linkLabel: 'See Quay One' },
+            { id: 'h2', name: 'Quay Two', size: '76 m²', plan: sampleImage('sr-home-b'), width: 10.5, text: 'Two bedrooms and a balcony.', link: entryLink(ID.quayTwo), linkLabel: 'See Quay Two' },
+            { id: 'h3', name: 'Terrace Three', size: '104 m²', plan: sampleImage('sr-home-c'), width: 15.3, text: 'Three bedrooms on two floors, and a garden terrace.', link: entryLink(ID.terraceThree), linkLabel: 'See Terrace Three' },
+            { id: 'h4', name: 'Roof Four', size: '117 m²', plan: sampleImage('sr-home-d'), width: 13, text: 'Three bedrooms and a roof terrace.', link: entryLink(ID.roofFour), linkLabel: 'See Roof Four' }
+          ],
+          firstHome: 2,
+          primaryLabel: '',
+          primaryLink: pageLink('homes'),
+          secondaryLabel: '',
+          secondaryLink: pageLink('book'),
+          note: '',
+          image: { assetId: null, alt: '' },
+          caption: ''
         }),
         listFrom(
           b,
           b.place('listing.cards', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h2', lead: 'Apartments over the water, a townhouse with a garden terrace and a penthouse with a roof terrace. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside' }, { variant: { tone: 'muted', layout: 'rows' } }),
           'homes'
         ),
+        // The scheme is told by its drawing, at the drawing's own ratio: the plan's thin lines are this kit's place cue.
+        b.place('floorplan.sheet', {
+          eyebrow: 'The scheme',
+          heading: 'Four gabled buildings on the promenade',
+          headingLevel: 'h2',
+          lead: 'Blocks A and B are the four limestone buildings on the water, two in each, either side of a courtyard garden that opens onto the promenade. Block C runs along the access road behind them, beside the residents’ cycle store and parking.',
+          items: [{ id: 'm1', label: 'The site', image: sampleImage('sr-masterplan'), caption: 'Blocks A and B either side of the courtyard garden, Block C behind it on the access road', downloadLabel: '', downloadLink: NONE }],
+          note: 'The masterplan is illustrative, not to scale, and may change.'
+        }),
         b.place('area.guide', {
-          eyebrow: 'Where it is', heading: 'A street back from the harbour', headingLevel: 'h2', lead: 'On the promenade, with the station, the shops and the school on foot.',
+          eyebrow: 'Where it is', heading: 'Across from the old harbour', headingLevel: 'h2', lead: 'On the promenade, with the station, the shops and the school on foot.',
           items: [
             { id: 'n1', name: 'The railway station', kind: 'Travel', distance: '8 min walk', text: 'Trains to the city.', link: NONE },
             { id: 'n2', name: 'The high street', kind: 'Shops', distance: '5 min walk', text: 'Shops, cafés and a surgery.', link: NONE },
@@ -178,72 +247,88 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'development', title: 'Development', route: '/development/', description: 'The scheme at {siteName}: the masterplan, the shared spaces and what each home has.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Development', heading: 'The scheme', headingLevel: 'h1', lead: 'Three blocks, four types of home, and the garden and spaces they share.', showBreadcrumbs: false }),
+        b.place('hero.panorama', {
+          eyebrow: 'Development', heading: 'The scheme', headingLevel: 'h1', lead: 'Four gabled buildings on the water, in Blocks A and B, with Block C behind them and a garden they all share.',
+          image: sampleImage('sr-unit-d'), caption: RENDER, primaryLabel: '', secondaryLabel: '', note: '',
+          factsLabel: 'The scheme',
+          facts: [
+            { id: 'a1', label: 'Stage', value: 'Under construction' },
+            { id: 'a2', label: 'Blocks', value: 'A, B and C' },
+            { id: 'a3', label: 'Garden', value: 'Shared courtyard' },
+            { id: 'a4', label: 'Access', value: 'Lifts to every apartment' }
+          ]
+        }, { variant: { layout: 'sheet' } }),
         b.place('floorplan.sheet', {
           eyebrow: '',
-          heading: 'Masterplan',
+          heading: '',
           headingLevel: 'h2',
-          lead: 'How the building sits between the promenade and the street.',
-          items: [{ id: 'm1', label: 'Masterplan', image: sampleImage('sr-masterplan'), caption: 'Blocks A and B face the water either side of the courtyard garden; Block C runs along the access road behind. Illustrative, not to scale', downloadLabel: '', downloadLink: NONE }],
-          note: 'The masterplan is illustrative and may change.'
+          lead: '',
+          items: [{ id: 'm1', label: 'Masterplan', image: sampleImage('sr-masterplan'), caption: 'Blocks A and B, two gabled buildings in each, face the water either side of the courtyard garden; Block C runs along the access road behind. Not to scale', downloadLabel: '', downloadLink: NONE }],
+          note: 'The masterplan and the shared spaces are as planned, and may change as the building goes on.'
         }),
         b.place(
           'features.grid',
           {
-            eyebrow: 'Shared spaces',
-            heading: 'What the scheme gives every home',
+            eyebrow: '',
+            heading: 'The shared spaces',
             headingLevel: 'h2',
             lead: '',
             items: [
-              { id: 'f1', icon: 'trees', image: { assetId: null, alt: '' }, group: 'Shared spaces', title: 'Courtyard', description: 'A planted garden between Blocks A and B, open to the promenade and shared by every home.', linkLabel: '', link: NONE },
-              { id: 'f2', icon: 'bike', image: { assetId: null, alt: '' }, group: 'Shared spaces', title: 'Bike store', description: 'A covered residents’ cycle store beside Block C.', linkLabel: '', link: NONE },
-              { id: 'f3', icon: 'users', image: { assetId: null, alt: '' }, group: 'Shared spaces', title: 'Residents’ room', description: 'A small room for meetings and gatherings.', linkLabel: '', link: NONE },
-              { id: 'f4', icon: 'car', image: { assetId: null, alt: '' }, group: 'Shared spaces', title: 'Parking', description: 'Spaces off the access road, some with charging points for electric cars.', linkLabel: '', link: NONE },
-              { id: 'f5', icon: 'waves', image: { assetId: null, alt: '' }, group: 'Shared spaces', title: 'Promenade', description: 'A public path along the water, open to everyone.', linkLabel: '', link: NONE },
-              { id: 'f6', icon: 'accessibility', image: { assetId: null, alt: '' }, group: 'Shared spaces', title: 'Step-free access', description: 'Lifts serve every floor, and the entrance is level with the street.', linkLabel: '', link: NONE }
+              { id: 'f1', icon: 'trees', image: { assetId: null, alt: '' }, group: '', title: 'Courtyard', description: 'A planted garden between Blocks A and B, open to the promenade and shared by every home.', linkLabel: '', link: NONE },
+              { id: 'f2', icon: 'bike', image: { assetId: null, alt: '' }, group: '', title: 'Bike store', description: 'A covered residents’ cycle store beside Block C.', linkLabel: '', link: NONE },
+              { id: 'f3', icon: 'users', image: { assetId: null, alt: '' }, group: '', title: 'Residents’ room', description: 'A small room for meetings and gatherings.', linkLabel: '', link: NONE },
+              { id: 'f4', icon: 'car', image: { assetId: null, alt: '' }, group: '', title: 'Parking', description: 'Spaces off the access road, some with charging points for electric cars.', linkLabel: '', link: NONE },
+              { id: 'f5', icon: 'waves', image: { assetId: null, alt: '' }, group: '', title: 'Promenade', description: 'A public path along the water, open to everyone.', linkLabel: '', link: NONE },
+              { id: 'f6', icon: 'accessibility', image: { assetId: null, alt: '' }, group: '', title: 'Step-free access', description: 'Lifts serve every apartment floor, and the entrance is level with the street.', linkLabel: '', link: NONE }
             ]
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('notice.status', { kind: 'illustrative', label: 'Masterplan', text: 'The masterplan and the shared spaces are as planned and may change as the building goes on.', updated: '', linkLabel: '', link: NONE }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: 'See the homes', secondaryLink: pageLink('homes'), details: [{ id: 'd1', label: 'Sales suite', value: 'The Promenade, beside Block A' }, { id: 'd2', label: 'Open', value: 'Thursday to Sunday, 10am to 4pm' }], phone: '+44 1632 960518', email: 'sales@stonewater.example', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: 'See the homes', secondaryLink: pageLink('homes'), details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'homes', title: 'Homes', route: '/homes/', description: 'The four types of home at {siteName}, with size, bedrooms and outdoor space.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h1', lead: 'Prices are on request while the homes are built. Plans are not to scale, and a fact we do not yet know is left out.', showBreadcrumbs: false }),
+        // The four homes on one drawing, at one scale: what 54 m² is beside 117 m², before any of them is read about. The
+        // drawing is on the page's own ground and is always shown whole, so no edge of it is cut and no home is resized.
+        b.place('hero.split', {
+          eyebrow: 'Homes', heading: 'Four homes, one scale', headingLevel: 'h1', lead: 'Side by side, so you can see what each size means. Drawings are illustrative and prices are on request.',
+          image: sampleImage('sr-homes-scale'), primaryLabel: 'Ask about a home', primaryLink: pageLink('book'), secondaryLabel: ''
+        }, { overrides: { container: { base: { 'var:copyShare': 4 } }, figure: { base: { aspectRatio: '7/5' } }, media: { base: { objectFit: 'contain' } } } }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', leadWith: 'plan' }, { variant: { layout: 'rows' } }), 'homes', { fields: PLAN_CARD_FIELDS }),
-        b.place('notice.status', { kind: 'illustrative', label: 'Plans', text: 'Plans are illustrative and not to scale. Each home’s page shows its renderings, labelled as such.', updated: '', linkLabel: '', link: NONE }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Sales suite', value: 'The Promenade, beside Block A' }, { id: 'd2', label: 'Open', value: 'Thursday to Sunday, 10am to 4pm' }], phone: '+44 1632 960518', email: 'sales@stonewater.example', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'Where {siteName} is and how far everything else is.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Location', heading: 'By the water, close to everything else', headingLevel: 'h1', lead: 'Walking and cycling times from the front door, as the developer estimates them.', showBreadcrumbs: false }),
+        // Where the garden ends and the public path begins: the question every waterside buyer asks.
+        b.place('hero.panorama', {
+          eyebrow: '', heading: 'The promenade is for everyone. The garden is for residents.', headingLevel: 'h1',
+          lead: 'It is a 5 minute walk to the shops, 8 to the station and 12 to the school, or 10 minutes by bike to the old town. Times are from the front door, as the developer estimates them.',
+          image: sampleImage('sr-garden'), caption: 'Illustrative rendering', primaryLabel: '', secondaryLabel: '', note: ''
+        }, { variant: { layout: 'inside' } }),
         b.place('place.arrival', {
           eyebrow: 'Where it is',
-          heading: 'On the promenade, a street back from the harbour',
+          heading: 'On the waterside promenade',
           headingLevel: 'h2',
           lead: '',
           address: 'Stonewater Residences\nThe Promenade',
           items: [
-            { id: 'l1', label: 'Station', text: '8 minutes’ walk to the railway station.' },
-            { id: 'l2', label: 'Shops', text: '5 minutes’ walk to the high street.' },
-            { id: 'l3', label: 'Schools', text: '12 minutes’ walk to the primary school.' },
-            { id: 'l4', label: 'Cycling', text: '10 minutes by bike to the old town and the park.' },
-            { id: 'l5', label: 'Water', text: 'The promenade runs the length of the site.' }
+            { id: 'l1', label: 'By train', text: 'The station is at the end of the high street, with trains to the city.' },
+            { id: 'l4', label: 'By bike', text: 'The promenade leads to the old town and the park. Residents have a covered cycle store.' },
+            { id: 'l5', label: 'On foot', text: 'The promenade runs the length of the site.' }
           ],
           directionsLabel: '',
           directionsLink: NONE,
           mapNote: '',
-          caption: ''
+          image: sampleImage('sr-promenade'),
+          caption: 'Illustrative view'
         }),
         b.place('faq.list', {
           eyebrow: 'Practical', heading: 'Getting about', headingLevel: 'h2', lead: '',
           items: [
             { id: 'q5', question: 'Is there parking?', answer: ['There are spaces off the access road, some with charging points. Allocation is agreed when you reserve a home.'] },
-            { id: 'q7', question: 'Is the promenade public?', answer: ['Yes. The path along the water is open to everyone, and the courtyard garden is for residents.'] },
             { id: 'q8', question: 'Where is the sales suite?', answer: ['On the promenade, beside Block A. It is open Thursday to Sunday, 10am to 4pm.'] }
           ],
           structuredData: true
         }, { variant: { tone: 'muted' } }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Sales suite', value: 'The Promenade, beside Block A' }, { id: 'd2', label: 'Open', value: 'Thursday to Sunday, 10am to 4pm' }], phone: '+44 1632 960518', email: 'sales@stonewater.example', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'book', title: 'Enquire', route: '/enquire/', description: 'Ask {siteName} about a home or request the brochure.' }, (b) => [
         b.place('contact.form', {
@@ -251,20 +336,20 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           heading: 'Ask about a home',
           headingLevel: 'h1',
           lead: 'Ask about a home, request the brochure or talk to someone. This is an enquiry, not a reservation: we usually reply within a working day with the current details.',
-          routesHeading: 'Or visit, call or write',
+          routesHeading: 'The sales suite',
           routes: [
             { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960518', link: { type: 'tel', target: '+441632960518' } },
             { id: 'r2', icon: 'mail', label: 'Email', value: 'sales@stonewater.example', link: { type: 'email', target: 'sales@stonewater.example' } },
             { id: 'r3', icon: 'map-pin', label: 'Sales suite', value: 'The Promenade, beside Block A', link: NONE },
             { id: 'r4', icon: 'clock', label: 'Opening', value: 'Thursday to Sunday, 10am to 4pm', link: NONE }
           ],
-          nextHeading: 'What happens next',
+          nextHeading: 'After you enquire',
           next: [
             { id: 'n1', title: 'We reply', text: 'Usually within a working day, with the current details, the brochure or a time to talk.' },
             { id: 'n2', title: 'Visit when you like', text: 'The sales suite is open Thursday to Sunday. An enquiry does not hold a home.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email instead.',
+          setupNote: 'Until it is, please call or email:',
           fields: [
             { id: 'f4', label: 'I would like', name: 'request', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'r1', label: 'Current details of a home' }, { id: 'r2', label: 'The brochure' }, { id: 'r3', label: 'To talk to someone' }, { id: 'r4', label: 'Something else' }] },
             { id: 'f1', label: 'Home', name: 'home', type: 'select', required: false, placeholder: 'No home in mind yet', hint: '', options: [{ id: 'o1', label: 'Quay One' }, { id: 'o2', label: 'Quay Two' }, { id: 'o3', label: 'Terrace Three' }, { id: 'o4', label: 'Roof Four' }] },
@@ -277,13 +362,13 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           submitLabel: 'Send enquiry',
           successMessage: 'Thank you. We will reply with the current details, the brochure or a time to talk. This is not a reservation.',
           errorMessage: 'Sorry, your enquiry was not sent. Please try again.'
-        }, { variant: { tone: 'muted', layout: 'desk' } }),
+        }, { variant: { layout: 'sheet' } }),
         b.place('faq.list', {
-          eyebrow: 'Practical', heading: 'Questions we are asked', headingLevel: 'h2', lead: '',
+          eyebrow: 'Practical', heading: 'Timing, prices and plans', headingLevel: 'h2', lead: '',
           items: [
             { id: 'q1', question: 'When will the homes be ready?', answer: ['The progress log shows where the building has got to. We will give a completion date when we can stand behind it.'] },
             { id: 'q2', question: 'How much do the homes cost?', answer: ['Prices are on request. Enquire and we will reply with the current details.'] },
-            { id: 'q3', question: 'Are the pictures of the finished building?', answer: ['No. They are illustrative renderings of the design.'] },
+            { id: 'q3', question: 'Are the pictures of the finished buildings?', answer: ['No. They are illustrative renderings of the design.'] },
             { id: 'q4', question: 'Can I see a floorplan?', answer: ['Yes. Each home’s page has its floorplan, drawn at its natural ratio.'] },
             { id: 'q6', question: 'Can I get the brochure?', answer: ['Yes. Choose “The brochure” above and we will send it.'] }
           ],
@@ -303,6 +388,24 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           fields: listingFields({
             plan: { type: 'image', label: 'Plan on the card', default: { assetId: null, alt: '' }, description: 'The plan the homes list shows for this home, whole, in place of its picture.' },
             plans: pictureList('Floorplans'),
+            planDetails: {
+              type: 'list',
+              label: 'Enlarged details',
+              itemLabel: 'Detail',
+              titleField: 'title',
+              description: 'Measure from the top left of the whole drawing, including its margins. Give each distance as a percentage of the picture width or height.',
+              fields: {
+                plan: { type: 'number', label: 'Plan number, starting at 1', default: 1, min: 1, max: 24, step: 1 },
+                x: { type: 'number', label: 'From left (%)', default: 0, min: 0, max: 99, step: 0.1 },
+                y: { type: 'number', label: 'From top (%)', default: 0, min: 0, max: 99, step: 0.1 },
+                width: { type: 'number', label: 'Width (%)', default: 30, min: 1, max: 100, step: 0.1 },
+                height: { type: 'number', label: 'Height (%)', default: 30, min: 1, max: 100, step: 0.1 },
+                title: { type: 'string', label: 'Heading', default: '' },
+                text: { type: 'string', label: 'Explanation', default: '', multiline: true }
+              },
+              default: [],
+              max: 24
+            },
             ...contactFields('+44 1632 960518', 'sales@stonewater.example')
           })
         },
@@ -316,21 +419,22 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           singularName: 'Update',
           route: '/progress/',
           kind: 'editorial',
-          fields: { gallery: pictureList('Pictures'), ...contactFields('+44 1632 960518', 'sales@stonewater.example') },
-          archivePreset: { layout: 'image-left', show: { author: false, categories: false, readMore: true } }
+          fields: { inside: { type: 'image', label: 'Picture from inside', default: NO_PICTURE, description: 'Opens this update’s own page, from within the work. The featured picture shows it from outside, in the list.' }, gallery: pictureList('Pictures'), ...contactFields('+44 1632 960518', 'sales@stonewater.example') },
+          archivePreset: { layout: 'featured', show: { author: false, categories: false, readMore: false } }
         },
         entryLayout: 'update',
+        archiveLayout: 'progress-log',
         inMenu: false,
         entries: [
-          update('Groundworks have started', '2026-06-12', 'Excavation is complete and the platform for the building has been levelled.', 'sr-progress-1', [
-            'The site has been cleared and excavated, and the platform for the building has been levelled. The next step is the foundations.',
+          update('Groundworks have started', '2025-11-21', 'The quay has been cleared and levelled, and the foundation trenches are being dug.', 'sr-progress-1', { image: 'sr-inside-1', alt: 'The view along a foundation trench, with its steel cage laid in it' }, [
+            'The quay has been cleared and levelled for Blocks A and B, the four buildings on the water, and their foundation trenches are being dug. The foundations and then the concrete frames come next.',
             'Dates in this log are illustrative.'
           ]),
-          update('The frame is rising', '2026-09-04', 'The concrete frame is up to the second floor.', 'sr-progress-2', [
-            'The concrete frame has reached the second floor. The crane will stay until the top floor is cast.',
+          update('The frame is rising', '2026-03-27', 'The concrete frames of Blocks A and B, the four buildings on the water, are up to their gables.', 'sr-progress-2', { image: 'sr-inside-2', alt: 'Looking up through the open concrete frame to the gable and the sky' }, [
+            'Each floor was cast, left to cure and then carried the next. The crane stays until the roofs are on.', 'The stairs and lift shafts follow the frames. After them come the windows, so the rooms can dry out before the plastering starts.',
             'Dates in this log are illustrative.'
           ]),
-          update('Cladding begins on the lower floors', '2026-11-20', 'Limestone cladding is going on to the lower floors, behind scaffolding.', 'sr-progress-3', [
+          update('Cladding begins on the lower floors', '2026-11-20', 'Limestone cladding is going on to the lower floors, behind scaffolding.', 'sr-progress-3', { image: 'sr-inside-3', alt: 'The walkway between the scaffold and the new limestone, with one panel still to go on' }, [
             'The first limestone panels are on the lower floors. The timber details follow.',
             'Dates in this log are illustrative.'
           ])
@@ -355,7 +459,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Homes beside the water. Pictures of the building are illustrative renderings.',
+        tagline: 'Homes beside the water. Pictures of the buildings are illustrative renderings.',
         links: [
           { id: 'f1', label: 'Development', link: pageLink('development'), column: '1' },
           { id: 'f2', label: 'Homes', link: pageLink('homes'), column: '1' },

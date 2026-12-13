@@ -1,0 +1,359 @@
+{
+	"cottage": {
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			}
+		}
+	},
+	"photograph": {
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			}
+		}
+	},
+	"no-rule": {
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "",
+			"lead": "A whitewashed stone cottage above a pebble bay.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			}
+		}
+	},
+	"words-only": {
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"photo": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "The Old Harbourmaster’s Cottage at Pebble Bay",
+			"line": "Boots by the door, sand outside and nobody on the roof terrace after dark.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			}
+		}
+	},
+	"copy-share-min": {
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"copy-share-max": {
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 7
+				}
+			}
+		}
+	}
+}

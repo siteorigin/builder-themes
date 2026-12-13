@@ -342,14 +342,16 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"columnGap"
+				"columnGap",
+				"rowGap"
 			]
 		},
 		"figure": {
 			"nodeId": "figure",
 			"label": "Figure",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -377,6 +379,14 @@
 			"styleControls": [
 				"textStyle",
 				"color",
+				"maxWidth"
+			]
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"list": "items",
+			"styleControls": [
 				"maxWidth"
 			]
 		}

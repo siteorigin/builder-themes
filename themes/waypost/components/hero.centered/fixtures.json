@@ -163,5 +163,36 @@
 			"lead": "",
 			"note": ""
 		}
+	},
+	"all-handles": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "9em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "18em"
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "16em"
+				}
+			}
+		}
 	}
 }

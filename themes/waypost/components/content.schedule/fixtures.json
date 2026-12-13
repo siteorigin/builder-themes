@@ -334,5 +334,199 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"day-heading-width-min": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "A weekend at Alder House",
+			"lead": "The shape of a typical Saturday and Sunday: guided, optional and unhurried. Times are illustrative.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door"
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor"
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			],
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"overrides": {
+			"days": {
+				"base": {
+					"var:dayHeadingShare": 3
+				}
+			}
+		}
+	},
+	"day-heading-width-max": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "A weekend at Alder House",
+			"lead": "The shape of a typical Saturday and Sunday: guided, optional and unhurried. Times are illustrative.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door"
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor"
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			],
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"overrides": {
+			"days": {
+				"base": {
+					"var:dayHeadingShare": 6
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "A weekend at Alder House",
+			"lead": "The shape of a typical Saturday and Sunday: guided, optional and unhurried. Times are illustrative.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door"
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor"
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			],
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"overrides": {
+			"days": {
+				"base": {
+					"rowGap": "56px",
+					"var:dayHeadingShare": 5
+				}
+			},
+			"dayGroup": {
+				"base": {
+					"rowGap": "40px"
+				}
+			},
+			"item": {
+				"base": {
+					"gap": "22px"
+				}
+			}
+		}
 	}
 }

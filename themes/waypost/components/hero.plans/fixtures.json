@@ -1,0 +1,950 @@
+{
+	"development": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 4,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering"
+		}
+	},
+	"smallest-first": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 1,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering"
+		}
+	},
+	"one-home": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 4,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering"
+		}
+	},
+	"light": {
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 4,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering"
+		}
+	},
+	"no-building": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 4,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": ""
+		}
+	},
+	"no-drawings": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 4,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering"
+		}
+	},
+	"long-words": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Limestone apartments, townhouses and a penthouse by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "The Harbourmaster’s Apartment",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Waterfrontwarehouse",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 4,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering",
+			"eyebrow": "A new waterfront development",
+			"note": "Details may change as the scheme develops."
+		}
+	},
+	"copy-width-min": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 4,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"copy-width-max": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 4,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 7
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"homes": [
+				{
+					"id": "h1",
+					"name": "Quay One",
+					"size": "54 m²",
+					"plan": {
+						"assetId": "@media:sr-home-a",
+						"alt": "Plan of Quay One"
+					},
+					"width": 9.54,
+					"text": "One bedroom and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay One"
+				},
+				{
+					"id": "h2",
+					"name": "Quay Two",
+					"size": "76 m²",
+					"plan": {
+						"assetId": "@media:sr-home-b",
+						"alt": "Plan of Quay Two"
+					},
+					"width": 10.54,
+					"text": "Two bedrooms and a balcony.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Quay Two"
+				},
+				{
+					"id": "h3",
+					"name": "Terrace Three",
+					"size": "104 m²",
+					"plan": {
+						"assetId": "@media:sr-home-c",
+						"alt": "Plan of Terrace Three"
+					},
+					"width": 15.34,
+					"text": "Three bedrooms on two floors, and a garden terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Terrace Three"
+				},
+				{
+					"id": "h4",
+					"name": "Roof Four",
+					"size": "117 m²",
+					"plan": {
+						"assetId": "@media:sr-home-d",
+						"alt": "Plan of Roof Four"
+					},
+					"width": 13.04,
+					"text": "Three bedrooms and a roof terrace.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/homes/"
+					},
+					"linkLabel": "See Roof Four"
+				}
+			],
+			"firstHome": 4,
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes/"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Four gabled limestone buildings beside the water"
+			},
+			"caption": "Illustrative rendering",
+			"note": "Details may change as the scheme develops."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "3rem",
+					"var:copyShare": 7
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"stage": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			},
+			"about": {
+				"base": {
+					"gap": "2rem"
+				}
+			},
+			"names": {
+				"base": {
+					"gap": "1.5rem"
+				}
+			},
+			"name": {
+				"base": {
+					"paddingBlock": "2rem",
+					"paddingInline": "1rem",
+					"minHeight": "8rem"
+				}
+			},
+			"text": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"actions": {
+				"base": {
+					"gap": "4rem"
+				}
+			},
+			"primary": {
+				"base": {
+					"paddingBlock": "1.5rem",
+					"paddingInline": "3rem",
+					"minHeight": "5rem"
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			},
+			"picture": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			},
+			"root": {
+				"base": {
+					"paddingBlock": "6rem"
+				}
+			}
+		}
+	}
+}

@@ -47,35 +47,45 @@
 >
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['steps__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class={['steps__intro-column', variant_layout === 'split' && so_o?.introColumn]}>
+				<div class={['steps__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
-		{#if has(steps)}
-			<ol class="steps__list">
-				{#each steps as step, i (step.id)}
-					<li class="steps__step">
-						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
-							<span class="steps__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-							{#if has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
-						</span>
-						<div class="steps__body">
-							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-							{#if has(step.description)}
-								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-							{/if}
-						</div>
-					</li>
-				{/each}
-			</ol>
-		{/if}
-		{#if has(actionLabel)}
-			<div class="steps__foot">
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+		{#if has(steps) || has(actionLabel)}
+			<div class={[
+				'steps__steps-column',
+				has(steps) && has(actionLabel) && 'steps__steps-column--with-action',
+				variant_layout === 'split' && has(steps) && so_o?.stepsColumn
+			]}>
+				{#if has(steps)}
+					<ol class={['steps__list', so_o?.list]}>
+						{#each steps as step, i (step.id)}
+							<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
+								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
+									<span class="steps__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+									{#if has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
+								</span>
+								<div class="steps__body">
+									<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+									{#if has(step.description)}
+										<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+									{/if}
+								</div>
+							</li>
+						{/each}
+					</ol>
+				{/if}
+				{#if has(actionLabel)}
+					<div class="steps__foot">
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+					</div>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -106,6 +116,7 @@
 	}
 
 	.steps__inner {
+		--steps-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -114,6 +125,10 @@
 		margin-inline: auto;
 	}
 
+	.steps__intro-column,
+	.steps__steps-column {
+		display: contents;
+	}
 	.steps__intro {
 		display: flex;
 		flex-direction: column;
@@ -256,18 +271,33 @@
 		}
 		:where(.steps--layout-split) .steps__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns:
+				minmax(0, calc((100% - var(--so-space-3xl)) * var(--steps-split) / 12))
+				minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}
-		:where(.steps--layout-split) .steps__intro {
+		:where(.steps--layout-split) .steps__intro-column {
+			display: block;
+			grid-column: 1;
 			grid-row: 1 / span 2;
+			min-inline-size: 0;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
-		:where(.steps--layout-split) .steps__list,
-		:where(.steps--layout-split) .steps__foot {
+		/* The list and its action share the rows the sticky introduction spans. */
+		:where(.steps--layout-split) .steps__steps-column {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+			align-self: stretch;
+			align-items: start;
 			grid-column: 2;
+			grid-row: 1;
+			min-inline-size: 0;
+		}
+		:where(.steps--layout-split) .steps__steps-column:where(.steps__steps-column--with-action) {
+			grid-row: 1 / span 2;
 		}
 	}
 </style>

@@ -1,0 +1,322 @@
+{
+	"componentId": "stay.welcome",
+	"contractVersion": 1,
+	"name": "House rule opening",
+	"description": "A whole place to stay, introduced by its one house rule set large beside a cut-out picture of it, with the name above and the facts in one line. For a holiday cottage, a cabin or a houseboat.",
+	"category": "content",
+	"tags": [
+		"stay",
+		"holiday",
+		"cottage",
+		"dogs",
+		"house rules",
+		"hero",
+		"illustration"
+	],
+	"icon": "bed",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Name",
+			"default": "Seaward Cottage",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"line": {
+			"type": "string",
+			"label": "House rule",
+			"default": "Dogs downstairs, please.",
+			"sampleDefault": true,
+			"description": "The one rule guests will remember, as the owner would say it. With none, the name is set large instead."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"facts": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"required": true,
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [],
+			"min": 0,
+			"max": 6,
+			"titleField": "label",
+			"description": "Sleeps, bedrooms, parking: label and value, in one line under the words."
+		},
+		"image": {
+			"type": "image",
+			"label": "Cut-out picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Best cut out on a transparent ground, trimmed close. It hangs from the top of the section, so something in it can run up out of sight."
+		},
+		"photo": {
+			"type": "image",
+			"label": "Photograph instead",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Stands there when there is no cut-out picture."
+		}
+	},
+	"copyFields": [
+		"heading",
+		"line",
+		"lead",
+		"facts.label",
+		"facts.value",
+		"image",
+		"photo"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "words",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "line",
+							"tag": "p",
+							"text": {
+								"$prop": "line"
+							},
+							"when": {
+								"$prop": "line"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "repeat",
+							"id": "md-facts",
+							"list": "facts",
+							"children": [
+								{
+									"kind": "element",
+									"id": "fact",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-label",
+											"tag": "dt",
+											"text": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-value",
+											"tag": "dd",
+											"text": {
+												"$item": "value"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--welcome-split",
+					"kind": "number",
+					"label": "Words width",
+					"description": "How many of twelve columns the words take beside the picture, from tablet up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide words"
+						}
+					]
+				}
+			}
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Words",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"line": {
+			"nodeId": "line",
+			"label": "House rule",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"rowGap",
+				"columnGap",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"color"
+			],
+			"list": "facts"
+		},
+		"side": {
+			"nodeId": "side",
+			"label": "Picture side",
+			"styleControls": []
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"opacity"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Words and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"words",
+				"side"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {}
+}

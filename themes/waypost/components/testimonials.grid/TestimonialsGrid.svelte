@@ -12,7 +12,7 @@
 		eyebrow = '',
 		heading = 'In their own words',
 		headingLevel = 'h2',
-		lead = 'Sample quotes: replace them with your guests’ own words, used with their permission.',
+		lead = 'Sample quotes, not from real guests.',
 		items,
 		variant_tone = 'muted',
 		so_text,
@@ -62,7 +62,7 @@
 								>{item.quote}</p>
 							</blockquote>
 							{#if has(item.portrait) || has(item.name) || has(item.role) || has(item.source)}
-								<div class="testimonials__person">
+								<div class={['testimonials__person', so_o?.person, so_oi?.[item.id]?.person]}>
 									{#if has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 64px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
 									<div class="testimonials__who">
 										{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>{/if}
@@ -258,6 +258,7 @@
 		}
 		.testimonials__intro {
 			grid-column: 1 / span var(--tm-rail);
+			padding-inline-end: var(--so-space-lg);
 		}
 		.testimonials__grid {
 			grid-column: calc(var(--tm-rail) + 1) / -1;

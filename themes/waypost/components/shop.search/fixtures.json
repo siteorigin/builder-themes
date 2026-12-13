@@ -33,5 +33,19 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"all-handles": {
+		"props": {
+			"label": "A search box label",
+			"placeholder": "A placeholder"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"maxWidth": "19rem",
+					"rowGap": "1.5rem"
+				}
+			}
+		}
 	}
 }

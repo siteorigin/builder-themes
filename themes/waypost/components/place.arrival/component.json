@@ -2,7 +2,7 @@
 	"componentId": "place.arrival",
 	"contractVersion": 1,
 	"name": "Arrival and location",
-	"description": "How to get there, in text first: an address and a ruled list of ways to arrive (by road, by rail, on foot, parking, step-free access) on a sand panel, with an optional directions button, beside a picture when there is one. Without a picture the panel spans the band, with nothing standing in for a map. The arrival information never depends on a map or a script. Use for a hotel, rental, tour meeting point, sales suite or property viewing.",
+	"description": "How to get there, in text first: an address and a ruled list of ways to arrive (by road, by rail, on foot, parking, step-free access) on a sand panel, with an optional directions button, beside a picture when there is one. Without a picture the panel spans the band, with nothing standing in for a map. The arrival information never depends on a map or a script. Use for a hotel, rental, tour meeting point, sales suite or property viewing. Drawn map beside the directions gives half the window to a map or a picture of the approach and the other half to the heading, the address and the ways to arrive.",
 	"category": "content",
 	"tags": [
 		"location",
@@ -226,7 +226,7 @@
 		"address": {
 			"type": "string",
 			"label": "Address",
-			"default": "Alder House\nRiver Lane\nAldermoor\nAX1 4RV",
+			"default": "Alder House\nRiver Lane\nThe Valley",
 			"multiline": true,
 			"sampleDefault": true,
 			"description": "One line for each line of the address. Shown as typed."
@@ -330,7 +330,9 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -375,7 +377,33 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"variables": {
+				"addressLift": {
+					"css": "--arrival-address-lift",
+					"kind": "number",
+					"label": "Address overlap",
+					"description": "How far the address steps over the stacked picture, as a percentage of its usual lift.",
+					"min": 0,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 50,
+							"label": "Shallow"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"list": {
 			"nodeId": "list",
@@ -448,6 +476,117 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"mapWidthScale": {
+					"css": "--arrival-map-width-scale",
+					"kind": "number",
+					"label": "Wide map column",
+					"description": "The width of the map column on wide screens, as a percentage of its usual width.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrower"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Wider"
+						}
+					]
+				}
+			}
+		},
+		"mapList": {
+			"nodeId": "mapList",
+			"label": "Map directions list",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Directions and picture",
+			"styleControls": [],
+			"variables": {
+				"copyShare": {
+					"css": "--arrival-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the directions take beside the picture in Split on desktop.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide directions"
+						}
+					]
+				},
+				"mapCopyShare": {
+					"css": "--arrival-map-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the directions take beside the map at intermediate widths.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide map"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide directions"
+						}
+					]
+				}
+			}
+		},
+		"picturePanel": {
+			"nodeId": "picturePanel",
+			"label": "Directions",
+			"styleControls": []
+		},
+		"pictureSide": {
+			"nodeId": "pictureSide",
+			"label": "Picture",
+			"styleControls": []
+		},
+		"mapPanel": {
+			"nodeId": "mapPanel",
+			"label": "Directions beside map",
+			"styleControls": []
+		},
+		"mapSide": {
+			"nodeId": "mapSide",
+			"label": "Map column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -461,6 +600,9 @@
 				},
 				"stacked": {
 					"label": "Stacked"
+				},
+				"map": {
+					"label": "Drawn map beside the directions"
 				}
 			}
 		},
@@ -528,6 +670,32 @@
 					}
 				]
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Directions and picture",
+			"part": "body",
+			"variable": "copyShare",
+			"between": [
+				"picturePanel",
+				"pictureSide"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Directions and map",
+			"part": "body",
+			"variable": "mapCopyShare",
+			"between": [
+				"mapPanel",
+				"mapSide"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

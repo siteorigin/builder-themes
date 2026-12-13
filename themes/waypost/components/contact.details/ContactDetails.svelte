@@ -52,7 +52,11 @@
 			<ul class={['contact__list', so_o?.list]}>
 				{#each items as item (item.id)}
 					<li class={['contact__method', has(item.icon) && 'contact__method--icon', so_o?.method, so_oi?.[item.id]?.method]}>
-						{#if has(item.icon)}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
+						{#if has(item.icon)}
+							<div class="contact__icon-cell">
+								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+							</div>
+						{/if}
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
 					</li>
@@ -160,14 +164,24 @@
 		border-block-end: 1px solid var(--contact-rule);
 	}
 	.contact__method:where(.contact__method--icon) {
-		grid-template-columns: 1.5rem minmax(0, 1fr);
+		grid-template-columns: minmax(1.5rem, max-content) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
+	}
+	.contact__icon-cell {
+		grid-row: 1 / span 2;
+		display: flex;
+		align-items: flex-start;
 	}
 	.contact__icon {
 		display: flex;
-		grid-row: 1 / span 2;
 		align-items: flex-start;
+		inline-size: 1.25em;
 		color: var(--so-color-brand);
+	}
+	:where(.contact__icon) :global(.so-icon) {
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 1;
 	}
 	:where(.contact--tone-inverse) .contact__icon {
 		color: var(--so-color-accent);
@@ -205,9 +219,9 @@
 			align-items: center;
 		}
 		.contact__method:where(.contact__method--icon) {
-			grid-template-columns: 1.5rem minmax(7rem, 11rem) minmax(0, 1fr);
+			grid-template-columns: minmax(1.5rem, max-content) minmax(7rem, 11rem) minmax(0, 1fr);
 		}
-		.contact__icon {
+		.contact__icon-cell {
 			grid-row: auto;
 		}
 	}

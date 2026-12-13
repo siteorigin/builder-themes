@@ -11,12 +11,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'sparkles',
+		icon = 'door-open',
 		image = { src: null, alt: '' },
-		title = 'A short title',
+		title = 'A door to the garden',
 		headingLevel = 'h3',
-		badge = 'Badge',
-		description = 'A sentence or two about this feature: what it is and who it is for.',
+		badge = 'Step-free',
+		description = 'The Garden Room opens onto the walled garden, level from the car park to the bed.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',

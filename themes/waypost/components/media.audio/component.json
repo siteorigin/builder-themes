@@ -187,7 +187,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"gap",
+				"maxWidth"
 			]
 		},
 		"title": {

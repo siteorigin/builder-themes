@@ -275,7 +275,10 @@
 				"fontWeight",
 				"letterSpacing",
 				"textTransform",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},

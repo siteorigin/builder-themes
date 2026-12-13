@@ -60,12 +60,14 @@
 >
 	<div class={['billing__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['billing__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="billing__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['billing__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class="billing__intro-cell">
+				<div class={['billing__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="billing__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['billing__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
 		<div class={['billing__switch', 'so-choice-group', so_o?.switch]} hidden={!has(plans)} role="group" aria-label={has(switchLabel) ? switchLabel : 'Show rates'}>
@@ -89,26 +91,28 @@
 			>
 		</div>
 		{#if has(plans)}
-			<ul class={['billing__plans', so_o?.grid]}>
-				{#each plans as plan (plan.id)}
-					{@const featured = has(plan.badge)}
-					<li class={['billing__plan', featured && 'billing__plan--featured', !has(plan.features) && 'billing__plan--bare', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						<div class="billing__head">
-							<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
-							{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
-							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
-						</div>
-						<div class="billing__buy">
-							{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
-							{@render price('annual', plan.annualPrice, plan.annualNote)}
-							{#if has(plan.actionLabel)}
-								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
-							{/if}
-						</div>
-						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
-					</li>
-				{/each}
-			</ul>
+			<div class="billing__plans-cell">
+				<ul class={['billing__plans', so_o?.grid]}>
+					{#each plans as plan (plan.id)}
+						{@const featured = has(plan.badge)}
+						<li class={['billing__plan', featured && 'billing__plan--featured', !has(plan.features) && 'billing__plan--bare', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+							<div class={['billing__head', so_o?.planHeader, so_oi?.[plan.id]?.planHeader]}>
+								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
+								{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
+								{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
+							</div>
+							<div class={['billing__buy', so_o?.purchaseStack, so_oi?.[plan.id]?.purchaseStack]}>
+								{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
+								{@render price('annual', plan.annualPrice, plan.annualNote)}
+								{#if has(plan.actionLabel)}
+									<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+								{/if}
+							</div>
+							{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
+						</li>
+					{/each}
+				</ul>
+			</div>
 		{/if}
 	</div>
 </section>
@@ -145,6 +149,10 @@
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	.billing__intro-cell,
+	.billing__plans-cell {
+		min-inline-size: 0;
 	}
 	.billing__intro {
 		display: flex;
@@ -346,13 +354,13 @@
 			align-items: end;
 			column-gap: var(--so-space-2xl);
 		}
-		.billing__intro {
+		.billing__intro-cell {
 			grid-column: 1;
 		}
 		.billing__switch {
 			grid-column: 2;
 		}
-		.billing__plans {
+		.billing__plans-cell {
 			grid-column: 1 / -1;
 		}
 		.billing__head {

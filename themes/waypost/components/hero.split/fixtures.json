@@ -205,5 +205,30 @@
 				"alt": "Hillside Villa, a detached stone villa with a gravel drive"
 			}
 		}
+	},
+	"all-handles": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The Valley Room with a wide bed and a window onto the river"
+			}
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
 	}
 }

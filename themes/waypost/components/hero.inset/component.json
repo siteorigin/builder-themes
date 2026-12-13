@@ -1,0 +1,437 @@
+{
+	"componentId": "hero.inset",
+	"contractVersion": 1,
+	"name": "Building with a home laid in",
+	"description": "The building fills one side from top to bottom, and the plan of one home is laid into its corner, with the title beside them. For new homes, a conversion, or a venue with one room to show.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"new homes",
+		"building",
+		"floor plan",
+		"development",
+		"property"
+	],
+	"icon": "image",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Homes by the water",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture of the building",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "It is cropped to fill its side of the opening, so the building should fill the picture."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Picture label",
+			"default": "",
+			"description": "What the picture is, such as: Illustrative rendering."
+		},
+		"drawing": {
+			"type": "image",
+			"label": "Plan",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A cut-out plan of one home, on a transparent ground."
+		},
+		"drawingName": {
+			"type": "string",
+			"label": "Name of the home",
+			"default": ""
+		},
+		"drawingText": {
+			"type": "string",
+			"label": "Words beside the name",
+			"default": "",
+			"description": "Such as: three bedrooms, 117 m²."
+		},
+		"drawingLinkLabel": {
+			"type": "string",
+			"label": "Link words",
+			"default": ""
+		},
+		"drawingLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"image",
+		"caption",
+		"drawing",
+		"drawingName",
+		"drawingText",
+		"drawingLinkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "words",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "p",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "caption"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "home",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "drawingName",
+							"tag": "p",
+							"text": {
+								"$prop": "drawingName"
+							},
+							"when": {
+								"$prop": "drawingName"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "drawingText",
+							"tag": "p",
+							"text": {
+								"$prop": "drawingText"
+							},
+							"when": {
+								"$prop": "drawingText"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "drawingLink",
+							"link": {
+								"$prop": "drawingLink"
+							},
+							"label": {
+								"$prop": "drawingLinkLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "drawingLinkLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [],
+			"variables": {
+				"copyShare": {
+					"css": "--inset-split",
+					"kind": "number",
+					"label": "Words width",
+					"description": "How many of twelve columns the words take beside the building, on desktop.",
+					"min": 4,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				}
+			}
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Words",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"view": {
+			"nodeId": "view",
+			"label": "Building",
+			"styleControls": []
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"objectPosition"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
+		},
+		"home": {
+			"nodeId": "home",
+			"label": "Plan and its words",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"rowGap"
+			]
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Plan",
+			"styleControls": [
+				"opacity"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Words under the plan",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"drawingName": {
+			"nodeId": "drawingName",
+			"label": "Name of the home",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"drawingText": {
+			"nodeId": "drawingText",
+			"label": "Words beside the name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"drawingLink": {
+			"nodeId": "drawingLink",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Words and building",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"words",
+				"view"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {}
+}

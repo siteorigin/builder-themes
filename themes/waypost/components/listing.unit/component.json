@@ -1,0 +1,960 @@
+{
+	"componentId": "listing.unit",
+	"contractVersion": 1,
+	"name": "Home in a development",
+	"description": "A complete floorplan with a detail enlarged alongside it. The build status, price and enquiry follow, then the renderings, description and facts.",
+	"category": "content",
+	"tags": [
+		"property",
+		"listing",
+		"apartment",
+		"development",
+		"floorplan",
+		"off-plan"
+	],
+	"icon": "ruler",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Home name",
+			"default": "Quay One",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"label": "Breadcrumbs",
+			"default": true
+		},
+		"kind": {
+			"type": "string",
+			"label": "Kind of home",
+			"default": "One-bedroom apartment",
+			"sampleDefault": true
+		},
+		"area": {
+			"type": "string",
+			"label": "Floor area",
+			"default": "54 m²",
+			"sampleDefault": true
+		},
+		"plans": {
+			"type": "list",
+			"label": "Floorplans",
+			"itemLabel": "Plan",
+			"titleField": "label",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": ""
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"caption": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"description": "Optional. What the picture shows, in words, for a plan or a drawing.",
+					"multiline": true
+				}
+			},
+			"default": [],
+			"max": 24,
+			"description": "The complete drawing, in its original proportions. The description appears with the home’s particulars."
+		},
+		"details": {
+			"type": "list",
+			"label": "Enlarged details",
+			"itemLabel": "Detail",
+			"titleField": "title",
+			"description": "Measure from the top left of the whole drawing, including its margins. Give each distance as a percentage of the picture width or height.",
+			"fields": {
+				"plan": {
+					"type": "number",
+					"label": "Plan number, starting at 1",
+					"default": 1,
+					"min": 1,
+					"max": 24,
+					"step": 1
+				},
+				"x": {
+					"type": "number",
+					"label": "From left (%)",
+					"default": 0,
+					"min": 0,
+					"max": 99,
+					"step": 0.1
+				},
+				"y": {
+					"type": "number",
+					"label": "From top (%)",
+					"default": 0,
+					"min": 0,
+					"max": 99,
+					"step": 0.1
+				},
+				"width": {
+					"type": "number",
+					"label": "Width (%)",
+					"default": 30,
+					"min": 1,
+					"max": 100,
+					"step": 0.1
+				},
+				"height": {
+					"type": "number",
+					"label": "Height (%)",
+					"default": 30,
+					"min": 1,
+					"max": 100,
+					"step": 0.1
+				},
+				"title": {
+					"type": "string",
+					"label": "Heading",
+					"default": ""
+				},
+				"text": {
+					"type": "string",
+					"label": "Explanation",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"default": [],
+			"max": 24
+		},
+		"planNote": {
+			"type": "string",
+			"label": "Plan note",
+			"default": "Plans are illustrative, not to scale, and may change."
+		},
+		"downloadLabel": {
+			"type": "string",
+			"label": "Download label",
+			"default": "Download plan"
+		},
+		"status": {
+			"type": "string",
+			"label": "Build or sale status",
+			"default": "Under construction",
+			"sampleDefault": true
+		},
+		"statusKind": {
+			"type": "enum",
+			"label": "Status means",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Read it from the words (no mark unless they say)"
+				},
+				{
+					"value": "open",
+					"label": "Can be had (a solid mark)"
+				},
+				{
+					"value": "pending",
+					"label": "Pending, such as under offer (a half mark)"
+				},
+				{
+					"value": "closed",
+					"label": "Closed, such as sold or let (an outline, the line muted)"
+				},
+				{
+					"value": "stage",
+					"label": "A stage, such as under construction (no mark)"
+				}
+			],
+			"description": "The mark beside the availability text follows the listing cards."
+		},
+		"price": {
+			"type": "string",
+			"label": "Price",
+			"default": "Price on request",
+			"sampleDefault": true
+		},
+		"priceNote": {
+			"type": "string",
+			"label": "Price note",
+			"default": ""
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": ""
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below the button",
+			"default": ""
+		},
+		"images": {
+			"type": "list",
+			"label": "Renderings",
+			"itemLabel": "Picture",
+			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"caption": {
+					"type": "string",
+					"label": "Caption",
+					"default": ""
+				}
+			},
+			"default": [],
+			"max": 24,
+			"titleField": "caption",
+			"description": "Label each illustration in its caption. The picture and caption open the original together."
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Description",
+			"default": [],
+			"codeForm": "blocks"
+		},
+		"facts": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"required": true,
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"required": true,
+					"sampleDefault": true,
+					"description": "Plain words, as supplied by the owner. A fact with no label or no value is left out."
+				}
+			},
+			"default": [],
+			"min": 0,
+			"max": 6,
+			"titleField": "label",
+			"group": "Facts",
+			"description": "Short pairs such as Bedrooms and 5, or Tenure and Freehold."
+		},
+		"items": {
+			"type": "list",
+			"label": "Features",
+			"itemLabel": "Feature",
+			"titleField": "title",
+			"fields": {
+				"group": {
+					"type": "string",
+					"label": "Group",
+					"default": "",
+					"description": "Rows with the same group name are listed together under it, in the order the names first appear. Leave empty for one list."
+				},
+				"title": {
+					"type": "string",
+					"label": "Label",
+					"default": "Feature",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Detail",
+					"default": "A line of detail, such as where it is or what it looks onto.",
+					"multiline": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [],
+			"max": 24
+		}
+	},
+	"copyFields": [
+		"heading",
+		"kind",
+		"area",
+		"plans.image",
+		"plans.label",
+		"plans.caption",
+		"details.text",
+		"planNote",
+		"downloadLabel",
+		"price",
+		"priceNote",
+		"actionLabel",
+		"note",
+		"images.image",
+		"images.caption",
+		"body",
+		"facts.label",
+		"facts.value",
+		"items.title",
+		"items.description"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "title",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "summary",
+							"tag": "p",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-kind",
+									"tag": "span",
+									"text": {
+										"$prop": "kind"
+									},
+									"when": {
+										"$prop": "kind"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "md-area",
+									"tag": "span",
+									"text": {
+										"$prop": "area"
+									},
+									"when": {
+										"$prop": "area"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "repeat",
+					"id": "md-plans",
+					"list": "plans",
+					"children": [
+						{
+							"kind": "text",
+							"id": "md-name",
+							"tag": "span",
+							"text": {
+								"$item": "label"
+							},
+							"when": {
+								"$item": "image"
+							}
+						}
+					]
+				},
+				{
+					"kind": "repeat",
+					"id": "md-details",
+					"list": "details",
+					"children": [
+						{
+							"kind": "text",
+							"id": "subject",
+							"tag": "h2",
+							"text": {
+								"$item": "title"
+							},
+							"when": {
+								"$item": "title"
+							},
+							"itemHeading": true
+						},
+						{
+							"kind": "text",
+							"id": "explanation",
+							"tag": "p",
+							"text": {
+								"$item": "text"
+							},
+							"when": {
+								"$item": "title"
+							}
+						}
+					],
+					"when": {
+						"$prop": "plans"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "decision",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "planNote",
+							"tag": "p",
+							"text": {
+								"$prop": "planNote"
+							},
+							"when": {
+								"$prop": "plans"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "download",
+							"tag": "span",
+							"text": {
+								"$prop": "downloadLabel"
+							},
+							"when": {
+								"$prop": "plans"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "status",
+							"tag": "p",
+							"text": {
+								"$prop": "status"
+							},
+							"when": {
+								"$prop": "status"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "price",
+							"tag": "p",
+							"text": {
+								"$prop": "price"
+							},
+							"when": {
+								"$prop": "price"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "priceNote",
+							"tag": "p",
+							"text": {
+								"$prop": "priceNote"
+							},
+							"when": {
+								"$prop": "price"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "account",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-images",
+							"list": "images",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$item": "caption"
+									},
+									"when": {
+										"$item": "image"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "copy",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								},
+								{
+									"kind": "repeat",
+									"id": "md-descriptions",
+									"list": "plans",
+									"children": [
+										{
+											"kind": "text",
+											"id": "description",
+											"tag": "p",
+											"text": {
+												"$item": "caption"
+											},
+											"when": {
+												"$item": "image"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "facts",
+									"tag": "dl",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-facts",
+											"list": "facts",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-fact",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "label",
+															"tag": "dt",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "value",
+															"tag": "dd",
+															"text": {
+																"$item": "value"
+															},
+															"when": {
+																"$item": "value"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-items-list",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "itemTitle",
+															"tag": "p",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "itemText",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$item": "description"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Page width",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title row",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Home name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Kind and floor area",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"subject": {
+			"nodeId": "subject",
+			"label": "Detail heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"explanation": {
+			"nodeId": "explanation",
+			"label": "Explanation",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"decision": {
+			"nodeId": "decision",
+			"label": "Enquiry and plan notes",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"planNote": {
+			"nodeId": "planNote",
+			"label": "Plan note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"download": {
+			"nodeId": "download",
+			"label": "Download",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"minHeight"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Build or sale status",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"radius"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Button note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"account": {
+			"nodeId": "account",
+			"label": "Pictures and particulars",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--unit-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "Share of twelve taken by the renderings beside the description.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 9,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"gallery": {
+			"nodeId": "gallery",
+			"label": "Renderings",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Rendering",
+			"styleControls": [
+				"aspectRatio"
+			],
+			"list": "images"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "images"
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Account and features",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Fact value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"itemTitle": {
+			"nodeId": "itemTitle",
+			"label": "Item",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"itemText": {
+			"nodeId": "itemText",
+			"label": "Feature detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Pictures and particulars",
+			"part": "account",
+			"variable": "pictureShare",
+			"between": [
+				"gallery",
+				"copy"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
+}

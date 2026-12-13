@@ -5,7 +5,9 @@
 	 * set where the picture sits (end, start, either side in turn) or turn the rows into a grid of pictures over ruled
 	 * text, a masonry of pictures in their own shapes, or a lead entry above the rest; Latest beside earlier pictures only
 	 * the newest entry and lists the earlier ones beside it (under it on a phone) as dated rows, the shape of a record
-	 * kept over time, such as a building's progress; Text only shows no pictures.
+	 * kept over time, such as a building's progress; Log sets the newest large beside its picture and the earlier ones
+	 * as rows of date, words and a small picture; Text only shows no pictures.
+	 * Storeys stacks the entries with nothing between their pictures, the first at the foot: a record of something built.
 	 * The whole entry is one link, through its title.
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
@@ -76,7 +78,7 @@
 >
 	<div class={['posts__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class="posts__intro">
+			<div class={['posts__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -208,6 +210,7 @@
 
 	/* The list is ruled rows by default: one strong rule on top, a hairline under each entry. */
 	.posts__list {
+		--posts-picture-scale: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
@@ -220,6 +223,10 @@
 		border-block-end: 1px solid var(--posts-rule);
 	}
 	.posts__card {
+		/* Beside the words a picture takes five of twelve columns, or seven when it leads, at the list's picture width. */
+		--posts-columns: calc((100% - var(--so-space-xl)) * var(--posts-picture-scale) / 1200);
+		--posts-row-picture: calc(var(--posts-columns) * 5);
+		--posts-lead-picture: calc(var(--posts-columns) * 7);
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -332,23 +339,23 @@
 			padding-block: var(--so-space-xl);
 		}
 		:where(.posts--layout-standard, .posts--layout-image-right) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(15rem * var(--posts-picture-scale) / 100));
 		}
 		:where(.posts--layout-image-right) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--posts-row-picture));
 		}
 		:where(.posts--layout-image-left) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, var(--posts-row-picture)) minmax(0, 1fr);
 		}
 		:where(.posts--layout-alternating) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, var(--posts-row-picture)) minmax(0, 1fr);
 		}
 		/* At the end of the row the picture comes after the words, from tablet up. */
 		:where(.posts--layout-standard .posts__card, .posts--layout-image-right .posts__card) :global(.posts__image) {
 			order: 1;
 		}
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--posts-row-picture));
 		}
 		:where(.posts--layout-alternating .posts__item:nth-child(even) .posts__card) :global(.posts__image) {
 			order: 1;
@@ -478,11 +485,128 @@
 			grid-column: 1 / -1;
 		}
 		:where(.posts--layout-featured .posts__item:first-child) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, var(--posts-lead-picture)) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
 		:where(.posts--layout-featured .posts__item:first-child) .posts__card {
 			align-items: start;
+		}
+	}
+
+	/* Log: the newest entry stands large beside its picture; the earlier ones are rows of date, words and small picture. */
+	:where(.posts--layout-log) .posts__item:where(:first-child) {
+		border-block-end: 1px solid var(--posts-strong);
+	}
+	:where(.posts--layout-log .posts__item:first-child) .posts__card {
+		padding-block-start: 0;
+	}
+	:where(.posts--layout-log) .posts__list {
+		border-block-start: 0;
+	}
+	@media (max-width: 767.98px) {
+		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr) calc(6.5rem * var(--posts-picture-scale) / 100);
+			align-items: start;
+		}
+		:where(.posts--layout-log .posts__item:not(:first-child) .posts__card) :global(.posts__image) {
+			order: 1;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(15rem * var(--posts-picture-scale) / 100));
+		}
+		:where(.posts--layout-log .posts__item:not(:first-child) .posts__card) :global(.posts__image) {
+			order: 1;
+		}
+		:where(.posts--layout-log .posts__item:first-child) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, var(--posts-lead-picture)) minmax(0, 1fr);
+		}
+	}
+	@media (min-width: 1024px) {
+		/* The date keeps a column of its own, so the log is read down its dates. */
+		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__body:where(:has(.posts__meta)) {
+			display: grid;
+			grid-template-columns: 10rem minmax(0, 1fr);
+			align-content: start;
+			align-items: baseline;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__body:where(:has(.posts__meta)) > :where(:not(.posts__meta)) {
+			grid-column: 2;
+		}
+		:where(.posts--layout-log .posts__item:first-child) .posts__body {
+			align-self: end;
+		}
+		:where(.posts--layout-log .posts__item:first-child .posts__body) :global(.posts__title:where(:nth-child(n))) {
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
+	}
+
+	/* Storeys: newest on top, oldest at the foot, every picture resting on the one before it, down to the ground line. */
+	.posts:where(.posts--layout-storeys) {
+		padding-inline: 0;
+		padding-block: var(--so-space-xl) 0;
+	}
+	.posts__inner:where(.posts--layout-storeys *) {
+		max-width: none;
+		gap: var(--so-space-xl);
+	}
+	.posts__intro:where(.posts--layout-storeys *) {
+		inline-size: calc(100% - 2 * var(--so-container-gutter));
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.posts__list:where(.posts--layout-storeys *) {
+		display: block;
+		border-block: 0 var(--so-space-sm) solid var(--so-color-accent);
+	}
+	.posts__item:where(.posts--layout-storeys *) {
+		border: 0;
+	}
+	.posts__card:where(.posts--layout-storeys *):where(:nth-child(n)) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		padding: 0;
+		min-block-size: 15rem;
+	}
+	.posts__card:where(.posts--layout-storeys .posts__card--pictured) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, calc(46% + (var(--posts-picture-scale) - 100) * 0.3%));
+	}
+	:where(.posts--layout-storeys .posts__card) :global(.posts__image:where(:nth-child(n))) {
+		grid-column: 2;
+		grid-row: 1;
+		inline-size: 100%;
+		block-size: 100%;
+		aspect-ratio: auto;
+		object-fit: cover;
+		border-radius: 0;
+	}
+	.posts__body:where(.posts--layout-storeys *):where(:nth-child(n)) {
+		grid-column: 1;
+		grid-row: 1;
+		align-self: end;
+		padding-block: var(--so-space-md);
+		padding-inline: var(--so-container-gutter) var(--so-space-sm);
+	}
+	@media (min-width: 1024px) {
+		.posts__card:where(.posts--layout-storeys *):where(:nth-child(n)) {
+			min-block-size: 25rem;
+		}
+		.posts__card:where(.posts--layout-storeys .posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(66.667% + (var(--posts-picture-scale) - 100) * 0.3%));
+		}
+		.posts__body:where(.posts--layout-storeys *):where(:nth-child(n)) {
+			padding-block: var(--so-space-lg);
+			padding-inline: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2)) var(--so-space-lg);
+		}
+		:where(.posts--layout-storeys .posts__headline) :global(.posts__title:where(:nth-child(n))) {
+			font-size: calc(var(--so-text-h2-size) * 0.86);
+			line-height: var(--so-text-h2-line-height);
 		}
 	}
 </style>

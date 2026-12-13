@@ -1,0 +1,454 @@
+{
+	"componentId": "hero.town",
+	"contractVersion": 1,
+	"name": "Homes on the town",
+	"description": "A whole town in one picture with a price standing on each home for sale in it, the title in the picture’s own sky. For an estate agent, a letting agent or a holiday-let owner with several places in one town.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"property",
+		"estate agent",
+		"homes",
+		"prices",
+		"town",
+		"map"
+	],
+	"icon": "image",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Homes by the harbour and hill",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture of the town",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A wide picture (about 2.2 to 1) with a plain white sky that is emptiest at its top left, where the title stands. For an ordinary photograph, put the homes in a row under it."
+		},
+		"homes": {
+			"type": "list",
+			"label": "Homes",
+			"itemLabel": "Home",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Home",
+					"required": true,
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price or status",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"across": {
+					"type": "number",
+					"label": "Across the picture",
+					"default": 0,
+					"min": 0,
+					"max": 100,
+					"description": "Where the foot of its post stands: 1 is the left of the picture, 100 the right. At 0 the home is named under the picture instead."
+				},
+				"down": {
+					"type": "number",
+					"label": "Down the picture",
+					"default": 0,
+					"min": 0,
+					"max": 100,
+					"description": "1 is the top of the picture, 100 the bottom. The roof of the home is a good place. At 0 the home is named under the picture instead."
+				},
+				"away": {
+					"type": "boolean",
+					"label": "Not in the picture",
+					"default": false,
+					"description": "Named in the line at the foot instead."
+				}
+			},
+			"default": [],
+			"min": 0,
+			"max": 10,
+			"titleField": "name"
+		},
+		"homesStand": {
+			"type": "enum",
+			"label": "Where the homes stand",
+			"default": "picture",
+			"options": [
+				{
+					"value": "picture",
+					"label": "On the picture, each in its place"
+				},
+				{
+					"value": "row",
+					"label": "In a row under the picture"
+				}
+			],
+			"description": "Choose the row for an ordinary photograph. With no home placed on the picture they are in a row anyway."
+		},
+		"awayLabel": {
+			"type": "string",
+			"label": "Words before the homes not in the picture",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"description": "One honest line at the foot, such as: Guide prices are illustrative."
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"homes.name",
+		"homes.price",
+		"awayLabel",
+		"note",
+		"image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "words",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "repeat",
+					"id": "md-homes",
+					"list": "homes",
+					"children": [
+						{
+							"kind": "element",
+							"id": "home",
+							"tag": "li",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-name",
+									"tag": "span",
+									"text": {
+										"$item": "name"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "price",
+									"tag": "span",
+									"text": {
+										"$item": "price"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "awayLabel",
+					"tag": "p",
+					"text": {
+						"$prop": "awayLabel"
+					},
+					"when": {
+						"$prop": "awayLabel"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--town-split",
+					"kind": "number",
+					"label": "Words width",
+					"description": "How many of twelve columns the words take in the picture’s sky, or the title above a photograph, on desktop.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Narrow"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				}
+			}
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Words",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"opacity"
+			]
+		},
+		"home": {
+			"nodeId": "home",
+			"label": "Home",
+			"styleControls": [
+				"opacity"
+			],
+			"list": "homes"
+		},
+		"plate": {
+			"nodeId": "plate",
+			"label": "Plate",
+			"styleControls": [
+				"background",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Line at the foot",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock"
+			]
+		},
+		"awayLabel": {
+			"nodeId": "awayLabel",
+			"label": "Words before the others",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [],
+	"variantAxes": {}
+}

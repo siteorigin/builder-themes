@@ -74,7 +74,7 @@
 				</p>
 			{/if}
 			{#if has(linkLabel)}
-				<div class="notice__act">
+				<div class={['notice__act', so_o?.actionGroup]}>
 					<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="primary" class={['notice__action', so_o?.link]}>{linkLabel}</SoLink>
 					{#if has(note)}<p data-so-text={so_text?.('note')} class={['notice__note', so_o?.note]}>{note}</p>{/if}
 				</div>
@@ -197,6 +197,10 @@
 		font-weight: var(--so-text-body-weight);
 	}
 	/* A figure (a price, a date) is the note's point, so it is set as a heading and given room from what is above. */
+	/* A statement often stands last before the close, so it keeps a band's room under its own foot. */
+	.notice:where(.notice--emphasis-statement) {
+		padding-block-end: var(--so-space-2xl);
+	}
 	.notice:where(.notice--emphasis-figure) {
 		padding-block-start: var(--so-space-lg);
 	}
@@ -281,6 +285,16 @@
 	:where(.notice--status-closed) .notice__label,
 	:where(.notice--status-closed) .notice__text {
 		color: var(--notice-muted);
+	}
+	/* With no figure to lead it, a closed status is the line's news, so it is read at the page's size. */
+	:where(.notice--emphasis-decision.notice--status-closed) .notice__label {
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: normal;
+		text-transform: none;
+		color: var(--so-color-text);
 	}
 	:where(.notice--emphasis-decision) .notice__text {
 		font-family: var(--so-text-h3-family);

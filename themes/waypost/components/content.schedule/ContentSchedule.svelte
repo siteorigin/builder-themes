@@ -64,9 +64,9 @@
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
-			<div class="schedule__body">
+			<div class={['schedule__body', so_o?.days]}>
 				{#each days as day (day.id)}
-					<div class={['schedule__day', !has(day.label) && 'schedule__day--bare']}>
+					<div class={['schedule__day', !has(day.label) && 'schedule__day--bare', so_o?.dayGroup]}>
 						{#if has(day.label)}
 							<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
 						{/if}
@@ -157,6 +157,7 @@
 	}
 
 	.schedule__body {
+		--schedule-day-split: 4;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -250,7 +251,9 @@
 	}
 	@media (min-width: 1024px) {
 		.schedule__day {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns:
+				minmax(0, calc((100% - var(--so-space-2xl)) * var(--schedule-day-split) / 12))
+				minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
 		.schedule__day--bare {

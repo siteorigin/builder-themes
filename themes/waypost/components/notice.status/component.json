@@ -259,7 +259,10 @@
 			"styleControls": [
 				"textStyle",
 				"fontWeight",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"note": {
@@ -268,6 +271,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"actionGroup": {
+			"nodeId": "actionGroup",
+			"label": "Action and note",
+			"styleControls": [
+				"rowGap"
 			]
 		}
 	},

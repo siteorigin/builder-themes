@@ -20,7 +20,7 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "0",
+			"default": "14",
 			"sampleDefault": true
 		},
 		"unit": {
@@ -31,13 +31,13 @@
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "What this figure measures",
+			"default": "Guest rooms",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "Where the figure comes from, or when it was measured.",
+			"default": "In the main house, the loft and the gatehouse.",
 			"multiline": true,
 			"sampleDefault": true
 		}

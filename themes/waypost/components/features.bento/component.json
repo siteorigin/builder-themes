@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Four places to spend a day here",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "The house is small enough to know by the second morning, and open to guests all day.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -111,8 +111,8 @@
 				}
 			},
 			"default": {
-				"title": "The featured item",
-				"description": "A few sentences about the item that leads the grid.",
+				"title": "The walled garden",
+				"description": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
 				"image": {
 					"assetId": null,
 					"alt": ""
@@ -168,8 +168,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "The lounge",
+					"description": "A wood stove, deep chairs and a shelf of walking maps to borrow.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -182,8 +182,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "The breakfast room",
+					"description": "One long oak table, with breakfast cooked to order from half past seven.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -196,36 +196,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "The river path",
+					"description": "A flat path under the alders that starts at the garden gate.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -385,6 +357,32 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Featured copy and picture",
+			"part": "featured",
+			"variable": "copyShare",
+			"between": [
+				"featuredCopy",
+				"featuredPicture"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Featured-end copy and picture",
+			"part": "featured",
+			"variable": "endCopyShare",
+			"between": [
+				"endCopy",
+				"endPicture"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -451,15 +449,68 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
-			]
+				"transitionEasing",
+				"rowGap",
+				"paddingBlock"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--bento-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the featured picture in Default, from tablet up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"endCopyShare": {
+					"css": "--bento-end-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the featured picture in Featured-end, from tablet up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		},
 		"featuredBody": {
 			"nodeId": "featuredBody",
 			"label": "Featured card text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"featuredImage": {
@@ -470,7 +521,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"aspectRatio"
 			]
 		},
 		"card": {
@@ -487,7 +539,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"gap",
+				"paddingBlock"
 			],
 			"list": "items"
 		},
@@ -496,7 +550,8 @@
 			"label": "Card text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -521,6 +576,26 @@
 				"transitionEasing"
 			],
 			"list": "items"
+		},
+		"featuredCopy": {
+			"nodeId": "featuredCopy",
+			"label": "Featured copy column",
+			"styleControls": []
+		},
+		"featuredPicture": {
+			"nodeId": "featuredPicture",
+			"label": "Featured picture column",
+			"styleControls": []
+		},
+		"endCopy": {
+			"nodeId": "endCopy",
+			"label": "Featured-end copy column",
+			"styleControls": []
+		},
+		"endPicture": {
+			"nodeId": "endPicture",
+			"label": "Featured-end picture column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {

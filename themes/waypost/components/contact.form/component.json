@@ -76,7 +76,7 @@
 			"type": "string",
 			"label": "Routes label",
 			"default": "",
-			"description": "The small label over the direct ways to reach the place. Desk layout only.",
+			"description": "The small label over the direct ways to reach the place. Shown in every layout except Heading beside the form.",
 			"group": "Reach us"
 		},
 		"routes": {
@@ -113,13 +113,13 @@
 			"max": 4,
 			"titleField": "label",
 			"group": "Reach us",
-			"description": "A call, an email or an address that works whether or not the form is connected. Desk layout only."
+			"description": "A call, an email or an address that works whether or not the form is connected. Shown in every layout except Heading beside the form."
 		},
 		"nextHeading": {
 			"type": "string",
 			"label": "Next steps label",
 			"default": "",
-			"description": "The small label over what happens after the form is sent. Desk layout only.",
+			"description": "The small label over what happens after the form is sent. Shown in every layout except Heading beside the form.",
 			"group": "Reach us"
 		},
 		"next": {
@@ -143,7 +143,7 @@
 			"max": 4,
 			"titleField": "title",
 			"group": "Reach us",
-			"description": "A few numbered lines on what follows the enquiry. Desk layout only."
+			"description": "A few numbered lines on what follows the enquiry. Shown in every layout except Heading beside the form."
 		},
 		"optionalLabel": {
 			"type": "string",
@@ -156,7 +156,7 @@
 			"type": "string",
 			"label": "Not connected note",
 			"default": "",
-			"description": "A short line added after the 'not connected' notice at the top of the form panel, such as pointing to the phone and email beside it. Desk layout only.",
+			"description": "A short line added after the 'not connected' notice at the top of the form panel, such as pointing to the phone and email beside it. Shown in every layout except Heading beside the form.",
 			"group": "Messages"
 		},
 		"formLabel": {
@@ -487,7 +487,7 @@
 					"css": "--form-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"description": "How many twelfths of the available width the introduction takes beside the form in Ledger and Desk.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -506,6 +506,66 @@
 							"label": "Wide introduction"
 						}
 					]
+				},
+				"panelIntroShare": {
+					"css": "--form-panel-intro-width",
+					"kind": "number",
+					"label": "Panel intro width",
+					"description": "How many of twenty-four parts of the available width the introduction panel takes on desktop.",
+					"min": 9,
+					"max": 14,
+					"step": 1,
+					"default": 11,
+					"presets": [
+						{
+							"value": 11,
+							"label": "Original"
+						},
+						{
+							"value": 12,
+							"label": "Equal"
+						}
+					]
+				},
+				"sheetFormShare": {
+					"css": "--form-sheet-share",
+					"kind": "number",
+					"label": "Sheet form width",
+					"description": "How many twelfths of the Sheet the form takes on desktop. The two side columns share the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wider side columns"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				},
+				"formShare": {
+					"css": "--form-aside-split",
+					"kind": "number",
+					"label": "Form width",
+					"description": "How many twelfths of the width the form takes beside the aside in Key and Direct on desktop.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide form"
+						}
+					]
 				}
 			}
 		},
@@ -514,7 +574,29 @@
 			"label": "Introduction",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--form-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many twelfths of the available space the heading takes beside the supporting text in Direct and Sheet on desktop.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -567,7 +649,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -622,9 +705,48 @@
 			"nodeId": "step",
 			"label": "Step",
 			"styleControls": [
-				"color"
+				"color",
+				"paddingBlock"
 			],
 			"list": "next"
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Introduction column",
+			"styleControls": []
+		},
+		"formPanelColumn": {
+			"nodeId": "formPanelColumn",
+			"label": "Form column",
+			"styleControls": []
+		},
+		"formColumn": {
+			"nodeId": "formColumn",
+			"label": "Form",
+			"styleControls": []
+		},
+		"asideColumn": {
+			"nodeId": "asideColumn",
+			"label": "Aside",
+			"styleControls": []
+		},
+		"nextPanel": {
+			"nodeId": "nextPanel",
+			"label": "Next steps panel",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Supporting text column",
+			"styleControls": []
 		}
 	},
 	"examples": [
@@ -654,8 +776,32 @@
 			"part": "container",
 			"variable": "introShare",
 			"between": [
-				"intro",
-				"panel"
+				"introColumn",
+				"formPanelColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Form and aside",
+			"part": "container",
+			"variable": "formShare",
+			"between": [
+				"formColumn",
+				"asideColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and supporting text",
+			"part": "intro",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"leadColumn"
 			],
 			"of": 12,
 			"sizing": "space"
@@ -688,6 +834,18 @@
 				},
 				"desk": {
 					"label": "Enquiry desk: routes, form panel, next steps"
+				},
+				"panel": {
+					"label": "Panel of colour beside the form"
+				},
+				"key": {
+					"label": "Form first, with a column of colour"
+				},
+				"direct": {
+					"label": "Telephone and office first, form below"
+				},
+				"sheet": {
+					"label": "Three ruled columns"
 				}
 			}
 		}

@@ -1,0 +1,807 @@
+{
+	"componentId": "listing.house",
+	"contractVersion": 1,
+	"name": "House detail",
+	"description": "A house for sale as a walk through it: its name and price on one line, the outside with the facts and the viewing request, the first room as wide as the window, then the quieter rooms inset with the account and the features beside the first.",
+	"category": "content",
+	"tags": [
+		"property",
+		"house",
+		"for sale",
+		"estate agent",
+		"listing"
+	],
+	"icon": "image",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "House name",
+			"default": "Mill House",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"location": {
+			"type": "string",
+			"label": "Location",
+			"default": "Village, converted mill",
+			"sampleDefault": true
+		},
+		"lead": {
+			"type": "string",
+			"label": "Opening lines",
+			"default": "The mill stands beside the stream, across a short bridge.",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"images": {
+			"type": "list",
+			"label": "Rooms",
+			"itemLabel": "Room",
+			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"caption": {
+					"type": "string",
+					"label": "Caption",
+					"default": ""
+				}
+			},
+			"default": [],
+			"max": 24,
+			"titleField": "caption",
+			"description": "The rooms in the order a visitor walks them. The first fills the window, the second stands inset beside the description, and the rest follow in pairs."
+		},
+		"facts": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"required": true,
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"required": true,
+					"sampleDefault": true,
+					"description": "Plain words, as supplied by the owner. A fact with no label or no value is left out."
+				}
+			},
+			"default": [],
+			"min": 0,
+			"max": 6,
+			"titleField": "label",
+			"group": "Facts",
+			"description": "Short pairs such as Bedrooms and 5, or Tenure and Freehold."
+		},
+		"status": {
+			"type": "string",
+			"label": "Sale status",
+			"default": ""
+		},
+		"statusKind": {
+			"type": "enum",
+			"label": "Status means",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Read it from the words (no mark unless they say)"
+				},
+				{
+					"value": "open",
+					"label": "Can be had (a solid mark)"
+				},
+				{
+					"value": "pending",
+					"label": "Pending, such as under offer (a half mark)"
+				},
+				{
+					"value": "closed",
+					"label": "Closed, such as sold or let (an outline, the line muted)"
+				},
+				{
+					"value": "stage",
+					"label": "A stage, such as under construction (no mark)"
+				}
+			],
+			"description": "The mark beside the availability text follows the listing cards."
+		},
+		"price": {
+			"type": "string",
+			"label": "Price",
+			"default": ""
+		},
+		"priceNote": {
+			"type": "string",
+			"label": "Price note",
+			"default": ""
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": ""
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below the button",
+			"default": ""
+		},
+		"image": {
+			"type": "image",
+			"label": "The house from outside",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Description",
+			"default": [],
+			"codeForm": "blocks"
+		},
+		"items": {
+			"type": "list",
+			"label": "Features",
+			"itemLabel": "Feature",
+			"titleField": "title",
+			"fields": {
+				"group": {
+					"type": "string",
+					"label": "Group",
+					"default": "",
+					"description": "Rows with the same group name are listed together under it, in the order the names first appear. Leave empty for one list."
+				},
+				"title": {
+					"type": "string",
+					"label": "Label",
+					"default": "Feature",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Detail",
+					"default": "A line of detail, such as where it is or what it looks onto.",
+					"multiline": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [],
+			"max": 24
+		}
+	},
+	"copyFields": [
+		"heading",
+		"location",
+		"lead",
+		"images.image",
+		"images.caption",
+		"facts.label",
+		"facts.value",
+		"price",
+		"priceNote",
+		"actionLabel",
+		"note",
+		"image",
+		"body",
+		"items.title",
+		"items.description"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "title",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "location",
+							"tag": "p",
+							"text": {
+								"$prop": "location"
+							},
+							"when": {
+								"$prop": "location"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "price",
+							"tag": "span",
+							"text": {
+								"$prop": "price"
+							},
+							"when": {
+								"$prop": "price"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "priceNote",
+							"tag": "span",
+							"text": {
+								"$prop": "priceNote"
+							},
+							"when": {
+								"$prop": "price"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "status",
+							"tag": "p",
+							"text": {
+								"$prop": "status"
+							},
+							"when": {
+								"$prop": "status"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "summary",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "facts",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-facts",
+									"list": "facts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-fact",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "label",
+													"tag": "dt",
+													"text": {
+														"$item": "label"
+													},
+													"when": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "value",
+													"tag": "dd",
+													"text": {
+														"$item": "value"
+													},
+													"when": {
+														"$item": "value"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
+				},
+				{
+					"kind": "repeat",
+					"id": "md-images",
+					"list": "images",
+					"children": [
+						{
+							"kind": "text",
+							"id": "caption",
+							"tag": "figcaption",
+							"text": {
+								"$item": "caption"
+							},
+							"when": {
+								"$item": "image"
+							}
+						}
+					]
+				},
+				{
+					"kind": "rich",
+					"id": "body",
+					"text": {
+						"$prop": "body"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "itemTitle",
+											"tag": "p",
+											"text": {
+												"$item": "title"
+											},
+											"when": {
+												"$item": "title"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											},
+											"when": {
+												"$item": "description"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight",
+				"rowGap"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title row",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "House name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"location": {
+			"nodeId": "location",
+			"label": "Location",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Sale status",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"opening": {
+			"nodeId": "opening",
+			"label": "Opening",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"viewShare": {
+					"css": "--house-split",
+					"kind": "number",
+					"label": "Outside picture width",
+					"description": "Share of twelve taken by the house beside its facts.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Wide photograph"
+						},
+						{
+							"value": 8,
+							"label": "Widest photograph"
+						}
+					]
+				}
+			}
+		},
+		"view": {
+			"nodeId": "view",
+			"label": "Outside picture",
+			"styleControls": [
+				"background"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Outside photograph",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Summary",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Opening lines",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Fact value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"radius"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Button note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"photo": {
+			"nodeId": "photo",
+			"label": "Room photograph",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Second room and account",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Account and features",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"groups": {
+			"nodeId": "groups",
+			"label": "Groups",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Features",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"itemTitle": {
+			"nodeId": "itemTitle",
+			"label": "Item",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"gallery": {
+			"nodeId": "gallery",
+			"label": "Remaining rooms",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"detailLayout": {
+			"nodeId": "detailLayout",
+			"label": "Description and photograph layout",
+			"styleControls": [],
+			"variables": {
+				"detailCopyShare": {
+					"css": "--house-detail-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "Share of twelve taken by the description beside the second photograph on desktop.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide photograph"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"secondView": {
+			"nodeId": "secondView",
+			"label": "Second photograph",
+			"styleControls": [],
+			"variables": {
+				"photoInset": {
+					"css": "--house-photo-inset",
+					"kind": "number",
+					"label": "Second photograph inset",
+					"description": "Percentage inset from the start edge below 900 pixels.",
+					"min": 0,
+					"max": 25,
+					"step": 1,
+					"default": 15,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 15,
+							"label": "Original"
+						},
+						{
+							"value": 20,
+							"label": "Deep inset"
+						}
+					]
+				}
+			}
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "House and facts",
+			"part": "opening",
+			"variable": "viewShare",
+			"between": [
+				"view",
+				"summary"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Description and second photograph",
+			"part": "detailLayout",
+			"variable": "detailCopyShare",
+			"between": [
+				"copy",
+				"secondView"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
+}

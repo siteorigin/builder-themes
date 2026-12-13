@@ -410,7 +410,8 @@
 			"nodeId": "figure",
 			"label": "Screenshot",
 			"styleControls": [
-				"marginBlockStart"
+				"marginBlockStart",
+				"rowGap"
 			]
 		},
 		"frame": {
@@ -436,7 +437,16 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"frameTitle": {
+			"nodeId": "frameTitle",
+			"label": "Window title",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		}
 	},

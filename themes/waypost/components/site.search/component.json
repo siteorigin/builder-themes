@@ -227,7 +227,9 @@
 			"label": "Search text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -241,6 +243,22 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline",
+				"minHeight"
+			]
+		},
+		"result": {
+			"nodeId": "result",
+			"label": "Result",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			]
+		},
+		"resultLink": {
+			"nodeId": "resultLink",
+			"label": "Result link",
+			"styleControls": [
+				"paddingBlock",
 				"minHeight"
 			]
 		}

@@ -746,5 +746,376 @@
 				}
 			]
 		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"grid": {
+				"base": {
+					"var:portraitWidthScale": 85
+				}
+			},
+			"portrait": {
+				"base": {
+					"width": "80%"
+				}
+			},
+			"bio": {
+				"base": {
+					"maxWidth": "20ch"
+				}
+			}
+		}
+	},
+	"headingShare-min": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rhys Pryce",
+					"role": "Boat handler",
+					"bio": "Rhys sets up the boats and the safety briefing at each paddle.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"headingShare-max": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rhys Pryce",
+					"role": "Boat handler",
+					"bio": "Rhys sets up the boats and the safety briefing at each paddle.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"ask-two": {
+		"variants": {
+			"layout": "ask"
+		},
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"ask-one": {
+		"variants": {
+			"layout": "ask"
+		},
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"ask-three": {
+		"variants": {
+			"layout": "ask"
+		},
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third Person",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"ask-words": {
+		"variants": {
+			"layout": "ask"
+		},
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"ask-long": {
+		"variants": {
+			"layout": "ask"
+		},
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Bartholomew Featherstonehaugh",
+					"role": "Senior agent",
+					"line": "For harbourside apartments, fishermen’s cottages and anything with a mooring, ask Bartholomew.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs. She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

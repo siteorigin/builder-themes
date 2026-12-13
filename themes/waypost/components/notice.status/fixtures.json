@@ -234,5 +234,36 @@
 		"variants": {
 			"emphasis": "decision"
 		}
+	},
+	"all-handles": {
+		"props": {
+			"kind": "owner",
+			"label": "Available",
+			"text": "From £145 a night",
+			"updated": "Illustrative rate",
+			"linkLabel": "Request availability",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "A request is not a confirmed booking."
+		},
+		"variants": {
+			"emphasis": "decision"
+		},
+		"overrides": {
+			"link": {
+				"base": {
+					"paddingBlock": "1.25rem",
+					"paddingInline": "2rem",
+					"minHeight": "4rem"
+				}
+			},
+			"actionGroup": {
+				"base": {
+					"rowGap": "1.75rem"
+				}
+			}
+		}
 	}
 }

@@ -192,5 +192,46 @@
 				}
 			]
 		}
+	},
+	"all-handles": {
+		"variants": {
+			"layout": "standard"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter. Work moves indoors next, starting with the first-fix on the ground floor.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "The site with the groundworks complete"
+					},
+					"category": "Progress"
+				}
+			],
+			"eyebrow": "Stonewater Residences",
+			"heading": "The latest from site"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "20rem",
+					"rowGap": "34px"
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "15em"
+				}
+			}
+		}
 	}
 }

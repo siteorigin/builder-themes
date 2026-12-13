@@ -292,7 +292,15 @@
 			"label": "Description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"thumbnails": {
+			"nodeId": "thumbnails",
+			"label": "Thumbnail strip",
+			"styleControls": [
+				"gap"
 			]
 		}
 	},
