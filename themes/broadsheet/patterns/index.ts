@@ -123,6 +123,26 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   ]),
 
   // Columns with blocks in them.
+  pattern({ id: 'weekend-desk', name: 'Weekend desk', description: 'Three editable columns for a lead story, a letter and a diary note.', category: 'layout', tags: ['newspaper', 'briefs', 'desks', 'columns', 'weekend', 'spread'] }, (b) => {
+    const story = b.place('block.feature', {
+      title: 'The last boat home',
+      description: 'The timetable says ten, but the crew stays on until midnight. On Friday we went back to watch them tie up. The captain handed us a bucket and a brush.'
+    });
+    const letter = b.place('block.testimonial', {
+      quote: 'I still have the ticket from my first crossing. It cost my mother a penny to take her bicycle and nothing at all to take me.',
+      name: 'Ada Walker',
+      role: 'East Bank',
+      disclosure: ''
+    });
+    const notice = b.place('block.callout', {
+      heading: 'At the landing',
+      text: 'Bring a photograph or a ticket stub to the old ferry office on Sunday between ten and two. We’ll scan it for the archive while you wait.'
+    });
+    return [b.place('layout.spread', { heading: 'The weekend desk', dateline: 'Saturday, 5 December' }, {
+      slots: { first: [story], second: [letter], third: [notice] },
+      overrides: { columns: { base: { 'var:firstShare': 5 } } }
+    })];
+  }),
   pattern({ id: 'facts-and-note', name: 'Facts beside an editor’s note', description: 'Two columns: the publication’s facts on one side, an editor’s note on the other.', category: 'layout', tags: ['split', 'facts', 'callout', 'note', 'columns'] }, (b) => {
     const facts = b.place('block.facts');
     const note = b.place('block.callout');

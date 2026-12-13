@@ -6,7 +6,7 @@
  *
  * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name. The
  * rest are the pages a publication has: three front pages (an issue, a newsletter, a research group), the index, back
- * issues, the masthead, letters, stockists, events, data, rates for sponsors, a subscription offer, a photo essay and a policy.
+ * issues, the masthead, letters, submissions, stockists, events, data, rates for sponsors, a subscription offer, a photo essay and a policy.
  *
  * A front page has one lead (REVIEW.md D11): a statement hero with no kicker, a lead story carrying its section label,
  * or a newsletter's sign-up. Every later section opens once, with one line, a heading or a label, so a component that
@@ -147,6 +147,51 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
     }, { variant: { layout: 'single', tone: 'default' } }),
     b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: letterNotice }, muted)
   ]),
+  pageLayout({ id: 'submissions', name: 'Submissions', description: 'A guide for contributors and a pitch form with room for a link to previous work.', category: 'other', tags: ['write for us', 'submissions', 'contribute', 'pitches', 'writers', 'commission'] }, (b) => {
+    const idea = b.place('block.feature', {
+      title: 'Where to begin',
+      headingLevel: 'h2',
+      description: 'Start with a place you know well and a question you can’t answer at your desk. Tell us who will let you in, what you’ve already seen and why you want to go back.'
+    });
+    const format = b.place('block.feature', {
+      title: 'What to send',
+      headingLevel: 'h2',
+      description: 'We take pitches for essays, dispatches and reviews. Three hundred words about the piece and a link to something you’ve written will do.'
+    });
+    const terms = b.place('block.callout', {
+      heading: 'On commission',
+      headingLevel: 'h2',
+      text: 'We agree a fee, length and deadline before you start. We pay on publication and send you ten copies of the issue.'
+    });
+    return [
+      b.place('layout.spread', { heading: '{pageTitle}', headingLevel: 'h1', dateline: 'For contributors' }, {
+        slots: { first: [idea], second: [format], third: [terms] }
+      }),
+      b.place('contact.form', {
+        eyebrow: '',
+        heading: 'Send a pitch',
+        lead: 'An editor reads every proposal. We reply within three weeks.',
+        formName: 'submissions',
+        endpoint: '',
+        accessKey: '',
+        fields: [
+          { label: 'Name', name: 'name', type: 'text', required: true },
+          { label: 'Email', name: 'email', type: 'email', required: true },
+          { label: 'Section', name: 'section', type: 'select', required: true, placeholder: 'Choose a section', options: [
+            { id: 'essay', value: 'essay', label: 'Essay' },
+            { id: 'dispatch', value: 'dispatch', label: 'Dispatch' },
+            { id: 'review', value: 'review', label: 'Review' }
+          ] },
+          { label: 'Working title', name: 'title', type: 'text', required: true },
+          { label: 'Your proposal', name: 'proposal', type: 'textarea', required: true, hint: 'Around 300 words, including a line on why you’re the person to write it.' },
+          { label: 'Previous work', name: 'sample', type: 'url', required: false, hint: 'A link to a piece you’d like us to read.' }
+        ],
+        submitLabel: 'Send my pitch',
+        successMessage: 'Your pitch has reached the editors. We’ll reply by email within three weeks.',
+        privacyNotice: [{ type: 'p', spans: [{ text: 'Only the commissioning team reads your pitch. We use your email to discuss the proposal and won’t add you to a mailing list.' }] }]
+      }, muted)
+    ];
+  }),
   pageLayout({ id: 'stockists', name: 'Stockists', description: 'A searchable list of shops and reading rooms, with a form for booksellers to ask about carrying the next issue.', category: 'other', tags: ['stockists', 'shops', 'stores', 'bookshops', 'trade', 'retailers', 'locations'] }, (b) => [
     b.place('content.stockists', { heading: '{pageTitle}', headingLevel: 'h1' }),
     b.place('contact.form', {
