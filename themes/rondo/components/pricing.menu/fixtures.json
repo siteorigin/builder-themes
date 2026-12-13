@@ -498,5 +498,537 @@
 				}
 			]
 		}
+	},
+	"booking": {
+		"props": {
+			"heading": "Design by the day",
+			"lead": "Choose the work you need, from a two-hour session to a full identity.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Start here",
+					"name": "Brand workshop",
+					"price": "$900",
+					"description": "Half a day to pin down what you do, who for and how it should feel, with a written summary after.",
+					"tags": "Half a day",
+					"image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+					"link": { "type": "url", "target": "https://example.com/booking/0" }
+				},
+				{
+					"id": "item-2",
+					"category": "Start here",
+					"name": "Video workshop",
+					"price": "$500",
+					"description": "The same conversation on a call, working from your notes and examples.",
+					"tags": "2 hours, Online",
+					"image": { "assetId": "@media:gm-board", "alt": "Printed timeline and cards on a planning wall" },
+					"link": { "type": "url", "target": "https://example.com/booking/1" }
+				},
+				{
+					"id": "item-3",
+					"category": "Start here",
+					"name": "Site audit",
+					"price": "$350",
+					"description": "A short written review of your current site: what to keep and what to change.",
+					"tags": "1 week",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-4",
+					"category": "Identity",
+					"name": "Logo and palette",
+					"price": "From $2,800",
+					"description": "A mark, a palette and two typefaces, tested on real signage.",
+					"tags": "3 weeks",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+					"link": { "type": "url", "target": "https://example.com/booking/3" }
+				},
+				{
+					"id": "item-5",
+					"category": "Identity",
+					"name": "Brand system",
+					"price": "$9,500",
+					"description": "Guidelines, templates and files, ready for a printer or a new hire.",
+					"tags": "6 to 10 weeks",
+					"image": {
+						"assetId": "@media:fs-marrow-made",
+						"alt": "The Marrow mark, its left half flat artwork and its right half in coloured vinyl on a dark entrance plaque"
+					},
+					"link": { "type": "url", "target": "https://example.com/booking/4" }
+				},
+				{
+					"id": "item-6",
+					"category": "Identity",
+					"name": "Brand and site",
+					"price": "By quote",
+					"description": "The identity, then a website built on it, through to launch.",
+					"tags": "",
+					"image": {
+						"assetId": "@media:fs-orchard-cover",
+						"alt": "Annual report, newsletter and door plate with a green mark of three houses in a row on a pale timber table"
+					},
+					"link": { "type": "url", "target": "https://example.com/booking/5" }
+				}
+			],
+			"sticky": true
+		},
+		"variants": { "tone": "default", "layout": "default", "badges": "accent", "pictures": "thumbnail" }
+	},
+	"illustrated": {
+		"props": {
+			"heading": "Design by the day",
+			"lead": "Choose the work you need, from a two-hour session to a full identity.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Start here",
+					"name": "Brand workshop",
+					"price": "$900",
+					"description": "Half a day to pin down what you do, who for and how it should feel, with a written summary after.",
+					"tags": "Half a day",
+					"image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+					"link": { "type": "url", "target": "https://example.com/booking/0" }
+				},
+				{
+					"id": "item-2",
+					"category": "Start here",
+					"name": "Video workshop",
+					"price": "$500",
+					"description": "The same conversation on a call, working from your notes and examples.",
+					"tags": "2 hours, Online",
+					"image": { "assetId": "@media:gm-board", "alt": "Printed timeline and cards on a planning wall" },
+					"link": { "type": "url", "target": "https://example.com/booking/1" }
+				},
+				{
+					"id": "item-3",
+					"category": "Start here",
+					"name": "Site audit",
+					"price": "$350",
+					"description": "A short written review of your current site: what to keep and what to change.",
+					"tags": "1 week",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-4",
+					"category": "Identity",
+					"name": "Logo and palette",
+					"price": "From $2,800",
+					"description": "A mark, a palette and two typefaces, tested on real signage.",
+					"tags": "3 weeks",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+					"link": { "type": "url", "target": "https://example.com/booking/3" }
+				},
+				{
+					"id": "item-5",
+					"category": "Identity",
+					"name": "Brand system",
+					"price": "$9,500",
+					"description": "Guidelines, templates and files, ready for a printer or a new hire.",
+					"tags": "6 to 10 weeks",
+					"image": {
+						"assetId": "@media:fs-marrow-made",
+						"alt": "The Marrow mark, its left half flat artwork and its right half in coloured vinyl on a dark entrance plaque"
+					},
+					"link": { "type": "url", "target": "https://example.com/booking/4" }
+				},
+				{
+					"id": "item-6",
+					"category": "Identity",
+					"name": "Brand and site",
+					"price": "By quote",
+					"description": "The identity, then a website built on it, through to launch.",
+					"tags": "",
+					"image": {
+						"assetId": "@media:fs-orchard-cover",
+						"alt": "Annual report, newsletter and door plate with a green mark of three houses in a row on a pale timber table"
+					},
+					"link": { "type": "url", "target": "https://example.com/booking/5" }
+				}
+			]
+		},
+		"variants": { "tone": "muted", "layout": "columns", "badges": "text", "pictures": "wide" }
+	},
+	"compact": {
+		"props": {
+			"heading": "Design by the day",
+			"lead": "Choose the work you need, from a two-hour session to a full identity.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Start here",
+					"name": "Brand workshop",
+					"price": "$900",
+					"description": "Half a day to pin down what you do, who for and how it should feel, with a written summary after.",
+					"tags": "Half a day",
+					"image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+					"link": { "type": "url", "target": "https://example.com/booking/0" }
+				},
+				{
+					"id": "item-2",
+					"category": "Start here",
+					"name": "Video workshop",
+					"price": "$500",
+					"description": "The same conversation on a call, working from your notes and examples.",
+					"tags": "2 hours, Online",
+					"image": { "assetId": "@media:gm-board", "alt": "Printed timeline and cards on a planning wall" },
+					"link": { "type": "url", "target": "https://example.com/booking/1" }
+				}
+			]
+		},
+		"variants": { "tone": "inverse", "pictures": "none", "badges": "outline" }
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الخدمات",
+			"heading": "الطباعة والتصميم",
+			"lead": "",
+			"items": [
+				{
+					"id": "labels",
+					"category": "الطباعة",
+					"name": "ملصقات ورقية",
+					"price": "$20–$45",
+					"description": "سعر الطباعة لخمسين نسخة.",
+					"tags": "ورق معاد التدوير، لون واحد",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "علامة للمقهى" },
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "book", "category": "الطباعة", "name": "كتيبات صغيرة", "price": "١٥٠ – ٢٥٠ د.إ", "tags": "ورق أبيض، أربعة ألوان" },
+				{
+					"id": "identity",
+					"category": "التصميم",
+					"name": "تصميم هوية بصرية",
+					"price": "حسب المشروع",
+					"link": { "type": "url", "target": "https://example.com/work" }
+				}
+			]
+		},
+		"variants": { "tone": "inverse", "badges": "accent" }
+	},
+	"long-price": {
+		"props": {
+			"eyebrow": "Menu",
+			"heading": "A heading long enough to wrap onto a second line of the section",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Slow-cooked dishes to share between two or more people at the table",
+					"name": "Twelve-hour braised shoulder of lamb with preserved lemon, green olives and buttered couscous",
+					"price": "$78 for two, $110 for three",
+					"description": "Needs ordering a day ahead. Served with three seasonal sides, flatbread from the wood oven and a sauce made from the braising juices.",
+					"tags": "Contains nuts, GF on request, Halal, Serves 2 to 3, Order a day ahead",
+					"link": { "type": "url", "target": "https://example.com/visit" }
+				},
+				{
+					"id": "item-2",
+					"category": "Slow-cooked dishes to share between two or more people at the table",
+					"name": "Supercalifragilisticexpialidociousmarinatedvegetables",
+					"price": "$1,250.00",
+					"description": "",
+					"tags": "",
+					"link": { "type": "url", "target": "https://example.com/visit" }
+				}
+			]
+		},
+		"variants": { "layout": "columns", "badges": "text" }
+	},
+	"uncategorised": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Mixed order",
+			"lead": "",
+			"items": [
+				{
+					"id": "zero",
+					"category": "Unseen",
+					"name": "",
+					"price": "",
+					"description": "",
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{ "id": "item-1", "category": "Starters", "name": "Soup", "price": "$9", "description": "", "tags": "" },
+				{ "id": "item-2", "category": "Mains", "name": "Pie", "price": "$18", "description": "", "tags": "" },
+				{ "id": "item-3", "category": " starters ", "name": "Bread", "price": "", "description": "", "tags": "" },
+				{ "id": "item-4", "category": "", "name": "Gift card", "price": "$50", "description": "Any amount from here.", "tags": "" },
+				{ "id": "item-5", "category": "mains", "name": "Roast", "price": "$22", "description": "", "tags": "" }
+			],
+			"otherLabel": "Any time"
+		}
+	},
+	"one-hundred": {
+		"props": {
+			"sticky": true,
+			"heading": "Print runs",
+			"items": [
+				{ "id": "m0", "category": "Signage", "name": "Linen • 1 colour run", "price": "R20" },
+				{ "id": "m1", "category": "Signage", "name": "Foil • 1 colour run", "price": "R40" },
+				{ "id": "m2", "category": "Signage", "name": "Pearl • 1 colour run", "price": "R60" },
+				{ "id": "m3", "category": "Signage", "name": "Dark • 1 colour run", "price": "R80" },
+				{
+					"id": "m4",
+					"category": "Signage",
+					"name": "Silk • 1 colour run",
+					"price": "R100",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m5", "category": "Signage", "name": "Linen • 2 colour run", "price": "R120" },
+				{ "id": "m6", "category": "Signage", "name": "Foil • 2 colour run", "price": "R140" },
+				{ "id": "m7", "category": "Signage", "name": "Pearl • 2 colour run", "price": "R160" },
+				{ "id": "m8", "category": "Signage", "name": "Dark • 2 colour run", "price": "R180" },
+				{
+					"id": "m9",
+					"category": "Signage",
+					"name": "Silk • 2 colour run",
+					"price": "R200",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m10", "category": "Signage", "name": "Linen • 3 colour run", "price": "R220" },
+				{ "id": "m11", "category": "Signage", "name": "Foil • 3 colour run", "price": "R240" },
+				{ "id": "m12", "category": "Signage", "name": "Pearl • 3 colour run", "price": "R260" },
+				{ "id": "m13", "category": "Signage", "name": "Dark • 3 colour run", "price": "R280" },
+				{
+					"id": "m14",
+					"category": "Signage",
+					"name": "Silk • 3 colour run",
+					"price": "R300",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m15", "category": "Signage", "name": "Linen • 4 colour run", "price": "R320" },
+				{ "id": "m16", "category": "Signage", "name": "Foil • 4 colour run", "price": "R340" },
+				{ "id": "m17", "category": "Signage", "name": "Pearl • 4 colour run", "price": "R360" },
+				{ "id": "m18", "category": "Signage", "name": "Dark • 4 colour run", "price": "R380" },
+				{
+					"id": "m19",
+					"category": "Signage",
+					"name": "Silk • 4 colour run",
+					"price": "R400",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m20", "category": "Menus", "name": "Linen • 1 colour run", "price": "R420" },
+				{ "id": "m21", "category": "Menus", "name": "Foil • 1 colour run", "price": "R440" },
+				{ "id": "m22", "category": "Menus", "name": "Pearl • 1 colour run", "price": "R460" },
+				{ "id": "m23", "category": "Menus", "name": "Dark • 1 colour run", "price": "R480" },
+				{
+					"id": "m24",
+					"category": "Menus",
+					"name": "Silk • 1 colour run",
+					"price": "R500",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m25", "category": "Menus", "name": "Linen • 2 colour run", "price": "R520" },
+				{ "id": "m26", "category": "Menus", "name": "Foil • 2 colour run", "price": "R540" },
+				{ "id": "m27", "category": "Menus", "name": "Pearl • 2 colour run", "price": "R560" },
+				{ "id": "m28", "category": "Menus", "name": "Dark • 2 colour run", "price": "R580" },
+				{
+					"id": "m29",
+					"category": "Menus",
+					"name": "Silk • 2 colour run",
+					"price": "R600",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m30", "category": "Menus", "name": "Linen • 3 colour run", "price": "R620" },
+				{ "id": "m31", "category": "Menus", "name": "Foil • 3 colour run", "price": "R640" },
+				{ "id": "m32", "category": "Menus", "name": "Pearl • 3 colour run", "price": "R660" },
+				{ "id": "m33", "category": "Menus", "name": "Dark • 3 colour run", "price": "R680" },
+				{
+					"id": "m34",
+					"category": "Menus",
+					"name": "Silk • 3 colour run",
+					"price": "R700",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m35", "category": "Menus", "name": "Linen • 4 colour run", "price": "R720" },
+				{ "id": "m36", "category": "Menus", "name": "Foil • 4 colour run", "price": "R740" },
+				{ "id": "m37", "category": "Menus", "name": "Pearl • 4 colour run", "price": "R760" },
+				{ "id": "m38", "category": "Menus", "name": "Dark • 4 colour run", "price": "R780" },
+				{
+					"id": "m39",
+					"category": "Menus",
+					"name": "Silk • 4 colour run",
+					"price": "R800",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m40", "category": "Letterpress", "name": "Linen • 1 colour run", "price": "R820" },
+				{ "id": "m41", "category": "Letterpress", "name": "Foil • 1 colour run", "price": "R840" },
+				{ "id": "m42", "category": "Letterpress", "name": "Pearl • 1 colour run", "price": "R860" },
+				{ "id": "m43", "category": "Letterpress", "name": "Dark • 1 colour run", "price": "R880" },
+				{
+					"id": "m44",
+					"category": "Letterpress",
+					"name": "Silk • 1 colour run",
+					"price": "R900",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m45", "category": "Letterpress", "name": "Linen • 2 colour run", "price": "R920" },
+				{ "id": "m46", "category": "Letterpress", "name": "Foil • 2 colour run", "price": "R940" },
+				{ "id": "m47", "category": "Letterpress", "name": "Pearl • 2 colour run", "price": "R960" },
+				{ "id": "m48", "category": "Letterpress", "name": "Dark • 2 colour run", "price": "R980" },
+				{
+					"id": "m49",
+					"category": "Letterpress",
+					"name": "Silk • 2 colour run",
+					"price": "R1000",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m50", "category": "Letterpress", "name": "Linen • 3 colour run", "price": "R1020" },
+				{ "id": "m51", "category": "Letterpress", "name": "Foil • 3 colour run", "price": "R1040" },
+				{ "id": "m52", "category": "Letterpress", "name": "Pearl • 3 colour run", "price": "R1060" },
+				{ "id": "m53", "category": "Letterpress", "name": "Dark • 3 colour run", "price": "R1080" },
+				{
+					"id": "m54",
+					"category": "Letterpress",
+					"name": "Silk • 3 colour run",
+					"price": "R1100",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m55", "category": "Letterpress", "name": "Linen • 4 colour run", "price": "R1120" },
+				{ "id": "m56", "category": "Letterpress", "name": "Foil • 4 colour run", "price": "R1140" },
+				{ "id": "m57", "category": "Letterpress", "name": "Pearl • 4 colour run", "price": "R1160" },
+				{ "id": "m58", "category": "Letterpress", "name": "Dark • 4 colour run", "price": "R1180" },
+				{
+					"id": "m59",
+					"category": "Letterpress",
+					"name": "Silk • 4 colour run",
+					"price": "R1200",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m60", "category": "Packaging", "name": "Linen • 1 colour run", "price": "R1220" },
+				{ "id": "m61", "category": "Packaging", "name": "Foil • 1 colour run", "price": "R1240" },
+				{ "id": "m62", "category": "Packaging", "name": "Pearl • 1 colour run", "price": "R1260" },
+				{ "id": "m63", "category": "Packaging", "name": "Dark • 1 colour run", "price": "R1280" },
+				{
+					"id": "m64",
+					"category": "Packaging",
+					"name": "Silk • 1 colour run",
+					"price": "R1300",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m65", "category": "Packaging", "name": "Linen • 2 colour run", "price": "R1320" },
+				{ "id": "m66", "category": "Packaging", "name": "Foil • 2 colour run", "price": "R1340" },
+				{ "id": "m67", "category": "Packaging", "name": "Pearl • 2 colour run", "price": "R1360" },
+				{ "id": "m68", "category": "Packaging", "name": "Dark • 2 colour run", "price": "R1380" },
+				{
+					"id": "m69",
+					"category": "Packaging",
+					"name": "Silk • 2 colour run",
+					"price": "R1400",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m70", "category": "Packaging", "name": "Linen • 3 colour run", "price": "R1420" },
+				{ "id": "m71", "category": "Packaging", "name": "Foil • 3 colour run", "price": "R1440" },
+				{ "id": "m72", "category": "Packaging", "name": "Pearl • 3 colour run", "price": "R1460" },
+				{ "id": "m73", "category": "Packaging", "name": "Dark • 3 colour run", "price": "R1480" },
+				{
+					"id": "m74",
+					"category": "Packaging",
+					"name": "Silk • 3 colour run",
+					"price": "R1500",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m75", "category": "Packaging", "name": "Linen • 4 colour run", "price": "R1520" },
+				{ "id": "m76", "category": "Packaging", "name": "Foil • 4 colour run", "price": "R1540" },
+				{ "id": "m77", "category": "Packaging", "name": "Pearl • 4 colour run", "price": "R1560" },
+				{ "id": "m78", "category": "Packaging", "name": "Dark • 4 colour run", "price": "R1580" },
+				{
+					"id": "m79",
+					"category": "Packaging",
+					"name": "Silk • 4 colour run",
+					"price": "R1600",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m80", "category": "Print finishes", "name": "Linen • 1 colour run", "price": "R1620" },
+				{ "id": "m81", "category": "Print finishes", "name": "Foil • 1 colour run", "price": "R1640" },
+				{ "id": "m82", "category": "Print finishes", "name": "Pearl • 1 colour run", "price": "R1660" },
+				{ "id": "m83", "category": "Print finishes", "name": "Dark • 1 colour run", "price": "R1680" },
+				{
+					"id": "m84",
+					"category": "Print finishes",
+					"name": "Silk • 1 colour run",
+					"price": "R1700",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m85", "category": "Print finishes", "name": "Linen • 2 colour run", "price": "R1720" },
+				{ "id": "m86", "category": "Print finishes", "name": "Foil • 2 colour run", "price": "R1740" },
+				{ "id": "m87", "category": "Print finishes", "name": "Pearl • 2 colour run", "price": "R1760" },
+				{ "id": "m88", "category": "Print finishes", "name": "Dark • 2 colour run", "price": "R1780" },
+				{
+					"id": "m89",
+					"category": "Print finishes",
+					"name": "Silk • 2 colour run",
+					"price": "R1800",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m90", "category": "Print finishes", "name": "Linen • 3 colour run", "price": "R1820" },
+				{ "id": "m91", "category": "Print finishes", "name": "Foil • 3 colour run", "price": "R1840" },
+				{ "id": "m92", "category": "Print finishes", "name": "Pearl • 3 colour run", "price": "R1860" },
+				{ "id": "m93", "category": "Print finishes", "name": "Dark • 3 colour run", "price": "R1880" },
+				{
+					"id": "m94",
+					"category": "Print finishes",
+					"name": "Silk • 3 colour run",
+					"price": "R1900",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "m95", "category": "Print finishes", "name": "Linen • 4 colour run", "price": "R1920" },
+				{ "id": "m96", "category": "Print finishes", "name": "Foil • 4 colour run", "price": "R1940" },
+				{ "id": "m97", "category": "Print finishes", "name": "Pearl • 4 colour run", "price": "R1960" },
+				{ "id": "m98", "category": "Print finishes", "name": "Dark • 4 colour run", "price": "R1980" },
+				{
+					"id": "m99",
+					"category": "Print finishes",
+					"name": "Silk • 4 colour run",
+					"price": "R2000",
+					"tags": "Made to order",
+					"link": { "type": "email", "target": "studio@example.com" }
+				}
+			],
+			"lead": "",
+			"eyebrow": ""
+		}
+	},
+	"cleared": { "props": { "eyebrow": "", "heading": "", "lead": "", "items": [], "note": "" } },
+	"one-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-6",
+					"category": "Identity",
+					"name": "Brand and site",
+					"price": "By quote",
+					"description": "The identity, then a website built on it, through to launch.",
+					"tags": "",
+					"image": {
+						"assetId": "@media:fs-orchard-cover",
+						"alt": "Annual report, newsletter and door plate with a green mark of three houses in a row on a pale timber table"
+					},
+					"link": { "type": "url", "target": "https://example.com/booking/5" }
+				}
+			]
+		},
+		"variants": { "pictures": "wide", "tone": "muted", "layout": "columns" }
 	}
 }

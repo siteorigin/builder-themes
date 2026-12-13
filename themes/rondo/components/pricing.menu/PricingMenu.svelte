@@ -5,6 +5,8 @@
 	 * description and badges (GF, Vegan, 45 min) beneath. Or two columns that read down the first, then the second.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+	import SoImage from '../runtime/Image.svelte';
 
 	let {
 		eyebrow = 'Price list',
@@ -13,6 +15,11 @@
 		lead = 'Sample prices. Book one piece of work or the whole project, and every price is agreed in writing before work begins.',
 		items,
 		note = '',
+		sticky = false,
+		otherLabel = '',
+		variant_badges = 'outline',
+		variant_pictures = 'thumbnail',
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -30,7 +37,7 @@
 	 */
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
 	/** A value's words, a number a collection's field gives among them. */
-	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
+	const words = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '');
 	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
 	const badges = (tags) => words(tags).split(/[,،，、]/).map(words).filter(Boolean);
 	/**
@@ -42,19 +49,21 @@
 		const named = [];
 		const plain = { key: '', label: '', items: [] };
 		for (const item of Array.isArray(items) ? items : []) {
-			if (!has(item?.name) && !has(item?.price) && !has(item?.description) && !has(badges(item?.tags))) continue;
+			if (!has(item?.name) && !has(words(item?.price)) && !has(item?.description) && !has(badges(item?.tags))) continue;
 			const label = words(item.category);
 			const key = label.toLowerCase();
 			let group = key ? named.find((g) => g.key === key) : plain;
 			if (!group) named.push((group = { key, label, items: [] }));
 			group.items.push(item);
 		}
+		if (named.length) plain.label = words(otherLabel);
 		return [plain, ...named].filter((g) => g.items.length);
 	});
 </script>
 
 <section
-	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
+	hidden={!hasIntro && !groups.length && !has(note) && so_editing !== true}
+	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, sticky && 'menu--sticky', so_editing === true && 'menu--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', so_o?.container]}>
@@ -68,29 +77,55 @@
 			</div>
 		{/if}
 		{#if has(groups)}
-			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', variant_layout === 'default' && so_o?.groups]}>
+			<div class={['menu__groups',
+				groups.length === 1 && 'menu__groups--single',
+				groups.length === 1 && groups[0].items.length === 1 && 'menu__groups--only-item',
+				variant_layout === 'default' && so_o?.groups
+			]}>
 				{#each groups as group (group.key)}
 					<div class="menu__group">
 						{#if has(group.label)}
 							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 						{/if}
-						<ul class="menu__items">
+						<ul class={['menu__items', so_o?.items]} role="list">
 							{#each group.items as item (item.id)}
+
+								{@const pictured = variant_pictures !== 'none' && has(item.image)}
 								<li class={['menu__item', so_o?.item]}>
-									<div class="menu__row">
-										{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-										{#if has(item.price)}
-											<span class="menu__leader" aria-hidden="true"></span>
-											<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-											<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>
+									<div class={['menu__line', pictured && 'menu__line--' + variant_pictures]}>
+										{#if pictured}
+											<div class="menu__frame">
+												<SoImage image={item.image} sizes={variant_pictures === 'wide' ? '(min-width: 768px) 60vw, 100vw' : '112px'} class={['menu__image', so_o?.image]} />
+											</div>
 										{/if}
+										<div class="menu__copy">
+											{#if has(item.name) || has(words(item.price))}
+												<div class="menu__row">
+													{#if has(item.name)}
+														<p class={['menu__name', so_o?.name]}>
+															<SoLink link={item.link} appearance="plain" class="menu__link">
+																<span data-so-text={so_text?.('items.name', item.id)} class="menu__label">{item.name}</span>
+															</SoLink>
+														</p>
+													{/if}
+													{#if has(words(item.price))}
+														<!-- Isolate the range so the smaller number stays first in right-to-left prose. -->
+														<p class={['menu__price', so_o?.price]}>
+															<bdi dir={/^[\p{Sc}\p{Nd}]/u.test(words(item.price)) ? 'ltr' : 'auto'} data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi>
+														</p>
+													{/if}
+												</div>
+											{/if}
+											{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
+											{#if has(badges(item.tags))}
+												<ul class="menu__badges" role="list">
+													{#each badges(item.tags) as badge, i (i)}
+														<li class={['menu__badge', 'menu__badge--' + variant_badges, so_o?.badge]}><bdi>{badge}</bdi></li>
+													{/each}
+												</ul>
+											{/if}
+										</div>
 									</div>
-									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
-									{#if has(badges(item.tags))}
-										<ul class="menu__badges">
-											{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
-										</ul>
-									{/if}
 								</li>
 							{/each}
 						</ul>
@@ -136,7 +171,7 @@
 	.menu__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -154,7 +189,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.menu__lead {
 		margin-block-start: var(--so-space-xs);
@@ -168,7 +203,6 @@
 	}
 	:where(.menu--tone-inverse) .menu__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	/* Each category opens on a heavy rule, its name over its items on a phone. */
@@ -193,7 +227,7 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h3-transform, none);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.menu__items {
 		display: flex;
@@ -202,6 +236,8 @@
 	}
 	/* Ruled rows: a hairline closes each item, the room between items is all below its text. */
 	.menu__item {
+		position: relative;
+		container-type: inline-size;
 		padding-block: 0 var(--so-space-md);
 		margin-block-end: var(--so-space-md);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
@@ -212,19 +248,46 @@
 		padding-block-end: 0;
 	}
 
-	/* The name and the price share a baseline, both in display type; a name of several lines meets its price on the
-	   last. The leader dots of a menu are not part of this list's look. */
+	.menu__line {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md);
+	}
+	.menu__frame {
+		align-self: start;
+		overflow: clip;
+	}
+	:where(.menu__frame) :global(.menu__image) {
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: 2 / 1;
+		object-fit: cover;
+	}
+	:where(.menu__line--thumbnail) .menu__frame {
+		inline-size: min(100%, 7rem);
+	}
+	:where(.menu__line--thumbnail) :global(.menu__image) {
+		aspect-ratio: 1;
+	}
+	@container (min-width: 15rem) {
+		.menu__line:where(.menu__line--thumbnail) {
+			grid-template-columns: min(7rem, 24%) minmax(0, 1fr);
+		}
+	}
+	.menu__copy {
+		min-inline-size: 0;
+	}
+	/* Short prices meet the last line of the name. A long rate gets a line of its own. */
 	.menu__row {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: baseline;
 		align-items: last baseline;
 		justify-content: space-between;
-		gap: var(--so-space-md);
-	}
-	.menu__leader {
-		display: none;
+		gap: var(--so-space-2xs) var(--so-space-md);
 	}
 	.menu__name {
+		flex: 1 0 min(62%, 15em);
 		min-width: 0;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h3-size);
@@ -235,7 +298,7 @@
 	}
 	.menu__price {
 		flex: none;
-		max-width: 45%;
+		max-width: 100%;
 		margin-inline-start: auto;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h3-size);
@@ -245,6 +308,29 @@
 		font-variant-numeric: tabular-nums;
 		text-align: end;
 		overflow-wrap: anywhere;
+	}
+	:where(.menu__name) :global(a:where(.menu__link)) {
+		display: inline-flex;
+		align-items: center;
+		max-inline-size: 100%;
+		min-inline-size: min(44px, 100%);
+		min-block-size: 44px;
+		color: inherit;
+	}
+	:where(:global(a.menu__link)) .menu__label {
+		text-decoration: underline;
+		text-decoration-thickness: 0.055em;
+		text-underline-offset: 0.14em;
+	}
+	:where(.menu:not(.menu--editing)) .menu__line :global(:where(a.menu__link))::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	@media (hover: hover) {
+		:where(.menu__item:hover :global(a.menu__link)) .menu__label {
+			text-decoration-thickness: 0.11em;
+		}
 	}
 	.menu__description {
 		max-width: 34em;
@@ -258,7 +344,6 @@
 	}
 	:where(.menu--tone-inverse) .menu__description {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 	/* Badges in the label face: small square labels. */
 	.menu__badges {
@@ -279,6 +364,18 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		overflow-wrap: anywhere;
 	}
+	.menu__badge:where(.menu__badge--accent) {
+		color: var(--so-color-inverse);
+		background: var(--so-color-accent);
+		border-color: transparent;
+	}
+	.menu__badge:where(.menu__badge--text) {
+		padding: 0;
+		border: 0;
+	}
+	.menu__badge:where(.menu__badge--text:not(:last-child))::after {
+		content: ' /';
+	}
 	.menu__note {
 		max-width: 48em;
 		font-family: var(--so-text-small-family);
@@ -290,7 +387,6 @@
 	}
 	:where(.menu--tone-inverse) .menu__note {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	@media screen and (min-width: 768px) {
@@ -315,6 +411,13 @@
 			display: block;
 			columns: 18rem 2;
 			column-gap: var(--so-space-2xl);
+		}
+		:where(.menu--layout-columns) .menu__groups:where(.menu__groups--only-item) {
+			columns: auto;
+		}
+		:where(.menu--layout-columns .menu__groups--only-item) .menu__line:where(.menu__line--wide) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-2xl);
 		}
 		:where(.menu--layout-columns) .menu__group {
 			break-inside: avoid;
@@ -364,5 +467,15 @@
 		.menu__category {
 			break-after: avoid;
 		}
+	}
+	@media screen and (min-width: 768px) and (min-height: 36rem) {
+		:where(.menu--layout-default.menu--sticky) .menu__category {
+			position: sticky;
+			align-self: start;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-md));
+		}
+	}
+	.menu:where([hidden]) {
+		display: none;
 	}
 </style>

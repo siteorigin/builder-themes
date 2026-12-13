@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Menu / price list",
-	"description": "An itemized menu or list of services, grouped by course or category: each item with its price lined up at the end of the row, a short description and badges such as GF, Vegan or 45 min.",
+	"description": "List services or a menu by category. Add a picture, a booking link and badges to a line, then set the list in two columns or beside a rail of headings.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -81,20 +81,23 @@
 					"type": "string",
 					"label": "Course or category",
 					"default": "",
-					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first.",
+					"maxLength": 120
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
 					"default": "Item name",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 200
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none.",
+					"maxLength": 100
 				},
 				"description": {
 					"type": "string",
@@ -106,7 +109,26 @@
 					"type": "string",
 					"label": "Badges",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas.",
+					"maxLength": 180
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A photograph of this item or a sample of the service."
+				},
+				"link": {
+					"type": "link",
+					"label": "Details or booking",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "The name and the whole row open this link."
 				}
 			},
 			"default": [
@@ -169,6 +191,30 @@
 			"default": "",
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+		},
+		"sticky": {
+			"type": "boolean",
+			"label": "Keep categories in view",
+			"default": false,
+			"group": "Layout",
+			"description": "Let each heading follow the items in its group while visitors scroll on a large screen.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		},
+		"otherLabel": {
+			"type": "string",
+			"label": "Uncategorised heading",
+			"default": "",
+			"maxLength": 90,
+			"group": "Layout",
+			"description": "Optional heading above items without a category when other items have one."
 		}
 	},
 	"copyFields": [
@@ -178,7 +224,8 @@
 		"note",
 		"items.name",
 		"items.price",
-		"items.description"
+		"items.description",
+		"items.image"
 	],
 	"parts": {
 		"root": {
@@ -304,6 +351,35 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Item pictures",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badges",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
+		},
+		"items": {
+			"nodeId": "items",
+			"label": "Items",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -333,6 +409,38 @@
 				},
 				"columns": {
 					"label": "Two columns"
+				}
+			}
+		},
+		"badges": {
+			"label": "Badges",
+			"prop": "variant_badges",
+			"default": "outline",
+			"options": {
+				"outline": {
+					"label": "Outlined"
+				},
+				"accent": {
+					"label": "Accent"
+				},
+				"text": {
+					"label": "Plain text"
+				}
+			}
+		},
+		"pictures": {
+			"label": "Pictures",
+			"prop": "variant_pictures",
+			"default": "thumbnail",
+			"options": {
+				"thumbnail": {
+					"label": "Small squares"
+				},
+				"wide": {
+					"label": "Wide above each item"
+				},
+				"none": {
+					"label": "Text only"
 				}
 			}
 		}
@@ -394,5 +502,8 @@
 				"layout": "columns"
 			}
 		}
+	],
+	"clippedPictures": [
+		"image"
 	]
 }
