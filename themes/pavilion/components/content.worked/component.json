@@ -2,7 +2,7 @@
 	"componentId": "content.worked",
 	"contractVersion": 1,
 	"name": "Worked problem",
-	"description": "One question worked step by step down a page of squared paper: each line of the working written large, with what happens at that point beside it. For tutors, classes and courses, and anyone who explains how a thing is done. No picture.",
+	"description": "Lay out a lesson on squared paper. Draw fractions, boxes and corrections in the working, add notes for each step and let learners uncover answers to practice questions.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -13,7 +13,11 @@
 		"maths",
 		"exercise",
 		"method",
-		"learning"
+		"learning",
+		"practice",
+		"worksheet",
+		"answers",
+		"fractions"
 	],
 	"icon": "pencil",
 	"properties": {
@@ -97,6 +101,13 @@
 					"default": "Ask the learner to describe what changed and why.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"solution": {
+					"type": "string",
+					"label": "Answer",
+					"default": "",
+					"description": "Optional. Write a solution or an example the learner can reveal. Put each part of the answer on a new line.",
+					"multiline": true
 				}
 			},
 			"default": [
@@ -122,7 +133,8 @@
 					"id": "item-4",
 					"working": "2/3 of 18 = [ ]",
 					"title": "Try a new question",
-					"description": "This time, draw three boxes and shade two. What is the total in the shaded boxes?"
+					"description": "This time, draw three boxes and shade two. What is the total in the shaded boxes?",
+					"solution": "12. Share 18 between three boxes to get 6 in each one. Two boxes hold 6 + 6."
 				}
 			],
 			"max": 8,
@@ -135,6 +147,21 @@
 			"label": "Number the steps",
 			"default": true,
 			"description": "Turn this off when the lines are examples rather than steps to follow in order."
+		},
+		"solutionLabel": {
+			"type": "string",
+			"label": "Answer button",
+			"default": "Check your answer",
+			"maxLength": 72,
+			"description": "Shown for each step with an answer. Leave blank for “Answer” in English.",
+			"group": "Answers"
+		},
+		"openSolutions": {
+			"type": "boolean",
+			"label": "Start with answers open",
+			"default": false,
+			"description": "Show the full working straight away. Visitors can still close each answer to practise.",
+			"group": "Answers"
 		},
 		"slipLabel": {
 			"type": "string",
@@ -169,6 +196,7 @@
 		"steps.working",
 		"steps.title",
 		"steps.description",
+		"steps.solution",
 		"actionLabel"
 	],
 	"shownWhen": {
@@ -181,6 +209,16 @@
 					"opening",
 					"aside",
 					"action"
+				]
+			]
+		},
+		"steps.solution": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"step",
+					"solution"
 				]
 			]
 		}
@@ -306,6 +344,17 @@
 													"text": {
 														"$item": "description"
 													}
+												},
+												{
+													"kind": "text",
+													"id": "solution",
+													"tag": "p",
+													"text": {
+														"$item": "solution"
+													},
+													"when": {
+														"$item": "solution"
+													}
 												}
 											]
 										}
@@ -354,6 +403,17 @@
 													"tag": "p",
 													"text": {
 														"$item": "description"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-line-solution",
+													"tag": "p",
+													"text": {
+														"$item": "solution"
+													},
+													"when": {
+														"$item": "solution"
 													}
 												}
 											]
@@ -522,6 +582,18 @@
 			],
 			"list": "steps"
 		},
+		"solution": {
+			"nodeId": "solution",
+			"label": "Answer",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"paddingInline",
+				"border"
+			],
+			"list": "steps"
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Action",
@@ -589,6 +661,13 @@
 						"working": "36 ÷ 4 = *9*",
 						"title": "Try nine",
 						"description": "Four lots of nine make 36. The answer checks out."
+					},
+					{
+						"id": "c",
+						"working": "45 ÷ 5 = [ ]",
+						"title": "Your turn",
+						"description": "Which number gives 45 when you multiply it by five?",
+						"solution": "9. Five groups of nine make 45."
 					}
 				]
 			}

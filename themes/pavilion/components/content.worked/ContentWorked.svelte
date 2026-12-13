@@ -19,6 +19,8 @@
 		lead = 'We start with a familiar idea, draw it together, then try a new question with different numbers.',
 		steps,
 		numbered = true,
+		solutionLabel = 'Check your answer',
+		openSolutions = false,
 		slipLabel = 'Incorrect',
 		actionLabel = '',
 		actionLink = null,
@@ -33,6 +35,7 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
 	const hasAction = $derived(has(actionLabel) && has(actionLink));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || hasAction);
 	const lines = $derived((Array.isArray(steps) ? steps : []).filter((step) => has(step?.working) || has(step?.title) || has(step?.description) || so_editing));
@@ -95,9 +98,10 @@
 			<svelte:element this={numbered ? 'ol' : 'ul'} role="list" class="worked__steps">
 				{#each steps as step (step.id)}
 					{#if lines.includes(step)}
+						{@const prompt = `${uid}-prompt-${step.id}`}
 						<li class={['worked__step', so_o?.step, so_oi?.[step.id]?.step]}>
 							{#if has(step.working)}
-								<p dir={direction(step.working)} class={['worked__working', long(step.working) && 'worked__working--long', so_o?.working, so_oi?.[step.id]?.working]} data-so-text={so_text?.('steps.working', step.id)}>
+								<p id={has(step.solution) ? prompt : undefined} dir={direction(step.working)} class={['worked__working', long(step.working) && 'worked__working--long', so_o?.working, so_oi?.[step.id]?.working]} data-so-text={so_text?.('steps.working', step.id)}>
 									{#if so_editing}
 										{step.working}
 									{:else}
@@ -123,11 +127,19 @@
 									{/if}
 								</p>
 							{/if}
-							{#if has(step.title) || has(step.description) || so_editing}
+							{#if has(step.title) || has(step.description) || has(step.solution) || so_editing}
 								<div class={['worked__words', numbered && 'worked__words--numbered']}>
 									{#if numbered}<span class="worked__number" aria-hidden="true">{lines.indexOf(step) + 1}</span>{/if}
-									{#if has(step.title)}<svelte:element this={stepHeading} data-so-text={so_text?.('steps.title', step.id)} class={['worked__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>{/if}
-									{#if has(step.description)}<div class="worked__about"><p data-so-text={so_text?.('steps.description', step.id)} class={['worked__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p></div>{/if}
+									{#if has(step.title)}<svelte:element this={stepHeading} id={has(step.solution) && !has(step.working) ? prompt : undefined} data-so-text={so_text?.('steps.title', step.id)} class={['worked__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>{/if}
+									{#if has(step.description)}<div class="worked__about"><p id={has(step.solution) && !has(step.working) && !has(step.title) ? prompt : undefined} data-so-text={so_text?.('steps.description', step.id)} class={['worked__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p></div>{/if}
+									{#if has(step.solution)}
+										<details class="worked__check" open={openSolutions || so_editing}>
+											<summary class="worked__reveal" aria-describedby={prompt}>
+												<span data-so-text={so_text?.('solutionLabel')} lang={has(solutionLabel) ? undefined : 'en'}>{has(solutionLabel) ? solutionLabel : 'Answer'}</span>
+											</summary>
+											<p data-so-text={so_text?.('steps.solution', step.id)} class={['worked__solution', so_o?.solution, so_oi?.[step.id]?.solution]}>{step.solution}</p>
+										</details>
+									{/if}
 								</div>
 							{/if}
 						</li>
@@ -350,7 +362,7 @@
 		font-variant-numeric: tabular-nums;
 		color: var(--worked-pen);
 	}
-	:where(.worked__words--numbered) :is(.worked__title, .worked__about) {
+	:where(.worked__words--numbered) :is(.worked__title, .worked__about, .worked__check) {
 		grid-column: 2;
 	}
 	.worked__title {
@@ -362,6 +374,55 @@
 	}
 	.worked__text {
 		max-width: 32em;
+	}
+	/* The answer stays beside the question. The learner can check one line and leave the next covered. */
+	.worked__check {
+		min-width: 0;
+	}
+	.worked__reveal {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		width: fit-content;
+		max-width: 100%;
+		min-height: 44px;
+		color: var(--worked-pen);
+		font-weight: var(--so-text-button-weight);
+		list-style: none;
+		cursor: pointer;
+	}
+	.worked__reveal::-webkit-details-marker {
+		display: none;
+	}
+	.worked__reveal::before {
+		content: '';
+		flex: none;
+		width: 0.55em;
+		height: 0.55em;
+		margin-inline-start: var(--so-space-xs);
+		border-inline-end: 2px solid;
+		border-block-end: 2px solid;
+		transform: rotate(45deg);
+	}
+	.worked__reveal:where(:dir(rtl))::before {
+		transform: rotate(-45deg);
+	}
+	:where(.worked__check[open]) .worked__reveal::before {
+		scale: 1 -1;
+	}
+	@media (hover: hover) {
+		.worked__reveal:where(:hover) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+	.worked__solution {
+		max-width: 32em;
+		margin-block-start: var(--so-space-xs);
+		padding-inline-start: var(--so-space-md);
+		border-inline-start: 3px solid var(--worked-pen);
+		white-space: pre-line;
+		text-wrap: pretty;
 	}
 
 	@media (min-width: 768px) {

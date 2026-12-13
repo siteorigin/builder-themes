@@ -47,15 +47,15 @@ const WORKED = [
   { working: '[5] [5] [5] [5]', title: 'Draw it before working it out', description: 'Twenty, shared into four boxes. Now the question can be seen, not only read.' },
   { working: '*[5] [5] [5]* [5]', title: 'Say it back', description: 'The learner shades three boxes and says why, in their own words. If the words run out, that is where the teaching starts.' },
   { working: '5 + 5 + 5 = *15*', title: 'Write it down', description: 'Only now the sum. The answer comes out of the drawing, so there is no rule to forget.' },
-  { working: '2/3 of 18 = [ ]', title: 'Try one alone', description: 'The same idea, new numbers, no help. Then another at home.' }
+  { working: '2/3 of 18 = [ ]', title: 'Try one alone', description: 'Draw three equal groups and shade two. How many are in the shaded groups?', solution: '12. Put six in each group. Two of the groups hold 6 + 6.' }
 ];
 
 /** Four marks on a learner's page, and what each says about the teaching: shown on About. */
 const MARKS = [
-  { working: '36 ÷ 4 = ~8~ *?*', title: 'A question, not a cross', description: '“What is 4 times 8?” The learner checks, and finds the slip before anyone names it.' },
+  { working: '36 ÷ 4 = ~8~ *?*', title: 'A question in the margin', description: '“What is 4 times 8?” The learner checks and finds the slip before anyone names it.' },
   { working: '36 ÷ 4 = *9*', title: 'The answer in your own hand', description: 'Nadia does not write it in for you. The line you put right yourself is the one you remember.' },
   { working: '*because*', title: 'One word at a time', description: 'In English lessons one spelling or one sentence is chosen to work on. The rest of the page can wait.' },
-  { working: '45 ÷ 5 = [ ]', title: 'Never rushed past a question', description: 'If it takes the whole lesson, it takes the whole lesson. Every session ends with one thing to try before the next.' }
+  { working: '45 ÷ 5 = [ ]', title: 'Something to try at home', description: 'Try the same check with a different pair of numbers. What do you multiply by five to make 45?', solution: '9. Five groups of nine make 45.' }
 ];
 
 /** The questions that seed the collection and the page preview. */
@@ -373,7 +373,8 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               fields: {
                 working: { type: 'string', label: 'Working', default: '', maxLength: 160, description: 'The line as it would be written down. [5] draws a box, [ ] an empty one, and stars highlight, such as *15*.' },
                 title: { type: 'string', label: 'Title', default: '' },
-                description: { type: 'string', label: 'Description', default: '', multiline: true }
+                description: { type: 'string', label: 'Description', default: '', multiline: true },
+                solution: { type: 'string', label: 'Answer', default: '', multiline: true, description: 'Optional. The learner can open this answer after trying the question.' }
               },
               default: []
             },
@@ -404,8 +405,8 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               lesson: [
                 { working: '6 × 7 = *42*', title: 'A warm-up', description: 'Something already secure, to settle in.' },
                 { working: '6 × *n* = 42', title: 'One new idea', description: 'Explained and tried together. The letter stands where a number was.' },
-                { working: '8 × *n* = 56', title: 'Independent practice', description: 'With the tutor nearby, and no hurry.' },
-                { working: '5 + *n* = [ ]', title: 'A task to take away', description: 'The learner writes the next one, and solves it at home.' }
+                { working: '8 × *n* = 56', title: 'Independent practice', description: 'What number does the letter stand for this time?', solution: 'n = 7. Check by multiplying 8 by 7 to get 56.' },
+                { working: '5 + *n* = 12', title: 'A task to take away', description: 'What must you add to five to make twelve?', solution: 'n = 7. One way to find it is to count on from five to twelve.' }
               ],
               enquiry: { type: 'page', target: '@page:contact' }
             }
@@ -478,7 +479,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               lesson: [
                 { working: 'I want to [ ]', title: 'Begin with your goal', description: 'What you want to get done: a form, a course, a child’s homework.' },
                 { working: '20% of 60 = *12*', title: 'Work through it', description: 'Together, with material from your own life.' },
-                { working: 'Try one at home', title: 'Before next time', description: 'We agree something to try, and look at it when we meet again.' }
+                { working: '20% of 80 = [ ]', title: 'Before next time', description: 'Find a tenth of 80 first. What do you get if you double it?', solution: '16. A tenth of 80 is 8. For 20%, add two tenths together.' }
               ],
               enquiry: { type: 'page', target: '@page:contact' }
             }
