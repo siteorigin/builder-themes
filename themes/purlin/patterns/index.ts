@@ -4,7 +4,7 @@ import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 import { AREA_SHORT, EMAIL, HOURS, PHONE, TEL } from '../kits/harbour-details';
 import { PRIVACY } from '../kits/request-page';
 import {
-  areaIndex, call, extensionStages, gardenJobs, gardenSeasons, kitchenPair, kitchenRecord, lightingTabs, officeHours,
+  areaIndex, call, extensionStages, gardenJobs, gardenSeasons, gardenWalk, kitchenPair, kitchenRecord, lightingTabs, officeHours,
   phoneAction, quote, quoteSteps, repairOrPlan, repairSheet, servicesInPictures, visitTasks
 } from '../sections';
 
@@ -129,6 +129,10 @@ export const PURLIN_PATTERNS: Pattern[] = [
 
   pattern({ id: 'jobs', name: 'Completed jobs', description: 'A lead project and three smaller jobs. Filter by trade and open the full pictures.', category: 'media', tags: ['gallery', 'garden', 'jobs', 'work', 'filter', 'portfolio'] }, (b) => [
     b.place('media.jobs', { items: gardenJobs(), actionLabel: 'View all work', actionLink: pageLink('work') }, { variant: { layout: 'lead' } })
+  ]),
+
+  pattern({ id: 'annotated-photo', name: 'Site visit in a picture', description: 'Number four points on a photograph and link each one to a note about the job.', category: 'media', tags: ['photo', 'drawing', 'plan', 'notes', 'survey', 'garden', 'details'] }, (b) => [
+    b.place('media.annotated', gardenWalk)
   ]),
 
   pattern({ id: 'seasons', name: 'A year of visits', description: 'Four seasons of garden maintenance arranged along the branches of a trained tree.', category: 'content', tags: ['garden', 'seasons', 'espalier', 'maintenance', 'lawn', 'year'] }, (b) => [

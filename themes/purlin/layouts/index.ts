@@ -8,7 +8,7 @@ import { defaultItems } from '../defaults';
 import { AREAS, EMAIL, HOURS, PHONE, TEL } from '../kits/harbour-details';
 import { PRIVACY, requestDesk } from '../kits/request-page';
 import {
-  areaIndex, call, gardenJobs, gardenSeasons, kitchenPair, kitchenRecord, officeHours,
+  areaIndex, call, gardenJobs, gardenSeasons, gardenVisit, kitchenPair, kitchenRecord, officeHours,
   phoneAction, quote, quoteSteps, repairOrPlan, repairSheet, servicesInPictures, visitTasks
 } from '../sections';
 
@@ -212,6 +212,14 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
       excluded: [{ text: 'The window and door openings' }, { text: 'The position of the sink' }],
       actionLabel: 'Discuss a similar job', actionLink: pageLink('contact')
     }, { variant: { layout: 'cupboard' } })
+  ]),
+
+  pageLayout({ id: 'site-visit', name: 'First site visit', description: 'Mark details on a garden photograph, explain the walk around the site and invite a visit request.', category: 'services', tags: ['site visit', 'garden', 'survey', 'plan', 'annotated photo', 'brief', 'estimate'] }, (b) => [
+    ...gardenVisit(b, title.heading),
+    b.place('cta.banner', {
+      eyebrow: '', heading: 'Show us your garden', lead: 'Tell us where you are and what you want to change.',
+      primaryLabel: 'Request a visit', primaryLink: pageLink('contact')
+    }, { variant: { tone: 'accent' } })
   ]),
 
   pageLayout({ id: 'maintenance', name: 'Seasonal maintenance', description: 'A year on a garden tree, a comparison of care visits and what the first visit involves.', category: 'services', tags: ['garden', 'annual', 'visits', 'seasonal', 'maintenance', 'plans'] }, (b) => [

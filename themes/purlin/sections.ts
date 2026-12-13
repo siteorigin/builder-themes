@@ -66,6 +66,22 @@ export const gardenJobs = (links: LinkValue[] = []) => {
   }));
 };
 
+/** The note positions refer to the full view from the back door. */
+export const gardenWalk = { image: sampleImage('fieldline-hero') };
+
+export const gardenVisit = (b: ContentBuilder, heading: string) => [
+  b.place('media.annotated', { ...gardenWalk, heading, headingLevel: 'h1' }),
+  b.place('content.steps', {
+    eyebrow: 'Taking a brief', heading: 'From the gate to a quote',
+    lead: 'We measure the garden when we get there. A few observations about the way you use it are more useful than a drawing.',
+    steps: [
+      { icon: 'calendar-check', title: 'Before we come', description: 'Tell us how to get in and who will be there. We’ll agree a time and tell you about any visit charge.' },
+      { icon: 'sprout', title: 'As we walk', description: 'Show us where water collects after rain. We’ll note the light, the soil, the levels and what you want to keep.' },
+      { icon: 'file-text', title: 'After the visit', description: 'You get the work in writing. A new design, the cost of building it and regular upkeep are quoted separately.' }
+    ]
+  }, { variant: { layout: 'list', tone: 'muted' } })
+];
+
 export const visitTasks = [
   { title: 'Make a note of the problem', detail: 'When did you first notice it? Does it come and go?' },
   { title: 'Leave room to work', detail: 'Move anything stored under the sink or in front of the pipework.' },
