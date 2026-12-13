@@ -637,6 +637,30 @@
 							"label": "Wide introduction"
 						}
 					]
+				},
+				"introContactShare": {
+					"css": "--areas-intro-contact-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many of twelve columns the introduction takes beside the contact details, over the full-width areas, from desktop up. Only the layouts with fields and with strokes through soap have it.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Wide contact details"
+						},
+						{
+							"value": 7,
+							"label": "Wider contact details"
+						},
+						{
+							"value": 8,
+							"label": "Original"
+						}
+					]
 				}
 			}
 		},
@@ -761,6 +785,11 @@
 				"maxWidth",
 				"gap"
 			]
+		},
+		"contactColumn": {
+			"nodeId": "contactColumn",
+			"label": "Contact side",
+			"styleControls": []
 		}
 	},
 	"handles": [
@@ -772,6 +801,18 @@
 			"between": [
 				"rail",
 				"indexColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Introduction and contact details",
+			"part": "container",
+			"variable": "introContactShare",
+			"between": [
+				"rail",
+				"contactColumn"
 			],
 			"of": 12,
 			"sizing": "tracks"

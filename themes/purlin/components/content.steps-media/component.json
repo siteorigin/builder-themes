@@ -357,6 +357,14 @@
 				"radius",
 				"shadow"
 			]
+		},
+		"stepFrame": {
+			"nodeId": "stepFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"height"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [

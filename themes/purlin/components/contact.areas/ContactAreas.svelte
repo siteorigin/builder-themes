@@ -104,35 +104,40 @@
 				<div class={['areas__index', bare && 'areas__index--bare', so_o?.index]}>
 					{#if variant_layout === 'chart' && has(places)}
 						<!-- The chart: the shore, its depth lines (each a wide stroke under a slightly narrower one) and the brook. -->
-						<svg class="areas__chart areas__chart--wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-							{@render water('M-300 196 C-120 176 -60 136 -22 112 C4 96 20 78 29 58 C32 51 33.5 44 33.5 33 C33.5 22 30 12 33 2 C38 -14 62 -16 66 2 C69 16 65.5 34 67.5 50 C70 70 92 66 122 72 C170 80 220 64 340 92 L340 420 L-300 420 Z', `${uid}-wide`)}
-							<path class="areas__brook" d="M2 -60 C10 -34 4 -18 13 -4 C20 8 22 20 33 24" />
-							<path class="areas__quay" d="M33.4 25.5 H46 M38.5 25.5 V29.5 M43.5 25.5 V29.5" />
-						</svg>
 						<svg class="areas__chart areas__chart--tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
 							{@render water('M-60 -5 C0 -6 36 -3 50 5 C64 13 42 22 54 34 C72 44 78 48 60 60 C44 70 64 78 66 88 C68 98 52 108 58 130 C66 160 40 180 52 220 L52 600 L-400 600 L-400 -5 Z', `${uid}-tall`)}
 						</svg>
 					{/if}
 					{#if has(places)}
-						<!-- The wires are as long as a place's own cell, so the map is sized whole and never by the gaps between places. -->
-						<ul role="list" class={['areas__list', mapped ? so_o?.map : so_o?.list]}>
-							{#each areas ?? [] as area (area.id)}
-								{#if places.includes(area)}
-									<li class={['areas__area', area.base && has(baseLabel) && 'areas__area--base', mapped && `areas__area--at-${mapped.get(area.id)}`, so_o?.area, so_oi?.[area.id]?.area]} style:--areas-bearing={mapped ? `${BEARINGS[mapped.get(area.id)] ?? 0}deg` : undefined}>
-										{#if mapped}<span class="areas__terminal" aria-hidden="true"></span>{/if}
-										{#if area.link?.href}
-											<svelte:element this={nameLevel} class="areas__name">
-												<SoLink data-so-text={so_text?.('areas.name', area.id)} link={area.link} appearance="plain" class="areas__name-link">{area.name}<span class="areas__go" aria-hidden="true"></span></SoLink>
-											</svelte:element>
-										{:else}
-											<svelte:element this={nameLevel} data-so-text={so_text?.('areas.name', area.id)} class="areas__name">{area.name}</svelte:element>
-										{/if}
-										{#if area.base && has(baseLabel)}<p data-so-text={so_text?.('baseLabel')} class="areas__base">{baseLabel}</p>{/if}
-										{#if has(area.note)}<p data-so-text={so_text?.('areas.note', area.id)} class="areas__note">{area.note}</p>{/if}
-									</li>
-								{/if}
-							{/each}
-						</ul>
+						<!-- The wide chart and its places share one box, so they grow together. -->
+						<div class="areas__sheet">
+							{#if variant_layout === 'chart'}
+								<svg class="areas__chart areas__chart--wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+									{@render water('M-300 196 C-120 176 -60 136 -22 112 C4 96 20 78 29 58 C32 51 33.5 44 33.5 33 C33.5 22 30 12 33 2 C38 -14 62 -16 66 2 C69 16 65.5 34 67.5 50 C70 70 92 66 122 72 C170 80 220 64 340 92 L340 420 L-300 420 Z', `${uid}-wide`)}
+									<path class="areas__brook" d="M2 -60 C10 -34 4 -18 13 -4 C20 8 22 20 33 24" />
+									<path class="areas__quay" d="M33.4 25.5 H46 M38.5 25.5 V29.5 M43.5 25.5 V29.5" />
+								</svg>
+							{/if}
+							<!-- The wires are as long as a place's own cell, so the map is sized whole and never by the gaps between places. -->
+							<ul role="list" class={['areas__list', mapped ? so_o?.map : so_o?.list]}>
+								{#each areas ?? [] as area (area.id)}
+									{#if places.includes(area)}
+										<li class={['areas__area', area.base && has(baseLabel) && 'areas__area--base', mapped && `areas__area--at-${mapped.get(area.id)}`, so_o?.area, so_oi?.[area.id]?.area]} style:--areas-bearing={mapped ? `${BEARINGS[mapped.get(area.id)] ?? 0}deg` : undefined}>
+											{#if mapped}<span class="areas__terminal" aria-hidden="true"></span>{/if}
+											{#if area.link?.href}
+												<svelte:element this={nameLevel} class="areas__name">
+													<SoLink data-so-text={so_text?.('areas.name', area.id)} link={area.link} appearance="plain" class="areas__name-link">{area.name}<span class="areas__go" aria-hidden="true"></span></SoLink>
+												</svelte:element>
+											{:else}
+												<svelte:element this={nameLevel} data-so-text={so_text?.('areas.name', area.id)} class="areas__name">{area.name}</svelte:element>
+											{/if}
+											{#if area.base && has(baseLabel)}<p data-so-text={so_text?.('baseLabel')} class="areas__base">{baseLabel}</p>{/if}
+											{#if has(area.note)}<p data-so-text={so_text?.('areas.note', area.id)} class="areas__note">{area.note}</p>{/if}
+										</li>
+									{/if}
+								{/each}
+							</ul>
+						</div>
 					{/if}
 					{#if has(edgeHeading) || has(edgeText) || has(edgeLinkLabel)}
 						<div class={['areas__edge', bare && 'areas__edge--bare', so_o?.edge]}>
@@ -149,23 +154,25 @@
 			</div>
 		{/if}
 		{#if has(details) || has(actionLabel)}
-			<div class={['areas__contact', so_o?.contact]}>
-				{#if has(details)}
-					<ul role="list" class={['areas__facts', so_o?.facts]}>
-						{#each facts ?? [] as fact (fact.id)}
-							{#if details.includes(fact)}
-								<li class={['areas__fact', fact.id === phone && 'areas__fact--phone', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-									<span class="areas__fact-icon"><SoIcon name={fact.icon} /></span>
-									<span data-so-text={so_text?.('facts.label', fact.id)} class="areas__fact-label">{fact.label}</span>
-									<SoLink data-so-text={so_text?.('facts.value', fact.id)} link={fact.link} appearance="plain" class="areas__fact-value">{fact.value}</SoLink>
-								</li>
-							{/if}
-						{/each}
-					</ul>
-				{/if}
-				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['areas__action', so_o?.action]}>{actionLabel}</SoLink>
-				{/if}
+			<div class={['areas__beside', (variant_layout === 'fields' || variant_layout === 'wiped') && so_o?.contactColumn]}>
+				<div class={['areas__contact', so_o?.contact]}>
+					{#if has(details)}
+						<ul role="list" class={['areas__facts', so_o?.facts]}>
+							{#each facts ?? [] as fact (fact.id)}
+								{#if details.includes(fact)}
+									<li class={['areas__fact', fact.id === phone && 'areas__fact--phone', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+										<span class="areas__fact-icon"><SoIcon name={fact.icon} /></span>
+										<span data-so-text={so_text?.('facts.label', fact.id)} class="areas__fact-label">{fact.label}</span>
+										<SoLink data-so-text={so_text?.('facts.value', fact.id)} link={fact.link} appearance="plain" class="areas__fact-value">{fact.value}</SoLink>
+									</li>
+								{/if}
+							{/each}
+						</ul>
+					{/if}
+					{#if has(actionLabel)}
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['areas__action', so_o?.action]}>{actionLabel}</SoLink>
+					{/if}
+				</div>
 			</div>
 		{/if}
 	</div>
@@ -226,7 +233,7 @@
 		padding-block: var(--so-space-section);
 	}
 	.areas__inner {
-		--areas-split: 4;
+		--areas-split: 4; --areas-intro-contact-split: 8;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -235,6 +242,7 @@
 		padding-inline: var(--so-container-gutter);
 	}
 	.areas__rail, .areas__side { min-width: 0; }
+	.areas__sheet, .areas__beside { display: contents; }
 	.areas__contact { display: grid; align-content: start; justify-items: start; gap: var(--so-space-lg); min-width: 0; }
 	.areas__intro { display: grid; gap: var(--so-space-sm); max-width: 36rem; }
 	.areas__eyebrow {
@@ -434,7 +442,7 @@
 		.areas__side:where(.areas__side--bare) { grid-column: 1 / span var(--areas-split); grid-row: 2; }
 		.areas__index:where(.areas__index--bare) { grid-column: 1 / -1; }
 		/* A bare link sits under the introduction, so the contact group moves down a row rather than share its place. */
-		:where(.areas__side--bare) + .areas__contact { grid-row: 3; }
+		:where(.areas__side--bare + .areas__beside) > .areas__contact { grid-row: 3; }
 	}
 
 	/*
@@ -564,14 +572,15 @@
 		.areas__inner:where(.areas--layout-chart *)::before { display: none; }
 		.areas__index:where(.areas--layout-chart *) { padding: 0; }
 		.areas__chart--tall { display: none; }
-		.areas__chart--wide { display: block; direction: ltr; inset: 0; width: 100%; height: 31rem; }
+		.areas__chart--wide { display: block; direction: ltr; inset: 0; width: 100%; height: 100%; }
+		.areas__sheet:where(.areas--layout-chart *) { display: block; position: relative; }
 		.areas__rail:where(.areas--layout-chart *), .areas__contact:where(.areas--layout-chart *) { z-index: 1; padding: 0; }
 		.areas__list:where(.areas--layout-chart *) { direction: ltr; height: 31rem; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
 		.areas__area:where(.areas--layout-chart.areas--mapped *, .areas--layout-chart *) { padding-block: 0.1rem; padding-inline: calc(var(--areas-mark) / 2 + var(--so-space-sm)) var(--so-space-sm); }
 		.areas__terminal:where(.areas--layout-chart *) { inset-inline-start: calc(var(--areas-mark) / -2); }
 		.areas__area:where(.areas--layout-chart :is(.areas__area--at-base, .areas__area--at-north)) { padding-inline-end: var(--so-space-md); }
 		.areas__edge:where(.areas--layout-chart *) { justify-self: end; width: calc(66.6% - var(--so-space-md)); border: 0; padding-block: 0; margin-block-start: -6.5rem; }
-		.areas__edge:where(.areas--layout-chart .areas__list:has(> :is(.areas__area--at-south, .areas__area--at-south-east)) + *) { margin-block-start: var(--so-space-lg); }
+		.areas__edge:where(.areas--layout-chart .areas__sheet:has(:is(.areas__area--at-south, .areas__area--at-south-east)) + *) { margin-block-start: var(--so-space-lg); }
 	}
 
 	/*
@@ -604,8 +613,8 @@
 		.areas__area:where(.areas--layout-fields .areas__list > :nth-child(even)) { padding-inline-start: var(--so-space-3xl, 4rem); }
 	}
 	@container areas (min-width: 60rem) {
-		.areas__rail:where(.areas--layout-fields *) { grid-area: 1 / 1 / auto / span 7; }
-		.areas__contact:where(.areas--layout-fields *) { grid-area: 1 / 9 / auto / -1; }
+		.areas__rail:where(.areas--layout-fields *) { grid-area: 1 / 1 / auto / span var(--areas-intro-contact-split); padding-inline-end: calc((100% + var(--so-grid-gutter)) / var(--areas-intro-contact-split)); }
+		.areas__beside:where(.areas--layout-fields *) { display: block; min-width: 0; grid-area: 1 / calc(var(--areas-intro-contact-split) + 1) / auto / -1; }
 	}
 
 	/*
@@ -650,8 +659,8 @@
 		.areas__note:where(.areas--layout-wiped *) { grid-column: 2; grid-row: 1 / span 2; max-width: 24em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: balance; }
 	}
 	@container areas (min-width: 60rem) {
-		.areas__rail:where(.areas--layout-wiped *) { grid-area: 1 / 1 / auto / span 7; }
-		.areas__contact:where(.areas--layout-wiped *) { grid-area: 1 / 9 / auto / -1; }
+		.areas__rail:where(.areas--layout-wiped *) { grid-area: 1 / 1 / auto / span var(--areas-intro-contact-split); padding-inline-end: calc((100% + var(--so-grid-gutter)) / var(--areas-intro-contact-split)); }
+		.areas__beside:where(.areas--layout-wiped *) { display: block; min-width: 0; grid-area: 1 / calc(var(--areas-intro-contact-split) + 1) / auto / -1; }
 	}
 
 	@media (forced-colors: active) {

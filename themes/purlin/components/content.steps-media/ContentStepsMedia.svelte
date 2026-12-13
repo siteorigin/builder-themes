@@ -107,7 +107,7 @@
 					{#each steps as step (step.id)}
 						<li class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]}>
 							{#if so_text || step.image?.src}
-								<figure class="tour__stage"><SoImage image={step.image} sizes="(min-width: 768px) 100vw, 150vw" class={['tour__picture', so_o?.picture]} /></figure>
+								<figure class={['tour__stage', so_o?.stepFrame, so_oi?.[step.id]?.stepFrame]}><SoImage image={step.image} sizes="(min-width: 768px) 100vw, 150vw" class={['tour__picture', so_o?.picture]} /></figure>
 							{/if}
 							<div class="tour__plate">
 								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['tour__name', so_o?.stepTitle]}>{step.title}</svelte:element>
@@ -395,7 +395,7 @@
 	.tour__steps:where(.tour--layout-built *) { display: grid; gap: 0; border: 0; }
 	.tour__step:where(.tour--layout-built *) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; margin: 0; padding: 0; border: 0; background: var(--so-color-accent); color: var(--so-color-on-accent, var(--so-color-text)); }
 	.tour__step:where(.tour--layout-built *)::before { content: none; }
-	.tour__stage:where(.tour--layout-built *) { position: relative; inset: auto; grid-column: 1; width: 100%; height: min(100cqi, 55svh); margin: 0; overflow: hidden; }
+	.tour__stage:where(.tour--layout-built *) { position: relative; inset: auto; grid-column: 1; width: 100%; height: min(100cqi, 55svh); max-height: calc(100svh - var(--so-header-offset, 4.5rem)); margin: 0; overflow: hidden; }
 	:where(.tour--layout-built .tour__stage) :global(:is(picture, img, .so-img--placeholder)) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: 63% 60%; border-radius: 0; }
 	.tour__plate { grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--so-space-2xs); padding: var(--so-space-md) var(--so-container-gutter) var(--so-space-lg); }
 	.tour__name:where(.tour--layout-built *) { grid-area: auto; font-size: calc(1.25 * var(--so-text-h3-size)); }

@@ -104,7 +104,9 @@
 					<li class="posts__item">
 						{#if keys}{@render hung(index % 3)}{/if}
 						<article class={['posts__card', pictured && has(item.image) && 'posts__card--pictured', so_o?.card]}>
-							{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
+							{#if pictured && has(item.image)}
+								{#if variant_layout === 'heat'}<div class="posts__glow"><SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} /></div>{:else}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
+							{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 								<svelte:element this={itemLevel} class="posts__name"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
@@ -296,13 +298,13 @@
 	@media (max-width: 639.98px) {
 		.posts__card:where(.posts--layout-image-right .posts__card--pictured) { --posts-thumb: calc(4.5rem * var(--posts-thumbnail-scale) / 100); padding-block: var(--so-space-md); }
 		/* The words are one grid over the whole row, with a place kept for the thumbnail: the name sits beside it, and what
-		   follows runs the row's whole width underneath. */
+		   follows runs the row's whole width underneath. A thumbnail of another shape fits inside that place. */
 		.posts__body:where(.posts--layout-image-right .posts__card--pictured *) { grid-area: 1 / 1; grid-template-columns: minmax(0, 1fr) var(--posts-thumb); grid-template-rows: auto 1fr; column-gap: var(--so-space-md); }
 		.posts__body:where(.posts--layout-image-right .posts__card--pictured *)::before { content: ''; grid-column: 2; grid-row: 1; height: var(--posts-thumb); }
 		.posts__body:where(.posts--layout-image-right .posts__card--pictured *):where(:has(.posts__category))::before { grid-row: 1 / span 2; }
 		:where(.posts--layout-image-right .posts__card--pictured) :is(.posts__category, .posts__name) { grid-column: 1; }
 		:where(.posts--layout-image-right .posts__card--pictured) :is(.posts__meta, .posts__text, .posts__more) { grid-column: 1 / -1; }
-		:where(.posts--layout-image-right .posts__card--pictured) :global(.posts__image) { grid-area: 1 / 1; place-self: start end; width: var(--posts-thumb); aspect-ratio: 1 / 1; }
+		:where(.posts--layout-image-right .posts__card--pictured) :global(.posts__image) { grid-area: 1 / 1; place-self: start end; width: auto; height: auto; max-width: var(--posts-thumb); max-height: var(--posts-thumb); aspect-ratio: 1 / 1; }
 	}
 	@media (min-width: 640px) {
 		.posts__card:where(.posts__card--pictured) { grid-template-columns: var(--posts-cols); column-gap: var(--so-space-lg); align-items: start; }
@@ -437,7 +439,8 @@
 	.posts__item:where(.posts--layout-heat :nth-child(4n + 3)) { --heat-1: white; --heat-2: color-mix(in oklab, white 72%, var(--heat-cool)); --heat-3: color-mix(in oklab, white 44%, var(--heat-cool)); --heat-4: color-mix(in oklab, white 18%, var(--heat-cool)); --heat-shape: 2.25rem 2.25rem 5rem 5rem; }
 	.posts__item:where(.posts--layout-heat :nth-child(4n + 4)) { --heat-1: color-mix(in oklab, white 78%, var(--heat-cool)); --heat-2: var(--heat-cool); --heat-3: color-mix(in oklab, white 46%, var(--heat-cool)); --heat-4: var(--heat-cool); --heat-5: color-mix(in oklab, white 22%, var(--heat-cool)); --heat-shape: 5rem; }
 	.posts__card:where(.posts--layout-heat *, .posts--layout-heat .posts__card--pictured) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: calc(4.4 * var(--heat-band)); padding: 0; border: 0; margin-inline: calc(1.5 * var(--heat-band)); }
-	:where(.posts--layout-heat) .posts__card--pictured::before { content: ''; position: absolute; z-index: 0; inset-block: 0 auto; inset-inline: 0; aspect-ratio: var(--posts-ratio); border-radius: var(--heat-shape); box-shadow: 0 0 0 var(--heat-band) var(--heat-1), 0 0 0 calc(2 * var(--heat-band)) var(--heat-2), 0 0 0 calc(3 * var(--heat-band)) var(--heat-3), 0 0 0 calc(4 * var(--heat-band)) var(--heat-4), 0 0 0 calc(5 * var(--heat-band)) var(--heat-5, transparent); }
+	.posts__glow { position: relative; min-width: 0; }
+	.posts__glow::before { content: ''; position: absolute; z-index: 0; inset: 0; border-radius: var(--heat-shape); box-shadow: 0 0 0 var(--heat-band) var(--heat-1), 0 0 0 calc(2 * var(--heat-band)) var(--heat-2), 0 0 0 calc(3 * var(--heat-band)) var(--heat-3), 0 0 0 calc(4 * var(--heat-band)) var(--heat-4), 0 0 0 calc(5 * var(--heat-band)) var(--heat-5, transparent); }
 	:where(.posts--layout-heat .posts__card) :global(.posts__image) { position: relative; z-index: 1; grid-area: auto; width: 100%; aspect-ratio: var(--posts-ratio); border-radius: var(--heat-shape); }
 	.posts__body:where(.posts--layout-heat *) { position: relative; z-index: 2; grid-area: auto; margin-inline: calc(-1.5 * var(--heat-band)); }
 	.posts__name:where(.posts--layout-heat *) { display: block; }
