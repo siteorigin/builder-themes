@@ -23,6 +23,8 @@ export type DraftDoc = {
   /** The text the brief points to, when it summarises one (an excerpt, fictional like the rest), so a reader can check
    * the draft against it. */
   source?: string[];
+  /** The draft a sentence at a time, each with the words it came from; none when nothing asked for it. */
+  lines: [text: string, from?: string][];
   checks: DraftCheck[];
 };
 
@@ -36,6 +38,13 @@ export const DRAFTWISE_DOCS = {
       { part: 'What was decided', p: 'Thanks for Tuesday. The launch moves to 14 March, and the copy review is now on Thursday.' },
       { part: 'Who owns what', p: 'Sam owns the pricing page from here.' },
       { part: 'What to do next', p: 'Please reply by Wednesday.' }
+    ],
+    lines: [
+      ['Thanks for Tuesday.', 'Follow up on Tuesday’s planning meeting'],
+      ['The launch moves to 14 March,', 'Launch moves to 14 March'],
+      ['and the copy review is now on Thursday.', 'Copy review is now on Thursday'],
+      ['Sam owns the pricing page from here.', 'Sam owns the pricing page'],
+      ['Please reply by Wednesday.']
     ],
     checks: [
       { state: 'ok', label: 'Dates', detail: '14 March and Thursday match the brief' },
@@ -52,6 +61,11 @@ export const DRAFTWISE_DOCS = {
       { h: 'Summary', p: 'On track for launch on 14 March.' },
       { h: 'Done', p: 'Homepage copy approved.' },
       { h: 'Next', p: 'The pricing page, once final prices are in.' }
+    ],
+    lines: [
+      ['On track for launch on 14 March.', 'Launch still 14 March'],
+      ['Homepage copy approved.', 'Homepage copy approved'],
+      ['The pricing page, once final prices are in.', 'Pricing page waits on final prices']
     ],
     checks: [
       { state: 'ok', label: 'Dates', detail: '14 March matches the brief' },
@@ -73,6 +87,12 @@ export const DRAFTWISE_DOCS = {
       { p: 'From 1 March, you can work remotely up to three days a week, agreed with your manager.' },
       { p: 'Core hours stay 10 to 3. Full details are in the policy.' }
     ],
+    lines: [
+      ['From 1 March, you can work remotely up to three days a week,', '3.1 From 1 March, employees may work remotely for up to three days in each working week.'],
+      ['agreed with your manager.', '3.2 Remote days are agreed in advance with the employee’s manager.'],
+      ['Core hours stay 10 to 3.', '3.3 Core hours remain 10:00 to 15:00, during which employees are available to their team.'],
+      ['Full details are in the policy.', '3.4 Equipment, expenses and security requirements are set out in sections 4 to 6.']
+    ],
     checks: [{ state: 'todo', label: 'Obligations', detail: 'Check nothing in the policy was left out' }]
   },
   email: {
@@ -83,6 +103,12 @@ export const DRAFTWISE_DOCS = {
     draft: [
       { p: 'Your order has been delayed. The warehouse expects it to reach you by Friday. We are sorry for the wait.' },
       { p: 'If Friday does not work for you, reply to this email and we will arrange another day.' }
+    ],
+    lines: [
+      ['Your order has been delayed.', 'Say what happened'],
+      ['The warehouse expects it to reach you by Friday.', 'The warehouse expects it by Friday'],
+      ['We are sorry for the wait.', 'Sorry, but brief'],
+      ['If Friday does not work for you, reply to this email and we will arrange another day.']
     ],
     checks: [
       { state: 'added', label: 'Not in your brief', detail: '“we will arrange another day”' },

@@ -10,10 +10,12 @@
  * - `guide`: the text beside the command it is about (`command`) and what that prints (`output`), on the stage;
  * - `release`: a release note, with the kind of change in mono over a title that names the version, then the date and version;
  * - `patch`: a release note read like a diff, its changes in three list fields (`added`, `changed`, `fixed`);
- * - `example`: a hand-written example, labelled as static and with where it comes from before its text, undated;
+ * - `example`: a hand-written example read line by line, each line of it beside what it came from (`lines`), undated;
+ * - `brief`: a use case that opens on the brief it starts from (`brief`), the words to swap marked;
+ * - `workflow`: a workflow over the one task that gets stuck in it (`task`, `owner`, `waits`), on two people's lists;
  * - `list`: the collection's own address, every entry in one ruled, dated list.
  *
- * Every other entry opens on the look's product stage, as its kit's Home does: the title large, its facts in mono, and the
+ * The dated and product entries open on the look's product stage, as its kit's Home does: the title large, its facts in mono, and the
  * picture standing on the stage's foot, cropped by it and by the page's edge. All share one previous/next pair (two labelled cells on a hairline). Styles are structured properties, not
  * custom CSS, so the generator emits every one of them.
  */
@@ -21,7 +23,7 @@ import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import type { GraphNode } from '@shared/types';
+import type { GraphNode, StyleProps } from '@shared/types';
 
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
 
@@ -101,7 +103,7 @@ function opening(b: ContentBuilder, eyebrow: { $entry: string }, facts: string[]
 
 const dateFact = (b: ContentBuilder) => b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } });
 
-function content(b: ContentBuilder, parts: string[], id = '', room: 'space.2xl' | 'space.lg' = 'space.2xl'): string {
+function content(b: ContentBuilder, parts: string[], id = '', room: 'space.2xl' | 'space.xl' | 'space.lg' = 'space.2xl'): string {
   return b.el(`${id}content`, 'div', { name: 'Content', styles: { base: { paddingBlock: tok(room), paddingInline: tok('container.gutter') } } }, [
     b.el(`${id}column`, 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, parts)
   ]);
@@ -253,22 +255,139 @@ export const PATCH_LAYOUT = collectionLayout(
   }
 );
 
+/** A band across the page with the page's column in it. */
+const band = (b: ContentBuilder, id: string, name: string, tag: 'section' | 'header', styles: StyleProps, phone: StyleProps, parts: string[], inner: StyleProps = {}) =>
+  b.el(id, tag, { name, styles: { base: { paddingInline: tok('container.gutter'), ...styles }, phone } }, [
+    b.el(`${id}-inner`, 'div', { name: 'Column', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...inner } } }, parts)
+  ]);
+
+/** One node drawn for each item of a list field of the entry. */
+function each(b: ContentBuilder, id: string, name: string, list: { $entry: string }, child: string): string {
+  (b.nodes as Record<string, GraphNode>)[id] = { id, kind: 'repeat', name, list, children: [child] } as unknown as GraphNode;
+  return id;
+}
+
+/**
+ * An example read line by line: each line of the draft, large, beside the words in the brief it came from. A line the
+ * brief says nothing of (its From field is empty) lies on the stage across the page, so what to check is found before it
+ * is read about. The lines are the collection's Lines field; an entry with none is its title and its text.
+ */
 export const EXAMPLE_LAYOUT = collectionLayout(
-  { id: 'example', name: 'Static example', description: 'A hand-written example: the title and lead large on the stage with the picture beside them, a visible note that it is a static example and where it comes from, then the example text in one reading column.', tags: ['example', 'sample', 'demo', 'output', 'walkthrough'], target: 'entry' },
-  (b) => [
-    b.el('example', 'article', { name: 'Static example' }, [
-      // No date: an example shows a format, and is not news. 
-      opening(b, { $entry: 'categories' }, [], 'wide'),
-      content(b, [
-        b.el('provenance', 'aside', { name: 'Provenance', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.md'), paddingInline: tok('space.lg'), radius: tok('radius.md'), background: tok('color.surface'), border: tok('border.default') } } }, [
-          b.text('provenance-label', 'p', 'Static example', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.text') } }),
-          b.text('provenance-text', 'p', { $entry: 'field.provenance' }, { name: 'Where it comes from', when: { $entry: 'field.provenance' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+  { id: 'example', name: 'Static example', description: 'A hand-written example read line by line: the title and lead, and where the example comes from (the Provenance field); then each line of the result, large, beside the words it came from (the Lines field), a line with no source marked across the page; then the entry’s text and links to the next and previous entries.', tags: ['example', 'sample', 'demo', 'output', 'walkthrough'], target: 'entry' },
+  (b) => {
+    const lines = { $entry: 'field.lines' };
+    const from = { $item: 'from' };
+    const grid = { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 4fr)', columnGap: tok('space.2xl'), align: 'baseline', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.2xs') } };
+    const said = (id: string) => b.text(id, 'p', { $item: 'text' }, { name: 'Line of the draft', styles: { base: { textStyle: tok('text.h2'), customCss: 'overflow-wrap: break-word; text-wrap: pretty' } } });
+    const line = b.el('line', 'li', { name: 'Line' }, [
+      b.el('line-known', 'div', { name: 'From the brief', when: from, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.md') } } }, [
+        b.el('line-known-row', 'div', { name: 'Row', styles: grid }, [
+          said('line-known-text'),
+          b.text('line-from', 'p', from, { name: 'What it came from', styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted'), customCss: 'overflow-wrap: break-word' }, phone: { textStyle: tok('text.small') } } })
         ])
-      ], 'provenance-', 'space.lg'),
-      content(b, [body(b)], '', 'space.lg'),
+      ]),
+      b.el('line-new', 'div', { name: 'Not in the brief', unless: from, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.lg'), marginBlock: tok('space.md'), background: tok('color.stage'), color: tok('color.on-stage') } } }, [
+        b.el('line-new-row', 'div', { name: 'Row', styles: grid }, [
+          said('line-new-text'),
+          b.text('line-none', 'p', 'Nobody asked for this', { name: 'Its note', styles: { base: { textStyle: tok('text.lead'), customCss: 'font-weight: 700' }, phone: { textStyle: tok('text.small'), customCss: 'font-weight: 700' } } })
+        ])
+      ])
+    ]);
+    const head = (id: string, text: string, onPhone: boolean) => b.text(id, 'p', text, { name: text, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...(onPhone ? {} : { phone: { hidden: true } }) } });
+    return [b.el('example', 'article', { name: 'Static example' }, [
+      // No date: an example shows a format, and is not news.
+      band(b, 'header', 'Opening', 'header', { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') }, { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.lg') }, [
+        b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.display'), maxWidth: '18em', customCss: 'overflow-wrap: break-word' }, phone: { textStyle: tok('text.h1') } } }),
+        b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Lead', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: '38rem' } })
+      ], { gap: tok('space.md') }),
+      b.el('lines', 'section', { name: 'The draft, line by line', when: lines, styles: { base: { paddingBlockEnd: tok('space.xl') } } }, [
+        b.el('lines-top', 'div', { name: 'Headings', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.sm') } } }, [
+          b.el('lines-top-row', 'div', { name: 'Row', styles: { base: { ...grid.base, borderBlockEnd: tok('border.default'), paddingBlockEnd: tok('space.sm') }, phone: { layout: 'stack' } } }, [
+            head('lines-draft', 'The draft', false),
+            head('lines-from', 'Where each line came from', true)
+          ])
+        ]),
+        b.el('lines-list', 'ol', { name: 'Lines', styles: { base: { layout: 'stack', customCss: 'list-style: none; margin: 0; padding: 0' } } }, [each(b, 'lines-each', 'Lines', lines, line)])
+      ]),
+      content(b, [
+        body(b),
+        b.text('provenance', 'p', { $entry: 'field.provenance' }, { name: 'Where it comes from', when: { $entry: 'field.provenance' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+      ], '', 'space.xl'),
       more(b)
-    ])
-  ]
+    ])];
+  }
+);
+
+/**
+ * A use case that opens on all a person has to write: one short brief in plain sentences, the words they would put their
+ * own in place of under the marker. The sentence is the collection's Brief field, in pieces: words, then the marked words
+ * after them, with their punctuation. What comes back is shown beside the text. An entry with no brief opens on its title and lead.
+ */
+export const BRIEF_LAYOUT = collectionLayout(
+  { id: 'brief', name: 'Use case', description: 'A use case that opens on the brief it starts from (the Brief field), set as large sentences with the words to swap marked; then the text, with the entry’s picture beside it, and links to the next and previous entries.', tags: ['use case', 'brief', 'template', 'product', 'detail'], target: 'entry' },
+  (b) => {
+    const pieces = { $entry: 'field.brief' };
+    const piece = b.el('piece', 'span', { name: 'Piece' }, [
+      b.text('piece-words', 'span', { $item: 'words' }, { name: 'Words', when: { $item: 'words' } }),
+      b.text('piece-swap', 'span', { $item: 'swap' }, { name: 'Words to swap', when: { $item: 'swap' }, styles: { base: { background: tok('color.stage'), color: tok('color.on-stage'), customCss: 'padding: 0 0.16em 0.06em' } } }),
+      b.text('piece-space', 'span', ' ', { name: 'Space' })
+    ]);
+    const quiet = { token: 'color.on-inverse', alpha: 0.76 };
+    return [b.el('use-case', 'article', { name: 'Use case' }, [
+      band(b, 'header', 'Opening', 'header', { paddingBlock: tok('space.2xl'), background: tok('color.inverse'), color: tok('color.on-inverse') }, { paddingBlock: tok('space.xl') }, [
+        b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', when: pieces, styles: { base: { textStyle: tok('text.h2') }, phone: { textStyle: tok('text.h3') } } }),
+        b.text('title-large', 'h1', { $entry: 'title' }, { name: 'Title, with no brief', unless: pieces, styles: { textStyle: tok('text.display'), customCss: 'overflow-wrap: break-word' } }),
+        b.el('brief', 'p', { name: 'The brief', when: pieces, styles: { base: { textStyle: tok('text.display'), maxWidth: '20em', customCss: 'line-height: 1.28; overflow-wrap: break-word; text-wrap: pretty' }, phone: { textStyle: tok('text.h2'), customCss: 'line-height: 1.36' } } }, [each(b, 'brief-each', 'Pieces', pieces, piece)]),
+        b.text('brief-note', 'p', 'That is the whole brief. Put your own words where the marker is.', { name: 'What to do with it', when: pieces, styles: { textStyle: tok('text.lead'), color: quiet } }),
+        b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Lead, with no brief', when: { $entry: 'excerpt' }, unless: pieces, styles: { textStyle: tok('text.lead'), color: quiet, maxWidth: '38rem' } })
+      ], { gap: tok('space.lg') }),
+      band(b, 'content', 'Content', 'section', { paddingBlock: tok('space.2xl') }, { paddingBlock: tok('space.xl') }, [
+        b.el('content-row', 'div', { name: 'Text and picture', styles: { base: { layout: 'row', justify: 'space-between', align: 'start', gap: tok('space.2xl') }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
+          b.el('column', 'div', { name: 'Reading column', styles: { base: { layout: 'stack', gap: tok('space.xl'), flexGrow: 1, flexBasis: '0', minWidth: '0', maxWidth: '34rem' }, phone: { customCss: 'flex-basis: auto' } } }, [body(b), tags(b)]),
+          b.image('image', { $entry: 'featuredImage' }, { name: 'What comes back', when: { $entry: 'featuredImage' }, styles: { base: { width: '48%', flexShrink: 0, border: tok('border.default'), radius: tok('radius.lg') }, phone: { width: '100%' } } })
+        ])
+      ]),
+      more(b)
+    ])];
+  }
+);
+
+/**
+ * A workflow told by the task that gets stuck in it: one card lying across two people's lists, its owner's and the list
+ * of the person it waits on (the Task, Owner and Waits on fields). The plan follows as the entry's text. An entry with
+ * no task shows its picture there.
+ */
+export const WORKFLOW_LAYOUT = collectionLayout(
+  { id: 'workflow', name: 'Workflow', description: 'A workflow: the title and lead on the stage, over one task lying across two people’s lists, its owner’s and the person’s it waits on (the Task, Owner and Waits on fields), or the entry’s picture; then the text in one reading column and links to the next and previous entries.', tags: ['workflow', 'process', 'plan', 'product', 'detail'], target: 'entry' },
+  (b) => {
+    const task = { $entry: 'field.task' };
+    const person = (id: 'owner' | 'waits', end: boolean, role: string) => b.el(`${id}-list`, 'div', { name: role, styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0', paddingInline: tok('space.lg'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: 'clamp(9rem, 17vw, 14rem)', background: tok(end ? 'color.surface-alt' : 'color.surface'), ...(end ? { textAlign: 'end' } : {}) }, phone: { paddingInline: tok('space.md'), paddingBlockStart: tok('space.md'), paddingBlockEnd: '10rem' } } }, [
+      b.text(`${id}-name`, 'p', { $entry: `field.${id}` }, { name: 'Whose list', when: { $entry: `field.${id}` }, styles: { base: { textStyle: tok('text.h3'), customCss: 'overflow-wrap: break-word' }, phone: { textStyle: tok('text.h4') } } }),
+      b.text(`${id}-role`, 'p', role, { name: 'Role', styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+    ]);
+    return [b.el('workflow', 'article', { name: 'Workflow' }, [
+      band(b, 'header', 'Opening', 'header', { paddingBlockStart: tok('space.2xl'), background: tok('color.stage'), color: tok('color.on-stage'), overflow: 'clip', customCss: RINGS }, { paddingBlockStart: tok('space.xl') }, [
+        b.el('words', 'div', { name: 'Words', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 4fr)', columnGap: tok('space.2xl'), align: 'end' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.sm') } } }, [
+          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), customCss: 'overflow-wrap: break-word' } }),
+          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Lead', when: { $entry: 'excerpt' }, styles: { base: { textStyle: tok('text.lead'), color: QUIET }, phone: { textStyle: tok('text.body') } } })
+        ]),
+        b.el('lists', 'div', { name: 'Two lists, one task', when: task, styles: { base: { layout: 'grid', gridTemplate: '1fr 1fr', color: tok('color.text'), customCss: 'border-start-start-radius: var(--so-radius-lg); border-start-end-radius: var(--so-radius-lg)', overflow: 'clip' }, phone: { layout: 'grid', gridTemplate: '1fr 1fr' } } }, [
+          person('owner', false, 'Owns it'),
+          person('waits', true, 'Needed first'),
+          b.el('task', 'div', { name: 'The task', styles: {
+            base: { layout: 'stack', gap: tok('space.sm'), position: 'relative', paddingInline: tok('space.xl'), paddingBlock: tok('space.lg'), radius: tok('radius.lg'), background: tok('color.inverse'), color: tok('color.on-inverse'), shadow: tok('shadow.lg'), customCss: 'grid-column: 1 / -1; margin-inline: 14%; margin-block-start: calc(-1 * clamp(8rem, 16vw, 13rem)); margin-block-end: var(--so-space-xl)' },
+            phone: { paddingInline: tok('space.md'), paddingBlock: tok('space.md'), customCss: 'margin-inline: var(--so-space-md); margin-block-start: -9rem; margin-block-end: var(--so-space-md)' }
+          } }, [
+            b.text('task-name', 'p', task, { name: 'Task', styles: { base: { textStyle: tok('text.display'), customCss: 'overflow-wrap: break-word; text-wrap: balance' }, phone: { textStyle: tok('text.h1') } } }),
+            b.text('task-note', 'p', 'Blocked, so it is on both lists until it moves.', { name: 'Why', styles: { textStyle: tok('text.lead'), color: { token: 'color.on-inverse', alpha: 0.8 } } })
+          ])
+        ]),
+        b.image('image', { $entry: 'featuredImage' }, { name: 'Picture, with no task', when: { $entry: 'featuredImage' }, unless: task, styles: { base: { width: '100%', aspectRatio: '2/1', objectFit: 'cover', objectPosition: '0% 0%', shadow: tok('shadow.lg'), customCss: 'border-start-start-radius: var(--so-radius-lg); border-start-end-radius: var(--so-radius-lg)' } } })
+      ], { gap: tok('space.xl') }),
+      content(b, [body(b), tags(b)]),
+      more(b)
+    ])];
+  }
 );
 
 /** The list a collection's own address shows: the date in mono at the start, the title and summary beside it and the
@@ -295,4 +414,4 @@ export const LIST_LAYOUT = collectionLayout(
   }
 );
 
-export const STATOR_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, DETAIL_LAYOUT, FEATURE_LAYOUT, GUIDE_LAYOUT, RELEASE_LAYOUT, PATCH_LAYOUT, EXAMPLE_LAYOUT, LIST_LAYOUT];
+export const STATOR_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, DETAIL_LAYOUT, FEATURE_LAYOUT, GUIDE_LAYOUT, RELEASE_LAYOUT, PATCH_LAYOUT, EXAMPLE_LAYOUT, BRIEF_LAYOUT, WORKFLOW_LAYOUT, LIST_LAYOUT];

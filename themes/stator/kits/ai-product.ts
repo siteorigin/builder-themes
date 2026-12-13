@@ -50,6 +50,9 @@ const LIMITS = [
  * their IDs only when a site is made, so one entry cannot link to another). */
 const seeExample = (title: string) => `[Read “${title}” on the Examples page: the brief, the draft and the checklist →](/examples/)`;
 
+/** A use case's brief in pieces: words, then the marked words someone puts their own in place of. */
+const brief = (...pieces: [string, string][]) => pieces.map(([words, swap]) => ({ words, swap }));
+
 const PROVENANCE = 'Written by hand to show the format. Not a live result and not a promise of what a draft will say.';
 
 /** A draft as an example prints it: the title, then each paragraph or labelled section. */
@@ -60,11 +63,13 @@ const draftParagraphs = (d: DraftDoc, check = '') => paragraphs(d.title, ...d.dr
   return at < 0 ? p : { ...p, spans: [{ text: text.slice(0, at) }, { text: check, strong: true }, { text: text.slice(at + check.length) }].filter((s) => s.text) };
 });
 
-/** An example entry's body: the brief, the draft, and what the review checklist says about it. */
+/** A draft's lines for its example's page: each sentence, and the words it came from. */
+const draftLines = (d: DraftDoc) => d.lines.map(([text, from = '']) => ({ text, from }));
+
+/** An example entry's body, after its lines: the whole brief, and what the review checklist says about the draft. */
 const exampleBody = (d: DraftDoc) => [
   '## Brief', d.brief.map(([k, v]) => `- **${k}:** ${v}`).concat(d.points.length ? [`- **Key points:** ${d.points.join('; ')}`] : []).join('\n'),
   ...(d.source ? ['## The text it summarises (excerpt)', ...d.source] : []),
-  '## Draft', `**${d.title}**`, ...d.draft.map((x) => (x.h ? `**${x.h}.** ${x.p}` : x.p)),
   '## What the review checklist says', d.checks.map((c) => `- **${c.label}:** ${c.detail}`).join('\n')
 ].join('\n\n');
 
@@ -333,12 +338,12 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
     collections: [
       {
         key: 'use-cases',
-        settings: { name: 'Use cases', singularName: 'Use case', route: '/use-case/', kind: 'editorial', pages: { detail: true, archive: false }, taxonomies: { categories: { label: 'Kinds', terms: { internal: { label: 'Internal' }, customer: { label: 'Customer-facing' } } } } },
-        entryLayout: 'detail',
+        settings: { name: 'Use cases', singularName: 'Use case', route: '/use-case/', kind: 'editorial', pages: { detail: true, archive: false }, fields: { brief: { type: 'list', label: 'Brief', itemLabel: 'Piece', titleField: 'swap', fields: { words: { type: 'string', label: 'Words before', default: '' }, swap: { type: 'string', label: 'Words to swap (marked), with any punctuation', default: '' } } } }, taxonomies: { categories: { label: 'Kinds', terms: { internal: { label: 'Internal' }, customer: { label: 'Customer-facing' } } } } },
+        entryLayout: 'brief',
         entries: [
-          { title: 'Meeting follow-ups', terms: { categories: ['internal'] }, publishedAt: '2026-01-07', draft: false, excerpt: 'Send what was decided and who owns what to everyone the same day, from your own notes.', featuredImage: sampleRef('draftwise-followup'), body: ['A follow-up records what was decided, who owns what and the next step.', '## What you give it', 'Who was there, what the meeting was for and the points that were agreed.', '## What the draft includes', 'What was decided, who owns what and the next step, in a short email.', '## What you still check', 'That each owner and date is right, and anything the checklist says your brief did not ask for.', seeExample('Following up after a planning meeting')].join('\n\n') },
-          { title: 'Project updates', terms: { categories: ['internal'] }, publishedAt: '2026-01-06', draft: false, excerpt: 'Turn a list of what happened this week into an update people read to the end.', featuredImage: sampleRef('draftwise-update'), body: ['A project update tells people where things stand and what comes next.', '## What you give it', 'The project, who reads the update and three to five points.', '## What the draft includes', 'A one-line summary, then what is done and what is next.', '## What you still check', 'Dates, names and anything that commits the team to something.', seeExample('A weekly project update')].join('\n\n') },
-          { title: 'Policy summaries', terms: { categories: ['internal'] }, publishedAt: '2026-01-05', draft: false, excerpt: 'Explain a long policy in a few lines that people can act on.', featuredImage: sampleRef('draftwise-policy'), body: ['A summary helps people who will not read the whole policy.', '## What you give it', 'The policy text, who needs to understand it and how long the summary can be.', '## What the draft includes', 'What changes, who it affects and where to read the full policy.', '## What you still check', 'That the summary does not leave out an obligation, and that it points to the full policy.', seeExample('Summarising a policy change')].join('\n\n') }
+          { title: 'Meeting follow-ups', terms: { categories: ['internal'] }, publishedAt: '2026-01-07', draft: false, excerpt: 'Send what was decided and who owns what to everyone the same day, from your own notes.', featuredImage: sampleRef('draftwise-followup'), values: { brief: brief(['We met to', 'plan the website relaunch.'], ['We agreed that', 'the launch moves to 14 March,'], ['', 'Sam owns the pricing page'], ['and', 'copy review is on Thursday.'], ['Keep it', 'short and friendly.']) }, body: ['A follow-up records what was decided, who owns what and the next step.', '## What the draft includes', 'What was decided, who owns what and the next step, in a short email.', '## What you still check', 'That each owner and date is right, and anything the checklist says your brief did not ask for.', seeExample('Following up after a planning meeting')].join('\n\n') },
+          { title: 'Project updates', terms: { categories: ['internal'] }, publishedAt: '2026-01-06', draft: false, excerpt: 'Turn a list of what happened this week into an update people read to the end.', featuredImage: sampleRef('draftwise-update'), values: { brief: brief(['An update on', 'the website relaunch'], ['for', 'the leadership team.'], ['Tell them', 'homepage copy is approved,'], ['', 'pricing waits on final prices'], ['and', 'we still launch on 14 March.']) }, body: ['A project update tells people where things stand and what comes next.', '## What the draft includes', 'A one-line summary, then what is done and what is next.', '## What you still check', 'Dates, names and anything that commits the team to something.', seeExample('A weekly project update')].join('\n\n') },
+          { title: 'Policy summaries', terms: { categories: ['internal'] }, publishedAt: '2026-01-05', draft: false, excerpt: 'Explain a long policy in a few lines that people can act on.', featuredImage: sampleRef('draftwise-policy'), values: { brief: brief(['Here is', 'the remote work policy.'], ['Explain it to', 'all staff'], ['in', 'under 100 words.']) }, body: ['A summary helps people who will not read the whole policy.', '## What the draft includes', 'What changes, who it affects and where to read the full policy.', '## What you still check', 'That the summary does not leave out an obligation, and that it points to the full policy.', seeExample('Summarising a policy change')].join('\n\n') }
         ]
       },
       {
@@ -349,15 +354,18 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           route: '/example/',
           kind: 'editorial',
           pages: { detail: true, archive: false },
-          fields: { provenance: { type: 'string', label: 'Where it comes from', default: '' } },
+          fields: {
+            provenance: { type: 'string', label: 'Where it comes from', default: '' },
+            lines: { type: 'list', label: 'Lines of the draft', itemLabel: 'Line', titleField: 'text', fields: { text: { type: 'string', label: 'Line', required: true, multiline: true }, from: { type: 'string', label: 'What it came from (empty when nothing asked for it)', default: '', multiline: true } } }
+          },
           taxonomies: { categories: { label: 'Kinds', terms: { internal: { label: 'Internal' }, customer: { label: 'Customer-facing' } } } }
         },
         entryLayout: 'example',
         entries: [
-          { title: 'Following up after a planning meeting', terms: { categories: ['internal'] }, publishedAt: '2026-01-15', draft: false, excerpt: 'Three agreed points, and the short email written from them. The checklist flags one line the brief did not ask for.', featuredImage: sampleRef('draftwise-followup'), values: { provenance: PROVENANCE }, body: exampleBody(DOCS.followup) },
-          { title: 'A weekly project update', terms: { categories: ['internal'] }, publishedAt: '2026-01-13', draft: false, excerpt: 'Where the website relaunch stands, for the leadership team, in three lines.', featuredImage: sampleRef('draftwise-update'), values: { provenance: PROVENANCE }, body: exampleBody(DOCS.update) },
-          { title: 'Summarising a policy change', terms: { categories: ['internal'] }, publishedAt: '2026-01-14', draft: false, excerpt: 'A long remote work policy, and the summary written from it for all staff.', featuredImage: sampleRef('draftwise-policy'), values: { provenance: PROVENANCE }, body: exampleBody(DOCS.policy) },
-          { title: 'Replying to a delayed order', terms: { categories: ['customer'] }, publishedAt: '2026-01-12', draft: false, excerpt: 'A customer email about a late order: what happened, when it arrives and how to change the day.', featuredImage: sampleRef('draftwise-email'), values: { provenance: PROVENANCE }, body: exampleBody(DOCS.email) }
+          { title: 'Following up after a planning meeting', terms: { categories: ['internal'] }, publishedAt: '2026-01-15', draft: false, excerpt: 'Three agreed points, and the short email written from them. The checklist flags one line the brief did not ask for.', featuredImage: sampleRef('draftwise-followup'), values: { provenance: PROVENANCE, lines: draftLines(DOCS.followup) }, body: exampleBody(DOCS.followup) },
+          { title: 'A weekly project update', terms: { categories: ['internal'] }, publishedAt: '2026-01-13', draft: false, excerpt: 'Where the website relaunch stands, for the leadership team, in three lines.', featuredImage: sampleRef('draftwise-update'), values: { provenance: PROVENANCE, lines: draftLines(DOCS.update) }, body: exampleBody(DOCS.update) },
+          { title: 'Summarising a policy change', terms: { categories: ['internal'] }, publishedAt: '2026-01-14', draft: false, excerpt: 'A long remote work policy, and the summary written from it for all staff.', featuredImage: sampleRef('draftwise-policy'), values: { provenance: PROVENANCE, lines: draftLines(DOCS.policy) }, body: exampleBody(DOCS.policy) },
+          { title: 'Replying to a delayed order', terms: { categories: ['customer'] }, publishedAt: '2026-01-12', draft: false, excerpt: 'A customer email about a late order: what happened, when it arrives and how to change the day.', featuredImage: sampleRef('draftwise-email'), values: { provenance: PROVENANCE, lines: draftLines(DOCS.email) }, body: exampleBody(DOCS.email) }
         ]
       }
     ]

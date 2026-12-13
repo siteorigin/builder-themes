@@ -356,9 +356,10 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           route: '/workflow/',
           kind: 'editorial',
           pages: { detail: true, archive: false },
+          fields: { task: { type: 'string', label: 'Task that gets stuck', default: '' }, owner: { type: 'string', label: 'Owner', default: '' }, waits: { type: 'string', label: 'Waits on', default: '' } },
           taxonomies: { categories: { label: 'Kinds of team', terms: { marketing: { label: 'Marketing' }, product: { label: 'Product' } } } }
         },
-        entryLayout: 'detail',
+        entryLayout: 'workflow',
         entries: [
           {
             title: 'Four weeks: a website relaunch',
@@ -367,6 +368,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Set the dates on the timeline, build from the board for three weeks, then review each page and launch.',
             featuredImage: sampleRef('taskline-timeline-focus'),
+            values: { task: 'Set up analytics', owner: 'Jonah Reed', waits: 'Maya Chen' },
             body: ['This is a written example of one way to set up the product, not a report on a real team.', '## Week 0: the plan', 'List the pages and tasks, give each one owner, and set dates on the timeline.', '## Weeks 1 to 3: the work', 'Work from the board. Anything that waits on something else gets a dependency.', '## Week 4: review and launch', 'Send each page for review, and use the weekly summary to see what is still open.'].join('\n\n')
           },
           {
@@ -376,6 +378,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Plan on the first Monday, hand over what is open on Friday, then finish and review in week two.',
             featuredImage: sampleRef('taskline-sprint-focus'),
+            values: { task: 'Search in notes', owner: 'Jonah Reed', waits: 'Priya Nair' },
             body: ['This is a written example of one way to set up the product, not a report on a real team.', '## Week one: plan and build', 'Pull the sprint’s tasks onto the board with an owner and a date each. Move cards as they change. When a task is blocked, name who it waits on, and it lands on their list.', '## Friday: the handover', 'Read the weekly summary together. What is still open runs into week two with a new date, and a blocked task gets a day to be settled by.', '## Week two: finish and review', 'Start nothing new. Send each finished task for review, close the sprint on Friday and leave what did not make it in Backlog.'].join('\n\n')
           }
         ]
