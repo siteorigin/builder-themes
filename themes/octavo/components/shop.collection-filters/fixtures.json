@@ -8,5 +8,34 @@
 		"props": {
 			"showSort": false
 		}
+	},
+	"empty": {
+		"props": {
+			"showSort": false,
+			"showFilters": false,
+			"label": "Find an edition"
+		}
+	},
+	"labelled": {
+		"props": {
+			"label": "Find an edition"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"label": "View the entire catalogue or choose an edition below to narrow the list of books."
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"label": "ابحث عن طبعة"
+		},
+		"variants": {
+			"layout": "row"
+		}
 	}
 }
