@@ -18,6 +18,27 @@
 			"type": "boolean",
 			"label": "Show the regular price on sale",
 			"default": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Price note",
+			"default": "",
+			"description": "For example, say how many items are in one pack.",
+			"maxLength": 240,
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"note"
+	],
+	"shownWhen": {
+		"note": {
+			"parts": [
+				[
+					"root",
+					"note"
+				]
+			]
 		}
 	},
 	"parts": {
@@ -36,6 +57,33 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"size": {
+			"label": "Price size",
+			"prop": "variant_size",
+			"default": "lead",
+			"options": {
+				"body": {
+					"label": "Regular"
+				},
+				"lead": {
+					"label": "Large"
+				},
+				"display": {
+					"label": "Heading"
+				}
+			}
 		}
 	}
 }

@@ -9,5 +9,35 @@
 		"props": {
 			"showQuantity": false
 		}
+	},
+	"counter": {
+		"props": {
+			"quantityLabel": "How many?",
+			"buttonLabel": "Add to my basket",
+			"note": "Choose a collection time at checkout."
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"long-label": {
+		"props": {
+			"buttonLabel": "Add this size and colour to my shopping basket",
+			"note": "Ask at the desk inside the main entrance if you need help collecting your order."
+		}
+	},
+	"visitor-wording": {
+		"props": {
+			"buttonLabel": "  ",
+			"quantityLabel": "  "
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"buttonLabel": "أضف إلى السلة",
+			"quantityLabel": "الكمية",
+			"note": "اختر وقت الاستلام عند الدفع."
+		}
 	}
 }

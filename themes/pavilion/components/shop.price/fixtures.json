@@ -3,5 +3,28 @@
 		"props": {
 			"showCompareAt": false
 		}
+	},
+	"pack": {
+		"props": {
+			"note": "Pack of six cards and envelopes"
+		},
+		"variants": {
+			"size": "display"
+		}
+	},
+	"single": {
+		"props": {
+			"note": "Per item",
+			"showCompareAt": false
+		},
+		"variants": {
+			"size": "body"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"note": "السعر للقطعة الواحدة"
+		}
 	}
 }
