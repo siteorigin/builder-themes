@@ -6,11 +6,11 @@
  */
 import type { LinkValue } from '@shared/types';
 import { pageLink, sampleRef } from '@catalogue/content-dsl';
+import { samplePhone } from './phone';
 
 export const PRACTITIONER = 'Eleanor Marsh';
 
-export const PHONE_TEXT = '01632 960 214';
-export const PHONE_LINK: LinkValue = { type: 'tel', target: '+441632960214' };
+export const { text: PHONE_TEXT, link: PHONE_LINK, international: FORM_PHONE } = samplePhone('214');
 export const EMAIL_TEXT = 'hello@willowcounselling.example';
 export const EMAIL_LINK: LinkValue = { type: 'email', target: EMAIL_TEXT };
 

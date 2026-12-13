@@ -13,11 +13,11 @@
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { samplePhone } from './phone';
 import { connect, teamSource } from './connect';
 
-const PHONE = '01632 960 412';
-const PHONE_LINK = { type: 'tel', target: '+441632960412' } as const;
-const EMAIL = 'reception@parkside-dental.example.com';
+const { text: PHONE, link: PHONE_LINK, international: FORM_PHONE } = samplePhone('436');
+const EMAIL = 'reception@parksidedental.example';
 const EMAIL_LINK = { type: 'email', target: EMAIL } as const;
 const ADDRESS = '2 Parkside Terrace, Linden Green';
 const NO_LINK = { type: 'none', target: '' } as const;
@@ -311,6 +311,7 @@ const TREATMENTS: KitCollection = {
     kind: 'structured',
     pages: { detail: true, archive: true },
     description: 'The treatments offered at {siteName}: what each involves, how long it takes and who will see you.',
+    termArchives: false,
     taxonomies: {
       categories: {
         label: 'Type of care',
@@ -743,7 +744,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
         ),
         b.place('contact.form', {
           privacyNotice: 'Reception uses your details to answer your request and agree an appointment time with you.',
-          offlinePhone: PHONE,
+          offlinePhone: FORM_PHONE,
           offlineEmail: EMAIL,
           offlineMessage: 'Please call or email reception while online requests are unavailable.',
           heading: 'Request an appointment',

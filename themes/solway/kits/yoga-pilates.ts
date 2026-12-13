@@ -26,6 +26,7 @@ import {
   NO_LINK,
   PASSES,
   PASS_LIST,
+  FORM_PHONE,
   PHONE_LINK,
   PHONE_TEXT,
   SESSIONS,
@@ -658,7 +659,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           b,
           b.place('contact.form', {
             privacyNotice: 'The studio uses your details to reply about a class and confirm a place with you.',
-            offlinePhone: PHONE_TEXT,
+            offlinePhone: FORM_PHONE,
             offlineEmail: EMAIL_TEXT,
             offlineMessage: 'Please call or email the studio for a place while the form is unavailable.',
             eyebrow: '',

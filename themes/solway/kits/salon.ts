@@ -20,7 +20,8 @@ import {
   SALON_EMAIL,
   SALON_HOURS,
   SALON_PHONE,
-  SALON_PHONE_LINK,
+  PHONE_LINK as telLink,
+  FORM_PHONE,
   durationRange,
   menuItems,
   priceFor,
@@ -33,7 +34,6 @@ type KitEntry = KitCollection['entries'][number];
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is an independent hair salon in Little Harbour: cuts, colour and styling, with time to talk it through first.';
 const REQUEST = 'Request an appointment';
-const telLink = { type: 'tel', target: SALON_PHONE_LINK };
 const mailLink = { type: 'email', target: SALON_EMAIL };
 /** The menu section of the Services page, which the categories on Home link to. */
 const menuLink = { ...pageLink('services'), anchor: 'menu' };
@@ -46,7 +46,7 @@ export const SALON_KIT: SiteKit = siteKit(
     name: 'Kindred Salon',
     description: 'Four cuts and styles with prices, a salon menu, stylist profiles, photos, first-visit advice, a journal and an appointment request form for an independent hairdresser.',
     siteTypes: ['business'],
-    tags: ['hair salon', 'hairdresser', 'salon', 'hair colour', 'balayage', 'stylists', 'price list', 'gallery', 'beauty', 'journal', 'blog'],
+    tags: ['hair salon', 'hairdresser', 'hair colour', 'balayage', 'stylists', 'price list', 'gallery', 'beauty', 'journal', 'blog'],
     sampleSiteName: 'Kindred Salon',
     siteDescription: DESCRIPTION,
     variation: 'warm-studio',
@@ -497,7 +497,7 @@ export const SALON_KIT: SiteKit = siteKit(
           b,
           b.place('contact.form', {
             privacyNotice: 'We use your answers to match you with a stylist and get in touch about a time.',
-            offlinePhone: SALON_PHONE,
+            offlinePhone: FORM_PHONE,
             offlineEmail: SALON_EMAIL,
             offlineMessage: 'Please call or email us about your hair while the form is unavailable.',
             eyebrow: '',

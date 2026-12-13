@@ -6,10 +6,11 @@
  * Two collections hold what the other pages link to: Practitioners (3) and Services (5, each naming its practitioner
  * through a reference field, so Practitioners is declared first). The practice's facts (address, hours, phone, the
  * fee rows) are written once below and reused wherever a page states them, so the kit cannot disagree with itself.
- * The business, people, address and numbers are fictional (01632 960 numbers and example.com are reserved).
+ * The business, people, address and numbers are fictional (01632 960 numbers and .example are reserved).
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { samplePhone } from './phone';
 import { connect, teamSource } from './connect';
 
 type KitEntry = KitCollection['entries'][number];
@@ -17,9 +18,8 @@ type KitEntry = KitCollection['entries'][number];
 const NONE = { type: 'none', target: '' } as const;
 
 /** The practice's own facts, stated once. */
-const PHONE = '01632 960 412';
-const PHONE_LINK = { type: 'tel', target: '+441632960412' } as const;
-const EMAIL = 'reception@example.com';
+const { text: PHONE, link: PHONE_LINK, international: FORM_PHONE } = samplePhone('412');
+const EMAIL = 'reception@movewell.example';
 const EMAIL_LINK = { type: 'email', target: EMAIL } as const;
 const ADDRESS = 'Unit 2, The Mill Yard, Mill Lane, Brookfield BK1 4AB';
 const HOURS = [
@@ -782,7 +782,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-start', facts: 'plain' } }),
         b.place('contact.form', {
           privacyNotice: 'We use these details to reply and arrange your appointment with the right person.',
-          offlinePhone: PHONE,
+          offlinePhone: FORM_PHONE,
           offlineEmail: EMAIL,
           offlineMessage: 'Please call or email reception to arrange a time while the form is unavailable.',
           eyebrow: 'Reception',

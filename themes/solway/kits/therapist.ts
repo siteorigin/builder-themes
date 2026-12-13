@@ -25,6 +25,7 @@ import {
   FEE_ONLINE,
   HOURS,
   NOTICE,
+  FORM_PHONE,
   PHONE_LINK,
   PHONE_TEXT,
   PRACTITIONER,
@@ -583,7 +584,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           }
         }),
         b.place('contact.form', {
-          offlinePhone: PHONE_TEXT,
+          offlinePhone: FORM_PHONE,
           offlineEmail: EMAIL_TEXT,
           offlineMessage: 'Please ring or email me while the form is unavailable. If you leave a message, let me know a good time to call.',
           heading: 'Get in touch',

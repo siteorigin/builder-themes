@@ -5,11 +5,12 @@
  * manual items, which a section shows only if it is disconnected from the collection (yoga-pilates.ts, `connect`).
  * Everything here is fictional and illustrative: the studio, the people, the address, the numbers and the fees.
  */
+import { samplePhone } from './phone';
+
 export const NO_LINK = { type: 'none', target: '' };
 
 export const ADDRESS_TEXT = 'Linton Yard, 8 Orchard Row';
-export const PHONE_TEXT = '01632 960 482';
-export const PHONE_LINK = { type: 'tel', target: '+441632960482' };
+export const { text: PHONE_TEXT, link: PHONE_LINK, international: FORM_PHONE } = samplePhone('482');
 export const EMAIL_TEXT = 'hello@openform.example';
 export const EMAIL_LINK = { type: 'email', target: EMAIL_TEXT };
 

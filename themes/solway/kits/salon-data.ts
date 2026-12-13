@@ -4,9 +4,9 @@
  * changes every place the kit shows it. All of it is fictional and illustrative: the prices are sample fees an owner
  * replaces, the numbers are in the UK's drama range and the address does not exist.
  */
+import { samplePhone } from './phone';
 
-export const SALON_PHONE = '01632 960 418';
-export const SALON_PHONE_LINK = '01632960418';
+export const { text: SALON_PHONE, link: PHONE_LINK, international: FORM_PHONE } = samplePhone('418');
 export const SALON_EMAIL = 'hello@kindred.example';
 export const SALON_ADDRESS = '4 Fenwick Yard, Quay Street, Little Harbour';
 

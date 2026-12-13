@@ -10,6 +10,7 @@
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { samplePhone } from './phone';
 import { connect } from './connect';
 
 /** An entry as a kit writes it: with the fixed ID (`entryId`) other content links to, which the entry type omits. */
@@ -24,8 +25,7 @@ const HOURS = [
   { day: 'Sunday', time: 'Closed' }
 ];
 const NO_LINK = { type: 'none', target: '' };
-const PHONE = '01632 960 471';
-const PHONE_LINK = { type: 'tel', target: '+441632960471' };
+const { text: PHONE, link: PHONE_LINK, international: FORM_PHONE } = samplePhone('471');
 const EMAIL = 'hello@steadystrength.example';
 const EMAIL_LINK = { type: 'email', target: EMAIL };
 
@@ -1063,7 +1063,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
         ),
         b.place('contact.form', {
           privacyNotice: 'I use your details to reply and set up our first call. You won’t be added to a mailing list.',
-          offlinePhone: PHONE,
+          offlinePhone: FORM_PHONE,
           offlineEmail: EMAIL,
           offlineMessage: 'Please call or email me for a consultation while the form is unavailable.',
           eyebrow: 'Consultation',
