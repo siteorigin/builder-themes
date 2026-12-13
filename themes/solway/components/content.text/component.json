@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Reading text",
-	"description": "An eyebrow and heading with rich text set in a 680px reading column, the headings inside it in the display face. The heading is a rail on the start side from desktop up, or sits above the column. Use for policies, longer explanations and anything meant to be read through.",
+	"description": "A reading column for longer explanations or policies, with an optional introduction in larger type. Place the heading alongside, above or centred above. Without a heading, the words keep their own reading measure.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -19,12 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "How we handle your information",
+			"default": "Changing an appointment",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -59,6 +60,13 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"multiline": true,
+			"default": "",
+			"description": "An optional opening paragraph, set a little larger than the rest of the text."
+		},
 		"body": {
 			"type": "richtext",
 			"label": "Text",
@@ -67,7 +75,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit. Your notes are kept securely and are never shared without your say-so, unless the law requires it."
+							"text": "If the time we agreed no longer works for you, call or email the practice. Tell us which appointment you need to move and when you could come instead."
 						}
 					]
 				},
@@ -75,7 +83,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "You can ask to see your notes, or to have them corrected, at any time. Just tell us at your next visit or send us a message."
+							"text": "We’ll check the diary and get back to you with another time. You can also ask us to call you before you decide."
 						}
 					]
 				}
@@ -87,6 +95,7 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
+		"lead",
 		"body"
 	],
 	"outline": {
@@ -114,6 +123,17 @@
 					},
 					"when": {
 						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
 					}
 				},
 				{
@@ -167,6 +187,30 @@
 							"label": "Text a little wider"
 						}
 					]
+				},
+				"lineLength": {
+					"kind": "number",
+					"css": "--text-measure",
+					"label": "Reading width",
+					"description": "The width of the reading column in em, up to the site reading width. A smaller number makes shorter lines.",
+					"min": 22,
+					"max": 38,
+					"step": 1,
+					"default": 27,
+					"presets": [
+						{
+							"value": 24,
+							"label": "Short lines"
+						},
+						{
+							"value": 27,
+							"label": "Standard"
+						},
+						{
+							"value": 38,
+							"label": "Wide"
+						}
+					]
 				}
 			}
 		},
@@ -202,6 +246,15 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -225,7 +278,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -245,6 +298,9 @@
 				},
 				"stacked": {
 					"label": "Heading above the text"
+				},
+				"centered": {
+					"label": "Centred heading above"
 				}
 			}
 		}
@@ -274,5 +330,129 @@
 				]
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"text",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"text__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"text__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"text__eyebrow"
+								],
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"text__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"text__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"text__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"text__body"
+								],
+								"part": "body",
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	}
 }
