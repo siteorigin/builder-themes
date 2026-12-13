@@ -93,6 +93,19 @@
 					"label": "Swatches"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "wrap",
+			"options": {
+				"wrap": {
+					"label": "Wrap choices"
+				},
+				"stacked": {
+					"label": "One per line"
+				}
+			}
 		}
 	}
 }

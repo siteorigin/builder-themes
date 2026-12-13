@@ -37,5 +37,23 @@
 				"color"
 			]
 		}
+	},
+	"variantAxes": {
+		"size": {
+			"label": "Size",
+			"prop": "variant_size",
+			"default": "body",
+			"options": {
+				"body": {
+					"label": "Body"
+				},
+				"lead": {
+					"label": "Lead"
+				},
+				"large": {
+					"label": "Heading"
+				}
+			}
+		}
 	}
 }

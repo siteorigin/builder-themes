@@ -1,0 +1,29 @@
+{
+  "regular-price": {
+    "props": { "showCompareAt": true }
+  },
+  "sale-only": {
+    "props": { "showCompareAt": false }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": { "showCompareAt": true }
+  },
+  "large": {
+    "props": {},
+    "overrides": { "root": { "base": { "textStyle": { "token": "text.h2" } } } }
+  },
+  "small-compare": {
+    "props": {},
+    "overrides": { "compare": { "base": { "textStyle": { "token": "text.small" } } } }
+  },
+  "lead-sale": {
+    "props": { "showCompareAt": true },
+    "variants": { "size": "lead" }
+  },
+  "large-sale": {
+    "lang": "de",
+    "props": {},
+    "variants": { "size": "large" }
+  }
+}

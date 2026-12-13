@@ -24,13 +24,24 @@
 			"type": "string",
 			"label": "Quantity label",
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 92,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				}
+			]
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 76
 		}
 	},
 	"parts": {
@@ -82,6 +93,21 @@
 				"textStyle",
 				"color"
 			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "inline",
+			"options": {
+				"inline": {
+					"label": "In a row"
+				},
+				"stacked": {
+					"label": "Button below"
+				}
+			}
 		}
 	}
 }

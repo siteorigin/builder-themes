@@ -13,6 +13,8 @@
 	let {
 		showThumbnails = true,
 		variant_thumbnails = 'below',
+		imageShape = 'square',
+		imageFit = 'cover',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -21,7 +23,7 @@
 	const shop = productAround();
 </script>
 
-<div class={['product-gallery', `product-gallery--thumbnails-${variant_thumbnails}`, so_o?.root, className]} id={so_id}>
+<div class={['product-gallery', `product-gallery--thumbnails-${variant_thumbnails}`, `product-gallery--shape-${imageShape}`, `product-gallery--fit-${imageFit}`, so_o?.root, className]} id={so_id}>
 	{#if shop}
 		<ShopGallery {showThumbnails} beside={variant_thumbnails === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
 	{:else}

@@ -18,6 +18,57 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "square",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
+				}
+			]
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Image fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Fit inside"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"prop": "imageShape",
+						"equals": "original"
+					},
+					"effect": "hide"
+				}
+			]
 		}
 	},
 	"parts": {
