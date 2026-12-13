@@ -102,7 +102,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.surface': '#fffaf5',
       'color.surface-alt': '#fff6ee',
       'color.mat': '#fff6ee',
-      'color.mat-soft': '#f0c9b4',
+      'color.mat-soft': '#e3a78c',
       'color.text': '#2c1710',
       'color.muted': '#5a392d',
       'color.brand': '#752f20',

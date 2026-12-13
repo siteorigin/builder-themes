@@ -27,7 +27,7 @@ const MODEL_FIRST = {
     phone: { paddingBlockStart: tok('space.lg'), customCss: 'display: flex' }
   },
   // One line as wide as the model above it; a longer one wraps at the same size.
-  heading: { base: { textStyle: tok('text.display'), maxWidth: 'none', customCss: 'grid-column: 1 / -1; font-size: clamp(2.5rem, 7.2vw, 6.5rem); line-height: 1' }, phone: { customCss: 'font-size: clamp(2.125rem, 10vw, 2.75rem); line-height: 1.06' } },
+  heading: { base: { textStyle: tok('text.display'), maxWidth: 'none', customCss: 'grid-column: 1 / -1; font-size: clamp(2.5rem, 6.6vw, 5.5rem); line-height: 1.02' }, phone: { customCss: 'font-size: clamp(2.125rem, 10vw, 2.75rem); line-height: 1.06' } },
   lead: { base: { maxWidth: '40em' } }
 };
 
@@ -246,7 +246,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         tagline: 'The first thing we make you is easy to change.',
         copyright: '© {year} {siteName}. Interior design for homes and small workplaces in Millbrook.'
       }, { variant: { tone: 'light' }, overrides: {
-        root: { base: { background: 'color-mix(in srgb, var(--so-color-accent) 14%, var(--so-color-surface-alt))', paddingBlock: tok('space.3xl'), customCss: FOLD }, phone: { paddingBlock: tok('space.2xl') } },
+        root: { base: { background: 'color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface-alt))', paddingBlock: tok('space.3xl'), customCss: FOLD }, phone: { paddingBlock: tok('space.2xl') } },
         tagline: { base: { textStyle: tok('text.h3'), color: tok('color.text'), maxWidth: '16em', customCss: 'text-wrap: balance' } }
       } })
     ]

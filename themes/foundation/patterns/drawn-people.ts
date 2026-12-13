@@ -76,7 +76,7 @@ export function ribbons(b: ContentBuilder): string[] {
 export function bubble(b: ContentBuilder): string[] {
   const tail = (x: string, w: string) => `linear-gradient(to bottom right, var(--so-color-surface-alt) 50%, transparent 50.5%) ${x} 0 / ${w} 100% no-repeat`;
   const questions = b.place('faq.list', { eyebrow: '', heading: 'Can I ask you something?', lead: '' }, {
-    overrides: { root: BARE, container: { base: { maxWidth: 'none' } }, heading: { base: { textStyle: tok('text.h1') } } }
+    overrides: { root: BARE, container: { base: { maxWidth: 'none' } }, heading: { base: { textStyle: tok('text.h2') } } }
   });
   return [
     b.el('asking', 'section', { name: 'Questions', styles: { base: { background: tok('color.background'), color: tok('color.text'), paddingBlock: tok('space.section') }, phone: { paddingBlock: tok('space.3xl') } } }, [
@@ -158,6 +158,7 @@ export function uTurn(b: ContentBuilder): string[] {
 /** Three rooms with one shaft of evening light across them, and the words of somebody who lives in one. */
 export function shafts(b: ContentBuilder): string[] {
   const sun = 'var(--so-color-accent)';
+  const light = `linear-gradient(112deg, transparent 22%, ${sun} 22.1% 34%, transparent 34.1% 39%, ${sun} 39.1% 58%, transparent 58.1% 63%, ${sun} 63.1% 70%, transparent 70.1%)`;
   const pictures = b.place('media.gallery', {
     heading: '', lead: '', eyebrow: '',
     images: [
@@ -167,11 +168,15 @@ export function shafts(b: ContentBuilder): string[] {
     ]
   }, { overrides: { root: BARE } });
   return [
-    b.el('evening', 'section', { name: 'Evening light', styles: { base: { color: tok('color.on-inverse'), paddingBlockStart: tok('space.section'), background: `linear-gradient(112deg, transparent 22%, ${sun} 22.1% 34%, transparent 34.1% 39%, ${sun} 39.1% 58%, transparent 58.1% 63%, ${sun} 63.1% 70%, transparent 70.1%) 0 100% / 100% calc(100% - 15rem) no-repeat, var(--so-color-inverse)` }, phone: { paddingBlockStart: tok('space.3xl') } } }, [
+    b.el('evening', 'section', { name: 'Evening light', styles: {
+      base: { color: tok('color.on-inverse'), paddingBlockStart: tok('space.section'), background: `${light} 0 100% / 100% calc(100% - 15rem) no-repeat, var(--so-color-inverse)` },
+      // One picture under another leaves no room for light between them: there it falls below them, on to the words.
+      phone: { paddingBlockStart: tok('space.3xl'), background: `${light} 0 100% / 100% 10rem no-repeat, var(--so-color-inverse)` }
+    } }, [
       b.el('evening-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, paddingBlockEnd: tok('space.2xl') } } }, [
         b.text('evening-title', 'h2', 'Where the light gets to', { name: 'Headline', styles: { base: { textStyle: tok('text.display'), customCss: BALANCE } } })
       ]),
-      b.el('evening-rooms', 'div', { name: 'Rooms', styles: { base: { minHeight: '26rem', paddingBlockEnd: tok('space.3xl') }, phone: { minHeight: '16rem' } } }, [pictures])
+      b.el('evening-rooms', 'div', { name: 'Rooms', styles: { base: { minHeight: '26rem', paddingBlockEnd: tok('space.3xl') }, phone: { minHeight: '0px', paddingBlockEnd: '12rem' } } }, [pictures])
     ]),
     b.el('told', 'section', { name: 'What somebody said', styles: { base: { ...ground('color.accent', 'color.inverse'), paddingBlock: tok('space.2xl') } } }, [
       b.el('told-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md') } } }, [

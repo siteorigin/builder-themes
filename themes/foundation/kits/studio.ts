@@ -104,7 +104,8 @@ const put = (roomFirst: boolean | undefined, [words, room]: string[]) => (roomFi
 const GROUND = {
   seven: 'color-mix(in srgb, var(--so-color-on-inverse) 45%, white)',
   noon: 'color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-accent))',
-  dusk: 'color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-brand))',
+  // The night's own hue, lighter and stronger: the last blue in the sky, or the look's own version of it.
+  dusk: 'oklch(from var(--so-color-inverse) calc(l + 0.11) calc(c * 1.35) h)',
   dark: 'var(--so-color-inverse)'
 };
 const sinking = (from: string, to: string, start: string) => `background-image: linear-gradient(to bottom, ${from} ${start}, ${to})`;
