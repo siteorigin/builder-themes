@@ -20,6 +20,9 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
-    ...(process.env.CI ? { testTimeout: 30_000, hookTimeout: 60_000 } : {})
+    // Many tests build or load every theme's release, which takes longer than vitest's 5 and 10 second defaults on any
+    // machine, so local runs get the timeouts CI uses.
+    testTimeout: 30_000,
+    hookTimeout: 60_000
   }
 });
