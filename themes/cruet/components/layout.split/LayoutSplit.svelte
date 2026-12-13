@@ -10,6 +10,7 @@
 		variant_divider = 'none',
 		variant_sticky = 'flow',
 		variant_side = 'start',
+		so_editing = false,
 		slot_primary = undefined,
 		slot_secondary = undefined,
 		so_o = undefined,
@@ -18,6 +19,8 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const collapseEmpty = $derived(!so_editing && !so_o?.primary && !so_o?.secondary);
 </script>
 
 <section
@@ -31,6 +34,7 @@
 		so_o?.root,
 		className
 	]}
+	data-collapse={collapseEmpty ? 'empty' : undefined}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['split__container', so_o?.container]}>
@@ -40,25 +44,29 @@
 		<div class={['split__secondary', so_o?.secondary]}>
 			{@render slot_secondary?.()}
 		</div>
+		{#if variant_divider === 'line'}<span class="split__rule" aria-hidden="true"></span>{/if}
 	</div>
 </section>
 
 <style>
 	/* Each tone paints its ground and the dotted hairline's colour: tan-brown on the light tones, ivory on the dark. */
-	:where(.split--tone-default) {
+	.split {
 		--split-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.split--tone-muted) {
-		--split-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
+	.split:where(.split--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.split--tone-inverse) {
+	.split:where(.split--tone-inverse) {
 		--split-rule: color-mix(in srgb, var(--so-color-on-inverse) 40%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.split:where(.split--tone-brand) {
+		--split-rule: color-mix(in srgb, var(--so-color-on-brand) 40%, transparent);
+		background-color: var(--so-color-brand);
+		color: var(--so-color-on-brand);
 	}
 
 	.split {
@@ -72,6 +80,7 @@
 	 */
 	.split__container {
 		--split-share: 6;
+		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
@@ -87,6 +96,10 @@
 		flex-direction: column;
 		gap: var(--so-space-md);
 		min-width: 0;
+	}
+
+	.split__rule {
+		display: none;
 	}
 
 	/* Stacked: the hairline runs across the gap, above Secondary, which keeps one gap of room under it. */
@@ -122,15 +135,16 @@
 			grid-column: 1 / var(--split-line);
 		}
 
-		/* Side by side: the hairline stands in the middle of the gutter, on the column that comes second. */
+		/* Span the full height of the row, even if Secondary is short and pinned. */
 		:where(.split--divider-line) .split__secondary {
 			padding-block-start: 0;
 			border-block-start: 0;
 		}
-		:where(.split--divider-line.split--side-start) .split__secondary::before,
-		:where(.split--divider-line.split--side-end) .split__primary::before {
-			content: '';
+		.split__rule {
+			display: block;
 			position: absolute;
+			grid-row: 1;
+			grid-column: var(--split-line) / -1;
 			inset-block: 0;
 			inset-inline-start: calc(var(--so-grid-gutter) / -2);
 			border-inline-start: 1px dotted var(--split-rule);
@@ -143,5 +157,19 @@
 			align-self: start;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
+	}
+
+	/* Keep both drop areas in the editor and honour a deliberately styled empty column. Otherwise,
+	   left with only one column, spend the room on it and leave out the divider. */
+	:where([data-collapse='empty']) .split__primary:where(:empty),
+	:where([data-collapse='empty']) .split__secondary:where(:empty),
+	:where([data-collapse='empty'] .split__container:has(> :empty:not(.split__rule))) .split__rule {
+		display: none;
+	}
+	:where([data-collapse='empty']) .split__primary:where(:has(+ .split__secondary:empty)),
+	:where([data-collapse='empty'] .split__primary:empty) + .split__secondary {
+		grid-column: 1 / -1;
+		padding-block-start: 0;
+		border-block-start: 0;
 	}
 </style>

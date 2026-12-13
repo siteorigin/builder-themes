@@ -1,0 +1,440 @@
+{
+	"cards": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "From seven" },
+				{ "kind": "text", "tag": "p", "text": "Warm buns, filter coffee and the first loaves from the oven. Walk in through the blue door." }
+			],
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			],
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Saturday brunch" },
+				{ "kind": "text", "tag": "p", "text": "We set the long table at ten. Come in by one for the last plates of eggs and slow tomatoes." }
+			]
+		},
+		"variants": {}
+	},
+	"on-the-shelf": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "From seven" },
+				{ "kind": "text", "tag": "p", "text": "Warm buns, filter coffee and the first loaves from the oven. Walk in through the blue door." }
+			],
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			],
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Saturday brunch" },
+				{ "kind": "text", "tag": "p", "text": "We set the long table at ten. Come in by one for the last plates of eggs and slow tomatoes." }
+			]
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "muted",
+			"arrangement": "feature"
+		}
+	},
+	"unframed": {
+		"props": {},
+		"slots": {
+			"first": [
+				{
+					"component": "block.facts"
+				}
+			],
+			"second": [
+				{
+					"component": "block.callout",
+					"props": {
+						"heading": "Running late?",
+						"text": "Ring the counter and we’ll set your loaf aside.",
+						"actionLabel": "Get directions",
+						"actionLink": {
+							"type": "url",
+							"target": "https://example.org/find-us"
+						}
+					}
+				}
+			],
+			"third": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "Kitchen notes",
+						"lead": "One short note when the menu changes."
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "bare",
+			"tone": "brand"
+		}
+	},
+	"wide-first": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Opening at the market" },
+				{ "kind": "text", "tag": "p", "text": "We’re on the corner by the flower stall. Take a seat by the window while we finish your order." },
+				{
+					"component": "block.facts"
+				}
+			],
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			],
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Saturday brunch" },
+				{ "kind": "text", "tag": "p", "text": "We set the long table at ten. Come in by one for the last plates of eggs and slow tomatoes." }
+			]
+		},
+		"variants": {
+			"align": "natural",
+			"tone": "inverse",
+			"arrangement": "feature"
+		}
+	},
+	"stacked": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "From seven" },
+				{ "kind": "text", "tag": "p", "text": "Warm buns, filter coffee and the first loaves from the oven. Walk in through the blue door." }
+			],
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			],
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Saturday brunch" },
+				{ "kind": "text", "tag": "p", "text": "We set the long table at ten. Come in by one for the last plates of eggs and slow tomatoes." }
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"arrangement": "stack"
+		}
+	},
+	"no-labels": {
+		"props": {},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "From seven" },
+				{ "kind": "text", "tag": "p", "text": "Warm buns, filter coffee and the first loaves from the oven. Walk in through the blue door." }
+			],
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			],
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Saturday brunch" },
+				{ "kind": "text", "tag": "p", "text": "We set the long table at ten. Come in by one for the last plates of eggs and slow tomatoes." }
+			]
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"blocks-inverse": {
+		"props": {},
+		"slots": {
+			"first": [
+				{
+					"component": "block.facts"
+				}
+			],
+			"second": [
+				{
+					"component": "block.callout",
+					"props": {
+						"heading": "Running late?",
+						"text": "Ring the counter and we’ll set your loaf aside.",
+						"actionLabel": "Get directions",
+						"actionLink": {
+							"type": "url",
+							"target": "https://example.org/find-us"
+						}
+					}
+				}
+			],
+			"third": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "Kitchen notes",
+						"lead": "One short note when the menu changes."
+					}
+				}
+			]
+		},
+		"variants": {
+			"align": "natural",
+			"tone": "inverse",
+			"layout": "rail"
+		}
+	},
+	"first-only": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "From seven" },
+				{ "kind": "text", "tag": "p", "text": "Warm buns, filter coffee and the first loaves from the oven. Walk in through the blue door." }
+			]
+		},
+		"variants": {}
+	},
+	"middle-only": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			]
+		},
+		"variants": {
+			"arrangement": "feature",
+			"tone": "brand"
+		}
+	},
+	"last-only": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Saturday brunch" },
+				{ "kind": "text", "tag": "p", "text": "We set the long table at ten. Come in by one for the last plates of eggs and slow tomatoes." }
+			]
+		},
+		"variants": {
+			"layout": "rail"
+		}
+	},
+	"empty-middle": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "From seven" },
+				{ "kind": "text", "tag": "p", "text": "Warm buns, filter coffee and the first loaves from the oven. Walk in through the blue door." }
+			],
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Saturday brunch" },
+				{ "kind": "text", "tag": "p", "text": "We set the long table at ten. Come in by one for the last plates of eggs and slow tomatoes." }
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "rail"
+		}
+	},
+	"empty-first": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			],
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Saturday brunch" },
+				{ "kind": "text", "tag": "p", "text": "We set the long table at ten. Come in by one for the last plates of eggs and slow tomatoes." }
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"arrangement": "feature"
+		}
+	},
+	"empty-last": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "From seven" },
+				{ "kind": "text", "tag": "p", "text": "Warm buns, filter coffee and the first loaves from the oven. Walk in through the blue door." }
+			],
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			]
+		},
+		"variants": {
+			"tone": "brand",
+			"layout": "bare"
+		}
+	},
+	"roomy": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "From seven" },
+				{ "kind": "text", "tag": "p", "text": "Warm buns, filter coffee and the first loaves from the oven. Walk in through the blue door." }
+			],
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			],
+			"third": [
+				{
+					"component": "block.facts"
+				}
+			]
+		},
+		"variants": {
+			"align": "natural",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:inset": 2
+				}
+			}
+		}
+	},
+	"tight": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "From seven" },
+				{ "kind": "text", "tag": "p", "text": "Warm buns, filter coffee and the first loaves from the oven. Walk in through the blue door." }
+			],
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			],
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Saturday brunch" },
+				{ "kind": "text", "tag": "p", "text": "We set the long table at ten. Come in by one for the last plates of eggs and slow tomatoes." }
+			]
+		},
+		"variants": {
+			"layout": "cards",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:inset": 0.75
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"firstLabel": "For anyone collecting a breakfast order before the first train",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Before the shutters go up for the day" },
+				{ "kind": "text", "tag": "p", "text": "Order the day before and leave us your name. In the morning, go round to the side window on the corner of Church Street and the old fire station." },
+				{ "kind": "text", "tag": "p", "text": "ordersfortheearlymorningcounter@example.org" }
+			],
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Noon to three" },
+				{ "kind": "text", "tag": "p", "text": "There’s a bowl of soup on the counter from twelve. Ask for a slice of toast to go with it." }
+			],
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "Saturday brunch" },
+				{ "kind": "text", "tag": "p", "text": "We set the long table at ten. Come in by one for the last plates of eggs and slow tomatoes." },
+				{ "kind": "text", "tag": "p", "text": "For tables of six or more, ring ahead on Friday so we can set a place for you." }
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"firstLabel": "الصباح",
+			"secondLabel": "الغداء",
+			"thirdLabel": "نهاية الأسبوع"
+		},
+		"slots": {
+			"first": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "عند الفجر" },
+				{ "kind": "text", "tag": "p", "text": "خبز طازج وقهوة على الشرفة من الساعة السابعة." }
+			],
+			"second": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "شوربة اليوم" },
+				{ "kind": "text", "tag": "p", "text": "نسكبها مع الخبز الساخن عند الظهر." }
+			],
+			"third": [
+				{ "kind": "text", "tag": "h3", "styles": { "base": { "textStyle": { "token": "text.h3" } } }, "text": "حول المائدة" },
+				{ "kind": "text", "tag": "p", "text": "تعالوا لتناول الإفطار معاً صباح السبت." }
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"arrangement": "feature"
+		}
+	},
+	"empty": {
+		"props": {
+			"firstLabel": "Before work",
+			"secondLabel": "Lunch",
+			"thirdLabel": "At the weekend"
+		}
+	},
+	"cleared": {
+		"props": {
+			"firstLabel": "",
+			"secondLabel": "",
+			"thirdLabel": ""
+		}
+	}
+}

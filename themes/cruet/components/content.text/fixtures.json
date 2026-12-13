@@ -475,7 +475,155 @@
 			]
 		},
 		"variants": {
-			"layout": "statement"
+			"layout": "statement",
+			"tone": "service"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"byline": "",
+			"body": []
+		}
+	},
+	"article": {
+		"props": {
+			"eyebrow": "Letters from the market",
+			"heading": "The first beans of summer",
+			"byline": "Nell Green · 4 June",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The broad beans arrived just before lunch. Six crates of them, with early summer still cool on their skins."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We shelled them at the long table by the window. We kept the smallest for a salad with mint, and crushed the rest with a little oil for the toast we serve before supper."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Every year we forget how sweet the first ones are."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "column",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:measure": 85
+				}
+			}
+		}
+	},
+	"plain-opening": {
+		"props": {
+			"standfirst": false,
+			"eyebrow": "Reservations",
+			"heading": "If your plans change",
+			"byline": "Updated 12 June",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Let us know by noon if you need to move your table. Our "
+						},
+						{
+							"text": "contact page",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/contact"
+							}
+						},
+						{
+							"text": " has the number and email address."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "service"
+		}
+	},
+	"statement-dark": {
+		"props": {
+			"eyebrow": "",
+			"heading": "About seven metres of level ground",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We need a clear way in and out, and we bring our own generator."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "statement",
+			"tone": "inverse"
+		}
+	},
+	"article-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "رسالة من المطبخ",
+			"eyebrow": "من السوق",
+			"byline": "يوم الخميس",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "وصل الفول من المزرعة صباح اليوم. جلسنا حول الطاولة الطويلة قرب النافذة."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "سنقدمه مع النعناع الطازج وزيت الزيتون."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "column",
+			"tone": "inverse"
+		}
+	},
+	"wide-reading": {
+		"props": {
+			"eyebrow": "",
+			"heading": ""
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:measure": 115
+				}
+			}
 		}
 	}
 }

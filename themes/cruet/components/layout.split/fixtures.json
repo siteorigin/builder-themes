@@ -103,5 +103,150 @@
 			"secondary": []
 		},
 		"variants": { "divider": "line" }
+	},
+	"secondary-only": {
+		"variants": {
+			"divider": "line",
+			"side": "end",
+			"sticky": "pin-secondary"
+		},
+		"slots": {
+			"primary": [],
+			"secondary": [
+				{
+					"component": "block.facts"
+				}
+			]
+		}
+	},
+	"rtl-hours": {
+		"lang": "ar",
+		"variants": {
+			"tone": "brand",
+			"divider": "line",
+			"side": "end"
+		},
+		"slots": {
+			"primary": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "ساعات العمل",
+						"items": [
+							{
+								"id": "info-1",
+								"label": "الأحد إلى الخميس",
+								"value": "17:00–23:00",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "info-2",
+								"label": "الجمعة",
+								"value": "مغلق",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "info-3",
+								"label": "التواصل",
+								"value": "+1 202 555 0172",
+								"link": {
+									"type": "tel",
+									"target": "+12025550172"
+								}
+							}
+						]
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "نستقبل الضيوف في الحديقة كل مساء. يُرجى الاتصال قبل الحضور للمجموعات الكبيرة."
+				}
+			]
+		}
+	},
+	"narrow-grid": {
+		"variants": {
+			"tone": "inverse",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"component": "block.facts",
+					"variants": {
+						"layout": "grid"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.table",
+					"props": {
+						"caption": "Supper menu"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"listen-and-read": {
+		"slots": {
+			"primary": [
+				{
+					"component": "block.audio",
+					"props": {
+						"title": "The first four loaves",
+						"artist": "Nora Bell, head baker",
+						"audio": {
+							"url": "https://example.org/first-bake.mp3"
+						},
+						"transcript": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Just before five, I ease the first four loaves into the oven. A little steam keeps the crust soft while the dough rises."
+									}
+								]
+							}
+						],
+						"openTranscript": true
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "At half past five, the first loaves come out. We leave them to cool until the shop opens at seven."
+				}
+			]
+		},
+		"variants": {
+			"divider": "line",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
 	}
 }

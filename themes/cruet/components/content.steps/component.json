@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A short process in order: numbered steps joined by a dotted line, each with a title and a few lines of description and an optional closing button. Use it for how an order, an event booking or a catering enquiry works. Every step is always in view; for a tour with a picture per step use Steps with pictures.",
+	"description": "Explain a first order, an event booking or a catering enquiry. Numbered steps with optional times follow a dotted line across the page or down a timeline. Finish with a single next step.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Four steps, and a real person at each one",
+			"default": "A real person at every step",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -82,6 +82,13 @@
 					"default": "Step",
 					"sampleDefault": true
 				},
+				"timing": {
+					"type": "string",
+					"label": "When or how long",
+					"description": "For example, “Two days before” or “15 minutes”.",
+					"default": "",
+					"maxLength": 80
+				},
 				"description": {
 					"type": "string",
 					"label": "Description",
@@ -119,13 +126,14 @@
 		},
 		"actionLabel": {
 			"type": "string",
-			"label": "Action label",
+			"label": "Button label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 85
 		},
 		"actionLink": {
 			"type": "link",
-			"label": "Action link",
+			"label": "Button link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -138,6 +146,7 @@
 		"heading",
 		"lead",
 		"steps.title",
+		"steps.timing",
 		"steps.description",
 		"actionLabel"
 	],
@@ -148,85 +157,131 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-steps",
-					"tag": "ol",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-step",
-							"list": "steps",
+							"kind": "element",
+							"id": "introColumn",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-step-item",
-									"tag": "li",
+									"id": "intro",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "text",
-											"id": "stepTitle",
-											"tag": "h3",
+											"id": "eyebrow",
+											"tag": "p",
 											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
+												"$prop": "eyebrow"
+											}
 										},
 										{
 											"kind": "text",
-											"id": "stepText",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
 											"tag": "p",
 											"text": {
-												"$item": "description"
+												"$prop": "lead"
 											}
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "stepsBody",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "stepsList",
+									"tag": "ol",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-step",
+											"list": "steps",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-step-item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "stepTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "timing",
+															"tag": "p",
+															"text": {
+																"$item": "timing"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "stepText",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-action",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										}
+									],
+									"when": {
+										"$prop": "actionLink"
+									}
+								}
+							]
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "secondary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -287,6 +342,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -332,6 +395,15 @@
 		"stepTitle": {
 			"nodeId": "stepTitle",
 			"label": "Step title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"timing": {
+			"nodeId": "timing",
+			"label": "When or how long",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -408,8 +480,26 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				},
+				"timeline": {
+					"label": "Vertical timeline"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"stepsBody",
+					"action"
+				]
+			]
 		}
 	}
 }

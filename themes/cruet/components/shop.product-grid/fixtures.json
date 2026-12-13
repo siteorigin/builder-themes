@@ -10,14 +10,15 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"pageSize": 4,
-			"moreLabel": "A show more label"
+			"moreLabel": "More from the bakery"
 		}
 	},
 	"with-filters": {
 		"props": {
-			"lead": "A sentence or two on what this collection holds."
+			"lead": "Choose a loaf or something sweet to collect on Saturday.",
+			"pageSize": 4
 		},
 		"slots": {
 			"filters": [
@@ -39,6 +40,391 @@
 		"props": {
 			"heading": "",
 			"lead": ""
+		}
+	},
+	"offline-note": {
+		"props": {
+			"eyebrow": "Morning Crumb",
+			"heading": "Weekend orders",
+			"unavailableMessage": "We take orders at the counter from 7 am. Please order by Thursday for Saturday collection."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"offline-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "المخبز",
+			"heading": "طلبات نهاية الأسبوع",
+			"lead": "اختر ما تحب من المخبوزات.",
+			"unavailableMessage": "نستقبل الطلبات في المخبز من السابعة صباحاً."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"ruled-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "square"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		}
+	},
+	"tall-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "portrait",
+			"pageSize": 2
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		}
+	},
+	"wide-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "wide",
+			"pageSize": 4
+		},
+		"variants": {
+			"layout": "four-columns"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "550px"
+				}
+			}
+		}
+	},
+	"text-only": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "none"
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"order-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "كل سبت",
+			"heading": "خبز ومعجنات",
+			"lead": "اطلب قبل يوم الخميس.",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"moreLabel": "المزيد من المخبز"
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"long-button": {
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add the full weekend box to my order for Saturday morning collection",
+			"showVendor": true,
+			"moreLabel": "See more loaves and boxed pastries for the weekend"
+		},
+		"variants": {
+			"layout": "four-columns",
+			"tone": "muted"
+		}
+	},
+	"one-item": {
+		"props": {
+			"pageSize": 1,
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "wide"
+		}
+	},
+	"picked-pair": {
+		"props": {
+			"source": "manual",
+			"products": [
+				{
+					"product": {
+						"kind": "product",
+						"connectionId": "demo",
+						"id": "gid://shopify/Product/1002",
+						"handle": "box-2"
+					}
+				},
+				{
+					"product": {
+						"kind": "product",
+						"connectionId": "demo",
+						"id": "gid://shopify/Product/1000",
+						"handle": "box-0"
+					}
+				}
+			],
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket"
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"full-list": {
+		"props": {
+			"source": "manual",
+			"pageSize": 48,
+			"products": [
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1000", "handle": "box-0"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1001", "handle": "box-1"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1002", "handle": "box-2"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1003", "handle": "box-3"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1004", "handle": "box-4"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1005", "handle": "box-5"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1006", "handle": "box-6"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1007", "handle": "box-7"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1008", "handle": "box-8"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1009", "handle": "box-9"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1010", "handle": "box-10"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1011", "handle": "box-11"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1012", "handle": "box-12"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1013", "handle": "box-13"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1014", "handle": "box-14"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1015", "handle": "box-15"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1016", "handle": "box-16"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1017", "handle": "box-17"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1018", "handle": "box-18"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1019", "handle": "box-19"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1020", "handle": "box-20"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1021", "handle": "box-21"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1022", "handle": "box-22"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1023", "handle": "box-23"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1024", "handle": "box-24"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1025", "handle": "box-25"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1026", "handle": "box-26"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1027", "handle": "box-27"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1028", "handle": "box-28"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1029", "handle": "box-29"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1030", "handle": "box-30"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1031", "handle": "box-31"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1032", "handle": "box-32"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1033", "handle": "box-33"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1034", "handle": "box-34"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1035", "handle": "box-35"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1036", "handle": "box-36"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1037", "handle": "box-37"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1038", "handle": "box-38"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1039", "handle": "box-39"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1040", "handle": "box-40"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1041", "handle": "box-41"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1042", "handle": "box-42"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1043", "handle": "box-43"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1044", "handle": "box-44"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1045", "handle": "box-45"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1046", "handle": "box-46"}},
+				{"product": {"kind": "product", "connectionId": "demo", "id": "gid://shopify/Product/1047", "handle": "box-47"}}
+			],
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket"
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"products": [],
+			"source": "manual"
+		}
+	},
+	"sorted-price-up": {
+		"props": {
+			"sort": "price-up",
+			"heading": "From the counter",
+			"pageSize": 1
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters"
+				}
+			]
+		}
+	},
+	"sorted-price-down": {
+		"props": {
+			"sort": "price-down",
+			"heading": "From the counter",
+			"pageSize": 2
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters"
+				}
+			]
+		}
+	},
+	"sorted-title-up": {
+		"props": {
+			"sort": "title-up",
+			"heading": "From the counter",
+			"pageSize": 3
+		}
+	},
+	"sorted-title-down": {
+		"props": {
+			"sort": "title-down",
+			"heading": "From the counter",
+			"pageSize": 4
+		}
+	},
+	"sorted-best-selling": {
+		"props": {
+			"sort": "best-selling",
+			"heading": "From the counter",
+			"pageSize": 5
+		}
+	},
+	"sorted-newest": {
+		"props": {
+			"sort": "newest",
+			"heading": "From the counter",
+			"pageSize": 6
+		}
+	},
+	"fold-away": {
+		"props": {
+			"heading": "Weekend baking",
+			"pageSize": 4
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "rows"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"foldLabel": "Sort and filter the Saturday shelf"
+					},
+					"variants": {
+						"layout": "fold"
+					}
+				}
+			]
+		}
+	},
+	"sort-only": {
+		"props": {
+			"heading": "Weekend baking",
+			"pageSize": 4
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showFilters": false
+					}
+				}
+			]
+		}
+	},
+	"no-sort": {
+		"props": {
+			"heading": "Weekend baking",
+			"pageSize": 4
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "rows"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": false
+					}
+				}
+			]
+		}
+	},
+	"neither": {
+		"props": {
+			"heading": "Weekend baking",
+			"pageSize": 4
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showFilters": false,
+						"showSort": false
+					}
+				}
+			]
+		}
+	},
+	"one-selection": {
+		"props": {
+			"source": "manual",
+			"products": [
+				{
+					"product": {
+						"kind": "product",
+						"connectionId": "demo",
+						"id": "gid://shopify/Product/1002",
+						"handle": "box-2"
+					}
+				}
+			],
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"showBadge": false
 		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "media.embed",
 	"contractVersion": 1,
 	"name": "Embed",
-	"description": "Content from another site in a sandboxed frame, set on a paper mat under an optional heading: a booking calendar (Cal.com, Calendly, Acuity, OpenTable), an audio player (Spotify, Bandcamp, Apple Podcasts) or a newsletter form. Paste its HTTPS address or embed code. Visitors see a Show button naming the content and its site; the content loads only when they press it, unless the placement loads it at once. Use for a reservation calendar, a catering enquiry form or a playlist.",
+	"description": "Set a booking calendar, audio player or sign-up form in a paper mat. Start with a neat slip that opens to full size, or save space for the frame from the outset. Visitors can always open the original site.",
 	"category": "media",
 	"tags": [
 		"embed",
@@ -33,13 +33,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Reservations",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 90,
+			"group": "Introduction"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Reserve a table",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Introduction"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -71,29 +74,33 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Pick a night and a party size. The booking calendar loads when you press Show.",
+			"default": "Choose a date and a time, then tell us how many seats you need.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Introduction"
 		},
 		"url": {
 			"type": "string",
 			"label": "Embed address",
 			"default": "",
 			"maxLength": 4096,
-			"description": "The HTTPS address of the content, or the embed code its service gives you with one <iframe> in it: a Cal.com, Calendly or Acuity booking page, an OpenTable reservation, a Spotify, Bandcamp or Apple Podcasts player, a newsletter form. Only the address is used; no script from the code reaches your site."
+			"description": "The HTTPS address of the content, or the embed code its service gives you with one <iframe> in it: a Cal.com, Calendly or Acuity booking page, an OpenTable reservation, a Spotify, Bandcamp or Apple Podcasts player, a newsletter form. Only the address is used; no script from the code reaches your site.",
+			"group": "Embed"
 		},
 		"title": {
 			"type": "string",
 			"label": "Embed title",
 			"default": "Reserve a table",
 			"maxLength": 200,
-			"description": "What the content is, such as “Book a consultation”. Screen readers announce it, and the Show button shows it.",
-			"sampleDefault": true
+			"description": "Name what opens here, such as “Tables for two”. The load button and the frame use this name.",
+			"sampleDefault": true,
+			"group": "Embed"
 		},
 		"size": {
 			"type": "enum",
@@ -117,7 +124,8 @@
 					"label": "Fixed height"
 				}
 			],
-			"description": "The frame is as wide as its column. A booking calendar or form usually needs a fixed height."
+			"description": "The frame is as wide as its column. A booking calendar or form usually needs a fixed height.",
+			"group": "Embed"
 		},
 		"height": {
 			"type": "number",
@@ -126,13 +134,50 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380.",
+			"group": "Embed",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
 			"label": "Load only when visitors press Show",
 			"default": true,
-			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens."
+			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens.",
+			"group": "Embed"
+		},
+		"prompt": {
+			"type": "enum",
+			"label": "Before loading",
+			"group": "Embed",
+			"default": "frame",
+			"options": [
+				{
+					"value": "frame",
+					"label": "Reserve the frame"
+				},
+				{
+					"value": "slip",
+					"label": "Compact slip"
+				}
+			],
+			"description": "The slip expands to the chosen height when a visitor opens it.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "clickToLoad",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -157,14 +202,39 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--embed-section-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many of twelve columns the introduction takes beside the embed on wide screens.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -194,20 +264,22 @@
 				"maxWidth"
 			]
 		},
+		"media": {
+			"nodeId": "media",
+			"label": "Embed column"
+		},
 		"mat": {
 			"nodeId": "mat",
 			"label": "Mat",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"maxWidth"
 			]
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Frame",
-			"styleControls": [
-				"maxWidth"
-			]
+			"label": "Frame"
 		}
 	},
 	"variantAxes": {
@@ -226,7 +298,34 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Introduction above"
+				},
+				"beside": {
+					"label": "Introduction beside"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and embed",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"media"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	]
 }

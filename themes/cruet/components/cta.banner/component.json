@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing panel in the look of a printed ticket: a heading, a short line of copy, one button and an optional text link, on the brand color, paper or a dark ground.",
+	"description": "End a page with a request or invitation. Set the actions beside the details, on a ticket stub, under a ruled heading or across the window. An optional line holds a deadline or reply time.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -66,16 +66,25 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Birthdays, rehearsal dinners and office suppers: tell us the date and how many are coming, and we will reply with a menu.",
+			"default": "Tell us the date and how many people are coming. We’ll send a menu for the whole table.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Small print",
+			"description": "Optional. Use for a deadline, reply time or minimum order.",
+			"group": "Text",
+			"default": "",
+			"maxLength": 190
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"primaryLink": {
 			"type": "link",
@@ -84,14 +93,16 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination and add a label to show this action."
 		},
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
 			"description": "A quieter second action, shown as a text link with an arrow.",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -100,13 +111,15 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination and add a label to show this action."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"note",
 		"primaryLabel",
 		"secondaryLabel"
 	],
@@ -118,65 +131,114 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "panel",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "primaryLink"
-							},
-							"label": {
-								"$prop": "primaryLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "primaryLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "link",
-							"link": {
-								"$prop": "secondaryLink"
-							},
-							"label": {
-								"$prop": "secondaryLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "secondaryLabel"
-							}
+							"kind": "element",
+							"id": "panel",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "content",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "note"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-action",
+											"tag": "div",
+											"when": {
+												"$prop": "primaryLink"
+											},
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-link",
+											"tag": "div",
+											"when": {
+												"$prop": "secondaryLink"
+											},
+											"children": [
+												{
+													"kind": "link",
+													"id": "link",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -223,6 +285,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -239,6 +309,15 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Small print",
+			"styleControls": [
+				"maxWidth",
+				"textStyle",
+				"color"
 			]
 		},
 		"actions": {
@@ -311,6 +390,9 @@
 				"centered": {
 					"label": "Centred"
 				},
+				"ticket": {
+					"label": "Ticket with action stub"
+				},
 				"ruled": {
 					"label": "No panel, under a rule (any tone)"
 				},
@@ -319,5 +401,224 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"panel",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"panel",
+					"actions",
+					"link"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"cta",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"cta__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"cta__panel"
+						],
+						"part": "panel",
+						"rules": {
+							"base": {
+								"position": "relative",
+								"background": {
+									"token": "color.surface"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"tone-default": {
+								"background": {
+									"token": "color.brand"
+								},
+								"color": {
+									"token": "color.on-brand"
+								}
+							},
+							"tone-inverse": {
+								"background": {
+									"token": "color.inverse"
+								},
+								"color": {
+									"token": "color.on-inverse"
+								}
+							},
+							"layout-ruled": {
+								"color": {
+									"token": "color.text"
+								},
+								"background": "transparent"
+							}
+						},
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"cta__copy"
+								],
+								"part": "content",
+								"rules": {
+									"base": {
+										"position": "relative"
+									}
+								},
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"cta__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.brand"
+												},
+												"textStyle": "text.eyebrow"
+											},
+											"tone-default": {
+												"color": {
+													"token": "color.on-brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											},
+											"layout-ruled": {
+												"color": {
+													"token": "color.brand"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"cta__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h1"
+											},
+											"layout-band": {
+												"textStyle": "text.display"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"cta__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												},
+												"textStyle": "text.lead"
+											},
+											"tone-default": {
+												"color": {
+													"token": "color.on-brand"
+												}
+											},
+											"tone-inverse": {
+												"color": "color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse))"
+											},
+											"layout-ruled": {
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"cta__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												},
+												"textStyle": "text.small"
+											},
+											"tone-default": {
+												"color": {
+													"token": "color.on-brand"
+												}
+											},
+											"tone-inverse": {
+												"color": "color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse))"
+											},
+											"layout-ruled": {
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"text": {
+											"prop": "note"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

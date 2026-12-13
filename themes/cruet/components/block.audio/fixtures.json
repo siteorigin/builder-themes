@@ -29,8 +29,7 @@
 			"title": "Market day, the sounds of the stall",
 			"artist": "Recorded at the Saturday market",
 			"audio": {
-				"src": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3",
-				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+				"url": "https://example.org/first-bake.mp3"
 			},
 			"transcript": [
 				{
@@ -117,6 +116,78 @@
 					"rowGap": "24px"
 				}
 			}
+		}
+	},
+	"untitled": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"transcript": [],
+			"audio": {
+				"url": "https://example.org/first-bake.mp3"
+			},
+			"showDownload": true
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"transcript": [],
+			"audio": {
+				"url": ""
+			}
+		}
+	},
+	"open-read": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Just before five, I ease the first four loaves into the oven. A little steam keeps the crust soft while the dough rises."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": ""
+			},
+			"transcriptLabel": "",
+			"openTranscript": true,
+			"downloadLabel": "",
+			"showDownload": true
+		}
+	},
+	"listen-rtl": {
+		"lang": "ar",
+		"props": {
+			"audio": {
+				"url": "https://example.org/first-bake.mp3"
+			},
+			"title": "الرغيف الأول",
+			"artist": "ليلى يوسف",
+			"transcriptLabel": "اقرأ النص",
+			"openTranscript": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "قبيل الساعة الخامسة أضع الأرغفة الأولى في الفرن. يساعد البخار على إبقاء القشرة طرية في بداية الخبز."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

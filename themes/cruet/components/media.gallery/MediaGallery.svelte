@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Gallery, a contact sheet: a short introduction, then pictures on one 3:2 ratio, each on a thin paper mat
-	 * with its caption set beneath it in the mat's lower margin. Three columns, then two, then one. No hover zoom: a
+	 * Gallery, a contact sheet: a short introduction, then pictures on one ratio, each on a thin paper mat
+	 * with its caption set beneath it in the mat's lower margin. Three columns, then two, then one. By default a
 	 * picture that does something (opens, links) only darkens its mat's edge.
 	 *
 	 * The window sets the pictures as panes of one window, two to a row between dark bars, each caption on the bar under
@@ -33,6 +33,9 @@
 		lead = 'The room, the bench and the first loaves of the morning, as we found them this week.',
 		images = [],
 		imageEntrance = 'none',
+		pictureShape = 'landscape',
+		captionCards = true,
+		panPhone = true,
 		variant_tone = 'default',
 		variant_layout = 'even',
 		so_text,
@@ -46,26 +49,43 @@
 	} = $props();
 
 	const uid = $props.id();
-	const settle = $derived(imageEntrance === 'settle');
+	const settle = $derived(imageEntrance === 'settle' && !so_editing);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Whether any entry has a picture, and the entries to show: with no pictures at all, the captions only as it is edited. */
 	const pictured = $derived((Array.isArray(images) ? images : []).some((item) => has(item?.image)));
-	const shown = $derived(pictured || so_editing ? (Array.isArray(images) ? images : []).filter((item) => has(item?.image) || has(item?.caption)) : []);
+	const shown = $derived(pictured || so_editing ? (Array.isArray(images) ? images : []).filter((item) => has(item?.image) || ((captionCards || (so_editing && !pictured)) && has(item?.caption))) : []);
 	/** Pictures longer than a phone's screen: one that opens nothing takes the focus itself, so the keys can move along it. */
-	const long = $derived(variant_layout === 'panorama' && pictured);
+	const long = $derived(variant_layout === 'panorama' && pictured && panPhone);
+	let width = $state(0);
+	/** A missing destination, or a picture without words to name a link, leaves an ordinary print. */
+	function action(item) {
+		if (!has(item.image) || (!has(item.caption) && (item.image.decorative || !has(item.image.alt)))) return 'none';
+		if (item.action === 'link' && has(item.link)) return 'link';
+		return item.action === 'image' ? 'image' : 'none';
+	}
 	/** The large first picture, where the layout has one: it spans rows of the grid, so its cell can be made taller. */
-	const opener = $derived(variant_layout === 'lead' && pictured && shown.length > 2 ? shown[0] : undefined);
+	const opener = $derived(variant_layout === 'lead' && pictured && shown.length > 2 && has(shown[0].image) ? shown[0] : undefined);
 </script>
 
 {#if shown.length > 0 || so_editing || (hasIntro && headingLevel === 'h1')}
 	<section
-		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, shown.length > 0 && !pictured && 'gallery--text', so_o?.root, className]}
+		bind:clientWidth={width}
+		class={[
+			'gallery', 'so-section',
+			`gallery--tone-${variant_tone}`,
+			`gallery--layout-${variant_layout}`,
+			`gallery--shape-${pictureShape}`,
+			opener && 'gallery--opening',
+			long && 'gallery--pan',
+			shown.length > 0 && !pictured && 'gallery--text',
+			so_o?.root, className
+		]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['gallery__inner', so_o?.container]}>
 			{#if hasIntro}
 				<div class={['gallery__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['gallery__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
@@ -76,30 +96,33 @@
 				<ul class={['gallery__grid', so_o?.grid]} role="list">
 					{#each images ?? [] as item (item.id)}
 						{#if shown.includes(item)}
-							{#if has(item.image)}
-								<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-								<li class={['gallery__item', item.action !== 'none' && 'gallery__item--live', item === opener && so_o?.leadCell]} tabindex={long && item.action === 'none' ? 0 : undefined}>
-									<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-										<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-											<SoImage
-												image={item.action === 'image' ? thumbnail(item.image) : item.image}
-												sizes="auto, 100vw"
-												class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-												data-appear={settle ? 'settle' : undefined}
-												data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-											/>
-											{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-										</figure>
-									</SoAction>
-								</li>
-							{:else}
-								<li class={['gallery__item', item === opener && so_o?.leadCell]}>
-									<div class={['gallery__card', so_o?.item, so_oi?.[item.id]?.item]}>
-										<p data-so-text={so_text?.('images.caption', item.id)} class={['gallery__text', so_o?.caption]}>{item.caption}</p>
-										<span class="gallery__ornament" aria-hidden="true"></span>
-									</div>
-								</li>
-							{/if}
+							{@const mode = action(item)}
+							{@const print = has(item.image)}
+							<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+							<li
+								class={['gallery__item', mode !== 'none' && 'gallery__item--live', mode === 'link' && 'gallery__item--linked', item === opener && so_o?.leadCell]}
+								tabindex={long && width > 0 && width < 768 && print && mode === 'none' ? 0 : undefined}
+							>
+								<SoAction {mode} link={item.link} image={item.image} group={[uid, 'photos']}>
+									<figure class={['gallery__mount', print ? 'gallery__figure' : 'gallery__card', so_o?.item, so_oi?.[item.id]?.item]}>
+										{#if print}
+											<div class="gallery__crop">
+												<SoImage
+													image={mode === 'image' ? thumbnail(item.image) : item.image}
+													sizes="auto, 100vw"
+													class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+													data-appear={settle ? 'settle' : undefined}
+													data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+												/>
+											</div>
+										{/if}
+										{#if has(item.caption)}
+											<figcaption data-so-text={so_text?.('images.caption', item.id)} class={[print ? 'gallery__caption' : 'gallery__text', so_o?.caption, so_oi?.[item.id]?.caption]}>{item.caption}</figcaption>
+										{/if}
+										{#if !print}<span class="gallery__ornament" aria-hidden="true"></span>{/if}
+									</figure>
+								</SoAction>
+							</li>
 						{/if}
 					{/each}
 				</ul>
@@ -122,6 +145,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.gallery {
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -161,6 +185,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 	}
 	.gallery__lead {
+		margin: 0;
 		max-inline-size: 34em;
 		color: var(--so-color-muted);
 		font-family: var(--so-text-lead-family);
@@ -176,6 +201,9 @@
 	/* One ratio, three columns on a desktop, two on a tablet (three for a set of three) and one on a phone. */
 	.gallery__grid {
 		--gallery-bar: 100;
+		list-style: none;
+		margin: 0;
+		padding: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl) var(--so-space-lg);
@@ -217,8 +245,12 @@
 		min-inline-size: 0;
 	}
 	/* The mat: a paper margin with a hairline edge, deeper beneath the picture, where the caption sits. */
-	.gallery__figure {
+	.gallery__mount {
+		min-inline-size: 0;
+		margin: 0;
 		display: grid;
+	}
+	.gallery__figure {
 		align-content: start;
 		gap: var(--so-space-xs);
 		padding: var(--so-space-mat, var(--so-space-xs));
@@ -232,9 +264,26 @@
 		--mat-paper: color-mix(in srgb, currentColor 6%, transparent);
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
 	}
+	.gallery__crop {
+		overflow: hidden;
+		min-inline-size: 0;
+	}
+	:where(.gallery--shape-square) .gallery__crop {
+		--gallery-ratio: 1;
+	}
+	:where(.gallery--shape-portrait) .gallery__crop {
+		--gallery-ratio: 4 / 5;
+	}
+	:where(.gallery--shape-wide) .gallery__crop {
+		--gallery-ratio: 16 / 9;
+	}
+	:where(.gallery__item--linked) .gallery__caption {
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+	}
 	:where(.gallery__figure) :global(.gallery__image) {
 		inline-size: 100%;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: var(--gallery-ratio, 3 / 2);
 		object-fit: cover;
 		border-radius: 0;
 	}
@@ -256,14 +305,12 @@
 	 * in italic over two hairlines and an olive diamond, as a table card sets a dish's name.
 	 */
 	.gallery__card {
-		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: center;
 		justify-items: center;
 		gap: var(--so-space-sm);
 		/* The cell's width, and on a phone the caption's height: a panel the size of a photograph would hold one line. */
 		inline-size: 100%;
-		min-inline-size: 0;
 		padding: var(--so-space-xl) var(--so-space-lg);
 		text-align: center;
 		background: var(--so-color-surface-alt);
@@ -318,31 +365,33 @@
 	 * Large first picture: it takes two of the three columns and the height of the two beside it, and any more run in
 	 * threes beneath. On a phone it has the full width, with the rest in pairs under it.
 	 */
-	:where(.gallery--layout-lead:not(.gallery--text)) .gallery__grid:where(:has(> :nth-child(3))) {
+	:where(.gallery--opening) .gallery__grid:where(:has(> :nth-child(3))) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--so-space-md);
 	}
-	:where(.gallery--layout-lead:not(.gallery--text)) .gallery__item:where(:first-child:not(:nth-last-child(-n + 2))) {
+	:where(.gallery--opening) .gallery__item:where(:first-child:not(:nth-last-child(-n + 2))) {
 		grid-column: 1 / -1;
 	}
 	@media (min-width: 720px) {
-		:where(.gallery--layout-lead:not(.gallery--text)) .gallery__grid:where(:has(> :nth-child(3))) {
+		:where(.gallery--opening) .gallery__grid:where(:has(> :nth-child(3))) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: var(--so-space-lg);
 		}
-		:where(.gallery--layout-lead:not(.gallery--text)) .gallery__item:where(:first-child:not(:nth-last-child(-n + 2))) {
+		:where(.gallery--opening) .gallery__item:where(:first-child:not(:nth-last-child(-n + 2))) {
 			grid-row: span 2;
 			grid-column: span 2;
 		}
-		:where(.gallery--layout-lead:not(.gallery--text) .gallery__item:first-child:not(:nth-last-child(-n + 2))) .gallery__figure {
+		:where(.gallery--opening .gallery__item:first-child:not(:nth-last-child(-n + 2))) .gallery__figure {
 			grid-template-rows: minmax(0, 1fr) auto;
 			align-content: stretch;
 		}
+		:where(.gallery--opening .gallery__item:first-child) .gallery__crop {
+			contain: size;
+		}
 		/* The two beside it set the height: the large picture asks for none of its own. */
-		:where(.gallery--layout-lead:not(.gallery--text) .gallery__item:first-child:not(:nth-last-child(-n + 2)) .gallery__figure) :global(.gallery__image) {
+		:where(.gallery--opening .gallery__item:first-child:not(:nth-last-child(-n + 2)) .gallery__figure) :global(.gallery__image) {
 			aspect-ratio: auto;
-			block-size: 0;
-			min-block-size: 100%;
+			block-size: 100%;
 		}
 	}
 
@@ -358,6 +407,7 @@
 		text-align: center;
 	}
 	:where(.gallery--layout-window) .gallery__heading {
+		margin: 0;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
@@ -367,6 +417,9 @@
 		text-wrap: balance;
 	}
 	:where(.gallery--layout-window:not(.gallery--text)) .gallery__grid {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--window-bar: calc(clamp(0.5rem, 1.1vw, 0.9rem) * var(--gallery-bar) / 100);
 		position: relative;
 		inline-size: 100%;
@@ -402,13 +455,16 @@
 	:where(.gallery--layout-window:not(.gallery--text) .gallery__figure) :global(.gallery__image) {
 		aspect-ratio: 4 / 7;
 	}
-	/* The bar across each pane, at a third of its height: the pane's own light stands over it. */
-	:where(.gallery--layout-window:not(.gallery--text)) .gallery__figure::before {
+	/* The bar across each pane, clear of the caption: the pane's own light stands over it. */
+	:where(.gallery--layout-window) .gallery__crop {
+		position: relative;
+	}
+	:where(.gallery--layout-window) .gallery__crop::before {
 		content: '';
 		position: absolute;
 		z-index: 1;
 		inset-inline: 0;
-		inset-block-start: 24%;
+		inset-block-start: 28%;
 		block-size: calc(var(--window-bar) * 0.75);
 		background-color: var(--so-color-inverse);
 		pointer-events: none;
@@ -421,7 +477,9 @@
 	}
 	:where(.gallery--layout-window:not(.gallery--text)) .gallery__card {
 		min-block-size: 100%;
+		padding-inline: var(--so-space-md);
 		border-radius: 0;
+		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	@media (min-width: 768px) {
@@ -434,12 +492,27 @@
 		}
 	}
 
+	/* A last unpaired pane stretches across the sill. */
+	:where(.gallery--layout-window:not(.gallery--text)) .gallery__item:where(:last-child:nth-child(odd):not(:only-child)) {
+		grid-column: 1 / -1;
+	}
+	:where(.gallery--layout-window .gallery__item:last-child:nth-child(odd):not(:only-child)) :global(.gallery__image) {
+		aspect-ratio: 5 / 3;
+	}
+	:where(.gallery--layout-window) .gallery__ornament::before {
+		background: var(--so-color-olive, var(--so-color-muted));
+	}
+
 	/*
-	 * The panorama: one long picture under another. On a phone the picture runs past the screen's edge and its cell is
-	 * what moves; the caption keeps to the screen, over the line that shows the place along the picture.
+	 * A phone can pan each print under a stationary caption and progress line. Without scripting the whole picture
+	 * fits at once, so the server never has to guess which prints need a keyboard stop.
 	 */
 	.gallery:where(.gallery--layout-panorama) {
+		--pan-ink: var(--so-color-brand);
 		padding-block-start: var(--so-space-2xl);
+	}
+	.gallery:where(.gallery--layout-panorama.gallery--tone-inverse) {
+		--pan-ink: var(--so-color-accent);
 	}
 	:where(.gallery--layout-panorama) .gallery__inner {
 		gap: var(--so-space-xl);
@@ -481,28 +554,28 @@
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 	}
-	@media (max-width: 767.98px) {
-		.gallery__item:where(.gallery--layout-panorama:not(.gallery--text) *):where(:has(.gallery__figure)) {
+	@media screen and (max-width: 767.98px) and (scripting: enabled) {
+		.gallery__item:where(.gallery--pan *):where(:has(.gallery__figure)) {
 			display: block;
 			margin-inline: calc(var(--so-container-gutter) * -1);
 			overflow-x: auto;
 			overscroll-behavior-x: contain;
-			scrollbar-width: none;
+			scrollbar-width: thin;
 		}
-		:where(.gallery--layout-panorama .gallery__item) :global(.so-action) {
+		:where(.gallery--pan .gallery__item) :global(.so-action) {
 			display: block;
 			inline-size: max-content;
 			outline-offset: -4px;
 		}
-		:where(.gallery--layout-panorama:not(.gallery--text)) .gallery__figure {
+		:where(.gallery--pan) .gallery__figure {
 			display: block;
 			inline-size: max-content;
 		}
-		:where(.gallery--layout-panorama .gallery__figure) :global(.gallery__image) {
+		:where(.gallery--pan .gallery__figure) :global(.gallery__image) {
 			inline-size: 200vw;
 			max-inline-size: none;
 		}
-		:where(.gallery--layout-panorama:not(.gallery--text)) .gallery__caption {
+		:where(.gallery--pan) .gallery__caption {
 			position: sticky;
 			inset-inline-start: 0;
 			box-sizing: border-box;
@@ -511,35 +584,43 @@
 			text-align: start;
 		}
 		/* The first picture says it goes on: an arrow at the end of its caption, gone once it has been followed. */
-		.gallery__caption:where(.gallery--layout-panorama:not(.gallery--text) .gallery__item:first-child *)::before {
+		.gallery__caption:where(.gallery--pan .gallery__item:first-child *)::before {
 			content: '→';
 			content: '→' / '';
 			float: inline-end;
-			color: var(--so-color-brand);
+			color: var(--pan-ink);
 		}
-		.gallery__caption:where(.gallery--layout-panorama:not(.gallery--text) .gallery__item:first-child *):where(:dir(rtl))::before {
+		.gallery__caption:where(.gallery--pan .gallery__item:first-child *):where(:dir(rtl))::before {
 			content: '←';
 			content: '←' / '';
 		}
-		@supports (animation-timeline: scroll(nearest inline)) {
-			.gallery__caption:where(.gallery--layout-panorama:not(.gallery--text) .gallery__item:first-child *)::before {
-				animation: gallery-followed linear both;
-				animation-timeline: scroll(nearest inline);
-			}
-			:where(.gallery--layout-panorama:not(.gallery--text)) .gallery__caption::after {
-				content: '';
-				display: block;
-				block-size: 3px;
-				margin-block-start: var(--so-space-sm);
-				background:
-					linear-gradient(var(--so-color-brand), var(--so-color-brand)) 0 50% / 50% 3px no-repeat,
-					linear-gradient(var(--so-color-border), var(--so-color-border)) 0 50% / 100% 1px no-repeat;
-				animation: gallery-along linear both;
-				animation-timeline: scroll(nearest inline);
+		@media (prefers-reduced-motion: no-preference) {
+			@supports (animation-timeline: scroll(nearest inline)) {
+				:where(.gallery--pan) .gallery__item:where(:has(.gallery__caption)) {
+					scrollbar-width: none;
+				}
+				:where(.gallery--pan) .gallery__caption:where(:dir(rtl))::after {
+					scale: -1 1;
+				}
+				.gallery__caption:where(.gallery--pan .gallery__item:first-child *)::before {
+					animation: gallery-followed linear both;
+					animation-timeline: scroll(nearest inline);
+				}
+				:where(.gallery--pan) .gallery__caption::after {
+					content: '';
+					display: block;
+					block-size: 3px;
+					margin-block-start: var(--so-space-sm);
+					background:
+						linear-gradient(var(--pan-ink), var(--pan-ink)) 0 50% / 50% 3px no-repeat,
+						linear-gradient(var(--so-color-border), var(--so-color-border)) 0 50% / 100% 1px no-repeat;
+					animation: gallery-along linear both;
+					animation-timeline: scroll(nearest inline);
+				}
 			}
 		}
 	}
-	/* Moved by the reader's own finger, never by itself. */
+	/* The line tracks the finger exactly, so the halfway point of the print is the halfway point of the line. */
 	@keyframes gallery-followed {
 		60%,
 		100% {

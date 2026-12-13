@@ -2,7 +2,7 @@
 	"componentId": "features.bento",
 	"contractVersion": 1,
 	"name": "Table spread",
-	"description": "One large 3:2 feature on a paper mat beside a ruled list of smaller entries, all on one plane like the two pages of an open menu: a signature dish, a seasonal special or a main service with the rest of the offer around it. Each entry has a title, a description and an optional small picture and link.",
+	"description": "Set a house special beside or above a ruled list of dishes. Each can have its own price, picture and link. A feature without a picture reads like a printed recommendation.",
 	"category": "content",
 	"tags": [
 		"spread",
@@ -66,65 +66,59 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "One dish we are proud of, and the rest of what is coming out of the kitchen.",
+			"default": "A whole fish for two, and a handful of smaller plates to pass around.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
-		"featured": {
-			"type": "object",
-			"label": "Featured card",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Title",
-					"default": "Wood-fired whole fish",
-					"sampleDefault": true
-				},
-				"description": {
-					"type": "string",
-					"label": "Description",
-					"default": "Sea bream roasted over oak with lemon, capers and charred greens, carved at the table and shared between two. Order it when you book.",
-					"multiline": true,
-					"sampleDefault": true
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					},
-					"description": "A 3:2 picture shown on a paper mat. Without one, a quiet paper panel holds its place."
-				},
-				"linkLabel": {
-					"type": "string",
-					"label": "Link label",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
+		"featuredTitle": {
+			"type": "string",
+			"label": "Title",
+			"default": "Wood-fired whole fish",
+			"sampleDefault": true,
+			"group": "Featured entry"
+		},
+		"featuredPrice": {
+			"type": "string",
+			"label": "Price or portion",
+			"description": "Optional text such as “£14”, “Market price” or “Serves two”.",
+			"default": "",
+			"maxLength": 80,
+			"group": "Featured entry"
+		},
+		"featuredDescription": {
+			"type": "string",
+			"label": "Description",
+			"default": "Sea bream roasted over oak with lemon, capers and charred greens, carved at the table and shared between two. Order it when you book.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Featured entry"
+		},
+		"featuredImage": {
+			"type": "image",
+			"label": "Picture",
 			"default": {
-				"title": "Wood-fired whole fish",
-				"description": "Sea bream roasted over oak with lemon, capers and charred greens, carved at the table and shared between two. Order it when you book.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+				"assetId": null,
+				"alt": ""
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"description": "A 3:2 picture on a paper mat. Leave empty for a printed recommendation.",
+			"group": "Featured entry"
+		},
+		"featuredLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"maxLength": 85,
+			"group": "Featured entry"
+		},
+		"featuredLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Featured entry"
 		},
 		"items": {
 			"type": "list",
@@ -136,6 +130,13 @@
 					"label": "Title",
 					"default": "Dish",
 					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price or portion",
+					"description": "Optional text such as “£14”, “Market price” or “Serves two”.",
+					"default": "",
+					"maxLength": 80
 				},
 				"description": {
 					"type": "string",
@@ -156,7 +157,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 85
 				},
 				"link": {
 					"type": "link",
@@ -249,7 +251,13 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"featuredTitle",
+		"featuredPrice",
+		"featuredDescription",
+		"featuredImage",
+		"featuredLabel",
 		"items.title",
+		"items.price",
 		"items.description",
 		"items.image",
 		"items.linkLabel"
@@ -261,122 +269,209 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "featured",
-							"tag": "li",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "md-featured-title",
-									"tag": "h3",
-									"text": {
-										"$prop": "featured",
-										"field": "title"
-									},
-									"itemHeading": true
-								},
-								{
-									"kind": "text",
-									"id": "md-featured-description",
-									"tag": "p",
-									"text": {
-										"$prop": "featured",
-										"field": "description"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "md-featured-link",
-									"link": {
-										"$prop": "featured",
-										"field": "link"
-									},
-									"label": {
-										"$prop": "featured",
-										"field": "linkLabel"
-									},
-									"appearance": "text",
-									"when": {
-										"$prop": "featured",
-										"field": "linkLabel"
-									}
+									"kind": "element",
+									"id": "introColumns",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "titleColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "eyebrow",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "leadColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													}
+												}
+											]
+										}
+									]
 								}
 							]
 						},
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "grid",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"id": "featured",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
+											"kind": "element",
+											"id": "featuredBody",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "featuredTitle",
+													"tag": "h3",
+													"text": {
+														"$prop": "featuredTitle"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "featuredPrice",
+													"tag": "p",
+													"text": {
+														"$prop": "featuredPrice"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "featuredText",
+													"tag": "p",
+													"text": {
+														"$prop": "featuredDescription"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-featuredLink",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "featuredLink",
+															"link": {
+																"$prop": "featuredLink"
+															},
+															"label": {
+																"$prop": "featuredLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$prop": "featuredLabel"
+															}
+														}
+													],
+													"when": {
+														"$prop": "featuredLink"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "entries",
+									"tag": "ul",
+									"children": [
 										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "card",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "element",
+															"id": "cardBody",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "cardTitle",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "cardPrice",
+																	"tag": "p",
+																	"text": {
+																		"$item": "price"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "cardText",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-cardLink",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "cardLink",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$item": "linkLabel"
+																			},
+																			"appearance": "text",
+																			"when": {
+																				"$item": "linkLabel"
+																			}
+																		}
+																	],
+																	"when": {
+																		"$item": "link"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -410,6 +505,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"introColumns": {
@@ -483,8 +586,7 @@
 			"nodeId": "grid",
 			"label": "Spread",
 			"styleControls": [
-				"columns",
-				"columnGap"
+				"rowGap"
 			],
 			"variables": {
 				"featuredShare": {
@@ -541,6 +643,31 @@
 				"paddingInline"
 			]
 		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"featuredPrice": {
+			"nodeId": "featuredPrice",
+			"label": "Featured price or portion",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"featuredLink": {
+			"nodeId": "featuredLink",
+			"label": "Featured link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"featuredText": {
 			"nodeId": "featuredText",
 			"label": "Feature description",
@@ -568,6 +695,13 @@
 				"transitionDuration",
 				"transitionEasing",
 				"aspectRatio"
+			]
+		},
+		"entries": {
+			"nodeId": "entries",
+			"label": "Other entries",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"card": {
@@ -599,6 +733,24 @@
 		"cardTitle": {
 			"nodeId": "cardTitle",
 			"label": "Entry title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardPrice": {
+			"nodeId": "cardPrice",
+			"label": "Price or portion",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Entry link",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -641,6 +793,18 @@
 			],
 			"of": 12,
 			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Feature and other entries",
+			"part": "grid",
+			"variable": "featuredShare",
+			"between": [
+				"featured",
+				"entries"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {
@@ -670,8 +834,48 @@
 				},
 				"featured-end": {
 					"label": "Feature on the end side"
+				},
+				"above": {
+					"label": "Feature above the list"
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"featuredLabel": {
+			"has": [
+				"featuredLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"featured",
+					"featuredBody",
+					"featuredLink"
+				]
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"entries",
+					"card",
+					"cardBody",
+					"cardLink"
+				]
+			]
+		}
+	},
+	"clippedPictures": [
+		"featuredImage",
+		"cardImage"
+	]
 }

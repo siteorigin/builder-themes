@@ -7,7 +7,7 @@
 			"title": "A much longer title for the recording, with the name of the show, the guest and the season all in it",
 			"artist": "A longer line about the recording, such as the name of the series it belongs to and the week",
 			"audio": {
-				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+				"url": "https://example.org/first-bake.mp3"
 			},
 			"transcript": [
 				{
@@ -54,7 +54,11 @@
 					]
 				}
 			],
-			"showDownload": true
+			"showDownload": true,
+			"openTranscript": true
+		},
+		"variants": {
+			"layout": "beside"
 		}
 	},
 	"recording": {
@@ -64,14 +68,14 @@
 			"title": "The loaf of the week",
 			"artist": "A note from the baker, read aloud",
 			"audio": {
-				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+				"url": "https://example.org/first-bake.mp3"
 			},
 			"transcript": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "Add the words of the recording here."
+							"text": "Just before five, I ease the first four loaves into the oven. A little steam keeps the crust soft while the dough rises."
 						}
 					]
 				}
@@ -85,11 +89,12 @@
 			"heading": "Listen",
 			"title": "The loaf of the week",
 			"audio": {
-				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+				"url": "https://example.org/first-bake.mp3"
 			},
 			"transcript": [],
 			"eyebrow": "",
-			"lead": ""
+			"lead": "",
+			"artist": ""
 		}
 	},
 	"transcript-only": {
@@ -155,7 +160,7 @@
 			"title": "The loaf of the week",
 			"artist": "A note from the baker",
 			"audio": {
-				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+				"url": "https://example.org/first-bake.mp3"
 			},
 			"transcript": [
 				{
@@ -191,14 +196,14 @@
 			"title": "The loaf of the week",
 			"artist": "A note from the baker, read aloud",
 			"audio": {
-				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+				"url": "https://example.org/first-bake.mp3"
 			},
 			"transcript": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "Add the words of the recording here."
+							"text": "Just before five, I ease the first four loaves into the oven. A little steam keeps the crust soft while the dough rises."
 						}
 					]
 				}
@@ -207,11 +212,6 @@
 			"eyebrow": ""
 		},
 		"overrides": {
-			"intro": {
-				"base": {
-					"maxWidth": "320px"
-				}
-			},
 			"title": {
 				"base": {
 					"maxWidth": "120px"
@@ -225,6 +225,134 @@
 			"player": {
 				"base": {
 					"maxWidth": "360px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			}
+		}
+	},
+	"beside-open": {
+		"props": {
+			"audio": {
+				"url": "https://example.org/first-bake.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Just before five, I ease the first four loaves into the oven. A little steam keeps the crust soft while the dough rises."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"transcriptLabel": "Read along"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"untitled": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"title": "",
+			"artist": "",
+			"transcript": [],
+			"audio": {
+				"url": "https://example.org/first-bake.mp3"
+			},
+			"showDownload": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"title": "",
+			"artist": "",
+			"transcript": [],
+			"audio": {
+				"url": ""
+			}
+		}
+	},
+	"open-read": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"title": "",
+			"artist": "",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Just before five, I ease the first four loaves into the oven. A little steam keeps the crust soft while the dough rises."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": ""
+			},
+			"transcriptLabel": "",
+			"openTranscript": true,
+			"downloadLabel": "",
+			"showDownload": true
+		}
+	},
+	"listen-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "صوت المخبز",
+			"heading": "قبل الفجر",
+			"lead": "اسمعوا حكاية الخبز اليومي من الخبّازة.",
+			"audio": {
+				"url": "https://example.org/first-bake.mp3"
+			},
+			"title": "الرغيف الأول",
+			"artist": "ليلى يوسف",
+			"transcriptLabel": "اقرأ النص",
+			"openTranscript": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "قبيل الساعة الخامسة أضع الأرغفة الأولى في الفرن. يساعد البخار على إبقاء القشرة طرية في بداية الخبز."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
 				}
 			}
 		}

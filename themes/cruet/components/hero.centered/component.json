@@ -2,7 +2,7 @@
 	"componentId": "hero.centered",
 	"contractVersion": 1,
 	"name": "Centered hero",
-	"description": "A type-only opening set like the head of a printed menu: an eyebrow, a large heading, supporting text, up to two actions and an italic note, between a pair of rules.",
+	"description": "A printed menu heading with an optional set price, supporting text, one or two actions and an italic note. Keep both rules or use the top one alone.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -10,7 +10,10 @@
 		"intro",
 		"headline",
 		"landing",
-		"top"
+		"top",
+		"set menu",
+		"lunch",
+		"special"
 	],
 	"icon": "text-align-center",
 	"properties": {
@@ -81,16 +84,45 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Two soups, a market salad and a sandwich on our own bread. Come as you are; the long table is first come, first served.",
+			"default": "Two soups, a market salad and a sandwich on our own bread. Just take a seat at the long table.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"price": {
+			"type": "string",
+			"label": "Price or serving",
+			"default": "",
+			"description": "A line under the heading, such as “Three courses · £28” or “For two to share”.",
+			"group": "Text",
+			"maxLength": 96
+		},
+		"rulePlacement": {
+			"type": "enum",
+			"label": "Masthead rules",
+			"group": "Details",
+			"default": "both",
+			"options": [
+				{
+					"value": "both",
+					"label": "Above and below"
+				},
+				{
+					"value": "top",
+					"label": "Above only"
+				},
+				{
+					"value": "none",
+					"label": "None"
+				}
+			]
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"primaryLink": {
 			"type": "link",
@@ -99,13 +131,15 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination and add a label to show this action."
 		},
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -114,12 +148,13 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination and add a label to show this action."
 		},
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "Tell us about allergies when you order, and the kitchen will talk you through each plate.",
+			"default": "If you have an allergy, please tell us when you order.",
 			"description": "A short line in italic under the buttons with the practical detail a visitor wants: last orders, hours, who to tell about an allergy. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
@@ -128,6 +163,7 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
+		"price",
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
@@ -172,6 +208,14 @@
 								},
 								{
 									"kind": "text",
+									"id": "price",
+									"tag": "p",
+									"text": {
+										"$prop": "price"
+									}
+								},
+								{
+									"kind": "text",
 									"id": "lead",
 									"tag": "p",
 									"text": {
@@ -184,32 +228,52 @@
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
+											"kind": "element",
+											"id": "md-action",
+											"tag": "div",
+											"when": {
 												"$prop": "primaryLink"
 											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												}
+											]
 										},
 										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
+											"kind": "element",
+											"id": "md-secondaryAction",
+											"tag": "div",
+											"when": {
 												"$prop": "secondaryLink"
 											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
+											"children": [
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
 										}
 									]
 								},
@@ -255,7 +319,37 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"ruleSpacing": {
+					"css": "--hero-rule-space",
+					"kind": "number",
+					"label": "Space inside the rules",
+					"description": "As a percentage of the large spacing used on this page.",
+					"min": 50,
+					"max": 200,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Tight",
+							"value": 50
+						},
+						{
+							"label": "Regular",
+							"value": 100
+						},
+						{
+							"label": "Open",
+							"value": 150
+						},
+						{
+							"label": "Generous",
+							"value": 200
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -273,6 +367,15 @@
 				"color",
 				"maxWidth",
 				"textAlign"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price or serving",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"lead": {
@@ -373,5 +476,213 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.brand"
+				},
+				"color": {
+					"token": "color.on-brand"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__container"
+				],
+				"part": "container",
+				"rules": {
+					"base": {
+						"position": "relative"
+					}
+				},
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"hero__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.brand"
+										},
+										"textStyle": "text.eyebrow"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-brand": {
+										"color": {
+											"token": "color.on-brand"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h1",
+								"classes": [
+									"hero__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"hero__price"
+								],
+								"part": "price",
+								"rules": {
+									"base": {
+										"textStyle": "text.h3"
+									}
+								},
+								"text": {
+									"prop": "price"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"hero__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"textStyle": "text.lead"
+									},
+									"tone-inverse": {
+										"color": "color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse))"
+									},
+									"tone-brand": {
+										"color": {
+											"token": "color.on-brand"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"hero__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"textStyle": "text.lead"
+									},
+									"tone-inverse": {
+										"color": "color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse))"
+									},
+									"tone-brand": {
+										"color": {
+											"token": "color.on-brand"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

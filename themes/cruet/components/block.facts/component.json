@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "Labels and their values as a printed list, such as opening hours, a dish's details or what a package includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component's slot.",
+	"description": "Pair opening times, portions or ingredients with their details. Use Price list for short amounts aligned at the far edge. Link a value to a phone number, a map or a page. An empty value prints a dash.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -150,94 +150,108 @@
 			"tag": "div",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-facts",
-					"tag": "dl",
+					"id": "inner",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "headingColumn",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "row",
-									"tag": "div",
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "label",
-											"tag": "dt",
+											"id": "row",
+											"tag": "div",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
-												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "md-value",
-											"tag": "dd",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-none",
-													"tag": "span",
-													"text": "—",
-													"unless": {
-														"$item": "value"
-													}
+													"kind": "element",
+													"id": "label",
+													"tag": "dt",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-label",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",
-													"id": "md-shown",
-													"tag": "span",
-													"when": {
-														"$item": "value"
-													},
+													"id": "value",
+													"tag": "dd",
 													"children": [
 														{
-															"kind": "link",
-															"id": "md-link",
-															"link": {
-																"$item": "link"
-															},
-															"label": {
+															"kind": "text",
+															"id": "md-none",
+															"tag": "span",
+															"text": "—",
+															"unless": {
 																"$item": "value"
-															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
 															}
 														},
 														{
-															"kind": "text",
-															"id": "value",
+															"kind": "element",
+															"id": "md-shown",
 															"tag": "span",
-															"text": {
+															"when": {
 																"$item": "value"
 															},
-															"unless": {
-																"$item": "link"
-															}
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "value"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-text",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
 														}
 													]
 												}
@@ -388,9 +402,44 @@
 				},
 				"grid": {
 					"label": "Grid of pairs"
+				},
+				"prices": {
+					"label": "Price list"
 				}
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"items.value": [
+			{
+				"has": [
+					"items.link"
+				],
+				"parts": [
+					[
+						"root",
+						"inner",
+						"list",
+						"row",
+						"value"
+					]
+				]
+			},
+			{
+				"lacks": [
+					"items.link"
+				],
+				"parts": [
+					[
+						"root",
+						"inner",
+						"list",
+						"row",
+						"value"
+					]
+				]
+			}
+		]
+	}
 }

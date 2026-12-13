@@ -28,8 +28,10 @@
 		heading = 'Baked every morning before we open',
 		headingLevel = 'h2',
 		body = [],
-		note = 'Cooked on the day, in small batches.',
+		note = 'Only as much as we can bake in a morning.',
 		points,
+		markers = 'check',
+		caption = '',
 		image = { src: null, alt: '' },
 		actionLabel = '',
 		actionLink = null,
@@ -37,6 +39,8 @@
 		link = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_shape = 'default',
+		so_editing = false,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -48,40 +52,23 @@
 	} = $props();
 
 	const pictured = $derived(has(image));
-	const detailed = $derived(has(note) || has(points) || has(actionLabel) || has(linkLabel));
-	/** What goes beside the text in a spread: a note or points. Actions alone follow the text in its column. */
-	const beside = $derived(has(note) || has(points));
-	const headed = $derived(has(eyebrow) || has(heading) || has(body));
-	/** The rail: the head alone at the start, the text going with the detail beside it (only without a picture). */
-	const rail = $derived(!pictured && (has(eyebrow) || has(heading)) && (variant_layout === 'rail' ? has(body) || detailed : has(body) && !beside));
+	const listed = $derived((points ?? []).some((point) => has(point.text)));
+	const ways = $derived((has(actionLabel) && has(actionLink)) || (has(linkLabel) && has(link)));
+	const titled = $derived(has(eyebrow) || has(heading));
+	const headed = $derived(titled || has(body));
+	const beside = $derived(has(note) || listed);
+	const parking = $derived(variant_layout === 'parking');
+	const rail = $derived(!pictured && !parking && titled && (variant_layout === 'rail' ? has(body) || beside || ways : has(body) && !beside));
 	const spread = $derived(rail || (beside && headed));
-	/** The picture after the copy: the media-end layout, and the rail's when it has one. */
-	const pictureLast = $derived(variant_layout === 'media-end' || variant_layout === 'rail');
+	const words = $derived(headed || beside || ways);
 </script>
 
 {#snippet text()}
 	{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
 {/snippet}
 
-{#snippet picture()}
-	{#if pictured}
-		<figure class={['media__frame', so_o?.frame]}>
-			<SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} />
-		</figure>
-	{/if}
-{/snippet}
-
-{#snippet ways()}
-	{#if has(actionLabel) || has(linkLabel)}
-		<div class={['media__actions', so_o?.actions]}>
-			{#if has(actionLabel)}
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
-			{/if}
-			{#if has(linkLabel)}
-				<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
-			{/if}
-		</div>
-	{/if}
+{#snippet remark()}
+	{#if has(note)}<p data-so-text={so_text?.('note')} class={['media__note', so_o?.note]}>{note}</p>{/if}
 {/snippet}
 
 <section
@@ -90,74 +77,66 @@
 		'so-section',
 		`media--tone-${variant_tone}`,
 		`media--layout-${variant_layout}`,
-		!pictured && variant_layout !== 'parking' && (spread ? 'media--spread' : 'media--column'),
+		`media--shape-${variant_shape}`,
+		!pictured && !parking && (spread ? 'media--spread' : 'media--column'),
 		rail && 'media--rail',
 		so_o?.root,
 		className
 	]}
+	hidden={!words && !pictured && !so_editing}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if variant_layout === 'parking'}
-		<div class={['media__inner', 'media__bay', so_o?.container]}>
-			<div class={['media__content', 'media__bay-words', so_o?.content]}>
-			<div class={['media__head', 'media__bay-head', so_o?.head]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+	<div class={['media__inner', parking && 'media__bay', so_o?.container]}>
+		<div class={['media__content', parking && 'media__bay-words', so_o?.content]} hidden={!words}>
+			<div class={['media__head', parking && 'media__bay-head', so_o?.head]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['media__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['media__note', so_o?.note]}>{note}</p>{/if}
-			</div>
-			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
-				<div class={['media__detail', 'media__bay-foot', so_o?.detail]}>
+				{#if parking}
+					{@render remark()}
+				{:else if !rail}
 					{@render text()}
-					{#if has(points)}
-						<ul class={['media__points', so_o?.points]} role="list">
-							{#each points as point (point.id)}
-								<li class="media__point">
-									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" class="media__check" /></span>
-									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-								</li>
-							{/each}
-						</ul>
-					{/if}
-					{@render ways()}
-				</div>
-			{/if}
-			</div>
-			{@render picture()}
-		</div>
-	{:else}
-		<div class={['media__inner', so_o?.container]}>
-			{#if !pictureLast}{@render picture()}{/if}
-			<div class={['media__content', so_o?.content]}>
-				<div class={['media__head', so_o?.head]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if !rail}{@render text()}{/if}
-				</div>
-				{#if detailed || rail}
-					<div class={['media__detail', so_o?.detail]}>
-						{#if rail}{@render text()}{/if}
-						{#if has(note)}<p data-so-text={so_text?.('note')} class={['media__note', so_o?.note]}>{note}</p>{/if}
-						{#if has(points)}
-							<ul class={['media__points', so_o?.points]} role="list">
-								{#each points as point (point.id)}
-									<li class="media__point">
-										<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" class="media__check" /></span>
-										<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-									</li>
-								{/each}
-							</ul>
-						{/if}
-						{@render ways()}
-					</div>
 				{/if}
 			</div>
-			{#if pictureLast}{@render picture()}{/if}
+			<div class={['media__detail', parking && 'media__bay-foot', so_o?.detail]}>
+				{#if parking || rail}{@render text()}{/if}
+				{#if !parking}{@render remark()}{/if}
+				{#if listed}
+					<ul class={['media__points', so_o?.points]} role="list">
+						{#each points ?? [] as point (point.id)}
+							{#if has(point.text)}
+								<li class="media__point">
+									{#if markers !== 'none'}
+										<span aria-hidden="true" class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}>
+											{#if markers === 'diamond'}<span class="media__diamond"></span>{:else}<SoIcon name="check" class="media__check" />{/if}
+										</span>
+									{/if}
+									<span data-so-text={so_text?.('points.text', point.id)} class={['media__point-text', so_o?.pointText, so_oi?.[point.id]?.pointText]}>{point.text}</span>
+								</li>
+							{/if}
+						{/each}
+					</ul>
+				{/if}
+				<div class={['media__actions', so_o?.actions]} hidden={!ways}>
+					{#if has(actionLabel) && has(actionLink)}
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+					{/if}
+					{#if has(linkLabel) && has(link)}
+						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+					{/if}
+				</div>
+			</div>
 		</div>
-	{/if}
+		{#if has(image)}
+			<figure class={['media__frame', so_o?.frame]}>
+				<div class="media__crop">
+					<SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} />
+				</div>
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
+		{/if}
+	</div>
 </section>
 
 <style>
@@ -182,6 +161,7 @@
 		--media-split: 7;
 		--media-rule: color-mix(in srgb, currentColor 40%, transparent);
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
 		inline-size: 100%;
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -217,7 +197,24 @@
 			padding-inline: 0 var(--so-space-xl);
 		}
 	}
-	/* The picture: 3:2 on a paper mat. */
+	/* The mat sits before or after the story and fills its row if the copy is cleared. */
+	:where(.media--layout-default) .media__frame {
+		order: -1;
+	}
+	:where(.media__content[hidden]) + .media__frame {
+		grid-column: 1 / -1;
+	}
+	.media__crop {
+		overflow: hidden;
+	}
+	.media__caption {
+		margin: 0;
+		padding: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-wrap: pretty;
+	}
 	.media__frame {
 		min-inline-size: 0;
 		padding: var(--so-space-mat, var(--so-space-xs));
@@ -249,6 +246,8 @@
 	/* The copy: the eyebrow, heading, text, an italic note and the points. */
 	.media__content {
 		--media-head-share: 5;
+	}
+	.media__content:where(:not([hidden])) {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -274,6 +273,7 @@
 	}
 	.media__heading {
 		max-inline-size: 16em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -334,7 +334,17 @@
 		block-size: 1em;
 		transform: translateY(0.15em);
 	}
-	.media__actions {
+	.media__point-text {
+		min-inline-size: 0;
+	}
+	.media__diamond {
+		inline-size: 0.45em;
+		block-size: 0.45em;
+		margin-inline: var(--so-space-xs);
+		background: currentColor;
+		transform: translateY(-0.1em) rotate(45deg);
+	}
+	.media__actions:where(:not([hidden])) {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -425,7 +435,7 @@
 		background-color: var(--bay-paint);
 		clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
 	}
-	.media__bay-words {
+	.media__bay-words:where(:not([hidden])) {
 		display: contents;
 	}
 	.media__bay-head,
@@ -435,6 +445,9 @@
 		align-items: center;
 		padding-inline: var(--so-space-md);
 		text-align: center;
+	}
+	:where(.media__bay-head) .media__eyebrow {
+		margin-block-end: var(--so-space-md);
 	}
 	:where(.media__bay-head) .media__heading {
 		max-inline-size: 7em;
@@ -498,5 +511,24 @@
 		:where(.media__bay .media__frame) :global(.media__image) {
 			aspect-ratio: 2 / 1;
 		}
+	}
+	.media__head:where(:empty),
+	.media__detail:where(:not(:has(> :not([hidden])))) {
+		display: none;
+	}
+	:where(.media__head:empty + .media__detail) > :where(.media__note, .media__points, .media__actions):where(:first-child) {
+		margin-block-start: 0;
+	}
+	:where(.media__head) > :global(.media__body:where(:first-child)) {
+		margin-block-start: 0;
+	}
+	:where(.media--shape-square .media__frame) :global(.media__image) {
+		aspect-ratio: 1;
+	}
+	:where(.media--shape-portrait .media__frame) :global(.media__image) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.media--shape-wide .media__frame) :global(.media__image) {
+		aspect-ratio: 2 / 1;
 	}
 </style>

@@ -40,19 +40,20 @@
 		eyebrow = 'Food truck',
 		heading = 'Find us this week',
 		headingLevel = 'h2',
-		lead = 'Stops can change with the weather. When one does, we post the change here first.',
+		lead = 'Bad weather can change our route. Check here before you set out.',
 		linkLabel = '',
 		link = { type: 'none', target: '' },
 		items,
 		image = { assetId: null, alt: '' },
 		vehicle = { assetId: null, alt: '' },
-		emptyText = 'Schedule to be announced. The next stops are not set yet.',
+		emptyText = 'We’ll post our next stops here once the route is confirmed.',
 		emptyActionLabel = '',
 		emptyActionLink = null,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -62,8 +63,6 @@
 		class: className = ''
 	} = $props();
 
-	/** Each day's heading sits one level below the section's (Heading 6 at most), or at its level when it has none, so the outline skips none. */
-	/** The text link under the supporting text, shown with both its label and its destination. */
 	const masthead = $derived(variant_layout === 'masthead' || variant_layout === 'painted');
 	/** The painted opening is a masthead whose title is lettered on the truck and whose week stands on paper. */
 	const painted = $derived(variant_layout === 'painted');
@@ -71,18 +70,21 @@
 	const pictured = $derived(masthead && has(image));
 	/** The truck itself, standing on the week beside the painted title. */
 	const parked = $derived(painted && has(vehicle));
+	const leadAction = $derived(masthead || variant_layout === 'poster');
+	const followOn = $derived(has(actionLabel) && has(actionLink));
 	const linked = $derived(has(linkLabel) && has(link));
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || linked);
+	const hasIntro = $derived(has(eyebrow) || has(heading) || parked || (!pictured && (has(lead) || linked)));
 	/** A heading past about forty characters reads as a sentence, and is set a size down in the masthead layout. */
 	const longHeading = $derived(typeof heading === 'string' && heading.trim().length > 40);
 	/** A title of a word or three (Find us) can be set as large as a poster's. */
 	const briefHeading = $derived(typeof heading === 'string' && heading.trim().length <= 14);
+	/** Each day's heading sits one level below the section's (Heading 6 at most), or at its level when it has none, so the outline skips none. */
 	const dayHeading = $derived.by(() => {
 		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
 		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
 	});
 	/** A value's words, a number a collection's field gives among them. */
-	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
+	const words = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '');
 	/**
 	 * The items in the author's order, in runs of the same day ("Saturday" and " saturday" are one, spelt as the run's
 	 * first item has it), each run under its day's heading. A day that comes back after another starts a run of its own,
@@ -102,18 +104,45 @@
 	});
 	/** No day named anywhere: the rows take the full width, with no column kept for days. */
 	const undated = $derived(has(days) && !days.some((day) => has(day.label)));
+	/* A long date or an undated note belongs beside its stop, not above every other street. */
+	const rowsOfStops = $derived(days.length > 7 || days.some((day) => day.label.length > 18 || !day.label));
+	/* A week of six or seven sits on two lines, rather than leaving a day on its own. */
+	const dayColumns = $derived(days.length > 5 ? Math.ceil(days.length / 2) : Math.max(1, days.length));
 	const empty = $derived(!has(days));
 	/** The empty week's way to ask shows whenever the week reads as empty, blank rows included. */
-	const showEmptyAction = $derived(empty && has(emptyActionLabel));
+	const showEmptyAction = $derived(empty && has(emptyActionLabel) && has(emptyActionLink));
 	const showEmpty = $derived(empty && (has(emptyText) || showEmptyAction));
+	const hasContent = $derived(hasIntro || has(lead) || linked || !empty || showEmpty || followOn);
 </script>
+
+{#snippet menuLink()}
+	<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance={painted && pictured ? 'secondary' : leadAction ? 'primary' : 'text'} class={['schedule__link', so_o?.stripLink]}>{linkLabel}</SoLink>
+{/snippet}
+
+{#snippet emptyWeek()}
+	<div class={['schedule__empty', so_o?.empty]}>
+		{#if !has(items)}
+			{#if has(emptyText)}<p data-so-text={so_text?.('emptyText')} class="schedule__empty-text">{emptyText}</p>{/if}
+			{#if has(emptyActionLabel)}
+				<SoLink data-so-text={so_text?.('emptyActionLabel')} link={emptyActionLink} appearance="text" class={['schedule__empty-action', so_o?.emptyAction]}>{emptyActionLabel}</SoLink>
+			{/if}
+		{:else}
+			<!-- The remaining rows are blank. Keep the message on the page, but leave the
+			     placeholder out of the marks the editor indexes while the list still has rows. -->
+			{#if has(emptyText)}<p class="schedule__empty-text">{emptyText}</p>{/if}
+			{#if has(emptyActionLabel)}
+				<SoLink link={emptyActionLink} appearance="text" class={['schedule__empty-action', so_o?.emptyAction]}>{emptyActionLabel}</SoLink>
+			{/if}
+		{/if}
+	</div>
+{/snippet}
 
 {#snippet aside()}
 	{#if has(lead) || linked}
 		<div class={['schedule__aside', so_o?.aside]}>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
 			<!-- In the masthead the week is the page's opening, so its link is the page's one filled action; elsewhere a text link. -->
-			{#if linked}<SoLink data-so-text={so_text?.('linkLabel')} link={link} appearance={masthead || variant_layout === 'poster' ? 'primary' : 'text'} class="schedule__link">{linkLabel}</SoLink>{/if}
+			{#if linked}{@render menuLink()}{/if}
 		</div>
 	{/if}
 {/snippet}
@@ -127,33 +156,28 @@
 		<div class={['schedule__intro', so_o?.intro]}>
 			{#if has(eyebrow) || has(heading)}
 				<div class={['schedule__title-side', so_o?.headingColumn]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="schedule__eyebrow">{eyebrow}</p>{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['schedule__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 				</div>
 			{/if}
-			{#if parked}<SoImage image={vehicle} eager={so_eager} sizes="(min-width: 1024px) 28vw, 50vw" class="schedule__vehicle" />{/if}
+			{#if parked}<SoImage image={vehicle} eager={so_eager} sizes="(min-width: 1024px) 28vw, 50vw" class={['schedule__vehicle', so_o?.truck]} />{/if}
 			{#if !pictured}{@render aside()}{/if}
 		</div>
 	{/if}
 	{#if variant_layout === 'stops' && has(image)}
 		<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 30vw, 45vw" class={['schedule__truck', so_o?.media]} />
 	{/if}
-	{#if !empty || showEmpty || has(actionLabel)}
-		<div class="schedule__body">
-			{#if showEmpty}
-				<div class="schedule__empty">
-					{#if has(emptyText)}<p data-so-text={so_text?.('emptyText')} class="schedule__empty-text">{emptyText}</p>{/if}
-					{#if showEmptyAction}
-						<SoLink data-so-text={so_text?.('emptyActionLabel')} link={emptyActionLink} appearance="text" class="schedule__empty-action">{emptyActionLabel}</SoLink>
-					{/if}
-				</div>
-			{/if}
+	{#if !empty || showEmpty || (followOn && !pictured)}
+		<div class="schedule__body" style:--stop-count={variant_layout === 'stops' && !rowsOfStops ? dayColumns : undefined}>
+			{#if showEmpty}{@render emptyWeek()}{/if}
 			{#each days as day (day.id)}
 				<div class={['schedule__day', !has(day.label) && 'schedule__day--bare', so_o?.dayGroup]}>
 					{#if has(day.label)}
-						<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
+						<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>
+							{#if day.items.length === 1}<span data-so-text={so_text?.('items.day', day.id)}>{day.label}</span>{:else}{day.label}{/if}
+						</svelte:element>
 					{/if}
 					<ol class="schedule__items" role="list">
 						{#each day.items as item (item.id)}
@@ -163,14 +187,14 @@
 								{#if has(words(item.title)) || has(words(item.details))}
 									{' '}<div class="schedule__what">
 										{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
-										{#if has(words(item.details))}{' '}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
+										{#if has(words(item.details))}{' '}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}
 									</div>
 								{/if}
-								{#if has(words(item.place)) || has(item.actionLabel)}
+								{#if has(words(item.place)) || (has(item.actionLabel) && has(item.actionLink))}
 									<div class="schedule__where">
-										{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}
+										{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class={['schedule__place', so_o?.place]}>{item.place}</p>{/if}
 										{#if has(item.actionLabel)}
-											<SoLink link={item.actionLink} appearance="text" class="schedule__directions">{item.actionLabel}</SoLink>
+											<SoLink link={item.actionLink} appearance="text" class={['schedule__directions', so_o?.directions]}>{item.actionLabel}</SoLink>
 										{/if}
 									</div>
 								{/if}
@@ -180,13 +204,14 @@
 				</div>
 			{/each}
 			<!-- A follow-on action, outlined: a page's one filled action is its header's, its masthead's or its closing band's. -->
-			{#if has(actionLabel) && !pictured}{@render action()}{/if}
+			{#if followOn && !pictured}{@render action()}{/if}
 		</div>
 	{/if}
 {/snippet}
 
+{#if hasContent || so_editing}
 <section
-	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, `schedule--layout-${variant_layout}`, painted && 'schedule--layout-masthead', undated && 'schedule--undated', pictured && 'schedule--pictured', parked && 'schedule--parked', (masthead || variant_layout === 'poster' || variant_layout === 'stops') && 'schedule--spacing-none', longHeading && 'schedule--long-heading', briefHeading && 'schedule--brief-heading', so_o?.root, className]}
+	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, `schedule--layout-${variant_layout}`, painted && 'schedule--layout-masthead', undated && 'schedule--undated', variant_layout === 'stops' && (rowsOfStops ? 'schedule--rows' : 'schedule--across'), pictured && 'schedule--pictured', parked && 'schedule--parked', (masthead || variant_layout === 'poster' || variant_layout === 'stops') && 'schedule--spacing-none', longHeading && 'schedule--long-heading', briefHeading && 'schedule--brief-heading', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['schedule__inner', so_o?.container]}>
@@ -199,20 +224,21 @@
 			{@render week()}
 		{/if}
 	</div>
-	{#if pictured && (has(lead) || linked || has(actionLabel))}
+	{#if pictured && (has(lead) || linked || followOn)}
 		<div class="schedule__strip">
 			<div class={['schedule__strip-inner', so_o?.strip]}>
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if linked || has(actionLabel)}
+				{#if linked || followOn}
 					<div class={['schedule__strip-actions', so_o?.stripActions]}>
-						{#if linked}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance={painted ? 'secondary' : 'primary'} class={['schedule__link', so_o?.stripLink]}>{linkLabel}</SoLink>{/if}
-						{#if has(actionLabel)}{@render action()}{/if}
+						{#if linked}{@render menuLink()}{/if}
+						{#if followOn}{@render action()}{/if}
 					</div>
 				{/if}
 			</div>
 		</div>
 	{/if}
 </section>
+{/if}
 
 <style>
 	.schedule {
@@ -449,9 +475,9 @@
 	.schedule__place::before {
 		content: '';
 		flex: none;
-		inline-size: 5px;
-		block-size: 5px;
-		margin-block-start: 0.7em;
+		inline-size: var(--so-space-2xs);
+		block-size: var(--so-space-2xs);
+		margin-block-start: calc((1lh - var(--so-space-2xs)) / 2);
 		background-color: var(--schedule-mark);
 	}
 	:where(.schedule__item) :global(.schedule__directions) {
@@ -459,8 +485,14 @@
 		display: inline-flex;
 		align-items: center;
 		/* Under the place's own words, past its mark. */
-		margin-inline-start: calc(5px + var(--so-space-xs));
+		margin-inline-start: calc(var(--so-space-2xs) + var(--so-space-xs));
+		max-inline-size: calc(100% - var(--so-space-2xs) - var(--so-space-xs));
 		padding-inline: 0;
+	}
+
+	:where(.schedule__where:not(:has(.schedule__place)), .schedule--layout-painted, .schedule--layout-stops, .schedule--layout-poster) :global(.schedule__directions) {
+		margin-inline-start: 0;
+		max-inline-size: 100%;
 	}
 
 	/* On a narrow box the default layout sets each stop as the masthead does: the stop and its time on one line, the
@@ -606,7 +638,7 @@
 		position: relative;
 		gap: 0;
 		border-block-start: 2px solid currentColor;
-		padding-block-start: 5px;
+		padding-block-start: var(--so-space-2xs);
 	}
 	:where(.schedule--layout-masthead) .schedule__body::before {
 		content: '';
@@ -1012,10 +1044,19 @@
 		inline-size: fit-content;
 		font-size: min(calc(var(--so-text-display-size) * 1.1), 14.4cqi);
 		line-height: 0.98;
-		color: var(--so-color-opening-accent, var(--so-color-accent));
+		color: var(--schedule-label);
 		text-shadow: 0.04em 0.05em 0 var(--paint-shadow);
 		transform: rotate(-2deg) skewX(-6deg);
 		transform-origin: 0 50%;
+	}
+	/* Leave the uphill end clear of the eyebrow even when its words fill the line. */
+	:where(.schedule--layout-painted .schedule__eyebrow) + .schedule__heading {
+		margin-block-start: clamp(var(--so-space-2xs), 3.5%, var(--so-space-xl));
+	}
+	:where(.schedule--layout-painted) .schedule__heading:where(:dir(rtl)) {
+		transform: rotate(2deg);
+		transform-origin: 100% 50%;
+		line-height: 1.18;
 	}
 	/* One stroke of the same brush, thin where it starts and lifted at its end. */
 	:where(.schedule--layout-painted) .schedule__heading::after {
@@ -1034,6 +1075,11 @@
 	}
 	/* The paper runs on to the window's edges; the picture stands over it. */
 	:where(.schedule--layout-painted) .schedule__body {
+		/* A link on the week is on paper, even when the heading above it is reversed. */
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		--schedule-rule: color-mix(in srgb, currentColor 24%, transparent);
 		--schedule-quiet: var(--so-color-muted);
 		--schedule-label: var(--so-color-brand);
@@ -1205,6 +1251,12 @@
 	/* Parked: the truck's wheels stand on the week, and its title is lettered in its own red beside it. */
 	.schedule:where(.schedule--parked) {
 		--paint-ground: var(--so-color-service, var(--so-color-brand));
+		--schedule-label: var(--so-color-on-service, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-service-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-service-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--paint-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--paint-shadow: color-mix(in srgb, var(--so-color-on-service, var(--so-color-on-brand)) 22%, var(--paint-ground));
 		background-color: var(--paint-ground);
 		color: var(--so-color-on-service, var(--so-color-on-brand));
@@ -1235,6 +1287,9 @@
 		display: block;
 		inline-size: 100%;
 		block-size: auto;
+		max-block-size: min(36cqi, 24rem);
+		object-fit: contain;
+		object-position: center bottom;
 	}
 	:where(.schedule--parked) .schedule__aside {
 		grid-area: 2 / 1 / auto / -1;
@@ -1338,9 +1393,6 @@
 	}
 	:where(.schedule--layout-poster) .schedule__place::before {
 		content: none;
-	}
-	:where(.schedule--layout-poster .schedule__item) :global(.schedule__directions) {
-		margin-inline-start: 0;
 	}
 	:where(.schedule--layout-poster) .schedule__what {
 		display: block;
@@ -1458,6 +1510,9 @@
 		display: block;
 		inline-size: 100%;
 		block-size: auto;
+		max-block-size: min(36cqi, 24rem);
+		object-fit: contain;
+		object-position: center bottom;
 	}
 	:where(.schedule--layout-stops) .schedule__aside {
 		grid-area: 3 / 1 / auto / -1;
@@ -1473,12 +1528,16 @@
 	:where(.schedule--layout-stops) .schedule__body {
 		--stops-red: var(--so-color-opening, var(--so-color-brand));
 		--stops-ground: var(--so-color-inverse);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--stops-ground);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--schedule-quiet: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 		grid-area: 2 / 1 / auto / -1;
 		isolation: isolate;
 		display: grid;
-		/* The days' column is as wide as its longest word, in any language and face, so no day is ever broken. */
-		grid-template-columns: min-content minmax(0, 1fr);
+		/* Leave the street most of the width, even beside a long, unbroken day or date. */
+		grid-template-columns: fit-content(40%) minmax(0, 1fr);
 		gap: 0;
 		margin-inline: calc(-1 * var(--so-container-gutter));
 		color: var(--so-color-on-inverse);
@@ -1497,9 +1556,8 @@
 	:where(.schedule--layout-stops) .schedule__day-heading {
 		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-container-gutter) var(--so-space-2xs);
-		overflow-wrap: normal;
-		word-break: normal;
-		hyphens: manual;
+		overflow-wrap: anywhere;
+		hyphens: auto;
 		background-color: var(--stops-red);
 		color: var(--so-color-opening-accent, var(--so-color-accent));
 		font-family: var(--so-text-h3-family);
@@ -1515,11 +1573,15 @@
 		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-space-sm) var(--so-container-gutter);
 	}
+	:where(.schedule--layout-stops .schedule__day--bare) .schedule__items {
+		grid-column: 1 / -1;
+		padding-inline-start: var(--so-container-gutter);
+	}
 	:where(.schedule--layout-stops) .schedule__item {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 0.15rem;
+		gap: var(--so-space-2xs);
 		padding: 0;
 		border: 0;
 	}
@@ -1545,7 +1607,7 @@
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: 1.4;
-		font-weight: 650;
+		font-weight: var(--so-text-button-weight);
 		letter-spacing: 0;
 		color: var(--so-color-accent);
 	}
@@ -1553,7 +1615,7 @@
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: 1.35;
-		font-weight: 650;
+		font-weight: var(--so-text-button-weight);
 		letter-spacing: 0;
 		color: var(--so-color-on-inverse);
 	}
@@ -1576,6 +1638,14 @@
 	:where(.schedule--layout-stops) :global(.schedule__directions) {
 		padding-inline: 0;
 	}
+	@container (max-width: 36rem) {
+		:where(.schedule--layout-stops.schedule--rows) .schedule__day {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.schedule--layout-stops.schedule--rows) .schedule__items {
+			padding-inline-start: var(--so-container-gutter);
+		}
+	}
 	@container (min-width: 56rem) {
 		:where(.schedule--layout-stops) .schedule__title-side {
 			padding-block-end: 0;
@@ -1595,66 +1665,77 @@
 			justify-self: end;
 			inline-size: 92%;
 		}
-		:where(.schedule--layout-stops) .schedule__body {
+		:where(.schedule--layout-stops.schedule--rows) .schedule__body {
 			grid-area: 3 / 1 / auto / -1;
-			grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+			margin-inline: 0;
+			padding-block: var(--so-space-lg);
+		}
+		:where(.schedule--across) .schedule__body {
+			grid-area: 3 / 1 / auto / -1;
+			grid-template-columns: repeat(auto-fit, minmax(max(11rem, 100% / var(--stop-count)), 1fr));
 			margin-inline: 0;
 			padding-block-end: var(--so-space-lg);
 		}
-		:where(.schedule--layout-stops) .schedule__empty,
-		:where(.schedule--layout-stops .schedule__body) > :global(.schedule__action) {
+		:where(.schedule--across) .schedule__empty,
+		:where(.schedule--across .schedule__body) > :global(.schedule__action) {
 			margin-inline: 0;
 		}
-		:where(.schedule--layout-stops) .schedule__day {
+		:where(.schedule--across) .schedule__day {
 			grid-column: auto;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 		}
-		:where(.schedule--layout-stops) .schedule__day-heading {
+		/* Share each row's heading height. A date that wraps must not colour the next street. */
+		:where(.schedule--across) .schedule__day:where(:has(.schedule__day-heading):has(.schedule__time, .schedule__details, .schedule__where)) {
+			grid-row: span 2;
+			grid-template-rows: subgrid;
+		}
+		:where(.schedule--across) .schedule__day-heading {
 			padding-block: var(--so-space-sm);
 			padding-inline: 0 var(--so-space-sm);
 			font-size: calc(var(--so-text-h3-size) * 1.15);
 			line-height: 1.3;
 		}
 		/* The red runs on to the window's edges from the first and the last day of the week. */
-		.schedule__day-heading:where(.schedule--layout-stops *) {
+		.schedule__day-heading:where(.schedule--across *) {
 			position: relative;
 			background: none;
 		}
-		.schedule__day-heading:where(.schedule--layout-stops *)::before {
+		.schedule__day-heading:where(.schedule--across *)::before {
 			content: '';
 			position: absolute;
 			z-index: -1;
 			inset: 0 -100vw;
 			background-color: var(--stops-red);
 		}
-		:where(.schedule--layout-stops) .schedule__items {
+		:where(.schedule--across) .schedule__items {
 			padding-block: var(--so-space-md);
 			padding-inline: 0 var(--so-space-sm);
 		}
-		:where(.schedule--layout-stops) .schedule__where {
+		:where(.schedule--across) .schedule__where {
 			min-block-size: 2.4em;
 			font-size: calc(var(--so-text-h3-size) * 1.08);
 		}
-		:where(.schedule--layout-stops) .schedule__place {
+		:where(.schedule--across) .schedule__place {
 			font-size: calc(var(--so-text-h3-size) * 1.08);
 		}
 		/* A day with a word and nothing else runs across under the others. */
-		.schedule__day:where(.schedule--layout-stops *):where(:not(:has(.schedule__time, .schedule__details, .schedule__where))) {
+		.schedule__day:where(.schedule--across *):where(:not(.schedule__day--bare):not(:has(.schedule__time, .schedule__details, .schedule__where))) {
 			grid-column: 1 / -1;
-			grid-template-columns: auto minmax(0, 1fr);
+			grid-template-columns: fit-content(40%) minmax(0, 1fr);
+			grid-template-rows: auto;
 			align-items: baseline;
 			column-gap: var(--so-space-sm);
 		}
 		/* On the week's own ground it takes that ground's ink. */
-		.schedule__day-heading:where(.schedule--layout-stops .schedule__day:not(:has(.schedule__time, .schedule__details, .schedule__where)) *) {
+		.schedule__day-heading:where(.schedule--across .schedule__day:not(:has(.schedule__time, .schedule__details, .schedule__where)) *) {
 			color: var(--so-color-accent);
 			padding-block: 0;
 		}
-		.schedule__day-heading:where(.schedule--layout-stops .schedule__day:not(:has(.schedule__time, .schedule__details, .schedule__where)) *)::before {
+		.schedule__day-heading:where(.schedule--across .schedule__day:not(:has(.schedule__time, .schedule__details, .schedule__where)) *)::before {
 			content: none;
 		}
-		.schedule__items:where(.schedule--layout-stops .schedule__day:not(:has(.schedule__time, .schedule__details, .schedule__where)) *) {
+		.schedule__items:where(.schedule--across .schedule__day:not(:has(.schedule__time, .schedule__details, .schedule__where)) *) {
 			padding-block: 0;
 		}
 	}
@@ -1693,5 +1774,8 @@
 	:where(.schedule--layout-story) :is(.schedule__day-heading, .schedule__time, .schedule__title) {
 		font-style: italic;
 		color: var(--schedule-label);
+	}
+	:where(.schedule--layout-story) .schedule__place::before {
+		content: none;
 	}
 </style>

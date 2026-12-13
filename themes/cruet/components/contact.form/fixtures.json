@@ -312,10 +312,10 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A line on how the answers are used, with a link to the "
+							"text": "We use these details to reply to your enquiry. "
 						},
 						{
-							"text": "privacy policy",
+							"text": "Privacy policy",
 							"link": {
 								"type": "url",
 								"target": "https://example.com/privacy"
@@ -328,8 +328,8 @@
 				}
 			],
 			"submitLabel": "Send message",
-			"successMessage": "A sentence that says the message was sent and what happens next.",
-			"errorMessage": "A sentence that says the message was not sent and what to do instead."
+			"successMessage": "Your message has reached the kitchen.",
+			"errorMessage": "We couldn’t send your request. Please try again or call the kitchen."
 		}
 	},
 	"long-labels": {
@@ -1290,6 +1290,411 @@
 		},
 		"variants": {
 			"layout": "table"
+		}
+	},
+	"all-fields": {
+		"variants": {
+			"layout": "brief",
+			"tone": "inverse"
+		},
+		"props": {
+			"provider": "netlify",
+			"formName": "event-question",
+			"fields": [
+				{
+					"id": "f-name",
+					"type": "text",
+					"name": "name",
+					"label": "Name",
+					"required": true,
+					"group": "Your details"
+				},
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"label": "Email",
+					"required": true
+				},
+				{
+					"id": "f-phone",
+					"type": "tel",
+					"name": "phone",
+					"label": "Phone",
+					"required": false
+				},
+				{
+					"id": "f-venue",
+					"type": "url",
+					"name": "venue",
+					"label": "Link to the venue",
+					"required": false,
+					"group": "Date and venue"
+				},
+				{
+					"id": "f-guests",
+					"type": "number",
+					"name": "guests",
+					"label": "Number of guests",
+					"required": false,
+					"minNumber": "1",
+					"maxNumber": "125"
+				},
+				{
+					"id": "f-day",
+					"type": "date",
+					"name": "day",
+					"label": "Day of the event",
+					"required": false
+				},
+				{
+					"id": "f-arrival",
+					"type": "time",
+					"name": "arrival",
+					"label": "Arrival time",
+					"required": false
+				},
+				{
+					"id": "f-meal",
+					"type": "choice",
+					"name": "meal",
+					"label": "Meal",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Lunch",
+							"value": "choice-1"
+						},
+						{
+							"id": "choice-2",
+							"label": "Dinner",
+							"value": "choice-2"
+						}
+					],
+					"group": "Service"
+				},
+				{
+					"id": "f-equipment",
+					"type": "checkboxes",
+					"name": "equipment",
+					"label": "What should we bring?",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Linen and tableware",
+							"value": "choice-1"
+						},
+						{
+							"id": "choice-2",
+							"label": "Chairs",
+							"value": "choice-2"
+						},
+						{
+							"id": "choice-3",
+							"label": "Serving tables",
+							"value": "choice-3"
+						}
+					]
+				},
+				{
+					"id": "f-room",
+					"type": "select",
+					"name": "room",
+					"label": "Where shall we serve?",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Indoors",
+							"value": "choice-1"
+						},
+						{
+							"id": "choice-2",
+							"label": "Outdoors",
+							"value": "choice-2"
+						}
+					]
+				},
+				{
+					"id": "f-note",
+					"type": "textarea",
+					"name": "note",
+					"label": "Notes for the team",
+					"required": false
+				},
+				{
+					"id": "f-copy",
+					"type": "checkbox",
+					"name": "copy",
+					"label": "Send me a copy of my enquiry",
+					"required": false
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to reply to your enquiry. "
+						},
+						{
+							"text": "Privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-fields": {
+		"props": {
+			"fields": [],
+			"lead": "",
+			"heading": "",
+			"eyebrow": "",
+			"privacyNotice": []
+		}
+	},
+	"single-field": {
+		"variants": {
+			"tone": "muted",
+			"layout": "order"
+		},
+		"props": {
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"label": "Email",
+					"required": true
+				}
+			],
+			"submitLabel": "Send me the next menu",
+			"heading": "The next supper menu",
+			"eyebrow": "",
+			"lead": "Get the menu by email when we open the next sitting.",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your email to send the menu. "
+						},
+						{
+							"text": "Privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		}
+	},
+	"labels-cleared": {
+		"variants": {
+			"tone": "muted",
+			"layout": "poster"
+		},
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"submitLabel": "   ",
+			"provider": "web3forms",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"label": "",
+					"required": true,
+					"placeholder": "Email"
+				},
+				{
+					"id": "f-frequency",
+					"type": "choice",
+					"name": "frequency",
+					"label": "",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Weekly",
+							"value": "choice-1"
+						},
+						{
+							"id": "choice-2",
+							"label": "Monthly",
+							"value": "choice-2"
+						}
+					]
+				},
+				{
+					"id": "f-copy",
+					"type": "checkbox",
+					"name": "copy",
+					"label": "",
+					"required": false
+				}
+			]
+		}
+	},
+	"arabic-choices": {
+		"lang": "ar",
+		"variants": {
+			"layout": "poster",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "الاستفسارات",
+			"lead": "",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"label": "البريد الإلكتروني",
+					"required": true
+				},
+				{
+					"id": "f-meal",
+					"type": "choice",
+					"name": "meal",
+					"label": "الوجبة",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "الغداء",
+							"value": "choice-1"
+						},
+						{
+							"id": "choice-2",
+							"label": "العشاء",
+							"value": "choice-2"
+						}
+					]
+				},
+				{
+					"id": "f-newsletter",
+					"type": "checkbox",
+					"name": "newsletter",
+					"label": "أرغب في تلقي أخبار المطعم",
+					"required": false
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم عنوانك للرد على رسالتك. "
+						},
+						{
+							"text": "سياسة الخصوصية",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"submitLabel": "أرسل الرسالة"
+		}
+	},
+	"table-request": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to reply to your enquiry. "
+						},
+						{
+							"text": "Privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"submitLabel": "Send table request",
+			"successMessage": "Your message has reached the kitchen.",
+			"errorMessage": "We couldn’t send your request. Please try again or call the kitchen.",
+			"eyebrow": "Dinner service",
+			"heading": "Request a table",
+			"lead": "We’ll reply by email to confirm a time.",
+			"fields": [
+				{
+					"id": "name",
+					"name": "name",
+					"type": "text",
+					"label": "Your name",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "email",
+					"name": "email",
+					"type": "email",
+					"label": "Email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "guests",
+					"name": "guests",
+					"type": "number",
+					"label": "Guests",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "day",
+					"name": "day",
+					"type": "date",
+					"label": "Preferred date",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "hour",
+					"name": "hour",
+					"type": "time",
+					"label": "Time",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "reservation"
 		}
 	}
 }

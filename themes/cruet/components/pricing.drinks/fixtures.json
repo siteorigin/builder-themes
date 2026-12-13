@@ -1,0 +1,512 @@
+{
+	"coffee": {
+		"props": {
+			"firstLabel": "Cup",
+			"secondLabel": "Mug",
+			"thirdLabel": "",
+			"heading": "Coffee bar",
+			"eyebrow": "Morning Crumb",
+			"lead": "Order at the counter and take a seat.",
+			"note": "Oat milk is available on request.",
+			"actionLabel": "See the breakfast menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/breakfast"
+			},
+			"items": [
+				{
+					"id": "drink-1",
+					"group": "Coffee",
+					"name": "Filter coffee",
+					"detail": "Roasted for us each week.",
+					"first": "$3",
+					"second": "$4",
+					"third": ""
+				},
+				{
+					"id": "drink-2",
+					"group": "",
+					"name": "Flat white",
+					"detail": "A double shot with steamed milk.",
+					"first": "$4.50",
+					"second": "$5",
+					"third": ""
+				},
+				{
+					"id": "drink-3",
+					"group": "",
+					"name": "Espresso",
+					"detail": "",
+					"first": "$3",
+					"second": "",
+					"third": ""
+				},
+				{
+					"id": "drink-4",
+					"group": "Cold",
+					"name": "Iced latte",
+					"detail": "Cold milk, ice and a double shot.",
+					"first": "",
+					"second": "$6",
+					"third": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "muted"
+		}
+	},
+	"after-dark": {
+		"props": {
+			"firstLabel": "Glass · 125 ml",
+			"secondLabel": "Carafe · 500 ml",
+			"thirdLabel": "Bottle · 750 ml",
+			"eyebrow": "From the cellar",
+			"heading": "Wine by the glass",
+			"lead": "Try a glass with a small plate. The team can pour a taste first.",
+			"note": "Our smaller glass is 125 ml."
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		}
+	},
+	"one-measure": {
+		"props": {
+			"items": [
+				{
+					"id": "drink-1",
+					"group": "",
+					"name": "Bergamot and bay soda",
+					"detail": "A garden sprig and plenty of ice.",
+					"first": "£4.50",
+					"second": "",
+					"third": ""
+				}
+			],
+			"firstLabel": "Tall glass",
+			"heading": "House soda",
+			"eyebrow": ""
+		},
+		"variants": {
+			"layout": "card"
+		}
+	},
+	"two-measures": {
+		"props": {
+			"items": [
+				{
+					"id": "drink-1",
+					"group": "",
+					"name": "Still lemonade",
+					"detail": "",
+					"first": "£4",
+					"second": "",
+					"third": "£9"
+				},
+				{
+					"id": "drink-2",
+					"group": "",
+					"name": "Apple and sage",
+					"detail": "",
+					"first": "£4.50",
+					"second": "",
+					"third": "£10"
+				}
+			],
+			"firstLabel": "Glass",
+			"thirdLabel": "Jug",
+			"heading": "By the jug",
+			"eyebrow": ""
+		}
+	},
+	"bottle-only": {
+		"props": {
+			"items": [
+				{
+					"id": "drink-3",
+					"group": "",
+					"name": "Etna Bianco",
+					"detail": "Sicily · Carricante from the eastern slopes",
+					"first": "",
+					"second": "",
+					"third": "$52"
+				}
+			],
+			"heading": "Cellar selection"
+		},
+		"variants": {
+			"layout": "rail"
+		}
+	},
+	"no-labels": {
+		"props": {
+			"firstLabel": "",
+			"secondLabel": " ",
+			"thirdLabel": "",
+			"note": "Ask us about prices at the bar."
+		}
+	},
+	"unpriced": {
+		"props": {
+			"showPrices": false
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "inverse"
+		}
+	},
+	"no-prices": {
+		"props": {
+			"firstLabel": "Cup",
+			"secondLabel": "Mug",
+			"thirdLabel": "",
+			"heading": "Coffee bar",
+			"eyebrow": "Morning Crumb",
+			"lead": "Order at the counter and take a seat.",
+			"note": "Oat milk is available on request.",
+			"actionLabel": "See the breakfast menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/breakfast"
+			},
+			"items": [
+				{
+					"id": "drink-1",
+					"group": "Coffee",
+					"name": "Filter coffee",
+					"detail": "Roasted for us each week.",
+					"first": "",
+					"second": "",
+					"third": ""
+				},
+				{
+					"id": "drink-2",
+					"group": "",
+					"name": "Flat white",
+					"detail": "A double shot with steamed milk.",
+					"first": "",
+					"second": "",
+					"third": ""
+				},
+				{
+					"id": "drink-3",
+					"group": "",
+					"name": "Espresso",
+					"detail": "",
+					"first": "",
+					"second": "",
+					"third": ""
+				},
+				{
+					"id": "drink-4",
+					"group": "Cold",
+					"name": "Iced latte",
+					"detail": "Cold milk, ice and a double shot.",
+					"first": "",
+					"second": "",
+					"third": ""
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"headingLevel": "h3"
+		},
+		"variants": {
+			"layout": "rail"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"firstLabel": "Glass · 125 ml",
+			"secondLabel": "Carafe · 500 ml",
+			"thirdLabel": "Bottle · 750 ml",
+			"heading": "A selection from the old vines on the foothills of the mountains",
+			"eyebrow": "From the cellar this weekend",
+			"lead": "Visit us at the long table on Friday after five. We open three bottles each week and pour them alongside a selection of small plates from the kitchen.",
+			"items": [
+				{
+					"id": "drink-1",
+					"group": "The last of the cellar selection for the long weekend",
+					"name": "TheLastBottleOfTheVerySmallHarvestOverTheHill",
+					"detail": "A long description with the name of the winemaker, vineyard and year.",
+					"first": "NZ$1,255.50",
+					"second": "Ask us about half carafes",
+					"third": "NZ$1,250,000.00"
+				},
+				{
+					"id": "drink-2",
+					"group": "",
+					"name": "Chenin Blanc",
+					"detail": "Swartland · Quince, pear and a little spice",
+					"first": "$11",
+					"second": "$29",
+					"third": "$44"
+				},
+				{
+					"id": "drink-3",
+					"group": "",
+					"name": "Etna Bianco",
+					"detail": "Sicily · Carricante from the eastern slopes",
+					"first": "",
+					"second": "",
+					"third": "$52"
+				},
+				{
+					"id": "drink-4",
+					"group": "Red",
+					"name": "Cinsault",
+					"detail": "Stellenbosch · Chilled, with a sour cherry edge",
+					"first": "$10",
+					"second": "$27",
+					"third": "$40"
+				}
+			],
+			"note": "Prices include service.\nPlease speak to our team if you would like a smaller glass."
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "muted"
+		},
+		"overrides": {
+			"menu": {
+				"base": {
+					"var:priceShare": 56
+				}
+			}
+		}
+	},
+	"short-figures": {
+		"props": {
+			"firstLabel": "Regular",
+			"secondLabel": "Large",
+			"thirdLabel": "",
+			"heading": "Coffee bar",
+			"eyebrow": "Morning Crumb",
+			"lead": "Order at the counter and take a seat.",
+			"note": "Oat milk is available on request.",
+			"actionLabel": "See the breakfast menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/breakfast"
+			},
+			"items": [
+				{
+					"id": "drink-1",
+					"group": "Coffee",
+					"name": "Filter coffee",
+					"detail": "Roasted for us each week.",
+					"first": "$3",
+					"second": "$4",
+					"third": ""
+				},
+				{
+					"id": "drink-2",
+					"group": "",
+					"name": "Flat white",
+					"detail": "A double shot with steamed milk.",
+					"first": "$4.50",
+					"second": "$5",
+					"third": ""
+				},
+				{
+					"id": "drink-3",
+					"group": "",
+					"name": "Espresso",
+					"detail": "",
+					"first": "$3",
+					"second": "",
+					"third": ""
+				},
+				{
+					"id": "drink-4",
+					"group": "Cold",
+					"name": "Iced latte",
+					"detail": "Cold milk, ice and a double shot.",
+					"first": "",
+					"second": "$6",
+					"third": ""
+				}
+			]
+		},
+		"overrides": {
+			"menu": {
+				"base": {
+					"var:priceShare": 34
+				}
+			}
+		}
+	},
+	"narrow-card": {
+		"props": {
+			"firstLabel": "Glass · 125 ml",
+			"secondLabel": "Carafe · 500 ml",
+			"thirdLabel": "Bottle · 750 ml"
+		},
+		"variants": {
+			"layout": "card"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "420px"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "المقهى",
+			"heading": "المشروبات الساخنة",
+			"firstLabel": "فنجان صغير",
+			"secondLabel": "كوب",
+			"thirdLabel": "إبريق",
+			"items": [
+				{
+					"id": "drink-1",
+					"group": "الشاي",
+					"name": "شاي بالنعناع",
+					"detail": "نعناع طازج من الحديقة",
+					"first": "١٢ ر.س.",
+					"second": "١٨ ر.س.",
+					"third": "٣٢ ر.س."
+				},
+				{
+					"id": "drink-2",
+					"group": "",
+					"name": "شاي أسود",
+					"detail": "",
+					"first": "",
+					"second": "١٨ ر.س.",
+					"third": ""
+				},
+				{
+					"id": "drink-3",
+					"group": "القهوة",
+					"name": "قهوة عربية",
+					"detail": "تقدم مع التمر",
+					"first": "١٥ ر.س.",
+					"second": "",
+					"third": "٢٥ ر.س."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"items": [
+				{
+					"id": "drink-1",
+					"group": "No price alone",
+					"name": "  ",
+					"detail": "Not a drink",
+					"first": "$200",
+					"second": "",
+					"third": ""
+				},
+				{
+					"id": "drink-2",
+					"group": "Fizz",
+					"name": "Elderflower",
+					"detail": "Mint and lime",
+					"first": "",
+					"second": "",
+					"third": "£8"
+				},
+				{
+					"id": "drink-3",
+					"group": "",
+					"name": "Seasonal cordial",
+					"detail": "Ask at the counter.",
+					"first": "",
+					"second": "",
+					"third": ""
+				}
+			],
+			"actionLabel": "Menu"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"heading": "",
+			"eyebrow": "",
+			"actionLabel": "Menu"
+		}
+	},
+	"full-list": {
+		"props": {
+			"items": [
+				{"id": "drink-1", "group": "Selection 1", "name": "Picpoul de Pinet · 2024", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-2", "group": "", "name": "Chenin Blanc · 2024", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-3", "group": "", "name": "Etna Bianco · 2024", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-4", "group": "", "name": "Cinsault · 2024", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-5", "group": "", "name": "Garnacha · 2024", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-6", "group": "", "name": "Picpoul de Pinet · 2023", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-7", "group": "", "name": "Chenin Blanc · 2023", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-8", "group": "", "name": "Etna Bianco · 2023", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-9", "group": "", "name": "Cinsault · 2023", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-10", "group": "", "name": "Garnacha · 2023", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-11", "group": "Selection 2", "name": "Picpoul de Pinet · 2022", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-12", "group": "", "name": "Chenin Blanc · 2022", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-13", "group": "", "name": "Etna Bianco · 2022", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-14", "group": "", "name": "Cinsault · 2022", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-15", "group": "", "name": "Garnacha · 2022", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-16", "group": "", "name": "Picpoul de Pinet · 2021", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-17", "group": "", "name": "Chenin Blanc · 2021", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-18", "group": "", "name": "Etna Bianco · 2021", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-19", "group": "", "name": "Cinsault · 2021", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-20", "group": "", "name": "Garnacha · 2021", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-21", "group": "Selection 3", "name": "Picpoul de Pinet · 2020", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-22", "group": "", "name": "Chenin Blanc · 2020", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-23", "group": "", "name": "Etna Bianco · 2020", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-24", "group": "", "name": "Cinsault · 2020", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-25", "group": "", "name": "Garnacha · 2020", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-26", "group": "", "name": "Picpoul de Pinet · 2019", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-27", "group": "", "name": "Chenin Blanc · 2019", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-28", "group": "", "name": "Etna Bianco · 2019", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-29", "group": "", "name": "Cinsault · 2019", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-30", "group": "", "name": "Garnacha · 2019", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-31", "group": "Selection 4", "name": "Picpoul de Pinet · 2018", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-32", "group": "", "name": "Chenin Blanc · 2018", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-33", "group": "", "name": "Etna Bianco · 2018", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-34", "group": "", "name": "Cinsault · 2018", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-35", "group": "", "name": "Garnacha · 2018", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-36", "group": "", "name": "Picpoul de Pinet · 2017", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-37", "group": "", "name": "Chenin Blanc · 2017", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-38", "group": "", "name": "Etna Bianco · 2017", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-39", "group": "", "name": "Cinsault · 2017", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-40", "group": "", "name": "Garnacha · 2017", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-41", "group": "Selection 5", "name": "Picpoul de Pinet · 2016", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-42", "group": "", "name": "Chenin Blanc · 2016", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-43", "group": "", "name": "Etna Bianco · 2016", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-44", "group": "", "name": "Cinsault · 2016", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-45", "group": "", "name": "Garnacha · 2016", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-46", "group": "", "name": "Picpoul de Pinet · 2015", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-47", "group": "", "name": "Chenin Blanc · 2015", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-48", "group": "", "name": "Etna Bianco · 2015", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-49", "group": "", "name": "Cinsault · 2015", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-50", "group": "", "name": "Garnacha · 2015", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-51", "group": "Selection 6", "name": "Picpoul de Pinet · 2014", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-52", "group": "", "name": "Chenin Blanc · 2014", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-53", "group": "", "name": "Etna Bianco · 2014", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-54", "group": "", "name": "Cinsault · 2014", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-55", "group": "", "name": "Garnacha · 2014", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"},
+				{"id": "drink-56", "group": "", "name": "Picpoul de Pinet · 2013", "detail": "Languedoc · Lemon peel and a sea-salt finish", "first": "$9", "second": "$24", "third": "$36"},
+				{"id": "drink-57", "group": "", "name": "Chenin Blanc · 2013", "detail": "Swartland · Quince, pear and a little spice", "first": "$11", "second": "$29", "third": "$44"},
+				{"id": "drink-58", "group": "", "name": "Etna Bianco · 2013", "detail": "Sicily · Carricante from the eastern slopes", "first": "", "second": "", "third": "$52"},
+				{"id": "drink-59", "group": "", "name": "Cinsault · 2013", "detail": "Stellenbosch · Chilled, with a sour cherry edge", "first": "$10", "second": "$27", "third": "$40"},
+				{"id": "drink-60", "group": "", "name": "Garnacha · 2013", "detail": "Sierra de Gredos · Wild herbs and red fruit", "first": "$12", "second": "$32", "third": "$48"}
+			]
+		}
+	}
+}

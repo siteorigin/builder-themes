@@ -46,9 +46,9 @@ export const NOTICE_LAYOUT = collectionLayout(
       b.text('news', 'p', { $entry: 'excerpt' }, { name: 'The news', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.h3'), marginBlockStart: tok('space.md'), customCss: 'text-wrap: balance' } }),
       b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { textStyle: tok('text.body'), marginBlockStart: tok('space.md'), maxWidth: '32rem', customCss: 'text-wrap: pretty' } }),
       b.image('picture', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '16/9', objectFit: 'cover', marginBlockStart: tok('space.lg') } }),
-      b.el('meta', 'p', { name: 'Date and category', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, justify: 'center', columnGap: tok('space.md'), marginBlockStart: tok('space.md'), textStyle: tok('text.small'), customCss: `color: ${QUIET}` } } }, [
+      b.el('meta', 'div', { name: 'Date and category', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, justify: 'center', columnGap: tok('space.md'), marginBlockStart: tok('space.md'), textStyle: tok('text.small'), customCss: `color: ${QUIET}` } } }, [
         b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } }),
-        b.text('category', 'span', { $entry: 'categories' }, { name: 'Category', when: { $entry: 'categories' } })
+        b.rich('category', { $entry: 'categories.links' }, { name: 'Categories', when: { $entry: 'categories.links' } })
       ])
     ];
     const link = (id: string, field: string, name: string) => b.link(id, { $entry: field }, { $entry: `${field}.label` }, 'link', { name, when: { $entry: field }, styles: { textAlign: 'center', customCss: TAP_TARGET } });

@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "The opening of an inner page: its title and description, with optional links, facts and a picture. Layouts: a ruled title, a centered title page, beside a picture, a wide picture, a poster and a counter board.",
+	"description": "Open an inner page with its title, a breadcrumb, jump links and up to eight facts. Set the words on a menu cover, a counter board, a painted building or the doors of a food truck.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -20,7 +20,8 @@
 			"label": "Eyebrow",
 			"default": "The menu",
 			"sampleDefault": true,
-			"description": "In the Street corner layout, the building's number, painted on its narrow face."
+			"description": "A brief line above the title. On the street corner this becomes the house number.",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
@@ -72,11 +73,11 @@
 			"label": "Links on this page",
 			"itemLabel": "Link",
 			"fields": {
-				"label": {
+				"linkLabel": {
 					"type": "string",
 					"label": "Label",
-					"default": "Section",
-					"sampleDefault": true
+					"default": "",
+					"maxLength": 90
 				},
 				"link": {
 					"type": "link",
@@ -84,13 +85,14 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Give this link a label and a destination to show it."
 				}
 			},
 			"default": [],
 			"max": 8,
-			"titleField": "label",
-			"description": "A row of links under the description, each to a section further down the page (Dinner, Weekend lunch), for a long page with several parts. Each shows once it has a label and a destination."
+			"titleField": "linkLabel",
+			"description": "Jump to sections of a long page such as Dinner or Weekend lunch. On the back of the truck, the first two links are doors and the rest sit below them."
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
@@ -108,13 +110,16 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Open"
+					"default": "Open",
+					"maxLength": 50
 				},
 				"text": {
 					"type": "string",
 					"label": "Fact",
 					"default": "Tuesday to Sunday, from 5 pm",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 220,
+					"description": "Leave this empty to omit this fact, including its label."
 				},
 				"link": {
 					"type": "link",
@@ -127,7 +132,23 @@
 			},
 			"default": [],
 			"max": 8,
-			"titleField": "label"
+			"titleField": "text"
+		},
+		"showTruckLabels": {
+			"type": "boolean",
+			"label": "Paint labels above the details",
+			"group": "Facts",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rear"
+					}
+				}
+			],
+			"default": false,
+			"description": "Show a label such as Office or Kitchen next to each number. Otherwise only screen readers announce the labels."
 		},
 		"image": {
 			"type": "image",
@@ -138,12 +159,39 @@
 			},
 			"group": "Media",
 			"description": "A photograph of the food, the room or the work. The layout says where it goes: beside the title, across the page before it, or under it. Left empty, the title takes the room."
+		},
+		"chairPicture": {
+			"type": "enum",
+			"label": "Chair picture",
+			"description": "Place words beside a chair cut from a 16:7 photograph with clear space either side of it. Other pictures sit above the words.",
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "chair"
+					}
+				}
+			],
+			"options": [
+				{
+					"value": "auto",
+					"label": "Allow space for the chair"
+				},
+				{
+					"value": "above",
+					"label": "Always set the picture above"
+				}
+			],
+			"default": "auto"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"links.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -183,7 +231,7 @@
 				{
 					"kind": "element",
 					"id": "facts",
-					"tag": "dl",
+					"tag": "ul",
 					"when": {
 						"$prop": "facts"
 					},
@@ -196,12 +244,12 @@
 								{
 									"kind": "element",
 									"id": "fact",
-									"tag": "div",
+									"tag": "li",
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-fact-label",
-											"tag": "dt",
+											"id": "factLabel",
+											"tag": "p",
 											"text": {
 												"$item": "label"
 											},
@@ -210,14 +258,83 @@
 											}
 										},
 										{
-											"kind": "text",
-											"id": "md-fact-text",
-											"tag": "dd",
-											"text": {
-												"$item": "text"
-											},
+											"kind": "element",
+											"tag": "p",
+											"id": "factText",
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-linked",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "text"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "link"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-plain",
+													"tag": "span",
+													"text": {
+														"$item": "text"
+													},
+													"unless": {
+														"$item": "link"
+													}
+												}
+											]
+										}
+									],
+									"when": {
+										"$item": "text"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "links",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "jumps",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-link",
+									"list": "links",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-link-item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "link",
+													"id": "jump",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "link"
+													}
+												}
+											],
 											"when": {
-												"$item": "text"
+												"$item": "linkLabel"
 											}
 										}
 									]
@@ -260,6 +377,30 @@
 						{
 							"value": 52,
 							"label": "Wide"
+						}
+					]
+				},
+				"wallSplit": {
+					"css": "--intro-wall-split",
+					"kind": "number",
+					"label": "Building corner",
+					"description": "Position of the corner from the left of the photograph, as a percentage of the street frontage.",
+					"min": 22,
+					"max": 45,
+					"step": 1,
+					"default": 29,
+					"presets": [
+						{
+							"label": "Narrow",
+							"value": 23
+						},
+						{
+							"label": "Lane",
+							"value": 29
+						},
+						{
+							"label": "Broad",
+							"value": 40
 						}
 					]
 				}
@@ -441,6 +582,21 @@
 				"columnGap"
 			]
 		},
+		"jump": {
+			"nodeId": "jump",
+			"label": "Page link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"links": {
+			"nodeId": "links",
+			"label": "Link area",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"facts": {
 			"nodeId": "facts",
 			"label": "Facts",
@@ -453,6 +609,22 @@
 			"label": "Facts (each)",
 			"styleControls": [
 				"paddingInline"
+			]
+		},
+		"factLabel": {
+			"nodeId": "factLabel",
+			"label": "Fact labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"factText": {
+			"nodeId": "factText",
+			"label": "Fact text",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"factsStrip": {
@@ -600,5 +772,24 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"links.linkLabel": {
+			"has": [
+				"links.link"
+			],
+			"parts": [
+				[
+					"links",
+					"jumps",
+					"jump"
+				]
+			]
+		},
+		"facts.label": {
+			"has": [
+				"facts.text"
+			]
+		}
+	}
 }

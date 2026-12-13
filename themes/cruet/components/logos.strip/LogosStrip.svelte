@@ -6,11 +6,15 @@
 	 * drawn at all, label included. It is still: Cruet has no ticker, so nothing moves.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
 		heading = 'Suppliers we cook with',
 		logos,
+		showNames = false,
+		variant_layout = 'wrap',
+		so_editing = false,
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -20,28 +24,42 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// An unnamed logo may still be useful. A link needs words to describe its destination.
+	const filled = (logo) => so_editing || has(logo?.name) || has(logo?.logo);
+	const named = (logo) => has(logo.name) || (has(logo.logo) && !logo.logo.decorative && has(logo.logo.alt));
+	const visible = $derived((logos ?? []).some(filled));
 </script>
 
-{#if has(logos)}
+{#if visible || so_editing}
 	<section
-		class={['logos', 'so-section', `logos--tone-${variant_tone}`, so_o?.root, className]}
+		class={['logos', 'so-section', `logos--tone-${variant_tone}`, `logos--layout-${variant_layout}`, so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
-		<div class={['logos__inner', so_o?.container]}>
+		<div class={['logos__inner', has(heading) && variant_layout === 'wrap' && 'logos__inner--split', so_o?.container]}>
 			{#if has(heading)}
 				<div class={['logos__label', so_o?.labelColumn]}>
 					<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>
 				</div>
 			{/if}
-			<ul class={['logos__row', so_o?.row]}>
-				{#each logos as logo (logo.id)}
-					<li class="logos__item">
-						{#if has(logo.logo)}
-							<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 100vw" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-						{:else}
-							<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-						{/if}
-					</li>
+			<ul class={['logos__row', so_o?.row]} role="list">
+				{#each logos ?? [] as logo (logo.id)}
+					{#if filled(logo)}
+						<li class="logos__item">
+							<SoLink card="span" link={named(logo) ? logo.link : null} class="logos__supplier">
+								{#if has(logo.logo)}
+									<SoImage image={logo.logo} fallbackAlt={logo.name} aria-hidden={has(logo.name) ? 'true' : undefined}
+										sizes="auto, 9rem" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+								{/if}
+								{#if has(logo.name) || so_editing}
+									<span data-so-text={so_text?.('logos.name', logo.id)}
+										class={['logos__wordmark', has(logo.logo) && !showNames && 'so-visually-hidden', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>
+										{logo.name}
+									</span>
+								{/if}
+							</SoLink>
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		</div>
@@ -74,6 +92,8 @@
 
 	/* A compact band: the one strip a page can lose without noticing (DESIGN 3.3). */
 	.logos {
+		container-type: inline-size;
+		min-inline-size: 0;
 		align-content: center;
 		padding-block: var(--so-space-xl);
 	}
@@ -102,6 +122,7 @@
 		margin-block-start: var(--so-space-xs);
 	}
 	.logos__heading {
+		margin: 0;
 		color: var(--logos-name);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -111,34 +132,79 @@
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 
-	/* The names run as one line of type, wrapping like text, each parted from the next by a small olive diamond. */
+	/* Each diamond sits in the gap before its name. When the line wraps it falls just
+	   outside the row, with room inside the clip for the focus ring on the first link. */
 	.logos__row {
+		--logos-gap: 9;
+		--logos-space: max(var(--so-space-lg), calc(var(--logos-gap) * 0.25rem));
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
-		min-width: 0;
+		align-items: center;
+		gap: var(--so-space-xs) var(--logos-space);
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	:where(.logos--layout-wrap) .logos__row {
+		overflow: clip;
+		overflow-clip-margin: 6px;
 	}
 	.logos__item {
-		display: inline-block;
-		max-width: 100%;
+		position: relative;
+		min-inline-size: 0;
+		max-inline-size: 100%;
 	}
-	:where(.logos__item:not(:last-child))::after {
+	:where(.logos--layout-wrap) .logos__item:where(:not(:first-child))::before {
 		content: '';
-		display: inline-block;
+		position: absolute;
+		inset-block-start: calc(50% - var(--so-space-xs) / 2);
+		inset-inline-start: calc((var(--logos-space) + var(--so-space-xs)) / -2);
 		inline-size: var(--so-space-xs);
 		block-size: var(--so-space-xs);
-		margin-inline: var(--so-space-md);
-		vertical-align: middle;
-		transform: rotate(45deg);
+		rotate: 45deg;
 		background: var(--logos-mark);
 	}
-	/* On a phone the names are a list, one to a line, with no mark left hanging at a line's end. */
-	@media (max-width: 479.98px) {
-		.logos__row {
-			display: grid;
-			gap: var(--so-space-xs);
+	:where(.logos__item) :global(.logos__supplier) {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: var(--so-space-xs);
+		max-inline-size: 100%;
+		vertical-align: middle;
+		color: var(--logos-name);
+	}
+	:where(.logos__item) :global(a.logos__supplier) {
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		text-decoration-thickness: 1px;
+	}
+	@media (hover: hover) {
+		:where(.logos__item) :global(a.logos__supplier:where(:hover)) {
+			text-decoration-thickness: 2px;
 		}
-		:where(.logos__item:not(:last-child))::after {
+	}
+	:where(.logos--layout-centered) .logos__inner,
+	:where(.logos--layout-grid) .logos__inner {
+		text-align: center;
+	}
+	:where(.logos--layout-centered) .logos__row {
+		justify-content: center;
+	}
+	:where(.logos--layout-grid) .logos__row {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+		row-gap: var(--so-space-lg);
+	}
+	@container (width < 30rem) {
+		:where(.logos--layout-wrap) .logos__row {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.logos--layout-wrap) .logos__item::before {
 			content: none;
 		}
 	}
@@ -156,34 +222,34 @@
 		display: inline-block;
 		width: auto;
 		height: calc(var(--so-space-xl) + var(--so-space-xs));
-		max-width: 9rem;
+		max-width: min(9rem, 100%);
 		vertical-align: middle;
 		object-fit: contain;
 	}
 
 	/* From tablet the label stands in a rail at the start, its share of what the gutter leaves, the names beside it. */
-	@media (min-width: 768px) {
-		.logos__inner {
+	@container (min-width: 48rem) {
+		.logos__inner--split {
 			display: grid;
 			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--logos-split) / 12) minmax(0, 1fr);
 			align-items: center;
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-sm);
 		}
-		.logos__inner::before,
-		.logos__inner::after {
+		.logos__inner--split::before,
+		.logos__inner--split::after {
 			grid-column: 1 / -1;
 		}
-		.logos__label {
+		:where(.logos__inner--split) .logos__label {
 			grid-column: 1;
 			grid-row: 2;
 			min-width: 0;
 		}
-		.logos__row {
+		:where(.logos__inner--split) .logos__row {
 			grid-column: 2;
 			grid-row: 2;
 		}
-		.logos__inner::after {
+		.logos__inner--split::after {
 			grid-row: 3;
 		}
 	}

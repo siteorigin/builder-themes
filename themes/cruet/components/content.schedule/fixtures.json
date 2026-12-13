@@ -668,7 +668,7 @@
 			},
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			},
 			"linkLabel": "See the menu",
 			"link": {
@@ -741,7 +741,7 @@
 			"headingLevel": "h1",
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			},
 			"linkLabel": "See the menu",
 			"link": {
@@ -840,7 +840,7 @@
 			},
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			},
 			"linkLabel": "See the menu",
 			"link": {
@@ -1329,7 +1329,7 @@
 			},
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			},
 			"linkLabel": "See the menu",
 			"link": {
@@ -1523,7 +1523,7 @@
 			},
 			"image": {
 				"assetId": "@media:truck-side",
-				"alt": "A sample picture"
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
 			}
 		},
 		"variants": {
@@ -1711,7 +1711,7 @@
 			},
 			"image": {
 				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
 			},
 			"linkLabel": "See the menu",
 			"link": {
@@ -1835,6 +1835,893 @@
 					"var:scheduleShare": 5
 				}
 			}
+		}
+	},
+	"stops-dates": {
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "Our usual week. If a stop changes, we post it on the Find us page first.",
+			"items": [
+				{
+					"id": "lunch",
+					"day": "Tuesday 12 September, after the regatta",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "dinner",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Thursday",
+					"time": "5 pm to 9 pm",
+					"title": "Pier Market, evening",
+					"details": "",
+					"place": "Pier Market, Quay Street car park",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "WednesdaysandSaturdaysincludingpublicholidaysatthenorthpier",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Saturday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Weather and changes",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			},
+			"image": {
+				"assetId": "@media:truck-side",
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
+			}
+		},
+		"variants": {
+			"layout": "stops",
+			"tone": "brand"
+		}
+	},
+	"stops-undated": {
+		"props": {
+			"heading": "Sunday market",
+			"items": [
+				{
+					"id": "sunday",
+					"day": "",
+					"time": "From midday",
+					"place": "Outside the boathouse",
+					"title": "Sunday market",
+					"details": "At the end of the path by the water.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "dinner",
+					"day": "",
+					"time": "11:30 am to 2 pm",
+					"title": "Evening service",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"lead": ""
+		},
+		"variants": {
+			"layout": "stops"
+		}
+	},
+	"stops-mixed": {
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "Our usual week. If a stop changes, we post it on the Find us page first.",
+			"items": [
+				{
+					"id": "lunch",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "dinner",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "sunday",
+					"day": "Thursday",
+					"time": "",
+					"place": "",
+					"title": "Closed for repairs",
+					"details": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Friday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "Saturday",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "last",
+					"day": "",
+					"time": "From midday",
+					"place": "Outside the boathouse",
+					"title": "Sunday market",
+					"details": "At the end of the path by the water.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Weather and changes",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			},
+			"image": {
+				"assetId": "@media:truck-side",
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
+			}
+		},
+		"variants": {
+			"layout": "stops",
+			"tone": "brand"
+		}
+	},
+	"stops-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "stops",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "أين تجدنا هذا الأسبوع",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"id": "a",
+					"day": "الخميس 12 يونيو",
+					"time": "11:30–14:00",
+					"title": "سوق الميناء",
+					"details": "وجبة الغداء.",
+					"place": "شارع الرصيف",
+					"actionLabel": "الاتجاهات",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "b",
+					"day": "الخميس 12 يونيو",
+					"time": "17:30–21:00",
+					"title": "ساحة المصنع",
+					"details": "",
+					"place": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"day": "الجمعة",
+					"time": "11:30–14:00",
+					"title": "سوق الميناء",
+					"details": "وجبة الغداء.",
+					"place": "المدخل الشرقي لسوق المدينة القديمة",
+					"actionLabel": "الاتجاهات",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			],
+			"linkLabel": "قائمة الطعام",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"actionLabel": "احجز العربة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": "@media:truck-side",
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
+			}
+		}
+	},
+	"painted-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "painted",
+			"tone": "brand"
+		},
+		"props": {
+			"heading": "أين تجدنا هذا الأسبوع",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"id": "a",
+					"day": "الخميس 12 يونيو",
+					"time": "11:30–14:00",
+					"title": "سوق الميناء",
+					"details": "وجبة الغداء.",
+					"place": "شارع الرصيف",
+					"actionLabel": "الاتجاهات",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "b",
+					"day": "الخميس 12 يونيو",
+					"time": "17:30–21:00",
+					"title": "ساحة المصنع",
+					"details": "",
+					"place": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"day": "الجمعة",
+					"time": "11:30–14:00",
+					"title": "سوق الميناء",
+					"details": "وجبة الغداء.",
+					"place": "المدخل الشرقي لسوق المدينة القديمة",
+					"actionLabel": "الاتجاهات",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			],
+			"linkLabel": "قائمة الطعام",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"actionLabel": "احجز العربة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"vehicle": {
+				"assetId": "@media:truck-side",
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
+			},
+			"image": {
+				"assetId": "@media:table-bread",
+				"alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"
+			}
+		}
+	},
+	"painted-dark": {
+		"variants": {
+			"layout": "painted",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "Our usual week. If a stop changes, we post it on the Find us page first.",
+			"items": [
+				{
+					"id": "w0",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Thursday",
+					"time": "5 pm to 9 pm",
+					"title": "Pier Market, evening",
+					"details": "",
+					"place": "Pier Market, Quay Street car park",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "Friday",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Saturday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Weather and changes",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			},
+			"image": {
+				"assetId": "@media:upright-table",
+				"alt": "A green cloth laid for lunch"
+			},
+			"vehicle": {
+				"assetId": "@media:dish-pasta",
+				"alt": "A bowl of pasta with tomato sauce"
+			}
+		}
+	},
+	"all-cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Write to us",
+			"linkLabel": "Menu",
+			"items": [],
+			"emptyText": "",
+			"emptyActionLabel": "Ask for dates"
+		}
+	},
+	"no-destinations": {
+		"variants": {
+			"layout": "masthead"
+		},
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "",
+			"items": [
+				{
+					"id": "lunch",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Weather and changes",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:truck-side",
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
+			},
+			"linkLabel": "Menu",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"mixed-order": {
+		"props": {
+			"items": [
+				{
+					"id": "lunch",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "two",
+					"day": "  tuesday  ",
+					"time": "5 pm",
+					"title": "Supper",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "dinner",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "after",
+					"day": "Tuesday",
+					"time": "From 6 pm",
+					"title": "Back at the quay",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		}
+	},
+	"full-programme": {
+		"props": {
+			"eyebrow": "Harvest festival",
+			"heading": "Eight days at the market",
+			"lead": "Come to the courtyard for food, workshops and music every day of the festival.",
+			"items": [
+				{"id": "slot-1", "day": "1 September", "time": "08:00", "title": "Bakers’ breakfast"},
+				{"id": "slot-2", "day": "1 September", "time": "09:00", "title": "Market tour"},
+				{"id": "slot-3", "day": "1 September", "time": "10:30", "title": "Coffee and buns"},
+				{"id": "slot-4", "day": "1 September", "time": "11:00", "title": "Flatbread workshop"},
+				{"id": "slot-5", "day": "1 September", "time": "12:00", "title": "Lunch at the long table"},
+				{"id": "slot-6", "day": "1 September", "time": "13:00", "title": "Soup and salad"},
+				{"id": "slot-7", "day": "1 September", "time": "14:00", "title": "Tea and a slice of tart"},
+				{"id": "slot-8", "day": "1 September", "time": "16:00", "title": "After-school cookery"},
+				{"id": "slot-9", "day": "1 September", "time": "18:30", "title": "The supper club"},
+				{"id": "slot-10", "day": "1 September", "time": "20:00", "title": "Music in the courtyard"},
+				{"id": "slot-11", "day": "2 September", "time": "08:00", "title": "Bakers’ breakfast"},
+				{"id": "slot-12", "day": "2 September", "time": "09:00", "title": "Market tour"},
+				{"id": "slot-13", "day": "2 September", "time": "10:30", "title": "Coffee and buns"},
+				{"id": "slot-14", "day": "2 September", "time": "11:00", "title": "Flatbread workshop"},
+				{"id": "slot-15", "day": "2 September", "time": "12:00", "title": "Lunch at the long table"},
+				{"id": "slot-16", "day": "2 September", "time": "13:00", "title": "Soup and salad"},
+				{"id": "slot-17", "day": "2 September", "time": "14:00", "title": "Tea and a slice of tart"},
+				{"id": "slot-18", "day": "2 September", "time": "16:00", "title": "After-school cookery"},
+				{"id": "slot-19", "day": "2 September", "time": "18:30", "title": "The supper club"},
+				{"id": "slot-20", "day": "2 September", "time": "20:00", "title": "Music in the courtyard"},
+				{"id": "slot-21", "day": "3 September", "time": "08:00", "title": "Bakers’ breakfast"},
+				{"id": "slot-22", "day": "3 September", "time": "09:00", "title": "Market tour"},
+				{"id": "slot-23", "day": "3 September", "time": "10:30", "title": "Coffee and buns"},
+				{"id": "slot-24", "day": "3 September", "time": "11:00", "title": "Flatbread workshop"},
+				{"id": "slot-25", "day": "3 September", "time": "12:00", "title": "Lunch at the long table"},
+				{"id": "slot-26", "day": "3 September", "time": "13:00", "title": "Soup and salad"},
+				{"id": "slot-27", "day": "3 September", "time": "14:00", "title": "Tea and a slice of tart"},
+				{"id": "slot-28", "day": "3 September", "time": "16:00", "title": "After-school cookery"},
+				{"id": "slot-29", "day": "3 September", "time": "18:30", "title": "The supper club"},
+				{"id": "slot-30", "day": "3 September", "time": "20:00", "title": "Music in the courtyard"},
+				{"id": "slot-31", "day": "4 September", "time": "08:00", "title": "Bakers’ breakfast"},
+				{"id": "slot-32", "day": "4 September", "time": "09:00", "title": "Market tour"},
+				{"id": "slot-33", "day": "4 September", "time": "10:30", "title": "Coffee and buns"},
+				{"id": "slot-34", "day": "4 September", "time": "11:00", "title": "Flatbread workshop"},
+				{"id": "slot-35", "day": "4 September", "time": "12:00", "title": "Lunch at the long table"},
+				{"id": "slot-36", "day": "4 September", "time": "13:00", "title": "Soup and salad"},
+				{"id": "slot-37", "day": "4 September", "time": "14:00", "title": "Tea and a slice of tart"},
+				{"id": "slot-38", "day": "4 September", "time": "16:00", "title": "After-school cookery"},
+				{"id": "slot-39", "day": "4 September", "time": "18:30", "title": "The supper club"},
+				{"id": "slot-40", "day": "4 September", "time": "20:00", "title": "Music in the courtyard"},
+				{"id": "slot-41", "day": "5 September", "time": "08:00", "title": "Bakers’ breakfast"},
+				{"id": "slot-42", "day": "5 September", "time": "09:00", "title": "Market tour"},
+				{"id": "slot-43", "day": "5 September", "time": "10:30", "title": "Coffee and buns"},
+				{"id": "slot-44", "day": "5 September", "time": "11:00", "title": "Flatbread workshop"},
+				{"id": "slot-45", "day": "5 September", "time": "12:00", "title": "Lunch at the long table"},
+				{"id": "slot-46", "day": "5 September", "time": "13:00", "title": "Soup and salad"},
+				{"id": "slot-47", "day": "5 September", "time": "14:00", "title": "Tea and a slice of tart"},
+				{"id": "slot-48", "day": "5 September", "time": "16:00", "title": "After-school cookery"},
+				{"id": "slot-49", "day": "5 September", "time": "18:30", "title": "The supper club"},
+				{"id": "slot-50", "day": "5 September", "time": "20:00", "title": "Music in the courtyard"},
+				{"id": "slot-51", "day": "6 September", "time": "08:00", "title": "Bakers’ breakfast"},
+				{"id": "slot-52", "day": "6 September", "time": "09:00", "title": "Market tour"},
+				{"id": "slot-53", "day": "6 September", "time": "10:30", "title": "Coffee and buns"},
+				{"id": "slot-54", "day": "6 September", "time": "11:00", "title": "Flatbread workshop"},
+				{"id": "slot-55", "day": "6 September", "time": "12:00", "title": "Lunch at the long table"},
+				{"id": "slot-56", "day": "6 September", "time": "13:00", "title": "Soup and salad"},
+				{"id": "slot-57", "day": "6 September", "time": "14:00", "title": "Tea and a slice of tart"},
+				{"id": "slot-58", "day": "6 September", "time": "16:00", "title": "After-school cookery"},
+				{"id": "slot-59", "day": "6 September", "time": "18:30", "title": "The supper club"},
+				{"id": "slot-60", "day": "6 September", "time": "20:00", "title": "Music in the courtyard"},
+				{"id": "slot-61", "day": "7 September", "time": "08:00", "title": "Bakers’ breakfast"},
+				{"id": "slot-62", "day": "7 September", "time": "09:00", "title": "Market tour"},
+				{"id": "slot-63", "day": "7 September", "time": "10:30", "title": "Coffee and buns"},
+				{"id": "slot-64", "day": "7 September", "time": "11:00", "title": "Flatbread workshop"},
+				{"id": "slot-65", "day": "7 September", "time": "12:00", "title": "Lunch at the long table"},
+				{"id": "slot-66", "day": "7 September", "time": "13:00", "title": "Soup and salad"},
+				{"id": "slot-67", "day": "7 September", "time": "14:00", "title": "Tea and a slice of tart"},
+				{"id": "slot-68", "day": "7 September", "time": "16:00", "title": "After-school cookery"},
+				{"id": "slot-69", "day": "7 September", "time": "18:30", "title": "The supper club"},
+				{"id": "slot-70", "day": "7 September", "time": "20:00", "title": "Music in the courtyard"},
+				{"id": "slot-71", "day": "8 September", "time": "08:00", "title": "Bakers’ breakfast"},
+				{"id": "slot-72", "day": "8 September", "time": "09:00", "title": "Market tour"},
+				{"id": "slot-73", "day": "8 September", "time": "10:30", "title": "Coffee and buns"},
+				{"id": "slot-74", "day": "8 September", "time": "11:00", "title": "Flatbread workshop"},
+				{"id": "slot-75", "day": "8 September", "time": "12:00", "title": "Lunch at the long table"},
+				{"id": "slot-76", "day": "8 September", "time": "13:00", "title": "Soup and salad"},
+				{"id": "slot-77", "day": "8 September", "time": "14:00", "title": "Tea and a slice of tart"},
+				{"id": "slot-78", "day": "8 September", "time": "16:00", "title": "After-school cookery"},
+				{"id": "slot-79", "day": "8 September", "time": "18:30", "title": "The supper club"},
+				{"id": "slot-80", "day": "8 September", "time": "20:00", "title": "Music in the courtyard"}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"stops-seven": {
+		"props": {
+			"eyebrow": "Flatbreads from the hatch",
+			"heading": "Where to find the truck each week",
+			"headingLevel": "h1",
+			"lead": "Our usual week. If a stop changes, we post it on the Find us page first.",
+			"items": [
+				{
+					"id": "mon",
+					"day": "Monday",
+					"time": "11:30 am to 2 pm",
+					"title": "The old station",
+					"details": "",
+					"place": "Platform Yard",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w0",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Thursday",
+					"time": "5 pm to 9 pm",
+					"title": "Pier Market, evening",
+					"details": "",
+					"place": "Pier Market, Quay Street car park",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "Friday",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Saturday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "sun",
+					"day": "Sunday",
+					"time": "11 am to 3 pm",
+					"title": "Along the canal",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Bridge Road, south bank",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Weather and changes",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			},
+			"image": {
+				"assetId": "@media:truck-side",
+				"alt": "A dark red food truck seen from the side, its hatch open under a cream awning"
+			}
+		},
+		"variants": {
+			"layout": "stops",
+			"tone": "brand"
+		}
+	},
+	"stops-six": {
+		"props": {
+			"heading": "Our week",
+			"lead": "",
+			"items": [
+				{
+					"id": "w0",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "w1",
+					"day": "Wednesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Hall Square",
+					"details": "",
+					"place": "Hall Square, by the market stalls",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"day": "Thursday",
+					"time": "5 pm to 9 pm",
+					"title": "Pier Market, evening",
+					"details": "",
+					"place": "Pier Market, Quay Street car park",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"day": "Friday",
+					"time": "5 pm to 9:30 pm",
+					"title": "Brewery yard",
+					"details": "",
+					"place": "Brewery yard, Mill Lane",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"day": "Saturday",
+					"time": "11 am to 3 pm",
+					"title": "Saturday market",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Old Market, north end",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "sun",
+					"day": "Sunday",
+					"time": "11 am to 3 pm",
+					"title": "Along the canal",
+					"details": "Last orders at 2:30 pm.",
+					"place": "Bridge Road, south bank",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stops",
+			"tone": "muted"
+		}
+	},
+	"long-painted-eyebrow": {
+		"props": {
+			"eyebrow": "Every lunchtime from Tuesday to Saturday in and around the harbour",
+			"heading": "Come for a flatbread",
+			"items": [
+				{
+					"id": "w0",
+					"day": "Tuesday",
+					"time": "11:30 am to 2 pm",
+					"title": "Dockside lunch",
+					"details": "",
+					"place": "Harbour Street, east gate",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "painted",
+			"tone": "inverse"
 		}
 	}
 }

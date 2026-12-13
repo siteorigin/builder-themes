@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "Pictures with optional captions in a strip that scrolls sideways a slide at a time, by swiping or with the visible Previous and Next buttons. Nothing moves by itself. Each slide is a 3:2 picture on a thin paper mat with its caption beneath, and can link to a page. Shows three, two or one slide at once on a desktop. Use for the dishes of a season, the rooms of a venue or the photos of one event.",
+	"description": "A row of prints with captions and optional links or full-size pictures. Visitors move between prints by swiping, using the arrow keys or pressing Previous and Next. Nothing moves by itself.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -24,13 +24,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "A week in the kitchen",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "What came out of the oven",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -62,14 +65,16 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Slide along for the loaves, the room and the long table. Swipe, or use the arrows.",
+			"default": "Early loaves, a tray of buns and a place to sit by the window.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"slides": {
 			"type": "list",
@@ -87,7 +92,27 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"maxLength": 320
+				},
+				"action": {
+					"type": "enum",
+					"label": "When clicked",
+					"default": "image",
+					"options": [
+						{
+							"value": "none",
+							"label": "Nothing"
+						},
+						{
+							"value": "image",
+							"label": "Show full image"
+						},
+						{
+							"value": "link",
+							"label": "Follow link"
+						}
+					]
 				},
 				"link": {
 					"type": "link",
@@ -95,7 +120,8 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Choose Follow link and give the slide a caption or an image description."
 				}
 			},
 			"default": [
@@ -105,11 +131,12 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Brown butter loaf, out of the oven at seven",
+					"caption": "First loaves, out of the oven at seven",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"action": "image"
 				},
 				{
 					"id": "item-2",
@@ -117,11 +144,12 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "The corner table by the window",
+					"caption": "Croissants from the second bake",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"action": "image"
 				},
 				{
 					"id": "item-3",
@@ -129,11 +157,12 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Saturday market tomatoes, sliced thick",
+					"caption": "A table by the window",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"action": "image"
 				},
 				{
 					"id": "item-4",
@@ -141,11 +170,12 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Rye starter, fed twice a day",
+					"caption": "Rye and wheat sourdough",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"action": "image"
 				},
 				{
 					"id": "item-5",
@@ -153,16 +183,57 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "An oat milk cortado, poured slowly",
+					"caption": "The afternoon pastry case",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"action": "image"
 				}
 			],
 			"max": 24,
 			"titleField": "caption",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Pictures"
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"group": "Pictures",
+			"default": "landscape",
+			"description": "Crop every picture to the same shape. Set the focal point on individual pictures.",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				}
+			]
+		},
+		"showNext": {
+			"type": "boolean",
+			"label": "Show a glimpse of the next slide",
+			"group": "Pictures",
+			"default": true,
+			"description": "When there are more slides off the edge of the page, leave a little of the next picture in view."
+		},
+		"captionCards": {
+			"type": "boolean",
+			"label": "Keep captions without pictures",
+			"group": "Pictures",
+			"default": true,
+			"description": "A caption can stand alone as a printed card. Switch this off to skip slides without pictures on the published site."
 		}
 	},
 	"copyFields": [
@@ -176,63 +247,90 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-track",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-slides",
-							"list": "slides",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "track",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-slides",
+									"list": "slides",
 									"children": [
 										{
 											"kind": "element",
-											"id": "slide",
-											"tag": "div",
-											"link": {
-												"$item": "link"
-											},
+											"id": "md-item",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "caption",
-													"tag": "figcaption",
-													"text": {
-														"$item": "caption"
+													"kind": "element",
+													"id": "slide",
+													"tag": "div",
+													"link": {
+														"$item": "link"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "slideFigure",
+															"tag": "figure",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "caption",
+																	"tag": "figcaption",
+																	"text": {
+																		"$item": "caption"
+																	},
+																	"when": {
+																		"$item": "caption"
+																	}
+																}
+															]
+														}
+													],
+													"action": {
+														"$item": "action"
 													}
 												}
 											]
@@ -270,6 +368,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -336,7 +442,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "slides"
 		},
 		"slideFigure": {
 			"nodeId": "slideFigure",
@@ -349,7 +456,8 @@
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
-				"aspectRatio",
+				"objectPosition",
+				"objectFit",
 				"radius",
 				"scale",
 				"transition",
@@ -364,7 +472,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "slides"
 		}
 	},
 	"variantAxes": {
@@ -400,5 +509,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

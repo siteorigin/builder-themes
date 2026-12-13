@@ -20,7 +20,7 @@
 					"id": "item-3",
 					"value": "4",
 					"unit": "",
-					"label": "Loaves in the daily bake",
+					"label": "Kinds of bread",
 					"context": "Sourdough, rye, seeded and a white tin loaf"
 				}
 			]
@@ -109,7 +109,7 @@
 					"id": "item-3",
 					"value": "4",
 					"unit": "",
-					"label": "Loaves in the daily bake",
+					"label": "Kinds of bread",
 					"context": "Sourdough, rye, seeded and a white tin loaf"
 				},
 				{
@@ -117,7 +117,7 @@
 					"value": "48",
 					"unit": "hours",
 					"label": "Notice for large orders",
-					"context": "Smaller orders can often be done the same day"
+					"context": "Ask about smaller orders on the day."
 				},
 				{
 					"id": "item-5",
@@ -137,7 +137,7 @@
 					"id": "item-7",
 					"value": "4",
 					"unit": "",
-					"label": "Loaves in the daily bake",
+					"label": "Kinds of bread",
 					"context": "Sourdough, rye, seeded and a white tin loaf"
 				},
 				{
@@ -145,7 +145,7 @@
 					"value": "48",
 					"unit": "hours",
 					"label": "Notice for large orders",
-					"context": "Smaller orders can often be done the same day"
+					"context": "Ask about smaller orders on the day."
 				}
 			]
 		}
@@ -171,7 +171,7 @@
 					"id": "item-3",
 					"value": "4",
 					"unit": "",
-					"label": "Loaves in the daily bake",
+					"label": "Kinds of bread",
 					"context": ""
 				},
 				{
@@ -209,7 +209,7 @@
 					"id": "item-3",
 					"value": "4",
 					"unit": "",
-					"label": "Loaves in the daily bake",
+					"label": "Kinds of bread",
 					"context": "Sourdough, rye, seeded and a white tin loaf"
 				},
 				{
@@ -217,7 +217,7 @@
 					"value": "48",
 					"unit": "hours",
 					"label": "Notice for large orders",
-					"context": "Smaller orders can often be done the same day"
+					"context": "Ask about smaller orders on the day."
 				}
 			],
 			"note": "A longer note on where these figures come from and what they leave out, running to two or three lines so that it wraps on a phone."
@@ -258,7 +258,7 @@
 					"id": "item-3",
 					"value": "4",
 					"unit": "",
-					"label": "Loaves in the daily bake",
+					"label": "Kinds of bread",
 					"context": "Sourdough, rye, seeded and a white tin loaf"
 				},
 				{
@@ -266,7 +266,7 @@
 					"value": "48",
 					"unit": "hours",
 					"label": "Notice for large orders",
-					"context": "Smaller orders can often be done the same day"
+					"context": "Ask about smaller orders on the day."
 				},
 				{
 					"id": "item-5",
@@ -286,7 +286,7 @@
 					"id": "item-7",
 					"value": "4",
 					"unit": "",
-					"label": "Loaves in the daily bake",
+					"label": "Kinds of bread",
 					"context": "Sourdough, rye, seeded and a white tin loaf"
 				},
 				{
@@ -294,7 +294,7 @@
 					"value": "48",
 					"unit": "hours",
 					"label": "Notice for large orders",
-					"context": "Smaller orders can often be done the same day"
+					"context": "Ask about smaller orders on the day."
 				}
 			]
 		},
@@ -354,6 +354,98 @@
 					"maxWidth": "16rem"
 				}
 			}
+		}
+	},
+	"ledger": {
+		"variants": {
+			"layout": "ledger",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Groups",
+			"heading": "An evening in the dining room",
+			"items": [
+				{"id": "figure-1", "value": "$1,450", "unit": "per evening", "label": "The whole room", "context": "Up to 32 guests"},
+				{"id": "figure-2", "value": "5–8", "unit": "pm", "label": "Supper", "context": "Wednesday to Saturday"},
+				{"id": "figure-3", "value": "24", "unit": "hours", "label": "Notice for groups", "context": ""},
+				{"id": "figure-4", "value": "12–16", "unit": "guests", "label": "At the long table", "context": "All seats have a view of the garden"}
+			],
+			"note": "Prices include table linen, flowers and staff."
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "ledger",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "من المطبخ",
+			"heading": "أوقات الخدمة",
+			"items": [
+				{"id": "figure-1", "value": "08:00–11:30", "unit": "", "label": "الفطور", "context": "من الأحد إلى الخميس"},
+				{"id": "figure-2", "value": "12", "unit": "ضيفاً", "label": "الغرفة الخاصة", "context": ""},
+				{"id": "figure-3", "value": "48", "unit": "ساعة", "label": "الطلبات الكبيرة", "context": ""}
+			],
+			"note": "تختلف المواعيد خلال العطلات."
+		}
+	},
+	"five-figures": {
+		"props": {
+			"items": [
+				{"id": "figure-1", "value": "$1,450", "unit": "per evening", "label": "The whole room", "context": "Up to 32 guests"},
+				{"id": "figure-2", "value": "5–8", "unit": "pm", "label": "Supper", "context": "Wednesday to Saturday"},
+				{"id": "figure-3", "value": "24", "unit": "hours", "label": "Notice for groups", "context": ""},
+				{"id": "figure-4", "value": "12–16", "unit": "guests", "label": "At the long table", "context": "All seats have a view of the garden"},
+				{"id": "figure-5", "value": "6:30", "unit": "am", "label": "First coffee", "context": "Tuesday to Saturday"}
+			]
+		}
+	},
+	"six-figures": {
+		"props": {
+			"items": [
+				{"id": "figure-1", "value": "$1,450", "unit": "per evening", "label": "The whole room", "context": "Up to 32 guests"},
+				{"id": "figure-2", "value": "5–8", "unit": "pm", "label": "Supper", "context": "Wednesday to Saturday"},
+				{"id": "figure-3", "value": "24", "unit": "hours", "label": "Notice for groups", "context": ""},
+				{"id": "figure-4", "value": "12–16", "unit": "guests", "label": "At the long table", "context": "All seats have a view of the garden"},
+				{"id": "figure-5", "value": "6:30", "unit": "am", "label": "First coffee", "context": "Tuesday to Saturday"},
+				{"id": "figure-6", "value": "3:00", "unit": "pm", "label": "Last orders", "context": ""}
+			]
+		}
+	},
+	"long-figures": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"items": [
+				{"id": "figure-1", "value": "$1,200–$1,500", "unit": "per evening", "label": "Room hire", "context": "The hire fee includes service"},
+				{"id": "figure-2", "value": "12:00–14:30", "unit": "", "label": "Sunday lunch", "context": "Bookings only"}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"partial": {
+		"props": {
+			"items": [
+				{"id": "figure-1", "value": "", "unit": "", "label": "", "context": ""},
+				{"id": "figure-2", "value": "", "unit": "hours", "label": "Advance notice", "context": ""},
+				{"id": "figure-3", "value": "12:30", "unit": "", "label": "", "context": "First sitting"}
+			]
+		}
+	},
+	"no-figures": {
+		"props": {
+			"items": [
+				{"id": "figure-1", "value": "", "unit": "hrs", "label": "", "context": ""},
+				{"id": "figure-2", "value": "", "unit": "", "label": "Unused label", "context": ""}
+			]
 		}
 	}
 }

@@ -1,0 +1,1122 @@
+{
+	"componentId": "content.events",
+	"contractVersion": 1,
+	"name": "Events and tastings",
+	"description": "A programme of workshops, guest dinners or weekly tastings. Write a date or a recurring day for each, with a price, booking note and optional link. Events stay in the order you give them until you update the list.",
+	"category": "content",
+	"tags": [
+		"events",
+		"calendar",
+		"dates",
+		"tickets",
+		"workshops",
+		"tastings",
+		"dinner",
+		"supper club",
+		"classes"
+	],
+	"icon": "calendar-days",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "At the kitchen table",
+			"maxLength": 86,
+			"group": "Introduction",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Suppers and workshops",
+			"maxLength": 150,
+			"group": "Introduction"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"maxLength": 480,
+			"group": "Introduction",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Events",
+			"itemLabel": "Event",
+			"titleField": "name",
+			"description": "List events in the order you want. A name is needed to show an event.",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Event name",
+					"default": "Event name",
+					"maxLength": 140,
+					"sampleDefault": true,
+					"required": true
+				},
+				"date": {
+					"type": "string",
+					"label": "Date or day",
+					"default": "",
+					"maxLength": 86,
+					"description": "Use a date or a recurring day, such as “First Thursday”."
+				},
+				"time": {
+					"type": "string",
+					"label": "Time",
+					"default": "",
+					"maxLength": 70
+				},
+				"detail": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"maxLength": 460,
+					"multiline": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"maxLength": 68,
+					"description": "Include the currency and what the price covers. Leave blank for an unpriced event."
+				},
+				"status": {
+					"type": "string",
+					"label": "Booking note",
+					"default": "",
+					"maxLength": 96,
+					"description": "For example, “Walk in” or “Waiting list only”. Update this by hand."
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 85
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Ask for a seat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Six places per class",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sampleDefault": true,
+			"max": 24
+		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"group": "Pictures"
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "square",
+			"group": "Pictures",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "whole",
+					"label": "Fit the whole picture"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPictures",
+						"equals": true
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "tickets"
+					},
+					"value": "landscape"
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"maxLength": 460,
+			"group": "Closing note",
+			"multiline": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action",
+			"maxLength": 85
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Programme",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"variables": {
+				"dateSpace": {
+					"css": "--events-date",
+					"label": "Date width",
+					"description": "Space beside each event for the date and time, in em. Applies to the By date layout.",
+					"kind": "number",
+					"min": 7,
+					"max": 15,
+					"step": 1,
+					"default": 10,
+					"presets": [
+						{
+							"label": "Short date",
+							"value": 8
+						},
+						{
+							"label": "Regular",
+							"value": 10
+						},
+						{
+							"label": "Wide",
+							"value": 14
+						}
+					]
+				}
+			}
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Event",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			],
+			"list": "items"
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date or day",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Time",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Event name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Booking note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"enquiry": {
+			"nodeId": "enquiry",
+			"label": "Event link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "items"
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Note and action",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "programme",
+			"options": {
+				"programme": {
+					"label": "By date"
+				},
+				"tickets": {
+					"label": "Printed invitations"
+				}
+			}
+		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.date",
+		"items.time",
+		"items.image",
+		"items.name",
+		"items.detail",
+		"items.price",
+		"items.status",
+		"items.actionLabel",
+		"note",
+		"actionLabel"
+	],
+	"shownWhen": {
+		"items.date": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.time": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.name": [
+			{
+				"has": [
+					"heading"
+				]
+			},
+			{
+				"lacks": [
+					"heading"
+				]
+			}
+		],
+		"items.detail": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.price": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.status": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.actionLabel": {
+			"has": [
+				"items.name",
+				"items.actionLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"item",
+					"enquiry"
+				]
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"foot",
+					"action"
+				]
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"when": {
+												"$item": "name"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "date",
+													"tag": "p",
+													"text": {
+														"$item": "date"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "time",
+													"tag": "p",
+													"text": {
+														"$item": "time"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "detail",
+													"tag": "p",
+													"text": {
+														"$item": "detail"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "price",
+													"tag": "p",
+													"text": {
+														"$item": "price"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "status",
+													"tag": "p",
+													"text": {
+														"$item": "status"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-enquiry",
+													"tag": "div",
+													"when": {
+														"$item": "actionLink"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "enquiry",
+															"link": {
+																"$item": "actionLink"
+															},
+															"label": {
+																"$item": "actionLabel"
+															},
+															"appearance": "secondary",
+															"when": {
+																"$item": "actionLabel"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "foot",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "md-action",
+									"tag": "div",
+									"when": {
+										"$prop": "actionLink"
+									},
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"events",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"events__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"events__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"events__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"events__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"events__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"fontSize": "var(--so-text-lead-size)"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"events__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"events__item"
+								],
+								"part": "item",
+								"rules": {
+									"layout-tickets": {
+										"background": {
+											"token": "color.surface"
+										}
+									},
+									"layout-tickets+tone-inverse": {
+										"background": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"each": "items",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"events__when"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"events__date"
+												],
+												"part": "date",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "date"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"events__time"
+												],
+												"part": "time",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow"
+													}
+												},
+												"text": {
+													"field": "time"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"events__body"
+										],
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"events__copy"
+												],
+												"children": [
+													{
+														"tag": "h3",
+														"classes": [
+															"events__name"
+														],
+														"part": "name",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "name",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "h2",
+														"classes": [
+															"events__title"
+														],
+														"part": "name",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "name",
+															"tagProp": "headingLevel"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"events__detail"
+														],
+														"part": "detail",
+														"text": {
+															"field": "detail"
+														}
+													}
+												]
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"events__booking"
+										],
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"events__terms"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"events__price"
+														],
+														"part": "price",
+														"rules": {
+															"base": {
+																"fontSize": "var(--so-text-lead-size)"
+															}
+														},
+														"text": {
+															"field": "price"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"events__status"
+														],
+														"part": "status",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"fontSize": "var(--so-text-small-size)"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "status"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"events__foot"
+						],
+						"part": "foot",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"events__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"fontSize": "var(--so-text-small-size)"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

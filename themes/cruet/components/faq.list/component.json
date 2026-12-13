@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Questions in a rail: the heading beside a ruled list of native disclosures, each question opening to formatted text. Frequently asked questions, a syllabus, an itinerary or specifications.",
+	"description": "A list of questions and answers with a heading alongside or above. Let guests open the answers they need or print them all on the page.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Good to know",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Before you visit",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,30 +62,32 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The questions we hear most. If yours is not here, call us and we will help.",
+			"default": "A few things guests often ask. If we’ve missed yours, give us a call.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Questions and answers",
+			"itemLabel": "Question",
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Heading",
+					"label": "Question or heading",
 					"default": "Question?",
 					"required": true,
 					"sampleDefault": true
 				},
 				"answer": {
 					"type": "richtext",
-					"label": "Content",
+					"label": "Answer",
 					"default": [
 						{
 							"type": "p",
@@ -122,7 +126,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Tell us when you book or order and the kitchen will plan around it. We cannot promise a kitchen free of any one ingredient, so please ask us how a dish is made."
+									"text": "Tell us about allergies when you book and speak to your server before ordering. We use a shared kitchen and can explain the ingredients and preparation of each dish."
 								}
 							]
 						}
@@ -136,7 +140,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Yes. The back room seats up to 24 for a seated dinner. Send us the date and the number of guests through the event form and we will reply within two working days."
+									"text": "The back room seats 24 for dinner. Send us the date and your guest count and we’ll check availability."
 								}
 							]
 						}
@@ -164,7 +168,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Call us or order at the counter. Pickup orders are ready in about twenty minutes; larger orders need a day's notice."
+									"text": "Call or order at the counter. Allow about twenty minutes for pickup. For larger orders, give us a day’s notice."
 								}
 							]
 						}
@@ -173,13 +177,48 @@
 			],
 			"max": 30,
 			"titleField": "question",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Questions",
+			"description": "Each row needs both a heading and an answer."
+		},
+		"startOpen": {
+			"type": "boolean",
+			"label": "Open the first answer",
+			"default": false,
+			"group": "Questions",
+			"description": "Start with the first complete answer visible.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "reference"
+					}
+				}
+			]
+		},
+		"oneAtATime": {
+			"type": "boolean",
+			"label": "Open one answer at a time",
+			"default": false,
+			"group": "Questions",
+			"description": "Opening another answer closes the previous one in browsers that support grouped questions.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "reference"
+					}
+				}
+			]
 		},
 		"structuredData": {
 			"type": "boolean",
 			"label": "Include in FAQ structured data",
 			"default": true,
-			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+			"description": "Mark these as questions and answers for search engines. Turn off for opening times, itineraries and other lists.",
+			"group": "Questions"
 		}
 	},
 	"copyFields": [
@@ -292,7 +331,7 @@
 					"css": "--faq-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest.",
+					"description": "How many of twelve columns the heading takes beside the questions on wide screens.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -300,15 +339,15 @@
 					"presets": [
 						{
 							"value": 3,
-							"label": "Widest questions"
+							"label": "Narrow heading"
 						},
 						{
 							"value": 4,
-							"label": "Wide questions"
+							"label": "Original"
 						},
 						{
-							"value": 5,
-							"label": "Questions a little wider"
+							"value": 6,
+							"label": "Equal widths"
 						}
 					]
 				}
@@ -319,6 +358,14 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -341,12 +388,12 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "List",
+			"label": "Questions",
 			"styleControls": []
 		},
 		"item": {
 			"nodeId": "item",
-			"label": "Item",
+			"label": "Question and answer",
 			"styleControls": [
 				"background",
 				"border",
@@ -367,7 +414,7 @@
 		},
 		"question": {
 			"nodeId": "question",
-			"label": "Item heading",
+			"label": "Question",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -376,7 +423,7 @@
 		},
 		"answer": {
 			"nodeId": "answer",
-			"label": "Item content",
+			"label": "Answer",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -402,6 +449,22 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside questions"
+				},
+				"stack": {
+					"label": "Heading above questions"
+				},
+				"reference": {
+					"label": "All answers visible"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -418,5 +481,79 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.question": [
+			{
+				"variant": {
+					"layout": [
+						"reference"
+					]
+				},
+				"parts": [
+					[
+						"root",
+						"container",
+						"list",
+						"item",
+						"summary",
+						"question"
+					]
+				]
+			},
+			{
+				"variant": {
+					"layout": [
+						"default",
+						"stack"
+					]
+				},
+				"parts": [
+					[
+						"root",
+						"container",
+						"list",
+						"item",
+						"summary",
+						"question"
+					]
+				]
+			}
+		],
+		"items.answer": [
+			{
+				"variant": {
+					"layout": [
+						"reference"
+					]
+				},
+				"parts": [
+					[
+						"root",
+						"container",
+						"list",
+						"item",
+						"answer"
+					]
+				]
+			},
+			{
+				"variant": {
+					"layout": [
+						"default",
+						"stack"
+					]
+				},
+				"parts": [
+					[
+						"root",
+						"container",
+						"list",
+						"item",
+						"answer"
+					]
+				]
+			}
+		]
 	}
 }

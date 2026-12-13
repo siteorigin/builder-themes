@@ -388,5 +388,298 @@
 		"variants": {
 			"layout": "stack"
 		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"all-services": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"title": "Weddings and celebrations",
+					"summary": "Long tables and family-style food.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/weddings"
+					},
+					"one": "40 to 200 guests",
+					"two": "Family-style, buffet or plated",
+					"three": "About three months"
+				},
+				{
+					"id": "b",
+					"title": "Office lunches and meetings",
+					"summary": "Boxes or platters, every dish labelled.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/office"
+					},
+					"one": "15 to 150 guests",
+					"two": "Drop-off or buffet",
+					"three": "Two weeks"
+				},
+				{
+					"id": "c",
+					"title": "Receptions and parties",
+					"summary": "Canapés passed by staff, and a table to share.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/receptions"
+					},
+					"one": "30 to 300 guests",
+					"two": "Passed canapés and stations",
+					"three": "Six weeks"
+				},
+				{
+					"id": "d",
+					"title": "Private dinners at home",
+					"summary": "A seated meal in your own dining room.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/dinners"
+					},
+					"one": "8 to 24 guests",
+					"two": "Plated, in courses",
+					"three": "Four weeks"
+				},
+				{
+					"id": "extra-0",
+					"title": "Breakfast meetings",
+					"one": "8 to 32 guests",
+					"two": "Pastries, fruit and coffee",
+					"three": "Three working days",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-1",
+					"title": "Picnic lunches",
+					"one": "12 to 60 guests",
+					"two": "Packed separately",
+					"three": "One week",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-2",
+					"title": "Evening receptions",
+					"one": "20 to 90 guests",
+					"two": "Canapés and small plates",
+					"three": "Six weeks",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-3",
+					"title": "Birthday suppers",
+					"one": "8 to 20 guests",
+					"two": "At your table",
+					"three": "Two weeks",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Numbers are a guide. If yours sits outside them, ask: we will say plainly whether we can do it.",
+			"actionLabel": "Request a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"linkLabel": "See every kind of event",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/events"
+			}
+		},
+		"overrides": {
+			"table": {
+				"base": {
+					"var:nameWidth": 75
+				}
+			}
+		}
+	},
+	"plates-dark": {
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "extra-0",
+					"title": "Breakfast meetings",
+					"one": "8 to 32 guests",
+					"two": "Pastries, fruit and coffee",
+					"three": "Three working days",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-1",
+					"title": "Picnic lunches",
+					"one": "12 to 60 guests",
+					"two": "Packed separately",
+					"three": "One week",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Numbers are a guide. If yours sits outside them, ask: we will say plainly whether we can do it.",
+			"actionLabel": "Request a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"linkLabel": "See every kind of event",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/events"
+			}
+		},
+		"overrides": {
+			"table": {
+				"base": {
+					"var:nameWidth": 150
+				}
+			}
+		}
+	},
+	"plates-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مناسبات نقدّم لها الطعام",
+			"heading": "أربعة أنواع من المناسبات",
+			"lead": "عدد الضيوف وطريقة التقديم والمهلة التي نحتاجها.",
+			"nameLabel": "المناسبة",
+			"labelOne": "العدد المعتاد",
+			"labelTwo": "طريقة التقديم",
+			"labelThree": "المهلة",
+			"items": [
+				{
+					"id": "a",
+					"title": "الأعراس والاحتفالات",
+					"summary": "موائد طويلة وأطباق للمشاركة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					},
+					"one": "40 إلى 200 ضيف",
+					"two": "على الطاولة أو بوفيه",
+					"three": "ثلاثة أشهر"
+				},
+				{
+					"id": "b",
+					"title": "غداء المكاتب",
+					"summary": "علب أو أطباق كبيرة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					},
+					"one": "15 إلى 150 ضيفًا",
+					"two": "توصيل أو بوفيه",
+					"three": "أسبوعان"
+				}
+			]
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "muted"
+		}
+	},
+	"no-links": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"linkLabel": "Our services",
+			"actionLabel": "Ask for a quote",
+			"items": [
+				{
+					"id": "extra-1",
+					"title": "Picnic lunches",
+					"one": "12 to 60 guests",
+					"two": "Packed separately",
+					"three": "One week",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"labelOne": "",
+			"labelTwo": "",
+			"labelThree": ""
+		}
+	},
+	"one-fact": {
+		"props": {
+			"labelOne": "",
+			"labelTwo": "",
+			"nameLabel": "Service",
+			"items": [
+				{
+					"id": "extra-0",
+					"title": "Breakfast meetings",
+					"one": "8 to 32 guests",
+					"two": "Pastries, fruit and coffee",
+					"three": "Three working days",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-1",
+					"title": "Picnic lunches",
+					"one": "12 to 60 guests",
+					"two": "Packed separately",
+					"three": "",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "empty",
+					"title": "",
+					"one": "17",
+					"two": "—",
+					"three": "",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

@@ -1,0 +1,452 @@
+{
+	"with-photo": {
+		"props": {
+			"actionLabel": "See the full menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			},
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl"
+			}
+		}
+	},
+	"bake-box": {
+		"props": {
+			"heading": "Box of cardamom buns",
+			"eyebrow": "Saturday orders",
+			"service": "Collect from 8 am",
+			"lead": "A tray of glazed buns, packed while the edges are still crisp.",
+			"price": "£24",
+			"unit": "Box of six",
+			"note": "Order by Thursday at noon.",
+			"actionLabel": "Ask for a box",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/orders"
+			},
+			"image": {
+				"assetId": "@media:buns",
+				"alt": "A tray of glazed cardamom buns fresh from the oven"
+			}
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "muted",
+			"shape": "wide"
+		}
+	},
+	"at-the-hatch": {
+		"props": {
+			"heading": "Chicken flatbread",
+			"lead": "Charred chicken, soft herbs and pickled onions in a warm flatbread.",
+			"eyebrow": "At the hatch",
+			"service": "Friday from noon",
+			"price": "$14",
+			"unit": "With potatoes",
+			"image": {
+				"assetId": "@media:hatch-flatbread",
+				"alt": "A charred flatbread filled with chicken, herbs and pickled onion held out from the hatch of a burgundy food truck"
+			}
+		},
+		"variants": {
+			"layout": "window",
+			"tone": "brand",
+			"shape": "square"
+		}
+	},
+	"evening": {
+		"props": {
+			"actionLabel": "See the full menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			},
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl"
+			},
+			"service": "Dinner · 6 to 9 pm",
+			"note": "The kitchen takes its last order at 8.45 pm."
+		},
+		"variants": {
+			"tone": "inverse",
+			"shape": "square"
+		}
+	},
+	"whole-picture": {
+		"props": {
+			"heading": "Box of cardamom buns",
+			"eyebrow": "Saturday orders",
+			"service": "Collect from 8 am",
+			"lead": "A tray of glazed buns, packed while the edges are still crisp.",
+			"price": "£24",
+			"unit": "Box of six",
+			"note": "Order by Thursday at noon.",
+			"actionLabel": "Ask for a box",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/orders"
+			},
+			"image": {
+				"assetId": "@media:pickup-shelf",
+				"alt": "A celebration cake in a kraft box and paper-bagged loaves on a pick-up shelf"
+			}
+		},
+		"variants": {
+			"shape": "whole",
+			"layout": "window"
+		}
+	},
+	"price-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"service": "",
+			"lead": "",
+			"price": "£8",
+			"unit": "Per person",
+			"note": ""
+		}
+	},
+	"day-and-name": {
+		"props": {
+			"heading": "Sunday lunch",
+			"eyebrow": "",
+			"service": "Noon to 3 pm",
+			"lead": "",
+			"price": "",
+			"unit": "",
+			"note": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"actionLabel": "Read the whole menu and ask about a table for the weekend",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			},
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl"
+			},
+			"eyebrow": "A special menu for the long weekend and the following Friday",
+			"service": "Lunch and supper, Friday to Sunday, from noon until the kitchen closes at ten",
+			"heading": "The whole weekend menu for two, from the first plate to the last",
+			"lead": "Start with the olives and warm bread. Choose two small plates to share and a main course each. Finish with a slice of tart and a pot of something hot.",
+			"price": "From NZ$125.50 to NZ$175.00",
+			"unit": "For two people with a glass of wine each",
+			"note": "Tell us about dietary needs when you enquire.\nAsk for a smaller serving for children."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-price": {
+		"props": {
+			"actionLabel": "Read the whole menu and ask about a table for the weekend",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			},
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl"
+			},
+			"eyebrow": "A special menu for the long weekend and the following Friday",
+			"service": "Lunch and supper, Friday to Sunday, from noon until the kitchen closes at ten",
+			"heading": "The whole weekend menu for two, from the first plate to the last",
+			"lead": "Start with the olives and warm bread. Choose two small plates to share and a main course each. Finish with a slice of tart and a pot of something hot.",
+			"price": "LongPriceWithoutSpaces99999999999999999",
+			"unit": "For two people with a glass of wine each",
+			"note": "Tell us about dietary needs when you enquire.\nAsk for a smaller serving for children."
+		},
+		"variants": {
+			"layout": "window",
+			"tone": "inverse"
+		}
+	},
+	"blank-label": {
+		"props": {
+			"heading": "Box of cardamom buns",
+			"eyebrow": "Saturday orders",
+			"service": "Collect from 8 am",
+			"lead": "A tray of glazed buns, packed while the edges are still crisp.",
+			"price": " ",
+			"unit": "Box of six",
+			"note": "Order by Thursday at noon.",
+			"actionLabel": "  ",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/orders"
+			},
+			"image": {
+				"assetId": "@media:buns",
+				"alt": "A tray of glazed cardamom buns fresh from the oven"
+			}
+		}
+	},
+	"no-link": {
+		"props": {
+			"heading": "Box of cardamom buns",
+			"eyebrow": "Saturday orders",
+			"service": "Collect from 8 am",
+			"lead": "A tray of glazed buns, packed while the edges are still crisp.",
+			"price": "",
+			"unit": "Box of six",
+			"note": "Order by Thursday at noon.",
+			"actionLabel": "Ask for a box",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "inverse"
+		}
+	},
+	"no-price": {
+		"props": {
+			"heading": "Chicken flatbread",
+			"lead": "Charred chicken, soft herbs and pickled onions in a warm flatbread.",
+			"eyebrow": "At the hatch",
+			"service": "Friday from noon",
+			"price": "",
+			"unit": "With potatoes",
+			"image": {
+				"assetId": "@media:hatch-flatbread",
+				"alt": "A charred flatbread filled with chicken, herbs and pickled onion held out from the hatch of a burgundy food truck"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"service": "",
+			"lead": "",
+			"price": "",
+			"unit": "",
+			"note": ""
+		}
+	},
+	"photo-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"service": "",
+			"lead": "",
+			"price": "",
+			"unit": "",
+			"note": "",
+			"image": {
+				"assetId": "@media:dish-fish",
+				"alt": "A crisp-skinned white fish fillet on braised greens with a lemon wedge"
+			}
+		}
+	},
+	"narrow-slip": {
+		"props": {
+			"heading": "Box of cardamom buns",
+			"eyebrow": "Saturday orders",
+			"service": "Collect from 8 am",
+			"lead": "A tray of glazed buns, packed while the edges are still crisp.",
+			"price": "£24",
+			"unit": "Box of six",
+			"note": "Order by Thursday at noon.",
+			"actionLabel": "Ask for a box",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/orders"
+			},
+			"image": {
+				"assetId": "@media:buns",
+				"alt": "A tray of glazed cardamom buns fresh from the oven"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			},
+			"paper": {
+				"base": {
+					"var:inset": 0.75
+				}
+			}
+		}
+	},
+	"open-spacing": {
+		"props": {
+			"actionLabel": "See the full menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			},
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl"
+			}
+		},
+		"overrides": {
+			"paper": {
+				"base": {
+					"var:inset": 1.5
+				}
+			}
+		}
+	},
+	"zoom": {
+		"props": {
+			"heading": "Chicken flatbread",
+			"lead": "Charred chicken, soft herbs and pickled onions in a warm flatbread.",
+			"eyebrow": "At the hatch",
+			"service": "Friday from noon",
+			"price": "$14",
+			"unit": "With potatoes",
+			"image": {
+				"assetId": "@media:hatch-flatbread",
+				"alt": "A charred flatbread filled with chicken, herbs and pickled onion held out from the hatch of a burgundy food truck"
+			}
+		},
+		"variants": {
+			"shape": "wide"
+		},
+		"overrides": {
+			"media": {
+				"hover": {
+					"scale": 1.08
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "فطيرة الدجاج",
+			"eyebrow": "من الشواية",
+			"service": "الجمعة من الظهر",
+			"lead": "دجاج مشوي وأعشاب طازجة وبصل مخلل في خبز دافئ.",
+			"price": "٢٩ ر.س.",
+			"unit": "مع البطاطس",
+			"image": {
+				"assetId": "@media:street-dish",
+				"alt": "A charred flatbread wrap with pickled onions, crisp potatoes and a lime wedge in a paper tray"
+			},
+			"actionLabel": "قائمة الطعام",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"card-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "فطيرة الدجاج",
+			"eyebrow": "من الشواية",
+			"service": "الجمعة من الظهر",
+			"lead": "دجاج مشوي وأعشاب طازجة وبصل مخلل في خبز دافئ.",
+			"price": "٢٩ ر.س.",
+			"unit": "مع البطاطس",
+			"image": {
+				"assetId": "@media:street-dish",
+				"alt": "A charred flatbread wrap with pickled onions, crisp potatoes and a lime wedge in a paper tray"
+			},
+			"actionLabel": "قائمة الطعام",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "card",
+			"shape": "square"
+		}
+	},
+	"long-amount": {
+		"props": {
+			"actionLabel": "See the full menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			},
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl"
+			},
+			"price": "NZ$195.50",
+			"unit": "Per table"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"market-price": {
+		"props": {
+			"actionLabel": "See the full menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/menu"
+			},
+			"image": {
+				"assetId": "@media:dish-fish",
+				"alt": "A crisp-skinned white fish fillet on braised greens with a lemon wedge"
+			},
+			"heading": "Catch of the day",
+			"lead": "White fish, braised greens, lemon.",
+			"price": "Market price",
+			"unit": "Ask at the counter"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"narrow-max": {
+		"props": {
+			"heading": "Box of cardamom buns",
+			"eyebrow": "Saturday orders",
+			"service": "Collect from 8 am",
+			"lead": "A tray of glazed buns, packed while the edges are still crisp.",
+			"price": "$199.95",
+			"unit": "Box of six",
+			"note": "Order by Thursday at noon.",
+			"actionLabel": "Ask for a box",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/orders"
+			},
+			"image": {
+				"assetId": "@media:buns",
+				"alt": "A tray of glazed cardamom buns fresh from the oven"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "370px"
+				}
+			},
+			"paper": {
+				"base": {
+					"var:inset": 2
+				}
+			}
+		}
+	}
+}

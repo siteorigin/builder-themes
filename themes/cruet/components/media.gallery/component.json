@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "A quiet contact sheet of pictures on one 3:2 ratio, each on a thin paper mat with its caption beneath it: three columns on a desktop, two on a tablet, one on a phone. Each picture can do nothing when clicked, open full size, or link to a page, and the pictures can settle in as they scroll into view. Use for the room, the kitchen, the dishes or an event. Without pictures it is left out of the published site; an entry without a picture among pictured ones is a paper card with its caption.",
+	"description": "A contact sheet of prints on paper mats. Give the first picture more space, set the pictures as window panes or show a lunch in panoramas. Each picture can open full size, link to a page or stand alone. Without pictures only a page title and its introduction remain.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -18,13 +18,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Around the kitchen",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "A look inside",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -56,14 +59,16 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "The room, the bench and the first loaves of the morning, as we found them this week.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"images": {
 			"type": "list",
@@ -81,7 +86,8 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"maxLength": 320
 				},
 				"action": {
 					"type": "enum",
@@ -108,7 +114,8 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Choose Follow link and provide a caption or an image description to make this picture a link."
 				}
 			},
 			"default": [
@@ -193,7 +200,72 @@
 			],
 			"max": 24,
 			"titleField": "caption",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Pictures"
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"group": "Pictures",
+			"default": "landscape",
+			"description": "Crop every picture to the same shape. Set the focal point on individual pictures.",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "even"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "lead"
+					}
+				}
+			]
+		},
+		"captionCards": {
+			"type": "boolean",
+			"label": "Keep captions without pictures",
+			"group": "Pictures",
+			"default": true,
+			"description": "When other pictures are present, set a lone caption as a printed card. A card never opens or follows a link."
+		},
+		"panPhone": {
+			"type": "boolean",
+			"label": "Pan across pictures on phones",
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "panorama"
+					}
+				}
+			],
+			"default": true,
+			"description": "Let guests scroll the length of each panorama. Switch off to show the full width on a phone."
 		},
 		"imageEntrance": {
 			"type": "enum",
@@ -225,88 +297,84 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-images",
-							"list": "images",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-image",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-images",
+									"list": "images",
 									"children": [
 										{
 											"kind": "element",
-											"id": "item",
-											"tag": "figure",
-											"link": {
-												"$item": "link"
-											},
-											"action": {
-												"$item": "action"
-											},
+											"id": "md-image",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "caption",
-													"tag": "figcaption",
-													"text": {
-														"$item": "caption"
-													}
-												}
-											],
-											"when": {
-												"$item": "image"
-											}
-										},
-										{
-											"kind": "element",
-											"id": "card",
-											"tag": "div",
-											"unless": {
-												"$item": "image"
-											},
-											"children": [
-												{
-													"kind": "text",
-													"id": "card-caption",
-													"tag": "p",
-													"text": {
-														"$item": "caption"
-													}
+													"kind": "element",
+													"id": "item",
+													"tag": "figure",
+													"link": {
+														"$item": "link"
+													},
+													"action": {
+														"$item": "action"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "caption",
+															"tag": "figcaption",
+															"text": {
+																"$item": "caption"
+															},
+															"when": {
+																"$item": "caption"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -343,6 +411,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -432,6 +508,8 @@
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
+				"objectPosition",
+				"objectFit",
 				"aspectRatio",
 				"radius",
 				"scale",
@@ -447,7 +525,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "images"
 		}
 	},
 	"variantAxes": {
@@ -486,5 +565,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Ways to reach a business as a plain, scannable list: address, hours, phone and email, each with a label and a value that links where it can, beside an introduction and one action. There is no form.",
+	"description": "Phone, email, address and hours with an optional introduction and action. Lay out the details beside the introduction, under it or in two columns.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Call for a table, or send a note about a private dinner. We answer within a day.",
+			"default": "Call during service for a table tonight, or email us about a private dinner.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -123,10 +123,10 @@
 					"id": "item-3",
 					"icon": "phone",
 					"label": "Phone",
-					"value": "+1 555 0134",
+					"value": "+1 555 0142",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "+15550142"
 					}
 				},
 				{
@@ -143,6 +143,21 @@
 			"max": 8,
 			"titleField": "label",
 			"sampleDefault": true
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "columns"
+					},
+					"value": false
+				}
+			],
+			"description": "Two columns start with just the labels and values. Turn this on to add the marks back."
 		},
 		"actionLabel": {
 			"type": "string",
@@ -333,6 +348,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -370,7 +393,33 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns"
-			]
+			],
+			"variables": {
+				"labelWidth": {
+					"css": "--contact-label-width",
+					"kind": "number",
+					"label": "Label width",
+					"description": "Space for the label in rem when it sits beside the value. Narrow rows stack automatically.",
+					"min": 5,
+					"max": 14,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Short"
+						},
+						{
+							"value": 9,
+							"label": "Original"
+						},
+						{
+							"value": 12,
+							"label": "Long"
+						}
+					]
+				}
+			}
 		},
 		"method": {
 			"nodeId": "method",
@@ -393,6 +442,24 @@
 				"minHeight",
 				"color",
 				"background"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Method label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Method value",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -427,6 +494,56 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Beside the introduction"
+				},
+				"stacked": {
+					"label": "Below the introduction"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"action"
+				]
+			]
+		},
+		"items.label": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"method",
+					"label"
+				]
+			]
+		},
+		"items.value": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"method",
+					"value"
+				]
+			]
 		}
 	}
 }

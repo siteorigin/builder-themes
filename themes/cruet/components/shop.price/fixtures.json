@@ -3,5 +3,30 @@
 		"props": {
 			"showCompareAt": false
 		}
+	},
+	"box-price": {
+		"props": {
+			"label": "Box of four pastries to share"
+		},
+		"variants": {
+			"layout": "line"
+		}
+	},
+	"long-price-label": {
+		"lang": "ar",
+		"props": {
+			"label": "علبة من أربع قطع من المعجنات الطازجة للمشاركة"
+		},
+		"variants": {
+			"layout": "line"
+		}
+	},
+	"blank": {
+		"props": {
+			"label": " "
+		},
+		"variants": {
+			"layout": "line"
+		}
 	}
 }

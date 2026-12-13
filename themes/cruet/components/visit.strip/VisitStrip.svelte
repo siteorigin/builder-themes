@@ -15,7 +15,8 @@
 	 * is one whose foot is plain ivory cloth from side to side; with none, the cloth begins at its own hem.
 	 * The `stall` layout is the way to the door as you walk up to it: the address and the directions on the opening's colour
 	 * beside the tall flowers, the street under them, then the week and the way in on the service colour. Its picture is one
-	 * of the street along its lower part, its upper part clear (0.42 of it) but for what stands at the start edge.
+	 * of the street along its lower part, its upper part clear except for flowers on the left. An ordinary photograph
+	 * can instead stand beside or below the words, keeping its natural proportions.
 	 * Without a heading of its own (on a visit page, under the page's title and its double rule) the columns open on a
 	 * single hairline, so two masthead rules never stack, and their titles can step up a level (labelLevel).
 	 */
@@ -37,7 +38,7 @@
 		hours,
 		hoursNote = 'Times are local. Holiday hours are posted a week ahead.',
 		contactHeading = 'Reserve a table',
-		contactText = 'Walk-ins welcome; tables are held for 15 minutes.',
+		contactText = 'Walk in when there’s room. We hold reserved tables for 15 minutes.',
 		phone = '',
 		phoneLink = { type: 'none', target: '' },
 		primaryLabel = '',
@@ -45,6 +46,7 @@
 		secondaryLabel = '',
 		secondaryLink = { type: 'none', target: '' },
 		image = { assetId: null, alt: '' },
+		streetPhoto = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -57,78 +59,25 @@
 
 	// A column shows only with something under its title: an owner who fills in the address alone gets the address,
 	// not an hours title over nothing. In the editor every column keeps its place, so each can be filled in.
-	const hasWhere = $derived(has(address) || has(addressNote) || (has(addressLink) && has(addressLabel)));
+	const hasDirections = $derived(has(addressNote) || (has(addressLink) && has(addressLabel)));
+	const hasWhere = $derived(has(address) || hasDirections);
 	// The hours a visitor sees: a row with neither days nor time is left out, and a note alone (about times that are
 	// not there) does not make a column.
-	const rows = $derived((Array.isArray(hours) ? hours : []).filter((item) => so_editing || has(item?.days) || has(item?.time)));
-	const hasWhen = $derived(rows.length > 0);
-	const hasNext = $derived(has(contactText) || (has(phoneLink) && has(phone)) || (has(primaryLink) && has(primaryLabel)));
+	// Each layout iterates the original hours here in the markup, so the editor can pick and restyle one row.
+	const listed = (item) => so_editing || has(item?.days) || has(item?.time);
+	const hasWhen = $derived((hours ?? []).some(listed));
+	const hasNext = $derived(
+		has(contactText) || has(phone) || (has(primaryLink) && has(primaryLabel)) ||
+		(variant_layout === 'linen' && has(secondaryLink) && has(secondaryLabel))
+	);
+	const filled = $derived(variant_layout === 'bag' || variant_layout === 'linen');
 	const showWhere = $derived(hasWhere || !!so_editing);
 	const showWhen = $derived(hasWhen || !!so_editing);
 	const showNext = $derived(hasNext || !!so_editing);
 	const count = $derived([showWhere, showWhen, showNext].filter(Boolean).length);
 </script>
 
-<!-- With no column filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
-{#if variant_layout === 'bag' && (count || has(heading) || so_editing)}
-<section class={['visit', 'so-section', `visit--tone-${variant_tone}`, 'visit--layout-bag', so_o?.root, className]} id={so_id}>
-	<div class={['visit__container', so_o?.container]}>
-		<div class={['visit__grid', 'visit__bag', so_o?.grid]}>
-			{#if has(eyebrow) || has(heading)}
-				<div class={['visit__head', so_o?.head]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['visit__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['visit__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-				</div>
-			{/if}
-			{#if has(image)}<div class="visit__window"><SoImage {image} sizes="(min-width: 768px) 24rem, 60vw" class={['visit__picture', so_o?.picture]} /></div>{/if}
-			{#if showNext}
-				<div class={['visit__offer', so_o?.next]}>
-					{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
-					{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class={['visit__text', so_o?.contactText]}>{contactText}</p>{/if}
-					{#if has(primaryLink) && has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
-					{/if}
-					{#if has(phoneLink) && has(phone)}
-						<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
-					{/if}
-				</div>
-			{/if}
-			{#if has(address)}
-				<div class="visit__fold"><address data-so-text={so_text?.('address')} class={['visit__address', so_o?.address]}>{address}</address></div>
-			{/if}
-		</div>
-		{#if has(addressNote) || (has(addressLink) && has(addressLabel)) || showWhen}
-			<div class="visit__after">
-				{#if showWhen}
-					<div class={['visit__when', so_o?.when]}>
-						{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
-						<dl class="visit__hours">
-							{#each hours ?? [] as item (item.id)}
-								{#if rows.includes(item)}
-									<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
-										<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
-										<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
-									</div>
-								{/if}
-							{/each}
-						</dl>
-						{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
-					</div>
-				{/if}
-				<div class={['visit__there', so_o?.where]}>
-					{#if has(addressNote)}<p data-so-text={so_text?.('addressNote')} class="visit__text">{addressNote}</p>{/if}
-					{#if has(addressLink) && has(addressLabel)}
-						<SoLink data-so-text={so_text?.('addressLabel')} link={addressLink} appearance="link" class="visit__link">{addressLabel}</SoLink>
-					{/if}
-				</div>
-			</div>
-		{/if}
-	</div>
-</section>
-{:else if variant_layout === 'counter' && (count || has(heading) || so_editing)}
-<section class={['visit', 'so-section', `visit--tone-${variant_tone}`, 'visit--layout-counter', so_o?.root, className]} id={so_id}>
+{#snippet masthead()}
 	{#if has(eyebrow) || has(heading)}
 		<div class={['visit__head', so_o?.head]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['visit__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -137,6 +86,84 @@
 			{/if}
 		</div>
 	{/if}
+{/snippet}
+
+{#snippet telephone()}
+	{#if has(phone)}
+		<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance={has(phoneLink) ? 'link' : 'plain'} class={['visit__link', 'visit__phone', so_o?.phone]}>{phone}</SoLink>
+	{/if}
+{/snippet}
+
+{#snippet action()}
+	{#if has(primaryLabel)}
+		<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance={filled ? 'primary' : 'secondary'} class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
+	{/if}
+{/snippet}
+
+{#snippet directions()}
+	{#if has(addressLabel)}
+		<SoLink data-so-text={so_text?.('addressLabel')} link={addressLink} appearance="text" class={['visit__link', so_o?.directions]}>{addressLabel}</SoLink>
+	{/if}
+{/snippet}
+
+{#snippet secondAction()}
+	{#if variant_layout === 'linen' && has(secondaryLabel)}
+		<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['visit__link', so_o?.secondAction]}>{secondaryLabel}</SoLink>
+	{/if}
+{/snippet}
+
+<!-- With no column filled in, a visitor sees no band at all; the editor keeps it to fill in. -->
+{#if variant_layout === 'bag' && (count || has(heading) || so_editing)}
+<section class={['visit', 'so-section', `visit--tone-${variant_tone}`, 'visit--layout-bag', so_o?.root, className]} id={so_id}>
+	<div class={['visit__container', so_o?.container]}>
+		<div class={['visit__grid', 'visit__bag', so_o?.grid]}>
+			{@render masthead()}
+			{#if has(image)}<div class="visit__window"><SoImage {image} sizes="(min-width: 768px) 24rem, 60vw" class={['visit__picture', so_o?.picture]} /></div>{/if}
+			{#if showNext}
+				<div class={['visit__offer', so_o?.next]}>
+					{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
+					{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class={['visit__text', so_o?.contactText]}>{contactText}</p>{/if}
+					{@render action()}
+					{@render telephone()}
+				</div>
+			{/if}
+			{#if has(address)}
+				<div class="visit__fold"><address data-so-text={so_text?.('address')} class={['visit__address', so_o?.address]}>{address}</address></div>
+			{/if}
+		</div>
+		{#if hasDirections || showWhen}
+			<div class="visit__after">
+				{#if showWhen}
+					<div class={['visit__when', so_o?.when]}>
+						{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
+						{#if hasWhen}
+							<dl class="visit__hours">
+								{#each hours ?? [] as item (item.id)}
+									{#if listed(item)}
+										<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+											<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+											<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+										</div>
+									{/if}
+								{/each}
+							</dl>
+						{/if}
+						{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
+					</div>
+				{/if}
+				{#if hasDirections || so_editing}
+					<div class={['visit__there', so_o?.where]}>
+						{#if has(addressNote)}<p data-so-text={so_text?.('addressNote')} class="visit__text">{addressNote}</p>{/if}
+						{@render directions()}
+					</div>
+				{/if}
+			</div>
+		{/if}
+	</div>
+</section>
+{:else if variant_layout === 'counter' && (count || has(heading) || so_editing)}
+<section class={['visit', 'so-section', `visit--tone-${variant_tone}`, 'visit--layout-counter', so_o?.root, className]} id={so_id}>
+	{@render masthead()}
 	<div class={['visit__top', !has(image) && 'visit__top--bare']}>
 		{#if has(image)}<SoImage {image} eager sizes="100vw" class="visit__picture" />{/if}
 	</div>
@@ -149,38 +176,36 @@
 				{#if showWhen}
 					<div class={['visit__when', so_o?.when]}>
 						{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
-						<dl class="visit__hours">
-							{#each hours ?? [] as item (item.id)}
-								{#if rows.includes(item)}
-									<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
-										<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
-										<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
-									</div>
-								{/if}
-							{/each}
-						</dl>
+						{#if hasWhen}
+							<dl class="visit__hours">
+								{#each hours ?? [] as item (item.id)}
+									{#if listed(item)}
+										<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+											<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+											<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+										</div>
+									{/if}
+								{/each}
+							</dl>
+						{/if}
 						{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 					</div>
 				{/if}
-				{#if has(addressNote) || (has(addressLink) && has(addressLabel)) || showNext}
+				{#if hasDirections || showNext}
 					<div class="visit__low">
-						<div class={['visit__where', so_o?.where]}>
-							{#if has(addressHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('addressHeading')} class="visit__label">{addressHeading}</svelte:element>{/if}
-							{#if has(addressNote)}<p data-so-text={so_text?.('addressNote')} class="visit__said">{addressNote}</p>{/if}
-							{#if has(addressLink) && has(addressLabel)}
-								<SoLink data-so-text={so_text?.('addressLabel')} link={addressLink} appearance="link" class="visit__link">{addressLabel}</SoLink>
-							{/if}
-						</div>
+						{#if hasDirections || so_editing}
+							<div class={['visit__where', so_o?.where]}>
+								{#if has(addressHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('addressHeading')} class="visit__label">{addressHeading}</svelte:element>{/if}
+								{#if has(addressNote)}<p data-so-text={so_text?.('addressNote')} class="visit__said">{addressNote}</p>{/if}
+								{@render directions()}
+							</div>
+						{/if}
 						{#if showNext}
 							<div class={['visit__next', so_o?.next]}>
 								{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
 								{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class={['visit__text', so_o?.contactText]}>{contactText}</p>{/if}
-								{#if has(phoneLink) && has(phone)}
-									<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
-								{/if}
-								{#if has(primaryLink) && has(primaryLabel)}
-									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="secondary" class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
-								{/if}
+								{@render telephone()}
+								{@render action()}
 							</div>
 						{/if}
 					</div>
@@ -191,24 +216,15 @@
 </section>
 {:else if variant_layout === 'stall' && (count || has(heading) || so_editing)}
 <section class={['visit', 'so-section', `visit--tone-${variant_tone}`, 'visit--layout-stall', so_o?.root, className]} id={so_id}>
-	<div class={['visit__street', !has(image) && 'visit__street--bare']}>
+	<div class={['visit__street', !has(image) && 'visit__street--bare', streetPhoto && has(image) && 'visit__street--photo']}>
 		<div class={['visit__sign', so_o?.where]}>
-			{#if has(eyebrow) || has(heading)}
-				<div class={['visit__head', so_o?.head]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['visit__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['visit__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-				</div>
-			{/if}
+			{@render masthead()}
 			{#if has(address) || so_editing}
 				<address data-so-text={so_text?.('address')} class={['visit__address', so_o?.address]}>{address}</address>
 			{/if}
-			{#if has(addressLink) && has(addressLabel)}
-				<SoLink data-so-text={so_text?.('addressLabel')} link={addressLink} appearance="link" class="visit__link">{addressLabel}</SoLink>
-			{/if}
+			{@render directions()}
 		</div>
-		{#if has(image)}<SoImage {image} eager sizes="(min-width: 768px) 100vw, 190vw" class="visit__picture" />{/if}
+		{#if has(image)}<SoImage {image} eager sizes={streetPhoto ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 100vw, 190vw'} class="visit__picture" />{/if}
 	</div>
 	<div class="visit__front">
 		<div class={['visit__container', so_o?.container]}>
@@ -216,20 +232,22 @@
 				{#if showWhen}
 					<div class={['visit__when', so_o?.when]}>
 						{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
-						<dl class="visit__hours">
-							{#each hours ?? [] as item (item.id)}
-								{#if rows.includes(item)}
-									<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
-										<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
-										<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
-									</div>
-								{/if}
-							{/each}
-						</dl>
+						{#if hasWhen}
+							<dl class="visit__hours">
+								{#each hours ?? [] as item (item.id)}
+									{#if listed(item)}
+										<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+											<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+											<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+										</div>
+									{/if}
+								{/each}
+							</dl>
+						{/if}
 						{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 					</div>
 				{/if}
-				{#if has(addressNote) || has(addressHeading)}
+				{#if has(addressNote) || so_editing}
 					<div class="visit__way">
 						{#if has(addressHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('addressHeading')} class="visit__label">{addressHeading}</svelte:element>{/if}
 						{#if has(addressNote)}<p data-so-text={so_text?.('addressNote')} class="visit__said">{addressNote}</p>{/if}
@@ -239,12 +257,8 @@
 					<div class={['visit__next', so_o?.next]}>
 						{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
 						{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class={['visit__text', so_o?.contactText]}>{contactText}</p>{/if}
-						{#if has(phoneLink) && has(phone)}
-							<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
-						{/if}
-						{#if has(primaryLink) && has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="secondary" class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
+						{@render telephone()}
+						{@render action()}
 					</div>
 				{/if}
 			</div>
@@ -256,43 +270,32 @@
 	<div class={['visit__container', so_o?.container]}>
 		<div class={['visit__grid', 'visit__cloth', !has(image) && 'visit__cloth--bare', so_o?.grid]}>
 			{#if has(image)}<SoImage {image} sizes="(min-width: 768px) 42rem, 100vw" class={['visit__picture', so_o?.picture]} />{/if}
-			{#if has(eyebrow) || has(heading)}
-				<div class={['visit__head', so_o?.head]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['visit__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['visit__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-				</div>
-			{/if}
+			{@render masthead()}
 			{#if showWhen}
 				<div class={['visit__when', so_o?.when]}>
 					{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
-					<dl class="visit__hours">
-						{#each hours ?? [] as item (item.id)}
-							{#if rows.includes(item)}
-								<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
-									<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
-									<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
-								</div>
-							{/if}
-						{/each}
-					</dl>
+					{#if hasWhen}
+						<dl class="visit__hours">
+							{#each hours ?? [] as item (item.id)}
+								{#if listed(item)}
+									<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+										<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+										<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+									</div>
+								{/if}
+							{/each}
+						</dl>
+					{/if}
 					{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 				</div>
 			{/if}
-			{#if showNext || (has(secondaryLink) && has(secondaryLabel))}
+			{#if showNext}
 				<div class={['visit__next', so_o?.next]}>
 					{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
-					{#if has(primaryLink) && has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
-					{/if}
+					{@render action()}
 					{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class={['visit__text', so_o?.contactText]}>{contactText}</p>{/if}
-					{#if has(phoneLink) && has(phone)}
-						<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
-					{/if}
-					{#if has(secondaryLink) && has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="link" class="visit__link">{secondaryLabel}</SoLink>
-					{/if}
+					{@render telephone()}
+					{@render secondAction()}
 				</div>
 			{/if}
 			{#if showWhere}
@@ -300,9 +303,7 @@
 					{#if has(addressHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('addressHeading')} class="visit__label">{addressHeading}</svelte:element>{/if}
 					{#if has(address)}<address data-so-text={so_text?.('address')} class={['visit__address', so_o?.address]}>{address}</address>{/if}
 					{#if has(addressNote)}<p data-so-text={so_text?.('addressNote')} class="visit__text">{addressNote}</p>{/if}
-					{#if has(addressLink) && has(addressLabel)}
-						<SoLink data-so-text={so_text?.('addressLabel')} link={addressLink} appearance="link" class="visit__link">{addressLabel}</SoLink>
-					{/if}
+					{@render directions()}
 				</div>
 			{/if}
 		</div>
@@ -311,14 +312,7 @@
 {:else if !['bag', 'counter', 'stall', 'linen'].includes(variant_layout) && (count || so_editing)}
 <section class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, `visit--cols-${count}`, so_o?.root, className]} id={so_id}>
 	<div class={['visit__container', so_o?.container]}>
-		{#if has(eyebrow) || has(heading)}
-			<div class={['visit__head', so_o?.head]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['visit__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['visit__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-			</div>
-		{/if}
+		{@render masthead()}
 		{#if count}
 		<div class={['visit__grid', so_o?.grid]}>
 			{#if showWhere}
@@ -326,18 +320,16 @@
 				{#if has(addressHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('addressHeading')} class="visit__label">{addressHeading}</svelte:element>{/if}
 				{#if has(address)}<address data-so-text={so_text?.('address')} class={['visit__address', so_o?.address]}>{address}</address>{/if}
 				{#if has(addressNote)}<p data-so-text={so_text?.('addressNote')} class="visit__note">{addressNote}</p>{/if}
-				{#if has(addressLink) && has(addressLabel)}
-					<SoLink data-so-text={so_text?.('addressLabel')} link={addressLink} appearance="link" class="visit__link">{addressLabel}</SoLink>
-				{/if}
+				{@render directions()}
 			</div>
 			{/if}
 			{#if showWhen}
 			<div class={['visit__col', 'visit__when', so_o?.when]}>
 				{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
-				{#if rows.length}
+				{#if hasWhen}
 					<dl class="visit__hours">
 						{#each hours ?? [] as item (item.id)}
-							{#if rows.includes(item)}
+							{#if listed(item)}
 								<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
 									<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
 									<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
@@ -353,12 +345,8 @@
 			<div class={['visit__col', 'visit__next', so_o?.next]}>
 				{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
 				{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class={['visit__text', so_o?.contactText]}>{contactText}</p>{/if}
-				{#if has(phoneLink) && has(phone)}
-					<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
-				{/if}
-				{#if has(primaryLink) && has(primaryLabel)}
-					<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="secondary" class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
-				{/if}
+				{@render telephone()}
+				{@render action()}
 			</div>
 			{/if}
 		</div>
@@ -531,7 +519,18 @@
 		text-align: end;
 	}
 
-	/* Links and the action fill a 44 px target. */
+	/* Links and the action fill a 44 px target. A number without a destination is printed as plain ink. */
+	:where(.visit) :global(.visit__link) {
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	:where(.visit) :global(.visit__link:where([href])) {
+		min-inline-size: min(44px, 100%);
+	}
+	:where(.visit) :global(.visit__phone:where(:not([href]))) {
+		color: inherit;
+		unicode-bidi: plaintext;
+	}
 	:where(.visit__col) :global(.visit__link) {
 		display: inline-flex;
 		align-items: center;
@@ -633,8 +632,8 @@
 		flex-direction: column;
 		align-items: center;
 		gap: var(--so-space-md);
-		inline-size: calc(min(100%, 38rem) * var(--visit-bag-width) / 100);
-		margin-block-start: 0.75rem;
+		inline-size: clamp(min(17rem, 100%), calc(min(100%, 38rem) * var(--visit-bag-width) / 100), 100%);
+		margin-block-start: var(--so-space-sm);
 		border: 0;
 		padding: var(--so-space-xl) calc(var(--bag-gusset) + var(--so-space-sm)) 0;
 		background:
@@ -668,7 +667,7 @@
 	}
 	.visit__window {
 		inline-size: 68%;
-		padding: 4px;
+		padding: var(--so-space-2xs);
 		border-radius: 50%;
 		background-color: var(--bag-shade);
 	}
@@ -795,6 +794,10 @@
 		inline-size: var(--counter-step);
 		background-color: var(--counter-front);
 	}
+	/* The photograph's high end is always on the left, whatever the direction of the type. */
+	.visit__top:where(:not(.visit__top--bare):dir(rtl))::after {
+		inset-inline: auto 0;
+	}
 	/* With no picture the step is drawn: a worktop's edge along each height. */
 	.visit__top:where(.visit__top--bare) {
 		block-size: clamp(3.5rem, 8vw, 6.5rem);
@@ -814,6 +817,9 @@
 		--so-surface-ink-text: var(--counter-front);
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+	}
+	.visit__front:where(:not(:has(.visit__panels > *))) {
+		display: none;
 	}
 	:where(.visit__front) .visit__panels {
 		display: grid;
@@ -842,7 +848,7 @@
 		align-self: stretch;
 	}
 	:where(.visit__front) .visit__hours-row {
-		padding-block: 0.4rem;
+		padding-block: var(--so-space-xs);
 		border: 0;
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -886,6 +892,12 @@
 			grid-column: 2;
 			grid-row: 1 / span 2;
 		}
+		:where(.visit--layout-counter:has(.visit__top:not(.visit__top--bare)):dir(rtl)) .visit__panels {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+		}
+		:where(.visit--layout-counter:has(.visit__top:not(.visit__top--bare)):dir(rtl)) .visit__low {
+			grid-column: 1;
+		}
 		:where(.visit__front) .visit__when {
 			max-inline-size: 32rem;
 		}
@@ -901,6 +913,7 @@
 	}
 	.visit__street {
 		--street-wide: 190cqi;
+		--sign-inset: 31cqi;
 		container-type: inline-size;
 		overflow: hidden;
 	}
@@ -911,9 +924,26 @@
 		flex-direction: column;
 		align-items: flex-start;
 		padding-block-start: var(--so-space-lg);
-		padding-inline: 31cqi var(--so-space-sm);
+		padding-inline: var(--sign-inset) var(--so-space-sm);
 	}
-	.visit__sign:where(.visit__street--bare *) {
+	/* The flowers in the cutout are always on the left. Preserve the street's lettering in both
+	   directions. Leave paper behind the words even if the replacement has an opaque sky. */
+	.visit__sign:where(:dir(rtl)) {
+		padding-inline: var(--so-container-gutter) var(--sign-inset);
+	}
+	.visit__sign:where(:not(.visit__street--bare *, .visit__street--photo *))::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block: 0;
+		inset-inline: calc(var(--sign-inset) - var(--so-space-xs)) 0;
+		background-color: var(--so-color-opening, var(--so-color-surface-alt));
+		pointer-events: none;
+	}
+	.visit__sign:where(:dir(rtl))::before {
+		inset-inline: 0 calc(var(--sign-inset) - var(--so-space-xs));
+	}
+	.visit__sign:where(.visit__street--bare *, .visit__street--photo *) {
 		padding-block-end: var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
 	}
@@ -926,6 +956,9 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 	}
+	.visit__sign:where(:not(:has(> *))) {
+		display: none;
+	}
 	:where(.visit__sign) .visit__head {
 		margin-block: var(--so-space-2xs) 0;
 	}
@@ -934,6 +967,7 @@
 		line-height: 1.15;
 	}
 	:where(.visit__sign) :global(.visit__link) {
+		min-block-size: 44px;
 		color: inherit;
 	}
 	:where(.visit__street) :global(.visit__picture) {
@@ -941,6 +975,8 @@
 		max-inline-size: none;
 		inline-size: var(--street-wide);
 		block-size: auto;
+		aspect-ratio: 16 / 7;
+		object-fit: cover;
 		/* The clear part of the picture goes up behind the words, so the flowers stand beside them. */
 		margin-block-start: calc(var(--street-wide) * 0.4375 * -0.35);
 	}
@@ -955,10 +991,11 @@
 	@media (min-width: 768px) {
 		.visit__street {
 			--street-wide: 100cqi;
+			--sign-inset: 18cqi;
 		}
 		.visit__sign {
 			padding-block-start: clamp(var(--so-space-lg), 2.6cqi, var(--so-space-2xl));
-			padding-inline: 18cqi var(--so-container-gutter);
+			padding-inline: var(--sign-inset) var(--so-container-gutter);
 		}
 		:where(.visit__sign) .visit__address {
 			font-size: min(calc(var(--so-text-display-size) * 1.15), 5.4cqi);
@@ -978,7 +1015,7 @@
 			display: grid;
 			inline-size: 100%;
 			max-inline-size: none;
-			grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 			gap: var(--so-space-md) var(--so-space-lg);
 		}
 		:where(.visit--layout-stall .visit__front) .visit__hours-row {
@@ -994,6 +1031,41 @@
 			font-size: calc(var(--so-text-h3-size) * 1.1);
 			line-height: 1.25;
 			font-weight: var(--so-text-h3-weight);
+		}
+	}
+
+	:where(.visit__street) :global(.visit__picture:where(:dir(rtl))) {
+		margin-inline-start: calc(100% - var(--street-wide));
+	}
+	:where(.visit__street--photo) :global(.visit__picture) {
+		inline-size: 100%;
+		margin: 0;
+		aspect-ratio: auto;
+		max-block-size: min(180cqi, 54rem);
+	}
+	@media (min-width: 768px) {
+		.visit__sign:where(:dir(rtl)) {
+			padding-inline: var(--so-container-gutter) var(--sign-inset);
+		}
+		.visit__sign:where(.visit__street--bare *, .visit__street--photo *) {
+			padding-inline: var(--so-container-gutter);
+		}
+		.visit__street:where(.visit__street--photo:has(.visit__sign > *)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+		}
+		:where(.visit__street--photo) .visit__address {
+			font-size: min(var(--so-text-display-size), 4.4cqi);
+			line-height: 1.08;
+		}
+		:where(.visit__street--photo) :global(.visit__picture) {
+			block-size: 100%;
+			max-block-size: min(82cqi, 54rem);
+		}
+		:where(.visit__front .visit__panels) > :where(.visit__low, .visit__where, .visit__next, .visit__when, .visit__way, .visit__address):only-child {
+			grid-column: 1 / -1;
+			grid-row: auto;
 		}
 	}
 
@@ -1089,7 +1161,7 @@
 		align-self: stretch;
 	}
 	:where(.visit__cloth) .visit__hours-row {
-		padding-block: 0.3rem;
+		padding-block: var(--so-space-2xs);
 		border: 0;
 		text-align: start;
 	}
@@ -1105,12 +1177,13 @@
 		align-items: center;
 		min-block-size: 44px;
 		color: inherit;
+		text-align: center;
 		font-weight: var(--so-text-button-weight);
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		:where(.visit__col) :global(.visit__link) {
-			transition: color 160ms ease;
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
 </style>

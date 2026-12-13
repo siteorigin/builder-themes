@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page. Its layouts ask in the way of one kind of business: beside its introduction, as a reservation slip, an order pad, an event brief in parts or a bold poster.",
+	"description": "A form for enquiries, table requests, orders and event briefs. Group related questions, add a privacy notice and connect the form to a service or a site endpoint.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -319,7 +319,7 @@
 			"options": [
 				{
 					"value": "endpoint",
-					"label": "Form endpoint (Formspree, Basin, Getform…)"
+					"label": "Form endpoint"
 				},
 				{
 					"value": "web3forms",
@@ -350,7 +350,7 @@
 			"type": "string",
 			"label": "Form name",
 			"default": "contact",
-			"description": "Names the form: the site’s analytics count its submissions by it, and Netlify Forms lists its messages under it. Give each form on the site its own.",
+			"description": "Choose a unique name for each form. The site counts submissions by this name and Netlify Forms uses it to list messages.",
 			"group": "Sending"
 		},
 		"turnstileSiteKey": {
@@ -389,7 +389,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Say how you use the answers and link to your privacy notice. This appears above the button.",
 			"group": "Messages"
 		},
 		"redirect": {
@@ -600,6 +600,15 @@
 				"minHeight"
 			]
 		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"submit": {
 			"nodeId": "submit",
 			"label": "Send button",
@@ -683,6 +692,49 @@
 					"label": "Long table (a chair for each guest)"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"eyebrow"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"titleColumn",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"lead"
+				]
+			]
+		},
+		"privacyNotice": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"form",
+					"privacy"
+				]
+			]
 		}
 	}
 }

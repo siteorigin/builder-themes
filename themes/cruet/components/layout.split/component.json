@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side columns, Primary and Secondary, optionally parted by a dotted hairline. Add headings, text, images, buttons and components to each, such as a menu beside the hours or an article beside a sign-up. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"description": "Place a menu beside the opening hours or a sign-up beside an article. Drag the divider to size the columns. Primary comes first on phones. On wide screens you can swap the columns or keep Secondary in view while Primary scrolls.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -134,6 +134,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand color"
 				}
 			}
 		},
@@ -146,7 +149,7 @@
 					"label": "None"
 				},
 				"line": {
-					"label": "Dotted hairline between"
+					"label": "Dotted hairline"
 				}
 			}
 		},
@@ -177,5 +180,90 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"split",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.brand"
+				},
+				"color": {
+					"token": "color.on-brand"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"split__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"split__primary"
+						],
+						"part": "primary",
+						"rules": {
+							"base": {
+								"position": "relative"
+							}
+						},
+						"slot": "primary"
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"split__secondary"
+						],
+						"part": "secondary",
+						"rules": {
+							"base": {
+								"position": "relative"
+							},
+							"sticky-pin-secondary@tablet": {
+								"position": "sticky",
+								"top": "calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg))"
+							}
+						},
+						"slot": "secondary"
+					}
+				],
+				"rules": {
+					"base": {
+						"position": "relative"
+					}
+				}
+			}
+		]
+	}
 }

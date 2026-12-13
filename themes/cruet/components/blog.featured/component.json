@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (or one you pin) set as the front-page note of a menu: its picture on a paper mat beside or above a short article with category, title as the link, date, author and excerpt. Use for a seasonal note, a news item or the latest event.",
+	"description": "One pinned or recent note from a collection. Place the picture above or beside it, or use a short text notice. The whole entry opens the story. With no matches, only a page title is kept.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -30,12 +30,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "From the kitchen"
+			"default": "From the kitchen",
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,13 +69,15 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"group": "Text"
 		},
 		"collection": {
 			"type": "string",
@@ -102,6 +106,109 @@
 			"default": "",
 			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
 			"group": "Entries shown"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Layout default"
+				},
+				{
+					"value": "16/9",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "4/3",
+					"label": "Classic (4:3)"
+				},
+				{
+					"value": "1/1",
+					"label": "Square (1:1)"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait (3:4)"
+				}
+			],
+			"description": "Choose a crop for the featured picture. The default is landscape at the side and wide above the text.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "image-left"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "image-right"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "standard"
+					}
+				}
+			]
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showReadMore": {
+			"type": "boolean",
+			"label": "Read more",
+			"default": false,
+			"description": "Add a short reading cue at the foot of the entry. The whole entry links to the story.",
+			"group": "Each entry shows"
+		},
+		"readMoreLabel": {
+			"type": "string",
+			"label": "Read more wording",
+			"default": "Read the note",
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 76
 		},
 		"items": {
 			"type": "list",
@@ -166,7 +273,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"readMoreLabel"
 	],
 	"outline": {
 		"root": {
@@ -175,96 +283,130 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "repeat",
-					"id": "md-items",
-					"list": "items",
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "card",
-							"tag": "article",
-							"when": {
-								"$item": "pageLink"
-							},
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "cardCategory",
+									"id": "eyebrow",
 									"tag": "p",
 									"text": {
-										"$item": "category"
+										"$prop": "eyebrow"
 									}
-								},
-								{
-									"kind": "link",
-									"id": "cardTitle",
-									"link": {
-										"$item": "pageLink"
-									},
-									"label": {
-										"$item": "title"
-									},
-									"appearance": "plain"
-								},
-								{
-									"kind": "element",
-									"id": "cardMeta",
-									"tag": "p",
-									"children": [
-										{
-											"kind": "text",
-											"id": "cardMeta-date",
-											"tag": "span",
-											"text": {
-												"$item": "dateLabel"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "cardMeta-byline",
-											"tag": "span",
-											"text": {
-												"$item": "byline"
-											}
-										}
-									]
 								},
 								{
 									"kind": "text",
-									"id": "cardText",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
 									"tag": "p",
 									"text": {
-										"$item": "excerpt"
+										"$prop": "lead"
 									}
+								}
+							]
+						},
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "article",
+									"when": {
+										"$item": "pageLink"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "cardBody",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardCategory",
+													"tag": "p",
+													"text": {
+														"$item": "category"
+													},
+													"when": {
+														"$prop": "showCategories"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "cardTitle",
+													"link": {
+														"$item": "pageLink"
+													},
+													"label": {
+														"$item": "title"
+													},
+													"appearance": "plain",
+													"itemHeading": true
+												},
+												{
+													"kind": "element",
+													"id": "cardMeta",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "cardMeta-date",
+															"tag": "span",
+															"text": {
+																"$item": "dateLabel"
+															},
+															"when": {
+																"$prop": "showDate"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "cardMeta-byline",
+															"tag": "span",
+															"text": {
+																"$item": "byline"
+															},
+															"when": {
+																"$prop": "showAuthor"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "excerpt"
+													},
+													"when": {
+														"$prop": "showExcerpt"
+													}
+												}
+											]
+										}
+									]
 								}
 							]
 						}
@@ -287,7 +429,23 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -331,7 +489,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in the Picture beside the text layout, from tablet up; the text takes the rest.",
+					"description": "Share of twelve columns for a picture beside the story. The words take the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -353,12 +511,23 @@
 				}
 			}
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline",
+				"radius"
+			]
+		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Featured image",
+			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -406,6 +575,14 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Read more",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -415,7 +592,7 @@
 			"part": "card",
 			"variable": "pictureShare",
 			"between": [
-				"cardImage",
+				"frame",
 				"cardBody"
 			],
 			"of": 12,
@@ -445,12 +622,21 @@
 			"default": "image-left",
 			"options": {
 				"image-left": {
-					"label": "Picture beside the text"
+					"label": "Picture at start"
 				},
 				"standard": {
-					"label": "Picture above the text"
+					"label": "Picture above"
+				},
+				"image-right": {
+					"label": "Picture at end"
+				},
+				"text": {
+					"label": "Text only"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

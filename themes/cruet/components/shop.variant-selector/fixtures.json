@@ -1,3 +1,19 @@
 {
-	"in-the-product-section": {}
+	"in-the-product-section": {},
+	"dropdowns-in-detail": {
+		"variants": {
+			"presentation": "dropdowns"
+		}
+	},
+	"swatches-in-detail": {
+		"variants": {
+			"presentation": "swatches"
+		}
+	},
+	"buttons-rtl": {
+		"variants": {
+			"presentation": "buttons"
+		},
+		"lang": "ar"
+	}
 }

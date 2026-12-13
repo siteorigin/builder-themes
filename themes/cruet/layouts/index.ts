@@ -33,7 +33,7 @@ export const bareVisit = { eyebrow: '', heading: '', labelLevel: 'h2' };
 /** A café's or bakery's opening, in its own words: the components' sample copy is a restaurant's. */
 export const counterHero = {
   eyebrow: 'Bakery and café',
-  heading: 'Bread, buns and coffee, baked here every morning',
+  heading: 'Sourdough, warm buns and coffee',
   lead: 'Sourdough, butter pastries and coffee to go with them, from the first tray until the counter is empty.',
   note: ''
 };
@@ -282,6 +282,7 @@ export const CRUET_LAYOUTS: PageLayout[] = [
     b.place('content.text', {
       eyebrow: '',
       heading: 'What we do with your details',
+      standfirst: false,
       body: [
         heading('Who we are'),
         paragraph('This policy covers this website and the messages sent through it. Write to us at the address on our contact page with any question about it.'),

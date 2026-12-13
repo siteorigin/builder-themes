@@ -5,247 +5,43 @@
 			"heading": "A long look inside the dining room, the pass and the back bench, set out for the whole neighbourhood to see",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more words than its defaults give. The long table, the walk-in, the window seats and the first loaves of the morning all wrap as they should.",
 			"images": [
-				{
-					"id": "item-1",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Saturday's long table for twenty-two, set the night before with the good linen, candles lit at six and the first bread on the board by quarter past",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "A caption for the second picture",
-					"action": "link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/second"
-					}
-				},
-				{
-					"id": "item-3",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "The pastry case",
-					"action": "none",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Fennel and orange, shaved thin",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Dinner service, a quarter to seven",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "item-1", "image": {"assetId": "@media:garden-table", "alt": "A long banquet table laid under trees with bread, vegetables and wildflowers"}, "caption": "Saturday's long table for twenty-two, set the night before with the good linen, candles lit at six and the first bread on the board by quarter past", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-2", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "A caption for the second picture", "action": "link", "link": {"type": "url", "target": "https://example.com/second"}},
+				{"id": "item-3", "image": {"assetId": "@media:pastry-case", "alt": "Fruit tarts, almond croissants and cookies on a wooden shelf"}, "caption": "The pastry case", "action": "none", "link": {"type": "none", "target": ""}},
+				{"id": "item-4", "image": {"assetId": "@media:kitchen-pass", "alt": "Plated dishes on a kitchen pass under a warm lamp as hands add a herb garnish"}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-5", "image": {"assetId": "@media:garden-platter", "alt": "A platter of sliced roast lamb and green beans held between two guests over a used lunch table"}, "caption": "Fennel and orange, shaved thin", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-6", "image": {"assetId": "@media:table-evening", "alt": "A table for two laid with linen, wine glasses, bread and a candle beside a dark window"}, "caption": "Dinner service, a quarter to seven", "action": "image", "link": {"type": "none", "target": ""}}
 			]
 		}
 	},
 	"many-items": {
 		"props": {
-			"heading": "Twelve pictures from the spring",
+			"heading": "From breakfast to the last course",
 			"images": [
-				{
-					"id": "item-1",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Brown butter loaf, out of the oven at seven",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "The corner table by the window",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Saturday market tomatoes, sliced thick",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Rye starter, fed twice a day",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "An oat milk cortado, poured slowly",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Evening prep in the kitchen",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-7",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Cardamom buns",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-8",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "The back garden",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-9",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Pickles, a week in",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-10",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Opening day",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-11",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Lunch counter",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-12",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Flour, by the sack",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "pic-0", "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"}, "caption": "Sourdough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-1", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers"}, "caption": "Croissants on a tray", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-2", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "Café interior", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-3", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "Loaves at the oven", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-4", "image": {"assetId": "@media:pastry-case", "alt": "Fruit tarts, almond croissants and cookies on a wooden shelf"}, "caption": "Pastry case", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-5", "image": {"assetId": "@media:buns", "alt": "A tray of glazed cardamom buns fresh from the oven"}, "caption": "Cardamom buns", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-6", "image": {"assetId": "@media:coffee-croissant", "alt": "A flat white and a croissant on a marble table by a window"}, "caption": "Coffee and croissant", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-7", "image": {"assetId": "@media:crumb-counter", "alt": "A laminated bun torn open to its layers between thick slices of sourdough and two glazed buns, in low morning light"}, "caption": "Torn bun and sourdough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-8", "image": {"assetId": "@media:pickup-shelf", "alt": "A celebration cake in a kraft box and paper-bagged loaves on a pick-up shelf"}, "caption": "Pick-up shelf", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-9", "image": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "caption": "Shaping dough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-10", "image": {"assetId": "@media:bakery-counter", "alt": "A glass counter of croissants, buns and sourdough loaves in morning light"}, "caption": "Bakery counter", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-11", "image": {"assetId": "@media:dining-room", "alt": "Wooden tables set with linen napkins and olive branches beside a tall window in warm afternoon light"}, "caption": "Dining room", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-12", "image": {"assetId": "@media:dish-squash", "alt": "Roasted honeynut squash with browned butter, seeds and sage on a stoneware plate"}, "caption": "Roasted squash", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-13", "image": {"assetId": "@media:dish-fish", "alt": "A crisp-skinned white fish fillet on braised greens with a lemon wedge"}, "caption": "Pan-roasted fish", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-14", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl"}, "caption": "Hand-rolled pasta", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-15", "image": {"assetId": "@media:dish-tart", "alt": "A plum and almond tart with one slice cut, on a stoneware plate with cream"}, "caption": "Plum and almond tart", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-16", "image": {"assetId": "@media:table-bread", "alt": "Torn bread, olive oil, olives and a glass of red wine on a worn wooden table"}, "caption": "Bread and oil", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-17", "image": {"assetId": "@media:table-evening", "alt": "A table for two laid with linen, wine glasses, bread and a candle beside a dark window"}, "caption": "Evening table", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-18", "image": {"assetId": "@media:private-room", "alt": "A long wooden table laid for ten in a small private dining room"}, "caption": "Private room", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-19", "image": {"assetId": "@media:garden-table", "alt": "A long banquet table laid under trees with bread, vegetables and wildflowers"}, "caption": "Garden table", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-20", "image": {"assetId": "@media:canapes", "alt": "A slate tray of small tartlets and skewers being passed at an event"}, "caption": "Passed canapés", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-21", "image": {"assetId": "@media:dessert-table", "alt": "A tiered stand of small cakes, tarts and macarons with fresh flowers"}, "caption": "Dessert table", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-22", "image": {"assetId": "@media:buffet", "alt": "A long buffet of roasted vegetables, grain salads and flatbreads on wooden platters"}, "caption": "Buffet table", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-23", "image": {"assetId": "@media:garden-platter", "alt": "A platter of sliced roast lamb and green beans held between two guests over a used lunch table"}, "caption": "Passing the platter", "action": "image", "link": {"type": "none", "target": ""}}
 			],
 			"eyebrow": "",
 			"lead": ""
@@ -255,84 +51,12 @@
 		"props": {
 			"heading": "Pictures without captions",
 			"images": [
-				{
-					"id": "item-1",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "item-1", "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-2", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers"}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-3", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-4", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-5", "image": {"assetId": "@media:pastry-case", "alt": "Fruit tarts, almond croissants and cookies on a wooden shelf"}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-6", "image": {"assetId": "@media:buns", "alt": "A tray of glazed cardamom buns fresh from the oven"}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}}
 			],
 			"eyebrow": "",
 			"lead": ""
@@ -343,58 +67,10 @@
 			"heading": "Settle in",
 			"imageEntrance": "settle",
 			"images": [
-				{
-					"id": "item-1",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Brown butter loaf, out of the oven at seven",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "The corner table by the window",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Saturday market tomatoes, sliced thick",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Rye starter, fed twice a day",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "item-1", "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"}, "caption": "Sourdough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-2", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers"}, "caption": "Croissants on a tray", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-3", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "Café interior", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-4", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "Loaves at the oven", "action": "image", "link": {"type": "none", "target": ""}}
 			],
 			"eyebrow": "",
 			"lead": ""
@@ -404,19 +80,7 @@
 		"props": {
 			"heading": "One picture",
 			"images": [
-				{
-					"id": "item-1",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "The corner table by the window",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "item-1", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "Café interior", "action": "image", "link": {"type": "none", "target": ""}}
 			],
 			"eyebrow": "",
 			"lead": ""
@@ -425,45 +89,9 @@
 	"no-heading": {
 		"props": {
 			"images": [
-				{
-					"id": "item-1",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Brown butter loaf, out of the oven at seven",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "The corner table by the window",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Saturday market tomatoes, sliced thick",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "item-1", "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"}, "caption": "Sourdough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-2", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers"}, "caption": "Croissants on a tray", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-3", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "Café interior", "action": "image", "link": {"type": "none", "target": ""}}
 			],
 			"eyebrow": "",
 			"lead": ""
@@ -531,84 +159,12 @@
 			"heading": "A long look inside the dining room, the pass and the back bench, set out for the whole neighbourhood to see",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more words than its defaults give. The long table, the walk-in, the window seats and the first loaves of the morning all wrap as they should.",
 			"images": [
-				{
-					"id": "item-1",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Saturday's long table for twenty-two, set the night before with the good linen, candles lit at six and the first bread on the board by quarter past",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "A caption for the second picture",
-					"action": "link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/second"
-					}
-				},
-				{
-					"id": "item-3",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "The pastry case",
-					"action": "none",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Fennel and orange, shaved thin",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "Dinner service, a quarter to seven",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "item-1", "image": {"assetId": "@media:garden-table", "alt": "A long banquet table laid under trees with bread, vegetables and wildflowers"}, "caption": "Saturday's long table for twenty-two, set the night before with the good linen, candles lit at six and the first bread on the board by quarter past", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-2", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "A caption for the second picture", "action": "link", "link": {"type": "url", "target": "https://example.com/second"}},
+				{"id": "item-3", "image": {"assetId": "@media:pastry-case", "alt": "Fruit tarts, almond croissants and cookies on a wooden shelf"}, "caption": "The pastry case", "action": "none", "link": {"type": "none", "target": ""}},
+				{"id": "item-4", "image": {"assetId": "@media:kitchen-pass", "alt": "Plated dishes on a kitchen pass under a warm lamp as hands add a herb garnish"}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-5", "image": {"assetId": "@media:garden-platter", "alt": "A platter of sliced roast lamb and green beans held between two guests over a used lunch table"}, "caption": "Fennel and orange, shaved thin", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-6", "image": {"assetId": "@media:table-evening", "alt": "A table for two laid with linen, wine glasses, bread and a candle beside a dark window"}, "caption": "Dinner service, a quarter to seven", "action": "image", "link": {"type": "none", "target": ""}}
 			]
 		},
 		"variants": {
@@ -621,84 +177,12 @@
 			"heading": "A long look inside the dining room, the pass and the back bench, set out for the whole neighbourhood to see",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more words than its defaults give. The long table, the walk-in, the window seats and the first loaves of the morning all wrap as they should.",
 			"images": [
-				{
-					"id": "item-1",
-					"image": {
-						"assetId": "@media:table-bread",
-						"alt": "A sample picture"
-					},
-					"caption": "Saturday's long table for twenty-two, set the night before with the good linen, candles lit at six and the first bread on the board by quarter past",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"image": {
-						"assetId": "@media:table-bread",
-						"alt": "A sample picture"
-					},
-					"caption": "A caption for the second picture",
-					"action": "link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/second"
-					}
-				},
-				{
-					"id": "item-3",
-					"image": {
-						"assetId": "@media:table-bread",
-						"alt": "A sample picture"
-					},
-					"caption": "The pastry case",
-					"action": "none",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"image": {
-						"assetId": "@media:table-bread",
-						"alt": "A sample picture"
-					},
-					"caption": "",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"image": {
-						"assetId": "@media:table-bread",
-						"alt": "A sample picture"
-					},
-					"caption": "Fennel and orange, shaved thin",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"image": {
-						"assetId": "@media:table-bread",
-						"alt": "A sample picture"
-					},
-					"caption": "Dinner service, a quarter to seven",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "item-1", "image": {"assetId": "@media:garden-table", "alt": "A long banquet table laid under trees with bread, vegetables and wildflowers"}, "caption": "Saturday's long table for twenty-two, set the night before with the good linen, candles lit at six and the first bread on the board by quarter past", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-2", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "A caption for the second picture", "action": "link", "link": {"type": "url", "target": "https://example.com/second"}},
+				{"id": "item-3", "image": {"assetId": "@media:pastry-case", "alt": "Fruit tarts, almond croissants and cookies on a wooden shelf"}, "caption": "The pastry case", "action": "none", "link": {"type": "none", "target": ""}},
+				{"id": "item-4", "image": {"assetId": "@media:kitchen-pass", "alt": "Plated dishes on a kitchen pass under a warm lamp as hands add a herb garnish"}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-5", "image": {"assetId": "@media:garden-platter", "alt": "A platter of sliced roast lamb and green beans held between two guests over a used lunch table"}, "caption": "Fennel and orange, shaved thin", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "item-6", "image": {"assetId": "@media:table-evening", "alt": "A table for two laid with linen, wine glasses, bread and a candle beside a dark window"}, "caption": "Dinner service, a quarter to seven", "action": "image", "link": {"type": "none", "target": ""}}
 			]
 		},
 		"variants": {
@@ -780,49 +264,210 @@
 			"heading": "Pass it along",
 			"lead": "One garden lunch.",
 			"images": [
-				{
-					"id": "a",
-					"image": {
-						"assetId": "@media:garden-linen",
-						"alt": "A long table in a garden"
-					},
-					"caption": "The table is laid",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "b",
-					"image": {
-						"assetId": "@media:garden-platter",
-						"alt": "A long table in a garden"
-					},
-					"caption": "Platters are passed along, from one end of a very long table to the other and back again",
-					"action": "none",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "c",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "The speeches, which nobody photographed",
-					"action": "none",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "a", "image": {"assetId": "@media:garden-linen", "alt": "Two people let a white linen cloth fall along a bare wooden table in a walled garden"}, "caption": "The table is laid", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "b", "image": {"assetId": "@media:garden-platter", "alt": "A platter of sliced roast lamb and green beans held between two guests over a used lunch table"}, "caption": "Platters are passed along, from one end of a very long table to the other and back again", "action": "none", "link": {"type": "none", "target": ""}},
+				{"id": "c", "image": {"assetId": null, "alt": ""}, "caption": "The speeches, which nobody photographed", "action": "none", "link": {"type": "none", "target": ""}}
 			]
 		},
 		"variants": {
 			"layout": "panorama"
+		}
+	},
+	"pane-and-card": {
+		"props": {
+			"eyebrow": "The room",
+			"heading": "One window, at two very different times of the day",
+			"images": [
+				{"id": "a", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating and a long counter"}, "caption": "By day: a long weekend lunch beside the window, from noon until three", "action": "none"},
+				{"id": "b", "image": {"assetId": null, "alt": ""}, "caption": "After dark", "action": "none"}
+			]
+		},
+		"variants": {
+			"layout": "window",
+			"tone": "inverse"
+		}
+	},
+	"odd-window": {
+		"props": {
+			"heading": "The light in the dining room",
+			"lead": "Noon until the last candle burns out.",
+			"images": [
+				{"id": "pic-0", "image": {"assetId": "@media:dining-room", "alt": "Wooden tables set with linen napkins and olive branches beside a tall window in warm afternoon light"}, "caption": "Dining room", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-1", "image": {"assetId": "@media:table-evening", "alt": "A table for two laid with linen, wine glasses, bread and a candle beside a dark window"}, "caption": "Evening table", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-2", "image": {"assetId": "@media:private-room", "alt": "A long wooden table laid for ten in a small private dining room"}, "caption": "Private room", "action": "image", "link": {"type": "none", "target": ""}}
+			]
+		},
+		"variants": {
+			"layout": "window",
+			"tone": "muted"
+		}
+	},
+	"menu-grid": {
+		"props": {
+			"images": [
+				{"id": "pic-0", "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"}, "caption": "Sourdough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-1", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers"}, "caption": "Croissants on a tray", "action": "link", "link": {"type": "url", "target": "https://example.org/order"}},
+				{"id": "pic-2", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "Café interior", "action": "none", "link": {"type": "none", "target": ""}},
+				{"id": "pic-3", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "Loaves at the oven", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-4", "image": {"assetId": "@media:pastry-case", "alt": "Fruit tarts, almond croissants and cookies on a wooden shelf"}, "caption": "Pastry case", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-5", "image": {"assetId": "@media:buns", "alt": "A tray of glazed cardamom buns fresh from the oven"}, "caption": "Cardamom buns", "action": "image", "link": {"type": "none", "target": ""}}
+			],
+			"pictureShape": "square"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"four-plates": {
+		"props": {
+			"images": [
+				{"id": "pic-0", "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"}, "caption": "Sourdough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-1", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers"}, "caption": "Croissants on a tray", "action": "link", "link": {"type": "url", "target": "https://example.org/order"}},
+				{"id": "pic-2", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "Café interior", "action": "none", "link": {"type": "none", "target": ""}},
+				{"id": "pic-3", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "Loaves at the oven", "action": "image", "link": {"type": "none", "target": ""}}
+			],
+			"pictureShape": "portrait"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"wide-menu": {
+		"props": {
+			"images": [
+				{"id": "pic-0", "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"}, "caption": "Sourdough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-1", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers"}, "caption": "Croissants on a tray", "action": "link", "link": {"type": "url", "target": "https://example.org/order"}},
+				{"id": "pic-2", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "Café interior", "action": "none", "link": {"type": "none", "target": ""}},
+				{"id": "pic-3", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "Loaves at the oven", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-4", "image": {"assetId": "@media:pastry-case", "alt": "Fruit tarts, almond croissants and cookies on a wooden shelf"}, "caption": "Pastry case", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-5", "image": {"assetId": "@media:buns", "alt": "A tray of glazed cardamom buns fresh from the oven"}, "caption": "Cardamom buns", "action": "image", "link": {"type": "none", "target": ""}}
+			],
+			"pictureShape": "wide"
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"two-dishes": {
+		"props": {
+			"images": [
+				{"id": "pic-0", "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"}, "caption": "Sourdough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-1", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers"}, "caption": "Croissants on a tray", "action": "image", "link": {"type": "none", "target": ""}}
+			]
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"missing-first": {
+		"props": {
+			"images": [
+				{"id": "pic-0", "image": {"assetId": null, "alt": ""}, "caption": "Sourdough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-1", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers"}, "caption": "Croissants on a tray", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-2", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "Café interior", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-3", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "Loaves at the oven", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-4", "image": {"assetId": "@media:pastry-case", "alt": "Fruit tarts, almond croissants and cookies on a wooden shelf"}, "caption": "Pastry case", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-5", "image": {"assetId": "@media:buns", "alt": "A tray of glazed cardamom buns fresh from the oven"}, "caption": "Cardamom buns", "action": "image", "link": {"type": "none", "target": ""}}
+			]
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"without-cards": {
+		"props": {
+			"images": [
+				{"id": "pic-0", "image": {"assetId": null, "alt": ""}, "caption": "Sourdough", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-1", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers"}, "caption": "Croissants on a tray", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-2", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "Café interior", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-3", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "Loaves at the oven", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-4", "image": {"assetId": "@media:pastry-case", "alt": "Fruit tarts, almond croissants and cookies on a wooden shelf"}, "caption": "Pastry case", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-5", "image": {"assetId": "@media:buns", "alt": "A tray of glazed cardamom buns fresh from the oven"}, "caption": "Cardamom buns", "action": "image", "link": {"type": "none", "target": ""}}
+			],
+			"captionCards": false
+		},
+		"variants": {
+			"layout": "lead",
+			"tone": "inverse"
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "The dining room",
+			"headingLevel": "h1",
+			"images": []
+		}
+	},
+	"missing-labels": {
+		"props": {
+			"images": [
+				{"id": "pic-0", "image": {"assetId": "@media:sourdough", "alt": ""}, "caption": "", "action": "link", "link": {"type": "url", "target": "https://example.org/no-link"}},
+				{"id": "pic-1", "image": {"assetId": "@media:croissant-tray", "alt": "Butter croissants on a dark baking tray, one broken open to show its layers", "decorative": true}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "pic-2", "image": {"assetId": "@media:cafe-interior", "alt": "A small café with window seating, round tables and a long counter"}, "caption": "Café interior", "action": "link", "link": {"type": "url", "target": "https://example.org/room"}},
+				{"id": "pic-3", "image": {"assetId": "@media:oven-loaves", "alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"}, "caption": "Loaves at the oven", "action": "link", "link": {"type": "none", "target": ""}}
+			]
+		}
+	},
+	"full-width": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Pass it along",
+			"lead": "One garden lunch.",
+			"images": [
+				{"id": "a", "image": {"assetId": "@media:garden-linen", "alt": "Two people let a white linen cloth fall along a bare wooden table in a walled garden"}, "caption": "The table is laid", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "b", "image": {"assetId": "@media:garden-platter", "alt": "A platter of sliced roast lamb and green beans held between two guests over a used lunch table"}, "caption": "Platters are passed along, from one end of a very long table to the other and back again", "action": "none", "link": {"type": "none", "target": ""}},
+				{"id": "c", "image": {"assetId": null, "alt": ""}, "caption": "The speeches, which nobody photographed", "action": "none", "link": {"type": "none", "target": ""}}
+			],
+			"panPhone": false,
+			"captionCards": false
+		},
+		"variants": {
+			"layout": "panorama",
+			"tone": "muted"
+		}
+	},
+	"panorama-keyboard": {
+		"props": {
+			"heading": "A long table in the garden",
+			"lead": "",
+			"eyebrow": "",
+			"images": [
+				{"id": "b", "image": {"assetId": "@media:garden-platter", "alt": "A platter of sliced roast lamb and green beans held between two guests over a used lunch table"}, "caption": "Platters are passed along, from one end of a very long table to the other and back again", "action": "none", "link": {"type": "none", "target": ""}},
+				{"id": "a", "image": {"assetId": "@media:garden-linen", "alt": "Two people let a white linen cloth fall along a bare wooden table in a walled garden"}, "caption": "The table is laid", "action": "link", "link": {"type": "url", "target": "https://example.org/garden"}}
+			]
+		},
+		"variants": {
+			"layout": "panorama",
+			"tone": "inverse"
+		}
+	},
+	"panorama-no-captions": {
+		"props": {
+			"images": [
+				{"id": "a", "image": {"assetId": "@media:garden-linen", "alt": "Two people let a white linen cloth fall along a bare wooden table in a walled garden"}, "caption": "", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "b", "image": {"assetId": "@media:garden-platter", "alt": "A platter of sliced roast lamb and green beans held between two guests over a used lunch table"}, "caption": "", "action": "link", "link": {"type": "none", "target": ""}}
+			]
+		},
+		"variants": {
+			"layout": "panorama",
+			"tone": "default"
+		}
+	},
+	"panorama-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "الغداء في الحديقة",
+			"lead": "مائدة طويلة بين الأشجار",
+			"images": [
+				{"id": "a", "image": {"assetId": "@media:garden-linen", "alt": "Two people let a white linen cloth fall along a bare wooden table in a walled garden"}, "caption": "نجهز المائدة", "action": "image", "link": {"type": "none", "target": ""}},
+				{"id": "b", "image": {"assetId": "@media:garden-platter", "alt": "A platter of sliced roast lamb and green beans held between two guests over a used lunch table"}, "caption": "نتشارك الأطباق", "action": "none", "link": {"type": "none", "target": ""}},
+				{"id": "c", "image": {"assetId": null, "alt": ""}, "caption": "كلمة ترحيب بالضيوف", "action": "none", "link": {"type": "none", "target": ""}}
+			]
+		},
+		"variants": {
+			"layout": "panorama",
+			"tone": "inverse"
 		}
 	}
 }

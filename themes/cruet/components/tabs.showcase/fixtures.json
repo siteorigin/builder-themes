@@ -6,13 +6,13 @@
 					"id": "item-1",
 					"label": "In the dining room",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "A table for lunch or dinner",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."
 								}
 							]
 						}
@@ -37,7 +37,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."
 								}
 							]
 						}
@@ -62,7 +62,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."
 								}
 							]
 						}
@@ -88,13 +88,13 @@
 					"id": "item-1",
 					"label": "In the dining room",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "A table for lunch or dinner",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."
 								}
 							]
 						}
@@ -119,7 +119,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."
 								}
 							]
 						}
@@ -144,7 +144,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."
 								}
 							]
 						}
@@ -169,13 +169,13 @@
 					"id": "item-1",
 					"label": "In the dining room",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "A table for lunch or dinner",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."
 								}
 							]
 						}
@@ -200,7 +200,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."
 								}
 							]
 						}
@@ -225,7 +225,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."
 								}
 							]
 						}
@@ -253,13 +253,13 @@
 					"id": "item-1",
 					"label": "In the dining room",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "A table for lunch or dinner",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."
 								}
 							]
 						}
@@ -284,7 +284,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."
 								}
 							]
 						}
@@ -309,21 +309,21 @@
 					"id": "item-1",
 					"label": "Breakfast",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "First coffee and a warm bun",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Choose a cardamom bun or a thick slice of toast with the house jam."
 								}
 							]
 						}
 					],
-					"actionLabel": "See the menu",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/0"
+						"type": "none",
+						"target": ""
 					},
 					"image": {
 						"assetId": null,
@@ -334,21 +334,21 @@
 					"id": "item-2",
 					"label": "Lunch",
 					"icon": "shopping-bag",
-					"heading": "Bread, soup and the day's bake",
+					"heading": "Soup and a sandwich",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "A bowl of soup from the market and a cheese toastie on our rye."
 								}
 							]
 						}
 					],
-					"actionLabel": "See what is baked today",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/1"
+						"type": "none",
+						"target": ""
 					},
 					"image": {
 						"assetId": null,
@@ -359,21 +359,21 @@
 					"id": "item-3",
 					"label": "Dinner",
 					"icon": "calendar",
-					"heading": "Menus for ten to a hundred",
+					"heading": "Pasta and a little something sweet",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "Choose from two fresh pastas. Save room for the plum tart."
 								}
 							]
 						}
 					],
-					"actionLabel": "Tell us about your event",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/2"
+						"type": "none",
+						"target": ""
 					},
 					"image": {
 						"assetId": null,
@@ -384,21 +384,21 @@
 					"id": "item-4",
 					"label": "Brunch",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "Eggs at the long table",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Order eggs for the table with roast tomatoes and buttered sourdough."
 								}
 							]
 						}
 					],
-					"actionLabel": "See the menu",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/3"
+						"type": "none",
+						"target": ""
 					},
 					"image": {
 						"assetId": null,
@@ -409,21 +409,21 @@
 					"id": "item-5",
 					"label": "Takeaway",
 					"icon": "shopping-bag",
-					"heading": "Bread, soup and the day's bake",
+					"heading": "Supper to take home",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Ask at the counter which dishes travel well."
 								}
 							]
 						}
 					],
-					"actionLabel": "See what is baked today",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/4"
+						"type": "none",
+						"target": ""
 					},
 					"image": {
 						"assetId": null,
@@ -434,21 +434,21 @@
 					"id": "item-6",
 					"label": "Events",
 					"icon": "calendar",
-					"heading": "Menus for ten to a hundred",
+					"heading": "Your own evening",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "We can set the long table and plan a menu for your guests."
 								}
 							]
 						}
 					],
-					"actionLabel": "Tell us about your event",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/5"
+						"type": "none",
+						"target": ""
 					},
 					"image": {
 						"assetId": null,
@@ -465,13 +465,13 @@
 					"id": "item-1",
 					"label": "In the dining room",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "A table for lunch or dinner",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."
 								}
 							]
 						}
@@ -496,7 +496,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."
 								}
 							]
 						}
@@ -521,7 +521,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."
 								}
 							]
 						}
@@ -602,7 +602,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."
 								}
 							]
 						}
@@ -627,7 +627,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."
 								}
 							]
 						}
@@ -652,13 +652,13 @@
 					"id": "item-1",
 					"label": "In the dining room",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "A table for lunch or dinner",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."
 								}
 							]
 						}
@@ -683,7 +683,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."
 								}
 							]
 						}
@@ -708,7 +708,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."
 								}
 							]
 						}
@@ -723,7 +723,8 @@
 						"alt": ""
 					}
 				}
-			]
+			],
+			"firstTab": 2
 		}
 	},
 	"no-intro": {
@@ -746,13 +747,13 @@
 					"id": "item-1",
 					"label": "In the dining room",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "A table for lunch or dinner",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."
 								}
 							]
 						}
@@ -764,7 +765,7 @@
 					},
 					"image": {
 						"assetId": "@media:dish-pasta",
-						"alt": "A plate of food"
+						"alt": "Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl"
 					}
 				},
 				{
@@ -777,7 +778,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."
 								}
 							]
 						}
@@ -789,7 +790,7 @@
 					},
 					"image": {
 						"assetId": "@media:sourdough",
-						"alt": "A plate of food"
+						"alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"
 					}
 				},
 				{
@@ -802,7 +803,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."
 								}
 							]
 						}
@@ -861,13 +862,13 @@
 					"id": "item-1",
 					"label": "In the dining room",
 					"icon": "utensils",
-					"heading": "Lunch and dinner, sat at a table",
+					"heading": "A table for lunch or dinner",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+									"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."
 								}
 							]
 						}
@@ -892,7 +893,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+									"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."
 								}
 							]
 						}
@@ -917,7 +918,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+									"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."
 								}
 							]
 						}
@@ -967,6 +968,116 @@
 					"minHeight": "72px"
 				}
 			}
+		}
+	},
+	"first-picture": {
+		"variants": {
+			"layout": "start",
+			"tone": "muted"
+		},
+		"props": {
+			"firstTab": 2,
+			"tabs": [
+				{"id": "item-1", "label": "In the dining room", "icon": "utensils", "heading": "A table for lunch or dinner", "copy": [{"type": "p", "spans": [{"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."}]}], "actionLabel": "See the menu", "actionLink": {"type": "url", "target": "https://example.com/0"}, "image": {"assetId": "@media:dining-room", "alt": "Tables set beside the window"}},
+				{"id": "item-2", "label": "To take away", "icon": "shopping-bag", "heading": "Bread, soup and the day's bake", "copy": [{"type": "p", "spans": [{"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."}]}], "actionLabel": "See what is baked today", "actionLink": {"type": "url", "target": "https://example.com/1"}, "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf, cut open on a floured cloth"}},
+				{"id": "item-3", "label": "For your event", "icon": "calendar", "heading": "Menus for ten to a hundred", "copy": [{"type": "p", "spans": [{"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."}]}], "actionLabel": "Tell us about your event", "actionLink": {"type": "url", "target": "https://example.com/2"}, "image": {"assetId": "@media:private-room", "alt": "One long table laid for a private party"}}
+			]
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		},
+		"props": {
+			"firstTab": 3,
+			"tabs": [
+				{"id": "item-1", "label": "In the dining room", "icon": "utensils", "heading": "A table for lunch or dinner", "copy": [{"type": "p", "spans": [{"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."}]}], "actionLabel": "See the menu", "actionLink": {"type": "url", "target": "https://example.com/0"}, "image": {"assetId": "@media:dining-room", "alt": "Tables set beside the window"}},
+				{"id": "item-2", "label": "To take away", "icon": "shopping-bag", "heading": "Bread, soup and the day's bake", "copy": [{"type": "p", "spans": [{"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."}]}], "actionLabel": "See what is baked today", "actionLink": {"type": "url", "target": "https://example.com/1"}, "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf, cut open on a floured cloth"}},
+				{"id": "item-3", "label": "For your event", "icon": "calendar", "heading": "Menus for ten to a hundred", "copy": [{"type": "p", "spans": [{"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."}]}], "actionLabel": "Tell us about your event", "actionLink": {"type": "url", "target": "https://example.com/2"}, "image": {"assetId": "@media:private-room", "alt": "One long table laid for a private party"}}
+			],
+			"tabIcons": false
+		}
+	},
+	"full-list": {
+		"variants": {
+			"presentation": "all",
+			"layout": "start"
+		},
+		"props": {
+			"tabs": [
+				{"id": "item-1", "label": "In the dining room", "icon": "utensils", "heading": "A table for lunch or dinner", "copy": [{"type": "p", "spans": [{"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."}]}], "actionLabel": "See the menu", "actionLink": {"type": "url", "target": "https://example.com/0"}, "image": {"assetId": "@media:dining-room", "alt": "Tables set beside the window"}},
+				{"id": "item-2", "label": "To take away", "icon": "shopping-bag", "heading": "Bread, soup and the day's bake", "copy": [{"type": "p", "spans": [{"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."}]}], "actionLabel": "See what is baked today", "actionLink": {"type": "url", "target": "https://example.com/1"}, "image": {"assetId": "@media:sourdough", "alt": "A sourdough loaf, cut open on a floured cloth"}},
+				{"id": "item-3", "label": "For your event", "icon": "calendar", "heading": "Menus for ten to a hundred", "copy": [{"type": "p", "spans": [{"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."}]}], "actionLabel": "Tell us about your event", "actionLink": {"type": "url", "target": "https://example.com/2"}, "image": {"assetId": null, "alt": ""}}
+			]
+		}
+	},
+	"single-tab": {
+		"props": {
+			"tabs": [
+				{"id": "item-1", "label": "In the dining room", "icon": "utensils", "heading": "A table for lunch or dinner", "copy": [{"type": "p", "spans": [{"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."}]}], "actionLabel": "See the menu", "actionLink": {"type": "url", "target": "https://example.com/0"}, "image": {"assetId": "@media:dining-room", "alt": "Tables set beside the window"}}
+			],
+			"firstTab": 6
+		}
+	},
+	"incomplete": {
+		"props": {
+			"firstTab": 6,
+			"tabListLabel": "Meals and services",
+			"tabs": [
+				{"id": "cleared", "label": "", "icon": "utensils", "heading": "", "copy": [], "actionLabel": "Book now", "actionLink": {"type": "none", "target": ""}, "image": {"assetId": null, "alt": ""}},
+				{"id": "item-2", "label": "", "icon": "shopping-bag", "heading": "Bread, soup and the day's bake", "copy": [{"type": "p", "spans": [{"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."}]}], "actionLabel": "See what is baked today", "actionLink": {"type": "none", "target": ""}, "image": {"assetId": null, "alt": ""}},
+				{"id": "item-3", "label": "For your event", "icon": "calendar", "heading": "", "copy": [{"type": "p", "spans": [{"text": "Tell us about your guests, your plans and your budget. We’ll put together a menu for the occasion."}]}], "actionLabel": "", "actionLink": {"type": "url", "target": "https://example.com/2"}, "image": {"assetId": null, "alt": ""}}
+			]
+		}
+	},
+	"only-picture": {
+		"props": {
+			"tabs": [
+				{"id": "cleared", "label": "The dining room", "icon": "utensils", "heading": "", "copy": [], "actionLabel": "Book now", "actionLink": {"type": "none", "target": ""}, "image": {"assetId": "@media:dining-room", "alt": "Tables set beside the window"}},
+				{"id": "item-2", "label": "To take away", "icon": "shopping-bag", "heading": "Bread, soup and the day's bake", "copy": [{"type": "p", "spans": [{"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."}]}], "actionLabel": "See what is baked today", "actionLink": {"type": "url", "target": "https://example.com/1"}, "image": {"assetId": null, "alt": ""}}
+			]
+		}
+	},
+	"empty-tabs": {
+		"props": {
+			"tabs": [
+				{"id": "cleared", "label": "", "icon": "utensils", "heading": "", "copy": [], "actionLabel": "Book now", "actionLink": {"type": "none", "target": ""}, "image": {"assetId": null, "alt": ""}},
+				{"id": "another", "label": "Table", "icon": "utensils", "heading": "", "copy": [], "actionLabel": "Book now", "actionLink": {"type": "none", "target": ""}, "image": {"assetId": null, "alt": ""}}
+			]
+		}
+	},
+	"long-labels": {
+		"props": {
+			"tabs": [
+				{"id": "item-1", "label": "SeasonalPrivateDiningAndWeekendReservationsForGroupsOfTwelveOrMore", "icon": "utensils", "heading": "A table for lunch or dinner", "copy": [{"type": "p", "spans": [{"text": "Watch the cooks at work from the counter over a bowl of soup, or settle in by the window for three courses."}]}], "actionLabel": "See the menu", "actionLink": {"type": "url", "target": "https://example.com/0"}, "image": {"assetId": null, "alt": ""}},
+				{"id": "item-2", "label": "Pick up a meal from the bakery for the train journey home", "icon": "shopping-bag", "heading": "Bread, soup and the day's bake", "copy": [{"type": "p", "spans": [{"text": "Choose a loaf, a pastry and something warm from the counter. We’ll pack it up while you wait."}]}], "actionLabel": "See what is baked today", "actionLink": {"type": "url", "target": "https://example.com/1"}, "image": {"assetId": null, "alt": ""}}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "start",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "أوقات الطعام",
+			"heading": "",
+			"lead": "اختر الوجبة التي تفضّلها.",
+			"tabListLabel": "الوجبات",
+			"firstTab": 2,
+			"tabs": [
+				{"id": "item-1", "label": "الغداء", "icon": "utensils", "heading": "وجبة في الحديقة", "copy": [{"type": "p", "spans": [{"text": "تتغيّر قائمة الغداء مع المواسم."}]}], "actionLabel": "قائمة الغداء", "actionLink": {"type": "url", "target": "https://example.com/0"}, "image": {"assetId": null, "alt": ""}},
+				{"id": "item-2", "label": "الفطور", "icon": "shopping-bag", "heading": "فطور مع الخبز الطازج", "copy": [{"type": "p", "spans": [{"text": "اختر الخبز والمربّى من المخبز."}]}], "actionLabel": "قائمة الفطور", "actionLink": {"type": "url", "target": "https://example.com/1"}, "image": {"assetId": "@media:sourdough", "alt": "رغيف من الخبز الطازج"}}
+			]
 		}
 	}
 }

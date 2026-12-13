@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page index",
-	"description": "A ruled index of pages of this site in the order you choose, like the contents of a menu: each entry shows its page's title, description and a small picture unless you give it its own, and the whole row is the link. Use for a menu of menus, event types, a directory of services or a set of notes.",
+	"description": "Build a linked directory from pages on the site. Show page pictures and descriptions, or choose a short numbered index. Guests can filter a long list by category.",
 	"category": "content",
 	"tags": [
 		"pages",
@@ -19,12 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -56,13 +58,15 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"group": "Text"
 		},
 		"items": {
 			"type": "list",
@@ -99,7 +103,8 @@
 				"group": {
 					"type": "string",
 					"label": "Category",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				}
 			},
 			"default": [],
@@ -111,7 +116,45 @@
 				"title": "title",
 				"description": "description",
 				"image": "image"
-			}
+			},
+			"description": "Choose a page to use its own title, description and sharing picture. External links need a title. Give pages categories to offer a filter."
+		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"group": "Entries",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					},
+					"value": false
+				}
+			]
+		},
+		"showDescriptions": {
+			"type": "boolean",
+			"label": "Show descriptions",
+			"group": "Entries",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					},
+					"value": false
+				}
+			]
+		},
+		"showFilter": {
+			"type": "boolean",
+			"label": "Show category filter",
+			"group": "Entries",
+			"description": "Appears when the list has two or more categories.",
+			"default": true
 		}
 	},
 	"copyFields": [
@@ -126,78 +169,116 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
-									"when": {
-										"$item": "pageLink"
-									},
+									"id": "opening",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card",
+											"id": "titleColumn",
 											"tag": "div",
-											"when": {
-												"$item": "title"
-											},
 											"children": [
 												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
-														"$item": "pageLink"
-													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain"
+													"kind": "text",
+													"id": "eyebrow",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													}
 												},
 												{
 													"kind": "text",
-													"id": "cardText",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "leadColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "lead",
 													"tag": "p",
 													"text": {
-														"$item": "description"
+														"$prop": "lead"
 													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-item",
+											"tag": "li",
+											"when": {
+												"$item": "pageLink"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "card",
+													"tag": "div",
+													"when": {
+														"$item": "title"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "cardTitle",
+															"link": {
+																"$item": "pageLink"
+															},
+															"label": {
+																"$item": "title"
+															},
+															"appearance": "plain"
+														},
+														{
+															"kind": "text",
+															"id": "cardText",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$prop": "showDescriptions"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -233,6 +314,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"opening": {
@@ -317,7 +406,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"gap"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -325,10 +415,22 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"mat": {
+			"nodeId": "mat",
+			"label": "Picture mat",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow"
 			],
 			"list": "items"
 		},
@@ -338,7 +440,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -346,7 +449,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -390,8 +494,14 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"index": {
+					"label": "Numbered index"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

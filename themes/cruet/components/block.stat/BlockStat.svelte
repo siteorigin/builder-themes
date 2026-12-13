@@ -7,11 +7,13 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '7',
-		unit = 'mornings',
-		label = 'We open for breakfast',
-		footnote = 'Counted from our own weekly hours.',
+		value = '48',
+		unit = 'hours',
+		label = 'Notice for large orders',
+		footnote = 'For six loaves or more, please order two mornings ahead.',
 		variant_tone = 'default',
+		variant_layout = 'default',
+		so_editing = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -19,58 +21,51 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// A range made of figures alone keeps its endpoints in order in either reading direction.
+	const numericRange = $derived(/\p{Nd}.*[–—-].*\p{Nd}/u.test(value) && !/\p{L}/u.test(value));
 </script>
 
-<div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<!-- A figure with a label is a term and its description; without one, the figure stands alone. The value and unit
-	     are written out in each (not a snippet), so the assistant finds their text from a selected part. -->
-	{#if has(label)}
-		<dl class={['stat__figure', so_o?.figure]}>
-			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
-			<dd class="stat__reading">
-				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
-				{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
-			</dd>
-		</dl>
-	{:else}
-		<p class={['stat__figure', 'stat__reading', so_o?.figure]}>
-			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+<div
+	class={['stat', `stat--tone-${variant_tone}`, `stat--layout-${variant_layout}`, so_o?.root, className]}
+	hidden={!has(value) && !so_editing}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<figure class={['stat__figure', so_o?.figure]}>
+		{#if has(label)}
+			<figcaption data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</figcaption>
+		{/if}
+		<p class={['stat__reading', so_o?.reading]}>
+			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]} dir={numericRange ? 'ltr' : 'auto'}>{value}</span>
 			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 		</p>
-	{/if}
+	</figure>
 	{#if has(footnote)}<p data-so-text={so_text?.('footnote')} class={['stat__footnote', so_o?.footnote]}>{footnote}</p>{/if}
 </div>
 
 <style>
-	/* The tone's colours, at no weight, so each option below replaces them. */
-	:where(.stat) {
-		--stat-ground: var(--so-color-surface);
-		--stat-ink: var(--so-color-text);
-		--stat-quiet: var(--so-color-muted);
-		--stat-edge: var(--so-color-border);
-		--stat-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
-		--stat-mark: var(--so-color-olive, var(--so-color-muted));
-	}
-	:where(.stat--tone-muted) {
-		--stat-ground: var(--so-color-surface-alt);
-	}
-	:where(.stat--tone-inverse) {
-		--stat-ground: var(--so-color-inverse);
-		--stat-ink: var(--so-color-on-inverse);
-		--stat-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
-		--stat-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
-		--stat-rule: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
-		--stat-mark: var(--so-color-accent);
+	.stat:where(:not([hidden])) {
+		display: flex;
 	}
 	.stat {
-		display: flex;
+		--stat-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
 		flex-direction: column;
+		min-inline-size: 0;
 		gap: var(--so-space-sm);
 		padding: var(--so-space-lg);
-		border: 1px solid var(--stat-edge);
+		border: 1px solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
-		background-color: var(--stat-ground);
-		color: var(--stat-ink);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.stat:where(.stat--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	.stat:where(.stat--tone-inverse) {
+		--stat-rule: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
 	}
 	.stat__figure {
 		display: flex;
@@ -80,7 +75,7 @@
 	}
 	.stat__label {
 		margin: 0;
-		color: var(--stat-quiet);
+		color: var(--so-color-muted);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -106,20 +101,45 @@
 		overflow-wrap: anywhere;
 	}
 	.stat__unit {
-		color: var(--stat-quiet);
+		color: var(--so-color-muted);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		overflow-wrap: anywhere;
 		line-height: var(--so-text-body-line-height);
 	}
 	.stat__footnote {
 		margin: 0;
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px dotted var(--stat-rule);
-		color: var(--stat-quiet);
+		color: var(--so-color-muted);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
 		line-height: var(--so-text-small-line-height);
 		overflow-wrap: anywhere;
 	}
-	/* With no footnote the figure stands alone: no empty rule is drawn. */
+	:where(.stat--tone-inverse) .stat__label,
+	:where(.stat--tone-inverse) .stat__unit,
+	:where(.stat--tone-inverse) .stat__footnote {
+		color: var(--so-color-on-inverse);
+	}
+	/* A shelf label between two notes, or a single line of figures in a wider space. */
+	.stat--layout-centered {
+		text-align: center;
+	}
+	:where(.stat--layout-centered) .stat__reading {
+		justify-content: center;
+	}
+	:where(.stat--layout-line) .stat__figure {
+		flex-flow: row wrap;
+		align-items: center;
+		column-gap: var(--so-space-lg);
+	}
+	:where(.stat--layout-line) .stat__label {
+		flex: 1 1 min(100%, 12rem);
+	}
+	:where(.stat--layout-line) .stat__reading {
+		max-inline-size: 100%;
+	}
 </style>

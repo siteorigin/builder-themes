@@ -7,8 +7,10 @@
 	},
 	"own-labels": {
 		"props": {
-			"label": "A search box label",
-			"placeholder": "A placeholder"
+			"label": "Find bread and pastries",
+			"placeholder": "Try “sourdough”",
+			"buttonLabel": "Look it up",
+			"clearLabel": "Clear the order search"
 		}
 	},
 	"cards-in-full": {
@@ -16,16 +18,16 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"pageSize": 4
 		}
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Checking the counter…",
+			"emptyMessage": "Nothing on the counter by that name. Try “bread” or “buns”.",
+			"errorMessage": "We couldn’t reach the shop.",
+			"retryLabel": "Check again"
 		}
 	},
 	"no-heading": {
@@ -47,6 +49,161 @@
 					"rowGap": "48px"
 				}
 			}
+		}
+	},
+	"offline-note": {
+		"props": {
+			"eyebrow": "Morning Crumb",
+			"heading": "Weekend orders",
+			"unavailableMessage": "We take orders at the counter from 7 am. Please order by Thursday for Saturday collection."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"offline-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "المخبز",
+			"heading": "طلبات نهاية الأسبوع",
+			"lead": "اختر ما تحب من المخبوزات.",
+			"unavailableMessage": "نستقبل الطلبات في المخبز من السابعة صباحاً."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"ruled-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "square"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "results"
+		}
+	},
+	"tall-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "portrait",
+			"pageSize": 2
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"wide-print": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "wide",
+			"pageSize": 4
+		},
+		"variants": {
+			"layout": "results"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "550px"
+				}
+			}
+		}
+	},
+	"text-only": {
+		"props": {
+			"eyebrow": "Order for Saturday",
+			"heading": "Bread and pastries",
+			"lead": "Order by Thursday and pick up your box from 8 am.",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "none"
+		},
+		"variants": {
+			"layout": "results",
+			"tone": "inverse"
+		}
+	},
+	"order-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "كل سبت",
+			"heading": "خبز ومعجنات",
+			"lead": "اطلب قبل يوم الخميس.",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة"
+		},
+		"variants": {
+			"layout": "results",
+			"tone": "inverse"
+		}
+	},
+	"long-button": {
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add the full weekend box to my order for Saturday morning collection",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"suggested-orders": {
+		"props": {
+			"heading": "Find a favourite",
+			"placeholder": "Start with two letters",
+			"buttonLabel": "Search for a loaf or a class at the bakery"
+		},
+		"variants": {
+			"layout": "suggestions",
+			"tone": "muted"
+		}
+	},
+	"suggested-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "ابحث في المخبز",
+			"label": "اسم الخبز",
+			"buttonLabel": "بحث",
+			"clearLabel": "مسح البحث",
+			"placeholder": "مثلاً، خبز التنور"
+		},
+		"variants": {
+			"layout": "suggestions",
+			"tone": "inverse"
+		}
+	},
+	"blank-labels": {
+		"props": {
+			"heading": " ",
+			"placeholder": " ",
+			"label": " ",
+			"buttonLabel": " ",
+			"clearLabel": " "
+		}
+	},
+	"no-badges": {
+		"props": {
+			"showBadge": false
+		},
+		"variants": {
+			"layout": "suggestions"
 		}
 	}
 }

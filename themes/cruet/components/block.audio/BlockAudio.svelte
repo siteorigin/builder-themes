@@ -8,6 +8,7 @@
 	 * a visitor presses Play (preload="metadata").
 	 */
 	import { resolve } from '$app/paths';
+	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -18,10 +19,12 @@
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
+		openTranscript = false,
 		showDownload = false,
 		downloadLabel = 'Download',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -29,13 +32,16 @@
 		class: className = ''
 	} = $props();
 
+	const text = visitorText();
+	const textLang = visitorTextLang();
 	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
 	/** A link that saves a library recording under its own file name, when the placement offers one. */
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
+	const recording = $derived(has(title) || has(artist) || !!src || has(transcript));
 </script>
 
-<figure class={['audio-block', `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<figure hidden={!recording && !so_editing} class={['audio-block', variant_tone !== 'default' && `audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(title) || has(artist)}
 		<figcaption class={['audio-block__caption', so_o?.caption]}>
 			{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio-block__title', so_o?.title]}>{title}</p>{/if}
@@ -43,10 +49,11 @@
 		</figcaption>
 	{/if}
 	{#if src}
-		<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+		<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : text().audioLabel}
+			lang={has(title) ? undefined : textLang('audioLabel')}></audio>
 	{/if}
 	{#if has(transcript)}
-		<details class="audio-block__transcript">
+		<details open={openTranscript} class="audio-block__transcript">
 			<summary data-so-text={so_text?.('transcriptLabel')} class={['audio-block__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
 			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio-block__transcript-text', so_o?.transcript]} />
 		</details>
@@ -59,15 +66,17 @@
 <style>
 	/* The tone's colours, at no weight, so each option below replaces them. */
 	:where(.audio-block) {
-		--audio-block-ink: var(--so-color-text);
-		--audio-block-quiet: var(--so-color-muted);
-		--audio-block-edge: var(--so-color-border);
-		--audio-block-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
+		--audio-block-ink: currentColor;
+		--audio-block-quiet: var(--so-surface-ink, var(--so-color-muted));
+		--audio-block-edge: transparent;
+		--audio-block-rule: color-mix(in srgb, currentColor 38%, transparent);
 		--audio-block-mat: transparent;
 		--audio-block-pad: 0px;
 	}
 	:where(.audio-block--tone-card) {
 		--audio-block-mat: var(--so-color-surface);
+		--audio-block-ink: var(--so-color-text);
+		--audio-block-edge: var(--so-color-border);
 		--audio-block-pad: var(--so-space-md);
 	}
 	:where(.audio-block--tone-inverse) {
@@ -78,7 +87,9 @@
 		--audio-block-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
 		--audio-block-rule: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
 	}
-	.audio-block {
+	.audio-block:where(:not([hidden])) {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -89,9 +100,6 @@
 		border-radius: var(--so-radius-sm);
 		background-color: var(--audio-block-mat);
 		color: var(--audio-block-ink);
-	}
-	:where(.audio-block--tone-default) {
-		border-color: transparent;
 	}
 	.audio-block__caption {
 		display: flex;
@@ -105,7 +113,7 @@
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
 		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
 		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
-		font-weight: var(--so-text-menu-item-weight, 600);
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
 		overflow-wrap: anywhere;
 	}
 	.audio-block__artist {
@@ -118,6 +126,8 @@
 	}
 	.audio-block__player {
 		inline-size: 100%;
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		min-block-size: 3rem;
 		border-radius: var(--so-radius-sm);
 	}
@@ -127,11 +137,12 @@
 		border-block-start: 1px dotted var(--audio-block-rule);
 	}
 	.audio-block__summary {
+		overflow-wrap: anywhere;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-sm);
-		min-block-size: 2.75rem;
+		min-block-size: max(44px, 2.75rem);
 		cursor: pointer;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -159,6 +170,11 @@
 		line-height: var(--so-text-small-line-height);
 	}
 	:where(.audio-block) :global(.audio-block__download) {
+		display: inline-flex;
+		align-items: center;
+		max-inline-size: 100%;
+		min-block-size: max(44px, 2.75rem);
+		overflow-wrap: anywhere;
 		color: inherit;
 	}
 </style>

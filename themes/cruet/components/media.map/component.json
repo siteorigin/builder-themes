@@ -2,7 +2,7 @@
 	"componentId": "media.map",
 	"contractVersion": 1,
 	"name": "Map",
-	"description": "One place on an OpenStreetMap or Google Maps map, under an optional heading, with its address and a Get directions link. Visitors see a drawn placeholder with a Show map button naming the place and the provider; the map loads from the provider only when they press it. Use for a shop, clinic, restaurant or venue’s location.",
+	"description": "Set a street address or a market stall’s coordinates on a double-ruled nameplate. Use a single line when the address is already on the page. Directions work without loading a map.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -25,12 +25,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Visit us",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 90,
+			"group": "Introduction"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Find us"
+			"default": "Find us",
+			"group": "Introduction"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -62,14 +65,16 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "The door is on the side street, opposite the bakery, a short walk from the market square.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Introduction"
 		},
 		"provider": {
 			"type": "enum",
@@ -85,15 +90,17 @@
 					"label": "Google Maps"
 				}
 			],
-			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address."
+			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address.",
+			"group": "Map"
 		},
 		"address": {
 			"type": "string",
 			"label": "Address",
 			"default": "14 Juniper Lane, Harbour Quarter",
 			"maxLength": 300,
-			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it.",
-			"sampleDefault": true
+			"description": "A street address in one line. Google Maps can use the address alone. With no address, visitors see the coordinates.",
+			"sampleDefault": true,
+			"group": "Map"
 		},
 		"latitude": {
 			"type": "string",
@@ -101,23 +108,78 @@
 			"default": "51.5",
 			"maxLength": 24,
 			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Map"
 		},
 		"longitude": {
 			"type": "string",
 			"label": "Longitude",
 			"default": "-0.12",
 			"maxLength": 24,
-			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude.",
-			"sampleDefault": true
+			"description": "How far east or west the place is, such as -2.5879. Enter both coordinates together. OpenStreetMap needs both.",
+			"sampleDefault": true,
+			"group": "Map"
 		},
 		"title": {
 			"type": "string",
 			"label": "Map title",
 			"default": "Map showing where to find us",
 			"maxLength": 200,
-			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
-			"sampleDefault": true
+			"description": "Name the place for people using a screen reader. Leave this blank to use the address or the coordinates.",
+			"sampleDefault": true,
+			"group": "Map"
+		},
+		"plate": {
+			"type": "enum",
+			"default": "service",
+			"label": "Nameplate",
+			"group": "Map",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "wide"
+					}
+				}
+			],
+			"options": [
+				{
+					"value": "service",
+					"label": "Service color"
+				},
+				{
+					"value": "paper",
+					"label": "Paper"
+				},
+				{
+					"value": "inverse",
+					"label": "Dark"
+				}
+			]
+		},
+		"repeatAddress": {
+			"type": "boolean",
+			"default": true,
+			"label": "Repeat the address",
+			"group": "Map",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "row"
+					}
+				}
+			],
+			"description": "Turn this off when the street address appears just above the map. The address is always included in print."
 		}
 	},
 	"copyFields": [
@@ -206,7 +268,33 @@
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Map column"
+			"label": "Map column",
+			"variables": {
+				"mapHeight": {
+					"css": "--map-height",
+					"kind": "number",
+					"label": "Open map height",
+					"description": "Height of the map in rem after a visitor opens it.",
+					"min": 14,
+					"max": 40,
+					"step": 2,
+					"default": 24,
+					"presets": [
+						{
+							"value": 14,
+							"label": "Short"
+						},
+						{
+							"value": 24,
+							"label": "Original"
+						},
+						{
+							"value": 34,
+							"label": "Tall"
+						}
+					]
+				}
+			}
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -258,10 +346,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Nameplate (the address large)"
+					"label": "Nameplate beside text"
+				},
+				"wide": {
+					"label": "Full-width nameplate"
 				},
 				"row": {
-					"label": "One line (the address said elsewhere)"
+					"label": "One line"
 				}
 			}
 		}
