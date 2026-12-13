@@ -153,84 +153,98 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "choices",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-choices",
-							"list": "choices",
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-choice",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "choices",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-choices",
+									"list": "choices",
 									"children": [
 										{
-											"kind": "link",
-											"id": "choiceName",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "label"
-											},
-											"appearance": "plain",
-											"when": {
-												"$item": "label"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "choiceNote",
-											"tag": "span",
-											"text": {
-												"$item": "note"
-											}
+											"kind": "element",
+											"id": "choice",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "link",
+													"id": "choiceName",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "label"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "choiceNote",
+													"tag": "span",
+													"text": {
+														"$item": "note"
+													}
+												}
+											]
 										}
 									]
 								}

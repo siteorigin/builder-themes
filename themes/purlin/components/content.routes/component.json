@@ -408,15 +408,22 @@
 															}
 														},
 														{
-															"kind": "text",
-															"id": "md-month-label",
-															"tag": "p",
-															"text": {
-																"$prop": "monthLabel"
-															},
-															"when": {
-																"$prop": "monthLabel"
-															}
+															"kind": "element",
+															"id": "month",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-month-label",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "monthLabel"
+																	},
+																	"when": {
+																		"$prop": "monthLabel"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "element",
@@ -484,7 +491,7 @@
 													"children": [
 														{
 															"kind": "link",
-															"id": "md-action",
+															"id": "button",
 															"link": {
 																"$item": "link"
 															},

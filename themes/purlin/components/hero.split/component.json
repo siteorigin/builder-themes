@@ -328,7 +328,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-service",
+											"id": "service",
 											"tag": "li",
 											"children": [
 												{
