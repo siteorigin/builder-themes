@@ -1,123 +1,461 @@
 {
 	"episode": {
 		"props": {
-			"eyebrow": "Listen",
-			"heading": "Conversations about money and family",
-			"lead": "A short series in which our planners answer the questions clients ask most.",
-			"title": "Talking to your parents about care costs",
-			"artist": "Samuel Lane and Mira Desai, 18 minutes",
-			"audio": {
-				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
-			},
+			"eyebrow": "Office hours · No. 4",
+			"heading": "What should I bring?",
+			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
+			"title": "The first conversation",
 			"transcript": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "Samuel: Most families leave this conversation until it is urgent. Today we talk about how to start it earlier, and what to have to hand when you do."
-						}
-					]
-				}
-			]
-		}
-	},
-	"long-copy": {
-		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"artist": "A longer line about the recording, such as the name of the series it belongs to",
-			"transcript": [
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+							"text": "Mira: We often meet people at a turning point. You might be selling a house, or starting to think about what life will look like once you stop work."
 						}
 					]
 				},
 				{
-					"type": "h3",
+					"type": "p",
 					"spans": [
 						{
-							"text": "A subheading inside the text"
+							"text": "Samuel: Bring the question you keep coming back to. We can start there."
 						}
 					]
 				},
 				{
-					"type": "ul",
-					"items": [
-						[
-							{
-								"text": "A first point in a list"
-							}
-						],
-						[
-							{
-								"text": "A second point, a little longer than the first"
-							}
-						],
-						[
-							{
-								"text": "A third point with "
-							},
-							{
-								"text": "a link",
-								"link": {
-									"type": "url",
-									"target": "https://example.com/"
-								}
-							}
-						]
-					]
-				}
-			]
-		}
-	},
-	"recording": {
-		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A title for the recording",
-			"artist": "Who made it",
-			"audio": {
-				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
-			},
-			"transcript": [
-				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A sentence or two of what is said in the recording."
+							"text": "Mira: After we talk, we’ll write to you. You’ll have the names of the people you met and a note of what we agreed."
 						}
 					]
 				}
 			],
-			"showDownload": true
+			"notesLabel": "Read the meeting guide",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"artist": "Mira Desai and Samuel Lane",
+			"duration": "4 min"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"transcript": "default"
 		}
 	},
-	"no-recording": {
+	"transcript-only": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "",
-			"artist": "",
-			"audio": {
-				"url": ""
+			"title": "The first conversation",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: We often meet people at a turning point. You might be selling a house, or starting to think about what life will look like once you stop work."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Samuel: Bring the question you keep coming back to. We can start there."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: After we talk, we’ll write to you. You’ll have the names of the people you met and a note of what we agreed."
+						}
+					]
+				}
+			],
+			"notesLabel": "Read the meeting guide",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
 			},
-			"transcript": []
+			"transcriptLabel": "In their words",
+			"artist": "Mira Desai and Samuel Lane",
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			}
+		},
+		"variants": {
+			"tone": "muted"
 		}
+	},
+	"open": {
+		"props": {
+			"eyebrow": "Office hours · No. 4",
+			"heading": "What should I bring?",
+			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
+			"title": "The first conversation",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: We often meet people at a turning point. You might be selling a house, or starting to think about what life will look like once you stop work."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Samuel: Bring the question you keep coming back to. We can start there."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: After we talk, we’ll write to you. You’ll have the names of the people you met and a note of what we agreed."
+						}
+					]
+				}
+			],
+			"notesLabel": "Read the meeting guide",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"artist": "Mira Desai and Samuel Lane",
+			"duration": "4 min",
+			"transcriptLabel": "Read the conversation"
+		},
+		"variants": {
+			"tone": "sheet",
+			"transcript": "open",
+			"layout": "stacked"
+		}
+	},
+	"in-print": {
+		"props": {
+			"eyebrow": "Office hours · No. 4",
+			"heading": "What should I bring?",
+			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
+			"title": "The first conversation",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: We often meet people at a turning point. You might be selling a house, or starting to think about what life will look like once you stop work."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Samuel: Bring the question you keep coming back to. We can start there."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: After we talk, we’ll write to you. You’ll have the names of the people you met and a note of what we agreed."
+						}
+					]
+				}
+			],
+			"notesLabel": "Read the meeting guide",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"artist": "Mira Desai and Samuel Lane",
+			"duration": "4 min",
+			"transcriptLabel": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"transcript": "text",
+			"layout": "default"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"artist": "Mira Desai and Samuel Lane",
+			"duration": "4 min",
+			"notesLabel": "Read the notes",
+			"showDownload": true
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"missing-label": {
+		"props": {
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"artist": "Mira Desai and Samuel Lane",
+			"duration": "4 min",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"empty": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "The first conversation",
+			"notesLabel": "Read the meeting guide",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"duration": "4 min",
+			"artist": "Mira Desai and Samuel Lane"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Office hours · No. 4",
+			"heading": "What should I bring?",
+			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
+			"title": "We ask three generations around the kitchen table what they would like to do next, who they can turn to and how they make time to discuss the questions everyone’s been meaning to ask.",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: We often meet people at a turning point. You might be selling a house, or starting to think about what life will look like once you stop work."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Samuel: Bring the question you keep coming back to. We can start there."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: After we talk, we’ll write to you. You’ll have the names of the people you met and a note of what we agreed."
+						}
+					]
+				}
+			],
+			"notesLabel": "Read about working with a planner when different family members want different things",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"artist": "We ask three generations around the kitchen table what they would like to do next, who they can turn to and how they make time to discuss the questions everyone’s been meaning to ask.",
+			"duration": "4 min",
+			"transcriptLabel": "Read what we discussed in the first meeting"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"eyebrow": "Office hours · No. 4",
+			"heading": "What should I bring?",
+			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
+			"title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+						}
+					]
+				}
+			],
+			"notesLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"artist": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"duration": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"transcriptLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"transcript": "open"
+		}
+	},
+	"arabic": {
+		"props": {
+			"eyebrow": "حوار عائلي",
+			"heading": "الزيارة الأولى",
+			"lead": "كيف نستعد للقاء الأول معكم؟",
+			"title": "الأسئلة التي تودّ الأسرة طرحها",
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"artist": "ميرا ديساي وسامويل لين",
+			"duration": "أربع دقائق",
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "ميرا ديساي"
+			},
+			"transcriptLabel": "نصّ الحوار",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "من أين نبدأ؟"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستمع إلى أكثر ما يشغلكم، ثم نتحدث عن الخطوة التالية ونكتب لكم ملخصاً."
+						}
+					]
+				}
+			],
+			"notesLabel": "دليل الزيارة",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default",
+			"transcript": "open"
+		},
+		"lang": "ar"
 	},
 	"narrow-intro": {
 		"props": {
-			"heading": "Conversations about money and family",
-			"lead": "A short series in which our planners answer the questions clients ask most.",
-			"title": "Talking to your parents about care costs",
-			"audio": {
-				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			"eyebrow": "Office hours · No. 4",
+			"heading": "What should I bring?",
+			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
+			"title": "The first conversation",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: We often meet people at a turning point. You might be selling a house, or starting to think about what life will look like once you stop work."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Samuel: Bring the question you keep coming back to. We can start there."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: After we talk, we’ll write to you. You’ll have the names of the people you met and a note of what we agreed."
+						}
+					]
+				}
+			],
+			"notesLabel": "Read the meeting guide",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
 			},
-			"artist": "Samuel Lane and Mira Desai, 18 minutes"
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"artist": "Mira Desai and Samuel Lane",
+			"duration": "4 min"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
 		},
 		"overrides": {
 			"container": {
@@ -129,13 +467,54 @@
 	},
 	"wide-intro": {
 		"props": {
-			"heading": "Conversations about money and family",
-			"lead": "A short series in which our planners answer the questions clients ask most.",
-			"title": "Talking to your parents about care costs",
-			"audio": {
-				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			"eyebrow": "Office hours · No. 4",
+			"heading": "What should I bring?",
+			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home.",
+			"title": "The first conversation",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: We often meet people at a turning point. You might be selling a house, or starting to think about what life will look like once you stop work."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Samuel: Bring the question you keep coming back to. We can start there."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: After we talk, we’ll write to you. You’ll have the names of the people you met and a note of what we agreed."
+						}
+					]
+				}
+			],
+			"notesLabel": "Read the meeting guide",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
 			},
-			"artist": "Samuel Lane and Mira Desai, 18 minutes"
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"artist": "Mira Desai and Samuel Lane",
+			"duration": "4 min"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
 		},
 		"overrides": {
 			"container": {
@@ -143,6 +522,142 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"no-recording": {
+		"props": {
+			"eyebrow": "Office hours · No. 4",
+			"heading": "What should I bring?",
+			"lead": "Mira and Samuel explain what to expect from your first visit and what you can leave at home."
+		},
+		"variants": {
+			"tone": "sheet"
+		}
+	},
+	"recording": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"title": "Sound sample",
+			"artist": "Tyrannosaurus roar",
+			"preload": "metadata"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"external-download": {
+		"props": {
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"title": "The first conversation",
+			"showDownload": true,
+			"downloadLabel": "Save this episode"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"card-with-transcript": {
+		"props": {
+			"title": "The first conversation",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: We often meet people at a turning point. You might be selling a house, or starting to think about what life will look like once you stop work."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Samuel: Bring the question you keep coming back to. We can start there."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: After we talk, we’ll write to you. You’ll have the names of the people you met and a note of what we agreed."
+						}
+					]
+				}
+			],
+			"notesLabel": "Read the meeting guide",
+			"notesLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"artist": "From our monthly series",
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:two-chairs",
+				"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+			},
+			"transcriptLabel": "Read the transcript"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {
+			"title": "The first conversation",
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: We often meet people at a turning point. You might be selling a house, or starting to think about what life will look like once you stop work."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Samuel: Bring the question you keep coming back to. We can start there."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mira: After we talk, we’ll write to you. You’ll have the names of the people you met and a note of what we agreed."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-title": {
+		"props": {
+			"artist": "The Harrow & Lane series",
+			"audio": {
+				"url": "https://media.example.com/first-meetings.mp3"
+			},
+			"cover": {
+				"assetId": "@media:two-chairs",
+				"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+			}
+		},
+		"variants": {
+			"tone": "default"
 		}
 	}
 }
