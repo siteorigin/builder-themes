@@ -14,7 +14,7 @@ import { sampleAssetId } from '@engine/theme-content';
 import { STYLES_DIR, generateProject } from '@generator/index';
 import { THEMES } from '@themes/index';
 import { packOf } from '../shared/release';
-import { caseNames, checkCaseNames, componentProject, defaultOut, explicitOut, renderCases, starterProject } from '../scripts/capture-project';
+import { caseNames, checkCaseNames, componentProject, defaultOut, explicitOut, renderCases, reviewOut, starterProject } from '../scripts/capture-project';
 
 const root = process.cwd();
 const previous = listThemes();
@@ -150,6 +150,27 @@ describe('where photographs go', () => {
     expect(() => explicitOut(scratch, 'link/inner')).toThrow(/symbolic link/);
     expect(() => explicitOut(scratch, join(scratch, 'link', 'inner'))).toThrow(/symbolic link/);
     expect(() => explicitOut(scratch, join(tmpdir(), 'elsewhere'))).toThrow(/outside the checkout/);
+  });
+
+  it('keeps opt-in design review evidence in fresh subjects under the existing round', () => {
+    const run = join(scratch, 'design-review', 'theme-hero');
+    const round = join(run, 'round-1');
+    const out = join(round, 'native');
+    expect(() => reviewOut(root, 'native', undefined, scratch)).toThrow(/DESIGN_CAPTURE_DIR/);
+    expect(() => reviewOut(root, 'native', run, scratch)).toThrow(/DESIGN_CAPTURE_DIR/);
+    expect(() => reviewOut(root, 'native', round, scratch)).toThrow(/Create/);
+    mkdirSync(round, { recursive: true });
+    expect(reviewOut(root, 'native', round, scratch)).toBe(out);
+    expect(() => explicitOut(root, out)).toThrow(/outside the checkout/);
+    expect(() => reviewOut(scratch, 'native', round, scratch)).toThrow(/outside the checkout/);
+    for (const name of ['..', '../another', 'sub/path', out]) expect(() => reviewOut(root, name, round, scratch)).toThrow(/plain subject/);
+    mkdirSync(out);
+    writeFileSync(join(out, 'keep.png'), 'old');
+    expect(() => reviewOut(root, 'native', round, scratch)).toThrow(/not empty/);
+    symlinkSync(round, join(run, 'redirect'));
+    expect(() => reviewOut(root, 'native', join(run, 'redirect'), scratch)).toThrow(/symbolic link/);
+    symlinkSync(out, join(round, 'on-foundation'));
+    expect(() => reviewOut(root, 'on-foundation', round, scratch)).toThrow(/symbolic link/);
   });
 
   it('never clears a default folder reached through a link', () => {

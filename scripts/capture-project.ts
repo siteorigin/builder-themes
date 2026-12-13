@@ -11,9 +11,9 @@
  * types), and adds what a capture needs beyond a thumbnail: SvelteKit's `$app/*` modules, the site's layout around a page,
  * and stand-ins for runtime helpers the pinned Builder does not generate.
  */
-import { existsSync, lstatSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdtempSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, posix, resolve as resolvePath, sep } from 'node:path';
+import { dirname, isAbsolute, join, posix, resolve as resolvePath, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { compile, compileModule } from 'svelte/compiler';
 import { build, type Rolldown } from 'vite';
@@ -143,13 +143,35 @@ export function caseNames(pages: Array<{ pageId: string; route: string }>): Case
  */
 export function explicitOut(cwd: string, dir: string): string {
   const out = resolvePath(cwd, dir);
-  if (out !== cwd && !out.startsWith(cwd + sep)) throw new Error(`--out ${dir}: outside the checkout. Name a folder inside it, such as .tmp/rdi/<run>/r1/native.`);
-  noLinkedFolders(cwd, out);
+  if (out !== cwd && !out.startsWith(cwd + sep)) throw new Error(`--out ${dir}: outside the checkout. Name a folder inside it, such as .tmp/captures/<run>/native.`);
+  return emptyOut(cwd, out, `--out ${dir}`);
+}
+
+function emptyOut(parent: string, out: string, label: string): string {
+  noLinkedFolders(parent, out);
   if (!existsSync(out)) return out;
   const stat = lstatSync(out);
-  if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error(`--out ${dir}: not a directory (a link or a file is there).`);
-  if (readdirSync(out).length) throw new Error(`--out ${dir}: the folder is not empty. Name a new or empty folder.`);
+  if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error(`${label}: not a directory (a link or a file is there).`);
+  if (readdirSync(out).length) throw new Error(`${label}: the folder is not empty. Name a new or empty folder.`);
   return out;
+}
+
+/** The global design review owns an existing round directory outside the checkout. Each subject gets a
+ * plain, separate name below it. This path, like --out, is checked again before writing and never cleared. */
+export function reviewOut(cwd: string, name: string, dir: string | undefined, temp = tmpdir()): string {
+  if (!/^[a-z0-9][a-z0-9._-]*$/i.test(name)) throw new Error('--review-out needs a plain subject name.');
+  if (!dir || !isAbsolute(dir)) throw new Error('--review-out needs an absolute DESIGN_CAPTURE_DIR.');
+  const round = resolvePath(dir);
+  // On macOS the system temporary path and its physical spelling can differ.
+  const base = round.startsWith(resolvePath(temp) + sep) ? resolvePath(temp) : realpathSync(temp);
+  if (dirname(dirname(round)) !== join(base, 'design-review'))
+    throw new Error('DESIGN_CAPTURE_DIR must be under the temporary design-review/<run>/<round> directory.');
+  noLinkedFolders(base, round);
+  if (!existsSync(round) || !lstatSync(round).isDirectory()) throw new Error('Create the review round directory first.');
+  const repo = realpathSync(cwd);
+  const physical = realpathSync(round);
+  if (physical === repo || physical.startsWith(repo + sep)) throw new Error('Review rounds belong outside the checkout.');
+  return emptyOut(round, join(round, name), `--review-out ${name}`);
 }
 
 /** The default folder for a capture, under `.tmp/captures/`, which the capture clears before writing. */
