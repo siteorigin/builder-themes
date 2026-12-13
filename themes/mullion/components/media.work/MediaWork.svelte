@@ -256,8 +256,11 @@
 			align-items: baseline;
 			column-gap: var(--so-grid-gutter);
 		}
+		/* Keep the size column in place when a work has no price. */
+		.work__heading:where(:not(:only-child)) {
+			flex: 0 1 calc(50% - var(--so-grid-gutter));
+		}
 		.work__heading {
-			flex: 5 1 0;
 			font-size: var(--so-text-lead-size);
 			line-height: var(--so-text-lead-line-height);
 			letter-spacing: var(--so-text-lead-tracking);
