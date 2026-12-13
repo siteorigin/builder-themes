@@ -11,10 +11,10 @@
 	 * gallery steps aside and the details take one reading column. With no store connected, a page that knows its product
 	 * keeps the name, the picture, the facts and the answers, and says the shop is unavailable where the purchase would be.
 	 *
-	 * Side by side and stacked suit any shop. The other four layouts each belong to a trade, and open on the one fact it
+	 * Side by side and stacked suit any shop. The other five layouts each belong to a trade, and open on the one fact it
 	 * sells by (the statement), set as large as a picture: clothes order across the top, over a garment as wide as the
 	 * page allows; furniture stands between its measurement and its finish; skin care reads as an unfolded label; coffee
-	 * hangs its tasting notes over a dark counter. The description, facts and answers follow below the opening.
+	 * hangs its tasting notes over a dark counter. Equipment pairs a specification with the order on a test bench. The description, facts and answers follow below the opening.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -99,7 +99,7 @@
 	const ownGallery = $derived(variant_content !== 'built-in' && !!slot_gallery);
 	const hasAnswer = (note) => has(note.title) && (has(note.body) || (has(note.linkLabel) && has(note.link)));
 	const pictured = $derived(!away || has(awayPicture));
-	const trade = $derived(['order', 'bay', 'label', 'counter'].includes(variant_layout));
+	const trade = $derived(['order', 'bay', 'label', 'counter', 'bench'].includes(variant_layout));
 
 	// Tabbing into a partly visible thumbnail can leave most of the keyboard ring outside the rail.
 	function revealPicture(event) {
@@ -144,6 +144,7 @@
 <!-- The choices and the purchase, or what stands in their place: no store yet, or nothing left to buy. -->
 {#snippet buying()}
 	{#if away}
+		{#if variant_layout === 'bench'}{@render help()}{/if}
 		{#if has(emptyMessage)}<p data-so-text={so_text?.('emptyMessage')} class="product-details__away">{emptyMessage}</p>{/if}
 	{:else if built && gone}
 		<div class={['product-details__gone', has(soldOutNote) && 'product-details__gone--told', has(nearestPicture) && 'product-details__gone--pictured']}>
@@ -184,7 +185,7 @@
 {/snippet}
 
 {#if shopOn || has(emptyMessage) || has(awayTitle)}
-<section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, soldOut && 'product-details--sold-out', so_o?.root, className]} id={so_id} onfocusin={revealPicture} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, trade && 'product-details--trade', soldOut && 'product-details--sold-out', so_o?.root, className]} id={so_id} onfocusin={revealPicture} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-details__inner', so_o?.container]}>
 		{#if shopOn}
 			<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
@@ -203,6 +204,19 @@
 						<div class={['product-details__head', so_o?.orderName]}>{@render naming()}</div>
 						<div class={['product-details__order', so_o?.orderPanel, so_o?.buyPanel]}>{@render buying()}{#if !built}{@render slot_details?.()}{/if}</div>
 						{#if pictured}<div class={['product-details__column', 'product-details__column--gallery', so_o?.orderGallery, so_o?.galleryColumn]}>{@render pictures()}</div>{/if}
+					</div>
+				{:else if variant_layout === 'bench'}
+					<!-- Keep the fit or connection with the controls. The picture and order share one row of the bench. -->
+					<div class={['product-details__stage', 'product-details__bench', so_o?.bench]}>
+						<div class={['product-details__head', so_o?.benchHead]}>{@render naming()}</div>
+						{#if pictured}
+							<div class={['product-details__column', 'product-details__column--gallery', so_o?.benchGallery, so_o?.galleryColumn]}>{@render pictures()}</div>
+						{/if}
+						<div class={['product-details__order', so_o?.benchOrder, so_o?.buyPanel]}>
+							{#if facing}<div class={['product-details__fact', so_o?.factPanel]}>{@render fact()}</div>{/if}
+							{@render buying()}
+							{#if !built}{@render slot_details?.()}{/if}
+						</div>
 					</div>
 				{:else if variant_layout === 'counter'}
 					<div class="product-details__stage">
@@ -240,7 +254,7 @@
 				<div class={['product-details__column', !trade && 'product-details__column--details', trade && (variant_layout === 'order' ? 'product-details__copy' : 'product-details__more'), so_o?.details]}>
 					{#if facing && (!trade || variant_layout === 'order')}<div class={['product-details__fact', so_o?.factPanel]}>{@render fact()}</div>{/if}
 					{#if !trade}{@render buying()}{/if}
-					{#if !trade || variant_layout === 'order' || variant_layout === 'counter' || (variant_layout === 'label' && facing)}{@render telling()}{/if}
+					{#if !trade || variant_layout === 'order' || variant_layout === 'counter' || variant_layout === 'bench' || (variant_layout === 'label' && facing)}{@render telling()}{/if}
 					{#if slot_details && (!trade || built)}
 						{#if trade}<div class="product-details__facts">{@render slot_details()}</div>{:else}{@render slot_details()}{/if}
 					{/if}
@@ -754,21 +768,21 @@
 		text-wrap: pretty;
 	}
 
-	/* ---- The four trades ---------------------------------------------------------------------------------------------
+	/* ---- The five trades ---------------------------------------------------------------------------------------------
 	   One opening (the stage, its ground the width of the page) and what follows it (more). The stage's floor is a grid of
 	   the name, the order, and the face: the picture and the fact, which each layout sets in its own proportion. */
-	.product-details:where(.product-details--layout-order, .product-details--layout-bay, .product-details--layout-label, .product-details--layout-counter) {
+	.product-details:where(.product-details--trade) {
 		padding: 0;
 	}
-	.product-details__inner:where(.product-details--layout-order *, .product-details--layout-bay *, .product-details--layout-label *, .product-details--layout-counter *) {
+	.product-details__inner:where(.product-details--trade *) {
 		gap: 0;
 		max-width: none;
 	}
 	/* Loading, empty and error messages keep the page's gutter. */
-	:where(:is(.product-details--layout-order, .product-details--layout-bay, .product-details--layout-label, .product-details--layout-counter) .product-details__inner) > :global(:not(.product-details__columns)) {
+	:where(.product-details--trade .product-details__inner) > :global(:not(.product-details__columns)) {
 		margin: var(--so-space-xl) var(--so-container-gutter);
 	}
-	.product-details__columns:where(.product-details--layout-order *, .product-details--layout-bay *, .product-details--layout-label *, .product-details--layout-counter *) {
+	.product-details__columns:where(.product-details--trade *) {
 		row-gap: 0;
 	}
 	.product-details__stage {
@@ -923,8 +937,8 @@
 		position: relative;
 	}
 	/* On another site's theme the store's controls can wrap by default. A single row keeps
-	   the pictures clear of the product copy in each of the four trade layouts. */
-	.product-details__column--gallery:where(.product-details--layout-order *, .product-details--layout-label *, .product-details--layout-counter *, .product-details--layout-bay *) > :global(:where(.shop-gallery) > ul) {
+	   the pictures clear of the product copy in each trade layout. */
+	.product-details__column--gallery:where(.product-details--trade *) > :global(:where(.shop-gallery) > ul) {
 		flex-wrap: nowrap;
 		overflow-x: auto;
 		padding: var(--so-space-2xs);
@@ -1213,6 +1227,103 @@
 			position: absolute;
 			inset-block-end: 0;
 			inset-inline: var(--so-space-md);
+		}
+	}
+
+	/* Test bench. The figure sits on the shop's picture mat. The socket or fit is printed between
+	   two rules, immediately over the order. A separate gallery slot keeps its own proportions. */
+	:where(.product-details--layout-bench) .product-details__inner {
+		container: equipment / inline-size;
+	}
+	.product-details__bench {
+		--bench-share: 5;
+		--bench-inset: clamp(var(--so-space-md), 4cqi, var(--so-space-section));
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		min-width: 0;
+	}
+	:where(.product-details--tone-default) .product-details__bench {
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
+		color: var(--so-color-text);
+		--so-color-muted: color-mix(in srgb, var(--so-color-text) 88%, var(--so-color-campaign, var(--so-color-surface-alt)));
+	}
+	:where(.product-details__bench) .product-details__title {
+		overflow-wrap: anywhere;
+	}
+	:where(.product-details__bench) .product-details__head {
+		padding: var(--so-space-md) min(var(--so-container-gutter), 6cqi);
+	}
+	:where(.product-details__bench) .product-details__order {
+		padding: var(--so-space-lg) min(var(--so-container-gutter), 6cqi);
+	}
+	:where(.product-details__bench) .product-details__column--gallery {
+		background: var(--so-color-picture-mat, var(--so-color-surface-alt));
+		align-self: stretch;
+		justify-content: center;
+	}
+	:where(.product-details__bench) :global(:is(.shop-gallery__image, .product-details__away-picture)) {
+		aspect-ratio: 4 / 5;
+		object-fit: contain;
+		--gallery-fit: contain;
+		border-radius: 0;
+	}
+	:where(.product-details__bench) .product-details__fact {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs) var(--so-space-lg);
+		padding-block: var(--so-space-md);
+		border-block: 2px solid currentColor;
+	}
+	:where(.product-details__bench) .product-details__statement {
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: none;
+		overflow-wrap: anywhere;
+	}
+	:where(.product-details__bench) .product-details__statement-note {
+		flex: 1 1 14em;
+		min-width: 0;
+		max-width: 34em;
+		overflow-wrap: anywhere;
+	}
+	:where(.product-details__bench) .product-details__column--gallery:where(:has(> :global(:is(.product-gallery, .shop-gallery):only-child div.shop-gallery__image))) {
+		display: none;
+	}
+	@container equipment (min-width: 48rem) {
+		.product-details__bench {
+			--bench-columns: max(2, var(--so-grid-columns));
+			--bench-line: calc(round(max(1, min(var(--bench-columns) - 1, var(--bench-columns) * var(--bench-share) / 12)), 1) + 1);
+			grid-template-columns: repeat(var(--bench-columns), minmax(0, 1fr));
+			grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.product-details__bench) .product-details__column--gallery {
+			grid-row: 1 / -1;
+			grid-column: 1 / var(--bench-line);
+		}
+		:where(.product-details__bench) :is(.product-details__head, .product-details__order) {
+			grid-column: var(--bench-line) / -1;
+			padding-inline: max(0px, calc(var(--bench-inset) - var(--so-grid-gutter))) max((100cqi - var(--so-container-content)) / 2, var(--bench-inset));
+		}
+		:where(.product-details__bench) .product-details__head {
+			grid-row: 2;
+			padding-block: var(--so-space-lg) 0;
+		}
+		:where(.product-details__bench) .product-details__order {
+			grid-row: 3;
+		}
+		:where(.product-details__bench) .product-details__title {
+			font-size: var(--so-text-h1-size);
+		}
+		:where(.product-details__columns--unpictured .product-details__bench) :is(.product-details__head, .product-details__order),
+		:where(.product-details__bench:has(.product-details__column--gallery > :global(:is(.product-gallery, .shop-gallery):only-child div.shop-gallery__image))) :is(.product-details__head, .product-details__order) {
+			grid-column: 1 / -1;
+			width: 100%;
+			max-width: 46rem;
+			margin-inline: auto;
+			padding-inline: min(var(--so-container-gutter), 6cqi);
 		}
 	}
 

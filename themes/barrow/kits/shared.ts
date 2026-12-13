@@ -173,8 +173,8 @@ const away = (product: NamedProduct) => {
 
 /** How one shop sets its product pages: the opening its trade needs, the room the gallery takes, and what it says under the product. */
 export interface ProductLook {
-  /** The trade's own opening: the order on top (clothes), measured (furniture), a label (skin care), a counter (coffee). */
-  layout?: 'order' | 'bay' | 'label' | 'counter';
+  /** The trade's own opening: the order on top (clothes), measured (furniture), a label (skin care), a counter (coffee) or a test bench (equipment). */
+  layout?: 'order' | 'bay' | 'label' | 'counter' | 'bench';
   /** How many of twelve columns the gallery takes. */
   gallery?: number;
   /** What the shop says under each product, in place of its categories: the one question its trade gets asked. */
