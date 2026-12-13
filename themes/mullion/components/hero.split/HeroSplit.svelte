@@ -108,60 +108,63 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['hero__container', so_o?.container]}>
-		{#if hasContent}
-			<div class={['hero__content', so_o?.content]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element
-						this={headingLevel}
-						data-so-text={so_text?.('heading')}
-						data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						class={['hero__heading', so_o?.heading]}
-					>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if hasActions}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-			</div>
-		{/if}
-		{#if hasPlate}
-			<div class={['hero__plate', upright && 'hero__plate--upright', panorama && 'hero__plate--panorama', paired && 'hero__plate--pair', so_o?.plate]} style:--hero-own={wall || upright || panorama ? own : undefined}>
-				<figure class="hero__print">
-					<div class={['hero__figure', so_o?.figure]}>
-						<!-- Nine of twelve columns from desktop up at the default split. On phones it runs edge to edge. -->
-						<SoImage {image} eager={so_eager} {sizes} frame={so_px?.media} class={['hero__media', so_o?.media]} />
-					</div>
-					{#if has(image) && (has(captionTitle) || has(caption))}
-						<figcaption class={['hero__caption', so_o?.label]}>
-							{#if has(captionTitle)}<SoLink data-so-text={so_text?.('captionTitle')} link={captionLink} appearance="plain" class={['hero__work', so_o?.captionTitle]}>{captionTitle}</SoLink>{/if}
-							{#if has(caption)}<span data-so-text={so_text?.('caption')} class={['hero__note', so_o?.caption]}>{caption}</span>{/if}
-						</figcaption>
+	<div class={['hero__measure', so_o?.measure]}>
+		<div class={['hero__container', so_o?.container]}>
+			{#if hasContent}
+				<div class={['hero__content', so_o?.content]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element
+							this={headingLevel}
+							data-so-text={so_text?.('heading')}
+							data-appear={headingEntrance === 'words' ? 'words' : undefined}
+							class={['hero__heading', so_o?.heading]}
+						>{heading}</svelte:element>
 					{/if}
-				</figure>
-				{#if paired}
-					<figure class="hero__print">
-						<div class={['hero__figure', 'hero__figure--detail', so_o?.detailFigure]}>
-							<SoImage image={detail} eager={so_eager} sizes={`${cropped(detail, 5 / 6, '(min-width: 1024px) 440px, (min-width: 768px) 42vw')}, ${cropped(detail, 5 / 6, '50vw')}`} class={['hero__media', so_o?.detailMedia]} />
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if hasActions}
+						<div class={['hero__actions', so_o?.actions]}>
+							{#if has(primaryLabel)}
+								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+							{/if}
+							{#if has(secondaryLabel)}
+								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+							{/if}
 						</div>
-						{#if has(detailCaption)}<figcaption data-so-text={so_text?.('detailCaption')} class={['hero__caption', 'hero__caption--detail', so_o?.detailCaption]}>{detailCaption}</figcaption>{/if}
+					{/if}
+				</div>
+			{/if}
+			{#if hasPlate}
+				<div class={['hero__plate', upright && 'hero__plate--upright', panorama && 'hero__plate--panorama', paired && 'hero__plate--pair', so_o?.plate]} style:--hero-own={wall || upright || panorama ? own : undefined}>
+					<figure class="hero__print">
+						<div class={['hero__figure', so_o?.figure]}>
+							<!-- Nine of twelve columns from desktop up at the default split. On phones it runs edge to edge. -->
+							<SoImage {image} eager={so_eager} {sizes} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+						</div>
+						{#if has(image) && (has(captionTitle) || has(caption))}
+							<figcaption class={['hero__caption', so_o?.label]}>
+								{#if has(captionTitle)}<SoLink data-so-text={so_text?.('captionTitle')} link={captionLink} appearance="plain" class={['hero__work', so_o?.captionTitle]}>{captionTitle}</SoLink>{/if}
+								{#if has(caption)}<span data-so-text={so_text?.('caption')} class={['hero__note', so_o?.caption]}>{caption}</span>{/if}
+							</figcaption>
+						{/if}
 					</figure>
-				{/if}
-			</div>
-		{/if}
+					{#if paired}
+						<figure class="hero__print">
+							<div class={['hero__figure', 'hero__figure--detail', so_o?.detailFigure]}>
+								<SoImage image={detail} eager={so_eager} sizes={`${cropped(detail, 5 / 6, '(min-width: 1024px) 440px, (min-width: 768px) 42vw')}, ${cropped(detail, 5 / 6, '50vw')}`} class={['hero__media', so_o?.detailMedia]} />
+							</div>
+							{#if has(detailCaption)}<figcaption data-so-text={so_text?.('detailCaption')} class={['hero__caption', 'hero__caption--detail', so_o?.detailCaption]}>{detailCaption}</figcaption>{/if}
+						</figure>
+					{/if}
+				</div>
+			{/if}
+		</div>
 	</div>
 </section>
 
 <style>
 	.hero {
+		container: opening / inline-size;
 		--hero-rule: color-mix(in srgb, currentColor 20%, transparent);
 		--hero-muted: var(--so-color-muted);
 		padding-block: var(--so-space-section);
@@ -182,17 +185,24 @@
 
 	/* The Container part, a column on a phone: the picture first, then the copy. From desktop up it is the site grid. Its
 	   split is how many of twelve columns the copy takes beside the picture. */
+	.hero__measure {
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* A width chosen in the inspector can be narrower than the site grid. Edge-to-edge pictures
+	   and covers measure the outer section so they still reach the edge on a wide window. */
+	:where(.hero:not(.hero--layout-cover, .hero--width-full), .hero--layout-wall) .hero__measure {
+		container: opening / inline-size;
+	}
 	.hero__container {
 		--hero-split: 3;
 		--hero-cover-panel: 26;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
-		width: 100%;
-		max-width: var(--so-container-content);
-		margin-inline: auto;
 	}
-
 	.hero__content {
 		display: flex;
 		flex-direction: column;
@@ -451,7 +461,7 @@
 		}
 		:where(.hero__container:has(.hero__plate--pair)) .hero__heading {
 			grid-area: 4 / 1;
-			max-width: calc(100vw - 2 * var(--so-container-gutter) - 5rem - var(--so-space-md));
+			max-width: calc(100cqi - 5rem - var(--so-space-md));
 			overflow-wrap: break-word;
 		}
 		:where(.hero__container:has(.hero__plate--pair)) .hero__lead {
@@ -493,7 +503,7 @@
 		:where(.hero__plate--pair) .hero__figure--detail::before {
 			content: '';
 			display: block;
-			width: calc((100 - var(--hero-detail-inset)) * 1vw);
+			width: calc((100 - var(--hero-detail-inset)) * (100cqi + 2 * var(--so-container-gutter)) / 100);
 		}
 		:where(.hero__plate--pair .hero__figure--detail) :global(.hero__media) {
 			position: absolute;
@@ -504,45 +514,76 @@
 			align-self: end;
 			margin-block: var(--so-space-xs) 0;
 		}
+		/* At large text sizes give the title a full line and set just the label beside the detail. */
+		@container opening (width < 16rem) {
+			.hero__container:where(:has(.hero__plate--pair)) {
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+				grid-template-rows: auto;
+			}
+			:where(.hero__container:has(.hero__plate--pair)) .hero__eyebrow,
+			:where(.hero__container:has(.hero__plate--pair)) .hero__heading {
+				grid-column: 1 / -1;
+				max-width: none;
+				overflow-wrap: anywhere;
+			}
+			:where(.hero__plate--pair) .hero__figure--detail {
+				grid-area: 5 / 2;
+				min-width: 0;
+				margin-block-start: var(--so-space-md);
+			}
+			:where(.hero__plate--pair) .hero__figure--detail::before {
+				content: none;
+			}
+		}
 	}
 	/* A tablet: the plate across the page, then the title and the statement side by side under it. */
 	@media (min-width: 768px) {
 		.hero:where(:not(.hero--layout-wall):has(.hero__plate)) {
 			padding-block-start: var(--so-space-opening, var(--so-space-lg));
 		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.hero__content {
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-			align-items: start;
-			width: 100%;
-		}
-		.hero__content > * {
-			grid-column: 2;
-		}
-		.hero__eyebrow,
-		.hero__heading {
-			grid-column: 1;
-		}
-		.hero__heading {
-			grid-row: 2 / span 3;
-		}
-		.hero__lead {
-			grid-row: 2;
-		}
-		.hero__actions {
-			grid-row: 3;
+		@container opening (37rem <= width < 59rem) {
+			.hero__content {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				column-gap: var(--so-grid-gutter);
+				align-items: start;
+				width: 100%;
+			}
+			.hero__content > * {
+				grid-column: 2;
+			}
+			.hero__eyebrow,
+			.hero__heading {
+				grid-column: 1;
+			}
+			.hero__heading {
+				grid-row: 2 / span 3;
+			}
+			.hero__lead {
+				grid-row: 2;
+			}
+			.hero__actions {
+				grid-row: 3;
+			}
 		}
 	}
 
 	/* From desktop up: the label beside the plate. The grid's first row is the picture's height, its second the
 	   caption's, so the words can stand on the picture's own bottom edge. */
 	@media (min-width: 1024px) {
+		.hero:where(.hero--layout-wall:has(.hero__plate)) {
+			padding-block-start: var(--so-space-lg);
+		}
+		.hero:where(.hero--width-full:not(.hero--layout-wall):has(.hero__plate)) {
+			padding-block-start: 0;
+		}
+	}
+	@container opening (width >= 59rem) {
 		.hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
-			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			/* On a five-column site, rounding a quarter down to one column splits ordinary words. */
+			--hero-min: round(up, (var(--hero-columns) - 0.5) / 4, 1);
+			--hero-span: clamp(var(--hero-min), round(var(--hero-columns) * var(--hero-split) / 12, 1), var(--hero-columns) - 1);
 			--hero-line: calc(var(--hero-span) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
@@ -595,10 +636,7 @@
 		:where(.hero--layout-media-start) .hero__plate {
 			grid-column: 1 / var(--hero-line);
 		}
-		/* On the wall: the title in the first three columns, the work in the middle six, its label in the last three. */
-		.hero:where(.hero--layout-wall:has(.hero__plate)) {
-			padding-block-start: var(--so-space-lg);
-		}
+		/* On the wall the label stands beyond the print. */
 		:where(.hero--layout-wall) .hero__plate {
 			grid-template-columns: calc((100% - var(--so-space-md)) * var(--hero-wall-share) / 13) minmax(0, 1fr);
 			column-gap: var(--so-space-md);
@@ -617,12 +655,8 @@
 			margin-block-end: clamp(0.75rem, 4vw, var(--so-space-mat, 2.5rem));
 		}
 		/* Edge to edge: the plate runs out to the window on its own side, straight under the header. */
-		.hero:where(.hero--width-full:not(.hero--layout-wall)) {
+		:where(.hero--width-full:not(.hero--layout-wall)) .hero__container {
 			--hero-bleed: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2)));
-			container-type: inline-size;
-		}
-		.hero:where(.hero--width-full:not(.hero--layout-wall):has(.hero__plate)) {
-			padding-block-start: 0;
 		}
 		:where(.hero--width-full:not(.hero--layout-wall, .hero--mat-mat) .hero__plate:not(.hero__plate--pair)) .hero__figure {
 			aspect-ratio: 29 / 20;
@@ -682,7 +716,6 @@
 	@media (min-width: 768px) {
 		.hero:where(.hero--layout-cover:has(.hero__plate)) {
 			padding-block-start: 0;
-			container-type: inline-size;
 		}
 		.hero__container:where(.hero--layout-cover:has(.hero__plate) *) {
 			--hero-edge: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2)));
@@ -765,7 +798,7 @@
 		}
 	}
 	/* One print with a wall to itself is seen from further back, so where there is room its title is a step larger. */
-	@media (min-width: 1200px) {
+	@container opening (width >= 70rem) {
 		:where(.hero--layout-wall) .hero__heading {
 			font-size: calc(var(--so-text-h1-size) * 1.14);
 		}

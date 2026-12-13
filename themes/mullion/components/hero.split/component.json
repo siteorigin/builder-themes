@@ -221,6 +221,7 @@
 			"parts": [
 				[
 					"root",
+					"measure",
 					"container",
 					"content",
 					"actions",
@@ -232,6 +233,7 @@
 			"parts": [
 				[
 					"root",
+					"measure",
 					"container",
 					"content",
 					"actions",
@@ -246,6 +248,7 @@
 			"parts": [
 				[
 					"root",
+					"measure",
 					"container",
 					"plate",
 					"label",
@@ -260,6 +263,7 @@
 			"parts": [
 				[
 					"root",
+					"measure",
 					"container",
 					"plate",
 					"label",
@@ -281,6 +285,7 @@
 			"parts": [
 				[
 					"root",
+					"measure",
 					"container",
 					"plate",
 					"detailCaption"
@@ -296,118 +301,79 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "container",
+					"id": "measure",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "content",
+							"id": "container",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "content",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
 											}
 										},
 										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
 											},
-											"label": {
-												"$prop": "secondaryLabel"
+											"text": {
+												"$prop": "heading"
 											},
-											"appearance": "text",
 											"when": {
-												"$prop": "secondaryLabel"
+												"$prop": "heading"
 											}
-										}
-									]
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "plate",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "element",
-									"id": "md-print",
-									"tag": "figure",
-									"children": [
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
 										{
 											"kind": "element",
-											"id": "label",
-											"tag": "figcaption",
+											"id": "actions",
+											"tag": "div",
 											"children": [
 												{
 													"kind": "link",
-													"id": "captionTitle",
+													"id": "action",
 													"link": {
-														"$prop": "captionLink"
+														"$prop": "primaryLink"
 													},
 													"label": {
-														"$prop": "captionTitle"
+														"$prop": "primaryLabel"
 													},
-													"appearance": "plain",
+													"appearance": "primary",
 													"when": {
-														"$prop": "captionTitle"
+														"$prop": "primaryLabel"
 													}
 												},
 												{
-													"kind": "text",
-													"id": "caption",
-													"tag": "span",
-													"text": {
-														"$prop": "caption"
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
 													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "text",
 													"when": {
-														"$prop": "caption"
+														"$prop": "secondaryLabel"
 													}
 												}
 											]
@@ -416,29 +382,75 @@
 								},
 								{
 									"kind": "element",
-									"id": "md-detail",
-									"tag": "figure",
+									"id": "plate",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "text",
-											"id": "detailCaption",
-											"tag": "figcaption",
-											"text": {
-												"$prop": "detailCaption"
-											},
+											"kind": "element",
+											"id": "md-print",
+											"tag": "figure",
+											"children": [
+												{
+													"kind": "element",
+													"id": "label",
+													"tag": "figcaption",
+													"children": [
+														{
+															"kind": "link",
+															"id": "captionTitle",
+															"link": {
+																"$prop": "captionLink"
+															},
+															"label": {
+																"$prop": "captionTitle"
+															},
+															"appearance": "plain",
+															"when": {
+																"$prop": "captionTitle"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "caption",
+															"tag": "span",
+															"text": {
+																"$prop": "caption"
+															},
+															"when": {
+																"$prop": "caption"
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-detail",
+											"tag": "figure",
+											"children": [
+												{
+													"kind": "text",
+													"id": "detailCaption",
+													"tag": "figcaption",
+													"text": {
+														"$prop": "detailCaption"
+													},
+													"when": {
+														"$prop": "detailCaption"
+													}
+												}
+											],
 											"when": {
-												"$prop": "detailCaption"
+												"$prop": "detail"
 											}
 										}
 									],
 									"when": {
-										"$prop": "detail"
+										"$prop": "image"
 									}
 								}
-							],
-							"when": {
-								"$prop": "image"
-							}
+							]
 						}
 					]
 				}
@@ -456,11 +468,17 @@
 				"minHeight"
 			]
 		},
+		"measure": {
+			"nodeId": "measure",
+			"label": "Opening width",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"container": {
 			"nodeId": "container",
-			"label": "Container",
+			"label": "Copy and picture",
 			"styleControls": [
-				"maxWidth",
 				"align"
 			],
 			"variables": {
