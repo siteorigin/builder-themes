@@ -1156,4 +1156,20 @@
 			color: var(--so-color-text);
 		}
 	}
+
+	/* On paper keep the numbers, email and notice with the name. A call button alone cannot help. */
+	@media print {
+		.hdr__call {
+			display: none;
+		}
+		.hdr__bar {
+			display: block;
+		}
+		.hdr__reach-link {
+			min-height: auto;
+		}
+		.hdr__bar-inner {
+			padding-block: var(--so-space-xs);
+		}
+	}
 </style>

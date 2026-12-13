@@ -402,6 +402,11 @@ ${ALL_PANELS(':root:not(.so-js)')}
 
 /* Printed, a page is a handout. */
 @media print {
+  /* Tenure's checklist button can ask for just the lists on this page. Keep the practice masthead.
+     The browser's ordinary Print command and pages without a list keep their full contents. */
+  html:has(main > [data-tenure-list='printing']), html:has(main > [data-tenure-list='printing']) body { background: Canvas; }
+  main:has(> [data-tenure-list='printing']) > :not([data-tenure-list]),
+  main:has(> [data-tenure-list='printing']) ~ footer { display: none !important; }
   /* Colours print as designed. Without their backgrounds, light text on a dark band (the footer, a dark section,
      a button) would print pale grey on white. */
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

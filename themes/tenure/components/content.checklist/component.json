@@ -2,7 +2,7 @@
 	"componentId": "content.checklist",
 	"contractVersion": 1,
 	"name": "Checklist",
-	"description": "Things to gather or do, each with a box the visitor can tick as they find it, and a button that prints the page. Nothing ticked is sent or kept. For what to bring to a first meeting, or what an executor will need.",
+	"description": "A list to tick on screen or print with blank boxes. Give each item room for an explanation, or file the list under a tab. Progress stays on this page until the visitor leaves or starts again.",
 	"category": "content",
 	"tags": [
 		"checklist",
@@ -17,14 +17,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Introduction and note",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "What to bring with you",
-			"group": "Text",
-			"sampleDefault": true
+			"group": "Introduction and note",
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -64,8 +66,9 @@
 			"label": "Supporting text",
 			"default": "Tick things off as you find them. You do not need everything before we meet.",
 			"multiline": true,
-			"group": "Text",
-			"sampleDefault": true
+			"group": "Introduction and note",
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"items": {
 			"type": "list",
@@ -76,14 +79,16 @@
 					"type": "string",
 					"label": "Item",
 					"default": "Something to find",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 170
 				},
 				"description": {
 					"type": "string",
 					"label": "What counts",
 					"default": "",
 					"multiline": true,
-					"description": "What to look for, and what will do instead."
+					"description": "What to look for, and what will do instead.",
+					"maxLength": 620
 				}
 			},
 			"default": [
@@ -103,7 +108,8 @@
 					"description": "The documents, or just the name of the company."
 				}
 			],
-			"sampleDefault": true
+			"sampleDefault": true,
+			"max": 24
 		},
 		"note": {
 			"type": "string",
@@ -111,14 +117,63 @@
 			"default": "",
 			"multiline": true,
 			"description": "What to do about anything that cannot be found. Leave empty for none.",
-			"group": "Text"
+			"group": "Introduction and note",
+			"maxLength": 980
+		},
+		"showProgress": {
+			"label": "Count completed items",
+			"group": "Progress",
+			"type": "boolean",
+			"default": true,
+			"description": "Show how much is gathered so far. The count and ticks are local to this page."
+		},
+		"progressLabel": {
+			"label": "Count label",
+			"group": "Progress",
+			"type": "string",
+			"default": "Gathered",
+			"maxLength": 65,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showProgress",
+						"equals": true
+					}
+				}
+			]
+		},
+		"resetLabel": {
+			"label": "Reset button label",
+			"group": "Progress",
+			"type": "string",
+			"default": "Clear ticks",
+			"description": "Leave blank to omit this button.",
+			"maxLength": 65,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showProgress",
+						"equals": true
+					}
+				}
+			]
 		},
 		"printLabel": {
 			"type": "string",
 			"label": "Print button label",
 			"default": "Print this page",
-			"description": "A button that prints the page the list is on. Leave empty for none.",
-			"group": "Action"
+			"description": "Leave blank to omit the print button. Prints always have empty boxes for marking by hand.",
+			"group": "Print",
+			"maxLength": 96
+		},
+		"printListsOnly": {
+			"label": "Print just the checklists",
+			"group": "Print",
+			"type": "boolean",
+			"default": false,
+			"description": "On a Tenure page, this button prints all of its checklists together. The browser’s own Print command still prints the full page."
 		}
 	},
 	"parts": {
@@ -201,7 +256,7 @@
 					"css": "--checklist-title-share",
 					"kind": "number",
 					"label": "Name width",
-					"description": "How many of thirteen parts of the line the name of each thing takes beside what counts as it, from tablet up; the words take the rest.",
+					"description": "Share of the available row for the name. On narrow screens the explanation moves below it.",
 					"min": 6,
 					"max": 10,
 					"step": 1,
@@ -210,6 +265,10 @@
 						{
 							"value": 7,
 							"label": "Wide words"
+						},
+						{
+							"value": 8,
+							"label": "Standard"
 						},
 						{
 							"value": 9,
@@ -226,7 +285,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"columnGap"
-			]
+			],
+			"list": "items"
 		},
 		"itemTitle": {
 			"nodeId": "itemTitle",
@@ -266,6 +326,33 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"progress": {
+			"nodeId": "progress",
+			"label": "Progress",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"reset": {
+			"nodeId": "reset",
+			"label": "Clear ticks",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"minHeight"
+			]
 		}
 	},
 	"variantAxes": {
@@ -275,13 +362,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},
@@ -295,6 +382,9 @@
 				},
 				"sheet": {
 					"label": "A filed sheet"
+				},
+				"compact": {
+					"label": "Compact register"
 				}
 			}
 		}
@@ -307,6 +397,405 @@
 		"items.title",
 		"items.description",
 		"note",
-		"printLabel"
-	]
+		"printLabel",
+		"progressLabel",
+		"resetLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "itemTitle",
+													"tag": "span",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "itemText",
+													"tag": "span",
+													"text": {
+														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"checklist",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"checklist__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"checklist__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"checklist__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h3"
+									},
+									"layout-sheet": {
+										"background": {
+											"token": "color.background"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									},
+									"tone-default+layout-sheet": {
+										"background": {
+											"token": "color.surface-alt"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									},
+									"layout-sheet": {
+										"background": {
+											"token": "color.background"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									},
+									"tone-default+layout-sheet": {
+										"background": {
+											"token": "color.surface-alt"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"checklist__list"
+						],
+						"part": "list",
+						"rules": {
+							"layout-sheet": {
+								"background": {
+									"token": "color.background"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"tone-default+layout-sheet": {
+								"background": {
+									"token": "color.surface-alt"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"checklist__item"
+								],
+								"part": "item",
+								"each": "items",
+								"children": [
+									{
+										"tag": "label",
+										"classes": [
+											"checklist__line"
+										],
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"checklist__title"
+												],
+												"part": "itemTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.h2"
+													},
+													"layout-default@desktop": {
+														"textStyle": "text.display"
+													},
+													"layout-compact": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"checklist__text"
+												],
+												"part": "itemText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"checklist__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.body"
+							},
+							"layout-sheet": {
+								"background": {
+									"token": "color.background"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"tone-default+layout-sheet": {
+								"background": {
+									"token": "color.surface-alt"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"checklist__actions"
+						],
+						"rules": {
+							"layout-sheet": {
+								"background": {
+									"token": "color.background"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"tone-default+layout-sheet": {
+								"background": {
+									"token": "color.surface-alt"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"checklist__progress"
+								],
+								"part": "progress",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "progressLabel"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

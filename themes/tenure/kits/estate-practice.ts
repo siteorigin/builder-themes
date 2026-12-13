@@ -439,7 +439,8 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             find('Any existing will', 'Or trust documents, so we can see what is already in place.')
           ],
           note: '',
-          printLabel: 'Print both lists'
+          printLabel: 'Print both lists',
+          printListsOnly: true
         }, { variant: { tone: 'muted', layout: 'sheet' }, anchor: 'planning-ahead' }),
         b.place('content.checklist', {
           heading: 'What an executor will need',
@@ -451,7 +452,8 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             find('Property and debts', 'The deeds or mortgage details, and any bills or loans in the person’s name.')
           ],
           note: '',
-          printLabel: ''
+          printLabel: 'Print both lists',
+          printListsOnly: true
         }, { variant: { tone: 'inverse', layout: 'sheet' }, anchor: 'after-a-death', overrides: { container: { base: { 'var:tabStart': 5 } } } }),
         // The checklists sit in a linen section, which gives them the page's edges and the linen ending.
         b.place('cta.banner', consult('Cannot find something?', 'Come anyway. We can write to the bank, the insurer or the land register for most of it.'), closing)
