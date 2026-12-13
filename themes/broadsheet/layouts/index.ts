@@ -18,6 +18,7 @@ import type { ResponsiveStyles } from '@shared/types';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
+import { EARLIER_ISSUES } from '../issues';
 
 /** The page's title, given to the section the page opens with, so the page starts on its own business. */
 const title = { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1' };
@@ -165,8 +166,12 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'blog', name: 'Index', description: 'The latest entries as an index under the page’s title: datelines, headlines, standfirsts and bylines.', category: 'blog', tags: ['blog', 'news', 'journal', 'essays', 'archive', 'index'] }, (b) => [
     b.place('blog.posts', { ...title, lead: '', count: 10 }, { variant: { layout: 'standard' } })
   ]),
-  pageLayout({ id: 'issues', name: 'Back issues', description: 'Every issue under the page’s title, its number larger than any headline, with its date and contents, and a subscription notice.', category: 'blog', tags: ['issues', 'archive', 'back issues', 'magazine', 'contents'] }, (b) => [
-    b.place('blog.issues', title, { variant: { layout: 'numerals' } }),
+  pageLayout({ id: 'issues', name: 'Back issues', description: 'A searchable archive under the page’s title, its number larger than any headline, with its date and contents, and a subscription notice.', category: 'blog', tags: ['issues', 'archive', 'back issues', 'magazine', 'contents'] }, (b) => [
+    b.place('blog.issues', {
+      ...title,
+      searchable: true,
+      items: [...defaultItems('blog.issues', 'items', () => ({})), ...EARLIER_ISSUES]
+    }, { variant: { layout: 'numerals' } }),
     b.place('cta.banner', subscribe, muted)
   ]),
   pageLayout({ id: 'team', name: 'Masthead', description: 'A ruled line for each person under the page’s title, and how a piece goes from pitch to print.', category: 'team', tags: ['team', 'people', 'staff', 'masthead', 'contributors'] }, (b) => [

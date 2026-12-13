@@ -15,6 +15,7 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
+import { EARLIER_ISSUES } from '../issues';
 import { readersLetters, signupSection } from '../layouts';
 
 const ESSAYS = '@collection:essays';
@@ -238,20 +239,14 @@ export const REVIEW_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Four issues a year, each built around one subject',
           headingLevel: 'h1',
-          lead: 'Subscribers read every one of them in full online.',
-          items: defaultItems('blog.issues', 'items', (issue, i) =>
-            i === 0
-              ? {
-                  link: ISSUE_14,
-                  contents: [
-                    {
-                      type: 'ul',
-                      items: CONTENTS_14
-                    }
-                  ]
-                }
-              : issue
-          )
+          lead: 'A selection from all fourteen issues, back to autumn 2023. Subscribers read every issue in full online.',
+          searchable: true,
+          items: [
+            ...defaultItems('blog.issues', 'items', (_issue, i) =>
+              i === 0 ? { link: ISSUE_14, contents: [{ type: 'ul', items: CONTENTS_14 }] } : {}
+            ),
+            ...EARLIER_ISSUES
+          ]
         }, { variant: { layout: 'numerals' }, overrides: { root: { base: { paddingBlockStart: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.xl') } } } }),
         b.place('cta.banner', {
           heading: 'The next issue is posted in March',

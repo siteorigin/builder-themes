@@ -79,7 +79,7 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
       primaryLink: { type: 'email', target: 'press@example.com' }
     }, { variant: { layout: 'brief', tone: 'muted' } })
   ]),
-  pattern({ id: 'back-issues', name: 'Back issues', description: 'Every issue with its number, date and contents, then a notice to subscribe for the next.', category: 'content', tags: ['issues', 'archive', 'back issues', 'contents'] }, (b) => [
+  pattern({ id: 'back-issues', name: 'Back issues', description: 'Three recent issues with their numbers, dates and contents, then a notice to subscribe for the next.', category: 'content', tags: ['issues', 'archive', 'back issues', 'contents'] }, (b) => [
     b.place('blog.issues', { eyebrow: '' }),
     b.place('cta.banner', subscribe, muted)
   ]),
