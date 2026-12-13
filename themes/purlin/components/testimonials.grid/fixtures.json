@@ -168,5 +168,49 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"portraits": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:oakline-team-1",
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:oakline-team-3",
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
 	}
 }

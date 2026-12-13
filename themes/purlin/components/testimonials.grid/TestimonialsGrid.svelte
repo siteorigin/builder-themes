@@ -134,7 +134,7 @@
 	   A featured quote takes two of the three columns, larger. */
 	.testimonials__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-xl) var(--so-space-lg); margin: 0; padding: 0; list-style: none; }
 	.testimonials__card { display: grid; align-content: start; gap: 0 var(--so-space-md); min-width: 0; padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--testimonials-rule); }
-	.testimonials__card:where(:has(> :global(.testimonials__portrait))) { grid-template-columns: fit-content(45%) minmax(0, 1fr); }
+	.testimonials__card:where(:has(:global(.testimonials__portrait))) { grid-template-columns: fit-content(45%) minmax(0, 1fr); }
 	.testimonials__blockquote { grid-column: 1 / -1; margin: 0 0 var(--so-space-md); padding: 0; border: 0; }
 	.testimonials__blockquote::before { content: ''; display: block; width: 0.8rem; height: 0.8rem; margin-block-end: var(--so-space-sm); background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.testimonials__quote { max-width: 34em; margin: 0; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); text-wrap: pretty; }

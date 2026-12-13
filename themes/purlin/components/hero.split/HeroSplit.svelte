@@ -249,9 +249,9 @@
 	}
 	.hero__actions { display: flex; flex-wrap: wrap; gap: var(--so-space-sm); margin-block-start: var(--so-space-xs); }
 	.hero__figure { position: relative; margin: 0; margin-inline: calc(-1 * var(--hero-edge)); min-width: 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--so-color-surface-alt); }
-	/* The picture (or its stand-in) fills the frame whatever its own size. */
-	:where(.hero__figure) :global(picture), :where(.hero__figure) :global(img), :where(.hero__figure) :global(.so-img--placeholder) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; border: 0; border-radius: 0; aspect-ratio: auto; }
-	:where(.hero__figure) :global(picture) > :global(img) { position: static; }
+	/* The picture (or its stand-in) fills the frame whatever its own size. A published page wraps the image in a
+	   <picture>, which has no box of its own, so every rule here is the image's. */
+	:where(.hero__figure) :global(img), :where(.hero__figure) :global(.so-img--placeholder) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; border: 0; border-radius: 0; aspect-ratio: auto; }
 
 	/* The job sheet: a light strip across the screen. Each row or cell is a square marker, a strong name, a line of detail
 	   and an arrow at the end edge when it goes somewhere; the whole of it is the link's target. */
@@ -311,8 +311,7 @@
 	:where(.hero__service--pictured) .hero__service-copy { align-items: start; }
 	:where(.hero__service--pictured) .hero__service-copy::before { margin-block-start: 0.3em; }
 	.hero__service-picture { position: relative; grid-column: 1 / -1; aspect-ratio: 4 / 3; margin-block-end: var(--so-space-sm); overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
-	:where(.hero__service-picture) :global(:is(picture, img)) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-	:where(.hero__service-picture) :global(picture) > :global(img) { position: static; }
+	:where(.hero__service-picture) :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 	/* The photograph first: over the copy at every size. */
 	:where(.hero--layout-photo-first, .hero--layout-plate, .hero--layout-media-start, .hero--layout-framed) .hero__figure { grid-row: 1; }
@@ -325,7 +324,7 @@
 		:where(.hero--layout-pictures) .hero__service-picture { margin-block-end: var(--so-space-xs); }
 		/* The sign on the photograph keeps clear wall beside the work for the sign; with the sign under it, the picture
 		   closes in on its end side, where the work is. */
-		:where(.hero--layout-plate .hero__figure) :global(:is(picture, img):where(:not(picture > img))) { inset-inline-start: auto; width: 140%; }
+		:where(.hero--layout-plate .hero__figure) :global(img) { inset-inline-start: auto; width: 140%; }
 		/* Services beside the copy stay a board of two by two. */
 		:where(.hero--layout-selector) .hero__services { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-lg); }
 		:where(.hero--layout-selector) .hero__service:where(:nth-child(2)) { border-block-start: 0; }
@@ -614,7 +613,7 @@
 	}
 	/* The setting: one long pointer across the ring, on the warm side. */
 	.hero__figure:where(.hero--layout-dial *)::after { content: ''; position: absolute; inset-block-start: -1%; inset-inline-start: calc(50% - 1.2%); width: 2.4%; height: 51%; background: linear-gradient(var(--so-eyebrow-mark, var(--so-color-accent)) 24%, transparent 0); transform-origin: 50% 100%; rotate: 54deg; }
-	:where(.hero--layout-dial .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset: 7.5%; width: 85%; height: 85%; border-radius: 50%; overflow: hidden; }
+	:where(.hero--layout-dial .hero__figure) :global(:is(img, .so-img--placeholder)) { inset: 7.5%; width: 85%; height: 85%; border-radius: 50%; overflow: hidden; }
 	.hero__services:where(.hero--layout-dial *) { background: none; color: inherit; }
 	.hero__service-copy:where(.hero--layout-dial *)::before { background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	@media (max-width: 1023.98px) {
@@ -778,8 +777,7 @@
 	.hero__aside { display: contents; }
 	.hero__heading:where(.hero--layout-lift *) { background: var(--hero-ground); }
 	.hero__figure:where(.hero--layout-lift *) { grid-area: 2 / 1; align-self: center; margin-block-end: var(--so-space-lg); aspect-ratio: 1536 / 573; overflow: visible; background: none; }
-	:where(.hero--layout-lift .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset: -35.7% 0 auto; width: 100%; height: auto; aspect-ratio: 3 / 2; }
-	:where(.hero--layout-lift .hero__figure) :global(picture > img) { height: 100%; }
+	:where(.hero--layout-lift .hero__figure) :global(:is(img, .so-img--placeholder)) { inset: -35.7% 0 auto; width: 100%; height: auto; aspect-ratio: 3 / 2; }
 	.hero__services:where(.hero--layout-lift *) { position: relative; z-index: 2; direction: ltr; grid-area: 2 / 1; grid-template-rows: 1fr calc(573 / 1536 * var(--hero-car)) 1fr; grid-template-columns: 33.3% 41.7% 25%; column-gap: 0; background: none; color: inherit; padding-block-end: var(--so-space-lg); }
 	.hero__services:where(.hero--layout-lift .hero__container:not(:has(> .hero__figure)) > *) { grid-template-rows: auto auto; row-gap: var(--so-space-lg); }
 	.hero__service:where(.hero--layout-lift *, .hero--layout-lift :not(:first-child)) { grid-template-columns: minmax(0, 1fr); align-items: start; align-self: end; min-height: 0; margin: 0; padding-block: 0 var(--so-space-2xs); padding-inline: 0 var(--so-space-2xs); border: 0; }
@@ -1011,7 +1009,7 @@
 				linear-gradient(90deg, currentColor 7%, transparent 9% 89%, currentColor 90%),
 				linear-gradient(transparent 59%, currentColor 62%);
 		}
-		:where(.hero--layout-wipe .hero__figure) :global(:is(img, picture, .so-img--placeholder):where(:not(picture > img))) {
+		:where(.hero--layout-wipe .hero__figure) :global(:is(img, .so-img--placeholder)) {
 			inline-size: calc(1.5 * var(--hero-blade));
 			block-size: var(--hero-blade);
 			inset: auto;
@@ -1037,7 +1035,7 @@
 	.hero__container:where(.hero--layout-survey *) { --hero-tilt: 0.4; }
 	.hero__content:where(.hero--layout-wall *, .hero--layout-survey *) { grid-area: 1 / 1; max-width: none; gap: var(--so-space-sm); padding-block: var(--so-space-lg); }
 	.hero__figure:where(.hero--layout-wall *, .hero--layout-survey *) { grid-area: 2 / 1; aspect-ratio: auto; margin-inline: calc(-1 * var(--hero-edge)); height: var(--hero-band-height); min-height: 0; direction: ltr; }
-	:where(.hero--layout-wall .hero__figure, .hero--layout-survey .hero__figure) > :global(:is(picture, img, .so-img--placeholder, .hero__marks)) {
+	:where(.hero--layout-wall .hero__figure, .hero--layout-survey .hero__figure) :global(:is(img, .so-img--placeholder, .hero__marks)) {
 		position: absolute;
 		inset-block: calc(var(--hero-tilt) * (var(--hero-band-height) - var(--hero-zoom) * 66.667cqi)) auto;
 		inset-inline: calc(-1cqi * var(--hero-pan)) auto;
@@ -1090,7 +1088,7 @@
 		.hero__container:where(.hero--layout-lift .hero__container:has(> .hero__figure)) { --hero-near: 170cqi; --hero-near-height: 69cqi; }
 		.hero__content:where(.hero--layout-lift :has(~ .hero__figure)) { padding-block-end: var(--so-space-md); }
 		.hero__figure:where(.hero--layout-lift *) { aspect-ratio: auto; height: var(--hero-near-height); margin-block-end: 0; overflow: hidden; direction: ltr; }
-		:where(.hero--layout-lift .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset-block: calc(-1 * var(--hero-crop, 0.18) * var(--hero-near) / 1.5) auto; inset-inline: -3cqi auto; width: var(--hero-near); max-width: none; }
+		:where(.hero--layout-lift .hero__figure) :global(:is(img, .so-img--placeholder)) { inset-block: calc(-1 * var(--hero-crop, 0.18) * var(--hero-near) / 1.5) auto; inset-inline: -3cqi auto; width: var(--hero-near); max-width: none; }
 		.hero__services:where(.hero--layout-lift .hero__figure ~ *) { grid-area: 3 / 1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; column-gap: var(--so-space-md); margin-inline: calc(-1 * var(--hero-edge)); padding-inline: var(--hero-edge); padding-block: 0 var(--so-space-md); counter-reset: hero-key; background: var(--hero-ground); }
 		:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service { grid-area: auto; align-self: stretch; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--so-space-xs); min-height: 3rem; padding-block: var(--so-space-2xs); padding-inline: 0; border-block-start: 1px solid color-mix(in srgb, currentColor 34%, transparent); counter-increment: hero-key; position: static; }
 		:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(n))::before, :where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(n))::after {
@@ -1130,7 +1128,7 @@
 	.hero:where(.hero--layout-reach) { overflow: clip; }
 	@media (max-width: 1023.98px) { .hero__container:where(.hero--layout-reach .hero__container) { grid-template-columns: minmax(0, 1fr); } }
 	.hero__figure:where(.hero--layout-reach *) { --hero-arm: calc(1.3cqi * var(--hero-reach)); grid-row: auto; justify-self: start; width: var(--hero-arm); max-width: none; margin-inline: calc(var(--so-space-sm) - var(--hero-edge)) 0; margin-block-end: var(--so-space-md); aspect-ratio: 3 / 2; overflow: visible; background: none; }
-	:where(.hero--layout-reach .hero__figure) :global(:is(picture, img)) { object-fit: contain; }
+	:where(.hero--layout-reach .hero__figure) :global(img) { object-fit: contain; }
 	.hero__content:where(.hero--layout-reach :has(~ .hero__figure)) { padding-block-end: var(--so-space-md); }
 	@media (min-width: 768px) {
 		.hero__figure:where(.hero--layout-reach *) { --hero-arm: calc(min(0.65cqi, 0.64rem) * var(--hero-reach)); position: relative; z-index: 0; grid-area: 1 / 1 / auto / -1; align-self: center; justify-self: end; margin-inline: 0 calc(-1 * var(--hero-edge)); margin-block: var(--so-space-md); }
@@ -1149,7 +1147,7 @@
 	.hero__content:where(.hero--layout-under *) { max-width: none; padding-block: var(--so-space-lg) var(--so-space-sm); gap: var(--so-space-sm); }
 	.hero__heading:where(.hero--layout-under *) { max-width: none; }
 	.hero__figure:where(.hero--layout-under *) { direction: ltr; aspect-ratio: auto; overflow: visible; background: none; }
-	:where(.hero--layout-under .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset-block: calc(-0.087 * var(--hero-car)) auto; inset-inline: 0 auto; width: var(--hero-car); height: calc(var(--hero-car) / 1.5); }
+	:where(.hero--layout-under .hero__figure) :global(:is(img, .so-img--placeholder)) { inset-block: calc(-0.087 * var(--hero-car)) auto; inset-inline: 0 auto; width: var(--hero-car); height: calc(var(--hero-car) / 1.5); }
 	.hero__services:where(.hero--layout-under *) { position: relative; z-index: 1; background: none; color: inherit; }
 	.hero__service:where(.hero--layout-under *) { display: block; min-height: 0; margin: 0; padding: var(--so-space-xs) 0; border: 0; border-block-start: 1px solid color-mix(in srgb, currentColor 34%, transparent); }
 	.hero__service-copy:where(.hero--layout-under *) { display: block; }
@@ -1184,7 +1182,7 @@
 	@media (max-width: 599.98px) {
 		.hero__container:where(.hero--layout-under *) { --hero-car: calc(1.28cqi * var(--hero-car-scale)); }
 		.hero__figure:where(.hero--layout-under *) { grid-area: 2 / 1; height: calc(0.93 * var(--hero-car)); }
-		:where(.hero--layout-under .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset-block: calc(-0.035 * var(--hero-car)) auto; inset-inline: 0 auto; transform-origin: 0 0; transform: translateX(calc(54cqi + 0.087 * var(--hero-car))) rotate(90deg); }
+		:where(.hero--layout-under .hero__figure) :global(:is(img, .so-img--placeholder)) { inset-block: calc(-0.035 * var(--hero-car)) auto; inset-inline: 0 auto; transform-origin: 0 0; transform: translateX(calc(54cqi + 0.087 * var(--hero-car))) rotate(90deg); }
 		.hero__services:where(.hero--layout-under .hero__figure ~ *) { direction: ltr; grid-area: 2 / 1; padding-block: calc(0.95 * var(--hero-car)) var(--so-space-md); }
 		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :nth-child(-n + 3)) { position: absolute; inset-block-start: calc((var(--hero-x) - 0.035) * var(--hero-car) - 0.6 * var(--so-text-h2-size)); inset-inline: 59cqi 0; padding: 0; border: 0; }
 		.hero__service-note:where(.hero--layout-under .hero__figure ~ .hero__services > :nth-child(-n + 3) *) { display: none; }
@@ -1239,14 +1237,14 @@
 	.hero__content:where(.hero--layout-rise :has(~ .hero__figure)) { position: relative; z-index: 1; align-content: start; padding-block: var(--so-space-lg) 0; }
 	.hero__heading:where(.hero--layout-rise *) { max-width: none; }
 	.hero__figure:where(.hero--layout-rise *) { direction: ltr; height: 80cqi; aspect-ratio: auto; overflow: hidden; background: none; }
-	:where(.hero--layout-rise .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset-block: -24cqi auto; inset-inline: -57cqi auto; width: 186cqi; height: 124cqi; }
+	:where(.hero--layout-rise .hero__figure) :global(:is(img, .so-img--placeholder)) { inset-block: -24cqi auto; inset-inline: -57cqi auto; width: 186cqi; height: 124cqi; }
 	@media (min-width: 768px) {
 		.hero__container:where(.hero--layout-rise *) { --hero-dial: min(1cqi * var(--hero-rise), 1.1rem * var(--hero-rise)); }
 		.hero__content:where(.hero--layout-rise :has(~ .hero__figure)) { grid-area: 1 / 1; padding-block-end: calc(var(--hero-dial) - min(8cqi, 4rem)); }
 		.hero__heading:where(.hero--layout-rise *) { font-size: min(var(--so-text-display-size), 5.6cqi); }
 		.hero__lead:where(.hero--layout-rise *) { max-width: min(36cqi, 30em); }
 		.hero__figure:where(.hero--layout-rise *) { grid-area: 1 / 1; align-self: end; margin-inline: calc(-1 * var(--hero-edge)); height: var(--hero-dial); }
-		:where(.hero--layout-rise .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset-block: -15.5cqi auto; inset-inline: 0 auto; width: 100cqi; height: 66.67cqi; }
+		:where(.hero--layout-rise .hero__figure) :global(:is(img, .so-img--placeholder)) { inset-block: -15.5cqi auto; inset-inline: 0 auto; width: 100cqi; height: 66.67cqi; }
 	}
 
 	@media (forced-colors: active) { .hero__eyebrow::before, .hero__service-copy::before { background: Highlight; } }
