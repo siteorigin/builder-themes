@@ -31,6 +31,7 @@
 	"content.steps",
 	"trip.itinerary",
 	"trip.route",
+	"trip.departures",
 	"area.guide",
 	"place.arrival",
 	"place.access",

@@ -1,0 +1,2432 @@
+{
+	"tours": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather."
+		}
+	},
+	"compact": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather."
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"rows": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather."
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"single": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				}
+			],
+			"note": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "مواعيد",
+			"heading": "جولات هذا الأسبوع",
+			"lead": "اتصل بالمرشد لتأكيد الموعد.",
+			"startLabel": "بداية الجولة",
+			"endLabel": "نهاية الجولة",
+			"filterBy": "place",
+			"items": [
+				{
+					"id": "early",
+					"name": "المشي على الساحل",
+					"date": "الاثنين",
+					"start": "٠٧:٣٠",
+					"end": "١١:٣٠",
+					"place": "الميناء",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/map"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					},
+					"linkLabel": "اسأل المرشد"
+				},
+				{
+					"id": "late",
+					"name": "في الوادي",
+					"date": "الجمعة",
+					"start": "١٠:٠٠",
+					"end": "١٧:٤٥",
+					"place": "المحطة",
+					"status": "حسب الطقس"
+				}
+			],
+			"note": ""
+		},
+		"lang": "ar"
+	},
+	"maximum": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-13",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-14",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-15",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-16",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-17",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-18",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-19",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-20",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-21",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-22",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-23",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-24",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-25",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-26",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-27",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-28",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-29",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-30",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-31",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-32",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-33",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-34",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-35",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-36",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-37",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-38",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-39",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-40",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-41",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-42",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-43",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-44",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-45",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-46",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-47",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-48",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather.",
+			"filterBy": "name"
+		}
+	},
+	"on-muted": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"missing-times": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "night",
+					"name": "Night watch",
+					"start": "22:00",
+					"end": "03:30"
+				},
+				{
+					"id": "noon",
+					"name": "Noon talk",
+					"start": "12:00"
+				},
+				{
+					"id": "home",
+					"name": "Boat back",
+					"end": "At dusk"
+				},
+				{
+					"id": "plain",
+					"name": "No dates yet"
+				},
+				{
+					"id": "bad",
+					"name": "Late",
+					"start": "25:99",
+					"end": "9:40"
+				}
+			],
+			"note": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "WalkingTheLongWayBackAroundTheEstuaryWithoutTakingTheFerryToCrossTheRiver",
+					"date": "Tuesday",
+					"place": "At the top of the lane by the last of the lights",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "Half an hour after the tide turns",
+					"end": "Ask the leader",
+					"details": "We meet just outside the post office, in front of the benches. We meet just outside the post office, in front of the benches. We meet just outside the post office, in front of the benches. We meet just outside the post office, in front of the benches. We meet just outside the post office, in front of the benches. ",
+					"status": "Please ask about arrangements for a group of six or more",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "HillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHill",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "Write to the guide with the date and size of your party",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather.",
+			"startLabel": "Meet the guide and collect equipment",
+			"endLabel": "Return to the starting point",
+			"filterBy": "name"
+		}
+	},
+	"long-compact": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "WalkingTheLongWayBackAroundTheEstuaryWithoutTakingTheFerryToCrossTheRiver",
+					"date": "Tuesday",
+					"place": "At the top of the lane by the last of the lights",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "Half an hour after the tide turns",
+					"end": "Ask the leader",
+					"details": "We meet just outside the post office, in front of the benches. We meet just outside the post office, in front of the benches. We meet just outside the post office, in front of the benches. We meet just outside the post office, in front of the benches. We meet just outside the post office, in front of the benches. ",
+					"status": "Please ask about arrangements for a group of six or more",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "HillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHillHill",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "Write to the guide with the date and size of your party",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather.",
+			"startLabel": "Meet the guide and collect equipment",
+			"endLabel": "Return to the starting point",
+			"filterBy": "name"
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"unnamed": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"name": " ",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				}
+			],
+			"note": ""
+		}
+	},
+	"by-trip": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather.",
+			"filterBy": "name"
+		}
+	},
+	"by-day": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather.",
+			"filterBy": "date",
+			"showDetails": false
+		}
+	},
+	"by-place": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather.",
+			"filterBy": "place"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"one-place": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Village green",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Village green",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Village green",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Village green",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather.",
+			"filterBy": "place"
+		}
+	},
+	"no-link": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"directions": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather."
+		}
+	},
+	"no-scale": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather.",
+			"showScale": false
+		}
+	},
+	"unlabelled": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather.",
+			"startLabel": "",
+			"endLabel": ""
+		}
+	},
+	"full-day": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "one",
+					"name": "Long day",
+					"start": "00:00",
+					"end": "23:59"
+				},
+				{
+					"id": "two",
+					"name": "Short crossing",
+					"start": "8:29",
+					"end": "08:30"
+				},
+				{
+					"id": "three",
+					"name": "Morning boat",
+					"start": "10:00",
+					"end": "10:45"
+				}
+			],
+			"note": ""
+		}
+	},
+	"wide-clock": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:timeShare": 6
+				}
+			}
+		}
+	},
+	"narrow-clock": {
+		"props": {
+			"heading": "This week’s walks and trips",
+			"lead": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "View trip",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					}
+				},
+				{
+					"id": "extra",
+					"name": "Salt marsh walk",
+					"start": "12:00",
+					"end": "14:30",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"linkLabel": "Ask the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"note": "Times are local. The route and return time may change with the weather."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:timeShare": 4
+				}
+			}
+		}
+	},
+	"persian": {
+		"props": {
+			"eyebrow": "",
+			"heading": "برنامهٔ سفر",
+			"lead": "",
+			"startLabel": "حرکت",
+			"endLabel": "پایان",
+			"filterBy": "none",
+			"items": [
+				{
+					"id": "one",
+					"name": "پیاده‌روی در دره",
+					"start": "۰۸:۱۵",
+					"end": "۱۲:۴۵",
+					"place": "ایستگاه"
+				},
+				{
+					"id": "two",
+					"name": "برگشت به دهکده",
+					"start": "۱۵:۳۰",
+					"end": "۱۷:۱۰"
+				}
+			],
+			"note": ""
+		},
+		"lang": "fa"
+	},
+	"no-name": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"id": "blank",
+					"name": " ",
+					"start": "10:00",
+					"end": "20:00"
+				},
+				{
+					"id": "named",
+					"name": "Only trip",
+					"start": "11:30",
+					"end": "13:10"
+				}
+			]
+		}
+	}
+}
