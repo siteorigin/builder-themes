@@ -1,20 +1,30 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"frameTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"heading": "What a family should be able to find in the first pages of a quarterly report",
+			"lead": "A change in the value of the portfolio is only part of the story. The first page of our report shows what went in, what came out and what the family paid us over the same period.",
+			"frameTitle": "The first five pages of a family report, including the withdrawal schedule and our fees",
+			"caption": "In this example the family made a single withdrawal to pay school fees. It appears on the first page of the report and again on the schedule of payments.",
+			"primaryLabel": "Talk to the person who writes your report",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/contact"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Read about our reporting",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/secondary"
-			}
+				"target": "https://example.com/approach"
+			},
+			"image": {
+				"assetId": "@media:quarterly-letter",
+				"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+			},
+			"reference": "Example edition · September"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"frame": "window"
 		}
 	},
 	"empty": {
@@ -28,7 +38,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:records-room",
-				"alt": ""
+				"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
 			},
 			"primaryLabel": "Arrange a first conversation",
 			"primaryLink": {
@@ -40,13 +50,18 @@
 				"type": "url",
 				"target": "https://example.com/sample"
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"frame": "window"
 		}
 	},
 	"plain-linen": {
 		"props": {
 			"image": {
 				"assetId": "@media:private-office",
-				"alt": ""
+				"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
 			},
 			"frameTitle": "",
 			"caption": "Our office on Mercer Street, where most first conversations happen."
@@ -54,6 +69,222 @@
 		"variants": {
 			"tone": "muted",
 			"frame": "plain"
+		}
+	},
+	"the-file": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "folio",
+			"frame": "window"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:parents-shares",
+				"alt": "An old share certificate opened out on dark cloth, creased and worn through where it was folded, with a green engraved border and a small harbour with a sailing barge"
+			},
+			"reference": "No. 04",
+			"heading": "Who owns the shares now?",
+			"eyebrow": "From the family file",
+			"lead": "A share certificate can tell us where to start. Bring the original and any letters that came with it.",
+			"frameTitle": "An old certificate",
+			"caption": "Check the registered name and the date of issue.",
+			"showWhole": true,
+			"primaryLabel": "Make an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "What to bring",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"portrait": {
+		"variants": {
+			"tone": "muted",
+			"layout": "folio",
+			"frame": "plain"
+		},
+		"props": {
+			"eyebrow": "Meet the team",
+			"heading": "Eleanor Harrow",
+			"lead": "Eleanor meets families in person at our office and at home.",
+			"image": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"showWhole": false,
+			"caption": "Eleanor at the practice.",
+			"primaryLabel": "Meet Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"view": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "centered",
+			"frame": "window"
+		},
+		"props": {
+			"eyebrow": "Where to meet us",
+			"heading": "A short walk from the harbour",
+			"lead": "Leave the station by the west entrance and follow the quay.",
+			"image": {
+				"assetId": "@media:harbour-dawn",
+				"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
+			},
+			"frameTitle": "The walk from the station",
+			"reference": "01 / 03",
+			"caption": "Our front door is opposite the old ferry office.",
+			"primaryLabel": "Arrange a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Find us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"without-a-picture": {
+		"variants": {
+			"layout": "folio",
+			"tone": "default"
+		},
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "A description for a future picture.",
+			"primaryLabel": "Choose a time",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"missing-destination": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Copies of your plan",
+			"lead": "",
+			"primaryLabel": "Read a sample",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:one-or-many",
+				"alt": "One folded document alone on dark green cloth, and beside it a dozen in soft colours with a hand choosing the one marked by a paperclip"
+			},
+			"frameTitle": "",
+			"reference": "File 04"
+		}
+	},
+	"picture-alone": {
+		"variants": {
+			"tone": "muted",
+			"layout": "centered",
+			"frame": "plain"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:four-mandates",
+				"alt": "Four cloth-bound volumes, each thicker than the last, between brass bookends on a dark wooden shelf with a pair of folded spectacles"
+			},
+			"caption": "Four reports, one for each part of the family’s affairs.",
+			"showWhole": true
+		}
+	},
+	"wide-heading": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"props": {
+			"primaryLabel": "Arrange a first meeting",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See how we keep records",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+			},
+			"headingEntrance": "words"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "folio",
+			"frame": "window"
+		},
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"image": {
+				"assetId": "@media:family-photographs",
+				"alt": "صور عائلية على الطاولة"
+			},
+			"frameTitle": "الملف العائلي",
+			"reference": "ص ١٢",
+			"caption": "تسجيل أسماء الأشخاص في الصور القديمة",
+			"primaryLabel": "اتصل بنا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "تعرّف على الفريق",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"no-content": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Visit us",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	}
 }

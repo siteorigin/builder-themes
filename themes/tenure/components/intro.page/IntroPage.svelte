@@ -34,6 +34,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -51,8 +52,12 @@
 	const PICTURED = ['photo', 'photo-end', 'band', 'split', 'split-start', 'panorama'];
 	const pictured = $derived(PICTURED.includes(variant_layout) && has(image));
 	const layout = $derived(PICTURED.includes(variant_layout) && !pictured ? 'default' : variant_layout);
+	// The panel itself is always deep. Its breadcrumb and routes stay on linen or the light sheet.
+	const tone = $derived(layout === 'plaque' && variant_tone !== 'sheet' ? 'muted' : variant_tone);
 	const ways = $derived((Array.isArray(routes) ? routes : []).filter((route) => has(route?.label)));
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel) || ways.length > 0);
+	const hasWords = $derived(has(eyebrow) || has(heading) || has(lead) || (has(actionLabel) && (so_editing || has(actionLink))));
+	const hasContent = $derived(steps.length > 0 || hasWords || ways.length > 0);
+	const portrait = $derived(pictured && image.width > 0 && image.height > image.width);
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -81,14 +86,16 @@
 						</ol>
 					</nav>
 				{/if}
-				<div class={['intro__words', layout === 'plaque' && 'intro__words--tone-inverse', so_o?.words]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+				{#if hasWords}
+					<div class={['intro__words', layout === 'plaque' && 'intro__words--tone-inverse', so_o?.words]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if has(actionLabel)}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(actionLabel)}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
-				</div>
 				{#if ways.length}
 					<ul role="list" class={['intro__routes', so_o?.routes]}>
 						{#each ways as route (route.id)}
@@ -110,7 +117,7 @@
 	</figure>
 {/snippet}
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', ways.length > 0 && 'intro--routed', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', portrait && 'intro--portrait', ways.length > 0 && hasWords && 'intro--routed', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if pictured && layout.startsWith('split')}
 		<div class={['intro__row', so_o?.splitRow]}>
 			<div class={['intro__side', so_o?.splitCopy]}>{@render copy()}</div>
@@ -268,6 +275,11 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 
+	.intro__lead:where(:first-child),
+	:where(.intro__words) :global(.intro__action:where(:first-child)) {
+		margin-block-start: 0;
+	}
+
 	/* A short opening for pages where the choice immediately below it needs the first screen. */
 	.intro:where(.intro--layout-compact) {
 		padding-block: var(--so-space-lg);
@@ -276,7 +288,7 @@
 	:where(.intro--layout-compact) .intro__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
-		font-weight: var(--so-text-h2-weight);
+		font-weight: var(--so-text-h1-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
@@ -310,6 +322,7 @@
 		padding-block: var(--so-space-lg) 0;
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--intro-mark: var(--so-color-brand);
 		--intro-quiet: var(--so-color-muted);
 		--intro-rule: color-mix(in srgb, currentColor 40%, transparent);
 	}
@@ -325,6 +338,9 @@
 		color: var(--so-color-on-inverse);
 		outline: var(--so-border-plaque, 0 solid transparent);
 		outline-offset: calc(-1 * var(--so-space-xs));
+	}
+	.intro__routes:where(.intro--layout-plaque .intro__routes) {
+		margin-block-end: var(--so-space-lg);
 	}
 	.intro__heading:where(.intro--layout-statement .intro__heading) {
 		max-width: 20em;
@@ -375,12 +391,19 @@
 		list-style: none;
 		border-block-start: 1px solid currentColor;
 	}
+	.intro__routes:where(:first-child, .intro__breadcrumb + .intro__routes) {
+		margin-block-start: 0;
+	}
 	.intro__route {
 		position: relative;
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 	}
 	:where(.intro__route) :global(.intro__route-link) {
+		--intro-inset: max(0px, (2.75rem - 1lh) / 2);
+		min-height: 2.75rem;
+		margin-block: calc(-1 * var(--intro-inset));
+		padding-block: var(--intro-inset);
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
@@ -388,14 +411,14 @@
 		color: inherit;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h1-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-decoration: none;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.18em;
 	}
-	:where(.intro__route) :global(.intro__route-link::before) {
+	:where(.intro__route) :global(a.intro__route-link::before) {
 		content: '';
 		position: absolute;
 		inset: 0;
@@ -452,10 +475,10 @@
 		object-fit: cover;
 		object-position: 50% 50%;
 	}
-	:where(.intro--layout-photo .intro__figure) :global(.intro__media) {
+	:where(.intro--layout-photo .intro__figure, .intro--layout-photo-end:dir(rtl) .intro__figure) :global(.intro__media) {
 		object-position: 85% 50%;
 	}
-	:where(.intro--layout-photo-end .intro__figure) :global(.intro__media) {
+	:where(.intro--layout-photo-end:dir(ltr) .intro__figure, .intro--layout-photo:dir(rtl) .intro__figure) :global(.intro__media) {
 		object-position: 15% 50%;
 	}
 	.intro__row {
@@ -575,15 +598,19 @@
 		}
 		/* Under a statement or a panorama's title the routes run across the page. */
 		.intro__routes:where(.intro--layout-statement .intro__routes, .intro--layout-panorama .intro__routes, .intro--layout-plaque .intro__routes) {
-			display: grid;
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
+			display: flex;
+			flex-wrap: wrap;
 			column-gap: var(--so-grid-gutter);
 			border-block-start: 0;
 		}
 		.intro__route:where(.intro--layout-statement .intro__route, .intro--layout-panorama .intro__route, .intro--layout-plaque .intro__route) {
+			flex: 1 1 max(16rem, 30%);
+			min-width: 0;
 			border-block: 1px solid currentColor;
 			border-block-end: 0;
+		}
+		.intro__route:where(.intro__routes:has(> :nth-child(4):last-child) .intro__route) {
+			flex-basis: 40%;
 		}
 		/* Photo: the picture is the whole section, and the panel stands on its foot. */
 		.intro:where(.intro--layout-photo, .intro--layout-photo-end) {
@@ -678,6 +705,28 @@
 		.intro__figure:where(.intro--layout-panorama .intro__figure) {
 			aspect-ratio: auto;
 			height: clamp(18rem, 44svh, 30rem);
+		}
+	}
+
+	/* In a tall photograph the face is usually near the top centre. Keep that part clear of the panel. */
+	:where(.intro--portrait .intro__figure) :global(.intro__media) {
+		object-position: 50% 30%;
+	}
+	@media (max-width: 1023.98px) {
+		.intro__figure:where(.intro--portrait .intro__figure) {
+			aspect-ratio: 4 / 3;
+			max-height: 65svh;
+		}
+	}
+	@media (min-width: 1024px) {
+		.intro__figure:where(.intro--portrait.intro--layout-photo .intro__figure) {
+			inset-inline-start: 38%;
+		}
+		.intro__figure:where(.intro--portrait.intro--layout-photo-end .intro__figure) {
+			inset-inline-end: 46%;
+		}
+		:where(.intro--portrait.intro--layout-photo-end:dir(ltr) .intro__figure, .intro--portrait.intro--layout-photo:dir(rtl) .intro__figure) :global(.intro__media) {
+			object-position: 68% 30%;
 		}
 	}
 </style>

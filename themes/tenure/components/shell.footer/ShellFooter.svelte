@@ -70,18 +70,21 @@
 			{ key: '3', heading: links3Heading, name: 'Links, column 3' },
 			{ key: '4', heading: links4Heading, name: 'Links, column 4' }
 		];
-		const items = Array.isArray(links) ? links : [];
+		const items = (links ?? []).filter((item) => has(item?.label));
 		if (oneRow) return items.length ? [{ ...all[0], items }] : [];
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
 	});
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
+	const hasContact = $derived((contact ?? []).some((item) => has(item?.label)));
+	const hasProfiles = $derived((social ?? []).some((item) => has(item?.link) && has(item?.label)));
+	const hasLegal = $derived((legal ?? []).some((item) => has(item?.label)));
 </script>
 
 {#snippet name()}
 	{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-	<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+	{#if named}<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>{/if}
 {/snippet}
 
 {#snippet words()}
@@ -113,18 +116,18 @@
 {#snippet reach()}
 	<ul class="footer__list footer__contact">
 		{#each contact as item (item.id)}
-			<li class={[!item.link?.href && 'footer__place']}><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+			{#if has(item.label)}<li class={[!item.link?.href && 'footer__place']}><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>{/if}
 		{/each}
 	</ul>
 {/snippet}
 
 {#snippet profiles()}
-	{#if has(social)}
+	{#if hasProfiles}
 		<ul class="footer__social">
 			{#each social as item (item.id)}
-				{#if has(item.link)}
+				{#if has(item.link) && has(item.label)}
 					<li>
-						<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
+						<SoLink link={item.link} card="span" class="footer__social-link" aria-label={item.label}>
 							<SoIcon name={item.icon} />
 						</SoLink>
 					</li>
@@ -135,19 +138,23 @@
 {/snippet}
 
 {#snippet base()}
-	<div class="footer__base">
-		<div class={['footer__small', so_o?.smallPrint]}>
-			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-			{#if has(registration)}<p data-so-text={so_text?.('registration')} class="footer__registration">{registration}</p>{/if}
+	{#if has(copyright) || has(registration) || hasLegal}
+		<div class="footer__base">
+			{#if has(copyright) || has(registration)}
+				<div class={['footer__small', so_o?.smallPrint]}>
+					{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
+					{#if has(registration)}<p data-so-text={so_text?.('registration')} class="footer__registration">{registration}</p>{/if}
+				</div>
+			{/if}
+			{#if hasLegal}
+				<ul class={['footer__legal', so_o?.legal]}>
+					{#each legal as item (item.id)}
+						{#if has(item.label)}<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>{/if}
+					{/each}
+				</ul>
+			{/if}
 		</div>
-		{#if has(legal)}
-			<ul class={['footer__legal', so_o?.legal]}>
-				{#each legal as item (item.id)}
-					<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
+	{/if}
 {/snippet}
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
@@ -156,7 +163,7 @@
 			<div class="footer__front">
 				<div class={['footer__door', so_o?.doorPanel]}>
 					{@render name()}
-					{#if has(contact)}{@render reach()}{/if}
+					{#if hasContact}{@render reach()}{/if}
 					{@render profiles()}
 				</div>
 				<div class="footer__beside">
@@ -173,7 +180,7 @@
 			<div class="footer__head">
 				{@render name()}
 				{@render words()}
-				{#if has(contact)}{@render reach()}{/if}
+				{#if hasContact}{@render reach()}{/if}
 				{@render profiles()}
 			</div>
 			{#if columns.length}<div class="footer__runs">{@render pages()}</div>{/if}
@@ -187,8 +194,8 @@
 					{@render name()}
 					{@render words()}
 				</div>
-				{#if has(contact) || has(social)}<div class="footer__reach">
-					{#if has(contact)}{@render reach()}{/if}
+				{#if hasContact || hasProfiles}<div class="footer__reach">
+					{#if hasContact}{@render reach()}{/if}
 					{@render profiles()}
 				</div>{/if}
 			</div>
@@ -196,19 +203,23 @@
 			{@render statement()}
 			{@render base()}
 		{:else}
-			<div class={['footer__lead', so_o?.lead]}>
-				<div class={['footer__brand', so_o?.brandColumn]}>
-					{@render name()}
-					{@render words()}
+			{#if named || logoShown || has(tagline) || has(disclosure)}
+				<div class={['footer__lead', so_o?.lead]}>
+					{#if named || logoShown || has(tagline)}
+						<div class={['footer__brand', so_o?.brandColumn]}>
+							{@render name()}
+							{@render words()}
+						</div>
+					{/if}
+					{#if has(disclosure)}<div class={['footer__statement', so_o?.disclosure]}><p data-so-text={so_text?.('disclosure')} class="footer__disclosure">{disclosure}</p></div>{/if}
 				</div>
-				{#if has(disclosure)}<div class={['footer__statement', so_o?.disclosure]}><p data-so-text={so_text?.('disclosure')} class="footer__disclosure">{disclosure}</p></div>{/if}
-			</div>
-			{#if columns.length || (has(contact) && !oneRow) || has(social)}
+			{/if}
+			{#if columns.length || (hasContact && !oneRow) || hasProfiles}
 				<div class={['footer__columns', so_o?.columns]}>
 					{@render pages()}
-					{#if (has(contact) && !oneRow) || has(social)}
+					{#if (hasContact && !oneRow) || hasProfiles}
 						<div class="footer__column footer__column--contact">
-							{#if has(contact) && !oneRow}
+							{#if hasContact && !oneRow}
 								{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 								{@render reach()}
 							{/if}
@@ -227,6 +238,7 @@
 	/* Dark is the theme's deep ground; Light is linen. Each sets the colours its links and rules take. */
 	.footer {
 		align-content: center;
+		overflow-wrap: anywhere;
 		--footer-quiet: color-mix(in srgb, currentColor 76%, transparent);
 		--footer-rule: color-mix(in srgb, currentColor 20%, transparent);
 		padding-block: var(--so-space-2xl) var(--so-space-xl);
@@ -239,7 +251,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 58%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -269,7 +281,7 @@
 	}
 	:where(.footer__brand) :global(.footer__logo) {
 		width: auto;
-		max-width: 10rem;
+		max-width: min(10rem, 100%);
 		height: 2.5rem;
 		object-fit: contain;
 		object-position: left;
@@ -349,8 +361,9 @@
 	:where(.footer__list) :global(.footer__link) {
 		display: inline-flex;
 		align-items: center;
-		min-width: 2.75rem;
-		min-height: 2.75rem;
+		min-width: max(44px, 2.75rem);
+		max-width: 100%;
+		min-height: max(44px, 2.75rem);
 		padding-block: 0.6875rem;
 		color: inherit;
 		font-size: var(--so-text-body-size);
@@ -373,9 +386,9 @@
 	:where(.footer__social) :global(.footer__social-link) {
 		display: inline-grid;
 		place-items: center;
-		width: 2.75rem;
-		height: 2.75rem;
-		border: 1px solid var(--footer-rule);
+		width: max(44px, 2.75rem);
+		height: max(44px, 2.75rem);
+		border: 1px solid color-mix(in srgb, currentColor 58%, transparent);
 		border-radius: var(--so-radius-sm);
 		color: inherit;
 	}
@@ -391,6 +404,10 @@
 		border-block-start: 1px solid var(--footer-rule);
 		color: var(--footer-quiet);
 	}
+	.footer__base:where(:first-child) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
 	.footer__small {
 		display: grid;
 		gap: var(--so-space-xs);
@@ -400,12 +417,14 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0 var(--so-space-lg);
+		margin-block-start: calc(-1 * var(--so-space-sm));
 	}
 	:where(.footer__legal) :global(.footer__link) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
-		margin-block-start: calc(-1 * var(--so-space-sm));
+		min-height: max(44px, 2.75rem);
+		min-width: 44px;
+		max-width: 100%;
 		color: inherit;
 	}
 	@media (hover: hover) {
@@ -417,6 +436,19 @@
 		:where(.footer__social) :global(.footer__social-link:where(:hover)) {
 			border-color: currentColor;
 		}
+	}
+
+	/* The door, the pages of a book and some blocks reverse the ground. Follow each link's actual ink. */
+	:where(.footer) :global(.footer__link:where(:focus-visible)),
+	:where(.footer) :global(.footer__social-link:where(:focus-visible)) {
+		outline-color: currentColor;
+	}
+	:where(.footer__blocks) :global(.footer__link:where(:focus-visible)) {
+		outline-offset: -5px;
+	}
+	:where(.footer__contact) :global(.footer__link:where([href^='tel:'], [href^='mailto:'])) {
+		direction: ltr;
+		unicode-bidi: isolate;
 	}
 
 	/* One row: the brand and links share a line above the small print. */
@@ -454,7 +486,6 @@
 	}
 	.footer__name:where(:not(.footer--layout-default *, .footer--layout-minimal *)) {
 		line-height: 1.1;
-		overflow-wrap: anywhere;
 	}
 	.footer__statement:where(:not(.footer--layout-default *, .footer--layout-minimal *)) {
 		padding-block-end: var(--so-space-lg);
@@ -490,6 +521,7 @@
 		min-height: 20rem;
 		margin-inline: auto;
 		padding: 7rem var(--so-space-lg) var(--so-space-xl);
+		/* design-lint-allow literal-radius: the round head of the front door is half its 28rem span */
 		border-radius: 14rem 14rem 0 0;
 		background-color: var(--footer-paper);
 		color: var(--footer-print);
@@ -591,7 +623,6 @@
 	}
 	.footer__heading:where(.footer__runs .footer__heading) {
 		margin-block-end: 0;
-		font-style: italic;
 	}
 	.footer__statement:where(.footer--layout-letterhead .footer__statement) {
 		display: grid;
@@ -646,13 +677,21 @@
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
 	}
-	/* The fold: a soft shade on each side of one line. */
+	/* The fold follows the reading direction, with a soft shade on each side of one line. */
+	.footer__spread {
+		--fold-end: to left;
+		--fold-start: to right;
+	}
+	.footer__spread:where(:dir(rtl)) {
+		--fold-end: to right;
+		--fold-start: to left;
+	}
 	:where(.footer__spread .footer__column:nth-child(odd):not(:last-child)) {
 		border-inline-end: 1px solid color-mix(in srgb, currentColor 26%, transparent);
-		background-image: linear-gradient(to left, color-mix(in srgb, currentColor 12%, transparent), transparent 3rem);
+		background-image: linear-gradient(var(--fold-end), color-mix(in srgb, currentColor 12%, transparent), transparent 3rem);
 	}
 	:where(.footer__spread .footer__column:nth-child(even)) {
-		background-image: linear-gradient(to right, color-mix(in srgb, currentColor 9%, transparent), transparent 3rem);
+		background-image: linear-gradient(var(--fold-start), color-mix(in srgb, currentColor 9%, transparent), transparent 3rem);
 	}
 	.footer__column:where(.footer__spread .footer__column:last-child:nth-child(odd)) {
 		grid-column: 1 / -1;

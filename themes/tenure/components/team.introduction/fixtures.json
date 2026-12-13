@@ -8,12 +8,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -36,7 +36,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"people": [
 				{
@@ -45,7 +45,7 @@
 					"role": "Principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -54,7 +54,7 @@
 					"role": "Founding principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -63,7 +63,7 @@
 					"role": "Senior planner",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -82,12 +82,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -110,7 +110,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"people": [
 				{
@@ -119,7 +119,7 @@
 					"role": "Principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -128,7 +128,7 @@
 					"role": "Founding principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -137,7 +137,7 @@
 					"role": "Senior planner",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -159,12 +159,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -187,7 +187,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"people": [
 				{
@@ -196,7 +196,7 @@
 					"role": "Principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -205,7 +205,7 @@
 					"role": "Founding principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -214,7 +214,7 @@
 					"role": "Senior planner",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -233,12 +233,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -261,7 +261,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"people": [
 				{
@@ -270,7 +270,7 @@
 					"role": "Principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -279,7 +279,7 @@
 					"role": "Founding principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -288,7 +288,7 @@
 					"role": "Senior planner",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -310,12 +310,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -338,7 +338,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"people": [
 				{
@@ -347,7 +347,7 @@
 					"role": "Principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -356,7 +356,7 @@
 					"role": "Founding principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -365,7 +365,7 @@
 					"role": "Senior planner",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -384,12 +384,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -412,7 +412,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"people": [
 				{
@@ -421,7 +421,7 @@
 					"role": "Principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -430,7 +430,7 @@
 					"role": "Founding principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -439,7 +439,7 @@
 					"role": "Senior planner",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -461,12 +461,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -489,7 +489,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"people": [
 				{
@@ -498,7 +498,7 @@
 					"role": "Principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -507,7 +507,7 @@
 					"role": "Founding principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -516,7 +516,7 @@
 					"role": "Senior planner",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -535,12 +535,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -563,7 +563,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"people": [
 				{
@@ -572,7 +572,7 @@
 					"role": "Principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -581,7 +581,7 @@
 					"role": "Founding principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -590,7 +590,7 @@
 					"role": "Senior planner",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -612,12 +612,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -640,7 +640,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"people": [
 				{
@@ -649,7 +649,7 @@
 					"role": "Principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -658,7 +658,7 @@
 					"role": "Founding principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -667,7 +667,7 @@
 					"role": "Senior planner",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -693,12 +693,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -721,7 +721,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"people": [
 				{
@@ -730,7 +730,7 @@
 					"role": "Principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -739,7 +739,7 @@
 					"role": "Founding principal",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				},
 				{
@@ -748,7 +748,7 @@
 					"role": "Senior planner",
 					"link": {
 						"type": "url",
-						"target": "#people"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -764,6 +764,676 @@
 			"columns": {
 				"base": {
 					"var:copyShare": 6
+				}
+			}
+		}
+	},
+	"six-contacts": {
+		"variants": {
+			"layout": "names"
+		},
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"value": "office@example.com",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Office",
+					"value": "12 High Street, London, by appointment"
+				},
+				{
+					"id": "item-4",
+					"label": "Enquiries about older plans",
+					"value": "pensions-and-retirement-planning@example.com",
+					"link": {
+						"type": "email",
+						"target": "pensions-and-retirement-planning@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Working days",
+					"value": "Tuesday, Thursday and Friday"
+				},
+				{
+					"id": "item-6",
+					"label": "Call reception on",
+					"value": "+44 20 7946 0322",
+					"link": {
+						"type": "tel",
+						"target": "+442079460322"
+					}
+				}
+			],
+			"primaryLabel": "Arrange a first meeting with Eleanor and the rest of the team",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"firmLabel": "How the practice works",
+			"firmLink": {
+				"type": "url",
+				"target": "https://example.com/practice"
+			}
+		}
+	},
+	"name-together": {
+		"variants": {
+			"layout": "names"
+		},
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [
+				{
+					"id": "item-2",
+					"label": "Email",
+					"value": "office@example.com",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				}
+			],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"splitName": false
+		}
+	},
+	"partner-list": {
+		"variants": {
+			"layout": "office"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Partner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "John Davies",
+					"role": "Partner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Fiona Clarke",
+					"role": "Client support",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Partner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Victoria Beaumont-Clark",
+					"role": "Partner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/5"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Kai Patel",
+					"role": "Client support",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/6"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Hetty Bowers",
+					"role": "Partner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/7"
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Stella Hussain",
+					"role": "Partner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/8"
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Sam Lane",
+					"role": "Client support",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/9"
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "Mira Desai",
+					"role": "Partner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/10"
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Robert Williamson",
+					"role": "Partner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/11"
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Janice Green",
+					"role": "Client support",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/12"
+					}
+				},
+				{
+					"id": "item-13",
+					"name": "Julia Allen",
+					"role": "Partner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/13"
+					}
+				},
+				{
+					"id": "item-14",
+					"name": "Harper Williamson",
+					"role": "Partner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/14"
+					}
+				}
+			],
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"firmLabel": "How the practice works",
+			"firmLink": {
+				"type": "url",
+				"target": "https://example.com/practice"
+			},
+			"showCredentials": false
+		}
+	},
+	"just-the-office": {
+		"variants": {
+			"layout": "office"
+		},
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				}
+			],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"heading": "Fiona Clarke"
+		}
+	},
+	"unlinked": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Office",
+					"value": "  ",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "",
+					"value": "Thursdays by appointment"
+				}
+			],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"primaryLabel": "Book a meeting",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Our work",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"firmLabel": "About the practice",
+			"firmLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"just-the-story": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "At our first meeting, Rohan will ask about what you are looking forward to, and what stands in your way."
+						}
+					]
+				}
+			],
+			"qualifications": "",
+			"registration": "",
+			"heading": "Rohan Malik",
+			"dropCap": false
+		}
+	},
+	"name-alone": {
+		"variants": {
+			"layout": "number"
+		},
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"heading": "Ife",
+			"saveLabel": "Save my details"
+		}
+	},
+	"number-alone": {
+		"variants": {
+			"layout": "number"
+		},
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				}
+			],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"saveLabel": "Save number"
+		}
+	},
+	"save-contact": {
+		"variants": {
+			"layout": "number"
+		},
+		"props": {
+			"heading": "Léa Martin",
+			"eyebrow": "Partner, wills and estates",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Speak to Léa",
+					"value": "Call the practice",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"value": "Send a message",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				}
+			],
+			"saveLabel": "Keep Léa’s details",
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"meeting-only": {
+		"variants": {
+			"layout": "names"
+		},
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"primaryLabel": "Arrange an initial meeting",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"arabic": {
+		"variants": {
+			"layout": "story"
+		},
+		"props": {
+			"heading": "سلمى عبد الرحمن",
+			"eyebrow": "شريكة في المكتب",
+			"lead": "التخطيط المالي للأسرة قبل التقاعد وبعده",
+			"quote": "أبدأ حديثنا دائماً بسؤال واحد. ما الذي يشغلك اليوم؟",
+			"contactLabel": "للتواصل",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "الهاتف",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "البريد الإلكتروني",
+					"value": "office@example.com",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				}
+			],
+			"bodyLabel": "نبذة عن سلمى",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تساعد سلمى أصحاب الأعمال على وضع خطة للتقاعد تناسب أسرتهم. تلتقي أولاً بكل فرد على حدة قبل أن تجمع الأسرة حول طاولة واحدة."
+						}
+					]
+				}
+			],
+			"registration": "",
+			"qualifications": "",
+			"primaryLabel": "اطلب موعداً مع سلمى",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "التخطيط للتقاعد",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			}
+		},
+		"lang": "ar"
+	},
+	"arabic-number": {
+		"variants": {
+			"layout": "number"
+		},
+		"props": {
+			"heading": "سلمى عبد الرحمن",
+			"eyebrow": "شريكة في المكتب",
+			"lead": "التخطيط المالي للأسرة قبل التقاعد وبعده",
+			"quote": "أبدأ حديثنا دائماً بسؤال واحد. ما الذي يشغلك اليوم؟",
+			"contactLabel": "للتواصل",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "الهاتف",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "البريد الإلكتروني",
+					"value": "office@example.com",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				}
+			],
+			"bodyLabel": "نبذة عن سلمى",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تساعد سلمى أصحاب الأعمال على وضع خطة للتقاعد تناسب أسرتهم. تلتقي أولاً بكل فرد على حدة قبل أن تجمع الأسرة حول طاولة واحدة."
+						}
+					]
+				}
+			],
+			"registration": "",
+			"qualifications": "",
+			"primaryLabel": "اطلب موعداً مع سلمى",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "التخطيط للتقاعد",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"saveLabel": "احفظ بيانات الاتصال"
+		},
+		"lang": "ar"
+	},
+	"arabic-names": {
+		"variants": {
+			"layout": "names"
+		},
+		"props": {
+			"heading": "سلمى خليل",
+			"eyebrow": "شريكة في المكتب",
+			"lead": "التخطيط المالي للأسرة قبل التقاعد وبعده",
+			"quote": "أبدأ حديثنا دائماً بسؤال واحد. ما الذي يشغلك اليوم؟",
+			"contactLabel": "للتواصل",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "الهاتف",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "البريد الإلكتروني",
+					"value": "office@example.com",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				}
+			],
+			"bodyLabel": "نبذة عن سلمى",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تساعد سلمى أصحاب الأعمال على وضع خطة للتقاعد تناسب أسرتهم. تلتقي أولاً بكل فرد على حدة قبل أن تجمع الأسرة حول طاولة واحدة."
+						}
+					]
+				}
+			],
+			"registration": "",
+			"qualifications": "",
+			"primaryLabel": "اطلب موعداً مع سلمى",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "التخطيط للتقاعد",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"peopleLabel": "الفريق",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "عمر مصطفى",
+					"role": "شريك",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				}
+			]
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"variants": {
+			"layout": "names"
+		},
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"heading": ""
+		}
+	},
+	"wide-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:planner-welcome",
+				"alt": ""
+			},
+			"contacts": [],
+			"quote": "",
+			"heading": "Meet the practice",
+			"eyebrow": "Our office",
+			"lead": "We meet in the front room, on the ground floor.",
+			"qualifications": "",
+			"registration": ""
+		},
+		"variants": {
+			"layout": "office"
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"objectPosition": "70% 40%"
 				}
 			}
 		}

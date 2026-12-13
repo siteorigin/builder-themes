@@ -1,0 +1,888 @@
+{
+	"portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"heading": "The dates to keep",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "This week",
+					"title": "The papers",
+					"detail": "Our office will send two printed copies of the summary."
+				},
+				{
+					"id": "item-2",
+					"timing": "Before we meet",
+					"title": "Your questions",
+					"detail": "Put a mark beside the items you would like to discuss first."
+				},
+				{
+					"id": "item-3",
+					"timing": "At our next meeting",
+					"title": "The record",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"linkLabel": "Our next meeting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "beside"
+		}
+	},
+	"signed-column": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"heading": "The dates to keep",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "This week",
+					"title": "The papers",
+					"detail": "Our office will send two printed copies of the summary."
+				},
+				{
+					"id": "item-2",
+					"timing": "Before we meet",
+					"title": "Your questions",
+					"detail": "Put a mark beside the items you would like to discuss first."
+				},
+				{
+					"id": "item-3",
+					"timing": "At our next meeting",
+					"title": "The record",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"linkLabel": "Our next meeting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "column"
+		}
+	},
+	"no-record": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"items": []
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"heading": "The dates to keep",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "This week",
+					"title": "The papers",
+					"detail": "Our office will send two printed copies of the summary."
+				},
+				{
+					"id": "item-2",
+					"timing": "Before we meet",
+					"title": "Your questions",
+					"detail": "Put a mark beside the items you would like to discuss first."
+				},
+				{
+					"id": "item-3",
+					"timing": "At our next meeting",
+					"title": "The record",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"linkLabel": "Our next meeting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"signature-only": {
+		"props": {
+			"reference": "",
+			"heading": "",
+			"greeting": "",
+			"body": [],
+			"closing": "",
+			"signName": "Mira Desai",
+			"signRole": "",
+			"items": [],
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "",
+			"note": ""
+		}
+	},
+	"just-portrait": {
+		"props": {
+			"reference": "",
+			"heading": "",
+			"greeting": "",
+			"body": [],
+			"closing": "",
+			"signName": "",
+			"signRole": "",
+			"items": [],
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			}
+		}
+	},
+	"record-only": {
+		"props": {
+			"reference": "",
+			"heading": "",
+			"greeting": "",
+			"body": [],
+			"closing": "",
+			"signName": "",
+			"signRole": "",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "This week",
+					"title": "The papers",
+					"detail": "Our office will send two printed copies of the summary."
+				},
+				{
+					"id": "item-2",
+					"timing": "Before we meet",
+					"title": "Your questions",
+					"detail": "Put a mark beside the items you would like to discuss first."
+				},
+				{
+					"id": "item-3",
+					"timing": "At our next meeting",
+					"title": "The record",
+					"detail": "We will agree who keeps the record and who receives a copy."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"letter-only": {
+		"props": {
+			"reference": "",
+			"heading": "",
+			"greeting": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "You asked for one sheet you could take to your next family meeting. I have put the dates we agreed in one place so you can check them together."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If your plans change between now and then, please call me. We can amend the list as often as we need to."
+						}
+					]
+				}
+			],
+			"closing": "",
+			"signName": "",
+			"signRole": "",
+			"items": [],
+			"linkLabel": "An unfinished link"
+		}
+	},
+	"only-date": {
+		"props": {
+			"reference": "",
+			"heading": "",
+			"greeting": "",
+			"body": [],
+			"closing": "",
+			"signName": "",
+			"signRole": "",
+			"items": [],
+			"date": "3 July"
+		}
+	},
+	"only-note": {
+		"props": {
+			"reference": "",
+			"heading": "",
+			"greeting": "",
+			"body": [],
+			"closing": "",
+			"signName": "",
+			"signRole": "",
+			"items": [],
+			"note": "A final note."
+		}
+	},
+	"empty": {
+		"props": {
+			"reference": "",
+			"heading": "",
+			"greeting": "",
+			"body": [],
+			"closing": "",
+			"signName": "",
+			"signRole": "",
+			"items": []
+		}
+	},
+	"one-item": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "This week",
+					"title": "The papers",
+					"detail": "Our office will send two printed copies of the summary."
+				}
+			],
+			"numbered": true
+		}
+	},
+	"partial-record": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"detail": ""
+				},
+				{
+					"id": "item-2",
+					"title": "The question",
+					"linkLabel": "Unfinished"
+				},
+				{
+					"id": "item-3",
+					"detail": "Keep the letter with your paperwork."
+				},
+				{
+					"id": "item-4",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					},
+					"linkLabel": "Write to the office"
+				}
+			],
+			"numbered": true
+		}
+	},
+	"wide-letter": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"heading": "The dates to keep",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "This week",
+					"title": "The papers",
+					"detail": "Our office will send two printed copies of the summary."
+				},
+				{
+					"id": "item-2",
+					"timing": "Before we meet",
+					"title": "Your questions",
+					"detail": "Put a mark beside the items you would like to discuss first."
+				},
+				{
+					"id": "item-3",
+					"timing": "At our next meeting",
+					"title": "The record",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"linkLabel": "Our next meeting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:letterShare": 8
+				}
+			}
+		}
+	},
+	"wide-record": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:private-office",
+				"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"heading": "The dates to keep",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "This week",
+					"title": "The papers",
+					"detail": "Our office will send two printed copies of the summary."
+				},
+				{
+					"id": "item-2",
+					"timing": "Before we meet",
+					"title": "Your questions",
+					"detail": "Put a mark beside the items you would like to discuss first."
+				},
+				{
+					"id": "item-3",
+					"timing": "At our next meeting",
+					"title": "The record",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"linkLabel": "Our next meeting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:letterShare": 4
+				}
+			}
+		}
+	},
+	"maximum": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Meeting 1",
+					"detail": "Our office will send two printed copies of the summary.",
+					"timing": "Month 1"
+				},
+				{
+					"id": "item-2",
+					"title": "Meeting 2",
+					"detail": "Put a mark beside the items you would like to discuss first.",
+					"timing": "Month 2"
+				},
+				{
+					"id": "item-3",
+					"title": "Meeting 3",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"timing": "Month 3"
+				},
+				{
+					"id": "item-4",
+					"title": "Meeting 4",
+					"detail": "Our office will send two printed copies of the summary.",
+					"timing": "Month 4"
+				},
+				{
+					"id": "item-5",
+					"title": "Meeting 5",
+					"detail": "Put a mark beside the items you would like to discuss first.",
+					"timing": "Month 5"
+				},
+				{
+					"id": "item-6",
+					"title": "Meeting 6",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"timing": "Month 6"
+				},
+				{
+					"id": "item-7",
+					"title": "Meeting 7",
+					"detail": "Our office will send two printed copies of the summary.",
+					"timing": "Month 7"
+				},
+				{
+					"id": "item-8",
+					"title": "Meeting 8",
+					"detail": "Put a mark beside the items you would like to discuss first.",
+					"timing": "Month 8"
+				},
+				{
+					"id": "item-9",
+					"title": "Meeting 9",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"timing": "Month 9"
+				},
+				{
+					"id": "item-10",
+					"title": "Meeting 10",
+					"detail": "Our office will send two printed copies of the summary.",
+					"timing": "Month 10"
+				},
+				{
+					"id": "item-11",
+					"title": "Meeting 11",
+					"detail": "Put a mark beside the items you would like to discuss first.",
+					"timing": "Month 11"
+				},
+				{
+					"id": "item-12",
+					"title": "Meeting 12",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"timing": "Month 12"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "For the three months ending on the last day of September",
+			"note": "This example shows the note we send after a review.",
+			"heading": "The three dates we promised to put in writing after we met your family",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "This week",
+					"title": "The papers",
+					"detail": "Our office will send two printed copies of the summary."
+				},
+				{
+					"id": "item-2",
+					"timing": "Before we meet",
+					"title": "Your questions",
+					"detail": "Put a mark beside the items you would like to discuss first."
+				},
+				{
+					"id": "item-3",
+					"timing": "At our next meeting",
+					"title": "The record",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"linkLabel": "Our next meeting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			],
+			"reference": "Correspondence from the planning practice for families who work together",
+			"greeting": "Dear Alex, Jo and all the family,",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "You asked for one sheet you could take to your next family meeting. I have put the dates we agreed in one place so you can check them together."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If your plans change between now and then, please call me. We can amend the list as often as we need to."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "You asked for one sheet you could take to your next family meeting. I have put the dates we agreed in one place so you can check them together."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If your plans change between now and then, please call me. We can amend the list as often as we need to."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "You asked for one sheet you could take to your next family meeting. I have put the dates we agreed in one place so you can check them together."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If your plans change between now and then, please call me. We can amend the list as often as we need to."
+						}
+					]
+				}
+			],
+			"signName": "Mira Desai and Eleanor Harrow",
+			"signRole": "Principals for planning and family work",
+			"recordLabel": "What we will have ready for you at the end of the year"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-words": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "AfterTheMeetingAfterTheMeetingAfterTheMeetingAfterTheMeetingAfterTheMeetingAfterTheMeeting",
+			"note": "This example shows the note we send after a review.",
+			"heading": "FamilyCorrespondenceFamilyCorrespondenceFamilyCorrespondenceFamilyCorrespondenceFamilyCorrespondenceFamilyCorrespondenceFamilyCorrespondenceFamilyCorrespondenceFamilyCorrespondenceFamilyCorrespondence",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "InTwoWeeksInTwoWeeksInTwoWeeksInTwoWeeksInTwoWeeksInTwoWeeksInTwoWeeksInTwoWeeksInTwoWeeksInTwoWeeks",
+					"title": "TheNextMeetingTheNextMeetingTheNextMeetingTheNextMeetingTheNextMeetingTheNextMeetingTheNextMeetingTheNextMeetingTheNextMeetingTheNextMeeting",
+					"detail": "CaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumberCaseNumber"
+				}
+			],
+			"reference": "OurReferenceOurReferenceOurReferenceOurReferenceOurReferenceOurReferenceOurReferenceOurReferenceOurReferenceOurReference",
+			"signName": "HarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLaneHarrowLane",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "UnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableNameUnbreakableName"
+						}
+					]
+				}
+			]
+		}
+	},
+	"enclosures": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"headingLevel": "h1",
+			"recordLabel": "Enclosed",
+			"numbered": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "The next review",
+					"linkLabel": "Your appointment",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "The new estimate",
+					"linkLabel": "Our charges",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"reference": "من مكتب الأسرة",
+			"date": "١٦ أكتوبر",
+			"heading": "رسالة بعد اجتماعنا",
+			"greeting": "عزيزتي نور،",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اتفقنا على إرسال نسخة من خطتك قبل لقاء الأسرة المقبل. ستجدين في هذه الرسالة موجز ما اتفقنا عليه."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يسعدني أن أتلقى أي أسئلة قبل أن نلتقي مرة أخرى."
+						}
+					]
+				}
+			],
+			"closing": "مع أطيب التحيات،",
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "مها سالم"
+			},
+			"signName": "مها سالم",
+			"signRole": "مستشارة الأسرة",
+			"link": {
+				"type": "email",
+				"target": "office@example.com"
+			},
+			"linkLabel": "الرد على الرسالة",
+			"recordLabel": "مواعيد مهمة",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "هذا الأسبوع",
+					"title": "الأوراق",
+					"detail": "نرسل نسختين من الملخص."
+				},
+				{
+					"id": "item-2",
+					"title": "قبل اجتماعنا",
+					"linkLabel": "تفاصيل اللقاء",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			],
+			"note": "هذه الرسالة مثال فقط.",
+			"printLabel": "اطبع الرسالة"
+		}
+	},
+	"arabic-ink": {
+		"lang": "ar",
+		"props": {
+			"reference": "من مكتب الأسرة",
+			"date": "١٦ أكتوبر",
+			"heading": "رسالة بعد اجتماعنا",
+			"greeting": "عزيزتي نور،",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اتفقنا على إرسال نسخة من خطتك قبل لقاء الأسرة المقبل. ستجدين في هذه الرسالة موجز ما اتفقنا عليه."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يسعدني أن أتلقى أي أسئلة قبل أن نلتقي مرة أخرى."
+						}
+					]
+				}
+			],
+			"closing": "مع أطيب التحيات،",
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "مها سالم"
+			},
+			"signName": "مها سالم",
+			"signRole": "مستشارة الأسرة",
+			"link": {
+				"type": "email",
+				"target": "office@example.com"
+			},
+			"linkLabel": "الرد على الرسالة",
+			"recordLabel": "مواعيد مهمة",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "هذا الأسبوع",
+					"title": "الأوراق",
+					"detail": "نرسل نسختين من الملخص."
+				},
+				{
+					"id": "item-2",
+					"title": "قبل اجتماعنا",
+					"linkLabel": "تفاصيل اللقاء",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			],
+			"note": "هذه الرسالة مثال فقط."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "column"
+		}
+	},
+	"printable": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "Portrait of Mira Desai"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/profile"
+			},
+			"linkLabel": "Meet Mira",
+			"date": "16 October",
+			"note": "This example shows the note we send after a review.",
+			"heading": "The dates to keep",
+			"items": [
+				{
+					"id": "item-1",
+					"timing": "This week",
+					"title": "The papers",
+					"detail": "Our office will send two printed copies of the summary."
+				},
+				{
+					"id": "item-2",
+					"timing": "Before we meet",
+					"title": "Your questions",
+					"detail": "Put a mark beside the items you would like to discuss first."
+				},
+				{
+					"id": "item-3",
+					"timing": "At our next meeting",
+					"title": "The record",
+					"detail": "We will agree who keeps the record and who receives a copy.",
+					"linkLabel": "Our next meeting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			],
+			"printLabel": "Print this letter"
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "beside"
+		}
+	}
+}

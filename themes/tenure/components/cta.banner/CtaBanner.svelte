@@ -60,7 +60,6 @@
 			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 			{#if has(portrait)}
 				{#if variant_layout === 'letter'}<div class={['cta__rail', so_o?.letterRail]}>{@render face()}</div>{:else}{@render face()}{/if}
-
 			{/if}
 			{#if hasCopy || hasSign || hasActions}
 				<div class={['cta__copy', so_o?.content]}>
@@ -113,6 +112,8 @@
 	/* Linen and the brand colour paint the whole band. */
 	.cta {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -176,7 +177,11 @@
 	:where(.cta__panel--tone-muted) {
 		--cta-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
-	:where(.cta__panel--tone-brand, .cta__panel--tone-inverse) {
+	:where(.cta__panel--tone-brand) {
+		--cta-mark: var(--so-color-on-brand);
+		--cta-rule: color-mix(in srgb, currentColor 22%, transparent);
+	}
+	:where(.cta__panel--tone-inverse) {
 		--cta-mark: var(--so-color-accent);
 		--cta-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
@@ -257,11 +262,20 @@
 		letter-spacing: var(--so-text-small-tracking);
 	}
 	.cta__actions {
+		max-width: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--so-space-md) var(--so-space-xl);
 		margin-block-start: var(--so-space-xl);
+	}
+
+	.cta__actions:where(:not(:has(> *))),
+	.cta__copy:where(:not(:has(p, a, button, span))) {
+		display: none;
+	}
+	:where(.cta__copy) > :is(.cta__lead, .cta__sign, .cta__actions):where(:first-child) {
+		margin-block-start: 0;
 	}
 
 	/* The contact ledger: an ink rule at its head, label above value, hairlines between the rows. */
@@ -296,12 +310,23 @@
 		text-wrap: balance;
 	}
 	:where(.cta__value) :global(.cta__value-link) {
+		display: inline-block;
+		min-height: 44px;
+		min-width: 44px;
+		max-width: 100%;
+		/* Leave linked and unlinked rows on the same baseline. */
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 44px) / 2));
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
 		text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 		transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	:where(.cta__value) :global(.cta__value-link:where([href^='tel:'], [href^='mailto:'])) {
+		direction: ltr;
+		unicode-bidi: isolate;
 	}
 	@media (hover: hover) {
 		:where(.cta__value) :global(.cta__value-link:where(:hover)) {
@@ -327,17 +352,6 @@
 			letter-spacing: 0;
 		}
 	}
-	/* A fingertip-tall row for each number or address that can be tapped, on a phone or on any touch screen. */
-	@media (max-width: 767.98px), (any-pointer: coarse) {
-		/* The target grows by the same amount it is pulled back, so linked and plain rows keep one rhythm. */
-		:where(.cta__value) :global(.cta__value-link) {
-			display: inline-block;
-			min-height: 44px;
-			padding-block: max(0px, calc((2.75rem - 1lh) / 2));
-			margin-block: min(0px, calc((1lh - 2.75rem) / 2));
-		}
-	}
-
 	/* The ledger beside the words: the words start at seven of twelve columns, the ledger takes the rest. */
 	@media (min-width: 1024px) {
 		:where(.cta--layout-default) .cta__panel--ledger:where(:not(.cta__panel--portrait)) {
@@ -517,7 +531,7 @@
 			display: grid;
 			order: -1;
 			grid-column: 1 / -1;
-			grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 			border-block-start: 0;
 			border-block-end: 1px solid currentColor;
 			padding-block: 0 var(--so-space-md);

@@ -27,11 +27,11 @@ export const TENURE_TOKENS: TokenDef[] = [
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#2a1c1a' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#a4261d' },
   { id: 'color.error-on-inverse', label: 'Errors on deep grounds', group: 'color', value: '#ffb8ad' },
-  // A primary button on a plaque, the closing panel or the footer: the light text colour as a fill, until a look gives it
-  // a metal of its own.
-  { id: 'color.button-inverse', label: 'Button on deep grounds', group: 'color', value: 'var(--so-color-on-inverse)' },
-  { id: 'color.on-button-inverse', label: 'Text on that button', group: 'color', value: 'var(--so-color-inverse)' },
-  { id: 'color.button-inverse-hover', label: 'That button on hover', group: 'color', value: 'color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse))' },
+  // Site styles follows token references when checking contrast. Its colour reader cannot follow var() inside a mix,
+  // so each look supplies its hover swatch (88% light ink on the deep ground, or the lighter brass in Graphite).
+  { id: 'color.button-inverse', label: 'Button on deep grounds', group: 'color', value: { token: 'color.on-inverse' } },
+  { id: 'color.on-button-inverse', label: 'Button text on deep grounds', group: 'color', value: { token: 'color.inverse' } },
+  { id: 'color.button-inverse-hover', label: 'Button hover on deep grounds', group: 'color', value: '#e7d7d0' },
   {
     id: 'color.button-secondary',
     label: 'Secondary button',
@@ -58,7 +58,7 @@ export const TENURE_TOKENS: TokenDef[] = [
   { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.375rem, 1.6rem + 3.5vw, 4.5rem)', lineHeight: '1.02', weight: 470, tracking: '-0.016em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.375rem, 1.65rem + 3.1vw, 4.25rem)', lineHeight: '1.04', weight: 470, tracking: '-0.016em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(2.125rem, 1.6rem + 2.15vw, 3.5rem)', lineHeight: '1.06', weight: 470, tracking: '-0.012em' } },
-  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.5rem, 1.38rem + 0.5vw, 1.8125rem)', lineHeight: '1.18', weight: 480, tracking: '-0.004em' } },
+  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.5rem, 1.38rem + 0.5vw, 1.8125rem)', lineHeight: '1.18', weight: 470, tracking: '-0.004em' } },
   {
     id: 'text.h4',
     label: 'Heading 4',
@@ -90,7 +90,7 @@ export const TENURE_TOKENS: TokenDef[] = [
   { id: 'space.xl', label: 'XL', group: 'space', value: '32px' },
   { id: 'space.2xl', label: '2XL', group: 'space', value: '48px' },
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
-  // 80px on phones to 112px wide: unhurried, never cramped.
+  // 60px on phones to 120px wide.
   { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3.75rem, 2.5rem + 5.5vw, 7.5rem)' },
 
   // The plaque's own material: how far its words stand from its edge, and the line engraved just inside it. A variation

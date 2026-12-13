@@ -85,7 +85,8 @@
 			"default": [],
 			"max": 40,
 			"maxTopLevel": 10,
-			"titleField": "label"
+			"titleField": "label",
+			"description": "Short page names help the navigation fit beside your name. Use submenus for related pages. A longer menu can continue on a second line."
 		},
 		"ctaLabel": {
 			"type": "string",
@@ -140,6 +141,36 @@
 			"default": false,
 			"description": "A link in the header to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
 		},
+		"searchStyle": {
+			"label": "Search link",
+			"group": "Navigation",
+			"type": "enum",
+			"default": "adaptive",
+			"options": [
+				{
+					"value": "adaptive",
+					"label": "Icon on smaller screens"
+				},
+				{
+					"value": "text",
+					"label": "Text"
+				},
+				{
+					"value": "icon",
+					"label": "Icon"
+				}
+			],
+			"description": "The icon keeps the translated search label for screen readers and in its tooltip.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showSearch",
+						"equals": true
+					}
+				}
+			]
+		},
 		"regulatory": {
 			"type": "string",
 			"label": "Information line",
@@ -153,14 +184,15 @@
 			"type": "string",
 			"label": "Phone",
 			"default": "",
-			"description": "Shown at the end of the bar and in the phone menu, and dialled when tapped.",
+			"description": "Include the country code. The same number appears above the navigation and in the phone menu.",
 			"group": "Regulatory bar"
 		},
 		"email": {
 			"type": "string",
 			"label": "Email",
 			"default": "",
-			"group": "Regulatory bar"
+			"group": "Regulatory bar",
+			"description": "Use the address alone, for example hello@office.example."
 		},
 		"callLabel": {
 			"type": "string",
@@ -208,19 +240,19 @@
 			"options": [
 				{
 					"value": "background",
-					"label": "Page background"
+					"label": "Paper"
 				},
 				{
 					"value": "surface",
-					"label": "Cards and panels"
+					"label": "Fields and menus"
 				},
 				{
 					"value": "subtle",
-					"label": "Alternate background"
+					"label": "Linen"
 				},
 				{
 					"value": "inverse",
-					"label": "Dark"
+					"label": "Deep"
 				}
 			]
 		},
@@ -228,6 +260,22 @@
 			"type": "boolean",
 			"label": "Stick to top while scrolling",
 			"default": true
+		},
+		"navigationRow": {
+			"type": "enum",
+			"label": "Navigation on wide screens",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Beside the name when it fits"
+				},
+				{
+					"value": "below",
+					"label": "On a separate line"
+				}
+			],
+			"description": "Use a second line for a wide wordmark or for longer page names. On smaller screens the links stay in the menu."
 		}
 	},
 	"parts": {
@@ -331,6 +379,29 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		}
+	},
+	"shownWhen": {
+		"ctaLabel": {
+			"has": [
+				"ctaLink"
+			]
+		},
+		"loginLabel": {
+			"has": [
+				"loginLink"
+			]
+		},
+		"noticeLabel": {
+			"has": [
+				"notice",
+				"noticeLink"
+			]
+		},
+		"callLabel": {
+			"has": [
+				"phone"
 			]
 		}
 	}

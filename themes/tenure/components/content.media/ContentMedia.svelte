@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * A standfirst beside its evidence: the picture mounted in a linen mat inside a hairline, square-cornered, and beside
-	 * it the eyebrow, the heading, the text and a short ledger of points (an ink rule at its head, hairlines between,
-	 * each point marked with a small check in the brand colour), then the actions. The picture comes first or last, or runs
-	 * the width of the page with the words standing on its foot on a plaque of the section's ground.
+	 * A print on a linen mount beside the words, above the ledger, or across the page with a plaque at
+	 * its foot. With no photograph the points take the second column. Supporting material follows the
+	 * words it qualifies, above the links and on the same ground.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -12,12 +11,17 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'How we are paid',
-		heading = 'One fee, agreed before we start, and nothing hidden in the products',
+		eyebrow = 'Before you decide',
+		heading = 'Ask for the fee in writing',
 		headingLevel = 'h2',
 		body = [],
 		points,
+		markers = 'check',
 		image = { src: null, alt: '' },
+		caption = '',
+		showWhole = false,
+		showMat = true,
+		supplement = [],
 		actionLabel = '',
 		actionLink = null,
 		linkLabel = '',
@@ -31,53 +35,90 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
-		so_editing = false,
+		so_editing,
 		class: className = ''
 	} = $props();
 
 	/** With no picture the published section is the words alone, on the start edge; the editor keeps the frame to fill. */
 	const pictured = $derived(has(image) || so_editing);
+	const primary = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const secondary = $derived(has(linkLabel) && (has(link) || so_editing));
+	const list = $derived((points ?? []).filter((point) => has(point.text)));
+	const numbers = $derived(new Map(list.map((point, index) => [point.id, String(index + 1).padStart(2, '0')])));
+	const copy = $derived(has(eyebrow) || has(heading) || has(body) || primary || secondary || has(supplement));
+	const words = $derived(copy || list.length > 0);
+	const plaque = $derived(variant_layout.startsWith('plaque') && words && pictured);
+	const spread = $derived(variant_layout === 'spread' || (pictured && !words));
+	const empty = $derived(!pictured && !words);
 </script>
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes={variant_layout.startsWith('plaque') ? '100vw' : '(min-width: 768px) 60vw, 100vw'} class={['media__image', so_o?.media]} />
+		<div class="media__clip">
+			<SoImage {image} eager={so_eager} sizes={plaque || spread ? '100vw' : '(min-width: 768px) 60vw, 100vw'} class={['media__image', so_o?.media]} />
+		</div>
+		{#if !variant_layout.startsWith('plaque') && has(image) && has(caption)}
+			<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>
+		{/if}
 	</figure>
 {/snippet}
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !pictured && 'media--bare', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={[
+		'media',
+		!empty && 'so-section',
+		!empty && `media--tone-${variant_tone}`,
+		!plaque && variant_layout.startsWith('plaque') ? 'media--layout-default' : `media--layout-${variant_layout}`,
+		(!pictured || spread) && 'media--ledger',
+		!copy && 'media--points-only',
+		spread && 'media--spread',
+		!plaque && showWhole && 'media--whole',
+		!plaque && !showMat && 'media--unmounted',
+		so_o?.root,
+		className
+	]}
+	hidden={empty} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
 		{#if pictured && variant_layout !== 'media-end'}{@render picture()}{/if}
-		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-			{#if has(points)}
-				<ul class={['media__points', so_o?.points]}>
-					{#each points as point (point.id)}
-						<li class={['media__point', so_o?.point]}>
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			{#if has(actionLabel) || has(linkLabel)}
-				<div class={['media__actions', so_o?.actions]}>
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
-					{/if}
-					{#if has(linkLabel)}
-						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
-					{/if}
-				</div>
-			{/if}
-		</div>
+		{#if words}
+			<div class={['media__content', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['media__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+				{#if list.length}
+					<ul role="list" class={['media__points', so_o?.points]}>
+						{#each points as point (point.id)}
+							{#if has(point.text)}
+								<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
+									{#if markers !== 'plain'}
+										<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true">
+											{#if markers === 'check'}<SoIcon name="check" />{:else}{numbers.get(point.id)}{/if}
+										</span>
+									{/if}
+									<span data-so-text={so_text?.('points.text', point.id)} class={['media__point-text', so_o?.pointText, so_oi?.[point.id]?.pointText]}>{point.text}</span>
+								</li>
+							{/if}
+						{/each}
+					</ul>
+				{/if}
+				{#if has(supplement)}
+					<SoRichText data-so-text={so_text?.('supplement')} value={supplement} class={['media__supplement', so_o?.supplement]} />
+				{/if}
+				{#if primary || secondary}
+					<div class={['media__actions', so_o?.actions]}>
+						{#if primary}
+							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+						{/if}
+						{#if secondary}
+							<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
 		{#if pictured && variant_layout === 'media-end'}{@render picture()}{/if}
 	</div>
 </section>
@@ -86,7 +127,12 @@
 	.media {
 		display: grid;
 		align-content: center;
+		grid-template-columns: minmax(0, 1fr);
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
+	}
+	.media:where([hidden]) {
+		display: none;
 	}
 	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
 	:where(.media) {
@@ -146,7 +192,6 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The mount: a linen mat inside a hairline, the picture square-cornered within it. */
 	/* The picture on a linen mat, like a print in a mount: a ground, never a ruled box. */
 	.media__frame {
 		min-width: 0;
@@ -163,8 +208,24 @@
 		border-radius: 0;
 	}
 
+	.media__clip {
+		overflow: hidden;
+	}
+	.media__caption {
+		max-width: 48em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	:where(.media--whole .media__frame) :global(.media__image) {
+		object-fit: contain;
+	}
 	.media__content {
 		justify-content: center;
+		container: account / inline-size;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -202,7 +263,9 @@
 	.media__points {
 		align-self: stretch;
 		max-width: 32em;
-		margin-block-start: var(--so-space-lg);
+		margin: var(--so-space-lg) 0 0;
+		padding: 0;
+		list-style: none;
 		border-block-start: 1px solid currentColor;
 	}
 	.media__point {
@@ -221,13 +284,27 @@
 		flex: none;
 		height: 1lh;
 		color: var(--media-mark);
+		font-variant-numeric: tabular-nums;
 	}
 	:where(.media__mark) :global(.so-icon) {
 		width: 1em;
 		height: 1em;
 	}
 
+	.media__point-text {
+		min-width: 0;
+	}
+	:where(.media__content) :global(.media__supplement) {
+		max-width: 40em;
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
 	.media__actions {
+		max-width: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -235,18 +312,30 @@
 		margin-block-start: var(--so-space-lg);
 	}
 
-	@media (max-width: 767.98px) {
+	:where(.media__content) :global(.media__body:where(:first-child)),
+	:where(.media__content) :global(.media__supplement:where(:first-child)),
+	:is(.media__points, .media__actions):where(:first-child) {
+		margin-block-start: 0;
+	}
+	@container account (width < 26rem) {
 		:where(.media__actions) :global(.media__action) {
 			width: 100%;
 		}
 	}
-	@media (min-width: 768px) {
+	@media (min-width: 48rem) {
 		.media__frame {
 			padding: var(--so-space-lg);
 		}
 	}
+	:where(.media--unmounted) .media__frame {
+		padding: 0;
+		background-color: transparent;
+	}
+	:where(.media--spread .media__frame) :global(.media__image) {
+		aspect-ratio: 2 / 1;
+	}
 	/* Side by side from desktop up: the picture takes its share of twelve columns, the words the rest. */
-	@media (min-width: 1024px) {
+	@media (min-width: 64rem) {
 		.media__inner {
 			--media-panel: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-panel-share) / 12)), 1);
 			--media-columns: max(2, var(--so-grid-columns));
@@ -267,36 +356,45 @@
 		:where(.media--layout-media-end) .media__content {
 			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
 		}
-		.media__content:where(.media--bare .media__content) {
+		:where(.media--spread) .media__frame {
+			grid-column: 1 / -1;
+		}
+		:where(.media--spread) .media__content {
+			grid-row: 2;
+		}
+		.media__content:where(.media--ledger .media__content) {
 			grid-column: 1 / -1;
 			max-width: var(--so-container-reading);
 		}
 		/* With no picture but a ledger of points, the points take the picture's side: the words on the start edge, the
 		   ledger beside them from the eyebrow's line, so the section spans the band as a pictured one does. */
-		.media__content:where(.media--bare .media__content:has(.media__points)) {
+		.media__content:where(.media--ledger:not(.media--points-only) .media__content:has(.media__points)) {
 			display: grid;
 			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-			grid-template-rows: auto auto auto 1fr;
-			grid-template-areas: 'eyebrow points' 'heading points' 'body points' 'actions points';
+			grid-template-rows: auto auto auto auto 1fr;
+			grid-template-areas: 'eyebrow points' 'heading points' 'body points' 'supplement points' 'actions points';
 			column-gap: calc(2 * var(--so-grid-gutter));
 			align-items: start;
 			max-width: none;
 		}
-		:where(.media--bare) .media__eyebrow {
+		:where(.media--ledger:not(.media--points-only)) .media__eyebrow {
 			grid-area: eyebrow;
 		}
-		:where(.media--bare) .media__heading {
+		:where(.media--ledger:not(.media--points-only)) .media__heading {
 			grid-area: heading;
 		}
-		:where(.media--bare .media__content) :global(.media__body) {
+		:where(.media--ledger .media__content) :global(.media__body) {
 			grid-area: body;
 		}
-		:where(.media--bare) .media__points {
+		:where(.media--ledger:not(.media--points-only)) .media__points {
 			grid-area: points;
 			max-width: none;
 			margin-block-start: 0;
 		}
-		:where(.media--bare) .media__actions {
+		:where(.media--ledger .media__content) :global(.media__supplement) {
+			grid-area: supplement;
+		}
+		:where(.media--ledger:not(.media--points-only)) .media__actions {
 			grid-area: actions;
 		}
 	}
@@ -322,26 +420,29 @@
 		padding-block: var(--so-space-section);
 	}
 	/* Until a laptop's width the picture keeps a field of its own and the panel stands across its foot. */
-	@media (max-width: 1023.98px) {
-		.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end):not(.media--bare) .media__content) {
+	@media (width < 64rem) {
+		.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__content) {
 			margin-block-start: calc(-1 * var(--so-space-lg));
 			margin-inline: calc(var(--so-space-sm) - var(--so-container-gutter));
 			padding: var(--so-space-xl) calc(var(--so-container-gutter) - var(--so-space-sm)) var(--so-space-section);
 			background-color: var(--media-plaque);
 		}
 	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
+	@media (48rem <= width < 64rem) {
 		:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__frame) :global(.media__image) {
 			aspect-ratio: 2 / 1;
 		}
-		.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end):not(.media--bare) .media__content) {
+		.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__content) {
 			margin-block-start: calc(-1 * var(--so-space-2xl));
 			margin-inline: 0;
 			padding: var(--so-space-2xl) var(--so-space-2xl) var(--so-space-section);
 		}
 	}
-	@media (min-width: 1024px) {
-		.media:where(:is(.media--layout-plaque, .media--layout-plaque-end):not(.media--bare)) {
+	@media (min-width: 64rem) {
+		:where(.media--layout-plaque, .media--layout-plaque-end) .media__clip {
+			height: 100%;
+		}
+		.media:where(:is(.media--layout-plaque, .media--layout-plaque-end)) {
 			position: relative;
 			isolation: isolate;
 			align-content: end;
@@ -360,22 +461,22 @@
 			height: 100%;
 			aspect-ratio: auto;
 		}
-		.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end):not(.media--bare) .media__content) {
-			padding: var(--so-space-plaque, var(--so-space-2xl));
+		.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__content) {
+			padding: min(var(--so-space-plaque, var(--so-space-2xl)), 10%);
 			background-color: var(--media-plaque);
 			outline: var(--so-border-plaque, 0 solid transparent);
 			outline-offset: calc(-1 * var(--so-space-xs));
 		}
-		.media__content:where(.media--layout-plaque-end:not(.media--bare) .media__content) {
-			justify-self: end;
+		.media__content:where(.media--layout-plaque-end .media__content) {
+			justify-self: stretch;
 		}
 	}
-	@media (min-width: 1024px) {
-		.media__content:where(.media--layout-plaque:not(.media--bare) .media__content) {
+	@media (min-width: 64rem) {
+		.media__content:where(.media--layout-plaque .media__content) {
 			grid-column: 1 / calc(var(--media-panel) + 1);
 			width: auto;
 		}
-		.media__content:where(.media--layout-plaque-end:not(.media--bare) .media__content) {
+		.media__content:where(.media--layout-plaque-end .media__content) {
 			grid-column: calc(var(--media-columns) - var(--media-panel) + 1) / -1;
 			width: auto;
 		}

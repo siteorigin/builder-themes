@@ -27,7 +27,15 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
 		}
 	},
 	"long-words": {
@@ -46,7 +54,11 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
 		},
 		"variants": {
 			"tone": "muted"
@@ -109,6 +121,345 @@
 		"variants": {
 			"layout": "line",
 			"tone": "default"
+		}
+	},
+	"one-on-line": {
+		"props": {
+			"months": "Jun",
+			"heading": "One month away",
+			"dropFrom": 1,
+			"dropTo": 1,
+			"dropLabel": "Income protection",
+			"eventMonth": 0,
+			"lead": "An example of a month on leave.",
+			"items": []
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "line"
+		}
+	},
+	"single-change": {
+		"props": {
+			"months": "January, February, March, April, May, June, July, August, September, October, November, December",
+			"dropFrom": 11,
+			"dropTo": 11,
+			"eventMonth": 10,
+			"dropLabel": "Change of payer",
+			"lead": "A change in November, then a return to work in December.",
+			"items": [],
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "line"
+		}
+	},
+	"no-change-line": {
+		"props": {
+			"months": "January, February, March, April, May, June, July, August, September, October, November, December",
+			"dropFrom": 0,
+			"dropTo": 0,
+			"firstLabel": "Paid by the practice",
+			"heading": "A full year",
+			"event": "The year begins",
+			"eventMonth": 1,
+			"lead": "The practice makes a payment every month.",
+			"items": []
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "line"
+		}
+	},
+	"whole-period": {
+		"props": {
+			"months": "January, February, March, April, May, June, July, August, September, October, November, December",
+			"dropFrom": 1,
+			"dropTo": 12,
+			"heading": "One arrangement through the year",
+			"lead": "",
+			"event": "",
+			"dropLabel": "Monthly payments",
+			"items": []
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "line"
+		},
+		"overrides": {
+			"year": {
+				"base": {
+					"var:barHeight": 1.5,
+					"var:dropDepth": 1.6
+				}
+			}
+		}
+	},
+	"after-the-change": {
+		"props": {
+			"months": "January, February, March, April, May, June, July, August, September, October, November, December",
+			"eventMonth": 12,
+			"event": "Review the arrangement",
+			"items": [],
+			"primaryLabel": "Arrange a review",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "line"
+		}
+	},
+	"one-block": {
+		"props": {
+			"months": "March",
+			"firstLabel": "Payment due",
+			"dropFrom": 0,
+			"heading": "Next payment",
+			"lead": "",
+			"showEvent": false,
+			"items": []
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"all-dropped": {
+		"props": {
+			"months": "Jan, Feb, Mar, Apr, May",
+			"dropFrom": 1,
+			"dropTo": 5,
+			"dropLabel": "Monthly payments",
+			"event": "",
+			"lead": "",
+			"items": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"uneven-blocks": {
+		"props": {
+			"months": "January, February, March, April, May, June, July, August, September, October, November, December",
+			"dropFrom": 11,
+			"dropTo": 11,
+			"eventMonth": 10,
+			"dropLabel": "Insurance",
+			"lastLabel": "Return to work",
+			"lead": "",
+			"event": "Last employer payment",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Your income",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cover/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Family",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cover/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Business",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cover/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Talk to us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cover/3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"overrides": {
+			"year": {
+				"base": {
+					"var:barHeight": 0.6,
+					"var:dropDepth": 0.8
+				}
+			}
+		}
+	},
+	"week-long-names": {
+		"props": {
+			"months": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+			"dropFrom": 2,
+			"dropTo": 4,
+			"heading": "A week in the office",
+			"lead": "",
+			"firstLabel": "Planning",
+			"dropLabel": "Meetings",
+			"lastLabel": "Visits",
+			"event": "",
+			"items": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"invalid-range": {
+		"props": {
+			"months": "Mon, Tue, Wed, Thu",
+			"dropFrom": 3,
+			"dropTo": 2,
+			"firstLabel": "In the office",
+			"heading": "Visiting days",
+			"lead": "",
+			"items": [],
+			"eventMonth": 9
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"arabic": {
+		"props": {
+			"heading": "من يدفع في كل شهر؟",
+			"months": "يناير، فبراير، مارس، أبريل، مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر",
+			"firstLabel": "صاحب العمل",
+			"dropLabel": "شركة التأمين",
+			"lastLabel": "العودة إلى العمل",
+			"event": "الإجازة المرضية",
+			"lead": "مثال يوضح ما يحدث عند توقف الراتب.",
+			"primaryLabel": "تواصل معنا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"label": "الأسرة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/families"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "العمل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/business"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"arabic-line": {
+		"props": {
+			"heading": "من يدفع في كل شهر؟",
+			"months": "يناير، فبراير، مارس، أبريل، مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر",
+			"firstLabel": "صاحب العمل",
+			"dropLabel": "شركة التأمين",
+			"lastLabel": "العودة إلى العمل",
+			"event": "الإجازة المرضية",
+			"lead": "مثال يوضح ما يحدث عند توقف الراتب.",
+			"primaryLabel": "تواصل معنا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"label": "الأسرة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/families"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "العمل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/business"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "line"
+		},
+		"lang": "ar"
+	},
+	"no-period": {
+		"props": {
+			"months": "  , , ",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Find our office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"heading": "Speak to a broker",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "line"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"firstLabel": "",
+			"dropLabel": "",
+			"lastLabel": "",
+			"event": "",
+			"months": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
 		}
 	}
 }

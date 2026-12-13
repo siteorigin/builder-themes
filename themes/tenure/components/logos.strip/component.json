@@ -1,19 +1,19 @@
 {
 	"componentId": "logos.strip",
 	"contractVersion": 1,
-	"name": "Logo strip",
-	"description": "A register of the professional bodies, registrations and memberships the firm holds, as names or marks in a ruled list. Fill it with your own; none are filled in for you.",
+	"name": "Memberships and marks",
+	"description": "A ruled list, a line to scroll or a register with space for a reference. Give each entry a name, a mark or both. A link lets readers look up the record.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
-		"clients",
+		"memberships",
+		"register",
+		"accreditation",
 		"partners",
-		"brands",
-		"trusted by",
-		"press",
-		"stockists",
-		"ticker",
-		"marquee"
+		"affiliations",
+		"professional bodies",
+		"references",
+		"ticker"
 	],
 	"icon": "gallery-horizontal",
 	"properties": {
@@ -21,26 +21,45 @@
 			"type": "string",
 			"label": "Heading",
 			"default": "Memberships and registrations",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 160
 		},
 		"logos": {
 			"type": "list",
-			"label": "Memberships",
-			"itemLabel": "Membership",
+			"label": "Entries",
+			"itemLabel": "Entry",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
 					"default": "Professional body",
 					"sampleDefault": true,
-					"description": "The body's name as it asks to be written. Shown when there is no mark."
+					"description": "Shown as text if there is no mark. Can also appear beside it.",
+					"maxLength": 160
 				},
 				"logo": {
 					"type": "image",
-					"label": "Logo image",
+					"label": "Mark",
 					"default": {
 						"assetId": null,
 						"alt": ""
+					},
+					"description": "The whole mark fits inside the space. Give it the name of the organisation as alternative text if no name is shown."
+				},
+				"reference": {
+					"label": "Reference",
+					"type": "string",
+					"default": "",
+					"description": "A register number or brief note, if the entry has one.",
+					"maxLength": 120
+				},
+				"link": {
+					"type": "link",
+					"label": "Record link",
+					"description": "The page where a reader can check this entry.",
+					"default": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			},
@@ -51,7 +70,12 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"reference": ""
 				},
 				{
 					"id": "item-2",
@@ -59,7 +83,12 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"reference": ""
 				},
 				{
 					"id": "item-3",
@@ -67,7 +96,12 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"reference": ""
 				},
 				{
 					"id": "item-4",
@@ -75,7 +109,12 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"reference": ""
 				},
 				{
 					"id": "item-5",
@@ -83,49 +122,40 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"reference": ""
 				}
 			],
 			"max": 12,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Use the names and references as they appear on your records. Leave the list empty to omit this section."
 		},
-		"speed": {
-			"type": "enum",
-			"label": "Ticker speed",
-			"default": "standard",
-			"options": [
+		"showNames": {
+			"label": "Show names with marks",
+			"group": "Display",
+			"type": "boolean",
+			"default": false,
+			"conditionalDefaults": [
 				{
-					"value": "slow",
-					"label": "Slow"
-				},
-				{
-					"value": "standard",
-					"label": "Standard"
+					"when": {
+						"axis": "layout",
+						"equals": "register"
+					},
+					"value": true
 				}
-			],
-			"description": "Not used by this theme's design: its single line holds still. Kept so the setting carries over to a theme whose ticker moves."
-		},
-		"direction": {
-			"type": "enum",
-			"label": "Ticker direction",
-			"default": "start",
-			"options": [
-				{
-					"value": "start",
-					"label": "Toward the start"
-				},
-				{
-					"value": "end",
-					"label": "Toward the end"
-				}
-			],
-			"description": "Not used by this theme's design: its single line holds still. Kept so the setting carries over to a theme whose ticker moves."
+			]
 		}
 	},
 	"copyFields": [
 		"heading",
-		"logos.logo"
+		"logos.name",
+		"logos.logo",
+		"logos.reference"
 	],
 	"outline": {
 		"root": {
@@ -153,9 +183,23 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-logo",
+									"id": "logoItem",
 									"tag": "li",
 									"children": [
+										{
+											"kind": "link",
+											"id": "md-record",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "name"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "link"
+											}
+										},
 										{
 											"kind": "text",
 											"id": "wordmark",
@@ -164,7 +208,18 @@
 												"$item": "name"
 											},
 											"unless": {
-												"$item": "logo"
+												"$item": "link"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "reference",
+											"tag": "span",
+											"text": {
+												"$item": "reference"
+											},
+											"when": {
+												"$item": "reference"
 											}
 										}
 									]
@@ -241,16 +296,17 @@
 		},
 		"logoItem": {
 			"nodeId": "logoItem",
-			"label": "Logo cell",
+			"label": "Entry",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "logos"
 		},
 		"logo": {
 			"nodeId": "logo",
-			"label": "Logo",
+			"label": "Mark",
 			"styleControls": [
 				"height",
 				"maxWidth"
@@ -259,11 +315,20 @@
 		},
 		"wordmark": {
 			"nodeId": "wordmark",
-			"label": "Wordmark",
+			"label": "Name",
 			"styleControls": [
 				"textStyle",
 				"color",
 				"fontFamily"
+			],
+			"list": "logos"
+		},
+		"reference": {
+			"nodeId": "reference",
+			"label": "Reference",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "logos"
 		}
@@ -309,8 +374,145 @@
 				},
 				"ticker": {
 					"label": "Single line"
+				},
+				"register": {
+					"label": "Register"
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"logos",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"logos__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"logos__rail"
+						],
+						"part": "headingRail",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"logos__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "heading"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"logos__row"
+						],
+						"part": "row",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"logos__item"
+								],
+								"part": "logoItem",
+								"each": "logos",
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"logos__wordmark"
+										],
+										"part": "wordmark",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "name"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"logos__reference"
+										],
+										"part": "reference",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"field": "reference"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

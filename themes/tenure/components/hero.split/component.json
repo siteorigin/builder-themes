@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Plaque hero",
-	"description": "The opening plaque: a photograph of a place with a solid panel standing on its foot that carries the eyebrow, heading, supporting text, an optional list of routes and the actions. The panel can stand at the start or the end, run the photograph's whole height as a column, or hold everything under a heading set across the page. Up to two more photographs can crossfade slowly behind it, with a pause button. With no photograph, the words stand alone on the panel's ground.",
+	"description": "Stand the words on a solid plaque in front of the photograph, or lead with a choice of routes. With no photograph the words stand alone.",
 	"category": "hero",
 	"tags": [
 		"banner",
@@ -94,7 +94,7 @@
 			"type": "list",
 			"label": "Routes",
 			"itemLabel": "Route",
-			"description": "A short list of places to go, inside the panel: the situations a visitor recognises, or the two or three things they came to do. Leave empty for none.",
+			"description": "Up to five ways into the site. A row with no link reads as a note. With no routes, the Doors layout returns to a single plaque.",
 			"fields": {
 				"label": {
 					"type": "string",
@@ -157,13 +157,34 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A place or a moment rather than people posing: an office, a street, a landscape. It sits behind the panel, so its middle matters least."
+			"description": "Choose a room, a street or a view with room for the plaque. Keep the important detail on the side opposite the words."
+		},
+		"photographs": {
+			"type": "enum",
+			"label": "Photograph changes",
+			"default": "ten",
+			"group": "Media",
+			"description": "Choose how long each photograph stays on screen, or keep the first one in place without removing the others.",
+			"options": [
+				{
+					"value": "ten",
+					"label": "Every 10 seconds"
+				},
+				{
+					"value": "fifteen",
+					"label": "Every 15 seconds"
+				},
+				{
+					"value": "still",
+					"label": "First photograph only"
+				}
+			]
 		},
 		"moreImages": {
 			"type": "list",
 			"label": "More photographs",
 			"itemLabel": "Photograph",
-			"description": "Up to two more photographs that crossfade slowly behind the panel, with a pause button. They stay still in the editor and for visitors who ask for less motion.",
+			"description": "Up to two supporting photographs. The first picture carries the description for the sequence. Extra pictures stay still in the editor and are omitted with reduced motion.",
 			"fields": {
 				"image": {
 					"type": "image",
@@ -176,21 +197,48 @@
 			},
 			"default": [],
 			"max": 2,
-			"group": "Media"
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "photographs",
+						"equals": "still"
+					}
+				}
+			]
 		},
 		"pauseLabel": {
 			"type": "string",
 			"label": "Pause button name",
 			"default": "Pause the photographs",
 			"description": "What a screen reader calls the button that pauses the photographs.",
-			"group": "Media"
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "photographs",
+						"equals": "still"
+					}
+				}
+			]
 		},
 		"playLabel": {
 			"type": "string",
 			"label": "Play button name",
 			"default": "Play the photographs",
 			"description": "What a screen reader calls the button that starts the photographs again.",
-			"group": "Media"
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "photographs",
+						"equals": "still"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -356,7 +404,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Panel width",
-					"description": "How many of twelve columns the panel takes on wide screens. Low and wide and Routes as large panels always run the full width.",
+					"description": "How many twelfths of the page the plaque takes on a wide screen. The low band and the routes across a photograph’s foot always run full width.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -380,7 +428,7 @@
 		},
 		"content": {
 			"nodeId": "content",
-			"label": "Panel",
+			"label": "Plaque",
 			"styleControls": [
 				"rowGap",
 				"align",
@@ -555,7 +603,7 @@
 					"label": "Linen"
 				},
 				"default": {
-					"label": "Ivory"
+					"label": "Paper"
 				}
 			}
 		},
@@ -590,12 +638,24 @@
 					"label": "Heading above the photograph"
 				},
 				"doors": {
-					"label": "Routes as large panels, on the deep colour (needs routes)"
+					"label": "Routes as large panels on the deep ground"
 				},
 				"laid": {
 					"label": "One picture laid across the page, routes along its foot"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
 		}
 	}
 }

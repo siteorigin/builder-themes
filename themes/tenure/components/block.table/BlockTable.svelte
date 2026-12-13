@@ -1,29 +1,44 @@
 <script>
-	/**
-	 * Table: a ruled table drawn by the site's runtime Table, with an optional caption and the first column naming each
-	 * row. An ink rule under the column headings, a hairline under each row, no fills; Inter throughout, figures in
-	 * tabular numerals. Compact tightens the rows. A block: it goes inside a column, a grid cell or a component's slot.
-	 *
-	 * The table, its column headings, its row headings and its other cells are parts of their own: their classes go to
-	 * the runtime Table, which gives each to its elements.
-	 */
+	/** A ruled table in a slot or column. Its caption or accessible label names the scrolling region. */
+	import { has } from '../runtime/util.js';
 	import SoTable from '../runtime/Table.svelte';
 
 	let {
 		caption = '',
+		label = '',
+		emptyText = '',
+		note = '',
 		table,
 		rowHeaders = false,
 		variant_density = 'default',
+		so_editing,
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const populated = $derived(!!table?.columns?.length && !!table?.rows?.length);
 </script>
 
-<div class={['table-block', `table-block--density-${variant_density}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<SoTable {table} {caption} {rowHeaders} class="table-block__scroll" tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+<div class={['table-block', `table-block--density-${variant_density}`, so_o?.root, className]} hidden={!so_editing && !populated && !has(emptyText)} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if populated || so_editing}
+		<SoTable
+			{table}
+			{caption}
+			{label}
+			{rowHeaders}
+			class="table-block__scroll"
+			tableClass={so_o?.table}
+			columnHeadClass={so_o?.columnHead}
+			rowHeadClass={so_o?.rowHead}
+			cellClass={so_o?.cell}
+		/>
+		{#if has(note)}<p data-so-text={so_text?.('note')} class="table-block__note">{note}</p>{/if}
+	{:else if has(emptyText)}
+		<p data-so-text={so_text?.('emptyText')} class="table-block__empty">{emptyText}</p>
+	{/if}
 </div>
 
 <style>
@@ -34,6 +49,7 @@
 	}
 	.table-block {
 		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	/* The table: an ink rule under its column headings, a hairline under each row, figures in tabular numerals. */
@@ -79,5 +95,25 @@
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 		vertical-align: bottom;
+	}
+	:where(.table-block--density-roomy) :global(.table-block__scroll) {
+		--so-table-cell-padding-block: var(--so-space-lg);
+		--so-table-cell-padding-inline: var(--so-space-lg);
+	}
+	.table-block__note {
+		max-width: 42em;
+		margin-block-start: var(--so-space-sm);
+		white-space: pre-line;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/* A link on its own takes the same target on a tablet as on a phone.
+	   Links within a sentence stay on the line with their surrounding words. */
+	:where(.table-block) :global(.so-table__cell-link) {
+		display: inline-block;
+		align-content: center;
+		min-block-size: 44px;
+		min-inline-size: 44px;
 	}
 </style>

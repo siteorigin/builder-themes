@@ -4,12 +4,8 @@
 	 * parted by hairlines, each a serif question with a thin plus at its end that opens to its answer. Stacked on
 	 * phones and tablets, the heading above.
 	 *
-	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
-	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
-	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
-	 *
-	 * Open, nothing folds: the heading takes the width of the page and the answers stand under their questions in
-	 * columns, for a page with a handful of them that a visitor should read without pressing anything.
+	 * A native disclosure opens from the keyboard without any script. An open list is a definition list, either
+	 * in columns or as a ledger with the answer beside its question. The same complete pairs appear in each.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -18,8 +14,13 @@
 		eyebrow = 'Questions',
 		heading = 'What people ask before a first meeting',
 		headingLevel = 'h2',
-		lead = 'If yours is not here, ring us. A partner will answer it, usually the same day.',
+		lead = 'Can’t find your question? Call the office and ask to speak to a planner.',
 		items,
+		openFirst = false,
+		oneAtATime = false,
+		pinHeading = true,
+		numbered = false,
+		// Importers distinguish questions from other disclosures with this flag.
 		structuredData = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -29,44 +30,60 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
-		so_editing = false,
+		so_editing,
 		class: className = ''
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const open = $derived(variant_layout === 'open');
-	/** Emptied of every heading and item, the published section is not drawn at all, rather than a blank band; the
-	   editor keeps it to fill. */
-	const unseen = $derived(!hasIntro && !has(items) && !so_editing);
+	const uid = $props.id();
+	const open = $derived(variant_layout !== 'default');
+	const complete = (item) => has(item.question) && item.answer?.some((line) =>
+		line?.spans ? line.spans.some((span) => has(span.text)) : has(line)
+	);
+	const questions = $derived((items ?? []).filter(complete));
+	const numbers = $derived(new Map(questions.map((item, index) => [item.id, String(index + 1).padStart(2, '0')])));
+	const unseen = $derived(!hasIntro && !questions.length && !so_editing);
 </script>
 
 <section
-	class={['faq', !unseen && 'so-section', !unseen && `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]}
+	class={[
+		'faq', !unseen && 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`,
+		!open && hasIntro && questions.length > 0 && 'faq--beside',
+		pinHeading && 'faq--pinned', so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	hidden={unseen}
 >
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['faq__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['faq__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if questions.length}
 			<svelte:element this={open ? 'dl' : 'div'} class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
-					<svelte:element this={open ? 'div' : 'details'} class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						<svelte:element this={open ? 'dt' : 'summary'} class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-							{#if !open}<span class="faq__toggle-icon" aria-hidden="true"></span>{/if}
+					{#if complete(item)}
+						<svelte:element
+							this={open ? 'div' : 'details'}
+							class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}
+							name={!open && oneAtATime ? uid : undefined}
+							open={!open && openFirst && item.id === questions[0].id ? true : undefined}
+						>
+							<svelte:element this={open ? 'dt' : 'summary'} class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+								{#if numbered}<span class="faq__number" aria-hidden="true">{numbers.get(item.id)}</span>{/if}
+								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+								{#if !open}<span class="faq__toggle-icon" aria-hidden="true"></span>{/if}
+							</svelte:element>
+							<svelte:element this={open ? 'dd' : 'div'} class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</svelte:element>
 						</svelte:element>
-						<svelte:element this={open ? 'dd' : 'div'} class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-						</svelte:element>
-					</svelte:element>
+					{/if}
 				{/each}
 			</svelte:element>
 		{/if}
@@ -77,7 +94,10 @@
 	.faq {
 		display: grid;
 		align-content: center;
-		padding-block: var(--so-space-section);
+		grid-template-columns: minmax(0, 1fr);
+		container: questions / inline-size;
+		overflow-wrap: anywhere;
+		padding: var(--so-space-section) var(--so-container-gutter);
 	}
 	.faq:where([hidden]) {
 		display: none;
@@ -92,7 +112,6 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* The paper hairline all but vanishes on linen: here it is mixed from the ink, as across the theme. */
 	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
 	   section's own colours are set again here, and everything drawn in it follows. */
 	:where(.faq--tone-sheet) {
@@ -124,14 +143,13 @@
 
 	.faq__inner {
 		--faq-split: 4;
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
 		column-gap: var(--so-grid-gutter);
 		width: 100%;
-		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		max-width: var(--so-container-content);
 		margin-inline: auto;
-		padding-inline: var(--so-container-gutter);
 	}
 
 	.faq__eyebrow {
@@ -147,7 +165,8 @@
 		margin-block-start: var(--so-space-xs);
 	}
 	.faq__heading {
-		max-width: 40rem;
+		max-width: 16em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		font-weight: var(--so-text-h2-weight);
@@ -156,7 +175,6 @@
 	}
 	.faq__lead {
 		max-width: 30em;
-		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		font-weight: var(--so-text-lead-weight);
@@ -164,11 +182,16 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 
+	.faq__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-md);
+	}
+
 	/* The ledger of questions: an ink rule at its head, hairlines between. */
 	.faq__list {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
+		align-content: start;
 		border-block-start: 1px solid currentColor;
 	}
 	.faq__item {
@@ -177,13 +200,24 @@
 	.faq__summary {
 		display: flex;
 		align-items: flex-start;
-		justify-content: space-between;
-		gap: var(--so-space-lg);
+		gap: var(--so-space-md);
 		min-height: 44px;
 		padding-block: var(--so-space-lg);
 		cursor: pointer;
 	}
+	.faq__number {
+		flex: none;
+		color: var(--faq-mark);
+		font-variant-numeric: lining-nums tabular-nums;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		line-height: calc(var(--so-text-h3-size) * var(--so-text-h3-line-height));
+	}
 	.faq__question {
+		min-width: 0;
 		max-width: 32em;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -196,8 +230,9 @@
 	.faq__toggle-icon {
 		position: relative;
 		flex: none;
+		margin-inline-start: auto;
 		width: 1rem;
-		height: calc(var(--so-text-h3-size) * 1.25);
+		height: calc(var(--so-text-h3-size) * var(--so-text-h3-line-height));
 		color: var(--faq-mark);
 	}
 	.faq__toggle-icon::before,
@@ -232,6 +267,8 @@
 	}
 
 	.faq__answer {
+		min-width: 0;
+		margin: 0;
 		max-width: 36em;
 		padding-block-end: var(--so-space-lg);
 		font-family: var(--so-text-body-family);
@@ -241,53 +278,50 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
-	/* The rail: from desktop up, the heading takes its share of twelve beside the questions, and stays in view. */
-	@media (min-width: 1024px) {
-		.faq__inner {
-			flex-direction: row;
-			align-items: flex-start;
+	/* When the title and list are both present, leave a margin for the title. */
+	@container questions (min-width: 56rem) {
+		:where(.faq--beside) .faq__inner {
+			--faq-columns: max(2, var(--so-grid-columns));
+			--faq-span: round(max(1, min(var(--faq-columns) - 1, var(--faq-columns) * var(--faq-split) / 12)), 1);
+			grid-template-columns: repeat(var(--faq-columns), minmax(0, 1fr));
 		}
-		.faq__intro {
-			position: sticky;
-			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
-			flex: var(--faq-split) 1 0;
-			min-width: 0;
+		:where(.faq--beside) .faq__intro {
+			grid-column: 1 / span var(--faq-span);
+			align-self: start;
 		}
-		.faq__list {
-			flex: calc(12 - var(--faq-split)) 1 0;
+		:where(.faq--beside) .faq__list {
+			grid-column: calc(var(--faq-span) + 1) / -1;
+		}
+		@media screen and (min-height: 36rem) {
+			:where(.faq--beside.faq--pinned) .faq__intro {
+				position: sticky;
+				inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+			}
 		}
 	}
 
-	/* Open: every answer in view, in as many columns as the questions fill, each under the list's one ink rule. */
-	.faq__inner:where(.faq--layout-open .faq__inner) {
-		flex-direction: column;
-		align-items: stretch;
+	/* The first ink rule runs the width of the page. A thin rule closes each answer below it. */
+	:where(.faq--layout-open) .faq__list {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+		column-gap: var(--so-grid-gutter);
 	}
-	.faq__intro:where(.faq--layout-open .faq__intro) {
-		position: static;
-		flex: none;
-	}
-	.faq__list:where(.faq--layout-open .faq__list) {
-		flex: none;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-		column-gap: calc(2 * var(--so-grid-gutter));
-		margin: 0;
-	}
-	.faq__item:where(.faq--layout-open .faq__item) {
-		border-block-end: 0;
-	}
-	.faq__summary:where(.faq--layout-open .faq__summary) {
+	:where(.faq--layout-open, .faq--layout-ledger) .faq__summary {
 		min-height: 0;
-		padding-block: var(--so-space-lg) var(--so-space-sm);
+		padding-block-end: var(--so-space-xs);
 		cursor: auto;
 	}
-	.faq__answer:where(.faq--layout-open .faq__answer) {
-		margin: 0;
-	}
-	@media (max-width: 767.98px) {
-		.faq__item:where(.faq--layout-open .faq__item + .faq__item) {
-			border-block-start: 1px solid var(--faq-rule);
+	@container questions (min-width: 44rem) {
+		:where(.faq--layout-ledger) .faq__item {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: baseline;
+		}
+		:where(.faq--layout-ledger) .faq__summary {
+			padding-block-end: var(--so-space-lg);
+		}
+		:where(.faq--layout-ledger) .faq__answer {
+			padding-block-start: var(--so-space-lg);
 		}
 	}
 </style>

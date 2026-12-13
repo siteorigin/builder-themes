@@ -2,7 +2,7 @@
 	"componentId": "block.map",
 	"contractVersion": 1,
 	"name": "Compact map",
-	"description": "One place on an OpenStreetMap or Google Maps map with its address, a Get directions link and an optional caption, sized to its column. The map loads from the provider only when a visitor presses Show map. Use beside contact details or opening hours.",
+	"description": "An address and directions, with an optional map, visiting notes and a contact link. A street address can stand alone while you set the pin. Fits inside a column or slot.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -17,7 +17,8 @@
 		"openstreetmap",
 		"google maps",
 		"contact",
-		"media"
+		"media",
+		"access"
 	],
 	"icon": "map-pin",
 	"insertAs": "element",
@@ -36,45 +37,98 @@
 					"label": "Google Maps"
 				}
 			],
-			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address."
+			"description": "OpenStreetMap needs both coordinates. Google Maps can find a street address on its own. Visitors choose whether to load a map.",
+			"group": "Visit"
 		},
 		"address": {
 			"type": "string",
 			"label": "Address",
 			"default": "",
 			"maxLength": 300,
-			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it."
+			"description": "A place or postal address on one line. It remains visible even without coordinates.",
+			"group": "Visit"
 		},
 		"latitude": {
 			"type": "string",
 			"label": "Latitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps."
+			"description": "How far north or south the place is, for instance 51.4545. Use decimal degrees and include the longitude.",
+			"group": "Visit"
 		},
 		"longitude": {
 			"type": "string",
 			"label": "Longitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude."
+			"description": "How far east or west the place is, for instance -2.5879. Use a minus sign for west.",
+			"group": "Visit"
 		},
 		"title": {
 			"type": "string",
 			"label": "Map title",
 			"default": "",
 			"maxLength": 200,
-			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in."
+			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
+			"group": "Visit"
 		},
 		"caption": {
+			"label": "Location note",
+			"group": "Visit",
 			"type": "string",
-			"label": "Caption",
 			"default": "",
-			"maxLength": 300
+			"description": "A short line under the address. It stays off the page until there’s a place to visit.",
+			"maxLength": 360,
+			"multiline": true
+		},
+		"directionsLabel": {
+			"type": "string",
+			"label": "Directions link",
+			"group": "Visit",
+			"default": "Get directions",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "view",
+						"equals": "address"
+					}
+				}
+			],
+			"description": "Used beside the address. Map view uses the site’s translated label."
+		},
+		"notes": {
+			"type": "richtext",
+			"label": "Visiting notes",
+			"codeForm": "blocks",
+			"group": "On arrival",
+			"default": [],
+			"description": "Directions from a landmark, opening hours or details of step-free access."
+		},
+		"actionLabel": {
+			"label": "Contact label",
+			"group": "On arrival",
+			"type": "string",
+			"default": "",
+			"maxLength": 96
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Contact link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "On arrival",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
 		}
 	},
 	"copyFields": [
-		"caption"
+		"title",
+		"caption",
+		"notes",
+		"actionLabel"
 	],
 	"parts": {
 		"root": {
@@ -103,7 +157,71 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"color",
 				"maxWidth"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Address without a map",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background"
+			]
+		},
+		"address": {
+			"nodeId": "address",
+			"label": "Street address",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Place name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"directions": {
+			"nodeId": "directions",
+			"label": "Directions link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "On arrival",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background"
+			]
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Notes",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Contact link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -117,12 +235,220 @@
 					"label": "Plain"
 				},
 				"card": {
-					"label": "Card"
+					"label": "Inset"
 				},
 				"inverse": {
 					"label": "Deep"
 				}
 			}
+		},
+		"view": {
+			"label": "Show",
+			"prop": "variant_view",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Map on request"
+				},
+				"address": {
+					"label": "Address and directions"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"map-block"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"map-block__place"
+				],
+				"part": "place",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"map-block__title"
+						],
+						"part": "title",
+						"rules": {
+							"base": {
+								"textStyle": "text.h3"
+							}
+						},
+						"text": {
+							"prop": "title"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"map-block__address"
+						],
+						"part": "address",
+						"rules": {
+							"base": {
+								"textStyle": "text.lead"
+							}
+						},
+						"text": {
+							"prop": "address"
+						}
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"map-block__caption"
+				],
+				"part": "caption",
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				},
+				"text": {
+					"prop": "caption"
+				}
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"map-block__details"
+				],
+				"part": "details",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"map-block__notes"
+						],
+						"part": "notes",
+						"rules": {
+							"base": {
+								"textStyle": "text.body"
+							}
+						},
+						"text": {
+							"prop": "notes",
+							"rich": true
+						}
+					}
+				]
+			}
+		]
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "title",
+					"tag": "p",
+					"text": {
+						"$prop": "title"
+					},
+					"when": {
+						"$prop": "title"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "address",
+					"tag": "p",
+					"text": {
+						"$prop": "address"
+					},
+					"when": {
+						"$prop": "address"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "p",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "caption"
+					}
+				},
+				{
+					"kind": "rich",
+					"id": "notes",
+					"text": {
+						"$prop": "notes"
+					},
+					"when": {
+						"$prop": "notes"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"link": {
+						"$prop": "actionLink"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLink"
+					}
+				}
+			]
 		}
 	}
 }

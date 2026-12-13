@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * What each choice leaves, drawn: two to four choices, each a pair of open pots filled to their level, with the
+	 * What each choice leaves, drawn: up to four choices, each a pair of open pots filled to their level, with the
 	 * amount in words beneath. The drawing is for the eye alone; the words under it carry the same facts. With the
-	 * starting level marked, every later pot shows where the first choice stood, so what has gone is the gap. The
+	 * starting level marked, every later pot shows where the first choice stood, so a rise or fall is clear. The
 	 * choices stand side by side on a wide screen and one under another on a phone, each pair still side by side.
 	 */
 	import { has } from '../runtime/util.js';
@@ -14,6 +14,7 @@
 		firstLabel = 'Savings',
 		secondLabel = 'Pension',
 		items,
+		usePercentages = false,
 		showStart = false,
 		note = 'An example, before tax, charges and any growth.',
 		variant_tone = 'inverse',
@@ -28,18 +29,21 @@
 
 	/** How full a pot is, kept between empty and full. */
 	const level = (value) => Math.min(100, Math.max(0, Number(value) || 0));
+	const present = $derived(has(heading) || has(lead) || has(items) || has(note));
 	const start = $derived(items?.[0]);
 </script>
 
 {#snippet pot(full, was)}
 	<div class="pots__pot" style:--pots-level={`${level(full)}%`} style:--pots-start={`${level(was)}%`} aria-hidden="true">
-		{#if showStart && level(was) > level(full)}<span class="pots__start"></span>{/if}
 		<span class="pots__fill"></span>
+		{#if showStart && level(was) > 0 && level(was) !== level(full)}
+			<span class={['pots__start', level(was) < level(full) && 'pots__start--inside']}></span>
+		{/if}
 	</div>
 {/snippet}
 
 <section
-	class={['pots', 'so-section', `pots--tone-${variant_tone}`, so_o?.root, className]}
+	class={['pots', 'so-section', !present && 'pots--empty', `pots--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -56,12 +60,20 @@
 							<div class="pots__one">
 								{@render pot(item.first, start?.first)}
 								{#if has(firstLabel)}<p data-so-text={so_text?.('firstLabel')} class={['pots__label', so_o?.label]}>{firstLabel}</p>{/if}
-								{#if has(item.firstText)}<p data-so-text={so_text?.('items.firstText', item.id)} class={['pots__amount', so_o?.amount, so_oi?.[item.id]?.amount]}>{item.firstText}</p>{/if}
+								{#if !usePercentages && has(item.firstText)}
+									<p data-so-text={so_text?.('items.firstText', item.id)} class={['pots__amount', so_o?.amount, so_oi?.[item.id]?.amount]}>{item.firstText}</p>
+								{:else}
+									<p class={['pots__amount', so_o?.amount, so_oi?.[item.id]?.amount]}><bdi>{level(item.first)}%</bdi></p>
+								{/if}
 							</div>
 							<div class="pots__one">
 								{@render pot(item.second, start?.second)}
 								{#if has(secondLabel)}<p data-so-text={so_text?.('secondLabel')} class={['pots__label', so_o?.secondLabel]}>{secondLabel}</p>{/if}
-								{#if has(item.secondText)}<p data-so-text={so_text?.('items.secondText', item.id)} class={['pots__amount', so_o?.secondAmount, so_oi?.[item.id]?.secondAmount]}>{item.secondText}</p>{/if}
+								{#if !usePercentages && has(item.secondText)}
+									<p data-so-text={so_text?.('items.secondText', item.id)} class={['pots__amount', so_o?.secondAmount, so_oi?.[item.id]?.secondAmount]}>{item.secondText}</p>
+								{:else}
+									<p class={['pots__amount', so_o?.secondAmount, so_oi?.[item.id]?.secondAmount]}><bdi>{level(item.second)}%</bdi></p>
+								{/if}
 							</div>
 						</div>
 					</li>
@@ -77,9 +89,13 @@
 		padding-block: var(--so-space-2xl);
 		overflow-wrap: anywhere;
 	}
+	.pots:where(.pots--empty) {
+		padding-block: 0;
+	}
 	/* The colours the drawing uses, at no specificity, so each tone below sets its own. */
 	:where(.pots) {
 		--pots-fill: var(--so-color-brand);
+		--pots-on-fill: var(--so-color-on-brand);
 		--pots-line: var(--so-color-text);
 		--pots-quiet: var(--so-color-muted);
 	}
@@ -93,6 +109,7 @@
 	}
 	:where(.pots--tone-inverse) {
 		--pots-fill: var(--so-color-accent);
+		--pots-on-fill: var(--so-color-inverse);
 		--pots-line: var(--so-color-on-inverse);
 		--pots-quiet: var(--so-color-on-inverse);
 		background-color: var(--so-color-inverse);
@@ -100,6 +117,7 @@
 	}
 	.pots__inner {
 		display: grid;
+		container: pots / inline-size;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
 		width: 100%;
@@ -126,10 +144,14 @@
 		--pots-height: 1;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-xl) var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	.pots__list:where(:has(> :only-child)) {
+		max-width: 30rem;
+		width: 100%;
 	}
 	.pots__item {
 		display: grid;
@@ -158,7 +180,7 @@
 		grid-template-rows: subgrid;
 		row-gap: 0;
 	}
-	/* An open pot: two sides and a rounded foot. */
+	/* design-lint-allow literal-radius: a curved foot defines this open vessel in the drawing */
 	.pots__pot {
 		position: relative;
 		height: calc(9rem * var(--pots-height));
@@ -183,12 +205,17 @@
 		height: var(--pots-start);
 		border-block-start: 2px dashed var(--pots-line);
 	}
+	.pots__start:where(.pots__start--inside) {
+		border-color: var(--pots-on-fill);
+	}
 	.pots__label {
+		grid-row: 2;
 		color: var(--pots-quiet);
 		font-size: var(--so-text-body-size);
 		line-height: 1.35;
 	}
 	.pots__amount {
+		grid-row: 3;
 		font-family: var(--so-text-h3-family);
 		font-size: calc(var(--so-text-h3-size) * 0.94);
 		font-variant-numeric: lining-nums tabular-nums;
@@ -200,12 +227,11 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 	}
-	@media (min-width: 768px) {
+	@container pots (min-width: 42rem) {
 		.pots__list {
 			grid-auto-flow: column;
 			grid-auto-columns: minmax(0, 1fr);
 			grid-template-columns: none;
-			column-gap: var(--so-space-xl);
 		}
 		/* The names share a line and the pots stand on one shelf, however the names wrap. */
 		.pots__item {
@@ -213,9 +239,11 @@
 			grid-template-rows: subgrid;
 		}
 		.pots__title {
+			grid-row: 1;
 			align-self: end;
 		}
 		.pots__pair {
+			grid-row: 2;
 			column-gap: var(--so-space-sm);
 		}
 		.pots__pot {
@@ -223,16 +251,13 @@
 		}
 	}
 	/* Four choices stand two by two until there is room for all of them abreast. */
-	@media (min-width: 768px) and (max-width: 1099.98px) {
+	@container pots (42rem <= width < 64rem) {
 		.pots__list:where(:has(> :nth-child(4))) {
 			grid-auto-flow: row;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	@media (min-width: 1024px) {
-		.pots__list {
-			column-gap: var(--so-space-3xl);
-		}
+	@container pots (min-width: 56rem) {
 		.pots__pot {
 			height: calc(18rem * var(--pots-height));
 		}

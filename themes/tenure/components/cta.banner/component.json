@@ -184,7 +184,8 @@
 			"type": "string",
 			"label": "Their role",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"description": "Shown below the name, including when the portrait is left out."
 		}
 	},
 	"copyFields": [
@@ -691,6 +692,23 @@
 					"label": "A signed letter"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"contacts.label": {
+			"has": [
+				"contacts.value"
+			]
 		}
 	}
 }

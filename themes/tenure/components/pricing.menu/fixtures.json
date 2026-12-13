@@ -12,7 +12,12 @@
 					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 					"price": "$1,250",
 					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"tags": "First badge, Second badge, A longer third badge, 45 min"
+					"tags": "First badge, Second badge, A longer third badge, 45 min",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -20,7 +25,12 @@
 					"name": "Second item",
 					"price": "From $85",
 					"description": "A sentence or two about the second item.",
-					"tags": "Online"
+					"tags": "Online",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -28,7 +38,12 @@
 					"name": "Third item",
 					"price": "$12–$15",
 					"description": "A sentence or two about the third item.",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
@@ -36,7 +51,12 @@
 					"name": "Fourth item",
 					"price": "By quote",
 					"description": "A sentence or two about the fourth item.",
-					"tags": "45 min"
+					"tags": "45 min",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-5",
@@ -44,7 +64,12 @@
 					"name": "Fifth item",
 					"price": "",
 					"description": "A sentence or two about the fifth item.",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-6",
@@ -52,7 +77,12 @@
 					"name": "Sixth item",
 					"price": "$60",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-7",
@@ -60,7 +90,12 @@
 					"name": "Seventh item",
 					"price": "$70",
 					"description": "A sentence or two about the seventh item.",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-8",
@@ -68,7 +103,12 @@
 					"name": "Eighth item",
 					"price": "$80",
 					"description": "A sentence or two about the eighth item.",
-					"tags": "Online, 45 min"
+					"tags": "Online, 45 min",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -82,7 +122,12 @@
 					"name": "First item",
 					"price": "$10",
 					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"tags": "45 min",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -90,7 +135,12 @@
 					"name": "Second item",
 					"price": "$20",
 					"description": "A sentence or two about the second item.",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -98,7 +148,12 @@
 					"name": "Third item",
 					"price": "By quote",
 					"description": "A sentence or two about the third item.",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -112,7 +167,12 @@
 					"name": "First item",
 					"price": "$10",
 					"description": "A sentence or two about the first item.",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -142,10 +202,15 @@
 				{
 					"id": "guidance",
 					"name": "Guidance",
-					"price": "£220 an hour",
+					"price": "£220",
 					"category": "",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"period": "an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "grant",
@@ -153,7 +218,12 @@
 					"price": "£2,200",
 					"category": "",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "administration",
@@ -161,7 +231,12 @@
 					"price": "From £6,500",
 					"category": "",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"note": ""
@@ -182,7 +257,12 @@
 					"price": "Kostenvoranschlag",
 					"category": "Testamentsvollstreckung",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"note": ""
@@ -210,7 +290,12 @@
 					"price": "Kostenvoranschlag",
 					"category": "Testamentsvollstreckung",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"note": ""
@@ -238,7 +323,12 @@
 					"price": "Kostenvoranschlag",
 					"category": "Testamentsvollstreckung",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"note": ""
@@ -249,6 +339,1885 @@
 					"var:headingShare": 6
 				}
 			}
+		}
+	},
+	"no-categories": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Pension transfer review",
+					"price": "£650",
+					"description": "Whether moving a workplace pension is in your interest, with our reasons in writing.",
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Retirement income plan",
+					"price": "£900",
+					"description": "A year-by-year illustration of the income from each of your pensions.",
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Inheritance tax review",
+					"price": "£750",
+					"description": "An estimate based on what you own and what you owe, set out for your solicitor.",
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "",
+					"name": "Lasting power of attorney",
+					"price": "£400",
+					"description": "Two appointments to discuss your wishes and prepare the paperwork.",
+					"tags": "Registration extra",
+					"period": "per person",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"narrow-lines": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Insurance",
+					"name": "Checking a policy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy"
+					},
+					"price": "£250",
+					"period": "per policy",
+					"description": "",
+					"tags": "By appointment"
+				},
+				{
+					"id": "item-2",
+					"category": "Insurance",
+					"name": "Joint review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					},
+					"price": "£610",
+					"period": "",
+					"description": "",
+					"tags": "One meeting"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "First conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					},
+					"price": "No fee",
+					"period": "",
+					"description": "",
+					"tags": "Allow one hour"
+				},
+				{
+					"id": "item-4",
+					"category": " insurance ",
+					"name": "Review of an offer",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£420",
+					"period": "each",
+					"description": "",
+					"tags": "Fixed fee, in writing"
+				}
+			],
+			"compact": true,
+			"noteLabel": "What the fee includes"
+		},
+		"variants": {
+			"tone": "sheet"
+		}
+	},
+	"several-groups": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Insurance",
+					"name": "Checking a policy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy"
+					},
+					"price": "£250",
+					"period": "per policy",
+					"description": "",
+					"tags": "By appointment"
+				},
+				{
+					"id": "item-2",
+					"category": "Insurance",
+					"name": "Joint review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					},
+					"price": "£610",
+					"period": "",
+					"description": "",
+					"tags": "One meeting"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "First conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					},
+					"price": "No fee",
+					"period": "",
+					"description": "",
+					"tags": "Allow one hour"
+				},
+				{
+					"id": "item-4",
+					"category": " insurance ",
+					"name": "Review of an offer",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£420",
+					"period": "each",
+					"description": "",
+					"tags": "Fixed fee, in writing"
+				}
+			],
+			"compact": true
+		},
+		"variants": {
+			"layout": "summary"
+		}
+	},
+	"single-column": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Insurance",
+					"name": "Checking a policy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy"
+					},
+					"price": "£250",
+					"period": "per policy",
+					"description": "",
+					"tags": "By appointment"
+				},
+				{
+					"id": "item-2",
+					"category": "Insurance",
+					"name": "Joint review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					},
+					"price": "£610",
+					"period": "",
+					"description": "",
+					"tags": "One meeting"
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		}
+	},
+	"partial": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "First meeting",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "",
+					"period": "an hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£100",
+					"period": "per person",
+					"description": "A review with a partner.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£280",
+					"period": "",
+					"description": "",
+					"tags": "Last year"
+				},
+				{
+					"id": "item-4",
+					"category": "",
+					"name": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "",
+					"period": "",
+					"description": "",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "Our charges",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Retirement",
+					"name": "Pension transfer review",
+					"price": "£650",
+					"description": "Whether moving a workplace pension is in your interest, with our reasons in writing.",
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"noteLabel": "An empty note",
+			"note": ""
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"just-a-note": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"noteLabel": "Charges"
+		}
+	},
+	"just-a-figure": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"name": "Retirement income plan",
+					"price": "£900",
+					"description": "A year-by-year illustration of the income from each of your pensions.",
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": ""
+		},
+		"variants": {
+			"layout": "summary"
+		}
+	},
+	"linked-services": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Insurance",
+					"name": "Checking a policy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy"
+					},
+					"price": "£250",
+					"period": "per policy",
+					"description": "",
+					"tags": "By appointment"
+				},
+				{
+					"id": "item-2",
+					"category": "Insurance",
+					"name": "Joint review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					},
+					"price": "£610",
+					"period": "",
+					"description": "",
+					"tags": "One meeting"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "First conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					},
+					"price": "No fee",
+					"period": "",
+					"description": "",
+					"tags": "Allow one hour"
+				},
+				{
+					"id": "item-4",
+					"category": " insurance ",
+					"name": "Review of an offer",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£420",
+					"period": "each",
+					"description": "",
+					"tags": "Fixed fee, in writing"
+				}
+			],
+			"actionLabel": "Our other services",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"noteLabel": "Please note"
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+					"name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"price": "£9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+					"period": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+					"tags": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+					"description": "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Another",
+					"name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"price": "£9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+					"period": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+					"tags": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+					"description": "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"one-hundred": {
+		"props": {
+			"compact": true,
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Office 1",
+					"name": "Annual review 1",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£40",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "Office 1",
+					"name": "Annual review 2",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£80",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "Office 1",
+					"name": "Annual review 3",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£120",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "Office 1",
+					"name": "Annual review 4",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£160",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-5",
+					"category": "Office 1",
+					"name": "Annual review 5",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£200",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-6",
+					"category": "Office 1",
+					"name": "Annual review 6",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£240",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-7",
+					"category": "Office 1",
+					"name": "Annual review 7",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£280",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-8",
+					"category": "Office 1",
+					"name": "Annual review 8",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£320",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-9",
+					"category": "Office 1",
+					"name": "Annual review 9",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£360",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-10",
+					"category": "Office 1",
+					"name": "Annual review 10",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£400",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-11",
+					"category": "Office 2",
+					"name": "Annual review 11",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£440",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-12",
+					"category": "Office 2",
+					"name": "Annual review 12",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£480",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-13",
+					"category": "Office 2",
+					"name": "Annual review 13",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£520",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-14",
+					"category": "Office 2",
+					"name": "Annual review 14",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£560",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-15",
+					"category": "Office 2",
+					"name": "Annual review 15",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£600",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-16",
+					"category": "Office 2",
+					"name": "Annual review 16",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£640",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-17",
+					"category": "Office 2",
+					"name": "Annual review 17",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£680",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-18",
+					"category": "Office 2",
+					"name": "Annual review 18",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£720",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-19",
+					"category": "Office 2",
+					"name": "Annual review 19",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£760",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-20",
+					"category": "Office 2",
+					"name": "Annual review 20",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£800",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-21",
+					"category": "Office 3",
+					"name": "Annual review 21",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£840",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-22",
+					"category": "Office 3",
+					"name": "Annual review 22",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£880",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-23",
+					"category": "Office 3",
+					"name": "Annual review 23",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£920",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-24",
+					"category": "Office 3",
+					"name": "Annual review 24",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£960",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-25",
+					"category": "Office 3",
+					"name": "Annual review 25",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1000",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-26",
+					"category": "Office 3",
+					"name": "Annual review 26",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1040",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-27",
+					"category": "Office 3",
+					"name": "Annual review 27",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1080",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-28",
+					"category": "Office 3",
+					"name": "Annual review 28",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1120",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-29",
+					"category": "Office 3",
+					"name": "Annual review 29",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1160",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-30",
+					"category": "Office 3",
+					"name": "Annual review 30",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1200",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-31",
+					"category": "Office 4",
+					"name": "Annual review 31",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1240",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-32",
+					"category": "Office 4",
+					"name": "Annual review 32",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1280",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-33",
+					"category": "Office 4",
+					"name": "Annual review 33",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1320",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-34",
+					"category": "Office 4",
+					"name": "Annual review 34",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1360",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-35",
+					"category": "Office 4",
+					"name": "Annual review 35",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1400",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-36",
+					"category": "Office 4",
+					"name": "Annual review 36",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1440",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-37",
+					"category": "Office 4",
+					"name": "Annual review 37",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1480",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-38",
+					"category": "Office 4",
+					"name": "Annual review 38",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1520",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-39",
+					"category": "Office 4",
+					"name": "Annual review 39",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1560",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-40",
+					"category": "Office 4",
+					"name": "Annual review 40",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1600",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-41",
+					"category": "Office 5",
+					"name": "Annual review 41",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1640",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-42",
+					"category": "Office 5",
+					"name": "Annual review 42",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1680",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-43",
+					"category": "Office 5",
+					"name": "Annual review 43",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1720",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-44",
+					"category": "Office 5",
+					"name": "Annual review 44",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1760",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-45",
+					"category": "Office 5",
+					"name": "Annual review 45",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1800",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-46",
+					"category": "Office 5",
+					"name": "Annual review 46",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1840",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-47",
+					"category": "Office 5",
+					"name": "Annual review 47",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1880",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-48",
+					"category": "Office 5",
+					"name": "Annual review 48",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1920",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-49",
+					"category": "Office 5",
+					"name": "Annual review 49",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£1960",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-50",
+					"category": "Office 5",
+					"name": "Annual review 50",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2000",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-51",
+					"category": "Office 6",
+					"name": "Annual review 51",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2040",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-52",
+					"category": "Office 6",
+					"name": "Annual review 52",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2080",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-53",
+					"category": "Office 6",
+					"name": "Annual review 53",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2120",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-54",
+					"category": "Office 6",
+					"name": "Annual review 54",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2160",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-55",
+					"category": "Office 6",
+					"name": "Annual review 55",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2200",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-56",
+					"category": "Office 6",
+					"name": "Annual review 56",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2240",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-57",
+					"category": "Office 6",
+					"name": "Annual review 57",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2280",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-58",
+					"category": "Office 6",
+					"name": "Annual review 58",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2320",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-59",
+					"category": "Office 6",
+					"name": "Annual review 59",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2360",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-60",
+					"category": "Office 6",
+					"name": "Annual review 60",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2400",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-61",
+					"category": "Office 7",
+					"name": "Annual review 61",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2440",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-62",
+					"category": "Office 7",
+					"name": "Annual review 62",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2480",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-63",
+					"category": "Office 7",
+					"name": "Annual review 63",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2520",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-64",
+					"category": "Office 7",
+					"name": "Annual review 64",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2560",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-65",
+					"category": "Office 7",
+					"name": "Annual review 65",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2600",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-66",
+					"category": "Office 7",
+					"name": "Annual review 66",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2640",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-67",
+					"category": "Office 7",
+					"name": "Annual review 67",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2680",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-68",
+					"category": "Office 7",
+					"name": "Annual review 68",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2720",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-69",
+					"category": "Office 7",
+					"name": "Annual review 69",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2760",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-70",
+					"category": "Office 7",
+					"name": "Annual review 70",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2800",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-71",
+					"category": "Office 8",
+					"name": "Annual review 71",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2840",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-72",
+					"category": "Office 8",
+					"name": "Annual review 72",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2880",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-73",
+					"category": "Office 8",
+					"name": "Annual review 73",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2920",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-74",
+					"category": "Office 8",
+					"name": "Annual review 74",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£2960",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-75",
+					"category": "Office 8",
+					"name": "Annual review 75",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3000",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-76",
+					"category": "Office 8",
+					"name": "Annual review 76",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3040",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-77",
+					"category": "Office 8",
+					"name": "Annual review 77",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3080",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-78",
+					"category": "Office 8",
+					"name": "Annual review 78",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3120",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-79",
+					"category": "Office 8",
+					"name": "Annual review 79",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3160",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-80",
+					"category": "Office 8",
+					"name": "Annual review 80",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3200",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-81",
+					"category": "Office 9",
+					"name": "Annual review 81",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3240",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-82",
+					"category": "Office 9",
+					"name": "Annual review 82",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3280",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-83",
+					"category": "Office 9",
+					"name": "Annual review 83",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3320",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-84",
+					"category": "Office 9",
+					"name": "Annual review 84",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3360",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-85",
+					"category": "Office 9",
+					"name": "Annual review 85",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3400",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-86",
+					"category": "Office 9",
+					"name": "Annual review 86",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3440",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-87",
+					"category": "Office 9",
+					"name": "Annual review 87",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3480",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-88",
+					"category": "Office 9",
+					"name": "Annual review 88",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3520",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-89",
+					"category": "Office 9",
+					"name": "Annual review 89",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3560",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-90",
+					"category": "Office 9",
+					"name": "Annual review 90",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3600",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-91",
+					"category": "Office 10",
+					"name": "Annual review 91",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3640",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-92",
+					"category": "Office 10",
+					"name": "Annual review 92",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3680",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-93",
+					"category": "Office 10",
+					"name": "Annual review 93",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3720",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-94",
+					"category": "Office 10",
+					"name": "Annual review 94",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3760",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-95",
+					"category": "Office 10",
+					"name": "Annual review 95",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3800",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-96",
+					"category": "Office 10",
+					"name": "Annual review 96",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3840",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-97",
+					"category": "Office 10",
+					"name": "Annual review 97",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3880",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-98",
+					"category": "Office 10",
+					"name": "Annual review 98",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3920",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-99",
+					"category": "Office 10",
+					"name": "Annual review 99",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£3960",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-100",
+					"category": "Office 10",
+					"name": "Annual review 100",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "£4000",
+					"period": "per hour",
+					"description": "",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"arabic": {
+		"props": {
+			"eyebrow": "أتعابنا",
+			"heading": "خدمات لمرة واحدة",
+			"lead": "نتفق على الأتعاب قبل البدء بالعمل.",
+			"actionLabel": "مزيد من التفاصيل",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"category": "التخطيط",
+					"name": "مراجعة سنوية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					},
+					"price": "١٥٠٠",
+					"period": "لكل شخص",
+					"description": "",
+					"tags": "موعد واحد، في المكتب"
+				},
+				{
+					"id": "item-2",
+					"category": "التخطيط",
+					"name": "تقييم الخطة",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "$125–$250",
+					"period": "في الساعة",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "اللقاء الأول",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "مجاني",
+					"period": "",
+					"description": "",
+					"tags": "خمسون دقيقة"
+				}
+			],
+			"noteLabel": "تكاليف أخرى",
+			"note": "رسوم التسجيل منفصلة."
+		},
+		"lang": "ar"
+	},
+	"arabic-summary": {
+		"props": {
+			"eyebrow": "أتعابنا",
+			"heading": "خدمات لمرة واحدة",
+			"lead": "نتفق على الأتعاب قبل البدء بالعمل.",
+			"actionLabel": "مزيد من التفاصيل",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"category": "التخطيط",
+					"name": "مراجعة سنوية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					},
+					"price": "١٥٠٠",
+					"period": "لكل شخص",
+					"description": "",
+					"tags": "موعد واحد، في المكتب"
+				},
+				{
+					"id": "item-2",
+					"category": "التخطيط",
+					"name": "تقييم الخطة",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "$125–$250",
+					"period": "في الساعة",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "اللقاء الأول",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"price": "مجاني",
+					"period": "",
+					"description": "",
+					"tags": "خمسون دقيقة"
+				}
+			],
+			"noteLabel": "تكاليف أخرى",
+			"note": "رسوم التسجيل منفصلة."
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "summary",
+			"tone": "inverse"
 		}
 	}
 }

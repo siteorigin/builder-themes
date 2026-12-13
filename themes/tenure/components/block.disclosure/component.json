@@ -2,7 +2,7 @@
 	"componentId": "block.disclosure",
 	"contractVersion": 1,
 	"name": "Disclosure",
-	"description": "A required notice (general advice, investment risk, past performance, no client relationship from a form) with a label, under a hairline at a readable size. A block: place it beside the table, fees or form it qualifies.",
+	"description": "A readable notice to place beside a fee, figure, form or table. Add the date it applies from and a link to the full wording.",
 	"category": "content",
 	"tags": [
 		"disclosure",
@@ -18,7 +18,8 @@
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "Important information"
+			"default": "Important information",
+			"maxLength": 152
 		},
 		"text": {
 			"type": "string",
@@ -26,13 +27,15 @@
 			"default": "The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.",
 			"multiline": true,
 			"sampleDefault": true,
-			"description": "The notice as your regulator or professional body requires it. Replace the bracketed sample with your own wording."
+			"description": "Use the exact wording for your firm and the information next to it.",
+			"maxLength": 2400
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"description": "A link to the full wording, such as Read our risk disclosure."
+			"description": "A link to the full wording, such as Read our risk disclosure.",
+			"maxLength": 96
 		},
 		"link": {
 			"type": "link",
@@ -40,7 +43,16 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"description": "Shown when there is both a label and a destination."
+		},
+		"date": {
+			"label": "Date or version",
+			"group": "Notice",
+			"type": "string",
+			"default": "",
+			"description": "Include a description, such as “Effective from 1 June 2026”.",
+			"maxLength": 120
 		}
 	},
 	"parts": {
@@ -55,7 +67,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"maxWidth",
-				"gap"
+				"gap",
+				"hidden"
 			]
 		},
 		"label": {
@@ -82,6 +95,23 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date or version",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Label and date",
+			"styleControls": [
+				"gap",
+				"textAlign"
+			]
 		}
 	},
 	"variantAxes": {
@@ -93,6 +123,9 @@
 				"default": {
 					"label": "Under a rule"
 				},
+				"plain": {
+					"label": "On the page"
+				},
 				"muted": {
 					"label": "Linen"
 				},
@@ -100,11 +133,25 @@
 					"label": "Deep"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Label above"
+				},
+				"beside": {
+					"label": "Label in the margin"
+				}
+			}
 		}
 	},
 	"examples": [],
 	"copyFields": [
 		"label",
+		"date",
 		"text",
 		"linkLabel"
 	],
@@ -120,6 +167,20 @@
 					"tag": "p",
 					"text": {
 						"$prop": "label"
+					},
+					"when": {
+						"$prop": "label"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "date",
+					"tag": "p",
+					"text": {
+						"$prop": "date"
+					},
+					"when": {
+						"$prop": "date"
 					}
 				},
 				{
@@ -128,23 +189,107 @@
 					"tag": "p",
 					"text": {
 						"$prop": "text"
+					},
+					"when": {
+						"$prop": "text"
 					}
 				},
 				{
 					"kind": "link",
 					"id": "link",
-					"link": {
-						"$prop": "link"
-					},
 					"label": {
 						"$prop": "linkLabel"
 					},
+					"link": {
+						"$prop": "link"
+					},
 					"appearance": "text",
 					"when": {
-						"$prop": "linkLabel"
+						"$prop": "link"
 					}
 				}
 			]
 		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"disclosure"
+		],
+		"part": "root",
+		"rules": {
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"disclosure__intro"
+				],
+				"part": "intro",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"disclosure__label"
+						],
+						"part": "label",
+						"rules": {
+							"base": {
+								"textStyle": "text.eyebrow"
+							}
+						},
+						"text": {
+							"prop": "label"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"disclosure__date"
+						],
+						"part": "date",
+						"rules": {
+							"base": {
+								"textStyle": "text.small"
+							}
+						},
+						"text": {
+							"prop": "date"
+						}
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"disclosure__text"
+				],
+				"part": "text",
+				"rules": {
+					"base": {
+						"textStyle": "text.body"
+					}
+				},
+				"text": {
+					"prop": "text"
+				}
+			}
+		]
 	}
 }

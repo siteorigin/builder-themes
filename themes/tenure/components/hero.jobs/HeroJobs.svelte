@@ -13,11 +13,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Three of these are yours.',
+		heading = 'Who does what in a claim?',
 		headingLevel = 'h1',
-		lead = 'An example of a claim, from the first call to the last. The other eight are our work.',
+		lead = 'Here is how a claim moves from the first call to a decision, and when we need something from you.',
 		showBreadcrumbs = true,
 		items,
+		arrangement = 'auto',
 		theirLabel = 'You',
 		ourLabel = 'We',
 		note = 'The insurer decides every claim, and we cannot promise the outcome.',
@@ -25,6 +26,7 @@
 		primaryLink = null,
 		variant_tone = 'inverse',
 		so_text,
+		so_editing,
 		so_oi = undefined,
 		so_o = undefined,
 		so_id = undefined,
@@ -43,10 +45,13 @@
 	const jobs = $derived((Array.isArray(items) ? items : []).filter((item) => has(item?.text)));
 	/** With every job on one side there is nothing to set apart, so the row stays level. */
 	const shared = $derived(jobs.some((item) => item.yours === true) && jobs.some((item) => item.yours !== true));
+	const primary = $derived(has(primaryLabel) && (so_editing || has(primaryLink)));
+	const present = $derived(steps.length || has(heading) || jobs.length || has(lead) || has(note) || primary);
+	const inRows = $derived(arrangement === 'list' || jobs.length > 12 || jobs.length === 1);
 </script>
 
 <section
-	class={['jobs', 'so-section', `jobs--tone-${variant_tone}`, so_o?.root, className]}
+	class={['jobs', 'so-section', !present && 'jobs--empty', `jobs--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -70,8 +75,8 @@
 		{/if}
 		{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['jobs__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
 		{#if jobs.length}
-			<ol role="list" class={['jobs__row', !shared && 'jobs__row--level', so_o?.list]} style:--jobs-count={jobs.length}>
-				{#each items as item (item.id)}
+			<ol role="list" class={['jobs__row', !shared && 'jobs__row--level', inRows && 'jobs__row--stack', jobs.length > 6 && 'jobs__row--long', so_o?.list]} style:--jobs-count={jobs.length} style:--jobs-rows={Math.ceil(jobs.length / 2)}>
+				{#each items ?? [] as item (item.id)}
 					{#if has(item.text)}
 						<li class={['jobs__job', item.yours === true && 'jobs__job--yours']}>
 							{#if has(item.yours === true ? theirLabel : ourLabel)}<span class="jobs__who">{item.yours === true ? theirLabel : ourLabel}</span>{' '}{/if}
@@ -81,11 +86,11 @@
 				{/each}
 			</ol>
 		{/if}
-		{#if has(lead) || has(note) || has(primaryLabel)}
+		{#if has(lead) || has(note) || primary}
 			<div class={['jobs__foot', so_o?.foot]}>
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['jobs__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['jobs__note', so_o?.note]}>{note}</p>{/if}
-				{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance={variant_tone === 'inverse' ? 'light' : 'primary'} class={['jobs__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
+				{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['jobs__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
 			</div>
 		{/if}
 	</div>
@@ -177,7 +182,7 @@
 		--jobs-drop: 1;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: 3px;
+		row-gap: var(--so-space-2xs);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -206,7 +211,7 @@
 	.jobs__who {
 		min-width: 2.25rem;
 		font-size: var(--so-text-small-size);
-		font-weight: 600;
+		font-weight: var(--so-text-eyebrow-weight);
 		line-height: 1.2;
 	}
 	.jobs__text {
@@ -217,6 +222,9 @@
 		line-height: 1.15;
 	}
 
+	.jobs__text:where(:only-child) {
+		grid-column: 1 / -1;
+	}
 	.jobs__foot {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -264,7 +272,7 @@
 			font-size: calc(var(--so-text-display-size) * 1.5);
 		}
 		.jobs__foot {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 		}
 		:where(.jobs__foot) :global(.jobs__action) {
 			justify-self: start;
@@ -275,33 +283,43 @@
 			font-size: calc(var(--so-text-display-size) * 1.64);
 		}
 		/* Three rows, as the year on Home: the visitor's blocks take the first two, the firm's the last two. */
-		.jobs__row {
+		.jobs__row:where(:not(.jobs__row--stack)) {
 			grid-template-columns: repeat(var(--jobs-count), minmax(0, 1fr));
 			grid-template-rows: calc(4.5rem * var(--jobs-drop)) minmax(calc(9.5rem * var(--jobs-height)), auto) calc(4.5rem * var(--jobs-drop));
 			column-gap: var(--so-space-2xs);
 		}
-		.jobs__row:where(.jobs__row--level) {
+		.jobs__row:where(.jobs__row--level:not(.jobs__row--stack)) {
 			grid-template-rows: minmax(calc(14rem * var(--jobs-height)), auto);
 		}
-		.jobs__job {
+		:where(.jobs__row:not(.jobs__row--stack)) .jobs__job {
 			grid-row: 2 / span 2;
+			row-gap: var(--so-space-xs);
 			grid-template-columns: minmax(0, 1fr);
 			align-content: space-between;
 			margin-inline: 0;
 			padding: var(--so-space-xs);
 		}
-		.jobs__job:where(.jobs__job--yours) {
+		:where(.jobs__row:not(.jobs__row--stack)) .jobs__job:where(.jobs__job--yours) {
 			grid-row: 1 / span 2;
 			margin-inline: 0;
 		}
-		.jobs__job:where(.jobs__row--level .jobs__job) {
+		:where(.jobs__row:not(.jobs__row--stack)) .jobs__job:where(.jobs__row--level .jobs__job) {
 			grid-row: 1;
 		}
 		.jobs__text {
 			hyphens: auto;
 		}
-		.jobs__foot {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto;
+		.jobs__row:where(.jobs__row--stack.jobs__row--long) {
+			grid-auto-flow: column;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: repeat(var(--jobs-rows), auto);
+			column-gap: var(--so-grid-gutter);
 		}
+		.jobs__foot:where(:has(> :global(:nth-child(3)))) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+		}
+	}
+	.jobs:where(.jobs--empty) {
+		padding-block: 0;
 	}
 </style>

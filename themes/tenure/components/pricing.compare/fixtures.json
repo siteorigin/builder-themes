@@ -139,6 +139,11 @@
 					"target": ""
 				}
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "table",
+			"highlight": "two"
 		}
 	},
 	"one-item": {
@@ -169,9 +174,422 @@
 	"four-plans": {
 		"props": {
 			"planOne": {
-				"name": "Plan one",
-				"price": "$10",
-				"period": "per month",
+				"name": "Planning",
+				"price": "£1,800",
+				"period": "once",
+				"actionLabel": "Ask for a plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planTwo": {
+				"name": "Review",
+				"price": "£1,200",
+				"period": "a year",
+				"actionLabel": "Arrange a review",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planThree": {
+				"name": "Family",
+				"price": "From £2,400",
+				"period": "a year",
+				"actionLabel": "Ask about family meetings",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planFour": {
+				"name": "Private office",
+				"price": "From £4,800",
+				"period": "a year",
+				"actionLabel": "Meet the team",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				}
+			],
+			"highlightLabel": "Family advisory team"
+		},
+		"variants": {
+			"highlight": "four",
+			"tone": "sheet"
+		}
+	},
+	"linen-with-actions": {
+		"props": {
+			"planOne": {
+				"name": "Planning",
+				"price": "£1,800",
+				"period": "once",
+				"actionLabel": "Ask for a plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planTwo": {
+				"name": "Review",
+				"price": "£1,200",
+				"period": "a year",
+				"actionLabel": "Arrange a review",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planThree": {
+				"name": "Family",
+				"price": "From £2,400",
+				"period": "a year",
+				"actionLabel": "Ask about family meetings",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planFour": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"highlight": "two",
+			"layout": "table"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"words-instead": {
+		"props": {
+			"planOne": {
+				"name": "Planning",
+				"price": "£1,800",
+				"period": "once",
+				"actionLabel": "Ask for a plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planTwo": {
+				"name": "Review",
+				"price": "£1,200",
+				"period": "a year",
+				"actionLabel": "Arrange a review",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planThree": {
+				"name": "Family",
+				"price": "From £2,400",
+				"period": "a year",
+				"actionLabel": "Ask about family meetings",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planFour": {
+				"name": "Private office",
+				"price": "From £4,800",
+				"period": "a year",
+				"actionLabel": "Meet the team",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				}
+			],
+			"words": true
+		},
+		"variants": {
+			"highlight": "none"
+		}
+	},
+	"side-by-side": {
+		"props": {
+			"planOne": {
+				"name": "Planning",
+				"price": "£1,800",
+				"period": "once",
+				"actionLabel": "Ask for a plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planTwo": {
+				"name": "Review",
+				"price": "£1,200",
+				"period": "a year",
+				"actionLabel": "Arrange a review",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planThree": {
+				"name": "Family",
+				"price": "From £2,400",
+				"period": "a year",
+				"actionLabel": "Ask about family meetings",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planFour": {
+				"name": "Private office",
+				"price": "From £4,800",
+				"period": "a year",
+				"actionLabel": "Meet the team",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				}
+			],
+			"highlightLabel": "One meeting"
+		},
+		"variants": {
+			"highlight": "one",
+			"layout": "services"
+		}
+	},
+	"separate-services": {
+		"props": {
+			"planOne": {
+				"name": "Planning",
+				"price": "£1,800",
+				"period": "once",
+				"actionLabel": "Ask for a plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planTwo": {
+				"name": "Review",
+				"price": "£1,200",
+				"period": "a year",
+				"actionLabel": "Arrange a review",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planThree": {
+				"name": "Family",
+				"price": "From £2,400",
+				"period": "a year",
+				"actionLabel": "Ask about family meetings",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planFour": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"words": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"highlight": "three",
+			"layout": "services"
+		}
+	},
+	"no-plans": {
+		"props": {
+			"planOne": {
+				"name": "",
+				"price": "",
+				"period": "",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -179,9 +597,9 @@
 				}
 			},
 			"planTwo": {
-				"name": "Plan two",
-				"price": "$20",
-				"period": "per month",
+				"name": "",
+				"price": "",
+				"period": "",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -189,9 +607,9 @@
 				}
 			},
 			"planThree": {
-				"name": "Plan three",
-				"price": "$40",
-				"period": "per month",
+				"name": "",
+				"price": "",
+				"period": "",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -199,9 +617,319 @@
 				}
 			},
 			"planFour": {
-				"name": "Plan four",
-				"price": "$80",
-				"period": "per month",
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		}
+	},
+	"all-clear": {
+		"props": {
+			"planOne": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"eyebrow": "",
+			"lead": "",
+			"heading": "",
+			"note": ""
+		}
+	},
+	"single": {
+		"props": {
+			"planOne": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Family",
+				"price": "From £2,400",
+				"period": "a year",
+				"actionLabel": "Ask about family meetings",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planFour": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		},
+		"variants": {
+			"highlight": "three"
+		}
+	},
+	"no-middle": {
+		"props": {
+			"planOne": {
+				"name": "Planning",
+				"price": "£1,800",
+				"period": "once",
+				"actionLabel": "Ask for a plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planTwo": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Family",
+				"price": "From £2,400",
+				"period": "a year",
+				"actionLabel": "Ask about family meetings",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planFour": {
+				"name": "Private office",
+				"price": "From £4,800",
+				"period": "a year",
+				"actionLabel": "Meet the team",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"no-links": {
+		"props": {
+			"planOne": {
+				"name": "Planning",
+				"price": "£1,800",
+				"period": "once",
+				"actionLabel": "Ask for a plan",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Family",
+				"price": "From £2,400",
+				"period": "a year",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			}
+		}
+	},
+	"no-labels": {
+		"props": {
+			"differencesLabel": "",
+			"includedLabel": "",
+			"excludedLabel": "",
+			"highlightLabel": ""
+		}
+	},
+	"same-terms": {
+		"props": {
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "A named planner",
+					"detail": "The same person from the first meeting onwards",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"note-only-difference": {
+		"props": {
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "A written plan",
+					"detail": "",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Copies",
+					"detail": "On paper",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "One",
+					"twoNote": "Two",
+					"threeNote": "Two",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"sparse": {
+		"props": {
+			"planOne": {
+				"name": "Planning",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Review",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -210,104 +938,714 @@
 			},
 			"features": [
 				{
-					"id": "f1",
-					"feature": "First feature",
+					"id": "item-1",
+					"feature": "",
 					"detail": "",
 					"one": "included",
-					"oneNote": "",
 					"two": "included",
-					"twoNote": "",
 					"three": "included",
-					"threeNote": "",
 					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
 					"fourNote": ""
 				},
 				{
-					"id": "f2",
-					"feature": "Second feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "included",
-					"fourNote": ""
-				},
-				{
-					"id": "f3",
-					"feature": "Third feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "",
+					"id": "item-2",
+					"feature": "",
+					"detail": "A meeting at the end of the year",
+					"one": "text",
+					"two": "text",
 					"three": "text",
-					"threeNote": "A short note",
-					"four": "included",
-					"fourNote": ""
-				},
-				{
-					"id": "f4",
-					"feature": "Fourth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "",
-					"three": "excluded",
-					"threeNote": "",
 					"four": "text",
-					"fourNote": "A short note"
+					"oneNote": "In person",
+					"twoNote": "By phone",
+					"threeNote": "",
+					"fourNote": ""
 				}
 			]
-		},
-		"variants": {
-			"highlight": "four"
 		}
 	},
-	"linen-with-actions": {
+	"unbroken": {
 		"props": {
 			"planOne": {
-				"name": "Plan only",
-				"price": "[amount]",
+				"name": "Planning",
+				"price": "£1,800",
 				"period": "once",
-				"actionLabel": "Ask about a plan",
+				"actionLabel": "Ask for a plan",
 				"actionLink": {
 					"type": "url",
-					"target": "https://example.com/plan"
+					"target": "https://example.com/contact"
 				}
 			},
 			"planTwo": {
-				"name": "Ongoing advice",
-				"price": "[amount]",
+				"name": "Review",
+				"price": "£1,200",
 				"period": "a year",
-				"actionLabel": "Arrange a conversation",
+				"actionLabel": "Arrange a review",
 				"actionLink": {
 					"type": "url",
 					"target": "https://example.com/contact"
 				}
 			},
 			"planThree": {
-				"name": "Private office",
-				"price": "From [amount]",
+				"name": "Family",
+				"price": "From £2,400",
 				"period": "a year",
-				"actionLabel": "Request an introduction",
+				"actionLabel": "Ask about family meetings",
 				"actionLink": {
 					"type": "url",
-					"target": "https://example.com/intro"
+					"target": "https://example.com/contact"
 				}
-			}
-		},
-		"variants": {
-			"tone": "muted"
+			},
+			"planFour": {
+				"name": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+				"price": "€99999999999999999999999999999999999999999999999999999999999999",
+				"period": "TermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTerm",
+				"actionLabel": "AskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAskAsk",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"detail": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "A meeting",
+					"detail": "",
+					"one": "included",
+					"two": "text",
+					"three": "excluded",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "ReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReviewReview",
+					"threeNote": "",
+					"fourNote": ""
+				}
+			],
+			"differencesLabel": "WhereWhereWhereWhereWhereWhereWhereWhereWhereWhereWhereWhereWhereWhereWhereWhereWhere"
 		}
 	},
-	"deep": {
-		"props": {},
+	"thirty-rows": {
+		"props": {
+			"planOne": {
+				"name": "Planning",
+				"price": "£1,800",
+				"period": "once",
+				"actionLabel": "Ask for a plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planTwo": {
+				"name": "Review",
+				"price": "£1,200",
+				"period": "a year",
+				"actionLabel": "Arrange a review",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planThree": {
+				"name": "Family",
+				"price": "From £2,400",
+				"period": "a year",
+				"actionLabel": "Ask about family meetings",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planFour": {
+				"name": "Private office",
+				"price": "From £4,800",
+				"period": "a year",
+				"actionLabel": "Meet the team",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"features": [
+				{
+					"id": "row-1",
+					"feature": "Part 1 · A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-2",
+					"feature": "Part 2 · Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-3",
+					"feature": "Part 3 · A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-4",
+					"feature": "Part 4 · A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				},
+				{
+					"id": "row-5",
+					"feature": "Part 5 · A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-6",
+					"feature": "Part 6 · Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-7",
+					"feature": "Part 7 · A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-8",
+					"feature": "Part 8 · A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				},
+				{
+					"id": "row-9",
+					"feature": "Part 9 · A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-10",
+					"feature": "Part 10 · Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-11",
+					"feature": "Part 11 · A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-12",
+					"feature": "Part 12 · A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				},
+				{
+					"id": "row-13",
+					"feature": "Part 13 · A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-14",
+					"feature": "Part 14 · Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-15",
+					"feature": "Part 15 · A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-16",
+					"feature": "Part 16 · A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				},
+				{
+					"id": "row-17",
+					"feature": "Part 17 · A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-18",
+					"feature": "Part 18 · Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-19",
+					"feature": "Part 19 · A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-20",
+					"feature": "Part 20 · A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				},
+				{
+					"id": "row-21",
+					"feature": "Part 21 · A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-22",
+					"feature": "Part 22 · Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-23",
+					"feature": "Part 23 · A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-24",
+					"feature": "Part 24 · A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				},
+				{
+					"id": "row-25",
+					"feature": "Part 25 · A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-26",
+					"feature": "Part 26 · Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-27",
+					"feature": "Part 27 · A family meeting",
+					"detail": "If requested before the review",
+					"one": "excluded",
+					"two": "text",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "Quoted separately",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-28",
+					"feature": "Part 28 · A joint meeting with your accountant",
+					"detail": "Held in our office",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "text",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "On request",
+					"fourNote": ""
+				},
+				{
+					"id": "row-29",
+					"feature": "Part 29 · A written plan",
+					"detail": "Includes a copy for each of you",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "row-30",
+					"feature": "Part 30 · Annual review",
+					"detail": "By phone or in person",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "Book a separate review",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"arabic": {
+		"props": {
+			"eyebrow": "الخدمات",
+			"heading": "ما الذي يشمله كل مستوى؟",
+			"lead": "اختر مواعيد اللقاء ومن يحضر معك.",
+			"includedLabel": "متضمن",
+			"excludedLabel": "غير متضمن",
+			"highlightLabel": "مراجعة سنوية",
+			"differencesLabel": "عرض الاختلافات فقط",
+			"note": "نتفق على الأتعاب قبل بدء العمل.",
+			"planOne": {
+				"name": "الخطة",
+				"price": "١٬٢٠٠",
+				"period": "مرة واحدة",
+				"actionLabel": "احجز لقاء",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planTwo": {
+				"name": "المراجعة",
+				"price": "٢٬٤٠٠",
+				"period": "كل سنة",
+				"actionLabel": "اختر موعدًا",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "خطة مكتوبة",
+					"detail": "نسخة لكل شخص",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "لقاء سنوي",
+					"detail": "عبر الهاتف أو في المكتب",
+					"one": "excluded",
+					"two": "included",
+					"three": "text",
+					"four": "text",
+					"oneNote": "",
+					"twoNote": "في أي وقت",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "لقاء عائلي",
+					"detail": "عند الطلب",
+					"one": "text",
+					"two": "included",
+					"three": "text",
+					"four": "text",
+					"oneNote": "برسوم إضافية",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				}
+			]
+		},
+		"lang": "ar"
+	},
+	"arabic-words": {
+		"props": {
+			"eyebrow": "الخدمات",
+			"heading": "ما الذي يشمله كل مستوى؟",
+			"lead": "اختر مواعيد اللقاء ومن يحضر معك.",
+			"includedLabel": "متضمن",
+			"excludedLabel": "غير متضمن",
+			"highlightLabel": "مراجعة سنوية",
+			"differencesLabel": "عرض الاختلافات فقط",
+			"note": "نتفق على الأتعاب قبل بدء العمل.",
+			"planOne": {
+				"name": "الخطة",
+				"price": "١٬٢٠٠",
+				"period": "مرة واحدة",
+				"actionLabel": "احجز لقاء",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planTwo": {
+				"name": "المراجعة",
+				"price": "٢٬٤٠٠",
+				"period": "كل سنة",
+				"actionLabel": "اختر موعدًا",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "خطة مكتوبة",
+					"detail": "نسخة لكل شخص",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included",
+					"oneNote": "",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "لقاء سنوي",
+					"detail": "عبر الهاتف أو في المكتب",
+					"one": "excluded",
+					"two": "included",
+					"three": "text",
+					"four": "text",
+					"oneNote": "",
+					"twoNote": "في أي وقت",
+					"threeNote": "",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "لقاء عائلي",
+					"detail": "عند الطلب",
+					"one": "text",
+					"two": "included",
+					"three": "text",
+					"four": "text",
+					"oneNote": "برسوم إضافية",
+					"twoNote": "",
+					"threeNote": "",
+					"fourNote": ""
+				}
+			],
+			"words": true
+		},
+		"lang": "ar",
 		"variants": {
-			"tone": "inverse"
+			"layout": "services",
+			"tone": "muted"
 		}
 	}
 }

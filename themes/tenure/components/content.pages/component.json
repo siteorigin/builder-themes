@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"description": "An index of pages, two illustrated choices or a numbered table of contents. Choose the order. Each entry follows its page’s title, description and sharing image unless you set your own.",
 	"category": "content",
 	"tags": [
 		"portfolio",
@@ -15,19 +15,24 @@
 		"pages",
 		"work",
 		"teasers",
-		"listing"
+		"listing",
+		"contents",
+		"filter",
+		"documents"
 	],
 	"icon": "layout-list",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,7 +70,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 640
 		},
 		"items": {
 			"type": "list",
@@ -83,13 +89,15 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": ""
+					"default": "",
+					"maxLength": 220
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 700
 				},
 				"image": {
 					"type": "image",
@@ -102,7 +110,9 @@
 				"group": {
 					"type": "string",
 					"label": "Category",
-					"default": ""
+					"default": "",
+					"maxLength": 94,
+					"description": "Group pages under the same name. The filter appears once there are at least two categories."
 				}
 			},
 			"default": [],
@@ -115,6 +125,112 @@
 				"description": "description",
 				"image": "image"
 			}
+		},
+		"showPictures": {
+			"label": "Show pictures",
+			"group": "Page details",
+			"type": "boolean",
+			"default": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "contents"
+					}
+				}
+			]
+		},
+		"showDescriptions": {
+			"label": "Show descriptions",
+			"group": "Page details",
+			"type": "boolean",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "contents"
+					},
+					"value": false
+				}
+			]
+		},
+		"categoryFilter": {
+			"label": "Category filter",
+			"group": "Page details",
+			"type": "enum",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "buttons",
+					"label": "Buttons"
+				},
+				{
+					"value": "menu",
+					"label": "Dropdown"
+				},
+				{
+					"value": "none",
+					"label": "None"
+				}
+			],
+			"description": "Automatic switches to a dropdown for more than five categories."
+		},
+		"filterLabel": {
+			"label": "Filter label",
+			"group": "Category labels",
+			"type": "string",
+			"default": "",
+			"description": "Names the category controls for readers using assistive technology. Leave blank for the site language.",
+			"maxLength": 120,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "categoryFilter",
+						"equals": "none"
+					}
+				}
+			]
+		},
+		"allLabel": {
+			"label": "All pages label",
+			"group": "Category labels",
+			"type": "string",
+			"default": "",
+			"description": "The choice that shows every page. Leave blank for the site language.",
+			"maxLength": 120,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "categoryFilter",
+						"equals": "none"
+					}
+				}
+			]
+		},
+		"countLabel": {
+			"label": "Result count",
+			"group": "Category labels",
+			"type": "string",
+			"default": "",
+			"description": "Announced when the list changes. Use {count} for the number shown and {total} for the number of pages. Leave blank for the site language.",
+			"maxLength": 120,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "categoryFilter",
+						"equals": "none"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -200,6 +316,9 @@
 													"tag": "p",
 													"text": {
 														"$item": "description"
+													},
+													"when": {
+														"$prop": "showDescriptions"
 													}
 												}
 											]
@@ -259,19 +378,15 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Page list",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"gap"
 			]
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Entry",
 			"styleControls": [
 				"background",
 				"border",
@@ -279,44 +394,63 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card image",
+			"label": "Page picture",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
 				"radius",
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing",
-				"width"
+				"transitionEasing"
 			],
 			"list": "items"
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Page title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
 			"styleControls": [
 				"textStyle",
 				"color"
 			]
 		},
-		"cardText": {
-			"nodeId": "cardText",
-			"label": "Card description",
+		"number": {
+			"nodeId": "number",
+			"label": "Page numbers",
 			"styleControls": [
 				"textStyle",
-				"color",
-				"maxWidth"
+				"color"
 			]
 		}
 	},
@@ -327,13 +461,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},
@@ -347,8 +481,193 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"contents": {
+					"label": "Table of contents"
 				}
 			}
+		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"page-list",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"page-list__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"page-list__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"page-list__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"page-list__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"page-list__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"page-list__cards"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"page-list__card"
+								],
+								"part": "card",
+								"each": "items",
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"page-list__title"
+										],
+										"part": "cardTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "title"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"page-list__text"
+										],
+										"part": "cardText",
+										"rules": {
+											"base": {
+												"textStyle": "text.body",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "description"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"shownWhen": {
+		"items.title": {
+			"has": [
+				"items.pageLink"
+			]
+		},
+		"items.description": {
+			"has": [
+				"items.pageLink",
+				"showDescriptions",
+				"items.title"
+			]
 		}
 	}
 }

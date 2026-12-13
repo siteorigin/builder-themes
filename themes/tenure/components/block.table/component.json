@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is.",
+			"maxLength": 300
 		},
 		"table": {
 			"type": "table",
@@ -113,6 +114,28 @@
 			"type": "boolean",
 			"label": "Use the first column as row headings",
 			"default": false
+		},
+		"emptyText": {
+			"label": "If the table is empty",
+			"type": "string",
+			"default": "",
+			"description": "Shown until you add the first row.",
+			"maxLength": 300
+		},
+		"label": {
+			"label": "Scrolling area name",
+			"type": "string",
+			"default": "",
+			"description": "For screen readers when you leave the caption empty. Use the title of your table.",
+			"maxLength": 160
+		},
+		"note": {
+			"label": "Note below table",
+			"type": "string",
+			"default": "",
+			"description": "Use this for the source, date or units.",
+			"maxLength": 640,
+			"multiline": true
 		}
 	},
 	"parts": {
@@ -179,7 +202,7 @@
 	},
 	"variantAxes": {
 		"density": {
-			"label": "Density",
+			"label": "Row spacing",
 			"prop": "variant_density",
 			"default": "default",
 			"options": {
@@ -188,9 +211,49 @@
 				},
 				"compact": {
 					"label": "Compact"
+				},
+				"roomy": {
+					"label": "Roomy"
 				}
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"table-block"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"table-block__note"
+				],
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "note"
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"table-block__empty"
+				],
+				"rules": {
+					"base": {
+						"textStyle": "text.body"
+					}
+				},
+				"text": {
+					"prop": "emptyText"
+				}
+			}
+		]
+	}
 }

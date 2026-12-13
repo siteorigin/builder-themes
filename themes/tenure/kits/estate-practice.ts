@@ -18,10 +18,13 @@
  *                                                           help, questions, if you would rather not act
  *   /documents/                Documents to gather          static page: checklists for planning ahead and after a
  *                                                           death, printable lists
+ *   /visiting/                 Meeting us                   static page: visiting the office, a home visit or a call
  *   /fees/                     Fixed fees                   static page: who pays, planning and executor fees,
  *                                                           a worked grant bill, questions
  *   /people/                   People directory             collection `people` (structured), archive layout
  *   /people/<slug>/            Profile (3 entries)          collection `people`, entry layout
+ *   /search/                   Search                       static page, from the header
+ *   /privacy/                  Privacy notice               static page, from the form and footer
  *   /disclosures/              Disclosures                  static page, footer only (layout `tenure-disclosures`)
  *   /contact/                  Contact                      static page: the ledger, the form, the notice that it
  *                                                           makes no client relationship
@@ -30,14 +33,13 @@
  * services under it; Services; Fixed fees; People; the action "Book a consultation"), the footer (grouped, plus Disclosures), Home (the two
  * routes in the hero; the services and people lists are connected to their collections).
  *
- * Honest content: no client counts, years in practice, awards, testimonials or estate values. Fees are bracketed
- * amounts, and every regulated fact (the regulator, registration numbers, the complaints body) is a placeholder.
+ * No client counts, years in practice, awards, testimonials or estate values. Fees, people and places are examples.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, PRIVACY_LINE } from './shared';
-import { table } from '../defaults';
+import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, searchPage, PRIVACY_LINE } from './shared';
 import { clientDocument } from '../layouts/index';
 
 const PHONE = '+44 20 7946 0735';
@@ -61,8 +63,8 @@ const serviceId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
 const service = (slug: string) => ({ slug, entryId: serviceId(slug) });
 const serviceLink = (slug: string) => ({ type: 'entry', target: serviceId(slug) });
 
-/** A numbered stage of content.steps (its icon is not drawn in Tenure's design). */
-const step = (title: string, description: string, timing = '') => ({ icon: 'circle-check', title, timing, description });
+/** A stage of the process, with an optional time. */
+const step = (title: string, description: string, timing = '') => ({ title, timing, description });
 
 /** A person at the practice, as a People entry. */
 /** Where each person's own work is explained, beside the button on their profile. */
@@ -111,7 +113,7 @@ const find = (title: string, description: string) => ({ title, description });
 
 /** Each opening list takes its names and prices from the schedule it links to. */
 const feeSummary = ({ name, price, period }: { name: string; price: string; period: string }) => ({
-  category: '', name, price: period ? `${price} ${period}` : price, description: '', tags: ''
+  category: '', name, price, period, description: '', tags: '', link: null
 });
 const feeDetails = (text: string) => ({
   badge: '', pricePrefix: '', actionLabel: '', actionLink: null,
@@ -160,7 +162,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
     id: 'estate-practice',
     name: 'Wills and estates practice',
     description:
-      'For a wills, trusts and probate practice. Opens on “The violin goes to Ruth.” and two ways in: planning ahead, or after a death. With a calm page for the first days, help for executors, lists of documents to gather, fixed fees by who pays them, solicitor profiles and a form that asks where to meet.',
+      'For a wills, trusts and probate practice. “The violin goes to Ruth.” opens two paths for families planning ahead or settling an estate. Includes printable lists of documents, help for executors, a sample bill, solicitor profiles and a choice of where to meet.',
     siteTypes: ['business'],
     tags: ['wills', 'probate', 'estate planning', 'trusts', 'lasting power of attorney', 'estate administration', 'executor', 'solicitor', 'law firm'],
     variation: 'oxford-ink',
@@ -307,11 +309,12 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'What people ask before they begin',
+          openFirst: true,
           lead: 'If yours is not here, call us. We are glad to answer it.',
           items: [
-            { question: 'What happens if I never make a will?', answer: 'The law decides who inherits, in a fixed order. Someone you live with but have not married may receive nothing.' },
+            { question: 'What happens if I never make a will?', answer: 'Tell us who you would like to provide for. We can explain how your estate would pass without a will and where that differs from your wishes.' },
             { question: 'Can my children come to the meeting?', answer: 'They can come with you. We will also want some time with you alone, so that what we write down is yours.' },
-            { question: 'Am I too young to choose an attorney?', answer: 'No. It can only be made while you are able to make it, and nobody knows how long that will be. You can change it later.' }
+            { question: 'How do I choose an attorney?', answer: 'We can talk about the decisions you want help with, who you trust to make them and who could step in if that person is unavailable.' }
           ]
         }, muted),
         b.place('cta.banner', { ...consult('Ask Catherine where to start', 'She will tell you in one call which of these you need, what each would cost, and what can wait.'), primaryLabel: 'Write to Catherine', primaryLink: { type: 'email', target: 'catherine@ashbyestates.example' }, secondaryLabel: ACTION, secondaryLink: pageLink('contact'), portrait: sampleImage('p-catherine-ashby') }, closing)
@@ -357,15 +360,16 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           { variant: { tone: 'muted', layout: 'split', numbering: 'plain' } }
         ),
         b.place('faq.list', {
-          eyebrow: 'Questions',
+          eyebrow: '',
           heading: 'Questions families ask',
+          numbered: false,
           lead: 'If yours is not here, call us. We are glad to answer it.',
           items: [
-            { question: 'What if there is no will?', answer: 'The law decides who inherits and who can deal with the estate. We will explain who that is in your family and what they need to do.' },
-            { question: 'Can we use the money for the funeral?', answer: 'Usually, yes. Most banks will pay a funeral director’s bill from the person’s account before the grant.' },
+            { question: 'What if there is no will?', answer: 'Tell us what you know about the family and any papers you have found. We can help check for a will and explain who can deal with the estate if there is none.' },
+            { question: 'Can we use the money for the funeral?', answer: 'We can help you ask the bank whether it will pay the funeral director directly and what documents it needs.' },
             { question: 'Do we need a solicitor at all?', answer: 'Not always. A simple estate can often be settled by the family. We will say so if we think you can manage without us.' }
           ]
-        }),
+        }, { variant: { layout: 'ledger' } }),
         b.place('cta.banner', { ...consult('Talk to someone', 'Call or write when you are ready. The first conversation carries no charge, and nothing is decided in it.'), primaryLabel: `Call ${PHONE}`, primaryLink: tel, secondaryLabel: 'Write to us', secondaryLink: pageLink('contact') }, closing)
       ]),
 
@@ -439,7 +443,8 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             find('Any existing will', 'Or trust documents, so we can see what is already in place.')
           ],
           note: '',
-          printLabel: 'Print both lists'
+          printLabel: 'Print both lists',
+          printListsOnly: true
         }, { variant: { tone: 'muted', layout: 'sheet' }, anchor: 'planning-ahead' }),
         b.place('content.checklist', {
           heading: 'What an executor will need',
@@ -451,10 +456,55 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             find('Property and debts', 'The deeds or mortgage details, and any bills or loans in the person’s name.')
           ],
           note: '',
-          printLabel: ''
+          printLabel: 'Print both lists',
+          printListsOnly: true
         }, { variant: { tone: 'inverse', layout: 'sheet' }, anchor: 'after-a-death', overrides: { container: { base: { 'var:tabStart': 5 } } } }),
-        // The checklists sit in a linen section, which gives them the page's edges and the linen ending.
-        b.place('cta.banner', consult('Cannot find something?', 'Come anyway. We can write to the bank, the insurer or the land register for most of it.'), closing)
+        b.place('cta.banner', {
+          ...consult('Cannot find something?', 'Bring what you have. We can write to the bank or insurer with you.'),
+          secondaryLabel: 'Where we can meet', secondaryLink: pageLink('visiting')
+        }, closing)
+      ]),
+
+      kitPage({
+        key: 'visiting', title: 'Meeting us', route: '/visiting/',
+        description: 'How to arrange a home visit or a call with {siteName}, find the office and ask for help getting in.'
+      }, (b) => [
+        b.place('contact.meeting', {
+          eyebrow: 'By appointment',
+          heading: 'We can come to you',
+          headingLevel: 'h1',
+          lead: 'Tell us where you would feel most at ease. You can bring someone you trust or ask for time alone with your solicitor.',
+          duration: '', location: '',
+          actionLabel: ACTION, actionLink: pageLink('contact'),
+          linkLabel: 'What to bring', link: pageLink('documents'),
+          numbered: false,
+          agenda: [
+            { title: 'At home', text: 'Give us your town or village when we speak. We’ll check when we can visit and agree any travel cost with you first.' },
+            { title: 'By telephone', text: 'Choose a time when you can speak privately. Tell us which number to call and whether we may leave a message.' },
+            { title: 'At the office', text: 'We’ll meet you at the door. If you would like a ground-floor room or a little more time, ask when you book.' }
+          ]
+        }, { variant: { layout: 'plaque', tone: 'muted' }, name: 'Three ways to meet' }),
+        b.place('layout.split', {}, {
+          variant: { tone: 'default', divider: 'line' },
+          slots: {
+            opening: [b.text('arriving', 'h2', 'Finding the office', { styles: { textStyle: tok('text.h2') } })],
+            primary: [
+              b.text('door', 'p', 'Chapel Walk runs from the market square to the church. Our brass plate is on the blue door halfway along, opposite the bookshop.', { styles: { textStyle: tok('text.lead') } }),
+              b.text('side', 'p', 'For step-free access, use the side gate on Mill Lane. There’s a bell just inside the gate. If someone is dropping you off, this is the easier entrance.')
+            ],
+            // A fictional office has no map pin. The street address and a number to call are enough.
+            secondary: [b.place('block.map', {
+              title: 'Reception', address: OFFICE, caption: 'Monday to Friday, 9am to 5pm',
+              actionLabel: `Call ${PHONE}`, actionLink: tel
+            }, { variant: { view: 'address' } })],
+            closing: [b.place('block.disclosure', {
+              label: 'A change of plans',
+              text: 'If you cannot travel on the day, call reception. We can often keep the same time and speak by phone.',
+              linkLabel: 'Contact the practice', link: pageLink('contact')
+            }, { variant: { tone: 'plain', layout: 'beside' } })]
+          },
+          name: 'Address and access'
+        })
       ]),
 
       kitPage({ key: 'fees', title: 'Fixed fees', route: '/fees/', description: 'The fixed fees of {siteName} for wills, lasting powers of attorney and estate administration, with what each includes.' }, (b) => [
@@ -474,7 +524,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'summary', tone: 'muted' } }),
         b.place('pricing.menu', {
           heading: 'The estate pays',
-          lead: 'Executors pay nothing personally. Fees are before tax.',
+          lead: 'In this example we bill the estate. The figures below exclude tax.',
           actionLabel: 'What we do for executors',
           actionLink: { type: 'anchor', target: ESTATE_FEES.anchor },
           items: executorFees.map(feeSummary),
@@ -496,30 +546,25 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           noteLabel: 'What the estate pays to others',
           note: 'The estate pays at cost for the probate application, copies of the grant, searches and a surveyor’s valuation of the home if needed. We list each charge in your engagement letter.'
         }, { ...muted, anchor: ESTATE_FEES.anchor }),
-        b.place('data.table', {
-          eyebrow: '',
-          heading: 'A worked example for the grant alone',
-          lead: 'The estate has a home and a few bank accounts. There is no inheritance tax to pay. The executors want us to obtain the grant so they can finish the work themselves.',
-          caption: '',
-          table: table(
-            [{ label: 'Charge' }, { label: 'Amount', align: 'end' }],
-            [
-              { group: 'To our practice' },
-              ['Our fixed fee before tax', grantFee],
-              ['Tax on our fee at 20%, which we pass on to the tax office', '£440'],
-              { group: 'To the court' },
-              ['Probate application fee', '£300'],
-              ['Six copies of the grant at £10 each', '£60'],
-              { group: 'To the surveyor' },
-              ['Valuation of the home at cost, including any tax the surveyor charges', '£350'],
-              { group: 'In all' },
-              ['The estate pays', '£3,350']
-            ]
-          ),
-          levelColumn: '',
-          totals: true,
-          note: 'The estate pays every charge shown here. The executors pay nothing themselves. Court fees are paid as they fall due and listed in your engagement letter.'
-        }, { variant: { narrow: 'rows', measure: 'reading' } }),
+        b.place('pricing.statement', {
+          eyebrow: 'A worked example',
+          heading: 'The grant alone',
+          lead: 'The estate has a home and a few bank accounts. In this example there is no inheritance tax to pay. The executors ask us to obtain the grant so they can finish the work themselves.',
+          linkLabel: 'Help for executors',
+          link: pageLink('executors'),
+          reference: 'Illustrative charges',
+          items: [
+            { group: 'To our practice', label: 'Our fixed fee before tax', amount: grantFee },
+            { label: 'Tax on our fee', amount: '£440', detail: 'At 20% in this example, passed on to the tax office.' },
+            { group: 'To the court', label: 'Probate application fee', amount: '£300' },
+            { label: 'Six copies of the grant', amount: '£60', detail: 'Six copies at £10 each.' },
+            { group: 'To the surveyor', label: 'Valuation of the home', amount: '£350', detail: 'At cost, including any tax the surveyor charges.' }
+          ],
+          printLabel: 'Print the example',
+          totalLabel: 'The estate pays',
+          total: '£3,350',
+          note: 'In this example the estate pays every charge. The executors pay nothing themselves. We list the court fees in the engagement letter.'
+        }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',
@@ -533,6 +578,14 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         }),
         b.place('cta.banner', consult('Ask for a fixed quote', 'Tell us what you need. We confirm the fee in writing, and nothing is charged until you agree it.'), closing)
       ]),
+
+      searchPage('Search the practice', 'Look for a solicitor, a document or a guide to our work.', ['Wills', 'Executor services', 'Trusts', 'Fees']),
+
+      privacyPage({
+        opening, phone: PHONE, email: EMAIL, office: OFFICE,
+        question: 'Say where you would like to meet. You can leave that choice until we speak. If you are writing on behalf of someone else, give your own contact details.',
+        leaveOut: 'Please leave out names of beneficiaries, copies of a will and figures for an estate. We can discuss any papers you need when we arrange the meeting.'
+      }),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'How we are regulated, and how to raise a concern', lead: 'You should know this before you instruct us, and be able to find it again afterwards.' }, opening),
@@ -570,7 +623,10 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             eyebrow: '',
             heading: 'Book a consultation',
             headingLevel: 'h1',
-            contacts: contactItems({ phone: PHONE, email: EMAIL }).map(({ icon: _icon, ...item }) => item),
+            contacts: [
+              ...contactItems({ phone: PHONE, email: EMAIL }).map(({ icon: _icon, ...item }) => item),
+              { label: 'Before you book', value: 'Home visits and office access', link: pageLink('visiting') }
+            ],
             lead: 'We reply within one working day to arrange a time.',
             endpoint: '',
             accessKey: '',
@@ -719,7 +775,8 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           { label: 'Executor services', link: pageLink('executors'), sub: true },
           { label: 'Services', link: collectionLink('services') },
           { label: 'Fixed fees', link: pageLink('fees') },
-          { label: 'People', link: collectionLink('people') }
+          { label: 'People', link: collectionLink('people') },
+          { label: 'Meeting us', link: pageLink('visiting'), sub: true }
         ],
         ctaLabel: ACTION,
         phone: PHONE,
@@ -732,7 +789,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         disclosure: `${EXAMPLE_NOTICE} The information on this site is general information, not legal advice.`,
         columns: [
           ['Planning ahead', [{ label: 'Where to start', link: pageLink('planning-ahead') }, { label: 'Services', link: collectionLink('services') }, { label: 'Documents to gather', link: pageLink('documents') }, { label: 'Fixed fees', link: pageLink('fees') }]],
-          ['After a death', [{ label: 'When someone has died', link: pageLink('after-a-death') }, { label: 'Executor services', link: pageLink('executors') }, { label: 'People', link: collectionLink('people') }, { label: 'Contact', link: pageLink('contact') }]]
+          ['After a death', [{ label: 'When someone has died', link: pageLink('after-a-death') }, { label: 'Executor services', link: pageLink('executors') }, { label: 'People', link: collectionLink('people') }, { label: 'Meeting us', link: pageLink('visiting') }, { label: 'Contact', link: pageLink('contact') }]]
         ],
         phone: PHONE,
         email: EMAIL,

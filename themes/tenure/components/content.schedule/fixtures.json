@@ -29,13 +29,20 @@
 			"items": [
 				{
 					"id": "item-1",
-					"day": "",
-					"time": "9:00",
-					"title": "Only item",
-					"details": "",
-					"place": ""
+					"time": "10:30",
+					"title": "Review of your plan",
+					"details": "An hour with a planner.",
+					"place": "At our office"
 				}
-			]
+			],
+			"heading": "Your appointment",
+			"lead": "",
+			"eyebrow": "",
+			"zone": "Local time at the office"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
 		}
 	},
 	"full-list": {
@@ -367,6 +374,7 @@
 	"empty": {
 		"props": {
 			"eyebrow": "",
+			"heading": "",
 			"lead": "",
 			"items": []
 		}
@@ -393,6 +401,839 @@
 		},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"workshops": {
+		"props": {
+			"zone": "All times are UK time",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Thursday",
+					"time": "18:00",
+					"title": "Arrive, with tea and coffee",
+					"details": "",
+					"place": "The library, first floor"
+				},
+				{
+					"id": "item-2",
+					"day": "Thursday",
+					"time": "18:30–19:15",
+					"title": "Choosing a retirement date",
+					"details": "A planner takes one example and shows how the figures change when the date moves forward a year.",
+					"place": "",
+					"linkLabel": "Meet the speaker",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/speaker"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Thursday",
+					"time": "19:15–19:45",
+					"title": "Questions from the room",
+					"details": "Ask in the room or write a question on a card beforehand.",
+					"place": ""
+				},
+				{
+					"id": "item-4",
+					"day": "Saturday",
+					"time": "10:00–12:00",
+					"title": "Conversations with a planner",
+					"details": "Ask the office to set aside twenty minutes for you. You are welcome to bring someone.",
+					"place": "Meeting rooms, ground floor",
+					"linkLabel": "Book a seat",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "sheet"
+		}
+	},
+	"partial": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Meet the trustees",
+			"lead": "",
+			"pinDay": false,
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Wednesday",
+					"title": "At the main office",
+					"time": "14:10–15:20"
+				},
+				{
+					"id": "item-2",
+					"day": " wednesday  ",
+					"time": "17:00",
+					"details": "A short reception."
+				},
+				{
+					"id": "item-3",
+					"day": "Thursday"
+				},
+				{
+					"id": "item-4",
+					"day": "",
+					"title": "Final papers",
+					"linkLabel": "Not linked",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Wednesday",
+					"place": "Office hours by arrangement",
+					"linkLabel": "Ask for a call",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				}
+			]
+		}
+	},
+	"without-times": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Spring",
+					"title": "A family meeting",
+					"details": "We will agree who to invite and send you the agenda."
+				},
+				{
+					"id": "item-2",
+					"day": "Summer",
+					"title": "The next report"
+				},
+				{
+					"id": "item-3",
+					"day": "Autumn",
+					"title": "A meeting with the trustees"
+				}
+			],
+			"eyebrow": "A family office",
+			"heading": "Three dates to keep",
+			"lead": ""
+		}
+	},
+	"action-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": "Speak to the office",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "Register",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A session with a planner",
+					"linkLabel": "Read more"
+				}
+			]
+		}
+	},
+	"long-words": {
+		"props": {
+			"zone": "United Kingdom, online and at the office",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "ArrangementsfortheannualgatheringArrangementsfortheannualgatheringArrangementsfortheannualgathering",
+					"time": "10:30–11:30 British Summer Time",
+					"title": "SomeunusuallylongwordstotrythelayoutSomeunusuallylongwordstotrythelayoutSomeunusuallylongwordstotrythelayoutSomeunusuallylongwordstotrythelayout",
+					"details": "WherewegonextandwhowillbethereWherewegonextandwhowillbethereWherewegonextandwhowillbethereWherewegonextandwhowillbethere",
+					"place": "HarrowandlaneHarrowandlaneHarrowandlaneHarrowandlaneHarrowandlaneHarrowandlaneHarrowandlaneHarrowandlaneHarrowandlane",
+					"linkLabel": "RegistrationandtravelarrangementsRegistrationandtravelarrangements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"eyebrow": "At the office",
+			"heading": "A week of meetings",
+			"lead": "Each appointment lasts half an hour.",
+			"zone": "All times are local",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Monday",
+					"time": "09:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-2",
+					"day": "Monday",
+					"time": "09:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-3",
+					"day": "Monday",
+					"time": "10:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-4",
+					"day": "Monday",
+					"time": "10:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-5",
+					"day": "Monday",
+					"time": "11:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-6",
+					"day": "Monday",
+					"time": "11:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-7",
+					"day": "Monday",
+					"time": "12:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-8",
+					"day": "Monday",
+					"time": "12:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-9",
+					"day": "Monday",
+					"time": "13:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-10",
+					"day": "Monday",
+					"time": "13:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-11",
+					"day": "Monday",
+					"time": "14:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-12",
+					"day": "Monday",
+					"time": "14:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-13",
+					"day": "Monday",
+					"time": "15:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-14",
+					"day": "Monday",
+					"time": "15:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-15",
+					"day": "Monday",
+					"time": "16:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-16",
+					"day": "Monday",
+					"time": "16:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-17",
+					"day": "Tuesday",
+					"time": "09:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-18",
+					"day": "Tuesday",
+					"time": "09:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-19",
+					"day": "Tuesday",
+					"time": "10:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-20",
+					"day": "Tuesday",
+					"time": "10:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-21",
+					"day": "Tuesday",
+					"time": "11:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-22",
+					"day": "Tuesday",
+					"time": "11:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-23",
+					"day": "Tuesday",
+					"time": "12:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-24",
+					"day": "Tuesday",
+					"time": "12:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-25",
+					"day": "Tuesday",
+					"time": "13:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-26",
+					"day": "Tuesday",
+					"time": "13:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-27",
+					"day": "Tuesday",
+					"time": "14:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-28",
+					"day": "Tuesday",
+					"time": "14:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-29",
+					"day": "Tuesday",
+					"time": "15:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-30",
+					"day": "Tuesday",
+					"time": "15:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-31",
+					"day": "Tuesday",
+					"time": "16:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-32",
+					"day": "Tuesday",
+					"time": "16:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-33",
+					"day": "Wednesday",
+					"time": "09:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-34",
+					"day": "Wednesday",
+					"time": "09:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-35",
+					"day": "Wednesday",
+					"time": "10:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-36",
+					"day": "Wednesday",
+					"time": "10:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-37",
+					"day": "Wednesday",
+					"time": "11:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-38",
+					"day": "Wednesday",
+					"time": "11:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-39",
+					"day": "Wednesday",
+					"time": "12:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-40",
+					"day": "Wednesday",
+					"time": "12:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-41",
+					"day": "Wednesday",
+					"time": "13:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-42",
+					"day": "Wednesday",
+					"time": "13:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-43",
+					"day": "Wednesday",
+					"time": "14:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-44",
+					"day": "Wednesday",
+					"time": "14:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-45",
+					"day": "Wednesday",
+					"time": "15:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-46",
+					"day": "Wednesday",
+					"time": "15:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-47",
+					"day": "Wednesday",
+					"time": "16:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-48",
+					"day": "Wednesday",
+					"time": "16:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-49",
+					"day": "Thursday",
+					"time": "09:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-50",
+					"day": "Thursday",
+					"time": "09:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-51",
+					"day": "Thursday",
+					"time": "10:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-52",
+					"day": "Thursday",
+					"time": "10:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-53",
+					"day": "Thursday",
+					"time": "11:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-54",
+					"day": "Thursday",
+					"time": "11:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-55",
+					"day": "Thursday",
+					"time": "12:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-56",
+					"day": "Thursday",
+					"time": "12:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-57",
+					"day": "Thursday",
+					"time": "13:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-58",
+					"day": "Thursday",
+					"time": "13:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-59",
+					"day": "Thursday",
+					"time": "14:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-60",
+					"day": "Thursday",
+					"time": "14:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-61",
+					"day": "Thursday",
+					"time": "15:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-62",
+					"day": "Thursday",
+					"time": "15:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-63",
+					"day": "Thursday",
+					"time": "16:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-64",
+					"day": "Thursday",
+					"time": "16:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-65",
+					"day": "Friday",
+					"time": "09:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-66",
+					"day": "Friday",
+					"time": "09:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-67",
+					"day": "Friday",
+					"time": "10:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-68",
+					"day": "Friday",
+					"time": "10:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-69",
+					"day": "Friday",
+					"time": "11:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-70",
+					"day": "Friday",
+					"time": "11:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-71",
+					"day": "Friday",
+					"time": "12:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-72",
+					"day": "Friday",
+					"time": "12:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-73",
+					"day": "Friday",
+					"time": "13:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-74",
+					"day": "Friday",
+					"time": "13:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-75",
+					"day": "Friday",
+					"time": "14:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-76",
+					"day": "Friday",
+					"time": "14:30",
+					"title": "Trusts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-77",
+					"day": "Friday",
+					"time": "15:00",
+					"title": "Planning",
+					"place": "Library"
+				},
+				{
+					"id": "item-78",
+					"day": "Friday",
+					"time": "15:30",
+					"title": "Accounts",
+					"place": "First floor"
+				},
+				{
+					"id": "item-79",
+					"day": "Friday",
+					"time": "16:00",
+					"title": "Investments",
+					"place": "Library"
+				},
+				{
+					"id": "item-80",
+					"day": "Friday",
+					"time": "16:30",
+					"title": "Trusts",
+					"place": "First floor"
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أوقات العمل",
+			"heading": "متى يمكن أن نلتقي؟",
+			"lead": "يمكنك حضور اللقاء في مكتبنا أو عبر الهاتف.",
+			"zone": "جميع الأوقات بتوقيت لندن",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "يوم الثلاثاء",
+					"time": "09:00–10:30",
+					"title": "قبل اللقاء",
+					"details": "نجلس معكم لمعرفة ما تحتاجون إليه.",
+					"place": "المكتب الرئيسي"
+				},
+				{
+					"id": "item-2",
+					"day": "يوم الثلاثاء",
+					"time": "١١:٣٠–١٢:١٥",
+					"title": "أسئلة من الحاضرين",
+					"linkLabel": "سجّل الآن",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "يوم الأربعاء",
+					"time": "بعد الظهر",
+					"title": "اجتماع العائلة"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"arabic-columns": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أوقات العمل",
+			"heading": "متى يمكن أن نلتقي؟",
+			"lead": "يمكنك حضور اللقاء في مكتبنا أو عبر الهاتف.",
+			"zone": "جميع الأوقات بتوقيت لندن",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "يوم الثلاثاء",
+					"time": "09:00–10:30",
+					"title": "قبل اللقاء",
+					"details": "نجلس معكم لمعرفة ما تحتاجون إليه.",
+					"place": "المكتب الرئيسي"
+				},
+				{
+					"id": "item-2",
+					"day": "يوم الثلاثاء",
+					"time": "١١:٣٠–١٢:١٥",
+					"title": "أسئلة من الحاضرين",
+					"linkLabel": "سجّل الآن",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "يوم الأربعاء",
+					"time": "بعد الظهر",
+					"title": "اجتماع العائلة"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
 		}
 	}
 }

@@ -40,7 +40,7 @@
 		submitLabel = '',
 		successMessage = '',
 		errorMessage = '',
-		privacyNotice = [],
+		privacyNotice = [{ type: 'p', spans: [{ text: 'We use your details to reply to your enquiry. Ask the office for a copy of our privacy notice.' }] }],
 		nextSteps = 'A planner replies within one working day to arrange a first conversation, by telephone or at our office.',
 		redirect = null,
 		image = { src: null, alt: '' },
@@ -111,6 +111,7 @@
 	const direct = $derived((Array.isArray(contacts) ? contacts : []).filter((way) => has(way?.value) && /^(tel|mailto):/i.test(way.link?.href ?? '')));
 	/** What the introduction lists: every contact, except that a form not connected yet gives the direct ones in its notice. */
 	const listed = $derived((Array.isArray(contacts) ? contacts : []).filter((way) => ready || !direct.includes(way)));
+	const hasWords = $derived(has(eyebrow) || has(heading) || has(lead) || has(listed));
 	const noticeKind = $derived(!ready ? 'setup' : status);
 
 	// A file travels as one of the form's parts, which a form without one has no need of.
@@ -185,6 +186,13 @@
 		} catch {
 			return undefined;
 		}
+	}
+
+	// Keep the question visible and the control named even while its label is being edited.
+	function question(field, i) {
+		if (has(field.label)) return field.label;
+		if (has(field.placeholder)) return field.placeholder;
+		return has(field.name) ? field.name : fieldName(field, i);
 	}
 
 	function fieldName(field, i) {
@@ -400,7 +408,7 @@
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			rows="5"
-			placeholder={field.placeholder || undefined}
+			placeholder={has(field.label) && field.placeholder || undefined}
 			oninput={(event) => edited(i, event)}
 		></textarea>
 	{:else if field.type === 'select'}
@@ -417,7 +425,7 @@
 			oninput={(event) => edited(i, event)}
 		>
 			<!-- Empty, so a required question is not answered until a choice is picked; picked again, an optional one is cleared. -->
-			<option value="">{field.placeholder || text().formChoose}</option>
+			<option value="">{has(field.label) && field.placeholder || text().formChoose}</option>
 			{#each choicesOf(field) as choice (choice.key)}
 				<option value={choice.value} data-draft-choice={choice.id || undefined}>{choice.label}</option>
 			{/each}
@@ -441,6 +449,7 @@
 			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			type={INPUT_TYPES.includes(field.type) ? field.type : 'text'}
+			dir={VERBATIM.includes(field.type) || field.type === 'tel' ? 'ltr' : undefined}
 			name={names[i]}
 			data-field={i}
 			data-draft-field={field.id ?? i}
@@ -456,7 +465,7 @@
 			onfocus={field.type === 'date' ? () => (today = localDay()) : undefined}
 			spellcheck={VERBATIM.includes(field.type) ? 'false' : undefined}
 			autocapitalize={VERBATIM.includes(field.type) ? 'none' : undefined}
-			placeholder={field.placeholder || undefined}
+			placeholder={has(field.label) && field.placeholder || undefined}
 			oninput={(event) => edited(i, event)}
 			onblur={VERBATIM.includes(field.type) ? (event) => trimmed(i, event) : undefined}
 		/>
@@ -467,9 +476,9 @@
 	<div class={['so-form__inner', so_o?.container]}>
 		<!-- The introduction is one block, so on a wide screen the notice and the form beside it start at its top however
 		     long the heading runs. -->
-		{#if has(eyebrow) || has(heading) || has(lead) || has(image) || has(contacts)}<div class={['so-form__intro', variant_layout.startsWith('plaque') && 'so-form__intro--tone-inverse', so_o?.intro]}>
+		{#if hasWords || has(image)}<div class={['so-form__intro', variant_layout.startsWith('plaque') && 'so-form__intro--tone-inverse', so_o?.intro]}>
 		{#if has(image)}<SoImage {image} sizes="(min-width: 1024px) 42vw, 100vw" class={['so-form__picture', so_o?.picture]} />{/if}
-		<div class={['so-form__words', has(image) && 'so-form__words--pictured', so_o?.introText]}>
+		{#if hasWords}<div class={['so-form__words', has(image) && 'so-form__words--pictured', so_o?.introText]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 		{#if has(heading)}
@@ -491,7 +500,7 @@
 				</div>
 			{/each}
 		</dl>{/if}
-		</div></div>{/if}
+		</div>{/if}</div>{/if}
 		<!-- A form that cannot send yet says so before its fields, in the reading order too, not after they are filled in. -->
 		{#if !ready}{@render messages()}{/if}
 		<form
@@ -519,7 +528,7 @@
 					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 					     group is required: a required checkbox would have to be ticked itself. -->
 					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+						<legend class={['so-form__label', so_o?.label]}>{question(field, i)}{@render required(field)}</legend>
 						{#each choicesOf(field) as choice, j (choice.key)}
 							<label class={['so-form__option', i === 0 && variant_layout === 'doors' && so_o?.door]}>
 								<input
@@ -560,14 +569,14 @@
 								aria-describedby={describedBy(field, i)}
 								oninput={(event) => edited(i, event)}
 							/>
-							<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
+							<span class={['so-form__option-text', so_o?.label]}>{question(field, i)}{@render required(field)}</span>
 						</label>
 						{@render hint(field, i)}
 						{@render fieldError(i)}
 					</div>
 				{:else}
 					<div class="so-form__field">
-						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
+						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{question(field, i)}{@render required(field)}</label>
 						{@render control(field, i)}
 						{@render hint(field, i)}
 						{@render fieldError(i)}
@@ -903,6 +912,17 @@
 		color: var(--form-ink);
 	}
 
+	/* A notice may finish with a link on its own line. Leave inline links in the prose alone. */
+	:where(.so-form__after) :global(.so-form__privacy :where(p + p:has(> a:only-child))) {
+		margin-block-start: var(--so-space-2xs);
+	}
+	:where(.so-form__after) :global(.so-form__privacy :where(p + p > a:only-child)) {
+		display: inline-flex;
+		align-items: center;
+		max-width: 100%;
+		min-height: 2.75rem;
+	}
+
 	.so-form__messages {
 		display: grid;
 		max-width: 40rem;
@@ -1034,6 +1054,11 @@
 		text-underline-offset: 0.2em;
 		text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 	}
+	:where(.so-form__contact-value) :global(.so-form__contact-link:where([href^='tel:'], [href^='mailto:'])),
+	:where(.so-form__instead) :global(.so-form__instead-link) {
+		direction: ltr;
+		unicode-bidi: isolate;
+	}
 	@media (hover: hover) {
 		:where(.so-form__contact-value) :global(a.so-form__contact-link:where(:hover)) {
 			text-decoration-color: currentColor;
@@ -1090,10 +1115,10 @@
 	}
 	@media (min-width: 1024px) {
 		/* The wider space beside the panel belongs to the form's side, so the divider sits on one true gutter. */
-		:is(.so-form__form, .so-form__messages, .so-form__foot):where(.so-form--layout-plaque *) {
+		:is(.so-form__form, .so-form__messages--setup, .so-form__foot):where(.so-form--layout-plaque *) {
 			padding-inline-start: var(--so-grid-gutter);
 		}
-		:is(.so-form__form, .so-form__messages, .so-form__foot):where(.so-form--layout-plaque-end *) {
+		:is(.so-form__form, .so-form__messages--setup, .so-form__foot):where(.so-form--layout-plaque-end *) {
 			padding-inline-end: var(--so-grid-gutter);
 		}
 		.so-form__inner:where(.so-form--layout-plaque-end .so-form__inner) {
@@ -1102,7 +1127,7 @@
 		.so-form__intro:where(.so-form--layout-plaque-end .so-form__intro) {
 			grid-column: 2;
 		}
-		:is(.so-form__form, .so-form__messages, .so-form__foot):where(.so-form--layout-plaque-end *) {
+		:is(.so-form__form, .so-form__messages--setup, .so-form__foot):where(.so-form--layout-plaque-end *) {
 			grid-column: 1;
 		}
 		.so-form__inner:where(.so-form--layout-wide .so-form__inner) {
@@ -1420,6 +1445,23 @@
 		.so-form__field:where(.so-form--layout-letter .so-form__form > :is(:nth-child(1 of .so-form__field), :has(textarea, select), .so-form__choices)) {
 			grid-column: 1 / -1;
 		}
+	}
+
+	/* With no introduction the fields stand on their own, without a blank rail beside them. */
+	:where(.so-form__intro:not(:has(.so-form__words))) :global(.so-form__picture) {
+		margin: 0;
+	}
+	:where(.so-form--layout-default, .so-form--layout-plaque, .so-form--layout-plaque-end) .so-form__inner:where(:not(:has(.so-form__intro))) {
+		max-width: 40rem;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.so-form__inner:not(:has(.so-form__intro))) > :is(.so-form__form, .so-form__foot, .so-form__messages) {
+		grid-column: 1 / -1;
+		padding-inline: 0;
+		margin-block-start: 0;
+	}
+	:where(.so-form__inner:not(:has(.so-form__intro))) .so-form__status:where(.so-form__status--setup) {
+		margin-block-start: 0;
 	}
 
 	/* Doors: the answers to the first question stand side by side as round-headed doors, the circle to press their

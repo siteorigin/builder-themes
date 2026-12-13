@@ -1,31 +1,34 @@
 <script>
-	/**
-	 * Listen: the heading group in a start rail under an ink rule, the recording beside it as a ledger entry under its
-	 * own ink rule: the title in serif, who made it in small Inter, the browser's own player at full width, then the
-	 * transcript as a ruled disclosure with a thin plus, and a download link. Stacked on phones and tablets.
-	 *
-	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"). A library
-	 * recording is a file of the site, under its base path; an https:// address plays from where it is; with nothing to
-	 * play, no player shows. The transcript is a native disclosure, and only a library recording can be downloaded.
+	/** A recording and its liner notes share the same rule. Asking the browser to
+	 * wait for Play avoids fetching metadata for every episode on an index page.
 	 */
 	import { resolve } from '$app/paths';
-	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
+	import { has } from '../runtime/util.js';
 
 	let {
 		eyebrow = '',
-		heading = 'Listen',
+		heading = '',
 		headingLevel = 'h2',
 		lead = '',
 		title = '',
 		artist = '',
+		duration = '',
+		cover = { src: null, alt: '' },
 		audio = null,
-		transcript = [],
-		transcriptLabel = 'Transcript',
+		preload = 'none',
 		showDownload = false,
 		downloadLabel = 'Download',
+		transcript = [],
+		transcriptLabel = 'Transcript',
+		notesLabel = '',
+		notesLink = null,
+		variant_transcript = 'default',
 		variant_tone = 'default',
+		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -34,15 +37,24 @@
 		class: className = ''
 	} = $props();
 
-	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
-	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
-	// Only a library recording has a file name to save it under; the link downloads it rather than opening it.
-	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
+	const local = $derived(/^\/(?!\/)/.test(raw));
+	const src = $derived(local ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
+	const playable = $derived(!!src);
+	const name = $derived(has(title) ? title : has(heading) ? heading : has(artist) ? artist : undefined);
+	// A recording stored with the site has a file name and can be saved directly.
+	const download = $derived(showDownload && local && has(audio?.download) ? { href: raw, download: audio.download } : null);
+	const identity = $derived(has(title) || has(artist) || (playable && has(duration)) || has(cover?.src));
+	const notes = $derived(has(notesLabel) && has(notesLink));
+	const shown = $derived(playable || has(transcript) || so_editing);
+	const label = $derived(has(transcriptLabel) ? transcriptLabel : 'Transcript');
+	const empty = $derived(!hasIntro && !shown);
 </script>
 
 <section
-	class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]}
+	class={['audio', !empty && 'so-section', `audio--tone-${variant_tone}`, `audio--layout-${variant_layout}`, so_o?.root, className]}
+	hidden={empty}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['audio__inner', so_o?.container]}>
@@ -55,25 +67,58 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['audio__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(title) || has(artist) || src || has(transcript) || download}
-			<figure class={['audio__recording', so_o?.card]}>
-				{#if has(title) || has(artist)}
-					<figcaption class="audio__caption">
-						{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
-						{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
+		{#if shown}
+			<figure class={['audio__card', so_o?.card]}>
+				{#if identity}
+					<figcaption class="audio__identity">
+						{#if has(cover?.src)}
+							<div class="audio__cover">
+								<SoImage image={cover} sizes="auto, 128px" class={['audio__picture', so_o?.cover]} />
+							</div>
+						{/if}
+						{#if has(title) || has(artist) || (playable && has(duration))}
+							<div class="audio__credit">
+								{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
+								{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
+								{#if playable && has(duration)}
+									<span data-so-text={so_text?.('duration')} class={['audio__duration', so_o?.duration]}>{duration}</span>
+								{/if}
+							</div>
+						{/if}
 					</figcaption>
 				{/if}
-				{#if src}
-					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+				{#if playable}
+					<audio class={['audio__player', so_o?.player]} controls {preload} {src} aria-label={name}></audio>
+				{:else if so_editing}
+					<p class="audio__empty">Choose a recording in Assets or enter its web address.</p>
 				{/if}
 				{#if has(transcript)}
-					<details class="audio__transcript">
-						<summary data-so-text={so_text?.('transcriptLabel')} class={['audio__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
-						<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
-					</details>
+					{#snippet copy()}
+						<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__text', so_o?.transcript]} />
+					{/snippet}
+					{#if variant_transcript === 'text' || !playable}
+						<div class="audio__transcript">
+							<p data-so-text={so_text?.('transcriptLabel')} class={['audio__label', so_o?.transcriptLabel]}>{label}</p>
+							{@render copy()}
+						</div>
+					{:else}
+						<details class="audio__transcript" open={variant_transcript === 'open'}>
+							<summary data-so-text={so_text?.('transcriptLabel')} class={['audio__label', so_o?.transcriptLabel]}>{label}</summary>
+							{@render copy()}
+						</details>
+					{/if}
 				{/if}
-				{#if download}
-					<SoLink link={download} class={['audio__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+				{#if download || notes}
+					<div class="audio__links">
+						{#if download}
+							<SoLink data-so-text={so_text?.('downloadLabel')} link={download} appearance="text" class={['audio__link', so_o?.download]}>
+								{has(downloadLabel) ? downloadLabel : 'Download'}
+							</SoLink>
+						{/if}
+						{#if notes}
+							<SoLink data-so-text={so_text?.('notesLabel')} link={notesLink} appearance="text" class={['audio__link', so_o?.notes]}>{notesLabel}</SoLink>
+						{/if}
+					</div>
 				{/if}
 			</figure>
 		{/if}
@@ -81,19 +126,29 @@
 </section>
 
 <style>
-	/* The ground's colours, weightless, so each tone below overrides them. */
-	:where(.audio) {
-		--audio-rule: var(--so-color-border);
-		--audio-edge: var(--so-color-text);
+		:where(.audio) {
 		--audio-mark: var(--so-color-brand);
-		--audio-soft: var(--so-color-muted);
-		--audio-hover: var(--so-color-brand);
-	}
-	.audio {
-		align-content: center;
-		padding-block: var(--so-space-section);
+		--audio-quiet: var(--so-color-muted);
+		--audio-rule: var(--so-color-border);
 	}
 	:where(.audio--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look has a bright leaf to read from. The
+	   section's own colours are set again here, and everything drawn in it follows. */
+	:where(.audio--tone-sheet) {
+		--so-color-background: var(--so-color-on-inverse);
+		--so-color-surface: var(--so-color-on-inverse);
+		--so-color-surface-alt: color-mix(in srgb, var(--so-color-inverse) 8%, var(--so-color-on-inverse));
+		--so-color-text: var(--so-color-inverse);
+		--so-color-muted: color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-on-inverse));
+		--so-color-brand: var(--so-color-inverse);
+		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
+		--so-color-on-brand: var(--so-color-on-inverse);
+		--so-color-border: color-mix(in srgb, var(--so-color-inverse) 26%, var(--so-color-on-inverse));
+		--so-color-focus: var(--so-color-inverse);
+		--so-color-error: var(--so-color-inverse);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -102,34 +157,38 @@
 		color: var(--so-color-text);
 	}
 	:where(.audio--tone-inverse) {
-		--audio-rule: color-mix(in srgb, currentColor 20%, transparent);
-		--audio-edge: currentColor;
-		--audio-mark: var(--so-color-accent);
-		--audio-soft: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-		--audio-hover: var(--so-color-accent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--audio-mark: var(--so-color-accent);
+		--audio-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--audio-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
-
+	.audio {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		overflow-wrap: anywhere;
+		container: audio / inline-size;
+	}
 	.audio__inner {
 		--audio-split: 4;
-		display: flex;
-		flex-direction: column;
-		width: 100%;
-		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		display: grid;
+		align-items: start;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xl);
+		max-width: var(--so-container-reading);
 		margin-inline: auto;
-		padding-inline: var(--so-container-gutter);
 	}
 	.audio__intro {
+		border-block-start: 1px solid currentColor;
+		padding-block-start: var(--so-space-md);
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		max-width: 40em;
-		margin-block-end: var(--so-space-2xl);
 	}
 	.audio__eyebrow {
 		margin-block-end: var(--so-space-xs);
-		color: var(--audio-mark);
+		color: var(--gallery-mark);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
@@ -139,6 +198,7 @@
 	}
 	.audio__heading {
 		max-width: 18em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		font-weight: var(--so-text-h2-weight);
@@ -147,7 +207,6 @@
 	}
 	.audio__lead {
 		max-width: 34em;
-		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		font-weight: var(--so-text-lead-weight);
@@ -155,105 +214,154 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 
-	/* The recording: a ledger entry under an ink rule. */
-	.audio__recording {
+	.audio__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-md);
+	}
+
+	@container audio (min-width: 56rem) {
+		:where(.audio--layout-default) .audio__inner:where(:has(.audio__intro + .audio__card)) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--audio-split) / 12)) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			max-width: var(--so-container-content);
+		}
+	}
+	.audio__card {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
+		min-width: 0;
 		margin: 0;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid var(--audio-edge);
+		border-block-start: 1px solid currentColor;
+	}
+	/* Empty placements must also stay out of flex and grid layouts on export. */
+	.audio:where([hidden]) {
+		display: none;
+	}
+	.audio__identity {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-md);
+	}
+	.audio__credit {
+		flex: 1 1 min(11em, 55%);
+		display: grid;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.audio__cover {
+		flex: 0 0 min(7em, 30%);
+		overflow: hidden;
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.audio__cover) :global(.audio__picture) {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1;
+		object-fit: cover;
 	}
 	.audio__title {
+		max-width: 26em;
+		text-wrap: pretty;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
-	.audio__artist {
-		margin-block-start: var(--so-space-xs);
-		color: var(--audio-soft);
+	.audio__artist,
+	.audio__empty {
+		color: var(--audio-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 	}
+	.audio__duration {
+		color: var(--audio-mark);
+		font-variant-numeric: tabular-nums;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
 	.audio__player {
 		width: 100%;
+		min-width: 0;
 	}
-	/* The transcript: a ruled row that opens, a thin plus at its end. */
+	:where(.audio--tone-inverse) .audio__player {
+		color-scheme: dark;
+	}
 	.audio__transcript {
 		border-block: 1px solid var(--audio-rule);
 	}
-	.audio__summary {
+	.audio__label {
+		position: relative;
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: var(--so-space-md);
-		min-height: 3rem;
-		cursor: pointer;
-		list-style: none;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		font-weight: var(--so-text-eyebrow-weight);
-		line-height: var(--so-text-body-line-height);
-		letter-spacing: var(--so-text-body-tracking);
+		min-height: 44px;
+		padding-block: var(--so-space-sm);
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		font-weight: var(--so-text-button-weight);
+		line-height: var(--so-text-button-line-height);
+		letter-spacing: var(--so-text-button-tracking);
 	}
-	.audio__summary::-webkit-details-marker {
+	:where(summary).audio__label::-webkit-details-marker {
 		display: none;
 	}
-	.audio__summary::after {
-		content: '';
-		flex: none;
-		width: 0.875rem;
-		height: 0.875rem;
-		background:
-			linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-			linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+	:where(summary).audio__label {
+		list-style: none;
+		cursor: pointer;
+		padding-inline-end: var(--so-space-xl);
 	}
-	.audio__summary:where([open] > *)::after {
-		background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.audio__summary {
-			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
-		}
+	:where(summary:focus-visible).audio__label {
+		color: var(--audio-mark);
 	}
 	@media (hover: hover) {
-		.audio__summary:where(:hover) {
-			color: var(--audio-hover);
+		:where(summary:hover).audio__label {
+			color: var(--audio-mark);
 		}
 	}
-	:where(.audio__transcript) :global(.audio__transcript-text) {
-		max-width: 34em;
-		padding-block-end: var(--so-space-lg);
+	:where(summary).audio__label::before,
+	:where(summary).audio__label::after {
+		content: '';
+		position: absolute;
+		inset-inline-end: var(--so-space-xs);
+		width: 0.9em;
+		height: 2px;
+		background-color: var(--audio-mark);
 	}
-	:where(.audio__recording) :global(.audio__download) {
-		align-self: flex-start;
+	:where(summary).audio__label::after {
+		transform: rotate(90deg);
 	}
-
-	/* From desktop up, the intro hangs in a start rail under an ink rule, the frame in the wide column beside it. */
-	@media (min-width: 1024px) {
-		.audio__inner {
-			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--audio-split) / 12)) minmax(0, 1fr);
-			column-gap: var(--so-grid-gutter);
-			align-items: start;
+	:where([open] > summary).audio__label::after {
+		content: none;
+	}
+	:where(.audio__transcript) :global(.audio__text) {
+		max-width: var(--so-container-reading);
+		padding-block: var(--so-space-xs) var(--so-space-lg);
+	}
+	.audio__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs) var(--so-space-lg);
+	}
+	:where(.audio__links) :global(.audio__link) {
+		min-height: 44px;
+		max-width: 100%;
+	}
+	@media print {
+		.audio__transcript::details-content {
+			content-visibility: visible;
 		}
-		.audio__intro {
-			min-width: 0;
-			max-width: none;
-			margin-block-end: 0;
-			padding-block-start: var(--so-space-md);
-			border-block-start: 1px solid var(--audio-edge);
-		}
-		.audio__recording:where(.audio__inner > *) {
-			grid-column: 2;
-		}
-		.audio__recording:where(.audio__inner:not(:has(.audio__intro)) > *) {
-			grid-column: 1 / -1;
+		.audio__label::before,
+		.audio__label::after {
+			content: none;
 		}
 	}
 </style>

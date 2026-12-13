@@ -43,7 +43,7 @@ export const TENURE_PATTERNS: Pattern[] = [
   // Regulatory.
   pattern(
     { id: 'tenure-table-and-notice', name: 'Table with its notice', description: 'A ruled table with a level of risk in words and bars, and the risk warning in its notes line.', category: 'content', tags: ['table', 'disclosure', 'risk', 'notice', 'investments'] },
-    (b) => [b.place('data.table', { levelColumn: 'Risk' }, muted)]
+    (b) => [b.place('data.table', { levelColumn: 'Risk', noteLabel: 'Investment risk' }, { variant: { tone: 'muted', narrow: 'rows' } })]
   ),
   pattern(
     { id: 'tenure-registration', name: 'Registration and complaints', description: 'The firm’s registration as a ledger beside how to complain, every detail an example for the owner to replace.', category: 'content', tags: ['registration', 'regulatory', 'complaints', 'disclosures'] },

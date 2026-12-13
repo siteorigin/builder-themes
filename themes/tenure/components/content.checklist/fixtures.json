@@ -126,5 +126,512 @@
 				}
 			}
 		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"title": "Recent statements",
+					"description": "Banks, savings and pensions. One of each is enough."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"unfinished": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": " ",
+					"description": ""
+				},
+				{
+					"id": "item-2",
+					"title": "",
+					"description": "Bring any letters you have about the meeting."
+				},
+				{
+					"id": "item-3",
+					"title": "Your questions",
+					"description": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "sheet"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Before your first meeting",
+			"heading": "Collect papers for the family, the business and anyone you have asked to act for you",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Names and addresses",
+					"description": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Statements",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-3",
+					"title": "Notes for the meeting",
+					"description": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Pension letters",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-5",
+					"title": "Beneficiary forms",
+					"description": ""
+				},
+				{
+					"id": "item-6",
+					"title": "Your questions",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-7",
+					"title": "Names and addresses",
+					"description": ""
+				},
+				{
+					"id": "item-8",
+					"title": "Statements",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-9",
+					"title": "Notes for the meeting",
+					"description": ""
+				},
+				{
+					"id": "item-10",
+					"title": "Pension letters",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-11",
+					"title": "Beneficiary forms",
+					"description": ""
+				},
+				{
+					"id": "item-12",
+					"title": "Your questions",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-13",
+					"title": "Names and addresses",
+					"description": ""
+				},
+				{
+					"id": "item-14",
+					"title": "Statements",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-15",
+					"title": "Notes for the meeting",
+					"description": ""
+				},
+				{
+					"id": "item-16",
+					"title": "Pension letters",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-17",
+					"title": "Beneficiary forms",
+					"description": ""
+				},
+				{
+					"id": "item-18",
+					"title": "Your questions",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-19",
+					"title": "Names and addresses",
+					"description": ""
+				},
+				{
+					"id": "item-20",
+					"title": "Statements",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-21",
+					"title": "Notes for the meeting",
+					"description": ""
+				},
+				{
+					"id": "item-22",
+					"title": "Pension letters",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-23",
+					"title": "Beneficiary forms",
+					"description": ""
+				},
+				{
+					"id": "item-24",
+					"title": "Your questions",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				}
+			],
+			"printLabel": "Print a fresh copy of these lists to take with you to the meeting",
+			"progressLabel": "Number of documents you have found so far",
+			"resetLabel": "Clear all the marks on this list and start again",
+			"note": "Missing statements can follow after we meet."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "compact"
+		}
+	},
+	"compact": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Names and addresses",
+					"description": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Statements",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-3",
+					"title": "Notes for the meeting",
+					"description": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Pension letters",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				},
+				{
+					"id": "item-5",
+					"title": "Beneficiary forms",
+					"description": ""
+				},
+				{
+					"id": "item-6",
+					"title": "Your questions",
+					"description": "Include the original where you have it, or the name of the firm you can ask for a replacement."
+				}
+			],
+			"printLabel": "",
+			"resetLabel": ""
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "default"
+		}
+	},
+	"no-progress": {
+		"props": {
+			"showProgress": false
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "muted"
+		}
+	},
+	"quiet": {
+		"props": {
+			"showProgress": false,
+			"printLabel": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Proof of who you are",
+					"description": "A passport or driving licence."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "sheet"
+		}
+	},
+	"filed": {
+		"props": {
+			"eyebrow": "First appointment",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Proof of who you are",
+					"description": "A passport or driving licence."
+				},
+				{
+					"id": "item-2",
+					"title": "Recent statements",
+					"description": "Banks, savings and pensions. One of each is enough."
+				},
+				{
+					"id": "item-3",
+					"title": "Policies you already have",
+					"description": "The documents, or just the name of the company."
+				}
+			],
+			"note": "Leave anything you cannot find. We can ask for a copy together.",
+			"printLabel": "Print the lists",
+			"printListsOnly": true
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "muted"
+		}
+	},
+	"last-tab": {
+		"props": {
+			"eyebrow": "Meeting three",
+			"heading": "The things you might need when someone asks you to act for them",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Proof of who you are",
+					"description": "A passport or driving licence."
+				},
+				{
+					"id": "item-2",
+					"title": "Recent statements",
+					"description": "Banks, savings and pensions. One of each is enough."
+				},
+				{
+					"id": "item-3",
+					"title": "Policies you already have",
+					"description": "The documents, or just the name of the company."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:tabStart": 8
+				}
+			},
+			"list": {
+				"base": {
+					"var:titleShare": 10
+				}
+			}
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "default"
+		}
+	},
+	"override": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Proof of who you are",
+					"description": "A passport or driving licence."
+				},
+				{
+					"id": "item-2",
+					"title": "Recent statements",
+					"description": "Banks, savings and pensions. One of each is enough."
+				}
+			]
+		},
+		"overrides": {
+			"item": {
+				"base": {
+					"columnGap": "2rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "35rem"
+				}
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل اللقاء الأول",
+			"heading": "ماذا أحضر معي إلى الموعد؟",
+			"lead": "ضع علامة بجوار كل وثيقة تجدها. لا ترسل إلينا أي رقم حساب.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "الأسماء والعناوين",
+					"description": "قائمة بمن يهمهم الأمر."
+				},
+				{
+					"id": "item-2",
+					"title": "الوصية",
+					"description": "النسخة الأصلية إن توفرت."
+				},
+				{
+					"id": "item-3",
+					"title": "رسائل البنك",
+					"description": "رسالة حديثة من كل بنك."
+				}
+			],
+			"note": "إن لم تجد كل شيء، يمكنك الحضور بما لديك.",
+			"printLabel": "اطبع القائمة",
+			"progressLabel": "تم جمع",
+			"resetLabel": "مسح العلامات",
+			"printListsOnly": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "sheet"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:tabStart": 4
+				}
+			}
+		}
+	},
+	"arabic-lines": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل اللقاء الأول",
+			"heading": "ماذا أحضر معي إلى الموعد؟",
+			"lead": "ضع علامة بجوار كل وثيقة تجدها. لا ترسل إلينا أي رقم حساب.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "الأسماء والعناوين",
+					"description": "قائمة بمن يهمهم الأمر."
+				},
+				{
+					"id": "item-2",
+					"title": "الوصية",
+					"description": "النسخة الأصلية إن توفرت."
+				},
+				{
+					"id": "item-3",
+					"title": "رسائل البنك",
+					"description": "رسالة حديثة من كل بنك."
+				}
+			],
+			"note": "إن لم تجد كل شيء، يمكنك الحضور بما لديك.",
+			"printLabel": "",
+			"progressLabel": "تم جمع",
+			"resetLabel": "مسح العلامات",
+			"printListsOnly": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"take-notes": {
+		"props": {
+			"eyebrow": "Your first meeting",
+			"heading": "Two questions to take away",
+			"lead": "Leave a space for the answers.",
+			"progressLabel": "Asked",
+			"printLabel": "Print the questions",
+			"printListsOnly": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who will write the plan?"
+				},
+				{
+					"id": "item-2",
+					"title": "When can I expect it?"
+				}
+			],
+			"printLines": "three"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "compact"
+		}
+	},
+	"ruled-sheet": {
+		"props": {
+			"eyebrow": "Your first meeting",
+			"heading": "Two questions to take away",
+			"lead": "Leave a space for the answers.",
+			"progressLabel": "Asked",
+			"printLabel": "Print the questions",
+			"printListsOnly": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who will write the plan?"
+				},
+				{
+					"id": "item-2",
+					"title": "When can I expect it?"
+				}
+			],
+			"printLines": "five"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "sheet"
+		}
+	},
+	"one-line": {
+		"props": {
+			"eyebrow": "Your first meeting",
+			"heading": "Two questions to take away",
+			"lead": "Leave a space for the answers.",
+			"progressLabel": "Asked",
+			"printLabel": "Print the questions",
+			"printListsOnly": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who will write the plan?"
+				},
+				{
+					"id": "item-2",
+					"title": "When can I expect it?"
+				}
+			],
+			"printLines": "one"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
 	}
 }

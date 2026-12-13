@@ -73,7 +73,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'services', name: 'Services', description: 'An introduction, the services as a ruled list with who advises on each, and how the work runs.', category: 'services', tags: ['services', 'what we do', 'advice', 'planning'] }, (b) => [
     intro(b),
     b.place('features.grid', { eyebrow: '' }),
-    b.place('content.steps', {}, { variant: { tone: 'muted', layout: 'first' } }),
+    b.place('content.steps', {}, { variant: { tone: 'muted', layout: 'first', numbering: 'plain' } }),
     conversation(b)
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the firm’s story beside a picture, the people, and a way to begin.', category: 'about', tags: ['about', 'story', 'team', 'who we are', 'firm'] }, (b) => [
@@ -130,7 +130,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
   // The way the firm works.
   pageLayout(
     { id: 'tenure-approach', name: 'How we work', description: 'An introduction, the first meetings in order with the first on a deep panel, the yearly review that follows, the questions people ask and a way to begin.', category: 'services', tags: ['approach', 'process', 'how we work', 'steps', 'review'] },
-    (b) => [intro(b), b.place('content.steps', {}, { variant: { layout: 'first' } }), b.place('content.cycle', {}, muted), b.place('faq.list', {}), conversation(b)]
+    (b) => [intro(b), b.place('content.steps', {}, { variant: { layout: 'first', numbering: 'plain' } }), b.place('content.cycle', {}, muted), b.place('faq.list', {}), conversation(b)]
   ),
 
   // One service in depth, with the notice its figures need.
@@ -139,7 +139,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
     (b) => [
       intro(b, { eyebrow: 'Service' }),
       b.place('content.media', { eyebrow: 'Our approach', image: sampleImage('reading-corner'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
-      b.place('data.table', { eyebrow: 'Portfolios', heading: 'Five portfolios, one way of thinking', table: investmentTable(), levelColumn: 'Level of risk', levelWords: 'Lower, Medium, Higher' }, muted),
+      b.place('data.table', { eyebrow: 'Portfolios', heading: 'Five portfolios, one way of thinking', lead: 'Compare the aims and holdings behind each example.', table: investmentTable(), levelColumn: 'Level of risk', levelWords: 'Lower, Medium, Higher', noteLabel: 'Investment risk' }, { variant: { tone: 'muted', narrow: 'brief' } }),
       b.place('content.cycle', {
         eyebrow: 'Reviews',
         heading: 'How your portfolio is looked after',
@@ -181,10 +181,10 @@ export const TENURE_LAYOUTS: PageLayout[] = [
           heading: 'What needs doing first',
           lead: '',
           steps: [
-            { icon: 'circle-check', title: 'Register the death', timing: '', description: 'With the register office, usually within a few days. The doctor or hospital will explain how.' },
-            { icon: 'circle-check', title: 'Look for a will', timing: '', description: 'At home, with the family’s papers, or with the practice that wrote it. It may name the executors and any funeral wishes.' },
-            { icon: 'circle-check', title: 'Arrange the funeral', timing: '', description: 'With a funeral director. The cost can usually be paid from the estate once the bank is told.' },
-            { icon: 'circle-check', title: 'Keep things safe', timing: '', description: 'Lock the home, keep post and papers together, and tell close family. Nothing else is urgent.' }
+            { title: 'Register the death', timing: '', description: 'With the register office, usually within a few days. The doctor or hospital will explain how.' },
+            { title: 'Look for a will', timing: '', description: 'At home, with the family’s papers, or with the practice that wrote it. It may name the executors and any funeral wishes.' },
+            { title: 'Arrange the funeral', timing: '', description: 'With a funeral director. The cost can usually be paid from the estate once the bank is told.' },
+            { title: 'Keep things safe', timing: '', description: 'Lock the home, keep post and papers together, and tell close family. Nothing else is urgent.' }
           ]
         },
         { variant: { layout: 'first', numbering: 'plain' } }
@@ -196,10 +196,10 @@ export const TENURE_LAYOUTS: PageLayout[] = [
           heading: 'How an estate is settled',
           lead: 'Most estates take between six months and a year. We tell you what is happening at each stage.',
           steps: [
-            { icon: 'circle-check', title: 'Finding out what there is', timing: 'The first weeks', description: 'Writing to banks, pensions and insurers to value everything the person owned, and anything they owed.' },
-            { icon: 'circle-check', title: 'Applying for the grant', timing: 'Once the value is known', description: 'The legal permission for the executors to deal with the estate, with any tax account the estate needs.' },
-            { icon: 'circle-check', title: 'Settling debts and tax', timing: 'Once the grant is issued', description: 'Paying what the estate owes, and any tax, before anything is passed on.' },
-            { icon: 'circle-check', title: 'Passing it on', timing: 'When the debts and tax are settled', description: 'Distributing the estate as the will directs, with accounts showing every sum in and out.' }
+            { title: 'Finding out what there is', timing: 'The first weeks', description: 'Writing to banks, pensions and insurers to value everything the person owned, and anything they owed.' },
+            { title: 'Applying for the grant', timing: 'Once the value is known', description: 'The legal permission for the executors to deal with the estate, with any tax account the estate needs.' },
+            { title: 'Settling debts and tax', timing: 'Once the grant is issued', description: 'Paying what the estate owes, and any tax, before anything is passed on.' },
+            { title: 'Passing it on', timing: 'When the debts and tax are settled', description: 'Distributing the estate as the will directs, with accounts showing every sum in and out.' }
           ]
         },
         { variant: { tone: 'muted', layout: 'split' } }

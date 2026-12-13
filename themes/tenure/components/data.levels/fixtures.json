@@ -115,5 +115,236 @@
 		"variants": {
 			"tone": "default"
 		}
+	},
+	"single": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"heading": "Splitting a reserve of £10,000",
+			"secondLabel": "Repairs",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "At the outset",
+					"first": 30,
+					"second": 70,
+					"firstText": "£3,000",
+					"secondText": "£7,000"
+				}
+			],
+			"note": "Each pot holds up to £10,000.",
+			"showStart": true
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:potHeight": 0.5
+				}
+			}
+		}
+	},
+	"rise-and-fall": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Splitting a reserve of £10,000",
+			"secondLabel": "Repairs",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "At the outset",
+					"first": 30,
+					"second": 70,
+					"firstText": "£3,000",
+					"secondText": "£7,000"
+				},
+				{
+					"id": "item-2",
+					"title": "Move £1,500 into savings",
+					"first": 45,
+					"second": 55,
+					"firstText": "£4,500",
+					"secondText": "£5,500"
+				},
+				{
+					"id": "item-3",
+					"title": "Put £1,000 aside for repairs",
+					"first": 20,
+					"second": 80,
+					"firstText": "£2,000",
+					"secondText": "£8,000"
+				}
+			],
+			"note": "Each pot holds up to £10,000.",
+			"showStart": true
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:potHeight": 1.4
+				}
+			}
+		}
+	},
+	"percentages": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Splitting a reserve of £10,000",
+			"secondLabel": "Repairs",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "At the outset",
+					"first": 30,
+					"second": 70,
+					"firstText": "£3,000",
+					"secondText": "£7,000"
+				},
+				{
+					"id": "item-2",
+					"title": "Move £1,500 into savings",
+					"first": 45,
+					"second": 55,
+					"firstText": "£4,500",
+					"secondText": "£5,500"
+				},
+				{
+					"id": "item-3",
+					"title": "Put £1,000 aside for repairs",
+					"first": 20,
+					"second": 80,
+					"firstText": "£2,000",
+					"secondText": "£8,000"
+				}
+			],
+			"note": "Each pot holds up to £10,000.",
+			"showStart": true,
+			"usePercentages": true
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:potHeight": 1.6
+				}
+			}
+		}
+	},
+	"some-captions": {
+		"props": {
+			"heading": "Splitting a reserve of £10,000",
+			"secondLabel": "Repairs",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"first": 0,
+					"second": 100,
+					"firstText": "",
+					"secondText": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Split evenly between two separate accounts",
+					"first": 50,
+					"second": 50,
+					"firstText": "",
+					"secondText": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An extra £1,000 in savings",
+					"first": 60,
+					"second": 40,
+					"firstText": "",
+					"secondText": ""
+				}
+			],
+			"note": "Each pot holds up to £10,000.",
+			"showStart": true,
+			"firstLabel": ""
+		}
+	},
+	"one-point": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"heading": "A small change",
+			"firstLabel": "Now",
+			"secondLabel": "Later",
+			"note": "",
+			"usePercentages": true,
+			"showStart": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "On Monday",
+					"first": 1,
+					"second": 99,
+					"firstText": "",
+					"secondText": ""
+				},
+				{
+					"id": "item-2",
+					"title": "On Friday",
+					"first": 0,
+					"second": 100,
+					"firstText": "",
+					"secondText": ""
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "توزيع المدّخرات بين حسابين",
+			"firstLabel": "المنزل",
+			"secondLabel": "الدراسة",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "في البداية",
+					"first": 45,
+					"second": 55,
+					"firstText": "",
+					"secondText": ""
+				},
+				{
+					"id": "item-2",
+					"title": "بعد شهر",
+					"first": 65,
+					"second": 35,
+					"firstText": "",
+					"secondText": ""
+				},
+				{
+					"id": "item-3",
+					"title": "بعد عام",
+					"first": 30,
+					"second": 70,
+					"firstText": "",
+					"secondText": ""
+				}
+			],
+			"usePercentages": true,
+			"showStart": true,
+			"note": "الأرقام للتوضيح فقط."
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"note": "",
+			"lead": "",
+			"items": []
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A ruled table with named columns, for portfolios, fee schedules, review timetables and side-by-side comparisons, with figures in tabular numerals, an optional level column drawn as one to three filled bars beside its word, and a notes line beneath for a disclaimer. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"description": "Read a ruled table as entries on small screens, set two columns on facing pages or draw bands for a series of fees. The table keeps its headings, terms and links.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -26,13 +26,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Three portfolios, three levels of risk",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,15 +71,17 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Each is a long-term mix of shares and bonds. We recommend one only once we understand your plans and how you would feel if its value fell.",
+			"default": "These examples show how three portfolios differ in their mix of shares and bonds.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A short title for the table, read out before it and shown above it. Leave it empty when the heading names the table."
+			"description": "A short title for the table, read out before it and shown above it. Leave it empty when the heading names the table.",
+			"maxLength": 300
 		},
 		"table": {
 			"type": "table",
@@ -91,16 +95,16 @@
 					},
 					{
 						"id": "col_suits",
-						"label": "Suits someone who"
+						"label": "Main holdings"
 					},
 					{
 						"id": "col_shares",
-						"label": "Shares, roughly",
+						"label": "Shares",
 						"align": "end"
 					},
 					{
-						"id": "col_years",
-						"label": "Hold for at least",
+						"id": "col_bonds",
+						"label": "Bonds",
 						"align": "end"
 					},
 					{
@@ -119,22 +123,22 @@
 							],
 							"col_suits": [
 								{
-									"text": "wants steadier values and can accept slower growth"
+									"text": "Mostly bonds, with some shares"
 								}
 							],
 							"col_shares": [
 								{
-									"text": "20–40%"
-								}
-							],
-							"col_years": [
-								{
-									"text": "3 years"
+									"text": "30%"
 								}
 							],
 							"col_risk": [
 								{
 									"text": "Lower"
+								}
+							],
+							"col_bonds": [
+								{
+									"text": "70%"
 								}
 							]
 						}
@@ -149,22 +153,22 @@
 							],
 							"col_suits": [
 								{
-									"text": "wants growth and can sit through the occasional fall"
+									"text": "An even mix of shares and bonds"
 								}
 							],
 							"col_shares": [
 								{
-									"text": "40–60%"
-								}
-							],
-							"col_years": [
-								{
-									"text": "5 years"
+									"text": "50%"
 								}
 							],
 							"col_risk": [
 								{
 									"text": "Medium"
+								}
+							],
+							"col_bonds": [
+								{
+									"text": "50%"
 								}
 							]
 						}
@@ -179,29 +183,30 @@
 							],
 							"col_suits": [
 								{
-									"text": "can leave it alone through larger falls for more growth"
+									"text": "Mostly shares, with some bonds"
 								}
 							],
 							"col_shares": [
 								{
-									"text": "70–90%"
-								}
-							],
-							"col_years": [
-								{
-									"text": "10 years"
+									"text": "80%"
 								}
 							],
 							"col_risk": [
 								{
 									"text": "Higher"
 								}
+							],
+							"col_bonds": [
+								{
+									"text": "20%"
+								}
 							]
 						}
 					}
 				]
 			},
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "For facing sheets, use a label and two answers per row, with no group headings. For bands, align the final column to the end and use positive amounts in one currency. Other shapes keep the table."
 		},
 		"rowHeaders": {
 			"type": "boolean",
@@ -218,21 +223,57 @@
 			"type": "string",
 			"label": "Level column",
 			"default": "Risk",
-			"description": "The heading of a column whose cells say a level, written as it is in the table. Each of its cells that holds one of the level words draws that many filled bars before the word. Leave empty for none."
+			"description": "Copy a column heading to mark its plain values with bars. Linked or styled cells keep their formatting and turn the bars off for this column.",
+			"maxLength": 80
 		},
 		"levelWords": {
 			"type": "string",
 			"label": "Level words",
 			"default": "Lower, Medium, Higher",
-			"description": "The words for one, two and three bars, in order and separated by commas, such as “Low, Medium, High” or “Cautious, Balanced, Adventurous”."
+			"description": "Up to three different words for one, two and three bars. Separate them with commas.",
+			"maxLength": 300
 		},
 		"note": {
 			"type": "string",
 			"label": "Notes",
-			"default": "The value of investments can fall as well as rise, and you may get back less than you put in. The ranges are a guide, not a promise.",
+			"default": "These are illustrations. The value of investments can fall as well as rise.",
 			"multiline": true,
 			"description": "A line under the table for a disclaimer, a source or what the figures leave out.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 980,
+			"group": "Note"
+		},
+		"noteLabel": {
+			"label": "Note heading",
+			"group": "Note",
+			"type": "string",
+			"default": "",
+			"description": "A short heading above the note, such as “Sources” or “What this covers”.",
+			"maxLength": 96
+		},
+		"emptyText": {
+			"label": "If the table is empty",
+			"group": "Table",
+			"type": "string",
+			"default": "",
+			"description": "The text to show until the table has rows. Clear it to leave the space out.",
+			"maxLength": 300
+		},
+		"firstAnswer": {
+			"label": "Emphasise the first answer",
+			"group": "Comparison",
+			"type": "boolean",
+			"default": true,
+			"description": "Set the first pair of answers in large type.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "measure",
+						"equals": "facing"
+					}
+				}
+			]
 		}
 	},
 	"parts": {
@@ -253,14 +294,44 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--data-intro",
+					"label": "Introduction width",
+					"kind": "number",
+					"description": "The share of the twelve columns kept for the introduction beside the table.",
+					"min": 3,
+					"max": 6,
+					"default": 4,
+					"step": 1,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Quarter"
+						},
+						{
+							"value": 4,
+							"label": "Third"
+						},
+						{
+							"value": 5,
+							"label": "Two fifths"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"gap",
+				"paddingBlock"
 			]
 		},
 		"heading": {
@@ -285,6 +356,10 @@
 			"nodeId": "columnHead",
 			"label": "Column heading",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -293,6 +368,10 @@
 			"nodeId": "rowHead",
 			"label": "Row heading",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -301,6 +380,10 @@
 			"nodeId": "cell",
 			"label": "Cell",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -308,6 +391,102 @@
 		"note": {
 			"nodeId": "note",
 			"label": "Notes",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Table and notes",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
+			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"entryTitle": {
+			"nodeId": "entryTitle",
+			"label": "Entry heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"entryAmount": {
+			"nodeId": "entryAmount",
+			"label": "Entry amount",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"point": {
+			"nodeId": "point",
+			"label": "Comparison point",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"bandTitle": {
+			"nodeId": "bandTitle",
+			"label": "Band name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"bandAmount": {
+			"nodeId": "bandAmount",
+			"label": "Band amount",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"noteLabel": {
+			"nodeId": "noteLabel",
+			"label": "Note heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"message": {
+			"nodeId": "message",
+			"label": "Empty table message",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -336,39 +515,274 @@
 			}
 		},
 		"narrow": {
-			"label": "On phones",
+			"label": "Narrow screens",
 			"prop": "variant_narrow",
-			"default": "scroll",
+			"default": "rows",
 			"options": {
-				"scroll": {
-					"label": "The table, scrolling sideways"
-				},
 				"rows": {
-					"label": "One ruled entry per row"
+					"label": "Labelled entries"
 				},
 				"brief": {
-					"label": "A short entry per row, without column names"
+					"label": "Short entries"
+				},
+				"scroll": {
+					"label": "Scroll the table"
 				}
 			}
 		},
 		"measure": {
-			"label": "Width",
+			"label": "Table layout",
 			"prop": "variant_measure",
 			"default": "full",
 			"options": {
 				"full": {
-					"label": "The full width"
+					"label": "Full width"
 				},
 				"reading": {
-					"label": "The reading width, for a short table"
+					"label": "Beside the introduction"
 				},
 				"facing": {
-					"label": "Two facing sheets, for a comparison of two"
+					"label": "Two facing sheets"
 				},
 				"steps": {
-					"label": "Steps: each part a band as long as its amount"
+					"label": "Fee bands"
+				}
+			}
+		},
+		"density": {
+			"label": "Row spacing",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"noteLabel": {
+			"has": [
+				"note"
+			]
+		},
+		"levelWords": {
+			"has": [
+				"levelColumn"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and table",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"data-table",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"data-table__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"data-table__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"data-table__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"data-table__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"data-table__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"data-table__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"data-table__empty"
+								],
+								"part": "message",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "emptyText"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"data-table__foot"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"data-table__label"
+										],
+										"part": "noteLabel",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											},
+											"tone-sheet": {
+												"color": {
+													"token": "color.inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "noteLabel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"data-table__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"prop": "note"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

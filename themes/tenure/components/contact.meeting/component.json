@@ -1,0 +1,1152 @@
+{
+	"componentId": "contact.meeting",
+	"contractVersion": 1,
+	"name": "Meeting invitation",
+	"description": "Introduce a meeting, its host and the questions it will cover. Take bookings through your own link, list a set date or leave the time open.",
+	"category": "conversion",
+	"icon": "calendar-days",
+	"tags": [
+		"appointment",
+		"preparation",
+		"booking",
+		"office",
+		"event",
+		"consultation",
+		"agenda",
+		"host",
+		"call"
+	],
+	"properties": {
+		"eyebrow": {
+			"label": "Eyebrow",
+			"group": "Text",
+			"type": "string",
+			"default": "By appointment",
+			"maxLength": 96,
+			"sampleDefault": true
+		},
+		"heading": {
+			"label": "Heading",
+			"group": "Text",
+			"type": "string",
+			"default": "Your first meeting",
+			"maxLength": 220,
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "Bring your questions. You are welcome to bring someone with you, too.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 720
+		},
+		"fixedDate": {
+			"label": "Set date and time",
+			"group": "Appointment",
+			"type": "boolean",
+			"default": false,
+			"description": "Leave off for appointments arranged with each visitor."
+		},
+		"date": {
+			"label": "Day and date",
+			"group": "Appointment",
+			"type": "string",
+			"default": "",
+			"description": "Use the date format your visitors will recognise.",
+			"maxLength": 96,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "fixedDate",
+						"equals": true
+					}
+				}
+			]
+		},
+		"time": {
+			"label": "Start time",
+			"group": "Appointment",
+			"type": "string",
+			"default": "",
+			"description": "Include the time zone for an online meeting.",
+			"maxLength": 96,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "fixedDate",
+						"equals": true
+					}
+				}
+			]
+		},
+		"duration": {
+			"label": "Length and charge",
+			"group": "Appointment",
+			"type": "string",
+			"default": "One hour, no charge",
+			"description": "For example, “Half an hour, no charge”.",
+			"maxLength": 112,
+			"sampleDefault": true
+		},
+		"location": {
+			"label": "Where",
+			"group": "Appointment",
+			"type": "string",
+			"default": "At our office or by video",
+			"maxLength": 240,
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"portrait": {
+			"type": "image",
+			"label": "Portrait",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Host",
+			"description": "An optional square portrait of the person your visitor will meet."
+		},
+		"hostName": {
+			"label": "Name",
+			"group": "Host",
+			"type": "string",
+			"default": "",
+			"maxLength": 120
+		},
+		"role": {
+			"label": "Role",
+			"group": "Host",
+			"type": "string",
+			"default": "",
+			"maxLength": 132
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 96,
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 96,
+			"description": "Add a second way to get in touch, or a route to the host’s profile. Set both the words and the destination."
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
+		},
+		"agenda": {
+			"type": "list",
+			"label": "What to expect",
+			"itemLabel": "Point",
+			"group": "Agenda",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Point",
+					"default": "",
+					"maxLength": 128
+				},
+				"text": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"maxLength": 500,
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "The question you came with",
+					"text": "We start with the decision in front of you. There is no need to send statements ahead."
+				},
+				{
+					"id": "item-2",
+					"title": "How we could help",
+					"text": "We describe the work we would do, who would do it and how we would charge."
+				},
+				{
+					"id": "item-3",
+					"title": "What happens next",
+					"text": "We write down the next steps for you to take away and consider in your own time."
+				}
+			],
+			"sampleDefault": true,
+			"titleField": "title",
+			"max": 8
+		},
+		"numbered": {
+			"label": "Number each point",
+			"group": "Agenda",
+			"type": "boolean",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"prop": "fixedDate",
+						"equals": true
+					},
+					"value": false
+				}
+			]
+		},
+		"note": {
+			"label": "Closing note",
+			"group": "Agenda",
+			"type": "string",
+			"default": "",
+			"description": "For example, how to request a quieter room or another format.",
+			"maxLength": 640,
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"date",
+		"time",
+		"duration",
+		"location",
+		"portrait",
+		"hostName",
+		"role",
+		"actionLabel",
+		"linkLabel",
+		"agenda.title",
+		"agenda.text",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "invitation",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "when",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "date",
+									"tag": "p",
+									"text": {
+										"$prop": "date"
+									},
+									"when": {
+										"$prop": "fixedDate"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "time",
+									"tag": "p",
+									"text": {
+										"$prop": "time"
+									},
+									"when": {
+										"$prop": "fixedDate"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "duration",
+									"tag": "p",
+									"text": {
+										"$prop": "duration"
+									},
+									"when": {
+										"$prop": "duration"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "location",
+									"tag": "p",
+									"text": {
+										"$prop": "location"
+									},
+									"when": {
+										"$prop": "location"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "host",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "hostName",
+									"tag": "p",
+									"text": {
+										"$prop": "hostName"
+									},
+									"when": {
+										"$prop": "hostName"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "role",
+									"tag": "p",
+									"text": {
+										"$prop": "role"
+									},
+									"when": {
+										"$prop": "role"
+									}
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"link": {
+								"$prop": "actionLink"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLink"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "link",
+							"label": {
+								"$prop": "linkLabel"
+							},
+							"link": {
+								"$prop": "link"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "link"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "details",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "agenda",
+							"tag": "ol",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-agenda",
+									"list": "agenda",
+									"children": [
+										{
+											"kind": "element",
+											"id": "point",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "pointTitle",
+													"tag": "p",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "detail",
+													"tag": "p",
+													"text": {
+														"$item": "text"
+													},
+													"when": {
+														"$item": "text"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"invitationShare": {
+					"css": "--meeting-split",
+					"label": "Invitation width",
+					"kind": "number",
+					"description": "The share of twelve columns taken by the first side when the two sit side by side.",
+					"min": 4,
+					"max": 8,
+					"default": 6,
+					"step": 1,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Third"
+						},
+						{
+							"value": 5,
+							"label": "Two fifths"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 7,
+							"label": "Three fifths"
+						},
+						{
+							"value": 8,
+							"label": "Two thirds"
+						}
+					]
+				}
+			}
+		},
+		"invitation": {
+			"nodeId": "invitation",
+			"label": "Invitation",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"when": {
+			"nodeId": "when",
+			"label": "Time and place",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Day and date",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Start time",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"duration": {
+			"nodeId": "duration",
+			"label": "Length and charge",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"location": {
+			"nodeId": "location",
+			"label": "Place",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"host": {
+			"nodeId": "host",
+			"label": "Host",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"hostName": {
+			"nodeId": "hostName",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"columnGap",
+				"rowGap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Meeting plan",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			]
+		},
+		"agenda": {
+			"nodeId": "agenda",
+			"label": "Agenda",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"point": {
+			"nodeId": "point",
+			"label": "Point",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "agenda"
+		},
+		"pointTitle": {
+			"nodeId": "pointTitle",
+			"label": "Point title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "agenda"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "agenda"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Closing note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Invitation width",
+			"part": "container",
+			"variable": "invitationShare",
+			"between": [
+				"invitation",
+				"details"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Linen"
+				},
+				"inverse": {
+					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Invitation",
+			"prop": "variant_layout",
+			"default": "plaque",
+			"options": {
+				"plaque": {
+					"label": "Deep plaque"
+				},
+				"open": {
+					"label": "On the page"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		},
+		"date": {
+			"has": [
+				"fixedDate"
+			]
+		},
+		"time": {
+			"has": [
+				"fixedDate"
+			]
+		}
+	},
+	"clippedPictures": [
+		"portrait"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"meeting",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"meeting__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"meeting__invitation"
+						],
+						"part": "invitation",
+						"rules": {
+							"layout-plaque": {
+								"background": {
+									"token": "color.inverse"
+								},
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"meeting__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									},
+									"layout-plaque": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"meeting__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"meeting__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"meeting__when"
+								],
+								"part": "when",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"meeting__date"
+										],
+										"part": "date",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"prop": "date"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"meeting__time"
+										],
+										"part": "time",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"prop": "time"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"meeting__duration"
+										],
+										"part": "duration",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"prop": "duration"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"meeting__location"
+										],
+										"part": "location",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"prop": "location"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"meeting__host"
+								],
+								"part": "host",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"meeting__name"
+										],
+										"part": "hostName",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"prop": "hostName"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"meeting__role"
+										],
+										"part": "role",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"prop": "role"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"meeting__details"
+						],
+						"part": "details",
+						"children": [
+							{
+								"tag": "ol",
+								"classes": [
+									"meeting__agenda"
+								],
+								"part": "agenda",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"meeting__point"
+										],
+										"part": "point",
+										"each": "agenda",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"meeting__title"
+												],
+												"part": "pointTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"meeting__detail"
+												],
+												"part": "detail",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "text"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"meeting__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

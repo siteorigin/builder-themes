@@ -1,29 +1,36 @@
 <script>
-	/**
-	 * Split layout: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components, on the site's grid from tablet up, Primary taking its share of twelve columns (scaled to the site's
-	 * column count) beside Secondary, either side. A hairline can stand in the gutter between them, and Secondary can
-	 * stay in view while a longer Primary scrolls. Phones keep Primary on top.
+	/** An opening and a closing span the pair. Only the columns share a
+	 * grid, so a pinned column stops before the closing and the hairline
+	 * measures the whole row. Primary comes first in the reading order.
 	 */
 	let {
+		variant_spacing = 'default',
+		variant_stack = 'tablet',
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
 		variant_side = 'start',
+		slot_opening = undefined,
 		slot_primary = undefined,
 		slot_secondary = undefined,
+		slot_closing = undefined,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const empty = $derived(!so_editing && !slot_primary && !slot_secondary && !slot_opening && !slot_closing);
 </script>
 
 <section
 	class={[
 		'split',
-		'so-section',
+		!empty && 'so-section',
+		'split--spacing-' + variant_spacing,
+		'split--stack-' + variant_stack,
 		`split--tone-${variant_tone}`,
 		`split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
@@ -31,15 +38,34 @@
 		so_o?.root,
 		className
 	]}
+	hidden={empty}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['split__container', so_o?.container]}>
-		<div class={['split__primary', so_o?.primary]}>
-			{@render slot_primary?.()}
-		</div>
-		<div class={['split__secondary', so_o?.secondary]}>
-			{@render slot_secondary?.()}
-		</div>
+	<div class={['split__frame', so_o?.frame]}>
+		{#if slot_opening}
+			<div class={['split__opening', so_o?.opening]}>
+				{@render slot_opening()}
+			</div>
+		{/if}
+		{#if slot_primary || slot_secondary}
+			<div class={['split__container', so_o?.container]}>
+				{#if slot_primary}
+					<div class={['split__primary', so_o?.primary]}>
+						{@render slot_primary()}
+					</div>
+				{/if}
+				{#if slot_secondary}
+					<div class={['split__secondary', so_o?.secondary]}>
+						{@render slot_secondary()}
+					</div>
+				{/if}
+			</div>
+		{/if}
+		{#if slot_closing}
+			<div class={['split__closing', so_o?.closing]}>
+				{@render slot_closing()}
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -51,6 +77,7 @@
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
+		overflow-wrap: anywhere;
 	}
 	:where(.split--tone-default) {
 		background-color: var(--so-color-background);
@@ -83,25 +110,61 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.split:where([hidden]) {
+		display: none;
+	}
+	.split:where(.split--spacing-compact) {
+		padding-block: calc(var(--so-space-section) * 0.6);
+	}
+	.split:where(.split--spacing-spacious) {
+		padding-block: calc(var(--so-space-section) * 1.5);
+	}
+	.split:where(.split--spacing-none) {
+		padding-block: 0;
+	}
+	.split__frame {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+		container: columns / inline-size;
+	}
 	.split__container {
 		--split-share: 6;
 		display: grid;
-		row-gap: var(--so-space-2xl);
-		max-width: var(--so-container-content);
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xl);
+		width: 100%;
 		margin-inline: auto;
 	}
+	.split__opening,
+	.split__closing,
 	.split__primary,
 	.split__secondary {
-		position: relative;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
 		min-width: 0;
 	}
+	.split__closing {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--split-rule);
+	}
+	/* A filled slot can also become empty, for example on an entry that
+	   has no photograph. Empty slots drop out of the grid and the gaps. */
+	.split__opening:where(:empty),
+	.split__closing:where(:empty),
+	.split__primary:where(:empty),
+	.split__secondary:where(:empty),
+	.split__container:where(:not(:has(> :not(:empty)))) {
+		display: none;
+	}
 
-	/* Tablet up: Primary across its share of the site's columns, Secondary the rest, the gutter between them. */
-	@media (min-width: 768px) {
-		.split__container {
+	/* The two tracks follow the grid of the site, including a site with a
+	   different column count. A short row of content never forces a split. */
+	@container columns (min-width: 43rem) {
+		.split__container:where(:has(.split__primary:not(:empty) + .split__secondary:not(:empty))) {
 			--split-columns: max(2, var(--so-grid-columns));
 			--split-span: round(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)), 1);
 			--split-line: calc(var(--split-span) + 1);
@@ -109,51 +172,55 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.split__primary {
-			grid-row: 1;
+		.split__primary:where(:has(+ .split__secondary:not(:empty))) {
 			grid-column: 1 / var(--split-line);
-		}
-		.split__secondary {
 			grid-row: 1;
-			grid-column: var(--split-line) / -1;
 		}
-		/* Primary second: it keeps its columns, at the end. */
+		:where(.split__primary:not(:empty) + *).split__secondary {
+			grid-column: var(--split-line) / -1;
+			grid-row: 1;
+		}
 		:where(.split--side-end) .split__container {
 			--split-line: calc(var(--split-columns) - var(--split-span) + 1);
 		}
-		:where(.split--side-end) .split__primary {
+		:where(.split--side-end) .split__primary:where(:has(+ .split__secondary:not(:empty))) {
 			grid-column: var(--split-line) / -1;
 		}
-		:where(.split--side-end) .split__secondary {
+		:where(.split--side-end .split__primary:not(:empty) + *).split__secondary {
 			grid-column: 1 / var(--split-line);
 		}
-
-		/* A hairline in the middle of the gutter, as tall as the taller column. */
-		:where(.split--divider-line) .split__container {
-			align-items: stretch;
-		}
-		:where(.split--divider-line) .split__secondary::before {
+		:where(.split--divider-line) .split__container:where(:has(.split__primary:not(:empty) + .split__secondary:not(:empty)))::before {
 			content: '';
-			position: absolute;
-			inset-block: 0;
-			inset-inline-start: calc(var(--so-grid-gutter) / -2);
+			grid-column: var(--split-line);
+			grid-row: 1;
+			justify-self: start;
+			align-self: stretch;
+			margin-inline-start: calc(var(--so-grid-gutter) / -2);
 			border-inline-start: 1px solid var(--split-rule);
+			pointer-events: none;
 		}
-		:where(.split--divider-line.split--side-end) .split__secondary::before {
-			inset-inline-start: auto;
-			inset-inline-end: calc(var(--so-grid-gutter) / -2);
-		}
-
-		/* Secondary stays in view while a longer Primary scrolls past it. */
-		:where(.split--sticky-pin-secondary) .split__secondary {
-			position: sticky;
-			inset-block-start: var(--so-space-xl);
-			align-self: start;
+		@media screen {
+			:where(.split--sticky-pin-primary) .split__primary:where(:has(+ .split__secondary:not(:empty))),
+			:where(.split--sticky-pin-secondary .split__primary:not(:empty) + *).split__secondary {
+				position: sticky;
+				inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+				align-self: start;
+			}
 		}
 	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.split__container {
-			--split-columns: 12;
+	@container columns (min-width: 43rem) and (max-width: 57.99rem) {
+		:where(.split--stack-desktop) .split__container {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+		}
+		:where(.split--stack-desktop) .split__container::before {
+			content: none;
+		}
+		:where(.split--stack-desktop) .split__primary,
+		:where(.split--stack-desktop) .split__secondary {
+			align-self: stretch;
+			position: static;
 		}
 	}
 </style>

@@ -56,7 +56,19 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
 		}
 	},
 	"long-words": {
@@ -90,7 +102,11 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
 		},
 		"variants": {
 			"tone": "muted"
@@ -149,6 +165,14 @@
 			"image": {
 				"assetId": "@media:shoes-path",
 				"alt": ""
+			},
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
 			}
 		},
 		"variants": {
@@ -201,11 +225,699 @@
 				"assetId": "@media:shoes-path",
 				"alt": ""
 			},
-			"heading": "Wohin möchten Sie in den nächsten Jahren kommen?"
+			"heading": "Wohin möchten Sie in den nächsten Jahren kommen?",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			}
 		},
 		"variants": {
 			"layout": "path",
 			"tone": "default"
+		}
+	},
+	"one-route": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:shoes-walking",
+						"alt": ""
+					},
+					"label": "Stopping work",
+					"text": "What you can spend, and for how long",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "Which pension should I draw on first?",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"two-routes": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:shoes-work",
+						"alt": ""
+					},
+					"label": "Selling the business",
+					"text": "Before, during and after the sale",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": ""
+					},
+					"label": "Helping the children",
+					"text": "What to give, and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			],
+			"lead": ""
+		}
+	},
+	"three-routes": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:shoes-walking",
+						"alt": ""
+					},
+					"label": "Stopping work",
+					"text": "What you can spend, and for how long",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:shoes-work",
+						"alt": ""
+					},
+					"label": "Selling the business",
+					"text": "Before, during and after the sale",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": ""
+					},
+					"label": "Helping the children",
+					"text": "What to give, and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			],
+			"showDetails": false
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"mixed-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:shoes-walking",
+						"alt": ""
+					},
+					"label": "Stopping work",
+					"text": "What you can spend, and for how long",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"label": "Selling the business",
+					"text": "Before, during and after the sale",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"label": "Helping the children",
+					"text": "What to give, and when",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"label": "Growing old at home",
+					"text": "Later life, planned with Eleanor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		}
+	},
+	"missing-path": {
+		"props": {
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{
+					"id": "item-3",
+					"label": "Helping the children",
+					"text": "What to give, and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Selling the business",
+					"text": "Before, during and after the sale",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Stopping work",
+					"text": "What you can spend, and for how long",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Growing old at home",
+					"text": "Later life, planned with Eleanor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "path"
+		}
+	},
+	"missing-labels": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Call the office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Book a first appointment",
+					"text": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "  ",
+					"text": " ",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"one-on-the-path": {
+		"props": {
+			"image": {
+				"assetId": "@media:shoes-path",
+				"alt": ""
+			},
+			"items": [
+				{
+					"id": "item-3",
+					"label": "Helping the children",
+					"text": "What to give, and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			],
+			"primaryLabel": "How we work",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "path",
+			"tone": "inverse"
+		}
+	},
+	"path-long-labels": {
+		"props": {
+			"image": {
+				"assetId": "@media:shoes-path",
+				"alt": ""
+			},
+			"items": [
+				{
+					"id": "item-3",
+					"label": "Children leaving home and becoming independent",
+					"text": "School fees, first homes and the support you can give now while keeping enough for a change of plans.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Changing the ownership and direction of a family business",
+					"text": "Deciding who will take over the business, how long you want to stay involved and what happens next.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Choosing a date to retire with your partner",
+					"text": "The date you choose may change as your plans do. Here is how we work through the figures.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Finding someone to act on your behalf",
+					"text": "When to have the conversation and which questions to bring to our first meeting.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			],
+			"lead": "A decision at work can change the plans you make at home. These are four questions people bring to us, and some of the choices we make together.",
+			"primaryLabel": "Arrange a conversation with the practice about a particular question",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Read about the first meeting and what it costs",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"variants": {
+			"layout": "path",
+			"tone": "muted"
+		}
+	},
+	"single-photograph": {
+		"props": {
+			"image": {
+				"assetId": "@media:two-chairs",
+				"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+			},
+			"pathArt": "photo",
+			"items": [
+				{
+					"id": "item-3",
+					"label": "Helping the children",
+					"text": "What to give, and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Selling the business",
+					"text": "Before, during and after the sale",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Stopping work",
+					"text": "What you can spend, and for how long",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Growing old at home",
+					"text": "Later life, planned with Eleanor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			],
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "path",
+			"tone": "default"
+		}
+	},
+	"portrait-beside": {
+		"props": {
+			"image": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"items": [
+				{
+					"id": "item-3",
+					"label": "Helping the children",
+					"text": "What to give, and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Selling the business",
+					"text": "Before, during and after the sale",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Stopping work",
+					"text": "What you can spend, and for how long",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "path",
+			"tone": "muted"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:shoes-walking",
+						"alt": ""
+					},
+					"label": "Stopping work",
+					"text": "What you can spend, and for how long",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:shoes-work",
+						"alt": ""
+					},
+					"label": "Selling the business",
+					"text": "Before, during and after the sale",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": ""
+					},
+					"label": "Helping the children",
+					"text": "What to give, and when",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:shoes-slippers",
+						"alt": ""
+					},
+					"label": "Growing old at home",
+					"text": "Later life, planned with Eleanor",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Arrange a conversation",
+			"secondaryLabel": "Meet us"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "أول لقاء بيننا",
+					"text": "تعرّف على خطوات العمل معنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					},
+					"image": {
+						"assetId": "@media:shoes-walking",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "أعضاء الفريق",
+					"text": "اختر من تودّ التحدث إليه",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"image": {
+						"assetId": "@media:shoes-work",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "كيف نحسب الأتعاب؟",
+					"text": "أمثلة على أتعابنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"arabic-path": {
+		"props": {
+			"image": {
+				"assetId": "@media:shoes-path",
+				"alt": ""
+			},
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "أول لقاء بيننا",
+					"text": "تعرّف على خطوات العمل معنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "أعضاء الفريق",
+					"text": "اختر من تودّ التحدث إليه",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "كيف نحسب الأتعاب؟",
+					"text": "أمثلة على أتعابنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			],
+			"primaryLabel": "تحدث معنا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "path",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"larger-type": {
+		"props": {
+			"primaryLabel": "Arrange a first conversation",
+			"secondaryLabel": "How we work",
+			"items": [
+				{
+					"id": "item-3",
+					"label": "Helping the children",
+					"text": "What to give, and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Selling the business",
+					"text": "Before, during and after the sale",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Stopping work",
+					"text": "What you can spend, and for how long",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Growing old at home",
+					"text": "Later life, planned with Eleanor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:shoes-path",
+				"alt": ""
+			},
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			}
+		},
+		"variants": {
+			"layout": "path"
+		},
+		"overrides": {
+			"label": {
+				"base": {
+					"textStyle": "text.h2"
+				}
+			},
+			"lead": {
+				"base": {
+					"textStyle": "text.h3"
+				}
+			}
 		}
 	}
 }

@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
-	"name": "Menu / price list",
-	"description": "A price list as a ledger: items grouped under their category, each with its name, its price at the end edge, a line on what it covers and short badges, with a note under the list. For fixed fees for single pieces of work, or any list of prices.",
+	"name": "Service fees",
+	"description": "A ruled list of fees for individual services. Group them by subject, link each to its detail or place a short summary beside a question.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -25,13 +25,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Fees for a single piece of work",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,15 +70,17 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "For advice on one question, without an ongoing arrangement. Each fee is fixed before we start.",
+			"default": "Ask for help with one question. We agree a fixed fee before we start.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -89,39 +93,59 @@
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Services",
+			"itemLabel": "Service",
 			"fields": {
 				"category": {
 					"type": "string",
-					"label": "Course or category",
+					"label": "Category",
 					"default": "",
-					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+					"description": "Fees for the same category sit together. The first entry supplies the heading. Fees with no category come first.",
+					"maxLength": 112
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Item name",
+					"default": "",
 					"required": true,
-					"sampleDefault": true
+					"maxLength": 192
+				},
+				"link": {
+					"type": "link",
+					"label": "Service link",
+					"description": "Link the service name to a page with details.",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+					"description": "A fee, a range or a short invitation to ask for a quote.",
+					"maxLength": 96
+				},
+				"period": {
+					"label": "Per",
+					"type": "string",
+					"default": "",
+					"description": "Unit or period for the fee, such as “an hour” or “per person”.",
+					"maxLength": 76
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 640
 				},
 				"tags": {
 					"type": "string",
-					"label": "Badges",
+					"label": "Terms",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Separate short terms with commas. For example, “Fixed fee, paid in advance”.",
+					"maxLength": 200
 				}
 			},
 			"default": [
@@ -131,44 +155,82 @@
 					"name": "Pension transfer review",
 					"price": "£650",
 					"description": "Whether moving a workplace pension is in your interest, with our reasons in writing.",
-					"tags": "Fixed fee"
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
 					"category": "Retirement",
 					"name": "Retirement income plan",
 					"price": "£900",
-					"description": "How much you can draw each year, from which pots, and in what order.",
-					"tags": "Fixed fee"
+					"description": "A year-by-year illustration of the income from each of your pensions.",
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
 					"category": "Family and estate",
 					"name": "Inheritance tax review",
 					"price": "£750",
-					"description": "What your estate might owe, and the simplest ways to reduce it.",
-					"tags": "Fixed fee"
+					"description": "An estimate based on what you own and what you owe, set out for your solicitor.",
+					"tags": "",
+					"period": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
 					"category": "Family and estate",
 					"name": "Lasting power of attorney",
 					"price": "£400",
-					"description": "Prepared with you and registered, for each person.",
-					"tags": "Per person"
+					"description": "Two appointments to discuss your wishes and prepare the paperwork.",
+					"tags": "Registration extra",
+					"period": "per person",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 100,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Services"
 		},
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "Fees include VAT where it applies. If a question turns out to need more work, we say so and agree the fee before going further.",
+			"default": "If your question needs more work, we explain why and agree the extra fee with you first.",
 			"multiline": true,
-			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
-			"sampleDefault": true
+			"description": "What the amounts cover, when they apply or which costs are separate.",
+			"sampleDefault": true,
+			"maxLength": 980,
+			"group": "Note"
+		},
+		"noteLabel": {
+			"label": "Note heading",
+			"group": "Note",
+			"type": "string",
+			"default": "",
+			"description": "A short line before the note, such as “What you pay separately”.",
+			"maxLength": 96
+		},
+		"compact": {
+			"label": "Closer rows",
+			"group": "Services",
+			"type": "boolean",
+			"default": false,
+			"description": "Bring the entries together for a long list of fees."
 		}
 	},
 	"copyFields": [
@@ -179,7 +241,11 @@
 		"note",
 		"items.name",
 		"items.price",
-		"items.description"
+		"items.description",
+		"items.category",
+		"items.tags",
+		"items.period",
+		"noteLabel"
 	],
 	"parts": {
 		"root": {
@@ -210,6 +276,10 @@
 					"default": 6,
 					"presets": [
 						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
 							"value": 5,
 							"label": "Wide prices"
 						},
@@ -232,6 +302,10 @@
 						{
 							"value": 3,
 							"label": "Wide prices"
+						},
+						{
+							"value": 4,
+							"label": "One third"
 						},
 						{
 							"value": 6,
@@ -346,6 +420,52 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Fee period",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"service": {
+			"nodeId": "service",
+			"label": "Service link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"tags": {
+			"nodeId": "tags",
+			"label": "Terms",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"noteLabel": {
+			"nodeId": "noteLabel",
+			"label": "Note heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -376,6 +496,9 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
 		},
@@ -385,15 +508,404 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "One column, categories beside"
+					"label": "Categories alongside"
 				},
 				"columns": {
 					"label": "Two columns"
 				},
 				"summary": {
-					"label": "Summary, heading beside prices"
+					"label": "Summary"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"noteLabel": {
+			"has": [
+				"note"
+			]
+		},
+		"items.period": {
+			"has": [
+				"items.price"
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"link": {
+						"$prop": "actionLink"
+					},
+					"appearance": "link",
+					"when": {
+						"$prop": "actionLink"
+					}
+				},
+				{
+					"kind": "repeat",
+					"id": "md-items",
+					"list": "items",
+					"children": [
+						{
+							"kind": "text",
+							"id": "category",
+							"tag": "p",
+							"text": {
+								"$item": "category"
+							},
+							"when": {
+								"$item": "category"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "name",
+							"tag": "p",
+							"text": {
+								"$item": "name"
+							},
+							"when": {
+								"$item": "name"
+							},
+							"unless": {
+								"$item": "link"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "service",
+							"label": {
+								"$item": "name"
+							},
+							"link": {
+								"$item": "link"
+							},
+							"appearance": "link",
+							"when": {
+								"$item": "link"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "price",
+							"tag": "p",
+							"text": {
+								"$item": "price"
+							},
+							"when": {
+								"$item": "price"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "period",
+							"tag": "p",
+							"text": {
+								"$item": "period"
+							},
+							"when": {
+								"$item": "period"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "description",
+							"tag": "p",
+							"text": {
+								"$item": "description"
+							},
+							"when": {
+								"$item": "description"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "tags",
+							"tag": "p",
+							"text": {
+								"$item": "tags"
+							},
+							"when": {
+								"$item": "tags"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "notes",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "noteLabel",
+							"tag": "p",
+							"text": {
+								"$prop": "noteLabel"
+							},
+							"when": {
+								"$prop": "noteLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					],
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"menu",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"menu__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"menu__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"menu__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"menu__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"menu__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"menu__foot"
+						],
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"menu__label"
+								],
+								"part": "noteLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "noteLabel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"menu__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

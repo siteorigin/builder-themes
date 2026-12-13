@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A page of a letter: an ink rule, the heading in the margin beside the text (or above it), and one readable column whose first paragraph opens a size larger. Use for an approach, a story or a policy.",
+	"description": "Prose with the heading in the margin, above the text or in one reading column. Use a statement to pick out figures in a sentence, or a note to name a source or review date.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -12,7 +12,10 @@
 		"story",
 		"prose",
 		"policy",
-		"terms"
+		"terms",
+		"statement",
+		"notice",
+		"source"
 	],
 	"icon": "type",
 	"properties": {
@@ -20,13 +23,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Our approach",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Why we start with your life, not your money",
-			"sampleDefault": true
+			"default": "What would you like to keep doing?",
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +73,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Most people come to us with a question about money: a pension, an inheritance, a business they are selling. We start somewhere else, with what you want the next twenty years to look like."
+							"text": "At our first meeting we ask about the ordinary things you enjoy. Last week a couple told us about the train they take on a Friday to see their first grandchild."
 						}
 					]
 				},
@@ -76,7 +81,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Once that is written down, the money questions get easier. We can say how much is enough, what can be given away and what needs protecting, and we can tell you plainly when a product would not help."
+							"text": "We wrote the fare into their plan. A small sum each week, but one they wanted to keep even if they had to give up a bigger trip."
 						}
 					]
 				},
@@ -84,19 +89,111 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Every plan we write is reviewed with you at least once a year, by the same planner, for as long as you want us."
+							"text": "Bring your own example. It will tell us where to start when we put the figures on paper."
 						}
 					]
 				}
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true
+		},
+		"note": {
+			"label": "Source or review date",
+			"group": "Text",
+			"type": "string",
+			"default": "",
+			"description": "An optional line under the text. Leave it blank to omit it.",
+			"maxLength": 420
+		},
+		"enlargeFirst": {
+			"label": "Larger opening paragraph",
+			"group": "Typesetting",
+			"type": "boolean",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "reading"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "reading"
+					},
+					"value": false
+				}
+			]
+		},
+		"pinHeading": {
+			"label": "Keep the heading in view",
+			"group": "Typesetting",
+			"type": "boolean",
+			"default": true,
+			"description": "In a wide section the heading stays beside the text as you read.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		},
+		"showRule": {
+			"label": "Rule above the text",
+			"group": "Typesetting",
+			"type": "boolean",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "reading"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"body"
+		"body",
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -130,6 +227,17 @@
 					"id": "body",
 					"text": {
 						"$prop": "body"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
 					}
 				}
 			]
@@ -174,6 +282,10 @@
 						{
 							"value": 5,
 							"label": "Text a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal widths"
 						}
 					]
 				}
@@ -253,6 +365,24 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Source or date",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -266,7 +396,7 @@
 				"content"
 			],
 			"of": 12,
-			"sizing": "space"
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {
@@ -301,9 +431,164 @@
 					"label": "Heading above text"
 				},
 				"statement": {
-					"label": "A statement: the first paragraph very large"
+					"label": "Statement"
+				},
+				"reading": {
+					"label": "Reading column"
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"text",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"text__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"text__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"text__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"text__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									},
+									"layout-statement": {
+										"textStyle": "text.h3"
+									},
+									"layout-reading": {
+										"textStyle": "text.h3"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"text__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"text__body"
+								],
+								"part": "body",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"text__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "hero.routes",
 	"contractVersion": 1,
 	"name": "Ways in, pictured",
-	"description": "An opening led by the question a visitor is already asking, set across the page, with two to four ways on beneath it: each a picture of a thing on one shared ground, with its destination in words. A picture and its words are one link. As a path, one picture holds them all.",
+	"description": "A question and up to four ways in. Show each with a photograph, place them beside one shared picture or set them as a list of names.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -104,7 +104,7 @@
 			"type": "list",
 			"label": "Ways in",
 			"itemLabel": "Way",
-			"description": "Two to four places to go from here. Pictures of one object each, on the same plain ground, stand edge to edge as one.",
+			"description": "Up to four places to go from here. Use one object per picture on a shared ground. With only some pictures, each becomes a small plate beside the name.",
 			"fields": {
 				"image": {
 					"type": "image",
@@ -181,8 +181,50 @@
 		},
 		"image": {
 			"type": "image",
-			"label": "One picture of every way, near at the left and far at the right",
-			"default": null
+			"label": "Shared picture",
+			"default": null,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "path"
+					}
+				}
+			],
+			"description": "Choose a landscape photograph or the cut-out path. Without a shared picture the individual routes stay in place."
+		},
+		"pathArt": {
+			"type": "enum",
+			"default": "auto",
+			"group": "Media",
+			"label": "Shared picture layout",
+			"description": "The diagonal path uses a three-by-two picture with the subject running from the near corner to the far one. Other shapes sit beside the names. Keep a full photograph in its frame with the second option.",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Climb a 3 × 2 path"
+				},
+				{
+					"value": "photo",
+					"label": "Photograph beside names"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "path"
+					}
+				}
+			]
+		},
+		"showDetails": {
+			"type": "boolean",
+			"label": "Show route descriptions",
+			"default": true,
+			"group": "Ways in"
 		}
 	},
 	"copyFields": [
@@ -468,7 +510,8 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition"
 			],
 			"list": "items"
 		},
@@ -503,7 +546,9 @@
 		"path": {
 			"nodeId": "path",
 			"label": "Path picture",
-			"styleControls": []
+			"styleControls": [
+				"objectPosition"
+			]
 		}
 	},
 	"variantAxes": {
@@ -529,12 +574,127 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "A picture to each way"
+					"label": "Picture for each route"
 				},
 				"path": {
-					"label": "One path, with each way along it"
+					"label": "One shared picture"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.text": {
+			"has": [
+				"showDetails"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"ways",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"ways__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"ways__eyebrow"
+						],
+						"part": "eyebrow",
+						"rules": {
+							"base": {
+								"textStyle": "text.eyebrow",
+								"color": {
+									"token": "color.brand"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.accent"
+								}
+							}
+						},
+						"text": {
+							"prop": "eyebrow"
+						}
+					},
+					{
+						"tag": "h1",
+						"classes": [
+							"ways__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.display"
+							}
+						},
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"ways__row"
+						],
+						"part": "introRow",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"ways__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

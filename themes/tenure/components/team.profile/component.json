@@ -198,11 +198,26 @@
 			"codeForm": "blocks",
 			"group": "Background"
 		},
+		"showCredentials": {
+			"type": "boolean",
+			"label": "Show qualifications and registration",
+			"default": true,
+			"group": "Registration"
+		},
 		"registrationLabel": {
 			"type": "string",
 			"label": "Credentials heading",
 			"default": "Qualifications and registration",
-			"group": "Registration"
+			"group": "Registration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"qualifications": {
 			"type": "string",
@@ -210,7 +225,16 @@
 			"default": "Example: a diploma in financial planning, kept up to date every year",
 			"description": "Their professional qualifications, in a line.",
 			"group": "Registration",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"registration": {
 			"type": "string",
@@ -219,14 +243,32 @@
 			"multiline": true,
 			"description": "Their regulatory status in the regulator's words. Leave it empty for someone who is not individually registered.",
 			"group": "Registration",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"verifyLabel": {
 			"type": "string",
 			"label": "Register link label",
 			"default": "",
 			"description": "The words of a link to their own entry on the regulator's public register, such as Check the public register. Shown only when it has a destination.",
-			"group": "Registration"
+			"group": "Registration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"verifyLink": {
 			"type": "link",
@@ -236,14 +278,32 @@
 				"target": ""
 			},
 			"description": "Their entry on the regulator's public register.",
-			"group": "Registration"
+			"group": "Registration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"firmLabel": {
 			"type": "string",
 			"label": "Firm link label",
 			"default": "",
 			"description": "A link to the firm's own registration and complaints information, such as The firm's registration and complaints.",
-			"group": "Registration"
+			"group": "Registration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"firmLink": {
 			"type": "link",
@@ -252,7 +312,16 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Registration"
+			"group": "Registration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"parts": {
@@ -328,7 +397,8 @@
 			"styleControls": [
 				"aspectRatio",
 				"width",
-				"radius"
+				"radius",
+				"objectPosition"
 			]
 		},
 		"portraitRail": {
@@ -502,7 +572,7 @@
 	},
 	"variantAxes": {
 		"tone": {
-			"label": "Ground",
+			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "default",
 			"options": {
@@ -864,5 +934,180 @@
 				}
 			]
 		}
+	},
+	"shownWhen": {
+		"registrationLabel": {
+			"has": [
+				"showCredentials"
+			]
+		},
+		"qualifications": {
+			"has": [
+				"showCredentials"
+			]
+		},
+		"registration": {
+			"has": [
+				"showCredentials"
+			]
+		},
+		"verifyLabel": {
+			"has": [
+				"showCredentials"
+			]
+		},
+		"firmLabel": {
+			"has": [
+				"showCredentials"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"profile",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"profile__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"profile__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"profile__identity"
+								],
+								"part": "identity",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"profile__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"profile__name"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h1"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"profile__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"profile__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"profile__quote"
+										],
+										"part": "quote",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"prop": "quote"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"profile__story"
+								],
+								"part": "story",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"profile__body"
+										],
+										"part": "body",
+										"text": {
+											"prop": "body",
+											"rich": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

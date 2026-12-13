@@ -2,7 +2,7 @@
 	"componentId": "hero.year",
 	"contractVersion": 1,
 	"name": "The year, and who pays",
-	"description": "An opening drawn as one year in twelve solid months across the screen: the months one source pays for stand on the line, and the months another takes over drop below it in the bright colour, each group named beside its blocks. The example in words, ways on and an action share the foot. Seven names or fewer draw a week instead.",
+	"description": "A year or a shorter stretch of time, drawn in blocks or as one changing line. Mark an event, name the periods on either side of it and give the visitor a way to ask about the example.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -65,7 +65,7 @@
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true,
-			"description": "The same year in words. The drawing is for the eye alone, so say here who pays and when."
+			"description": "Explain the example in words, including who pays and when. Keep the dates in step with the drawing."
 		},
 		"primaryLabel": {
 			"type": "string",
@@ -86,7 +86,7 @@
 			"type": "list",
 			"label": "Ways in",
 			"itemLabel": "Way",
-			"description": "Two to four places to go from here, as links.",
+			"description": "Up to four related pages. A name without a link stays as plain text.",
 			"fields": {
 				"label": {
 					"type": "string",
@@ -139,7 +139,7 @@
 			"default": "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec",
 			"group": "The year",
 			"sampleDefault": true,
-			"description": "The twelve names, separated by commas. Phones show the first letter of each."
+			"description": "Up to twelve days, months or other periods, separated by commas. Short names work best. A narrow column shows the initial."
 		},
 		"firstLabel": {
 			"type": "string",
@@ -172,7 +172,7 @@
 			"min": 0,
 			"max": 12,
 			"step": 1,
-			"description": "1 is January. 0 keeps every month on the line.",
+			"description": "Number of the first period that changes. Counting starts at 1. Set to 0 for a level row.",
 			"group": "The year"
 		},
 		"dropTo": {
@@ -182,7 +182,7 @@
 			"min": 0,
 			"max": 12,
 			"step": 1,
-			"description": "1 is January.",
+			"description": "Last period that changes, including this one. Use the same number for a single period.",
 			"group": "The year"
 		},
 		"event": {
@@ -191,7 +191,16 @@
 			"default": "Sam falls ill",
 			"group": "The year",
 			"sampleDefault": true,
-			"description": "A few words written in the month it happened, on larger screens."
+			"description": "Mark one period with a few words. Include the event in the explanation as well.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showEvent",
+						"equals": true
+					}
+				}
+			]
 		},
 		"eventMonth": {
 			"type": "number",
@@ -200,8 +209,23 @@
 			"min": 0,
 			"max": 12,
 			"step": 1,
-			"description": "1 is January. 0 leaves it out.",
-			"group": "The year"
+			"description": "Count from 1 to place the event. Use 0 to leave it out.",
+			"group": "The year",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showEvent",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showEvent": {
+			"type": "boolean",
+			"label": "Mark an event",
+			"group": "The year",
+			"default": true
 		}
 	},
 	"copyFields": [
@@ -545,12 +569,104 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "A block to each month"
+					"label": "One block per period"
 				},
 				"line": {
-					"label": "One line of pay, and a span across the gap"
+					"label": "One continuous line"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"event": {
+			"has": [
+				"showEvent"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"year",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"year__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "h1",
+						"classes": [
+							"year__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.display"
+							}
+						},
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"year__foot"
+						],
+						"part": "foot",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"year__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

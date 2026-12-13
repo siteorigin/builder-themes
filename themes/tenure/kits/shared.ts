@@ -10,7 +10,7 @@ import type { KitCollection, PackNode } from '@catalogue/content';
 
 type CollectionSettings = KitCollection['settings'];
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { collectionLink, pageLink } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink } from '@catalogue/content-dsl';
 
 export const NO_LINK = { type: 'none', target: '' };
 
@@ -22,6 +22,8 @@ export const EXAMPLE_NOTICE = 'This is a demonstration site, and the firm it des
 
 /** A person's entry, by the slug of their profile, and a link to it: a name that is a link leads to that person. */
 export const personId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
+/** Keep an entry's slug and the stable target used by links in the kit together. */
+export const linkedEntry = (slug: string) => ({ entryId: personId(slug), slug });
 export const personLink = (slug: string) => ({ type: 'entry', target: personId(slug) });
 
 /** Connects one of a placement's lists to a collection: the entries it finds, each read into the item's fields. */
@@ -69,17 +71,52 @@ export const adviserQuestion = (names: string[]) => ({
   options: [...names, 'Whoever is free first']
 });
 
-/** The line under the contact form: what becomes of the details, and the page that says what the privacy notice covers. */
+/** Keep the route to the notice with the form, including when the form has no service yet. */
 export const PRIVACY_LINE = [
-  {
-    type: 'p',
-    spans: [
-      { text: 'We use your details only to reply to you. Ask us for our privacy notice, or see what it covers under ' },
-      { text: 'Disclosures', link: pageLink('disclosures') },
-      { text: '.' }
-    ]
-  }
+  { type: 'p', spans: [{ text: 'We use your details to answer your enquiry.' }] },
+  { type: 'p', spans: [{ text: 'Read our privacy notice', link: pageLink('privacy') }] }
 ];
+
+/** The notice for a first enquiry, distinct from the full client documents a firm supplies on appointment. */
+export function privacyPage(o: {
+  opening: { variant: Record<string, string> };
+  email: string;
+  phone: string;
+  office: string;
+  question: string;
+  leaveOut: string;
+}) {
+  const paragraph = (text: string) => ({ type: 'p', spans: [{ text }] });
+  return kitPage({
+    key: 'privacy', title: 'Privacy notice', route: '/privacy/',
+    description: 'What to include when you first write to {siteName}, how the office replies and who to ask about your details.'
+  }, (b) => [
+    b.place('intro.page', {
+      eyebrow: 'A first enquiry',
+      heading: 'Your privacy',
+      lead: 'A name, a way to reach you and a few words about your question are enough to begin.'
+    }, o.opening),
+    b.place('content.text', {
+      eyebrow: '',
+      heading: 'What to send',
+      body: [
+        paragraph(o.question),
+        paragraph(o.leaveOut),
+        { type: 'h3', spans: [{ text: 'Who reads your message?' }] },
+        paragraph('The office at {siteName} uses the details you give us to put you in touch with the right person. If you name someone on the form, we pass your question to them.'),
+        paragraph('If you would prefer a call, give us your number and a good time to ring. If you share a phone, tell us whether we can leave a message.')
+      ],
+      note: `${EXAMPLE_NOTICE} A live notice would also name the services that handle the form, explain how long the firm keeps messages and set out your choices.`
+    }, { variant: { layout: 'reading', tone: 'muted' } }),
+    b.place('contact.details', {
+      eyebrow: 'The office',
+      heading: 'A question about your details?',
+      lead: 'To ask what we hold, correct a mistake or change how we reach you, contact the office. There is no need to repeat your original enquiry.',
+      items: contactItems(o),
+      actionLabel: '', actionLink: null
+    }, { variant: { layout: 'columns' } })
+  ]);
+}
 
 /** Contact details as contact.details reads them. */
 export function contactItems(o: { email: string; phone: string; office?: string; hours?: string }) {
@@ -236,6 +273,7 @@ export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; 
     b.place('shell.header', {
       siteName: '{siteName}',
       links: o.links,
+      showSearch: true,
       ctaLabel: o.ctaLabel,
       ctaLink: o.ctaLink ?? pageLink('contact'),
       ctaStyle: 'secondary',
@@ -268,9 +306,25 @@ export function footer(
       ],
       copyright: '© {year} {siteName}.',
       registration: '',
-      legal: o.legal
+      legal: [...o.legal, { label: 'Privacy notice', link: pageLink('privacy') }]
     }, { variant: { layout: o.layout } })
   ];
 }
 
 export { collectionLink, pageLink };
+
+/** The header and the optional missing-page form both find this page through the search section. */
+export function searchPage(heading: string, lead: string, terms: string[]) {
+  return kitPage({
+    key: 'search', title: 'Search', route: '/search/', description: lead, inMenu: false
+  }, (b) => [
+    b.place('site.search', {
+      eyebrow: 'Index', heading, headingLevel: 'h1', lead,
+      label: 'What are you looking for?',
+      suggestionsLabel: 'Try',
+      suggestions: terms.map((words) => ({ words })),
+      numbered: true,
+      helpLabel: 'Ask the office', helpLink: pageLink('contact')
+    }, { variant: { layout: 'beside' } })
+  ]);
+}

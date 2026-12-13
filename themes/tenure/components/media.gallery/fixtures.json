@@ -9,79 +9,85 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:private-office",
-						"alt": ""
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
 					},
 					"caption": "The front room, where most first conversations happen",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:meeting-table",
-						"alt": ""
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
 					},
 					"caption": "The meeting room, with space for the whole family",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:records-room",
-						"alt": ""
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
 					},
 					"caption": "Where your files are kept",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:reading-corner",
-						"alt": ""
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
 					},
 					"caption": "The waiting room",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-5",
 					"image": {
 						"assetId": "@media:morning-street",
-						"alt": ""
+						"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
 					},
 					"caption": "Albion Street, a short walk from the station",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-6",
 					"image": {
 						"assetId": "@media:garden-bench",
-						"alt": ""
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
 					},
 					"caption": "The garden behind the office",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				}
 			]
 		}
@@ -94,40 +100,43 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:harbour-dawn",
-						"alt": ""
+						"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
 					},
 					"caption": "The harbour, a minute from the door",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:coastal-path",
-						"alt": ""
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
 					},
 					"caption": "The coast path we walk at lunch",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:valley-oak",
-						"alt": ""
+						"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
 					},
 					"caption": "",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				}
 			]
 		},
@@ -144,106 +153,114 @@
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
 					},
 					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-2",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
 					},
 					"caption": "A caption for the second picture",
 					"action": "link",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/second"
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-3",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
 					},
 					"caption": "A caption for the third picture",
 					"action": "none",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-4",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:reading-corner",
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
 					},
 					"caption": "",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-5",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:morning-street",
+						"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
 					},
 					"caption": "A caption for the fifth picture",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-6",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
 					},
 					"caption": "A caption for the sixth picture",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-7",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
 					},
 					"caption": "",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-8",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
 					},
 					"caption": "A caption for the eighth picture",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				}
 			]
 		}
@@ -256,10 +273,160 @@
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
 					},
 					"caption": "A caption for the first picture",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"credit": ""
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "A caption for the second picture",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"credit": ""
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"caption": "A caption for the third picture",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"credit": ""
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
+					},
+					"caption": "A caption for the fourth picture",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"credit": ""
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
+					},
+					"caption": "A caption for the fifth picture",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"credit": ""
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"caption": "A caption for the sixth picture",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"credit": ""
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					},
+					"caption": "The front room, looking out onto the courtyard",
+					"credit": "Albion Street · May",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "The front office"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"mount": "mat",
+			"crop": "landscape"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"images": []
+		}
+	},
+	"one-portrait": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:p-david-chen",
+						"alt": "Portrait of David Chen"
+					},
+					"caption": "David Chen",
+					"credit": "Partner",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p-david-chen"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"crop": "portrait",
+			"tone": "muted"
+		}
+	},
+	"pair": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					},
+					"caption": "The front room, looking out onto the courtyard",
+					"credit": "Albion Street · May",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -269,10 +436,681 @@
 				{
 					"id": "item-2",
 					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "A place to spread out your papers",
+					"credit": "The meeting room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"numbered": true
+		},
+		"variants": {
+			"layout": "pairs",
+			"tone": "sheet",
+			"mount": "mat"
+		}
+	},
+	"two-portraits": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:p-kwame-mensah",
+						"alt": "Portrait of Kwame Mensah"
+					},
+					"caption": "Portrait of Kwame Mensah",
+					"credit": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:p-joanna-wright",
+						"alt": "Portrait of Joanna Wright"
+					},
+					"caption": "Portrait of Joanna Wright",
+					"credit": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"crop": "portrait"
+		}
+	},
+	"opening": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					},
+					"caption": "The front room, looking out onto the courtyard",
+					"credit": "Albion Street · May",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "A place to spread out your papers",
+					"credit": "The meeting room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"caption": "Ledgers in the archive",
+					"credit": "Upstairs",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"numbered": true,
+			"heading": "When you visit",
+			"lead": "A first look at the meeting rooms and our working files."
+		},
+		"variants": {
+			"layout": "album",
+			"tone": "default",
+			"mount": "mat"
+		}
+	},
+	"four": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
+					},
+					"caption": "Harbour at dawn",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"caption": "Coastal path",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+					},
+					"caption": "Valley oak",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
+					},
+					"caption": "Morning street",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "album",
+			"tone": "muted",
+			"mount": "plain"
+		}
+	},
+	"album": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					},
+					"caption": "Private office",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "Meeting table",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"caption": "Records room",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
+					},
+					"caption": "Reading corner",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
+					},
+					"caption": "Morning street",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"caption": "Two chairs",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"numbered": true,
+			"imageEntrance": "settle",
+			"heading": "A walk through the house",
+			"eyebrow": "Albion Street"
+		},
+		"variants": {
+			"layout": "album",
+			"tone": "inverse",
+			"mount": "mat"
+		}
+	},
+	"credits": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
+					},
+					"caption": "Harbour at dawn",
+					"credit": "From the archive, plate 1",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/harbour-dawn"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"caption": "Coastal path",
+					"credit": "From the archive, plate 2",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coastal-path"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+					},
+					"caption": "Valley oak",
+					"credit": "From the archive, plate 3",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
+					},
+					"caption": "Morning street",
+					"credit": "From the archive, plate 4",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/morning-street"
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": "The front porch of a family home with potted plants and children’s bicycles on the path"
+					},
+					"caption": "Family porch",
+					"credit": "From the archive, plate 5",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/family-porch"
+					}
+				}
+			],
+			"heading": "Near the office",
+			"numbered": true
+		},
+		"variants": {
+			"layout": "pairs",
+			"crop": "square",
+			"tone": "inverse",
+			"mount": "plain"
+		}
+	},
+	"uncropped": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:shoes-path",
+						"alt": "Four empty pairs of shoes along a stone path that runs into the distance: a child’s buckled shoes nearest, then work boots, walking boots and, farthest off, a pair of felt slippers"
+					},
+					"caption": "",
+					"credit": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:p-joanna-wright",
+						"alt": "Portrait of Joanna Wright"
+					},
+					"caption": "",
+					"credit": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					},
+					"caption": "",
+					"credit": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"crop": "whole",
+			"mount": "plain",
+			"layout": "default"
+		}
+	},
+	"mixed": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					},
+					"caption": "At home",
+					"credit": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-office"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the second picture",
+					"caption": "A missing print",
+					"credit": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "An example report",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"caption": "With us",
+					"credit": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+					},
+					"caption": "No destination",
+					"credit": "",
+					"action": "link",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "album",
+			"crop": "landscape",
+			"tone": "sheet"
+		}
+	},
+	"decorative": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "",
+					"credit": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-office"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "Visit us",
+					"credit": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting-table"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+					},
+					"caption": "",
+					"credit": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley-oak"
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"uncaptioned": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
+					},
+					"caption": "",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"caption": "",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+					},
+					"caption": "",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
+					},
+					"caption": "",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": "The front porch of a family home with potted plants and children’s bicycles on the path"
+					},
+					"caption": "",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"crop": "square",
+			"mount": "mat"
+		}
+	},
+	"one-missing": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A missing print",
+					"credit": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"single-visible": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A missing print",
+					"credit": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					},
+					"caption": "The front room, looking out onto the courtyard",
+					"credit": "Albion Street · May",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -285,7 +1123,176 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the third picture",
+					"caption": "A missing print",
+					"credit": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"heading-only": {
+		"props": {
+			"images": [],
+			"heading": "A quiet place to meet"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"wide-mat": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					},
+					"caption": "The front room, looking out onto the courtyard",
+					"credit": "Albion Street · May",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "A place to spread out your papers",
+					"credit": "The meeting room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"caption": "Ledgers in the archive",
+					"credit": "Upstairs",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"mount": "mat"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:mat": 170
+				}
+			}
+		}
+	},
+	"unbroken": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
+					},
+					"caption": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"credit": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+					},
+					"caption": "Short",
+					"credit": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley-oak"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"caption": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"credit": "",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "album",
+			"crop": "whole"
+		}
+	},
+	"maximum": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					},
+					"caption": "Private office",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:planner-welcome",
+						"alt": "A silver-haired woman in an oatmeal cardigan sitting forward in a burgundy armchair, hands loosely together, looking up at a visitor with the beginning of a smile"
+					},
+					"caption": "A planner, ready to listen",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:shoes-walking",
+						"alt": "Tan leather walking boots with ochre laces and mud on the welt, seen from above with the toes pointing ahead"
+					},
+					"caption": "Walking boots",
+					"credit": "",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -295,10 +1302,11 @@
 				{
 					"id": "item-4",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:shoes-work",
+						"alt": "Dark leather work boots worn pale at the toes and dusted with sawdust, seen from above with the toes pointing ahead"
 					},
-					"caption": "A caption for the fourth picture",
+					"caption": "Work boots",
+					"credit": "",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -308,10 +1316,11 @@
 				{
 					"id": "item-5",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
 					},
-					"caption": "A caption for the fifth picture",
+					"caption": "School shoes",
+					"credit": "",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -321,45 +1330,449 @@
 				{
 					"id": "item-6",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:shoes-slippers",
+						"alt": "Oatmeal felt slippers with a moss green lining, softened by wear, seen from above with the toes pointing ahead"
 					},
-					"caption": "A caption for the sixth picture",
+					"caption": "Slippers",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": "@media:shoes-path",
+						"alt": "Four empty pairs of shoes along a stone path that runs into the distance: a child’s buckled shoes nearest, then work boots, walking boots and, farthest off, a pair of felt slippers"
+					},
+					"caption": "A path of shoes",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"caption": "Two chairs",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"image": {
+						"assetId": "@media:family-photographs",
+						"alt": "A mother and her grown-up daughter looking through a box of family photographs at an oak table"
+					},
+					"caption": "Family photographs",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
+					},
+					"caption": "Morning street",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"caption": "Coastal path",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"caption": "Kitchen table",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-13",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
+					},
+					"caption": "Garden bench",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-14",
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
+					},
+					"caption": "Harbour at dawn",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-15",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"caption": "Meeting table",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-16",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"caption": "Joinery workshop",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-17",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": "The front porch of a family home with potted plants and children’s bicycles on the path"
+					},
+					"caption": "Family porch",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-18",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"caption": "Records room",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-19",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+					},
+					"caption": "Valley oak",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-20",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
+					},
+					"caption": "Reading corner",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-21",
+					"image": {
+						"assetId": "@media:plan-meeting",
+						"alt": "A grey-haired woman in a green cardigan listening to a man in a blue shirt at a round table with papers and tea"
+					},
+					"caption": "Talking it through",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-22",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"caption": "Quarterly letter",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-23",
+					"image": {
+						"assetId": "@media:principal-at-window",
+						"alt": "A red-haired woman in a tan jacket standing with folded arms by a tall office window"
+					},
+					"caption": "A principal at the window",
+					"credit": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-24",
+					"image": {
+						"assetId": "@media:rainy-window",
+						"alt": "An old cream telephone, a notebook and a mug of tea on a sage-green windowsill, with rain on the glass"
+					},
+					"caption": "Rainy window",
+					"credit": "",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
-			]
+			],
+			"numbered": true,
+			"heading": "An album",
+			"imageEntrance": "settle"
+		},
+		"variants": {
+			"mount": "mat",
+			"tone": "muted",
+			"crop": "square"
 		}
 	},
-	"one-item": {
+	"arabic": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
 			"images": [
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:private-office",
+						"alt": "مكتبة ومكتب بجانب النافذة"
 					},
-					"caption": "A caption for the first picture",
+					"caption": "غرفة الاستقبال",
+					"credit": "من أرشيفنا",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "طاولة مستديرة قرب النافذة"
+					},
+					"caption": "طاولة الاجتماعات",
+					"credit": "من أرشيفنا",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "رفوف وملفات في غرفة الأرشيف"
+					},
+					"caption": "الملفات القديمة",
+					"credit": "من أرشيفنا",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/records-room"
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "كرسي مريح للقراءة"
+					},
+					"caption": "ركن القراءة",
+					"credit": "من أرشيفنا",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": "شارع هادئ في الصباح"
+					},
+					"caption": "الشارع في الصباح",
+					"credit": "من أرشيفنا",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "مقعدان متقابلان"
+					},
+					"caption": "المقعدان",
+					"credit": "من أرشيفنا",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two-chairs"
+					}
+				}
+			],
+			"eyebrow": "زيارة المكتب",
+			"heading": "جولة في المكتب",
+			"lead": "هنا نلتقي لنراجع أوراقكم ونجيب عن أسئلتكم.",
+			"numbered": true
+		},
+		"variants": {
+			"layout": "album",
+			"tone": "inverse",
+			"mount": "plain"
+		},
+		"lang": "ar"
+	},
+	"arabic-pair": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "مكتبة ومكتب بجانب النافذة"
+					},
+					"caption": "غرفة الاستقبال",
+					"credit": "من أرشيفنا",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "طاولة مستديرة قرب النافذة"
+					},
+					"caption": "طاولة الاجتماعات",
+					"credit": "من أرشيفنا",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "رفوف وملفات في غرفة الأرشيف"
+					},
+					"caption": "الملفات القديمة",
+					"credit": "من أرشيفنا",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/records-room"
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "كرسي مريح للقراءة"
+					},
+					"caption": "ركن القراءة",
+					"credit": "من أرشيفنا",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
-			]
-		}
-	},
-	"empty": {
-		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"images": []
-		}
+			],
+			"eyebrow": "زيارة المكتب",
+			"heading": "جولة في المكتب",
+			"lead": "هنا نلتقي لنراجع أوراقكم ونجيب عن أسئلتكم.",
+			"numbered": true
+		},
+		"variants": {
+			"layout": "pairs",
+			"crop": "whole"
+		},
+		"lang": "ar"
 	}
 }
