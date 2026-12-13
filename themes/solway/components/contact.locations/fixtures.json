@@ -1,0 +1,1782 @@
+{
+	"both": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel."
+		}
+	},
+	"soft": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"opening": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel."
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "pair"
+		}
+	},
+	"dark": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"two": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel."
+		},
+		"variants": {
+			"layout": "pair"
+		}
+	},
+	"three": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "park",
+					"name": "The park",
+					"address": "At the east gate",
+					"hours": "Saturdays 10:30–11:30",
+					"access": "The path is gravel.",
+					"arrival": "Look for the bench by the gate.",
+					"image": {
+						"assetId": "@media:trainer-outdoor",
+						"alt": "Two people walking through a park with kettlebells"
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair",
+			"tone": "inverse"
+		}
+	},
+	"directory": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel."
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"directory-photos": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel.",
+			"showImages": true
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"mixed": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"mixed-pair": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair"
+		}
+	},
+	"no-images": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel.",
+			"showImages": false
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "pair"
+		}
+	},
+	"whole": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel.",
+			"crop": "whole"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"square": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel.",
+			"crop": "square"
+		},
+		"variants": {
+			"layout": "pair"
+		}
+	},
+	"one": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"bare": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showIcons": false
+		}
+	},
+	"address-only": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"name": "",
+					"address": "The little blue door",
+					"hours": "",
+					"access": "",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair"
+		}
+	},
+	"no-details": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "",
+					"access": "",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "",
+					"access": "",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "park",
+					"name": "The park",
+					"address": "At the east gate",
+					"hours": "Saturdays 10:30–11:30",
+					"access": "The path is gravel.",
+					"arrival": "Look for the bench by the gate.",
+					"image": {
+						"assetId": "@media:trainer-outdoor",
+						"alt": "Two people walking through a park with kettlebells"
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "site0",
+					"name": "The reading room",
+					"address": "3 Water Street",
+					"hours": "Weekdays by appointment",
+					"access": "",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "site1",
+					"name": "The courtyard annex",
+					"address": "12 Mill Lane",
+					"hours": "Weekdays by appointment",
+					"access": "",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "site2",
+					"name": "The garden",
+					"address": "Opposite the station",
+					"hours": "Weekdays by appointment",
+					"access": "",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "site3",
+					"name": "Upper hall",
+					"address": "2 Queen Street",
+					"hours": "Weekdays by appointment",
+					"access": "",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "site4",
+					"name": "The pavilion",
+					"address": "Under the clock",
+					"hours": "Weekdays by appointment",
+					"access": "",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard rooms for group and individual appointments",
+					"address": "The long low building through the archway behind the library, 14 Mill Lane, Calder Bridge",
+					"hours": "Monday to Wednesday 09:00–16:30\nThursday to Friday 09:30–15:00\nSaturday 9.30 am to 12.30 pm",
+					"access": "For the step-free entrance come through the arch and follow the wall to the second door.",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "How to get to the courtyard by public transport",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call the courtyard team about access",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard rooms for group and individual appointments",
+					"address": "The long low building through the archway behind the library, 14 Mill Lane, Calder Bridge",
+					"hours": "Monday to Wednesday 09:00–16:30\nThursday to Friday 09:30–15:00\nSaturday 9.30 am to 12.30 pm",
+					"access": "For the step-free entrance come through the arch and follow the wall to the second door.",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "How to get to the courtyard by public transport",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call the courtyard team about access",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "19rem"
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"cleared": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "",
+					"address": "",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "أين تجدنا؟",
+			"items": [
+				{
+					"id": "library",
+					"name": "المكتبة",
+					"address": "مدخل الحديقة",
+					"hours": "السبت ٠٩:٠٠–١٦:٠٠",
+					"access": "المدخل بلا درجات",
+					"arrival": "ابحث عن الباب الأزرق.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "الاتجاهات",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/route"
+					},
+					"contactLabel": "اتصل بنا",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "room",
+					"name": "الغرفة",
+					"address": "الطابق الأول",
+					"hours": "الجمعة ١٠:٠٠–١٥:٠٠",
+					"access": "مصعد بجانب الدرج",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"rtl-pair": {
+		"props": {
+			"heading": "أين تجدنا؟",
+			"items": [
+				{
+					"id": "library",
+					"name": "المكتبة",
+					"address": "مدخل الحديقة",
+					"hours": "السبت ٠٩:٠٠–١٦:٠٠",
+					"access": "المدخل بلا درجات",
+					"arrival": "ابحث عن الباب الأزرق.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "الاتجاهات",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/route"
+					},
+					"contactLabel": "اتصل بنا",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "room",
+					"name": "الغرفة",
+					"address": "الطابق الأول",
+					"hours": "الجمعة ١٠:٠٠–١٥:٠٠",
+					"access": "مصعد بجانب الدرج",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "pair"
+		},
+		"lang": "ar"
+	},
+	"picture-large": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:imageWidth": 44
+				}
+			}
+		}
+	},
+	"picture-small": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"eyebrow": "Visiting us",
+			"lead": "Check the address in your confirmation before you travel."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:imageWidth": 20
+				}
+			}
+		}
+	},
+	"two-pairs": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "park",
+					"name": "The park",
+					"address": "At the east gate",
+					"hours": "Saturdays 10:30–11:30",
+					"access": "The path is gravel.",
+					"arrival": "Look for the bench by the gate.",
+					"image": {
+						"assetId": "@media:trainer-outdoor",
+						"alt": "Two people walking through a park with kettlebells"
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "site4",
+					"name": "The pavilion",
+					"address": "Under the clock",
+					"hours": "Weekdays by appointment",
+					"access": "",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair",
+			"tone": "muted"
+		}
+	},
+	"odd": {
+		"props": {
+			"items": [
+				{
+					"id": "park",
+					"name": "The park",
+					"address": "At the east gate",
+					"hours": "Saturdays 10:30–11:30",
+					"access": "The path is gravel.",
+					"arrival": "Look for the bench by the gate.",
+					"image": {
+						"assetId": "@media:trainer-outdoor",
+						"alt": "Two people walking through a park with kettlebells"
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "site4",
+					"name": "The pavilion",
+					"address": "Under the clock",
+					"hours": "Weekdays by appointment",
+					"access": "",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "odd",
+					"name": "The upper hall",
+					"address": "Under the clock",
+					"hours": "Weekdays by appointment",
+					"access": "",
+					"arrival": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"directionsLabel": "",
+					"directionsLink": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair"
+		}
+	},
+	"portrait": {
+		"props": {
+			"items": [
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:trainer-portrait",
+						"alt": "Portrait of a trainer in a daylit studio"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"crop": "whole"
+		}
+	},
+	"no-address": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "",
+					"hours": "",
+					"access": "Level access from the pavement",
+					"arrival": "",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"crop": {
+		"props": {
+			"items": [
+				{
+					"id": "yard",
+					"name": "The courtyard",
+					"address": "14 Mill Lane\nBy the library",
+					"hours": "Monday to Thursday\n09:00–17:00",
+					"access": "Level access from the pavement",
+					"arrival": "Use the blue door beside the library.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "The reception desk beyond the entrance"
+					},
+					"directionsLabel": "Directions to the courtyard",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/yard"
+					},
+					"contactLabel": "Call reception",
+					"contactLink": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "square",
+					"name": "The market rooms",
+					"address": "8 Market Square\nFirst floor",
+					"hours": "Friday and Saturday\n09:00–14:00",
+					"access": "Lift beside the stairs",
+					"arrival": "Come in through the archway and turn left.",
+					"image": {
+						"assetId": "@media:dental-hero",
+						"alt": "Armchairs in front of a curved reception desk"
+					},
+					"directionsLabel": "Directions to Market Square",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/market"
+					},
+					"contactLabel": "Email the team",
+					"contactLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"aspectRatio": "16 / 9"
+				}
+			}
+		}
+	}
+}
