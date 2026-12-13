@@ -253,14 +253,14 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         b.place('media.gallery', {
           eyebrow: '', heading: '', lead: '',
           images: [
-            { id: 'g1', image: sampleImage('alder-hero'), caption: 'The front of the house at dusk', action: 'image', link: { type: 'none', target: '' } },
-            { id: 'g2', image: sampleImage('alder-garden'), caption: 'The walled garden', action: 'image', link: { type: 'none', target: '' } },
-            { id: 'g3', image: sampleImage('alder-lounge'), caption: 'The lounge', action: 'image', link: { type: 'none', target: '' } },
-            { id: 'g4', image: sampleImage('alder-dining'), caption: 'The breakfast room', action: 'image', link: { type: 'none', target: '' } },
-            { id: 'g5', image: sampleImage('alder-valley-1'), caption: 'Valley Room', action: 'image', link: { type: 'none', target: '' } },
-            { id: 'g6', image: sampleImage('alder-loft-2'), caption: 'Loft Suite', action: 'image', link: { type: 'none', target: '' } }
+            { id: 'g1', category: 'Grounds', image: sampleImage('alder-hero'), caption: 'The front of the house at dusk', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g2', category: 'Grounds', image: sampleImage('alder-garden'), caption: 'The walled garden', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g3', category: 'Downstairs', image: sampleImage('alder-lounge'), caption: 'The lounge', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g4', category: 'Downstairs', image: sampleImage('alder-dining'), caption: 'The breakfast room', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g5', category: 'Bedrooms', image: sampleImage('alder-valley-1'), caption: 'Valley Room', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g6', category: 'Bedrooms', image: sampleImage('alder-loft-2'), caption: 'Loft Suite', action: 'image', link: { type: 'none', target: '' } }
           ]
-        }),
+        }, { variant: { layout: 'grid' } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: 'See the rooms', secondaryLink: pageLink('rooms'), details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'How to reach {siteName} and what is nearby.' }, (b) => [
