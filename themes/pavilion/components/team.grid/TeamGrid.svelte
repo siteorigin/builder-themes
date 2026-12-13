@@ -337,7 +337,7 @@
 
 	/* The name and role sit flush below the portrait. */
 	.team__name {
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -347,7 +347,7 @@
 		overflow-wrap: anywhere;
 	}
 	.team__role {
-		margin-block-start: var(--so-space-2xs);
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -648,7 +648,7 @@
 	}
 	@media (min-width: 768px) {
 		.team:where(.team--tone-opening) {
-			padding-block-start: var(--so-space-2xl);
+			padding-block-start: var(--so-space-section);
 		}
 	}
 	.team__role:where(.team--tone-opening *),
@@ -760,10 +760,11 @@
 		grid-template-columns: minmax(0, 1fr);
 		align-content: center;
 		width: 92%;
-		min-height: 3.5rem;
-		margin-block: -1.75rem var(--so-space-xs);
+		--team-card-height: 3.5rem;
+		min-height: var(--team-card-height);
+		margin-block: calc(-0.5 * var(--team-card-height)) var(--so-space-xs);
 		margin-inline: auto;
-		padding: var(--so-space-2xs) var(--so-space-xs);
+		padding: var(--so-space-xs);
 		border-block-start: 4px solid color-mix(in srgb, var(--so-color-text) 22%, var(--so-color-surface));
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
@@ -940,7 +941,7 @@
 		--so-surface-ink-text: var(--so-color-on-brand);
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
-		padding-block: calc(var(--so-space-sm) + var(--so-space-md)) 0;
+		padding-block: var(--so-space-xl) 0;
 		color: inherit;
 		text-align: center;
 	}

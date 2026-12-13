@@ -792,7 +792,7 @@
 			display: grid;
 			/* The thousandth keeps a share that comes out whole from rounding down a step. */
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--routes-intro-share) / 12 + 0.001px) minmax(0, 1fr);
-			column-gap: var(--so-space-2xl);
+			column-gap: var(--so-space-xl);
 			align-items: start;
 		}
 		:where(.routes--layout-rows .routes__item) :global(.routes__route) {
@@ -844,7 +844,7 @@
 	}
 	@media (min-width: 768px) {
 		.routes:where(.routes--tone-opening) {
-			padding-block-start: var(--so-space-2xl);
+			padding-block-start: var(--so-space-section);
 		}
 	}
 	.routes:where(.routes--tone-opening.routes--layout-rows) {

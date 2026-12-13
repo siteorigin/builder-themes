@@ -453,7 +453,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: calc(2 * var(--so-space-sm));
+		column-gap: var(--so-space-lg);
 		row-gap: var(--so-space-2xs);
 		min-width: 0;
 		/* Clips the place's hairline when the place wraps under the time (below). */
@@ -465,7 +465,7 @@
 		min-width: 0;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: var(--so-space-sm);
+		column-gap: var(--so-space-xs);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-small-line-height);
@@ -680,7 +680,7 @@
 	}
 	@media (min-width: 768px) {
 		.schedule:where(.schedule--tone-opening) {
-			padding-block-start: var(--so-space-2xl);
+			padding-block-start: var(--so-space-section);
 		}
 	}
 
@@ -779,7 +779,7 @@
 	}
 	.schedule__session:where(.schedule--layout-book *) {
 		gap: var(--so-space-xs);
-		padding: var(--so-space-sm) var(--so-container-gutter) var(--so-space-xl);
+		padding: var(--so-space-md) var(--so-container-gutter) var(--so-space-xl);
 	}
 	.schedule__time:where(.schedule--layout-book *) {
 		flex-direction: row;
@@ -886,7 +886,7 @@
 		.schedule__opening:where(.schedule--layout-book *):where(:has(> .schedule__lead-column)) {
 			display: grid;
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--schedule-heading-share) / 12) minmax(0, 1fr);
-			column-gap: var(--so-space-2xl);
+			column-gap: var(--so-space-xl);
 			align-items: end;
 		}
 	}

@@ -245,10 +245,11 @@
 	}
 	/* The line of working, as large as the page takes. */
 	.worked__working {
+		--worked-mark-space: 0.12em;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.12em 0.24em;
+		gap: var(--worked-mark-space) calc(2 * var(--worked-mark-space));
 		justify-self: start;
 		min-width: 0;
 		max-width: 100%;
@@ -274,7 +275,7 @@
 		overflow-wrap: anywhere;
 	}
 	.worked__mark {
-		padding-inline: 0.16em;
+		padding-inline: var(--worked-mark-space);
 		border-radius: 0.2em 0.12em 0.24em 0.14em / 0.14em 0.26em 0.12em 0.22em;
 		background: var(--so-color-accent);
 		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
@@ -284,7 +285,7 @@
 		position: relative;
 		display: inline-block;
 		max-width: calc(100% - 0.6em);
-		margin-inline: 0.24em;
+		margin-inline: calc(2 * var(--worked-mark-space));
 	}
 	.worked__ring {
 		position: absolute;
@@ -309,7 +310,8 @@
 		min-width: 0;
 		max-width: 100%;
 		/* Room for the first box of each row to overhang the bar, so a bar's rules are never doubled. */
-		padding-inline-start: 3px;
+		--worked-rule: 3px;
+		padding-inline-start: var(--worked-rule);
 	}
 	.worked__box {
 		display: grid;
@@ -318,9 +320,9 @@
 		min-width: 1.42em;
 		max-width: 100%;
 		min-height: 1.42em;
-		padding-inline: 0.12em;
-		border: 3px solid var(--worked-ink);
-		margin-inline-start: -3px;
+		padding-inline: var(--worked-mark-space);
+		border: var(--worked-rule) solid var(--worked-ink);
+		margin-inline-start: calc(-1 * var(--worked-rule));
 		background: var(--worked-paper);
 		color: inherit;
 		line-height: 1;

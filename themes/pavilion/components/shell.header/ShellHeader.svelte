@@ -743,7 +743,7 @@
 		max-width: 100%;
 		overflow-wrap: anywhere;
 		margin-inline-end: var(--so-space-xs);
-		padding: 0.1em var(--so-space-xs);
+		padding: 2px var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-accent);
 		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
@@ -995,7 +995,8 @@
 	   submenu's panel it is underlined instead. */
 	:where(.so-header__item) > :global(.so-header__link) {
 		display: block;
-		padding-block: 0.75em;
+		min-height: 44px;
+		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-space-sm);
 		color: inherit;
 		font-family: var(--so-text-button-family);
@@ -1600,7 +1601,7 @@
 			align-self: stretch;
 			align-items: center;
 			min-height: 72px;
-			padding-inline: var(--so-space-xl);
+			padding-inline: var(--so-space-lg);
 			border-radius: 0;
 		}
 		:where(.so-header:not(.so-header--folded) .so-header__inner) > :global(.so-header__cta:where(.so-btn--secondary)) {

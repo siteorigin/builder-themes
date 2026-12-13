@@ -486,7 +486,7 @@
 		color: var(--so-color-muted);
 	}
 	.cta__copy:where(.cta--layout-answer *) {
-		gap: var(--so-space-md);
+		gap: var(--so-space-sm);
 		max-width: 44rem;
 	}
 	.cta__heading:where(.cta--layout-answer *) {

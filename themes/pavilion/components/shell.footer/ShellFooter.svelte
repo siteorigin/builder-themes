@@ -343,7 +343,7 @@
 	.footer__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -699,7 +699,7 @@
 	}
 	@media (min-width: 1024px) {
 		.footer:where(.footer--layout-default) {
-			padding-block: var(--so-space-3xl) var(--so-space-lg);
+			padding-block: var(--so-space-section) var(--so-space-lg);
 		}
 		:where(.footer--layout-default .footer__columns:not(.footer__columns--few)) .footer__lead:where(:has(> .footer__contact-panel)) {
 			flex-direction: row;

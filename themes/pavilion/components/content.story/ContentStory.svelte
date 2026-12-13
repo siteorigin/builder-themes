@@ -153,7 +153,7 @@
 		color: var(--so-color-board-link, var(--so-color-brand));
 	}
 	:where(.story__title) :global(.story__back)::before {
-		margin-inline-end: 0.5em;
+		margin-inline-end: var(--so-space-xs);
 		content: '←';
 		content: '←' / '';
 	}
@@ -206,7 +206,7 @@
 		line-height: var(--so-text-small-line-height);
 	}
 	.story__author {
-		margin-block-start: var(--so-space-2xs);
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-h2-family);
 		/* A name stays whole in a narrow card, so it is held to the card's width */
 		font-size: min(var(--so-text-h2-size), 20cqi);
@@ -221,7 +221,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--so-space-2xs) var(--so-space-md);
+		gap: var(--so-space-xs) var(--so-space-md);
 	}
 	:where(.story__foot) :global(.story__about) {
 		display: inline-flex;
@@ -269,7 +269,7 @@
 
 	.story__caption {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-xs);
 		margin-inline: auto;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);

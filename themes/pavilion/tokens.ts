@@ -76,7 +76,7 @@ export const PAVILION_TOKENS: TokenDef[] = [
   { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.45rem + 3vw, 4rem)', lineHeight: '1.06', weight: 760, tracking: '-0.028em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.125rem, 1.5rem + 2.5vw, 3.5rem)', lineHeight: '1.08', weight: 760, tracking: '-0.026em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.75rem, 1.25rem + 1.75vw, 2.75rem)', lineHeight: '1.12', weight: 760, tracking: '-0.022em' } },
-  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem)', lineHeight: '1.25', weight: 720, tracking: '-0.012em' } },
+  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem)', lineHeight: '1.25', weight: 760, tracking: '-0.012em' } },
   // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its
   // font, leading, spacing and case are the surrounding text's until a site sets its own.
   {

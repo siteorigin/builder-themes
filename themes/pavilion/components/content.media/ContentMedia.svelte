@@ -264,7 +264,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		column-gap: var(--so-space-lg);
+		column-gap: var(--so-space-md);
 		row-gap: var(--so-space-xs);
 		margin-block-start: var(--so-space-sm);
 	}
