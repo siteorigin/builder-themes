@@ -16,17 +16,19 @@
 		heading = 'Choose a time that suits you, from any device',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'See the sessions that are free, pick one, and confirm in a minute or two. You will get an email to confirm it.',
+		lead = 'Choose an available session and enter your contact details. We’ll email you the time and directions to the practice.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		secondaryStyle = 'secondary',
 		image = { src: null, alt: '' },
 		frameTitle = 'Book a session',
-		caption = 'An example of the booking page. The times shown are samples.',
+		caption = 'Your confirmation email includes a link to change your appointment.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
+		variant_fit = 'crop',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -36,8 +38,14 @@
 		so_editing,
 		class: className = ''
 	} = $props();
+
+	const primary = $derived(has(primaryLabel) && has(primaryLink));
+	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const hasActions = $derived(primary || secondary);
+	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 </script>
 
+{#if hasContent || has(image) || so_editing}
 <section
 	class={[
 		'hero',
@@ -45,6 +53,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		`hero--fit-${variant_fit}`,
 		!so_editing && 'hero--rise',
 		so_o?.root,
 		className
@@ -52,7 +61,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if hasContent}
 			<div class={['hero__intro', so_o?.content]}>
 				{#if has(eyebrow) || has(heading)}
 					<div class={['hero__title', so_o?.title]}>
@@ -67,16 +76,16 @@
 						{/if}
 					</div>
 				{/if}
-				{#if has(lead) || has(primaryLabel) || has(secondaryLabel)}
+				{#if has(lead) || hasActions}
 					<div class={['hero__copy', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if has(primaryLabel) || has(secondaryLabel)}
+						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
-								{#if has(primaryLabel)}
+								{#if primary}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
-								{#if has(secondaryLabel)}
-									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+								{#if secondary}
+									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryStyle} class={['hero__action', secondaryStyle === 'text' && 'hero__action--quiet', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 								{/if}
 							</div>
 						{/if}
@@ -85,18 +94,21 @@
 			</div>
 		{/if}
 		{#if has(image)}
-		<figure class={['hero__figure', so_o?.figure]}>
-			<div class={['hero__frame', so_o?.frame]}>
-				{#if variant_frame === 'window' && has(frameTitle)}
-					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
-				{/if}
-				<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
-			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>
+			<figure class={['hero__figure', so_o?.figure]}>
+				<div class={['hero__frame', so_o?.frame]}>
+					{#if variant_frame === 'window' && has(frameTitle)}
+						<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+					{/if}
+					<div class="hero__picture">
+						<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
+					</div>
+				</div>
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.hero {
@@ -105,6 +117,10 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	.hero:where(.hero--tone-opening) {
+		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.hero:where(.hero--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -126,8 +142,6 @@
 	   rest, level with the title's last line; a phone stacks them. */
 	.hero__intro {
 		--hero-split: 7;
-	}
-	.hero__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -146,6 +160,9 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
+	:where(.hero--tone-opening) .hero__eyebrow {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
 	:where(.hero--tone-inverse) .hero__eyebrow {
 		color: var(--so-color-accent);
 	}
@@ -157,6 +174,7 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
+		text-wrap: balance;
 	}
 	.hero__copy {
 		display: flex;
@@ -165,7 +183,8 @@
 		gap: var(--so-space-lg);
 	}
 	.hero__lead {
-		max-width: 32em;
+		max-width: 27em;
+		text-wrap: pretty;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -186,6 +205,11 @@
 	}
 	:where(.hero__actions) :global(.hero__action) {
 		width: 100%;
+	}
+	:where(.hero__actions) :global(.hero__action--quiet) {
+		min-width: 44px;
+		min-height: 44px;
+		width: fit-content;
 	}
 	@media (min-width: 640px) {
 		.hero__actions {
@@ -213,6 +237,9 @@
 		.hero__copy:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__copy) {
 			grid-column: span calc(var(--hero-columns) - var(--hero-span));
 		}
+		:is(.hero__title, .hero__copy):where(.hero__intro > :only-child) {
+			grid-column: 1 / -1;
+		}
 	}
 	/* Centred: one narrow column, its lines centred. */
 	:where(.hero--layout-centered) .hero__intro,
@@ -224,6 +251,12 @@
 	}
 	:where(.hero--layout-centered) .hero__actions {
 		justify-content: center;
+	}
+
+	:where(.hero--layout-centered .hero__actions) :global(.hero__action--quiet) {
+		align-self: center;
+		text-align: center;
+		text-wrap: balance;
 	}
 
 	/* The picture. */
@@ -247,12 +280,17 @@
 	}
 	.hero__frame-title {
 		padding: var(--so-space-sm) var(--so-space-md);
+		padding-inline-end: max(var(--so-space-md), 100% - 28em);
+		overflow-wrap: anywhere;
 		border-block-end: 1px solid color-mix(in srgb, var(--so-color-border) 90%, transparent);
 		background: color-mix(in srgb, var(--so-color-brand) 5%, var(--so-color-surface));
 		color: var(--so-color-muted);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
+	}
+	.hero__picture {
+		overflow: hidden;
 	}
 	:where(.hero__frame) :global(.hero__media) {
 		display: block;
@@ -266,16 +304,37 @@
 			aspect-ratio: 16 / 10;
 		}
 	}
+	/* A timetable or screen keeps every row. A tall screen is bounded without losing the bottom controls. */
+	:where(.hero--fit-whole) .hero__figure {
+		width: fit-content;
+		max-width: 100%;
+		margin-inline: auto;
+	}
+	:where(.hero--fit-whole .hero__picture) :global(.hero__media) {
+		inline-size: auto;
+		max-inline-size: 100%;
+		margin-inline: auto;
+		aspect-ratio: auto;
+		max-block-size: max(32rem, 85svh);
+		object-fit: contain;
+	}
 	.hero__caption {
+		max-inline-size: 27em;
+		overflow-wrap: anywhere;
+		text-wrap: pretty;
 		margin-block-start: var(--so-space-sm);
 		color: var(--so-color-muted);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	:is(.hero__lead, .hero__caption):where(.hero--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
 	:where(.hero--tone-inverse) .hero__caption {
 		color: color-mix(in srgb, currentColor 82%, transparent);
 	}
 	:where(.hero--layout-centered) .hero__caption {
+		margin-inline: auto;
 		text-align: center;
 	}
 

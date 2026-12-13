@@ -14,12 +14,13 @@
 		heading = 'Make an appointment at Redland Physiotherapy',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'Tell us a little about what you are hoping for and we will find a time that suits you. You do not need a referral.',
+		lead = 'Tell us which days work for you and whether you would prefer a morning or afternoon visit. We’ll reply with available times.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'The phone is answered Monday to Friday, 8.30am to 5pm.',
+		secondaryStyle = 'secondary',
+		note = 'We answer the phone Monday to Friday, 8.30am to 5pm.',
 		variant_tone = 'opening',
 		variant_layout = 'default',
 		so_text,
@@ -32,10 +33,13 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const primary = $derived(has(primaryLabel) && has(primaryLink));
+	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const hasActions = $derived(primary || secondary);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
 </script>
 
+{#if hasContent || so_px?.root || so_editing}
 <section
 	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, !so_editing && 'hero--rise', so_px?.root && 'so-px', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -56,11 +60,11 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if primary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{#if secondary}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryStyle} class={['hero__action', secondaryStyle === 'text' && 'hero__action--quiet', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
 				{/if}
@@ -69,6 +73,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.hero {
@@ -143,9 +148,11 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
+		text-wrap: balance;
 	}
 	.hero__lead {
-		max-width: 34em;
+		max-width: 27em;
+		text-wrap: pretty;
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -154,6 +161,9 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
+	}
+	.hero__lead:where(:dir(rtl)) {
+		max-width: 22em;
 	}
 	:where(.hero--tone-opening) .hero__lead {
 		color: var(--so-color-on-opening-muted, var(--so-color-muted));
@@ -178,6 +188,11 @@
 	:where(.hero__actions) :global(.hero__action) {
 		width: 100%;
 	}
+	:where(.hero__actions) :global(.hero__action--quiet) {
+		min-width: 44px;
+		min-height: 44px;
+		width: fit-content;
+	}
 	@media (min-width: 640px) {
 		.hero__actions {
 			flex-direction: row;
@@ -189,9 +204,19 @@
 		}
 	}
 
+	:is(.hero__lead, .hero__actions, .hero__note):where(:first-child) {
+		margin-block-start: 0;
+	}
+	:where(.hero--layout-default .hero__actions) :global(.hero__action--quiet) {
+		align-self: center;
+		text-align: center;
+		text-wrap: balance;
+	}
+
 	/* The practical note: small and muted, a step under the actions. */
 	.hero__note {
-		max-width: 34em;
+		max-width: 27em;
+		text-wrap: pretty;
 		margin-block-start: var(--so-space-md);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);

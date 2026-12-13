@@ -151,5 +151,280 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"frameTitle": "",
+			"caption": ""
+		}
+	},
+	"labels-without-links": {
+		"props": {
+			"primaryLabel": "Request a first visit",
+			"secondaryLabel": "Check the fees"
+		}
+	},
+	"single-link": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "See appointment times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"frameTitle": "",
+			"caption": "",
+			"secondaryStyle": "text"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-actions": {
+		"props": {
+			"primaryLabel": "Request a first appointment with the physiotherapy team",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Ask about access to the practice and parking nearby",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"secondaryStyle": "text",
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"rtl-two-actions": {
+		"props": {
+			"eyebrow": "الحجز عبر الإنترنت",
+			"heading": "اختر الوقت المناسب لك من أي جهاز",
+			"lead": "شاهد الجلسات المتاحة واختر واحدة وأكّد حجزك في دقيقة أو دقيقتين.",
+			"primaryLabel": "احجز جلسة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"frameTitle": "احجز جلسة",
+			"caption": "مثال على صفحة الحجز. الأوقات المعروضة أمثلة فقط.",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryStyle": "text"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"whole-picture": {
+		"props": {
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"frameTitle": "Your practitioner",
+			"caption": "The room has step-free access from the street."
+		},
+		"variants": {
+			"fit": "whole",
+			"layout": "centered"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"frameTitle": "",
+			"caption": ""
+		},
+		"variants": {
+			"fit": "whole",
+			"frame": "plain"
+		}
+	},
+	"no-frame-title": {
+		"props": {
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"frameTitle": "",
+			"caption": ""
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"only-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Choose an appointment time",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"frameTitle": "",
+			"caption": ""
+		}
+	},
+	"long-caption": {
+		"props": {
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"caption": "We meet in a private room on the ground floor. Tell reception you have arrived, then take a seat beside the window. We will come and collect you."
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "muted",
+			"fit": "whole"
+		}
+	},
+	"frame-plain-titled": {
+		"props": {
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"frameTitle": "This title stays out of a plain frame."
+		},
+		"variants": {
+			"frame": "plain"
+		}
+	},
+	"narrow-heading": {
+		"props": {
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
 	}
 }

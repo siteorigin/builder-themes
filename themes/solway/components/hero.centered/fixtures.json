@@ -103,5 +103,112 @@
 			},
 			"note": "نرد على الهاتف من الاثنين إلى الجمعة."
 		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"note": ""
+		}
+	},
+	"labels-without-links": {
+		"props": {
+			"primaryLabel": "Request a first visit",
+			"secondaryLabel": "Check the fees"
+		}
+	},
+	"single-link": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "See appointment times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "",
+			"secondaryStyle": "text"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-actions": {
+		"props": {
+			"primaryLabel": "Request a first appointment with the physiotherapy team",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Ask about access to the practice and parking nearby",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"secondaryStyle": "text",
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"rtl-two-actions": {
+		"props": {
+			"eyebrow": "المواعيد",
+			"heading": "احجز موعدك في عيادة العلاج الطبيعي",
+			"lead": "أخبرنا قليلاً عمّا تتطلع إليه وسنجد لك وقتاً مناسباً. لا تحتاج إلى إحالة.",
+			"primaryLabel": "اطلب موعداً",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "نرد على الهاتف من الاثنين إلى الجمعة.",
+			"secondaryStyle": "text"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"long-note": {
+		"props": {
+			"note": "If the phone is busy, leave your name, number and a good time to call. For a sign language interpreter, email appointments@redlandphysiotherapy.example when you book."
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "brand"
+		}
+	},
+	"without-heading": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "The practice has moved to 14 Hadley Street. The new entrance faces the library."
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

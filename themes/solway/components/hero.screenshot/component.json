@@ -87,7 +87,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "See the sessions that are free, pick one, and confirm in a minute or two. You will get an email to confirm it.",
+			"default": "Choose an available session and enter your contact details. We’ll email you the time and directions to the practice.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -96,7 +96,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add both a label and a link to show this action."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -111,7 +112,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add both a label and a link to show this action."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -129,7 +131,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the booking page or timetable, or a photograph of the room. On a phone a taller part of it shows, around its Image focus. Without one, the section is just its introduction.",
+			"description": "For a timetable or screen, choose Show whole picture. Keep names and private details out of the image. Put essential information in the page text too.",
 			"group": "Picture"
 		},
 		"frameTitle": {
@@ -138,15 +140,40 @@
 			"default": "Book a session",
 			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "An example of the booking page. The times shown are samples.",
+			"default": "Your confirmation email includes a link to change your appointment.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true
+		},
+		"secondaryStyle": {
+			"type": "enum",
+			"label": "Secondary action style",
+			"default": "secondary",
+			"options": [
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				},
+				{
+					"value": "text",
+					"label": "Text link with arrow"
+				}
+			],
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
@@ -220,7 +247,7 @@
 											},
 											"appearance": "primary",
 											"when": {
-												"$prop": "primaryLabel"
+												"$prop": "primaryLink"
 											}
 										},
 										{
@@ -234,7 +261,7 @@
 											},
 											"appearance": "secondary",
 											"when": {
-												"$prop": "secondaryLabel"
+												"$prop": "secondaryLink"
 											}
 										}
 									]
@@ -254,7 +281,10 @@
 										"$prop": "caption"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				}
@@ -427,7 +457,9 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition"
 			]
 		},
 		"caption": {
@@ -467,6 +499,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -479,7 +514,7 @@
 					"label": "Split introduction"
 				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Centred introduction"
 				}
 			}
 		},
@@ -493,6 +528,19 @@
 				},
 				"plain": {
 					"label": "Picture only"
+				}
+			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "crop",
+			"options": {
+				"crop": {
+					"label": "Fill the frame"
+				},
+				"whole": {
+					"label": "Show whole picture"
 				}
 			}
 		}
@@ -522,5 +570,35 @@
 				"tone": "muted"
 			}
 		}
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			]
+		},
+		"frameTitle": {
+			"variant": {
+				"frame": [
+					"window"
+				]
+			},
+			"has": [
+				"image"
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
 	]
 }
