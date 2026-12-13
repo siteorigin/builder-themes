@@ -238,7 +238,8 @@ export function committedPathsSince(root: string, since: string): string[] {
   // The base branches on origin: a commit one of them has came from the base, not from the run. A fork's, a topic's or
   // any other remote's ref doesn't count, wherever the run branch is pushed.
   const bases = names(['for-each-ref', '--format=%(refname)', 'refs/remotes/origin']).filter((r) => /^refs\/remotes\/origin\/(develop|main|master|HEAD)$/.test(r));
-  const paths = names(['log', '--first-parent', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`]);
+  // A commit a base branch has came from the base (a fast-forward onto it included), not from the run.
+  const paths = names(['log', '--first-parent', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`, ...(bases.length ? ['--not', ...bases] : [])]);
   for (const merge of names(['log', '--first-parent', '--merges', '--format=%H', `${since}..HEAD`])) {
     paths.push(...names(['diff-tree', '--cc', '--no-commit-id', '--name-only', '-z', '-r', merge]));
     paths.push(...names(['log', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${merge}^1..${merge}`, '--not', ...bases]));
@@ -285,7 +286,8 @@ export function scaffoldedAt(root: string, state: RunState): boolean {
 
 /** The motion default a theme's content sets (`motion: { … }`), whitespace aside: a foundation decision kept in content.ts. */
 function motionOf(text: string): string {
-  return (/\bmotion\s*:\s*\{[^{}]*\}/.exec(text)?.[0] ?? '').replace(/\s+/g, '');
+  const code = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/[^\n]*/g, '$1');
+  return (/\bmotion\s*:\s*\{[^{}]*\}/.exec(code)?.[0] ?? '').replace(/\s+/g, '');
 }
 
 /**
@@ -305,10 +307,17 @@ export function foundationsMoved(root: string, state: RunState): string[] {
 export function stepViolations(root: string, state: RunState): string[] {
   const scaffolded = scaffoldedAt(root, state);
   const paths = new Set([...committedPathsSince(root, state.stepCommit), ...dirtyPaths(root)]);
-  return [...paths].flatMap((p) => {
+  const out = [...paths].flatMap((p) => {
     const r = mayChange({ theme: state.theme, step: state.step, scaffolded }, p);
     return r.ok ? [] : [r.reason!];
   });
+  // The motion default is a foundation kept in content.ts: it changes where the value files do, and nowhere else.
+  const file = `themes/${state.theme}/content.ts`;
+  const now = existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8') : '';
+  if (!['scaffold', 'foundations', 'apply'].includes(state.step) && motionOf(readAt(root, state.stepCommit, file)) !== motionOf(now)) {
+    out.push(`the motion default in ${file} changed in step ${state.step}: it is a foundation, changed at the foundations or in a round's apply`);
+  }
+  return out;
 }
 
 export function readAt(root: string, commit: string, rel: string): string {

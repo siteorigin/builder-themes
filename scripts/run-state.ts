@@ -321,6 +321,11 @@ async function next(args: string[]): Promise<void> {
   const state = updateState(root, theme, (s) => {
     if (s.step !== before.step) refuse('The state changed while checking; run next again.');
     if (s.step !== 'stopped' && activeTheme(root) !== theme) refuse(`The run was released while checking: npm run run-state -- start ${theme} to resume.`);
+    // What the exit checks read is still what is there: nothing committed or changed since, off the step or the line.
+    if (s.step !== 'stopped') {
+      const moved = [...positionProblems(root, s), ...stepViolations(root, s), ...dirtyPaths(root).slice(0, 3).map((f) => `${f} has uncommitted changes`)];
+      if (moved.length) refuse(['The checkout changed while checking:', ...moved.map((m) => `- ${m}`)]);
+    }
     if (s.step === 'rescore') {
       s.outstanding = withA2(s).outstanding;
       if (afterRescore(s) !== to) refuse('The state changed while checking; run next again.');
@@ -338,7 +343,8 @@ async function next(args: string[]): Promise<void> {
       // A round opened from a gate takes that gate again, and one opened from handover takes B.
       const opened = s.opened && STEPS[s.opened].gate;
       if (opened) gates.add(opened);
-      s.outstanding = GATES.filter((g) => gates.has(g) || s.outstanding.includes(g));
+      // A gate not yet approved comes in its own time: a finding can only reopen one the author has seen.
+      s.outstanding = GATES.filter((g) => ((gates.has(g) && (s.approvals[g] || g === opened)) || s.outstanding.includes(g)));
     }
     // The whole result reviewed and re-scored goes to Gate B.
     if (s.step === 'review' && to === 'rescore' && !s.outstanding.includes('B')) s.outstanding = GATES.filter((g) => g === 'B' || s.outstanding.includes(g));

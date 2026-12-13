@@ -589,16 +589,20 @@ describe('a new-theme run, held to its steps', () => {
       // The foundations Gate B shows are the ones A2 approved: the value files and the motion default.
       const content = join(dir, `themes/${T}/content.ts`);
       const text = existsSync(content) ? readFileSync(content, 'utf8') : 'export const CONTENT = {};\n';
-      write(`themes/${T}/content.ts`, `${text}// defaults: { motion: { entrance: 'none', speed: 'standard' } }\n`);
+      write(`themes/${T}/content.ts`, `${text}export const DEFAULTS = { motion: { entrance: 'none', speed: 'standard' } };\n`);
       const head = commit('a motion default');
       const approvals = { ...JSON.parse(saved).approvals, A2: { ...JSON.parse(saved).approvals.A2, commit: head } };
       put({ step: 'gate-B', stepCommit: head, approvals });
       expect(cli('packet', T).out).not.toMatch(/foundations changed since Gate A2/);
       write(`themes/${T}/base.css.ts`, 'export const BASE_CSS = "p { line-height: 1.7 }";\n');
-      write(`themes/${T}/content.ts`, `${text}// defaults: { motion: { entrance: 'rise', speed: 'standard' } }\n`);
+      // A comment that shows the old value doesn't hide the new one.
+      write(`themes/${T}/content.ts`, `${text}// was: motion: { entrance: 'none', speed: 'standard' }\nexport const DEFAULTS = { motion: { entrance: 'rise', speed: 'standard' } };\n`);
       const after = commit('a line-height correction and an entrance');
       put({ step: 'gate-B', stepCommit: after, approvals });
       expect(cli('packet', T).out).toMatch(/foundations changed since Gate A2 approved them \(themes\/quill\/base\.css\.ts, themes\/quill\/content\.ts \(motion\)\): put them back/);
+      // Outside a round's apply and the foundations, a change to the motion default is off the step.
+      put({ step: 'content', stepCommit: head, approvals });
+      expect(cli('next', T).out).toMatch(/the motion default in themes\/quill\/content\.ts changed in step content/);
       // A round that changed them goes back through A2 from the rescore, whatever its findings named.
       put({ step: 'rescore', stepCommit: after, approvals, outstanding: ['B'] });
       const routed = cli('next', T);
