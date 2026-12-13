@@ -22,13 +22,13 @@ const field = (name: string) => ({ $entry: `field.${name}` }) as never;
 /** The service's name, then its decisions in the order they matter, each smaller than the one before it. */
 function inOrder(b: B): string[] {
   const decision = (id: string, when: string, name: string, size: string, phone: string) =>
-    b.el(id, 'div', { name: when, when: field(name), styles: { base: { layout: 'stack', gap: '0' }, desktop: { customCss: 'display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: baseline' } } }, [
+    b.el(id, 'div', { name: when, when: field(name), styles: { base: { layout: 'stack', gap: '0' }, desktop: { customCss: 'display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline' } } }, [
       b.text(`${id}-when`, 'dt', when, { name: 'When', styles: { textStyle: tok('text.lead') } }),
-      b.text(`${id}-what`, 'dd', field(name), { name: 'What to decide', styles: { base: { textStyle: tok(size), marginInline: '0', customCss: size === 'text.display' ? 'font-size: clamp(2.75rem, 8.2vw, 7.25rem); line-height: 1; letter-spacing: -0.045em; text-wrap: balance' : 'text-wrap: balance' }, ...(phone ? { phone: { textStyle: tok(phone) } } : {}) } })
+      b.text(`${id}-what`, 'dd', field(name), { name: 'What to decide', styles: { base: { textStyle: tok(size), marginInline: '0', customCss: size === 'text.display' ? 'font-size: clamp(2.75rem, 5.8vw, 6.5rem); line-height: 1; letter-spacing: -0.045em; text-wrap: balance' : 'text-wrap: balance' }, ...(phone ? { phone: { textStyle: tok(phone) } } : {}) } })
     ]);
   return [
-    b.el('header', 'header', { name: 'Opening', styles: { base: { background: tok('color.plate'), color: tok('color.on-plate'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('header-column', 'div', { name: 'Name and decisions', styles: { base: column({ gap: tok('space.2xl') }) } }, [
+    b.el('header', 'header', { name: 'Opening', styles: { base: { layout: 'stack', background: tok('color.plate'), color: tok('color.on-plate') }, desktop: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) auto' } } }, [
+      b.el('header-column', 'div', { name: 'Name and decisions', styles: { base: { layout: 'stack', gap: tok('space.xl'), minWidth: '0', paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { justify: 'between', customCss: 'padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))' } } }, [
         b.el('header-name', 'div', { name: 'Name', styles: { base: { layout: 'stack', gap: tok('space.xs'), align: 'start' } } }, [
           wayBack(b, 'services', 'All services'),
           b.text('title', 'h1', { $entry: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } })
@@ -39,7 +39,8 @@ function inOrder(b: B): string[] {
           decision('decide-later', 'Later', 'decideLater', 'text.h3', 'text.h3'),
           decision('decide-wait', 'It can wait', 'decideWait', 'text.small', '')
         ])
-      ])
+      ]),
+      b.image('object', field('object'), { name: 'What it looks like', when: field('object'), styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', objectPosition: '50% 0%', order: '-1', customCss: 'display: block' }, tablet: { aspectRatio: '4/3' }, desktop: { order: '0', aspectRatio: '4/5', width: '38vw', objectPosition: '12% 50%', customCss: 'display: block; min-height: 100%; max-height: 60rem' } } })
     ])
   ];
 }
@@ -191,7 +192,7 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   entryLayout({
     id: 'financial-adviser-service-entry',
     name: 'Financial adviser: service',
-    description: 'A service opened on its decisions in the order they matter, each set smaller than the one before; then the account of the service beside where the work would start, a general note, the other services and a closing band.',
+    description: 'A service opened on its decisions in the order they matter, each set smaller than the one before, beside a picture of what is changing; then the account of the service beside where the work would start, a general note, the other services and a closing band.',
     tags: ['service', 'practice area', 'detail', 'professional services'],
     kicker: 'Service',
     head: inOrder,

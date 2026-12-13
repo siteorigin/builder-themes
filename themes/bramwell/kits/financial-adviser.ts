@@ -25,7 +25,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
-import { collectionLink, kitPage, pageLink, sampleImage, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { connect, known } from './law-firm';
 
 const NO_LINK = { type: 'none', target: '' };
@@ -366,7 +366,8 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             suitedTo: { type: 'string', label: 'Who it suits' },
             covers: { type: 'string', label: 'What it covers' },
             firstStep: { type: 'string', label: 'First step' },
-decideNow: { type: 'string', label: 'To decide now', description: 'The page opens on the decisions in the order they matter, each set smaller than the one before. Leave any of them empty.' },
+            object: { type: 'image', label: 'What it looks like', default: { assetId: null, alt: '' }, description: 'An upright picture beside the decisions: an ordinary thing that shows what is changing.' },
+            decideNow: { type: 'string', label: 'To decide now', description: 'The page opens on the decisions in the order they matter, each set smaller than the one before. Leave any of them empty.' },
             decideYear: { type: 'string', label: 'This year' },
             decideLater: { type: 'string', label: 'Later' },
             decideWait: { type: 'string', label: 'It can wait' }
@@ -384,6 +385,7 @@ decideNow: { type: 'string', label: 'To decide now', description: 'The page open
             publishedAt: '2026-06-03',
             excerpt: 'Working out whether what you have will support the life you want, and how and when to draw on it.',
             values: {
+              object: sampleRef('clock-cosy'),
               decideNow: 'What does a year cost you?',
               decideYear: 'When would you like to stop?',
               decideLater: 'Which savings go first?',
@@ -411,6 +413,7 @@ decideNow: { type: 'string', label: 'To decide now', description: 'The page open
             publishedAt: '2026-06-02',
             excerpt: 'Working out which financial decisions need attention now and which can wait, at a pace you can manage.',
             values: {
+              object: sampleRef('coat-rail'),
               decideNow: 'Who depends on you?',
               decideYear: 'Is there a bill with a date on it?',
               decideLater: 'Whose name should be in the will?',
@@ -438,6 +441,7 @@ decideNow: { type: 'string', label: 'To decide now', description: 'The page open
             publishedAt: '2026-06-01',
             excerpt: 'Personal financial planning for people who own a company or partnership, including taking income and planning for a sale or step back.',
             values: {
+              object: sampleRef('sign-half-painted'),
               decideNow: 'What if the firm stopped paying you?',
               decideYear: 'What have you and your partners agreed?',
               decideLater: 'Who would buy it?',
