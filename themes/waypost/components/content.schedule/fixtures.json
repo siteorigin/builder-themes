@@ -533,5 +533,1134 @@
 		"props": {
 			"actionLabel": "Ask about dates"
 		}
+	},
+	"agenda-linked": {
+		"variants": {
+			"layout": "agenda"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pottery"
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			]
+		}
+	},
+	"agenda-unhurried": {
+		"variants": {
+			"layout": "agenda",
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pottery"
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			],
+			"compact": false,
+			"showPlaces": false
+		}
+	},
+	"columns-at-weekend": {
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pottery"
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			],
+			"actionLabel": "Ask about dates",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"columns-one-run": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "A day on the headland",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "09:30",
+					"title": "Meet at the car park",
+					"details": "Boots and a waterproof, please.",
+					"place": "Harbour car park"
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "10:00–12:30",
+					"title": "Coast path to the cove",
+					"details": "",
+					"place": "Headland"
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "13:00",
+					"title": "Lunch included",
+					"details": "Soup and bread at the boathouse.",
+					"place": "Boathouse"
+				},
+				{
+					"id": "item-4",
+					"day": "",
+					"time": "15:30",
+					"title": "Back at the car park",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"columns-long": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "A day with a much longer heading that wraps in its rail",
+					"time": "10:30–11:15",
+					"title": "A much longer item title that runs over two or three lines in a narrow column to show how a row holds it",
+					"details": "A longer passage that runs to three or four sentences, to show how a row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"place": "A long place name that wraps, in the east wing"
+				},
+				{
+					"id": "item-2",
+					"day": "A day with a much longer heading that wraps in its rail",
+					"time": "12:00",
+					"title": "Second item",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"columns-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"eyebrow": "بيت الدردار",
+			"heading": "عطلة نهاية أسبوع في بيت الدردار",
+			"lead": "شكل يوم السبت والأحد المعتاد. الأوقات تقريبية.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "السبت",
+					"time": "٠٨:٠٠–١٠:٣٠",
+					"title": "الإفطار",
+					"details": "يقدَّم على الطاولة الطويلة.",
+					"place": "غرفة الإفطار"
+				},
+				{
+					"id": "item-2",
+					"day": "السبت",
+					"time": "١١:٠٠",
+					"title": "نزهة بجانب النهر",
+					"details": "مسار مستوٍ حتى الجسر الحجري.",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "الأحد",
+					"time": "٠٩:٠٠",
+					"title": "ورشة الفخار",
+					"details": "",
+					"place": "القرية"
+				}
+			],
+			"actionLabel": "اطلب التوفر",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/r"
+			}
+		}
+	},
+	"activities-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pottery"
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			]
+		}
+	},
+	"alternate-days": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": " saturday ",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor"
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-5",
+					"day": "",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			]
+		}
+	},
+	"hidden-places": {
+		"props": {
+			"showPlaces": false,
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "09:30",
+					"title": "Meet at the car park",
+					"details": "Boots and a waterproof, please.",
+					"place": "Harbour car park"
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "10:00–12:30",
+					"title": "Coast path to the cove",
+					"details": "",
+					"place": "Headland"
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "13:00",
+					"title": "Lunch included",
+					"details": "Soup and bread at the boathouse.",
+					"place": "Boathouse"
+				},
+				{
+					"id": "item-4",
+					"day": "",
+					"time": "15:30",
+					"title": "Back at the car park",
+					"details": "",
+					"place": ""
+				}
+			],
+			"compact": true
+		}
+	},
+	"short-times": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pottery"
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			]
+		},
+		"overrides": {
+			"days": {
+				"base": {
+					"var:timeWidth": 6
+				}
+			}
+		}
+	},
+	"long-times": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:30–10:30 GMT",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "From late morning",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00–16:30",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "After breakfast",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pottery"
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00 noon",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			]
+		},
+		"overrides": {
+			"days": {
+				"base": {
+					"var:timeWidth": 14
+				}
+			}
+		}
+	},
+	"eighty-activities": {
+		"props": {
+			"heading": "Four days of open doors",
+			"lead": "Each visit lasts twenty minutes. Leave ten minutes to walk to the next meeting point.",
+			"items": [
+				{
+					"id": "visit-1",
+					"time": "09:00",
+					"day": "Friday 3 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-2",
+					"time": "09:30",
+					"day": "Friday 3 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-3",
+					"time": "10:00",
+					"day": "Friday 3 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-4",
+					"time": "10:30",
+					"day": "Friday 3 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-5",
+					"time": "11:00",
+					"day": "Friday 3 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-6",
+					"time": "11:30",
+					"day": "Friday 3 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-7",
+					"time": "12:00",
+					"day": "Friday 3 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-8",
+					"time": "12:30",
+					"day": "Friday 3 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-9",
+					"time": "13:00",
+					"day": "Friday 3 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-10",
+					"time": "13:30",
+					"day": "Friday 3 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-11",
+					"time": "14:00",
+					"day": "Friday 3 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-12",
+					"time": "14:30",
+					"day": "Friday 3 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-13",
+					"time": "15:00",
+					"day": "Friday 3 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-14",
+					"time": "15:30",
+					"day": "Friday 3 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-15",
+					"time": "16:00",
+					"day": "Friday 3 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-16",
+					"time": "16:30",
+					"day": "Friday 3 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-17",
+					"time": "17:00",
+					"day": "Friday 3 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-18",
+					"time": "17:30",
+					"day": "Friday 3 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-19",
+					"time": "18:00",
+					"day": "Friday 3 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-20",
+					"time": "18:30",
+					"day": "Friday 3 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-21",
+					"time": "09:00",
+					"day": "Saturday 4 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-22",
+					"time": "09:30",
+					"day": "Saturday 4 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-23",
+					"time": "10:00",
+					"day": "Saturday 4 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-24",
+					"time": "10:30",
+					"day": "Saturday 4 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-25",
+					"time": "11:00",
+					"day": "Saturday 4 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-26",
+					"time": "11:30",
+					"day": "Saturday 4 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-27",
+					"time": "12:00",
+					"day": "Saturday 4 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-28",
+					"time": "12:30",
+					"day": "Saturday 4 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-29",
+					"time": "13:00",
+					"day": "Saturday 4 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-30",
+					"time": "13:30",
+					"day": "Saturday 4 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-31",
+					"time": "14:00",
+					"day": "Saturday 4 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-32",
+					"time": "14:30",
+					"day": "Saturday 4 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-33",
+					"time": "15:00",
+					"day": "Saturday 4 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-34",
+					"time": "15:30",
+					"day": "Saturday 4 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-35",
+					"time": "16:00",
+					"day": "Saturday 4 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-36",
+					"time": "16:30",
+					"day": "Saturday 4 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-37",
+					"time": "17:00",
+					"day": "Saturday 4 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-38",
+					"time": "17:30",
+					"day": "Saturday 4 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-39",
+					"time": "18:00",
+					"day": "Saturday 4 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-40",
+					"time": "18:30",
+					"day": "Saturday 4 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-41",
+					"time": "09:00",
+					"day": "Sunday 5 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-42",
+					"time": "09:30",
+					"day": "Sunday 5 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-43",
+					"time": "10:00",
+					"day": "Sunday 5 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-44",
+					"time": "10:30",
+					"day": "Sunday 5 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-45",
+					"time": "11:00",
+					"day": "Sunday 5 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-46",
+					"time": "11:30",
+					"day": "Sunday 5 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-47",
+					"time": "12:00",
+					"day": "Sunday 5 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-48",
+					"time": "12:30",
+					"day": "Sunday 5 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-49",
+					"time": "13:00",
+					"day": "Sunday 5 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-50",
+					"time": "13:30",
+					"day": "Sunday 5 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-51",
+					"time": "14:00",
+					"day": "Sunday 5 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-52",
+					"time": "14:30",
+					"day": "Sunday 5 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-53",
+					"time": "15:00",
+					"day": "Sunday 5 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-54",
+					"time": "15:30",
+					"day": "Sunday 5 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-55",
+					"time": "16:00",
+					"day": "Sunday 5 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-56",
+					"time": "16:30",
+					"day": "Sunday 5 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-57",
+					"time": "17:00",
+					"day": "Sunday 5 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-58",
+					"time": "17:30",
+					"day": "Sunday 5 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-59",
+					"time": "18:00",
+					"day": "Sunday 5 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-60",
+					"time": "18:30",
+					"day": "Sunday 5 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-61",
+					"time": "09:00",
+					"day": "Monday 6 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-62",
+					"time": "09:30",
+					"day": "Monday 6 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-63",
+					"time": "10:00",
+					"day": "Monday 6 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-64",
+					"time": "10:30",
+					"day": "Monday 6 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-65",
+					"time": "11:00",
+					"day": "Monday 6 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-66",
+					"time": "11:30",
+					"day": "Monday 6 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-67",
+					"time": "12:00",
+					"day": "Monday 6 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-68",
+					"time": "12:30",
+					"day": "Monday 6 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-69",
+					"time": "13:00",
+					"day": "Monday 6 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-70",
+					"time": "13:30",
+					"day": "Monday 6 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-71",
+					"time": "14:00",
+					"day": "Monday 6 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-72",
+					"time": "14:30",
+					"day": "Monday 6 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-73",
+					"time": "15:00",
+					"day": "Monday 6 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-74",
+					"time": "15:30",
+					"day": "Monday 6 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-75",
+					"time": "16:00",
+					"day": "Monday 6 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-76",
+					"time": "16:30",
+					"day": "Monday 6 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				},
+				{
+					"id": "visit-77",
+					"time": "17:00",
+					"day": "Monday 6 May",
+					"title": "River walk",
+					"place": "Footbridge"
+				},
+				{
+					"id": "visit-78",
+					"time": "17:30",
+					"day": "Monday 6 May",
+					"title": "House tour",
+					"place": "Main entrance"
+				},
+				{
+					"id": "visit-79",
+					"time": "18:00",
+					"day": "Monday 6 May",
+					"title": "Garden walk",
+					"place": "South gate"
+				},
+				{
+					"id": "visit-80",
+					"time": "18:30",
+					"day": "Monday 6 May",
+					"title": "Meet the maker",
+					"place": "Pottery studio"
+				}
+			]
+		},
+		"variants": {
+			"layout": "agenda"
+		}
 	}
 }
