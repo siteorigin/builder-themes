@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional utility link on each side of the name, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "A masthead with the publication name or logo above a row of sections. Add a notice, search, utility links and one action. On smaller screens the menu folds away and the action stays next to the name.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -91,7 +91,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Keep the action short enough to sit beside the name on a phone, such as “Subscribe”. Add a link to display it."
 		},
 		"ctaLink": {
 			"type": "link",
@@ -171,7 +172,8 @@
 			"label": "Notice link label",
 			"default": "",
 			"maxLength": 40,
-			"group": "Notice"
+			"group": "Notice",
+			"description": "Add a destination and notice text to show this link."
 		},
 		"noticeLink": {
 			"type": "link",
@@ -187,7 +189,7 @@
 			"label": "End date",
 			"default": "",
 			"format": "date",
-			"description": "The notice's last day, as a reminder: once it has passed, Project health and the export say so, so you can update or clear the notice. The website keeps showing it until you do. Leave it empty for a notice that stays.",
+			"description": "After this date, Project health reminds you to update or clear the notice. It stays visible until you clear the text.",
 			"group": "Notice"
 		},
 		"surface": {
@@ -323,6 +325,29 @@
 			"label": "Notice",
 			"styleControls": [
 				"paddingBlock"
+			]
+		}
+	},
+	"shownWhen": {
+		"ctaLabel": {
+			"has": [
+				"ctaLink"
+			]
+		},
+		"startLabel": {
+			"has": [
+				"startLink"
+			]
+		},
+		"endLabel": {
+			"has": [
+				"endLink"
+			]
+		},
+		"noticeLabel": {
+			"has": [
+				"notice",
+				"noticeLink"
 			]
 		}
 	}
