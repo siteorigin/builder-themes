@@ -390,20 +390,6 @@
 			]
 		}
 	},
-	"handles": [
-		{
-			"kind": "split",
-			"label": "Steps and picture",
-			"part": "layout",
-			"variable": "stepsShare",
-			"between": [
-				"step",
-				"stage"
-			],
-			"of": 12,
-			"sizing": "space"
-		}
-	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
