@@ -242,7 +242,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
     id: 'accountant',
     name: 'Accountant',
     description:
-      'For accountants and bookkeepers who serve freelancers and small businesses: leads with a service-led hero, routes by kind of client straight after it, then a services index with services as a collection, a three-stage onboarding, the team, FAQs and a consultation request form.',
+      'For accountants and bookkeepers who serve freelancers and small businesses: leads with a year of receipts in a biscuit tin and an index of the services, then routes by kind of client, with services as a collection, a three-stage onboarding, the team, FAQs and a consultation request form.',
     siteTypes: ['business'],
     variation: 'ledger',
     tags: ['accountant', 'accounting firm', 'bookkeeping', 'bookkeeper', 'tax returns', 'payroll', 'small business', 'professional services'],

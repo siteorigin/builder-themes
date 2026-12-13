@@ -218,7 +218,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
     id: 'it-services',
     name: 'IT services',
     description:
-      'For managed IT providers and technology consultancies serving small businesses: leads with a business-problem hero and a services index, with services and project examples as collections, the sectors served, a support page, FAQs and a quote request form.',
+      'For managed IT providers and technology consultancies serving small businesses: leads with a technician’s legs under a desk and a services index, with services and project examples as collections, the sectors served, a support page, FAQs and a quote request form.',
     siteTypes: ['business'],
     variation: 'slate',
     tags: ['it services', 'managed it', 'msp', 'it support', 'tech support', 'cloud migration', 'backup and recovery', 'technology consulting'],

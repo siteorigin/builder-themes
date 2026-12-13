@@ -268,7 +268,7 @@ export const CONSULTANT_CASE_ENTRY = entryLayout({
   id: 'consultant-case-entry',
   prose: { as: 'chapters' },
   name: 'Case study',
-  description: 'A case study opened on the one thing that happened in it, as a wide picture and a large sentence, then the title and summary; what changed in ruled pairs of before and after on the strong field, the engagement at a glance beside the account, other case studies and an enquiry invitation.',
+  description: 'A case study opened on the one thing that happened in it, as a picture and a large sentence, then the title and summary; what changed in ruled pairs of before and after on the strong field, the engagement at a glance beside the account, other case studies and an enquiry invitation.',
   tags: ['case study', 'project', 'consulting'],
   // An example engagement, said so above the title, so no owner publishes it as their own result by accident.
   kicker: 'Example engagement',

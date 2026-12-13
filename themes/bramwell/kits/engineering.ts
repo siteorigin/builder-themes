@@ -434,7 +434,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
     id: 'engineering',
     name: 'Engineering',
     description:
-      'For contract engineering and manufacturing firms selling to other businesses: leads with a capability-led hero and a capabilities index, with capabilities, example projects and technical resources (with optional downloads) as collections, the sectors served, About and a quotation request form.',
+      'For contract engineering and manufacturing firms selling to other businesses: leads with one part, half drawing and half metal, then how a job runs and a capabilities index, with capabilities, example projects and technical resources (with optional downloads) as collections, the sectors served, About and a quotation request form.',
     siteTypes: ['business'],
     variation: 'charcoal',
     tags: ['engineering', 'manufacturing', 'machine shop', 'cnc machining', 'fabrication', 'sheet metal', 'contract manufacturing', 'industrial', 'b2b'],

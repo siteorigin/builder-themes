@@ -78,7 +78,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
     id: 'financial-adviser',
     name: 'Financial adviser',
     description:
-      'For financial advisers and planning practices: leads with a planning proposition and the situations clients come with, with services as a collection, how the engagement works, the planners, plain-language guides and a form to arrange an introduction.',
+      'For financial advisers and planning practices: leads with an example plan stepping down by age and the situations clients come with, with services as a collection, how the engagement works, the planners, plain-language guides and a form to arrange an introduction.',
     siteTypes: ['business'],
     variation: 'evergreen',
     tags: ['financial adviser', 'financial advisor', 'financial planner', 'financial planning', 'retirement planning', 'ifa', 'money guides', 'professional services'],

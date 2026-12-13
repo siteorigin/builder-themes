@@ -141,7 +141,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
     id: 'law-firm',
     name: 'Law firm',
     description:
-      'For small law firms and solicitors: leads with a practice proposition and the areas of law, with practice areas and lawyer profiles as collections, how an engagement works, practical articles and an enquiry form that asks for the practice area.',
+      'For small law firms and solicitors: leads with a note to ring a solicitor by name, the three solicitors and the areas of law, with practice areas and lawyer profiles as collections, how an engagement works, practical articles and an enquiry form that asks for the practice area.',
     siteTypes: ['business'],
     variation: 'paper',
     tags: ['law firm', 'lawyer', 'solicitor', 'attorney', 'legal services', 'practice areas', 'wills and estates', 'property law', 'employment law'],
