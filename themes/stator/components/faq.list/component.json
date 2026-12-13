@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"description": "Frequently asked questions, setup steps or specifications. Visitors can expand individual answers, read an open list or follow a link to the support team.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -64,9 +64,42 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "How Taskline plans, billing and moving over from another tool work. Not here? Write to us and we will answer.",
+			"default": "Find out how to bring your projects over, change plans and choose who can see your work.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"group": "Introduction",
+			"default": "",
+			"maxLength": 96,
+			"description": "For example, “Ask a question” or “Visit the help centre”. Choose a destination to show the link."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Introduction"
+		},
+		"pinHeading": {
+			"type": "boolean",
+			"label": "Keep heading in view",
+			"group": "Introduction",
+			"description": "Keep the introduction beside a long list as the reader scrolls on taller desktops.",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -75,14 +108,14 @@
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Heading",
+					"label": "Question or title",
 					"default": "Question?",
 					"required": true,
 					"sampleDefault": true
 				},
 				"answer": {
 					"type": "richtext",
-					"label": "Content",
+					"label": "Answer or details",
 					"default": [
 						{
 							"type": "p",
@@ -174,6 +207,43 @@
 			"titleField": "question",
 			"sampleDefault": true
 		},
+		"disclosure": {
+			"type": "enum",
+			"label": "Opening answers",
+			"description": "By default cards start open and other lists start closed. One at a time starts with the first answer open and closes it when another opens.",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Follow the layout"
+				},
+				{
+					"value": "closed",
+					"label": "Start closed"
+				},
+				{
+					"value": "first",
+					"label": "Open the first answer"
+				},
+				{
+					"value": "all",
+					"label": "Start with all open"
+				},
+				{
+					"value": "single",
+					"label": "One at a time"
+				}
+			],
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "open"
+					}
+				}
+			]
+		},
 		"structuredData": {
 			"type": "boolean",
 			"label": "Include in FAQ structured data",
@@ -186,7 +256,8 @@
 		"heading",
 		"lead",
 		"items.question",
-		"items.answer"
+		"items.answer",
+		"linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -221,6 +292,20 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "link",
+					"link": {
+						"$prop": "link"
+					},
+					"label": {
+						"$prop": "linkLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "linkLabel"
 					}
 				},
 				{
@@ -385,6 +470,22 @@
 				"paddingBlockEnd"
 			],
 			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Introduction link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -433,12 +534,19 @@
 					"label": "Heading on the stage, to the edge"
 				},
 				"cards": {
-					"label": "Open cards, two to a row"
+					"label": "Answer cards"
 				},
 				"open": {
 					"label": "Answers open, in the page"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			]
 		}
 	}
 }
