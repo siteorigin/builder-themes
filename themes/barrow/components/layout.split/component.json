@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"description": "Pair a photograph with product notes or keep the ordering details beside a longer story. Drag the split on the site grid, bring the panels close like a shelf, or leave room for a divider. The primary column comes first on a phone.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -10,10 +10,20 @@
 		"aside",
 		"layout",
 		"container",
-		"slots"
+		"slots",
+		"pair",
+		"shelf",
+		"story"
 	],
 	"icon": "columns-2",
-	"properties": {},
+	"properties": {
+		"expandSingle": {
+			"type": "boolean",
+			"label": "Let a single column fill the row",
+			"description": "When a column has no content, the other can use its space. Leave off to keep the column on its chosen side.",
+			"default": false
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -175,6 +185,54 @@
 					"label": "Second on wide screens"
 				}
 			}
+		},
+		"align": {
+			"label": "Vertical alignment",
+			"prop": "variant_align",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "Top"
+				},
+				"center": {
+					"label": "Middle"
+				},
+				"end": {
+					"label": "Bottom"
+				}
+			}
+		},
+		"gutter": {
+			"label": "Column gap",
+			"prop": "variant_gutter",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Site grid"
+				},
+				"wide": {
+					"label": "Wide"
+				},
+				"shelf": {
+					"label": "Shelf gap"
+				}
+			}
+		},
+		"spacing": {
+			"label": "Section spacing",
+			"prop": "variant_spacing",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				},
+				"none": {
+					"label": "None"
+				}
+			}
 		}
 	},
 	"paint": {
@@ -233,7 +291,7 @@
 						"rules": {
 							"sticky-pin-secondary@tablet": {
 								"position": "sticky",
-								"top": "calc(var(--so-header-offset, 4.5rem) + 1.5rem)"
+								"top": "calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg))"
 							}
 						}
 					}
