@@ -250,5 +250,69 @@
 			"tone": "default",
 			"layout": "named"
 		}
+	},
+	"side-bare": {
+		"variants": { "tone": "inverse", "layout": "side" },
+		"props": { "heading": "The production desk", "lead": "From the first call to delivery.", "image": null }
+	},
+	"named-phone-only": {
+		"variants": { "tone": "muted", "layout": "named" },
+		"props": {
+			"eyebrow": "",
+			"heading": "If it rains",
+			"lead": "A door wide enough for everyone.",
+			"image": null,
+			"phoneImage": { "assetId": "@media:gd-doors-tall", "alt": "A wedding planner at the open green doors of a village hall set with chairs" }
+		}
+	},
+	"empty": { "props": { "heading": "", "lead": " ", "eyebrow": "", "image": null } },
+	"picture-only": {
+		"variants": { "layout": "cover" },
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" }
+		}
+	},
+	"breadcrumb": {
+		"variants": { "layout": "default" },
+		"props": {
+			"heading": "Saltmarsh Press",
+			"eyebrow": "",
+			"lead": "Three covers built from a single letterform.",
+			"showBreadcrumbs": true,
+			"image": { "assetId": "@media:ar-saltmarsh-cover", "alt": "Three type-led paperback covers in marsh green, bone and rust fanned on a pale surface" }
+		}
+	},
+	"above-phone": {
+		"variants": { "layout": "above", "tone": "inverse" },
+		"props": {
+			"eyebrow": "Night shift",
+			"heading": "The first frame",
+			"lead": "Delivery vans on the quayside at three in the morning.",
+			"image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" }
+		}
+	},
+	"block-and-picture": {
+		"variants": { "layout": "block", "tone": "muted" },
+		"props": {
+			"heading": "Our print room",
+			"lead": "The first edition started here.",
+			"image": {
+				"assetId": "@media:ar-desk",
+				"alt": "A book with a vermilion cover on a cutting mat with a steel ruler, a scalpel and cobalt and vermilion prints"
+			}
+		}
+	},
+	"block-no-step": { "props": { "eyebrow": "", "heading": "Studio work", "lead": "" }, "variants": { "tone": "inverse", "layout": "block" } },
+	"cover-brief": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "Filmed off the Dorset coast this winter.",
+			"image": { "assetId": "@media:fc-reel", "alt": "A film crew in silhouette on a shingle beach" }
+		},
+		"variants": { "tone": "brand", "layout": "cover" }
 	}
 }

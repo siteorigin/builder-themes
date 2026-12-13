@@ -2,7 +2,7 @@
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
 	"name": "Pricing with billing switch",
-	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan lifted. There is no checkout.",
+	"description": "Show monthly and annual fees together or let visitors switch between them. A single rate stands on its own. Print shows every price with its period.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -74,22 +74,33 @@
 		},
 		"monthlyLabel": {
 			"type": "string",
-			"label": "Monthly button",
+			"label": "Monthly label",
 			"default": "Monthly",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 60
 		},
 		"annualLabel": {
 			"type": "string",
-			"label": "Annual button",
+			"label": "Annual label",
 			"default": "Annual",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 60
 		},
 		"switchLabel": {
 			"type": "string",
 			"label": "Switch name",
 			"default": "Billing period",
 			"description": "What screen readers call the pair of buttons.",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "display",
+						"equals": "switch"
+					}
+				}
+			]
 		},
 		"plans": {
 			"type": "list",
@@ -100,7 +111,8 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Plan",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"description": {
 					"type": "string",
@@ -112,27 +124,34 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
+					"description": "Use a short label such as Most popular. Highlight chooses a full field of colour or just the label.",
+					"maxLength": 48
 				},
 				"monthlyPrice": {
 					"type": "string",
 					"label": "Monthly price",
-					"default": ""
+					"default": "",
+					"maxLength": 48
 				},
 				"monthlyNote": {
 					"type": "string",
 					"label": "Monthly billing note",
-					"default": "per month"
+					"default": "",
+					"maxLength": 160,
+					"description": "What this rate covers, or why it is unavailable."
 				},
 				"annualPrice": {
 					"type": "string",
 					"label": "Annual price",
-					"default": ""
+					"default": "",
+					"maxLength": 48
 				},
 				"annualNote": {
 					"type": "string",
 					"label": "Annual billing note",
-					"default": "per year"
+					"default": "",
+					"maxLength": 160,
+					"description": "What this rate covers, or why it is unavailable."
 				},
 				"features": {
 					"type": "richtext",
@@ -156,7 +175,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"actionLink": {
 					"type": "link",
@@ -288,6 +308,45 @@
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number the plans",
+			"default": true,
+			"group": "Layout"
+		},
+		"initialPeriod": {
+			"type": "enum",
+			"label": "Show first",
+			"group": "Billing switch",
+			"default": "monthly",
+			"options": [
+				{
+					"value": "monthly",
+					"label": "Monthly"
+				},
+				{
+					"value": "annual",
+					"label": "Annual"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "display",
+						"equals": "switch"
+					}
+				}
+			]
+		},
+		"unavailableLabel": {
+			"type": "string",
+			"label": "Missing rate",
+			"group": "Billing switch",
+			"default": "Not offered",
+			"maxLength": 80,
+			"description": "Used when this plan has no price or note for one of the periods."
 		}
 	},
 	"copyFields": [
@@ -295,7 +354,12 @@
 		"heading",
 		"lead",
 		"plans.name",
+		"plans.badge",
 		"plans.description",
+		"plans.annualPrice",
+		"plans.annualNote",
+		"plans.monthlyPrice",
+		"plans.monthlyNote",
 		"plans.features",
 		"plans.actionLabel"
 	],
@@ -690,6 +754,24 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
 		}
 	},
 	"variantAxes": {
@@ -706,6 +788,35 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"highlight": {
+			"label": "Highlight",
+			"prop": "variant_highlight",
+			"default": "solid",
+			"options": {
+				"solid": {
+					"label": "Solid field"
+				},
+				"accent": {
+					"label": "Accent field"
+				},
+				"badge": {
+					"label": "Badge only"
+				}
+			}
+		},
+		"display": {
+			"label": "Billing periods",
+			"prop": "variant_display",
+			"default": "switch",
+			"options": {
+				"switch": {
+					"label": "Switch between prices"
+				},
+				"both": {
+					"label": "Show together"
 				}
 			}
 		}
@@ -747,5 +858,18 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"plans.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan",
+					"action"
+				]
+			]
+		}
+	}
 }

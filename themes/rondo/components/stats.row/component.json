@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Statistics",
-	"description": "A row of large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"description": "Set figures, short words or a timed agenda under one heavy rule. Choose columns or a ruled index, pick out the first value and link the source note.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -17,13 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "The studio in numbers",
+			"default": "Open studio",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few numbers worth showing",
+			"default": "A morning at the press",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -73,12 +73,14 @@
 					"type": "string",
 					"label": "Value",
 					"default": "100",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"unit": {
 					"type": "string",
 					"label": "Unit",
-					"default": ""
+					"default": "",
+					"maxLength": 50
 				},
 				"label": {
 					"type": "string",
@@ -95,31 +97,31 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "12",
-					"unit": "projects",
-					"label": "Projects finished",
-					"context": "Replace with a count you can stand behind"
+					"value": "2",
+					"unit": "hours",
+					"label": "At the studio",
+					"context": "From setting the type to cleaning the press."
 				},
 				{
 					"id": "item-2",
-					"value": "4",
-					"unit": "weeks",
-					"label": "To a first design",
-					"context": "Replace with the timing you really keep"
+					"value": "6",
+					"unit": "places",
+					"label": "Around the table",
+					"context": "Work in pairs with a printer on hand."
 				},
 				{
 					"id": "item-3",
-					"value": "6–8",
-					"unit": "weeks",
-					"label": "From brief to launch",
-					"context": "Replace with a range from your own jobs"
+					"value": "2",
+					"unit": "colours",
+					"label": "On uncoated paper",
+					"context": "Mix your second colour at the ink bench."
 				},
 				{
 					"id": "item-4",
-					"value": "24",
-					"unit": "hours",
-					"label": "To a reply",
-					"context": "Replace with the reply time you promise"
+					"value": "10",
+					"unit": "prints",
+					"label": "In your edition",
+					"context": "Sign and number each one before it goes on the rack."
 				}
 			],
 			"max": 8,
@@ -129,9 +131,36 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "Sample figures: replace each one with a number you can stand behind, and say where it comes from.",
+			"default": "The session includes paper, ink and a set of prints to take home.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"noteLink": {
+			"type": "link",
+			"label": "Source link",
+			"description": "Turn the note into a link to the source or supporting material.",
+			"default": null
+		},
+		"emphasis": {
+			"type": "enum",
+			"label": "Colour the values",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "Inherit text colour"
+				},
+				{
+					"value": "first",
+					"label": "First value"
+				},
+				{
+					"value": "all",
+					"label": "All values"
+				}
+			],
+			"description": "Use the brand colour on paper and the accent on a dark ground.",
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -369,7 +398,33 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns"
-			]
+			],
+			"variables": {
+				"valueSize": {
+					"css": "--stats-scale",
+					"kind": "number",
+					"label": "Figure size",
+					"description": "Percentage of the site’s statistic size. Long figures scale down to fit.",
+					"min": 60,
+					"max": 125,
+					"default": 100,
+					"step": 5,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"figure": {
 			"nodeId": "figure",
@@ -412,6 +467,15 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"list": "items",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -459,6 +523,9 @@
 				},
 				"split": {
 					"label": "Heading beside figures"
+				},
+				"index": {
+					"label": "Ruled index"
 				}
 			}
 		},
@@ -505,5 +572,12 @@
 				"note": "Counted from our distribution log, January to December 2025."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.unit": {
+			"has": [
+				"items.value"
+			]
+		}
+	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "media.frames",
 	"contractVersion": 1,
 	"name": "One shot, several frames",
-	"description": "One wide picture with the other shapes it will be cropped to drawn on it, as guides are on a camera’s monitor. A phone shows the wide picture whole and each crop beneath it. Use for films, campaigns and anything delivered in more than one shape. Works best with a wide still that has one clear subject with space around it.",
+	"description": "Show how one shot travels across screens. Rule the delivery formats over a wide still, or lay out the finished crops below it. Move the subject in Picture and frames to guide every crop.",
 	"category": "media",
 	"tags": [
 		"film",
@@ -69,13 +69,14 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, 16:9 or wider, with its subject clear of the edges."
+			"description": "The same wide cut is used for every format. For a tall source, adjust its vertical position in Picture and frames."
 		},
 		"wideLabel": {
 			"type": "string",
 			"label": "Label on the wide picture",
 			"default": "Wide 16:9",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 64
 		},
 		"frames": {
 			"type": "list",
@@ -90,6 +91,14 @@
 						{
 							"value": "4:3",
 							"label": "Classic (4:3)"
+						},
+						{
+							"value": "3:2",
+							"label": "Still (3:2)"
+						},
+						{
+							"value": "2:3",
+							"label": "Poster (2:3)"
 						},
 						{
 							"value": "1:1",
@@ -109,7 +118,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Square",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				}
 			},
 			"default": [
@@ -127,6 +137,25 @@
 			"max": 3,
 			"titleField": "label",
 			"sampleDefault": true
+		},
+		"guideColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Guide lines",
+			"description": "Choose a site colour that stands out against this picture.",
+			"default": {
+				"token": "color.on-inverse"
+			},
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "guides"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -288,6 +317,58 @@
 							"label": "Right"
 						}
 					]
+				},
+				"heightPosition": {
+					"css": "--frames-height",
+					"kind": "number",
+					"label": "Vertical position",
+					"description": "Where to frame a taller picture, from the top to the bottom.",
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"default": 50,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Top"
+						},
+						{
+							"value": 50,
+							"label": "Middle"
+						},
+						{
+							"value": 100,
+							"label": "Bottom"
+						}
+					]
+				},
+				"shade": {
+					"css": "--frames-shade",
+					"kind": "number",
+					"label": "Shade outside each guide",
+					"description": "How much darker to make the area outside each crop, as a percentage.",
+					"min": 0,
+					"max": 50,
+					"step": 1,
+					"default": 30,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Clear"
+						},
+						{
+							"value": 15,
+							"label": "Light"
+						},
+						{
+							"value": 30,
+							"label": "Standard"
+						},
+						{
+							"value": 45,
+							"label": "Deep"
+						}
+					]
 				}
 			}
 		},
@@ -311,6 +392,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		},
+		"layout": {
+			"label": "Show the crops",
+			"prop": "variant_layout",
+			"default": "guides",
+			"options": {
+				"guides": {
+					"label": "Guides over the picture"
+				},
+				"proofs": {
+					"label": "Proofs underneath"
 				}
 			}
 		}

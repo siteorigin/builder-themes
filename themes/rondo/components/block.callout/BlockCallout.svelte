@@ -1,8 +1,7 @@
 <script>
 	/**
 	 * Callout: a note set apart by a heavy ink rule across its top, with no box on paper. An icon heads a rule down the
-	 * gutter beside the display-type heading, text and button; a eyebrow, when there is one, sits above them. The
-	 * muted and dark tones are solid fields.
+	 * gutter beside the display-type heading, text and button; an eyebrow, when there is one, sits above them. The other tones set the note on its own ground.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -17,6 +16,8 @@
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_action = 'primary',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -24,6 +25,9 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const appearance = $derived(variant_action === 'secondary' ? 'secondary' : variant_action === 'text' ? 'text' : 'primary');
+	const hasContent = $derived(has(heading) || has(text) || (has(actionLabel) && (has(actionLink) || so_editing === true)));
+
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -31,7 +35,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['callout', variant_tone !== 'default' && `callout--tone-${variant_tone}`, so_o?.root, className]} hidden={!hasContent && !has(eyebrow) && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
 	<div class={['callout__gutter', so_o?.icon]}>
 		{#if has(icon)}
@@ -40,13 +44,13 @@
 		<div class="callout__rail"></div>
 	</div>
 	{#if has(heading) || has(text) || has(actionLabel)}
-		<div class={['callout__content', so_o?.content]}>
+		<div class={['callout__content', so_o?.content]} hidden={!hasContent}>
 			{#if has(heading)}
 				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
 			{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{@render prose(text)}</p>{/if}
 			{#if has(actionLabel)}
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} {appearance} class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
 			{/if}
 		</div>
 	{/if}
@@ -63,15 +67,21 @@
 		padding-block: var(--so-space-md) var(--so-space-lg);
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
-		background: none;
-		color: var(--so-color-text);
+		/* A ruled block has no ground of its own. Keep the section's text and link colours. */
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
-	.callout:where(.callout--tone-muted, .callout--tone-inverse) {
+	.callout:where(.callout--tone-muted, .callout--tone-inverse, .callout--tone-tint) {
 		padding: var(--so-space-lg);
 		border-block-start: 0;
 	}
+	.callout:where(.callout--tone-tint) {
+		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
+		color: var(--so-color-text);
+	}
 	.callout:where(.callout--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.callout:where(.callout--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -89,7 +99,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-xs);
 	}
 	:where(.callout--tone-inverse) .callout__eyebrow {
 		color: var(--so-color-accent);
@@ -100,7 +110,7 @@
 		flex-direction: column;
 		align-items: center;
 		gap: var(--so-space-2xs);
-		color: var(--so-color-brand);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.callout--tone-inverse) .callout__gutter {
 		color: var(--so-color-accent);
@@ -117,7 +127,7 @@
 	}
 	.callout__rail {
 		flex-grow: 1;
-		width: 2px;
+		width: var(--so-space-rule, 2px);
 		margin-block-end: var(--so-space-2xs);
 		background: currentColor;
 	}
@@ -139,18 +149,23 @@
 	}
 	.callout__text {
 		max-width: 30em;
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		text-wrap: pretty;
 	}
 	:where(.callout--tone-inverse) .callout__text {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
 	}
 	:where(.callout__content) :global(.callout__action) {
+		min-height: 44px;
 		margin-block-start: var(--so-space-md);
+	}
+	.callout:where([hidden]),
+	.callout__content:where([hidden]) {
+		display: none;
 	}
 	/* In a narrow box the button takes the whole line. */
 	@container (width < 480px) {
-		:where(.callout__content) :global(.callout__action) {
+		:where(.callout__content) :global(.callout__action:where(:not(.so-btn--text))) {
 			width: 100%;
 		}
 	}

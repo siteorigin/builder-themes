@@ -1,8 +1,8 @@
 {
 	"componentId": "features.alternating",
 	"contractVersion": 1,
-	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text beside a large picture, the picture swapping sides from row to row on wide screens. Each row says which side its picture takes.",
+	"name": "Alternating stories",
+	"description": "Tell a story in numbered pictures and short passages. Alternate the pictures automatically, set the side on each row or turn the sequence into a set of large numbered plates. A row can also carry just a picture or just words.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -85,14 +85,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
-					"required": true,
+					"default": "A first proof on paper",
 					"sampleDefault": true
 				},
 				"text": {
 					"type": "string",
 					"label": "Text",
-					"default": "Say what this is and why it matters, in two or three sentences.",
+					"default": "We send a folded proof so you can check the size, the colour and the feel of the paper.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -107,8 +106,12 @@
 				"side": {
 					"type": "enum",
 					"label": "Picture side",
-					"default": "end",
+					"default": "auto",
 					"options": [
+						{
+							"value": "auto",
+							"label": "Alternate automatically"
+						},
 						{
 							"value": "end",
 							"label": "After the text"
@@ -118,12 +121,13 @@
 							"label": "Before the text"
 						}
 					],
-					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
+					"description": "Choose a side on wide screens. The first row starts with text, then the picture side alternates. Full-width pictures and numbered plates have their own positions."
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -144,7 +148,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -160,7 +164,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "start",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -176,7 +180,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
+					"side": "auto",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -188,6 +192,37 @@
 			"titleField": "title",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the pictures",
+			"default": true,
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "shape",
+						"equals": "plates"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "shape",
+						"equals": "natural"
+					},
+					"value": false
+				}
+			]
+		},
+		"joinPrevious": {
+			"type": "boolean",
+			"label": "Continue below a rule",
+			"description": "After a ruled page introduction, omit the first gap and rule if this section has no heading or description.",
+			"group": "Layout",
+			"default": false
 		}
 	},
 	"copyFields": [
@@ -475,7 +510,20 @@
 			"label": "Row image",
 			"styleControls": [
 				"objectPosition",
-				"aspectRatio"
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"rowAction": {
+			"nodeId": "rowAction",
+			"label": "Row link",
+			"styleControls": [
+				"color",
+				"textStyle"
 			],
 			"list": "items"
 		}
@@ -503,7 +551,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Landscape"
+					"label": "Landscape and square"
 				},
 				"square": {
 					"label": "Square"
@@ -516,6 +564,9 @@
 				},
 				"plates": {
 					"label": "Plates with large numbers"
+				},
+				"natural": {
+					"label": "Whole pictures"
 				}
 			}
 		}
@@ -549,5 +600,22 @@
 				]
 			}
 		}
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"rows",
+					"row",
+					"rowCopy",
+					"rowAction"
+				]
+			]
+		}
+	},
+	"clippedPictures": [
+		"rowImage"
 	]
 }

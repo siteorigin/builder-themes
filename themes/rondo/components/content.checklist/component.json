@@ -1,0 +1,811 @@
+{
+	"componentId": "content.checklist",
+	"contractVersion": 1,
+	"name": "Working checklist",
+	"description": "Tasks with optional prompts. Visitors can tick, clear and print their own copy. Checks stay on the page and are never sent. Choose numbers for a list to read.",
+	"category": "content",
+	"icon": "list-checks",
+	"tags": [
+		"checklist",
+		"tasks",
+		"steps",
+		"to do",
+		"questions",
+		"preparation",
+		"project",
+		"packing",
+		"agenda",
+		"print"
+	],
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Before the first call",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 96
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Bring the brief.",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "A few things to have to hand when we talk about the job.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Checklist",
+			"itemLabel": "Task",
+			"titleField": "title",
+			"group": "Tasks",
+			"min": 0,
+			"max": 24,
+			"description": "Put the task or question first, with an optional prompt beside it or below.",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Task",
+					"default": "New task",
+					"sampleDefault": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Prompt",
+					"multiline": true,
+					"default": ""
+				}
+			},
+			"default": [
+				{
+					"id": "job",
+					"title": "What needs making?",
+					"detail": "A sign, a website, a book or a whole identity."
+				},
+				{
+					"id": "reader",
+					"title": "Who is it for?",
+					"detail": "Tell us about one person you want to reach."
+				},
+				{
+					"id": "date",
+					"title": "Is there a fixed date?",
+					"detail": "A launch, a first delivery or a printer’s deadline."
+				},
+				{
+					"id": "team",
+					"title": "Who has the last word?",
+					"detail": "Make room for that person at the first review."
+				}
+			],
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Closing note",
+			"default": "",
+			"group": "Text",
+			"multiline": true,
+			"description": "A reminder, credit or instruction below the last task."
+		},
+		"countLabel": {
+			"type": "string",
+			"label": "Progress label",
+			"default": "Checked",
+			"maxLength": 80,
+			"group": "Progress",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "mode",
+						"equals": "checks"
+					}
+				}
+			],
+			"description": "Shown next to the count. Leave empty to hide the tally."
+		},
+		"resetLabel": {
+			"type": "string",
+			"label": "Reset button",
+			"default": "Clear ticks",
+			"maxLength": 80,
+			"group": "Progress",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "mode",
+						"equals": "checks"
+					}
+				}
+			],
+			"description": "Clears the checks in this list. Leave empty to omit the button."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.title",
+		"items.detail"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--checklist-share",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "Columns out of twelve when the list is beside its introduction.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow"
+						},
+						{
+							"value": 5,
+							"label": "Default"
+						},
+						{
+							"value": 7,
+							"label": "Wide"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Checklist",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"tools": {
+			"nodeId": "tools",
+			"label": "Progress",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"rowGap",
+				"columnGap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Tasks",
+			"styleControls": [
+				"border",
+				"columnGap"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Task rule",
+			"styleControls": [
+				"border"
+			],
+			"list": "items"
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Task",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Prompt",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Closing note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Beside the heading"
+				},
+				"table": {
+					"label": "Prompt beside each task"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		},
+		"mode": {
+			"label": "Markers",
+			"prop": "variant_mode",
+			"default": "checks",
+			"options": {
+				"checks": {
+					"label": "Tick boxes"
+				},
+				"numbers": {
+					"label": "Numbered list"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Solid field"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"checklist",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.field"
+				},
+				"color": {
+					"token": "color.on-field"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"checklist__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"checklist__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__eyebrow"
+								],
+								"part": "eyebrow",
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"checklist__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"checklist__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"checklist__tools"
+								],
+								"part": "tools",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"checklist__count"
+										],
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"checklist__counter"
+												],
+												"text": {
+													"prop": "countLabel"
+												}
+											}
+										]
+									},
+									{
+										"tag": "button",
+										"classes": [
+											"checklist__reset"
+										],
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"checklist__clear"
+												],
+												"text": {
+													"prop": "resetLabel"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "ol",
+								"classes": [
+									"checklist__list"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"checklist__item"
+										],
+										"part": "item",
+										"each": "items",
+										"children": [
+											{
+												"tag": "label",
+												"classes": [
+													"checklist__row"
+												],
+												"part": "row",
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"checklist__words"
+														],
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"checklist__title"
+																],
+																"part": "title",
+																"text": {
+																	"field": "title"
+																},
+																"rules": {
+																	"base": {
+																		"textStyle": "text.h3"
+																	}
+																}
+															},
+															{
+																"tag": "span",
+																"classes": [
+																	"checklist__detail"
+																],
+																"part": "detail",
+																"text": {
+																	"field": "detail"
+																},
+																"rules": {
+																	"base": {
+																		"textStyle": "text.body"
+																	}
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__note"
+								],
+								"part": "note",
+								"text": {
+									"prop": "note"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"shownWhen": {
+		"countLabel": {
+			"variant": {
+				"mode": [
+					"checks"
+				]
+			}
+		},
+		"resetLabel": {
+			"variant": {
+				"mode": [
+					"checks"
+				]
+			}
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and list",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"examples": [
+		{
+			"description": "Things to check at a print proof.",
+			"props": {
+				"eyebrow": "At the printer",
+				"heading": "Check the proof.",
+				"lead": "Read it again at the size it will be printed.",
+				"items": [
+					{
+						"id": "size",
+						"title": "Trim size",
+						"detail": "Measure the folded cover."
+					},
+					{
+						"id": "spine",
+						"title": "Spine",
+						"detail": "Check it against a bound copy."
+					},
+					{
+						"id": "text",
+						"title": "Text",
+						"detail": "Read the title, spine and imprint aloud."
+					}
+				],
+				"note": "Tick as you go. Keep a paper copy with the job."
+			},
+			"variants": {
+				"layout": "columns",
+				"tone": "muted"
+			}
+		}
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "ol",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-tasks",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "element",
+															"id": "row",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "title",
+																	"tag": "span",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$item": "title"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "detail",
+																	"tag": "span",
+																	"text": {
+																		"$item": "detail"
+																	},
+																	"when": {
+																		"$item": "detail"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	}
+}

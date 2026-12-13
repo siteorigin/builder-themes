@@ -81,5 +81,84 @@
       "linkLabel": "ワークショップの内容を見る",
       "link": { "type": "url", "target": "https://example.com/workshop" }
     }
+  },
+  "picture-first": {
+    "variants": { "tone": "default", "media": "start" },
+    "props": {
+      "title": "Fieldwork, issue three",
+      "badge": "Edition of 240",
+      "description": "An afternoon at the bindery, from loose sheets to a stitched spine. Each copy comes with an untrimmed first proof.",
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+      "linkLabel": "Inside this issue",
+      "link": { "type": "url", "target": "https://example.com/fieldwork" }
+    }
+  },
+  "picture-last": {
+    "variants": { "tone": "muted", "media": "end" },
+    "props": {
+      "title": "Fieldwork, issue three",
+      "badge": "Edition of 240",
+      "description": "An afternoon at the bindery, from loose sheets to a stitched spine. Each copy comes with an untrimmed first proof.",
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+      "linkLabel": "Inside this issue",
+      "link": { "type": "url", "target": "https://example.com/fieldwork" },
+      "wholeLink": false
+    }
+  },
+  "unbroken": {
+    "variants": { "tone": "inverse", "media": "above" },
+    "props": {
+      "title": "NightSchoolForIndependentPublishersNightSchoolForIndependentPublishers",
+      "badge": "PreordersCloseOnTheFirstOfSeptember",
+      "description": "An afternoon at the bindery, from loose sheets to a stitched spine. Each copy comes with an untrimmed first proof.",
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+      "linkLabel": "ReserveYourFirstEditionTodayReserveYourFirstEditionTodayReserveYourFirstEditionToday",
+      "link": { "type": "url", "target": "https://example.com/fieldwork" }
+    }
+  },
+  "icon-over-picture": {
+    "variants": { "media": "icon" },
+    "props": {
+      "title": "Fieldwork, issue three",
+      "badge": "Edition of 240",
+      "description": "An afternoon at the bindery, from loose sheets to a stitched spine. Each copy comes with an untrimmed first proof.",
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+      "linkLabel": "Inside this issue",
+      "link": { "type": "url", "target": "https://example.com/fieldwork" },
+      "icon": "book-open"
+    }
+  },
+  "type-only": {
+    "variants": { "media": "none" },
+    "props": {
+      "title": "Fieldwork, issue three",
+      "badge": "Edition of 240",
+      "description": "An afternoon at the bindery, from loose sheets to a stitched spine. Each copy comes with an untrimmed first proof.",
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+      "linkLabel": "Inside this issue",
+      "link": { "type": "none", "target": "" }
+    }
+  },
+  "empty": { "props": { "title": "", "badge": "", "description": "", "linkLabel": "Learn more", "link": { "type": "none", "target": "" } } },
+  "image-alone": {
+    "props": {
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+      "title": "",
+      "badge": "",
+      "description": "",
+      "linkLabel": ""
+    }
+  },
+  "side-rtl": {
+    "lang": "ar",
+    "variants": { "media": "start" },
+    "props": {
+      "title": "ورشة هوية لمدة ساعتين",
+      "badge": "رسوم ثابتة",
+      "description": "نتحدث عمّا تصنعه ولمن تبيعه وما الذي لا تقوله هويتك الحالية، ثم نرسل إليك موجزًا مكتوبًا خلال الأسبوع.",
+      "linkLabel": "ما الذي تشمله الورشة",
+      "link": { "type": "url", "target": "https://example.com/workshop" },
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" }
+    }
   }
 }

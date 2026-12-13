@@ -2,7 +2,7 @@
 	"componentId": "shop.product-grid",
 	"contractVersion": 1,
 	"name": "Product grid",
-	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection.",
+	"description": "Display a Shopify collection or a hand-picked set of products. Lead with one large product, step the cards or keep them level. A collection can have filters and a sort menu beside it.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -12,7 +12,9 @@
 		"collection",
 		"catalogue",
 		"ecommerce",
-		"grid"
+		"grid",
+		"prints",
+		"editions"
 	],
 	"icon": "shopping-bag",
 	"properties": {
@@ -59,6 +61,29 @@
 			"default": "",
 			"multiline": true
 		},
+		"stepped": {
+			"type": "boolean",
+			"label": "Step alternate cards",
+			"default": true,
+			"group": "Layout",
+			"description": "Drop every second card by one step. Four columns and Featured first start level.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "four-columns"
+					},
+					"value": false
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "featured"
+					},
+					"value": false
+				}
+			]
+		},
 		"source": {
 			"type": "enum",
 			"label": "Products from",
@@ -81,7 +106,16 @@
 			"bindingKind": "collection",
 			"default": null,
 			"group": "Products",
-			"description": "Empty: the collection the page’s address names."
+			"description": "Choose a collection, or leave this empty to follow the collection page.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
 		},
 		"products": {
 			"type": "list",
@@ -98,7 +132,16 @@
 			"default": [],
 			"max": 48,
 			"min": 0,
-			"group": "Products"
+			"group": "Products",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "manual"
+					}
+				}
+			]
 		},
 		"pageSize": {
 			"type": "number",
@@ -143,7 +186,16 @@
 				}
 			],
 			"group": "Products",
-			"description": "The order visitors see first, for a collection."
+			"description": "The order visitors see first, for a collection.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
 		},
 		"moreLabel": {
 			"type": "string",
@@ -169,14 +221,23 @@
 			"label": "Quick add button",
 			"default": false,
 			"group": "Product cards",
-			"description": "Adds a product that has one variant to the cart; one with options opens its page."
+			"description": "Add products with one variant straight to the cart. When there is a choice of sizes or finishes, open the product page."
 		},
 		"quickAddLabel": {
 			"type": "string",
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					}
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -411,7 +472,7 @@
 			}
 		},
 		"layout": {
-			"label": "Columns",
+			"label": "Layout",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
@@ -423,6 +484,9 @@
 				},
 				"four-columns": {
 					"label": "Four columns"
+				},
+				"featured": {
+					"label": "Featured first"
 				}
 			}
 		}

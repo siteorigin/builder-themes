@@ -2,7 +2,7 @@
 	"componentId": "shop.product-gallery",
 	"contractVersion": 1,
 	"name": "Product gallery",
-	"description": "The pictures of the product in the Product details section around it. The main one follows the options chosen.",
+	"description": "Show the work in full or crop it to the frame. The main view follows the selected option. Add this block to the gallery column in Product details.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -18,6 +18,12 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true
+		},
+		"fitImage": {
+			"type": "boolean",
+			"label": "Keep the whole picture",
+			"default": false,
+			"description": "Fit the entire work inside the frame, with space around it when the shapes differ."
 		}
 	},
 	"parts": {

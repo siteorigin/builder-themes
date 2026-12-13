@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-grid",
 	"contractVersion": 1,
 	"name": "Collection grid",
-	"description": "Collections from your Shopify store as cards linked to their pages: ones you choose, or the store’s own list.",
+	"description": "A stepped wall of Shopify collections or a numbered index. Choose the collections or take them in store order.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -58,6 +58,31 @@
 			"default": "",
 			"multiline": true
 		},
+		"stepped": {
+			"type": "boolean",
+			"label": "Step alternate cards",
+			"default": true,
+			"group": "Layout",
+			"description": "Drop every other card by one step. A four-column grid starts level.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "four-columns"
+					},
+					"value": false
+				}
+			],
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					}
+				}
+			]
+		},
 		"collections": {
 			"type": "list",
 			"label": "Collections",
@@ -73,7 +98,7 @@
 			"default": [],
 			"max": 48,
 			"min": 0,
-			"description": "Empty: the store’s collections."
+			"description": "Leave the list empty to show collections in store order. Collections without pictures get numbers in their place."
 		},
 		"count": {
 			"type": "number",
@@ -81,7 +106,7 @@
 			"default": 6,
 			"min": 1,
 			"max": 48,
-			"description": "When none is chosen."
+			"description": "How many to show when the list is empty."
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -250,7 +275,7 @@
 			}
 		},
 		"layout": {
-			"label": "Columns",
+			"label": "Layout",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
@@ -262,6 +287,9 @@
 				},
 				"four-columns": {
 					"label": "Four columns"
+				},
+				"index": {
+					"label": "Numbered index"
 				}
 			}
 		}

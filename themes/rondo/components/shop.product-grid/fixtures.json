@@ -1,0 +1,118 @@
+{
+	"studio-shop": {
+		"props": {
+			"heading": "Studio shop",
+			"lead": "Small editions from the print room, from folded maps to full-size proofs.",
+			"showVendor": true,
+			"quickAdd": true
+		},
+		"variants": { "layout": "default", "tone": "default" }
+	},
+	"with-filters": {
+		"props": { "heading": "Posters", "source": "collection", "sort": "price-up", "showBadge": true, "stepped": true, "pageSize": 4 },
+		"slots": { "filters": [ { "component": "shop.collection-filters" } ] },
+		"variants": { "layout": "two-columns", "tone": "muted" }
+	},
+	"lead-product": {
+		"props": {
+			"heading": "The winter edition",
+			"lead": "One new print and three from the archive.",
+			"quickAdd": true,
+			"quickAddLabel": "Choose this edition"
+		},
+		"variants": { "layout": "featured", "tone": "inverse" }
+	},
+	"manual": {
+		"props": {
+			"heading": "Four favourites",
+			"source": "manual",
+			"products": [
+				{ "id": "pick1", "product": null },
+				{ "id": "pick2", "product": null },
+				{ "id": "pick3", "product": null },
+				{ "id": "pick4", "product": null }
+			],
+			"showBadge": false,
+			"quickAdd": true,
+			"quickAddLabel": "Choose the size and paper for this edition"
+		},
+		"variants": { "layout": "four-columns", "tone": "default" }
+	},
+	"one": {
+		"props": {
+			"source": "manual",
+			"products": [ { "id": "pick1", "product": null } ],
+			"heading": "",
+			"lead": "",
+			"pageSize": 1,
+			"loadingMessage": "Looking up this edition…",
+			"emptyMessage": "This print is between editions."
+		},
+		"variants": { "layout": "two-columns", "tone": "inverse" }
+	},
+	"full-list": {
+		"props": {
+			"source": "manual",
+			"products": [
+				{ "id": "pick1", "product": null },
+				{ "id": "pick2", "product": null },
+				{ "id": "pick3", "product": null },
+				{ "id": "pick4", "product": null },
+				{ "id": "pick5", "product": null },
+				{ "id": "pick6", "product": null },
+				{ "id": "pick7", "product": null },
+				{ "id": "pick8", "product": null },
+				{ "id": "pick9", "product": null },
+				{ "id": "pick10", "product": null },
+				{ "id": "pick11", "product": null },
+				{ "id": "pick12", "product": null },
+				{ "id": "pick13", "product": null },
+				{ "id": "pick14", "product": null },
+				{ "id": "pick15", "product": null },
+				{ "id": "pick16", "product": null },
+				{ "id": "pick17", "product": null },
+				{ "id": "pick18", "product": null },
+				{ "id": "pick19", "product": null },
+				{ "id": "pick20", "product": null },
+				{ "id": "pick21", "product": null },
+				{ "id": "pick22", "product": null },
+				{ "id": "pick23", "product": null },
+				{ "id": "pick24", "product": null },
+				{ "id": "pick25", "product": null },
+				{ "id": "pick26", "product": null },
+				{ "id": "pick27", "product": null },
+				{ "id": "pick28", "product": null },
+				{ "id": "pick29", "product": null },
+				{ "id": "pick30", "product": null },
+				{ "id": "pick31", "product": null },
+				{ "id": "pick32", "product": null },
+				{ "id": "pick33", "product": null },
+				{ "id": "pick34", "product": null },
+				{ "id": "pick35", "product": null },
+				{ "id": "pick36", "product": null },
+				{ "id": "pick37", "product": null },
+				{ "id": "pick38", "product": null },
+				{ "id": "pick39", "product": null },
+				{ "id": "pick40", "product": null },
+				{ "id": "pick41", "product": null },
+				{ "id": "pick42", "product": null },
+				{ "id": "pick43", "product": null },
+				{ "id": "pick44", "product": null },
+				{ "id": "pick45", "product": null },
+				{ "id": "pick46", "product": null },
+				{ "id": "pick47", "product": null },
+				{ "id": "pick48", "product": null }
+			],
+			"pageSize": 48,
+			"heading": "The proof room, from the first pull to the last sheet of paper in the drawer",
+			"stepped": false
+		},
+		"variants": { "layout": "four-columns", "tone": "muted" }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": { "heading": "من المطبعة", "lead": "مجموعة صغيرة من الملصقات والخرائط", "quickAdd": true, "quickAddLabel": "أضف إلى السلة" },
+		"variants": { "layout": "default", "tone": "inverse" },
+		"slots": { "filters": [ { "component": "shop.collection-filters" } ] }
+	}
+}

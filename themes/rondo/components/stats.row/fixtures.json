@@ -446,5 +446,66 @@
       ],
       "note": ""
     }
-  }
+  },
+  "edition": {
+    "props": { "noteLink": { "type": "url", "target": "https://example.com/visit" }, "emphasis": "first" },
+    "variants": { "tone": "default", "layout": "default", "opening": "stepped" }
+  },
+  "index": {
+    "props": {
+      "lead": "Set type, mix colour and print a small edition in one morning.",
+      "emphasis": "all",
+      "noteLink": { "type": "url", "target": "https://example.com/press" }
+    },
+    "variants": { "tone": "inverse", "layout": "index", "opening": "inset" },
+    "overrides": { "grid": { "base": { "var:valueSize": 125 } } }
+  },
+  "three": {
+    "props": {
+      "emphasis": "first",
+      "items": [
+        { "id": "item-1", "value": "2", "unit": "hours", "label": "At the studio", "context": "From setting the type to cleaning the press." },
+        { "id": "item-2", "value": "6", "unit": "places", "label": "Around the table", "context": "Work in pairs with a printer on hand." },
+        { "id": "item-3", "value": "2", "unit": "colours", "label": "On uncoated paper", "context": "Mix your second colour at the ink bench." }
+      ],
+      "note": "",
+      "noteLink": { "type": "url", "target": "https://example.com/press" }
+    },
+    "variants": { "tone": "muted", "layout": "three-columns" }
+  },
+  "two-words": {
+    "props": {
+      "heading": "How to join in",
+      "eyebrow": "",
+      "items": [
+        { "value": "Morning", "label": "At our studio", "unit": "", "context": "Arrive in time for coffee at nine." },
+        { "value": "Afternoon", "label": "From your desk", "unit": "", "context": "Join the two o’clock call online." }
+      ],
+      "note": "",
+      "emphasis": "all"
+    },
+    "variants": { "layout": "default", "tone": "muted", "opening": "inset" },
+    "overrides": { "grid": { "base": { "var:valueSize": 70 } } }
+  },
+  "large-run": {
+    "props": {
+      "items": [
+        {
+          "value": "12345678901234567890123456789012",
+          "label": "Stock reference",
+          "unit": "",
+          "context": "A test of a value carried over from a spreadsheet."
+        },
+        { "value": "0", "label": "", "unit": "", "context": "Zero is a figure." },
+        { "value": "", "label": "Long label without a value", "unit": "", "context": "" },
+        { "value": "", "label": "", "unit": "", "context": "" }
+      ],
+      "noteLink": { "type": "none", "target": "" },
+      "note": "",
+      "heading": "Read the fine print",
+      "eyebrow": ""
+    },
+    "variants": { "layout": "split" }
+  },
+  "cleared": { "props": { "items": [], "eyebrow": "", "heading": "", "lead": "", "note": "" } }
 }

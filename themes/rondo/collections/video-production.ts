@@ -38,11 +38,10 @@ const band = (extra: Record<string, unknown> = {}) => ({
   ...extra
 });
 
-/**
- * The title's ground climbs a line into the still above it, running off the page's start edge: the opening Rondo's film
- * pages share with the kit's Home.
- */
-const RISE = 'margin-block-start: calc(-1 * (var(--so-text-display-size) + var(--so-space-xl))); border-image: linear-gradient(var(--so-color-background) 0 0) fill 0 / 0 / 0 0 0 100vmax';
+// The paper behind the title runs to the start edge. Pull up the title by letting the still give up
+// a line of its height, so the overlap goes away with the still. Keep most of a narrow crop in view.
+const EDGE = 'max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2)';
+const RISE = 'margin-block-end: calc(-1 * min(16vw, var(--so-text-display-size) + var(--so-space-xl)))';
 
 const present = (field: string) => ({ $entry: field });
 
@@ -80,9 +79,17 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
     // The opening: the title across the page, then the facts at the start and the synopsis stepped in on a violet field.
     const opening = b.el('opening', 'header', { name: 'Opening', styles: { base: { paddingBlockStart: '0', paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter'), color: tok('color.text') } } }, [
       b.el('opening-frame', 'div', { name: 'Opening grid', styles: { base: FRAME } }, [
-        // The format kicker sits close over the title, which keeps to ten columns; the heavy rule comes after them, opening
-        // the facts.
-        b.el('title-rule', 'div', { name: 'Title', styles: { ...step(1, 9, { layout: 'stack', gap: tok('space.sm'), paddingBlockStart: tok('space.lg'), paddingInlineEnd: tok('space.xl'), background: tok('color.background'), position: 'relative', customCss: RISE }) } }, [
+        b.el('title-rule', 'div', {
+          name: 'Title',
+          styles: {
+            ...step(1, 9, {
+              layout: 'stack', gap: tok('space.sm'), paddingBlockStart: tok('space.lg'), paddingInlineEnd: tok('space.xl'),
+              background: tok('color.background'), position: 'relative', minWidth: '0',
+              customCss: `margin-inline-start: calc(-1 * ${EDGE}); padding-inline-start: ${EDGE}`
+            }),
+            phone: { columnSpan: 'full', paddingBlockStart: tok('space.md'), paddingInlineEnd: tok('space.sm') }
+          }
+        }, [
           b.text('kicker', 'p', { $entry: 'categories' }, { name: 'Format', when: present('categories'), styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
           b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.display'), overflowWrap: 'break-word' } } })
         ]),
@@ -122,7 +129,7 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
     ]);
 
     // The still first, edge to edge at a cinema's proportion.
-    const poster = b.el('poster', 'div', { name: 'Poster', when: present('featuredImage') }, [
+    const poster = b.el('poster', 'div', { name: 'Poster', when: present('featuredImage'), styles: { base: { customCss: RISE } } }, [
       b.image('poster-image', { $entry: 'featuredImage' }, { name: 'Poster', styles: { base: { width: 'fill', aspectRatio: '21/9', objectFit: 'cover' }, phone: { aspectRatio: '4/3' } } })
     ]);
     // The watch action and the transcript link, each there only when the entry has it.

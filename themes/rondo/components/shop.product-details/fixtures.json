@@ -1,0 +1,57 @@
+{
+	"print-and-frame": {
+		"props": { "showVendor": true, "fitImage": true, "buttonLabel": "Add this print", "quantityLabel": "Number of prints" },
+		"variants": { "tone": "default", "layout": "split", "content": "built-in" }
+	},
+	"own-gallery": {
+		"props": { "optionStyle": "dropdowns", "showQuantity": false, "showCompareAt": false, "buttonLabel": "Order a signed copy" },
+		"variants": { "tone": "muted", "layout": "split", "content": "own-gallery" },
+		"slots": { "gallery": [ { "component": "shop.product-gallery", "props": { "fitImage": true }, "variants": { "thumbnails": "beside" } } ] }
+	},
+	"shop-blocks": {
+		"props": { "showVendor": true, "showDescription": false },
+		"variants": { "tone": "inverse", "layout": "split", "content": "blocks" },
+		"slots": {
+			"gallery": [ { "component": "shop.product-gallery", "variants": { "thumbnails": "below" } } ],
+			"details": [
+				{ "component": "shop.price", "variants": { "size": "display" } },
+				{ "component": "shop.variant-selector", "variants": { "presentation": "swatches" } },
+				{ "component": "shop.purchase", "props": { "buttonLabel": "Add to the print order", "quantityLabel": "Prints" } }
+			]
+		}
+	},
+	"swatches": {
+		"props": { "optionStyle": "swatches", "thumbnailPosition": "beside", "showDescription": false },
+		"variants": { "tone": "inverse", "layout": "split" }
+	},
+	"stacked": {
+		"props": {
+			"showVendor": false,
+			"showThumbnails": false,
+			"optionStyle": "buttons",
+			"buttonLabel": "Add the numbered edition and a set of colour studies to my order"
+		},
+		"variants": { "tone": "muted", "layout": "stacked" }
+	},
+	"plain": {
+		"props": {
+			"showStep": false,
+			"optionStyle": "dropdowns",
+			"showQuantity": false,
+			"showThumbnails": false,
+			"buttonLabel": "   ",
+			"showDescription": false
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"empty-gallery": {
+		"props": { "showDescription": false, "headingLevel": "h3", "errorMessage": "Check back when the shop reopens." },
+		"variants": { "content": "own-gallery" }
+	},
+	"catalogue-only": { "props": { "headingLevel": "h2", "showVendor": true }, "variants": { "content": "blocks" } },
+	"arabic": {
+		"lang": "ar",
+		"props": { "thumbnailPosition": "beside", "optionStyle": "swatches", "quantityLabel": "عدد النسخ", "buttonLabel": "أضف الطبعة الموقعة إلى السلة" },
+		"variants": { "layout": "split", "tone": "default" }
+	}
+}

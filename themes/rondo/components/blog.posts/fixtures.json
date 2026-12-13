@@ -1383,5 +1383,329 @@
         }
       }
     }
+  },
+  "one-cover": {
+    "props": {
+      "heading": "From the bindery",
+      "count": 1,
+      "imageShape": "3/4",
+      "items": [
+        {
+          "id": "e4",
+          "pageLink": { "type": "url", "target": "https://example.com/work/4" },
+          "title": "An annual report people finish",
+          "date": "2026-09-24",
+          "dateLabel": "24 Sep 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Eight pages, one typeface and no stock photos of handshakes.",
+          "category": "Print",
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report and newsletter on a pale timber table" }
+        }
+      ]
+    },
+    "variants": { "layout": "image-left", "tone": "default", "opening": "stepped" }
+  },
+  "covers-rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "من ورشة الطباعة",
+      "lead": "قرارات صغيرة من مشروعين",
+      "count": 2,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "كيس لكل رغيف",
+          "date": "2026-11-18",
+          "dateLabel": "١٥ نوفمبر ٢٠٢٦",
+          "byline": "مريم علي",
+          "excerpt": "كيف اختار الخباز ختمه من بين عشرين تجربة.",
+          "category": "الهوية والتغليف",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        },
+        {
+          "id": "e2",
+          "pageLink": { "type": "url", "target": "https://example.com/work/2" },
+          "title": "إشارات الطريق إلى العيادة",
+          "date": "2026-10-30",
+          "dateLabel": "١٥ نوفمبر ٢٠٢٦",
+          "byline": "مريم علي",
+          "excerpt": "رموز لدليل صغير عند مدخل العيادة.",
+          "category": "تصميم الإشارات",
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Folded leaflet, appointment card and entrance sign" }
+        }
+      ],
+      "showReadMore": true,
+      "readMoreLabel": "قراءة المزيد"
+    },
+    "variants": { "layout": "image-right", "opening": "split" }
+  },
+  "missing-covers": {
+    "props": {
+      "heading": "Design notes",
+      "lead": "Loose ends from the studio pinboard.",
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "e2",
+          "pageLink": { "type": "url", "target": "https://example.com/work/2" },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Folded leaflet, appointment card and entrance sign" }
+        },
+        {
+          "id": "e3",
+          "pageLink": { "type": "url", "target": "https://example.com/work/3" },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": { "assetId": null, "alt": "" }
+        }
+      ],
+      "imageShape": "16/9"
+    },
+    "variants": { "layout": "featured", "opening": "inset", "tone": "muted" }
+  },
+  "short-labels": {
+    "props": {
+      "heading": "In print",
+      "count": 3,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "Ink",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" }
+        },
+        {
+          "id": "e2",
+          "pageLink": { "type": "url", "target": "https://example.com/work/2" },
+          "title": "A5",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Folded leaflet, appointment card and entrance sign" }
+        },
+        {
+          "id": "e3",
+          "pageLink": { "type": "url", "target": "https://example.com/work/3" },
+          "title": "Two colours",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": { "assetId": "@media:fs-lowtide-cover", "alt": "Workshop apron, tags and stickers" }
+        }
+      ],
+      "showReadMore": true,
+      "readMoreLabel": "See the printed edition and the sketches behind it",
+      "imageShape": "3/2"
+    },
+    "variants": { "layout": "grid", "tone": "inverse" }
+  },
+  "full-index": {
+    "props": {
+      "heading": "Field notes",
+      "lead": "Twenty-four short pieces from our second year.",
+      "count": 24,
+      "showAuthor": false,
+      "showExcerpt": false,
+      "items": [
+        {
+          "id": "note0",
+          "title": "Ordering the first proof",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/1" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note1",
+          "title": "When red reads as brown",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/2" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note2",
+          "title": "An afternoon with the signwriter",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/3" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note3",
+          "title": "A label for a tiny jar",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/4" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note4",
+          "title": "The last page of the catalogue",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/5" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note5",
+          "title": "A poster made of offcuts",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/6" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note6",
+          "title": "New shutters on the workshop",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/7" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note7",
+          "title": "The size of an envelope",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/8" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note8",
+          "title": "Testing type in the dark",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/9" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note9",
+          "title": "Choosing uncoated stock",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/10" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note10",
+          "title": "From pencil to stencil",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/11" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note11",
+          "title": "Where the fold lands",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/12" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note12",
+          "title": "Listening at the counter",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/13" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note13",
+          "title": "The week we borrowed a press",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/14" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note14",
+          "title": "Two blues on a silver tin",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/15" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note15",
+          "title": "Under the station lights",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/16" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note16",
+          "title": "Printing on both sides",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/17" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note17",
+          "title": "Recording a room tone",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/18" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note18",
+          "title": "A shop window at night",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/19" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note19",
+          "title": "The studio shelf",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/20" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note20",
+          "title": "How the stamps wore down",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/21" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note21",
+          "title": "Photographing a book spine",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/22" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note22",
+          "title": "One last set of corrections",
+          "category": "Notebook",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/23" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "note23",
+          "title": "What we kept from the first draft",
+          "category": "Process",
+          "pageLink": { "type": "url", "target": "https://example.com/notes/24" },
+          "image": { "assetId": null, "alt": "" }
+        }
+      ]
+    },
+    "variants": { "layout": "grid", "opening": "stepped" }
   }
 }

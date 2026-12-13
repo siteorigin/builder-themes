@@ -727,5 +727,791 @@
       "tone": "inverse",
       "highlight": "one"
     }
+  },
+  "differences": {
+    "props": {
+      "planOne": {
+        "name": "Identity sprint",
+        "price": "$4,000",
+        "period": "From, fixed fee",
+        "actionLabel": "Book a call",
+        "actionLink": { "type": "url", "target": "https://example.com/book" }
+      },
+      "planTwo": {
+        "name": "Brand system",
+        "price": "$9,500",
+        "period": "Fixed fee",
+        "actionLabel": "Start a project",
+        "actionLink": { "type": "url", "target": "https://example.com/start" }
+      },
+      "planThree": {
+        "name": "Brand and site",
+        "price": "Custom",
+        "period": "Quoted after a call",
+        "actionLabel": "Talk to us",
+        "actionLink": { "type": "url", "target": "https://example.com/contact" }
+      },
+      "sticky": true
+    },
+    "variants": { "highlight": "two", "tone": "default", "values": "icons" }
+  },
+  "thirty": {
+    "props": {
+      "eyebrow": "Memberships",
+      "heading": "Find the desk that fits how you work",
+      "lead": "Every membership includes fast Wi-Fi, coffee and tea, and the kitchen. Prices include tax.",
+      "planOne": {
+        "name": "Day pass",
+        "price": "$25",
+        "period": "Per day",
+        "actionLabel": "Buy a day pass",
+        "actionLink": { "type": "url", "target": "https://example.com/day" }
+      },
+      "planTwo": {
+        "name": "Hot desk",
+        "price": "$190",
+        "period": "Per month",
+        "actionLabel": "Join as a hot desk",
+        "actionLink": { "type": "url", "target": "https://example.com/hot" }
+      },
+      "planThree": {
+        "name": "Dedicated desk",
+        "price": "$320",
+        "period": "Per month",
+        "actionLabel": "Reserve a desk",
+        "actionLink": { "type": "url", "target": "https://example.com/desk" }
+      },
+      "planFour": {
+        "name": "Private office",
+        "price": "$1,150",
+        "period": "Per month, two people",
+        "actionLabel": "Book a tour",
+        "actionLink": { "type": "url", "target": "https://example.com/tour" }
+      },
+      "highlightLabel": "Room for a team",
+      "features": [
+        {
+          "id": "f0",
+          "feature": "Daytime access",
+          "detail": "",
+          "one": "included",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f1",
+          "feature": "After-hours access",
+          "detail": "",
+          "one": "excluded",
+          "two": "excluded",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f2",
+          "feature": "Weekend access",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f3",
+          "feature": "Neighbourhood cafés",
+          "detail": "",
+          "one": "included",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f4",
+          "feature": "Standing desks",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f5",
+          "feature": "Reading room",
+          "detail": "",
+          "one": "excluded",
+          "two": "excluded",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f6",
+          "feature": "Quiet pods",
+          "detail": "",
+          "one": "included",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f7",
+          "feature": "Team tables",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f8",
+          "feature": "Lockers",
+          "detail": "Bring a padlock.",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f9",
+          "feature": "Guest passes",
+          "detail": "",
+          "one": "included",
+          "two": "excluded",
+          "three": "included",
+          "four": "included",
+          "fourNote": "Four per month"
+        },
+        {
+          "id": "f10",
+          "feature": "Meeting rooms",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f11",
+          "feature": "Workshop space",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f12",
+          "feature": "Studio lighting",
+          "detail": "",
+          "one": "included",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f13",
+          "feature": "Editing suites",
+          "detail": "",
+          "one": "excluded",
+          "two": "excluded",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f14",
+          "feature": "Colour printer",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f15",
+          "feature": "Studio equipment",
+          "detail": "",
+          "one": "included",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f16",
+          "feature": "Borrow a bike",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f17",
+          "feature": "Bike storage",
+          "detail": "",
+          "one": "excluded",
+          "two": "excluded",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f18",
+          "feature": "Showers",
+          "detail": "",
+          "one": "included",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f19",
+          "feature": "Tea and coffee",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f20",
+          "feature": "Kitchen access",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f21",
+          "feature": "Postal address",
+          "detail": "",
+          "one": "included",
+          "two": "excluded",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f22",
+          "feature": "Parcel handling",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f23",
+          "feature": "Wi-Fi",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f24",
+          "feature": "Wired connection",
+          "detail": "",
+          "one": "included",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f25",
+          "feature": "Visitor parking",
+          "detail": "",
+          "one": "excluded",
+          "two": "excluded",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f26",
+          "feature": "Event invitations",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f27",
+          "feature": "Monthly supper",
+          "detail": "",
+          "one": "included",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f28",
+          "feature": "Show and tell",
+          "detail": "",
+          "one": "excluded",
+          "two": "included",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        },
+        {
+          "id": "f29",
+          "feature": "Bring a dog",
+          "detail": "",
+          "one": "excluded",
+          "two": "excluded",
+          "three": "included",
+          "four": "included",
+          "fourNote": ""
+        }
+      ],
+      "note": "Memberships run month to month. Give a month’s notice to leave.",
+      "sticky": true
+    },
+    "variants": { "highlight": "three", "tone": "muted", "values": "words" }
+  },
+  "matching": {
+    "props": {
+      "planOne": {
+        "name": "Identity sprint",
+        "price": "$4,000",
+        "period": "From, fixed fee",
+        "actionLabel": "Book a call",
+        "actionLink": { "type": "url", "target": "https://example.com/book" }
+      },
+      "planTwo": { "name": "", "price": "", "period": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" } },
+      "planThree": {
+        "name": "Brand and site",
+        "price": "R1,500,000.00",
+        "period": "Quoted after a call",
+        "actionLabel": "",
+        "actionLink": { "type": "none", "target": "" }
+      },
+      "features": [
+        {
+          "id": "item-1",
+          "feature": "Brand workshop",
+          "detail": "Half a day, in person or on a call",
+          "one": "included",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "included",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-2",
+          "feature": "Logo, colour and type",
+          "detail": "Drawn once, tested on real signage",
+          "one": "included",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "included",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-3",
+          "feature": "Usage notes",
+          "detail": "One page you can hand to a printer",
+          "one": "included",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "included",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-4",
+          "feature": "Full brand guidelines",
+          "detail": "",
+          "one": "excluded",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "excluded",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-5",
+          "feature": "Review rounds",
+          "detail": "",
+          "one": "text",
+          "oneNote": "One",
+          "two": "text",
+          "twoNote": "Two",
+          "three": "text",
+          "threeNote": "One",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-6",
+          "feature": "Templates for documents and social",
+          "detail": "",
+          "one": "excluded",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "excluded",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-7",
+          "feature": "Website design",
+          "detail": "",
+          "one": "excluded",
+          "oneNote": "",
+          "two": "excluded",
+          "twoNote": "Add it later",
+          "three": "excluded",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-8",
+          "feature": "Build and launch",
+          "detail": "",
+          "one": "excluded",
+          "oneNote": "",
+          "two": "excluded",
+          "twoNote": "",
+          "three": "excluded",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        }
+      ]
+    },
+    "variants": { "highlight": "none", "values": "words" }
+  },
+  "one-plan": {
+    "props": {
+      "planOne": { "name": "", "price": "", "period": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" } },
+      "planTwo": { "name": "", "price": "", "period": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" } },
+      "planThree": {
+        "name": "Brand and site",
+        "price": "R1,500,000.00",
+        "period": "Quoted after a call",
+        "actionLabel": "",
+        "actionLink": { "type": "none", "target": "" }
+      },
+      "features": [
+        {
+          "id": "item-1",
+          "feature": "Brand workshop",
+          "detail": "Half a day, in person or on a call",
+          "one": "included",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "included",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-2",
+          "feature": "Logo, colour and type",
+          "detail": "Drawn once, tested on real signage",
+          "one": "included",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "included",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-3",
+          "feature": "Usage notes",
+          "detail": "One page you can hand to a printer",
+          "one": "included",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "included",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-4",
+          "feature": "Full brand guidelines",
+          "detail": "",
+          "one": "excluded",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "excluded",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-5",
+          "feature": "Review rounds",
+          "detail": "",
+          "one": "text",
+          "oneNote": "One",
+          "two": "text",
+          "twoNote": "Two",
+          "three": "text",
+          "threeNote": "One",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-6",
+          "feature": "Templates for documents and social",
+          "detail": "",
+          "one": "excluded",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "excluded",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-7",
+          "feature": "Website design",
+          "detail": "",
+          "one": "excluded",
+          "oneNote": "",
+          "two": "excluded",
+          "twoNote": "Add it later",
+          "three": "excluded",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        },
+        {
+          "id": "item-8",
+          "feature": "Build and launch",
+          "detail": "",
+          "one": "excluded",
+          "oneNote": "",
+          "two": "excluded",
+          "twoNote": "",
+          "three": "excluded",
+          "threeNote": "",
+          "four": "text",
+          "fourNote": ""
+        }
+      ]
+    },
+    "variants": { "highlight": "three", "tone": "inverse" }
+  },
+  "cleared": {
+    "props": {
+      "planOne": { "name": "", "price": "", "period": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" } },
+      "planTwo": { "name": "", "price": "", "period": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" } },
+      "planThree": { "name": "", "price": "", "period": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" } },
+      "planFour": { "name": "", "price": "", "period": "", "actionLabel": "", "actionLink": { "type": "none", "target": "" } },
+      "note": "",
+      "heading": "",
+      "eyebrow": "",
+      "lead": "",
+      "features": []
+    }
+  },
+  "no-rows": {
+    "props": {
+      "planOne": {
+        "name": "Identity sprint",
+        "price": "$4,000",
+        "period": "From, fixed fee",
+        "actionLabel": "Book a call",
+        "actionLink": { "type": "url", "target": "https://example.com/book" }
+      },
+      "planTwo": {
+        "name": "Brand system",
+        "price": "$9,500",
+        "period": "Fixed fee",
+        "actionLabel": "Start a project",
+        "actionLink": { "type": "url", "target": "https://example.com/start" }
+      },
+      "planThree": {
+        "name": "Brand and site",
+        "price": "Custom",
+        "period": "Quoted after a call",
+        "actionLabel": "Talk to us",
+        "actionLink": { "type": "url", "target": "https://example.com/contact" }
+      },
+      "features": []
+    }
+  },
+  "no-filter": {
+    "props": {
+      "planOne": {
+        "name": "Identity sprint",
+        "price": "$4,000",
+        "period": "From, fixed fee",
+        "actionLabel": "Book a call",
+        "actionLink": { "type": "none", "target": "" }
+      },
+      "planTwo": {
+        "name": "Brand system",
+        "price": "$9,500",
+        "period": "Fixed fee",
+        "actionLabel": "Start a project",
+        "actionLink": { "type": "url", "target": "https://example.com/start" }
+      },
+      "planThree": {
+        "name": "Brand and site",
+        "price": "Custom",
+        "period": "Quoted after a call",
+        "actionLabel": "Talk to us",
+        "actionLink": { "type": "url", "target": "https://example.com/contact" }
+      },
+      "filter": false
+    },
+    "variants": { "values": "words" }
+  },
+  "custom-labels": {
+    "props": {
+      "eyebrow": "قارن الباقات",
+      "heading": "ما الذي تشمله كل باقة",
+      "lead": "باقات وأسعار تجريبية: استبدلها بباقاتك. تبدأ كل باقة بالمحادثة نفسها، والأتعاب متفق عليها كتابياً قبل بدء أي عمل.",
+      "planOne": {
+        "name": "ورشة الهوية",
+        "price": "$4,000",
+        "period": "ابتداءً من، أتعاب ثابتة",
+        "actionLabel": "احجز مكالمة",
+        "actionLink": { "type": "url", "target": "https://example.com/book" }
+      },
+      "planTwo": {
+        "name": "نظام العلامة",
+        "price": "$9,500",
+        "period": "أتعاب ثابتة",
+        "actionLabel": "ابدأ مشروعاً",
+        "actionLink": { "type": "url", "target": "https://example.com/start" }
+      },
+      "planThree": {
+        "name": "العلامة والموقع",
+        "price": "حسب الطلب",
+        "period": "تسعير بعد مكالمة",
+        "actionLabel": "تحدث إلينا",
+        "actionLink": { "type": "url", "target": "https://example.com/contact" }
+      },
+      "highlightLabel": "موصى بها",
+      "includedLabel": "مشمول",
+      "excludedLabel": "غير مشمول",
+      "features": [
+        {
+          "feature": "ورشة العلامة",
+          "detail": "نصف يوم، حضورياً أو عبر مكالمة",
+          "one": "included",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "included",
+          "threeNote": ""
+        },
+        {
+          "feature": "إرشادات العلامة الكاملة",
+          "detail": "",
+          "one": "excluded",
+          "oneNote": "",
+          "two": "included",
+          "twoNote": "",
+          "three": "included",
+          "threeNote": ""
+        },
+        {
+          "feature": "جولات المراجعة",
+          "detail": "",
+          "one": "text",
+          "oneNote": "واحدة",
+          "two": "text",
+          "twoNote": "اثنتان",
+          "three": "text",
+          "threeNote": "حسب الحاجة"
+        },
+        {
+          "feature": "تصميم الموقع",
+          "detail": "",
+          "one": "excluded",
+          "oneNote": "",
+          "two": "excluded",
+          "twoNote": "لاحقاً",
+          "three": "included",
+          "threeNote": ""
+        }
+      ],
+      "note": "لا تشمل الأتعاب الطباعة والخطوط المرخصة، وتُسعَّر بشكل منفصل.",
+      "filterLabel": "إظهار الاختلافات فقط"
+    },
+    "lang": "ar",
+    "variants": { "tone": "muted", "values": "words" }
+  },
+  "missing-labels": {
+    "props": {
+      "planOne": {
+        "name": "Identity sprint",
+        "price": "$4,000",
+        "period": "From, fixed fee",
+        "actionLabel": "Book a call",
+        "actionLink": { "type": "url", "target": "https://example.com/book" }
+      },
+      "planTwo": {
+        "name": "Brand system",
+        "price": "$9,500",
+        "period": "Fixed fee",
+        "actionLabel": "Missing link",
+        "actionLink": { "type": "none", "target": "" }
+      },
+      "planThree": {
+        "name": "Brand and site",
+        "price": "Custom",
+        "period": "Quoted after a call",
+        "actionLabel": "Talk to us",
+        "actionLink": { "type": "url", "target": "https://example.com/contact" }
+      },
+      "includedLabel": " ",
+      "excludedLabel": "",
+      "filterLabel": "",
+      "highlightLabel": ""
+    }
   }
 }

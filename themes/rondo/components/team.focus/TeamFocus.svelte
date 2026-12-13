@@ -6,6 +6,7 @@
 	 * person's words simply follow their own picture.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
@@ -14,6 +15,7 @@
 		lead = '',
 		people = [],
 		variant_tone = 'default',
+		variant_layout = 'focus',
 		so_text,
 		so_oi,
 		so_editing,
@@ -25,26 +27,24 @@
 		class: className = ''
 	} = $props();
 
-	const pictured = $derived(people.filter((person) => has(person.image) || has(person.phoneImage)));
-	const personHeading = $derived(/^h[1-5]$/.test(headingLevel) ? `h${Number(headingLevel[1]) + 1}` : 'h3');
-	const upright = $derived(pictured.length > 0 && pictured.every((person) => has(person.phoneImage)));
+	const hasPicture = (person) => has(person.image) || has(person.phoneImage);
+	const hasWords = (person) => has(person.name) || has(person.role) || has(person.bio);
+	const rows = $derived(people.filter((person) => hasPicture(person) || hasWords(person) || so_editing === true));
+	// A portrait must always belong to the person being read. In a mixed list each stays with their own words.
+	const canHold = $derived(variant_layout === 'focus' && rows.length > 1 && rows.every((person) => hasPicture(person) && hasWords(person)));
+	const level = $derived(/^h[1-6]$/.test(headingLevel) ? Number(headingLevel[1]) : 2);
+	const personHeading = $derived(`h${Math.min(6, level + (has(heading) ? 1 : 0))}`);
 
 	let list = $state();
 	let stage = $state();
 	let held = $state(false);
 	let current = $state(0);
-	/** The picture to show: the current person's, or the last one before them that there is. */
-	const shown = $derived.by(() => {
-		for (let i = Math.min(current, people.length - 1); i >= 0; i -= 1) if (pictured.includes(people[i])) return people[i].id;
-		return pictured[0]?.id;
-	});
-
 	$effect(() => {
-		if (so_editing === true || pictured.length < 2) {
+		if (so_editing === true || !canHold) {
 			held = false;
 			return;
 		}
-		const room = window.matchMedia('(min-height: 34rem) and (prefers-reduced-motion: no-preference)');
+		const room = window.matchMedia('screen and (min-height: 34rem) and (prefers-reduced-motion: no-preference)');
 		const settle = () => (held = room.matches);
 		settle();
 		room.addEventListener('change', settle);
@@ -59,9 +59,9 @@
 			frame = 0;
 			const foot = stage.getBoundingClientRect().bottom;
 			const line = foot + (window.innerHeight - foot) * 0.6;
-			let next = 0;
+			let next = people.indexOf(rows[0]);
 			[...list.children].forEach((item, i) => {
-				if (item.getBoundingClientRect().top <= line) next = i;
+				if (!item.hidden && item.getBoundingClientRect().top <= line) next = i;
 			});
 			current = next;
 		};
@@ -75,9 +75,21 @@
 			window.removeEventListener('resize', queue);
 		};
 	});
+
+	/** When tabbing to a linked name, move it clear of the held picture. */
+	function reveal(event) {
+		if (!held || !stage || !event.currentTarget.matches(':focus-visible')) return;
+		const foot = stage.getBoundingClientRect().bottom;
+		const name = event.currentTarget;
+		const top = name.getBoundingClientRect().top;
+		if (top < foot || top > foot + (window.innerHeight - foot) * 0.6) {
+			name.scrollIntoView({ block: 'start', behavior: 'instant' });
+		}
+	}
 </script>
 
-<section class={['focus', 'so-section', `focus--tone-${variant_tone}`, 'focus--spacing-none', held && 'focus--held', upright && 'focus--upright', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['focus', 'so-section', `focus--tone-${variant_tone}`, 'focus--spacing-none', held && 'focus--held', so_o?.root, className]}
+	hidden={!has(heading) && !has(lead) && !rows.length && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading) || has(lead)}
 		<div class={['focus__intro', so_o?.intro]}>
 			{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['focus__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
@@ -87,29 +99,37 @@
 	<div class={['focus__container', so_o?.container]}>
 		{#if held}
 			<div class="focus__stage" bind:this={stage}>
-				{#each pictured as person (person.id)}
-					<div class={['focus__layer', shown === person.id && 'focus__layer--shown']} aria-hidden={shown === person.id ? undefined : 'true'}>
-						{#if has(person.image)}<SoImage image={person.image} eager sizes="100vw" class="focus__picture focus__picture--wide" />{/if}
-						{#if has(person.phoneImage)}<SoImage image={person.phoneImage} eager sizes="100vw" class="focus__picture focus__picture--tall" />{/if}
+				{#each people as person, i (person.id)}
+					<div class={['focus__layer', current === i && 'focus__layer--shown']} aria-hidden={current === i ? undefined : 'true'}>
+						{#if has(person.image)}<SoImage image={person.image} eager={so_eager && i === 0} sizes="100vw" class={['focus__picture', has(person.phoneImage) && 'focus__picture--wide', so_o?.picture, so_oi?.[person.id]?.picture]} />{/if}
+						{#if has(person.phoneImage)}<SoImage image={person.phoneImage} eager={so_eager && i === 0} sizes="100vw" class={['focus__picture', has(person.image) && 'focus__picture--tall', so_o?.picture, so_oi?.[person.id]?.picture]} />{/if}
 					</div>
 				{/each}
 			</div>
 		{/if}
 		<ul class={['focus__people', so_o?.people]} role="list" bind:this={list}>
 			{#each people as person, i (person.id)}
-				<li class={['focus__person', held && i === current && 'focus__person--current', so_o?.person, so_oi?.[person.id]?.person]}>
-					{#if !held && (has(person.image) || has(person.phoneImage))}
+				<li hidden={!rows.includes(person)} class={['focus__person', held && i === current && 'focus__person--current', so_o?.person, so_oi?.[person.id]?.person]}>
+					{#if !held && hasPicture(person)}
 						<div class="focus__still">
-							{#if has(person.image)}<SoImage image={person.image} eager={so_eager && i === 0} sizes="100vw" class={['focus__picture focus__picture--wide', so_o?.picture, so_oi?.[person.id]?.picture]} />{/if}
-							{#if has(person.phoneImage)}<SoImage image={person.phoneImage} eager={so_eager && i === 0} sizes="100vw" class="focus__picture focus__picture--tall" />{/if}
+							{#if has(person.image)}<SoImage image={person.image} eager={so_eager && i === 0} sizes="100vw" class={['focus__picture', has(person.phoneImage) && 'focus__picture--wide', so_o?.picture, so_oi?.[person.id]?.picture]} />{/if}
+							{#if has(person.phoneImage)}<SoImage image={person.phoneImage} eager={so_eager && i === 0} sizes="100vw" class={['focus__picture', has(person.image) && 'focus__picture--tall', so_o?.picture, so_oi?.[person.id]?.picture]} />{/if}
 						</div>
 					{/if}
-					<div class="focus__words">
-						<svelte:element this={personHeading} data-so-text={so_text?.('people.name', person.id)} class={['focus__name', so_o?.name, so_oi?.[person.id]?.name]}>{person.name}</svelte:element>
-						<div class="focus__about">
-							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['focus__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
-							{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['focus__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
-						</div>
+					<div class="focus__words" hidden={!hasWords(person) && so_editing !== true}>
+						{#if has(person.name) || so_editing === true}
+							<svelte:element this={personHeading} class={['focus__name', so_o?.name, so_oi?.[person.id]?.name]}>
+								<SoLink link={person.link} appearance="plain" onfocus={reveal} class="focus__link">
+									<span class="focus__label" data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+								</SoLink>
+							</svelte:element>
+						{/if}
+						{#if has(person.role) || has(person.bio)}
+							<div class="focus__about">
+								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['focus__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
+								{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['focus__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
+							</div>
+						{/if}
 					</div>
 				</li>
 			{/each}
@@ -122,10 +142,14 @@
 		--focus-ground: var(--so-color-background);
 		--focus-edge: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
 		padding-block: 0;
+		overflow-wrap: anywhere;
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		background: var(--focus-ground);
 		color: var(--so-color-text);
+	}
+	.focus:where(.focus--tone-muted) {
+		--focus-ground: var(--so-color-surface-alt);
 	}
 	.focus:where(.focus--tone-inverse) {
 		--focus-ground: var(--so-color-inverse);
@@ -187,7 +211,12 @@
 		position: absolute;
 		inset: 0;
 		opacity: 0;
-		transition: opacity 420ms ease-in-out;
+		pointer-events: none;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.focus__layer {
+			transition: opacity 420ms ease-in-out;
+		}
 	}
 	/* The first picture stays solid under the others, so a change of focus never dips to the ground behind it. */
 	.focus__layer:where(:first-child, .focus__layer--shown) {
@@ -198,9 +227,6 @@
 		inline-size: 100%;
 		block-size: 100%;
 		object-fit: cover;
-	}
-	:where(.focus:not(.focus--upright)) :global(.focus__picture--tall) {
-		display: none;
 	}
 
 	.focus__words {
@@ -244,7 +270,7 @@
 	}
 
 	@media (max-width: 767.98px) {
-		:where(.focus--upright) :global(.focus__picture--wide) {
+		:where(.focus) :global(.focus__picture--wide) {
 			display: none;
 		}
 	}
@@ -258,5 +284,39 @@
 		.focus__words {
 			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--focus-name-split) / 12) minmax(0, 1fr);
 		}
+	}
+	:where(.focus--held) .focus__container {
+		--focus-picture: min(var(--focus-height) * 1svh, max(12rem, 100svh - var(--focus-top) - 14rem), 112vw);
+	}
+	@media (min-width: 768px) {
+		:where(.focus--held) .focus__container {
+			--focus-picture: min(var(--focus-height) * 1svh, max(12rem, 100svh - var(--focus-top) - 14rem), 60vw);
+		}
+		.focus__name:where(:only-child),
+		.focus__about:where(:only-child) {
+			grid-column: 1 / -1;
+		}
+	}
+	:where(.focus__name) :global(.focus__link:where(a)) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		color: inherit;
+		scroll-margin-block-start: calc(var(--focus-top) + var(--so-space-lg));
+	}
+	:where(.focus--held .focus__name) :global(.focus__link) {
+		scroll-margin-block-start: calc(var(--focus-top) + var(--focus-picture) + var(--so-space-lg));
+	}
+	:where(:global(a.focus__link)) .focus__label {
+		text-decoration: underline;
+		text-decoration-thickness: 0.055em;
+		text-underline-offset: 0.1em;
+	}
+	.focus:where([hidden]),
+	.focus__person:where([hidden]),
+	.focus__words:where([hidden]) {
+		display: none;
 	}
 </style>

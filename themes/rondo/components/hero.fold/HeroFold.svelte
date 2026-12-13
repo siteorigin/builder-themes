@@ -21,6 +21,8 @@
 		secondaryLink = null,
 		image = { src: null, alt: 'A large print of cut-paper shapes' },
 		variant_tone = 'default',
+		variant_back = 'register',
+		backColor = 'var(--so-color-brand)',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -32,7 +34,12 @@
 		class: className = ''
 	} = $props();
 
+	// SoLink keeps an unfinished button available in Edit. Elsewhere it leaves it out, and the step
+	// for it must go too. Keep both labels marked so the editor can still flag a missing destination.
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const showActions = $derived((so_editing === true && hasActions) || (has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
+	const showCopy = $derived(has(lead) || showActions);
+	const showContent = $derived(has(eyebrow) || has(heading) || showCopy);
 	// The only action is the primary one, whichever field the owner filled.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	// Drawn when there is a picture, and in the editor's Edit view so an empty one can be selected.
@@ -43,11 +50,11 @@
 </script>
 
 <section
-	class={['fold', 'so-section', `fold--tone-${variant_tone}`, !showPicture && 'fold--bare', 'fold--spacing-none', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={['fold', 'so-section', !showContent && 'fold--picture-only', `fold--tone-${variant_tone}`, !showPicture && 'fold--bare', 'fold--spacing-none', so_o?.root, className]}
+	hidden={so_editing !== true && !showContent && !showPicture} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['fold__inner', so_o?.container]}>
-		<div class={['fold__content', so_o?.content]}>
+		<div class={['fold__content', so_o?.content]} hidden={!showContent}>
 			{#if has(eyebrow) || has(heading)}
 				<div class="fold__statement">
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['fold__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -62,10 +69,10 @@
 				</div>
 			{/if}
 			{#if has(lead) || hasActions}
-				<div class="fold__copy">
+				<div class="fold__copy" hidden={!showCopy}>
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['fold__lead', so_o?.lead]}>{lead}</p>{/if}
 					{#if hasActions}
-						<div class={['fold__actions', so_o?.actions]}>
+						<div class={['fold__actions', so_o?.actions]} hidden={!showActions}>
 							{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['fold__primary', so_o?.action]}>{primaryLabel}</SoLink>{/if}
 							{#if has(secondaryLabel)}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['fold__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>{/if}
 						</div>
@@ -78,8 +85,8 @@
 				{#if showPicture}<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 62vw, 100vw" frame={so_px?.media} class={['fold__media', so_o?.media]} />{/if}
 			</div>
 			<!-- The back of the sheet, folded over, with half of a printer's register mark on it. -->
-			<div class="fold__flap" aria-hidden="true">
-				<svg class="fold__mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="28" /><path d="M50 0v100M0 50h100" /></svg>
+			<div class="fold__flap" aria-hidden="true" style:--fold-back={variant_back === 'custom' ? backColor : undefined}>
+				{#if variant_back === 'register'}<svg class="fold__mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="28" /><path d="M50 0v100M0 50h100" /></svg>{/if}
 			</div>
 		</figure>
 	</div>
@@ -102,6 +109,16 @@
 		overflow: clip;
 		background: var(--fold-ground);
 		color: var(--fold-ink);
+	}
+	.fold:where(.fold--tone-default) {
+		--so-surface-ink: var(--fold-ink);
+		--so-surface-ink-text: var(--fold-ground);
+		--so-surface-ink-hover: color-mix(in srgb, var(--fold-ink) 88%, var(--fold-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-opening-action, var(--so-color-brand));
+		--so-surface-action-text: var(--so-color-on-opening-action, var(--so-color-on-brand));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--fold-ink));
 	}
 	.fold:where(.fold--tone-muted) {
 		--fold-ground: var(--so-color-surface-alt);
@@ -130,6 +147,7 @@
 
 	.fold__inner {
 		--fold-split: 7;
+		--fold-scale: 100;
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -209,7 +227,7 @@
 	/* The sheet: printed on its face, folded over along a slope, so its back shows as a blade of the field's colour. The
 	   back's far edge leans twice as far as the fold, as paper's does. */
 	.fold__figure {
-		--fold-lean: 7rem;
+		--fold-lean: calc(7rem * var(--fold-scale) / 100);
 		position: relative;
 		flex: 1 1 auto;
 		min-height: 24rem;
@@ -222,7 +240,7 @@
 		background: var(--fold-ink);
 		clip-path: polygon(0 var(--fold-lean), 100% 0, 100% 100%, 0 100%);
 	}
-	.fold__sheet:where(:dir(rtl)) {
+	.fold__sheet:where(:global([dir='rtl'] *)) {
 		clip-path: polygon(0 0, 100% var(--fold-lean), 100% 100%, 0 100%);
 	}
 	:where(.fold__sheet) :global(.fold__media) {
@@ -236,11 +254,11 @@
 		position: absolute;
 		inset: 0;
 		overflow: hidden;
-		background: var(--fold-field);
+		background: var(--fold-back, var(--fold-field));
 		color: var(--fold-field-ink);
 		clip-path: polygon(0 var(--fold-lean), 100% 0, 0 calc(var(--fold-lean) * 2.2));
 	}
-	.fold__flap:where(:dir(rtl)) {
+	.fold__flap:where(:global([dir='rtl'] *)) {
 		clip-path: polygon(100% var(--fold-lean), 0 0, 100% calc(var(--fold-lean) * 2.2));
 	}
 	.fold__mark {
@@ -256,7 +274,7 @@
 		/* The fold starts at the top where the copy's columns end and leans in under them to the foot. */
 		.fold__inner {
 			--fold-span: round(max(1, min(11, var(--fold-split))), 1);
-			--fold-lean: min(19vw, 25rem);
+			--fold-lean: calc(min(19vw, 25rem) * var(--fold-scale) / 100);
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -297,13 +315,13 @@
 		.fold__sheet {
 			clip-path: polygon(var(--fold-lean) 0, 100% 0, 100% 100%, 0 100%);
 		}
-		.fold__sheet:where(:dir(rtl)) {
+		.fold__sheet:where(:global([dir='rtl'] *)) {
 			clip-path: polygon(0 0, calc(100% - var(--fold-lean)) 0, 100% 100%, 0 100%);
 		}
 		.fold__flap {
 			clip-path: polygon(var(--fold-lean) 0, calc(var(--fold-lean) * 2.2) 0, 0 100%);
 		}
-		.fold__flap:where(:dir(rtl)) {
+		.fold__flap:where(:global([dir='rtl'] *)) {
 			clip-path: polygon(calc(100% - var(--fold-lean)) 0, calc(100% - var(--fold-lean) * 2.2) 0, 100% 100%);
 		}
 		.fold__mark {
@@ -311,5 +329,22 @@
 			inset-inline-start: calc(var(--fold-lean) * 0.55);
 			width: calc(var(--fold-lean) * 1.9);
 		}
+	}
+
+	@media (min-width: 768px) {
+		:where(.fold--picture-only) .fold__figure {
+			grid-row: 1;
+			grid-column: 1 / -1;
+		}
+		:where(.fold--picture-only) .fold__sheet,
+		:where(.fold--picture-only) .fold__flap {
+			inset-inline: calc(-1 * var(--fold-edge));
+		}
+	}
+
+	/* A deleted destination must leave neither an empty action row nor a coloured panel. */
+	.fold:where([hidden]),
+	.fold :where([hidden]) {
+		display: none;
 	}
 </style>

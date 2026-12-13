@@ -702,5 +702,140 @@
 		"variants": {
 			"layout": "standing"
 		}
+	},
+	"one-mark": {
+		"props": {
+			"heading": "A new bag for the bakery.",
+			"marks": [
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "An upright and two leaves forming a K, brown on kraft" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				}
+			],
+			"image": { "assetId": null, "alt": "" },
+			"note": "Kettle & Fold",
+			"actionLabel": "See the brief",
+			"actionLink": { "type": "none", "target": "" }
+		},
+		"variants": { "layout": "default", "tone": "muted" }
+	},
+	"last-step-five": {
+		"props": {
+			"heading": "We design brand identities.",
+			"marks": [
+				{
+					"id": "x",
+					"label": "Lowtide Cycles",
+					"image": { "assetId": "@media:fs-lowtide-mark", "alt": "Half a spoked wheel over two waves, orange on navy" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": { "assetId": "@media:fs-orchard-mark", "alt": "Three houses in a row, cream on green" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": { "assetId": "@media:fs-marrow-mark", "alt": "Three overlapping circles on navy" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": { "assetId": "@media:fs-lowtide-mark", "alt": "Half a spoked wheel over two waves, orange on navy" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "An upright and two leaves forming a K, brown on kraft" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				}
+			],
+			"image": { "assetId": "@media:fs-kettle-bag", "alt": "A folded kraft bag printed with a brown K" },
+			"note": "",
+			"actionLabel": "See the work",
+			"actionLink": { "type": "url", "target": "https://example.com/work" }
+		},
+		"variants": { "layout": "standing", "tone": "default" }
+	},
+	"last-step-rtl": {
+		"props": {
+			"heading": "نصمّم هويات للعلامات التجارية.",
+			"marks": [
+				{
+					"id": "kettle",
+					"label": "",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "حرف على كيس ورقي" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": { "assetId": "@media:fs-orchard-mark", "alt": "Three houses in a row, cream on green" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": { "assetId": "@media:fs-marrow-mark", "alt": "Three overlapping circles on navy" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				}
+			],
+			"image": { "assetId": "@media:fs-kettle-bag", "alt": "A folded kraft bag printed with a brown K" },
+			"note": "",
+			"actionLabel": "شاهد أعمالنا",
+			"actionLink": { "type": "url", "target": "https://example.com/work" }
+		},
+		"variants": { "layout": "standing", "tone": "inverse" },
+		"lang": "ar"
+	},
+	"unlabelled": {
+		"props": {
+			"heading": "",
+			"marks": [
+				{
+					"id": "kettle",
+					"label": " ",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "", "decorative": true },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "missing",
+					"label": "Kettle & Fold",
+					"image": { "assetId": null, "alt": "" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				}
+			],
+			"image": { "assetId": null, "alt": "" },
+			"note": "",
+			"actionLabel": "Read on",
+			"actionLink": { "type": "none", "target": "" }
+		}
+	},
+	"no-step": {
+		"props": {
+			"heading": "",
+			"marks": [],
+			"image": { "assetId": "@media:fs-kettle-bag", "alt": "A folded kraft bag printed with a brown K" },
+			"note": "A bag for every loaf",
+			"actionLabel": "",
+			"actionLink": { "type": "none", "target": "" }
+		},
+		"variants": { "layout": "standing" }
+	},
+	"words-only": {
+		"props": {
+			"heading": "Identity for a bakery that sells out by lunch.",
+			"marks": [],
+			"image": { "assetId": null, "alt": "" },
+			"note": "",
+			"actionLabel": "More",
+			"actionLink": { "type": "none", "target": "" }
+		}
 	}
 }

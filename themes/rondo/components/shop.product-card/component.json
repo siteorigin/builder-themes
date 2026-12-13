@@ -2,7 +2,7 @@
 	"componentId": "shop.product-card",
 	"contractVersion": 1,
 	"name": "Product card",
-	"description": "One product from your Shopify store with its picture, price and availability, linked to its page: as a card, or large as a featured product.",
+	"description": "Put one Shopify product on a block of colour. Centre a single card or set a larger picture beside the details. Add a printing or shipping note below.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -54,6 +54,31 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
+		"showPanel": {
+			"type": "boolean",
+			"label": "Colour behind the picture",
+			"default": true,
+			"group": "Picture"
+		},
+		"panelColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Backing colour",
+			"default": {
+				"token": "color.brand"
+			},
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPanel",
+						"equals": true
+					}
+				}
+			],
+			"description": "A decorative block behind the edge of the picture. It never sits behind text."
+		},
 		"showVendor": {
 			"type": "boolean",
 			"label": "Show vendor",
@@ -71,14 +96,23 @@
 			"label": "Quick add button",
 			"default": false,
 			"group": "Product cards",
-			"description": "Adds a product that has one variant to the cart; one with options opens its page."
+			"description": "Add products with one variant straight to the cart. When there is a choice of sizes or finishes, open the product page."
 		},
 		"quickAddLabel": {
 			"type": "string",
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					}
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -196,6 +230,15 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Product note",
+			"styleControls": [
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
+			]
 		}
 	},
 	"variantAxes": {
@@ -221,12 +264,18 @@
 			"default": "card",
 			"options": {
 				"card": {
-					"label": "Card"
+					"label": "Centred card"
 				},
 				"featured": {
-					"label": "Featured, large"
+					"label": "Picture beside the details"
 				}
 			}
+		}
+	},
+	"slots": {
+		"note": {
+			"label": "Product note",
+			"description": "Below the card, for a short note about the edition, shipping or framing."
 		}
 	}
 }

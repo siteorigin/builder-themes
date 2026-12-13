@@ -2,7 +2,7 @@
 	"componentId": "hero.cutout",
 	"contractVersion": 1,
 	"name": "Cut-out hero",
-	"description": "The whole first screen in one colour: a statement across the top and a large cut-out picture standing at its foot, running off the page.",
+	"description": "A statement over a cut-out picture that stands at the foot of the page. Let the edges run off the screen or keep an entire poster, product or group of objects in view.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -123,7 +123,8 @@
 				"assetId": null,
 				"alt": "One printed picture shown in several places"
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "A transparent cut-out lets the page show through. For a poster or a picture with lettering, try Show whole picture."
 		}
 	},
 	"copyFields": [
@@ -400,9 +401,177 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand color"
+					"label": "Brand"
+				}
+			}
+		},
+		"framing": {
+			"label": "Framing",
+			"prop": "variant_framing",
+			"default": "crop",
+			"options": {
+				"crop": {
+					"label": "Fill the space"
+				},
+				"phone": {
+					"label": "Show whole picture on phones"
+				},
+				"whole": {
+					"label": "Show whole picture"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copy",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copy",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"cutout",
+			"so-section",
+			"cutout--spacing-none"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.opening"
+				},
+				"color": {
+					"token": "color.on-opening"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.field"
+				},
+				"color": {
+					"token": "color.on-field"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"cutout__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"cutout__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"cutout__statement"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"cutout__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow"
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"cutout__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.display"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"cutout__copy"
+								],
+								"part": "copy",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"cutout__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

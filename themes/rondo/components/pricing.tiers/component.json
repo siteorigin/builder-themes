@@ -2,7 +2,7 @@
 	"componentId": "pricing.tiers",
 	"contractVersion": 1,
 	"name": "Tiered cake",
-	"description": "Packages as the tiers of a cake, each wider than the one above it, with its name and price. A tier opens to show what is in it. Use for two to five packages that each include the one before. Works best with the smallest first.",
+	"description": "Stack packages on a stand. Visitors can compare prices at a glance and unfold the details. Pick the colours tier by tier and choose piped or straight edges.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -76,13 +76,15 @@
 					"type": "string",
 					"label": "Before the price",
 					"default": "",
-					"description": "A word before the amount, such as From, for a price that starts there."
+					"description": "A word before the amount, such as From, for a price that starts there.",
+					"maxLength": 48
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "$0",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 84
 				},
 				"description": {
 					"type": "string",
@@ -112,7 +114,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -121,6 +124,25 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"colour": {
+					"type": "enum",
+					"label": "Tier colour",
+					"default": "field",
+					"options": [
+						{
+							"value": "field",
+							"label": "Field"
+						},
+						{
+							"value": "accent",
+							"label": "Accent"
+						},
+						{
+							"value": "ink",
+							"label": "Ink"
+						}
+					]
 				}
 			},
 			"default": [
@@ -249,8 +271,23 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the cake",
-			"default": "Sample prices. Open a tier to see what is in it.",
+			"default": "Sample fees for one identity project.",
 			"sampleDefault": true
+		},
+		"showStand": {
+			"type": "boolean",
+			"label": "Show the stand",
+			"default": true,
+			"group": "Layout",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "finish",
+						"equals": "straight"
+					},
+					"value": false
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -453,6 +490,30 @@
 							"label": "Gentle"
 						}
 					]
+				},
+				"icingSize": {
+					"css": "--tiers-icing",
+					"kind": "number",
+					"label": "Icing size",
+					"description": "Scale the piped edge as a percentage of its usual size.",
+					"min": 60,
+					"max": 160,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 65,
+							"label": "Fine"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 150,
+							"label": "Large"
+						}
+					]
 				}
 			}
 		},
@@ -536,6 +597,56 @@
 					"label": "Soft background"
 				}
 			}
+		},
+		"finish": {
+			"label": "Tier edges",
+			"prop": "variant_finish",
+			"default": "piped",
+			"options": {
+				"piped": {
+					"label": "Piped icing"
+				},
+				"straight": {
+					"label": "Straight"
+				}
+			}
+		},
+		"display": {
+			"label": "Details",
+			"prop": "variant_display",
+			"default": "closed",
+			"options": {
+				"closed": {
+					"label": "Start closed"
+				},
+				"first": {
+					"label": "Open the first"
+				},
+				"all": {
+					"label": "Start all open"
+				},
+				"list": {
+					"label": "Always visible"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"tiers.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"cake",
+					"tier",
+					"action"
+				]
+			]
+		},
+		"tiers.pricePrefix": {
+			"has": [
+				"tiers.price"
+			]
 		}
 	}
 }

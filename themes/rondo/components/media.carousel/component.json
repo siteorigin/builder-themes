@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"description": "A row of work to swipe through. Open a picture full size, link to its case study or use a short line of type between pictures. Step alternate slides down or keep a level run.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -84,7 +84,9 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"description": "Under the picture, or on an accent panel when this slide has no picture.",
+					"maxLength": 360
 				},
 				"link": {
 					"type": "link",
@@ -92,17 +94,83 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Choose Follow link under When clicked. Leave the link empty for a plain slide."
+				},
+				"action": {
+					"type": "enum",
+					"label": "When clicked",
+					"default": "link",
+					"options": [
+						{
+							"value": "none",
+							"label": "Nothing"
+						},
+						{
+							"value": "image",
+							"label": "Show full image"
+						},
+						{
+							"value": "link",
+							"label": "Follow link"
+						}
+					]
 				}
 			},
 			"default": [],
 			"max": 24,
 			"titleField": "caption"
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number captions",
+			"default": true,
+			"group": "Layout"
+		},
+		"stepped": {
+			"type": "boolean",
+			"label": "Step alternate slides",
+			"default": true,
+			"group": "Layout",
+			"description": "Drop the second picture in each pair on larger screens.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "one-column"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "one-column"
+					},
+					"value": false
+				}
+			]
+		},
+		"showActions": {
+			"type": "boolean",
+			"label": "Mark links and full-size views",
+			"default": true,
+			"group": "Layout"
+		},
+		"slideLabel": {
+			"type": "string",
+			"label": "Unnamed slide",
+			"default": "Slide",
+			"maxLength": 48,
+			"group": "Labels",
+			"description": "The word before a slide number, read out for a link without a caption or alternative text."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"lead",
+		"slides.caption"
 	],
 	"outline": {
 		"root": {
@@ -182,7 +250,10 @@
 																"$item": "caption"
 															}
 														}
-													]
+													],
+													"action": {
+														"$item": "action"
+													}
 												}
 											]
 										}
@@ -255,7 +326,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "slides"
 		},
 		"figure": {
 			"nodeId": "figure",
@@ -274,7 +346,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectFit",
+				"objectPosition"
 			],
 			"list": "slides"
 		},
@@ -284,7 +358,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "slides"
 		}
 	},
 	"variantAxes": {
@@ -319,6 +394,28 @@
 					"label": "One at a time"
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "classic",
+			"options": {
+				"classic": {
+					"label": "Classic (4:3)"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait (4:5)"
+				},
+				"wide": {
+					"label": "Wide (16:9)"
+				}
+			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

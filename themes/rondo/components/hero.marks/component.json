@@ -70,7 +70,7 @@
 					"type": "string",
 					"label": "Name",
 					"default": "New mark",
-					"description": "Read out as the name of the link.",
+					"description": "This names the link. If left blank, the artwork’s alternative text names it. With neither, the artwork stays unlinked.",
 					"sampleDefault": true
 				},
 				"image": {
@@ -154,7 +154,7 @@
 		},
 		"note": {
 			"type": "string",
-			"label": "Line in the strip",
+			"label": "Short description",
 			"default": "Brand strategy and identity",
 			"group": "Strip",
 			"sampleDefault": true
@@ -163,7 +163,8 @@
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"group": "Strip"
+			"group": "Strip",
+			"description": "Appears with a destination, beside the description or under the heading when the picture stands on the last step."
 		},
 		"actionLink": {
 			"type": "link",
@@ -476,5 +477,149 @@
 				}
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"strip",
+					"action"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"marks",
+			"so-section",
+			"marks--spacing-none"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"marks__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"marks__words"
+						],
+						"part": "words",
+						"children": [
+							{
+								"tag": "h1",
+								"classes": [
+									"marks__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"marks__strip"
+								],
+								"part": "strip",
+								"rules": {
+									"layout-default": {
+										"hidden": true
+									}
+								},
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"marks__note"
+										],
+										"part": "note",
+										"text": {
+											"prop": "note"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"marks__strip"
+				],
+				"part": "strip",
+				"rules": {
+					"layout-default": {
+						"background": {
+							"token": "color.brand"
+						},
+						"color": {
+							"token": "color.on-brand"
+						}
+					},
+					"layout-standing": {
+						"hidden": true
+					}
+				},
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"marks__note"
+						],
+						"part": "note",
+						"text": {
+							"prop": "note"
+						},
+						"rules": {
+							"base": {
+								"textStyle": "text.body"
+							}
+						}
+					}
+				]
+			}
+		]
+	}
 }

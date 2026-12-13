@@ -40,7 +40,12 @@
 		class: className = ''
 	} = $props();
 
+	// SoLink keeps an unfinished button available in Edit. Elsewhere it leaves it out, and the step
+	// for it must go too. Keep both labels marked so the editor can still flag a missing destination.
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const showActions = $derived((so_editing === true && hasActions) || (has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
+	const showCopy = $derived(has(lead) || showActions);
+	const showContent = $derived(has(eyebrow) || has(heading) || showCopy);
 	// The only action on the hero is its primary one, whichever field the owner filled: a primary with no destination
 	// yet is left out of the published site, so it does not count.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
@@ -61,6 +66,8 @@
 	class={[
 		'hero',
 		'so-section',
+		!showContent && 'hero--picture-only',
+		!showCopy && 'hero--no-copy',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		!showFigure && 'hero--bare',
@@ -69,11 +76,11 @@
 		so_o?.root,
 		className
 	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	hidden={so_editing !== true && !showContent && !showFigure} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
 		{#if hasContent}
-			<div class="hero__content">
+			<div class="hero__content" hidden={!showContent}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -85,10 +92,10 @@
 				{/if}
 				{#if has(lead) || hasActions}
 					<!-- The standfirst and buttons, which step down beside the picture. -->
-					<div class={['hero__copy', so_o?.content]}>
+					<div class={['hero__copy', so_o?.content]} hidden={!showCopy}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
-							<div class={['hero__actions', so_o?.actions]}>
+							<div class={['hero__actions', so_o?.actions]} hidden={!showActions}>
 								{#if has(primaryLabel)}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
@@ -119,6 +126,7 @@
 	   may give its openings colours of their own (color.opening and the rest); without them they are the page's. */
 	.hero {
 		--hero-step-scale: 100;
+		--hero-overlap: calc(var(--so-space-2xl) + var(--so-space-xl));
 		--hero-ground: var(--so-color-opening, var(--so-color-background));
 		--hero-ink: var(--so-color-on-opening, var(--so-color-text));
 		--hero-field: var(--so-color-opening-field, var(--so-color-field, var(--so-color-brand)));
@@ -142,7 +150,7 @@
 	.hero:where(.hero--tone-default:is(.hero--layout-cover, .hero--layout-column):not(.hero--bare)) {
 		background: linear-gradient(var(--hero-ground) 0 0) 0 0 / 100% calc(100% - var(--so-space-section)) no-repeat var(--so-color-background);
 	}
-	.hero:where(:dir(rtl)) {
+	.hero:where(:global([dir='rtl'] *)) {
 		--hero-bleed-start: 0 100vmax 0 0;
 		--hero-bleed-end: 0 0 0 100vmax;
 	}
@@ -185,7 +193,7 @@
 	.hero__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-sm);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -219,14 +227,14 @@
 	/* The copy stands on the field, which runs off both edges of a phone or a tablet and down behind the picture. What is
 	   drawn on it (the buttons, links and focus rings) takes the field's ink. */
 	.hero__copy {
-		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
-		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
-		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-ink: var(--hero-field-ink);
+		--so-surface-ink-text: var(--hero-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--hero-field-ink) 88%, var(--hero-field));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 		--so-surface-action: var(--so-color-field-action, var(--so-color-on-brand));
 		--so-surface-action-text: var(--so-color-on-field-action, var(--so-color-brand-strong));
-		--so-surface-action-hover: color-mix(in srgb, var(--so-color-field-action, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-color-field-action, var(--so-color-on-brand)) 88%, var(--hero-field));
 		position: relative;
 		z-index: 0;
 		display: flex;
@@ -324,10 +332,10 @@
 	   the field's foot. */
 	@media (max-width: 1023.98px) {
 		.hero__copy:where(:not(.hero--bare *, .hero--layout-cover *)) {
-			padding-block-end: calc(var(--so-space-xl) + 6rem);
+			padding-block-end: calc(var(--so-space-xl) + 2 * var(--so-space-2xl));
 		}
 		.hero__figure:where(:not(.hero--layout-cover *)) {
-			margin-block-start: -6rem;
+			margin-block-start: calc(-2 * var(--so-space-2xl));
 			padding-inline-start: var(--hero-step);
 		}
 		.hero__figure:where(:only-child) {
@@ -421,15 +429,15 @@
 		}
 		.hero__copy:where(.hero--tone-default:not(.hero--bare, .hero--layout-cover, .hero--layout-column, .hero--tone-brand) *) {
 			order: 2;
-			margin-block-start: -5rem;
-			padding-block: calc(5rem + var(--so-space-lg)) var(--so-space-xl);
+			margin-block-start: calc(-1 * var(--hero-overlap));
+			padding-block: calc(var(--hero-overlap) + var(--so-space-lg)) var(--so-space-xl);
 		}
 
 		/* With the picture first, a phone keeps the stair: the picture runs off the start edge, the field climbs past it at
 		   the far end, and its foot drops one more step back at the start. */
 		.hero:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare)) {
 			--hero-riser: 4.5rem;
-			--hero-rise: calc((100vw - var(--hero-riser)) * 0.75 - 5rem + var(--so-space-xl));
+			--hero-rise: calc((100vw - var(--hero-riser)) * 0.75 - var(--hero-overlap) + var(--so-space-xl));
 		}
 		.hero__figure:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *) {
 			width: calc(100% + 2 * var(--so-container-gutter) - var(--hero-riser));
@@ -456,7 +464,7 @@
 				calc(100% - var(--hero-riser)) var(--hero-rise)
 			);
 		}
-		.hero__copy:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *):where(:dir(rtl))::before {
+		.hero__copy:where(.hero--layout-media-start.hero--tone-default:not(.hero--bare) *):where(:global([dir='rtl'] *))::before {
 			transform: scaleX(-1);
 		}
 	}
@@ -484,7 +492,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			grid-template-rows: auto auto auto;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--hero-columns));
 		}
 		.hero__inner:where(.hero--layout-media-start *) {
 			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
@@ -745,24 +753,34 @@
 		font-size: min(var(--so-text-h2-size), 8cqi);
 		line-height: var(--so-text-h2-line-height);
 	}
-	.hero__copy:where(.hero--layout-advert:not(.hero--bare) *) {
+	.hero__copy:where(.hero--layout-advert *) {
 		margin-block: 0;
 		padding: var(--so-space-lg) 0 0;
 		color: inherit;
 	}
-	.hero__copy:where(.hero--layout-advert:not(.hero--bare) *)::before,
-	.hero__copy:where(.hero--layout-advert:not(.hero--bare) *)::after {
+	.hero__copy:where(.hero--layout-advert *)::before,
+	.hero__copy:where(.hero--layout-advert *)::after {
 		content: none;
 	}
-	/* The ground is the field's own colour on the brand tone, and the page's on the others. */
-	.hero__copy:where(.hero--layout-advert.hero--tone-brand:not(.hero--bare) *) {
+	/* Keep the same panel and action colours when the picture is cleared. */
+	.hero__copy:where(.hero--layout-advert.hero--tone-brand *) {
 		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 	}
-	.hero__copy:where(.hero--layout-advert:is(.hero--tone-default, .hero--tone-muted):not(.hero--bare) *) {
+	.hero__copy:where(.hero--layout-advert.hero--tone-default *) {
+		--so-surface-ink: var(--hero-ink);
+		--so-surface-ink-text: var(--hero-ground);
+		--so-surface-ink-hover: color-mix(in srgb, var(--hero-ink) 88%, var(--hero-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-opening-action, var(--so-color-brand));
+		--so-surface-action-text: var(--so-color-on-opening-action, var(--so-color-on-brand));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--hero-ink));
+	}
+	.hero__copy:where(.hero--layout-advert.hero--tone-muted *) {
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
@@ -772,7 +790,7 @@
 		--so-surface-action-text: initial;
 		--so-surface-action-hover: initial;
 	}
-	.hero__copy:where(.hero--layout-advert.hero--tone-inverse:not(.hero--bare) *) {
+	.hero__copy:where(.hero--layout-advert.hero--tone-inverse *) {
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
@@ -845,5 +863,35 @@
 			flex-direction: column;
 			align-items: stretch;
 		}
+	}
+
+	/* Only the copy's field can sit behind a picture. Without that field, keep the title clear
+	   and leave the picture on its own step. */
+	@media (max-width: 1023.98px) {
+		:where(.hero--no-copy:not(.hero--layout-cover, .hero--layout-advert)) .hero__figure {
+			margin-block-start: var(--so-space-xl);
+		}
+	}
+	.hero__figure:where(.hero--picture-only *) {
+		grid-column: 1 / -1;
+		grid-row: 1;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		min-height: 0;
+		aspect-ratio: 16 / 9;
+	}
+	:where(.hero--picture-only .hero__figure) :global(.hero__media) {
+		inset: 0;
+		width: 100%;
+	}
+	.hero__figure:where(.hero--picture-only *)::before {
+		display: none;
+	}
+
+	/* A deleted destination must leave neither an empty action row nor a coloured panel. */
+	.hero:where([hidden]),
+	.hero :where([hidden]) {
+		display: none;
 	}
 </style>

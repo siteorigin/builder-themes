@@ -1,0 +1,372 @@
+{
+	"studio-work": {
+		"props": {
+			"eyebrow": "Work",
+			"heading": "Project index",
+			"lead": "Four identities, from the first impression to the daily details.",
+			"items": [
+				{
+					"id": "kettle",
+					"title": "Kettle & Fold",
+					"group": "Packaging",
+					"description": "A mark a baker can stamp in one pass between batches.",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "Brown leaf mark on bakery bags and a cake box" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/kettle" }
+				},
+				{
+					"id": "marrow",
+					"title": "Marrow Health Co-op",
+					"group": "Wayfinding",
+					"description": "A family of signs that starts at the front door.",
+					"image": { "assetId": "@media:fs-marrow-cover", "alt": "Three-circle mark on a leaflet, card and entrance sign" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/marrow" }
+				},
+				{
+					"id": "lowtide",
+					"title": "Lowtide Cycles",
+					"group": "Wayfinding",
+					"description": "A workshop identity drawn from a half wheel and two waves.",
+					"image": { "assetId": "@media:fs-lowtide-cover", "alt": "Orange wheel mark on a denim apron, tag and sign" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/lowtide" }
+				},
+				{
+					"id": "orchard",
+					"title": "Orchard Row",
+					"group": "Print",
+					"description": "A housing association’s letters, reports and door plates.",
+					"image": { "assetId": "@media:fs-orchard-cover", "alt": "Green three-house mark on a report, newsletter and plate" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/orchard" }
+				}
+			]
+		},
+		"variants": { "layout": "default", "tone": "default" }
+	},
+	"paired": {
+		"props": {
+			"heading": "A selection of identities",
+			"items": [
+				{
+					"id": "kettle",
+					"title": "Kettle & Fold",
+					"group": "Packaging",
+					"description": "A mark a baker can stamp in one pass between batches.",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "Brown leaf mark on bakery bags and a cake box" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/kettle" }
+				},
+				{
+					"id": "marrow",
+					"title": "Marrow Health Co-op",
+					"group": "Wayfinding",
+					"description": "A family of signs that starts at the front door.",
+					"image": { "assetId": "@media:fs-marrow-cover", "alt": "Three-circle mark on a leaflet, card and entrance sign" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/marrow" }
+				},
+				{
+					"id": "lowtide",
+					"title": "Lowtide Cycles",
+					"group": "Wayfinding",
+					"description": "A workshop identity drawn from a half wheel and two waves.",
+					"image": { "assetId": "@media:fs-lowtide-cover", "alt": "Orange wheel mark on a denim apron, tag and sign" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/lowtide" }
+				}
+			],
+			"phoneImages": true
+		},
+		"variants": { "layout": "two-columns", "tone": "muted" }
+	},
+	"single": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "marrow",
+					"title": "Marrow Health Co-op",
+					"group": "Wayfinding",
+					"description": "A family of signs that starts at the front door.",
+					"image": { "assetId": "@media:fs-marrow-cover", "alt": "Three-circle mark on a leaflet, card and entrance sign" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/marrow" }
+				}
+			]
+		},
+		"variants": { "layout": "two-columns", "tone": "inverse" }
+	},
+	"index": {
+		"props": {
+			"items": [
+				{
+					"id": "edition0",
+					"title": "Paper · Edition 1",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/1" },
+					"group": "Print"
+				},
+				{
+					"id": "edition1",
+					"title": "Press · Edition 2",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/2" },
+					"group": "Process"
+				},
+				{
+					"id": "edition2",
+					"title": "Type · Edition 3",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/3" },
+					"group": "Design"
+				},
+				{
+					"id": "edition3",
+					"title": "Colour · Edition 4",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/4" },
+					"group": "Reference"
+				},
+				{
+					"id": "edition4",
+					"title": "Paper · Edition 5",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/5" },
+					"group": "Print"
+				},
+				{
+					"id": "edition5",
+					"title": "Press · Edition 6",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/6" },
+					"group": "Process"
+				},
+				{
+					"id": "edition6",
+					"title": "Type · Edition 7",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/7" },
+					"group": "Design"
+				},
+				{
+					"id": "edition7",
+					"title": "Colour · Edition 8",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/8" },
+					"group": "Reference"
+				},
+				{
+					"id": "edition8",
+					"title": "Paper · Edition 9",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/9" },
+					"group": "Print"
+				},
+				{
+					"id": "edition9",
+					"title": "Press · Edition 10",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/10" },
+					"group": "Process"
+				},
+				{
+					"id": "edition10",
+					"title": "Type · Edition 11",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/11" },
+					"group": "Design"
+				},
+				{
+					"id": "edition11",
+					"title": "Colour · Edition 12",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/12" },
+					"group": "Reference"
+				},
+				{
+					"id": "edition12",
+					"title": "Paper · Edition 13",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/13" },
+					"group": "Print"
+				},
+				{
+					"id": "edition13",
+					"title": "Press · Edition 14",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/14" },
+					"group": "Process"
+				},
+				{
+					"id": "edition14",
+					"title": "Type · Edition 15",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/15" },
+					"group": "Design"
+				},
+				{
+					"id": "edition15",
+					"title": "Colour · Edition 16",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/16" },
+					"group": "Reference"
+				},
+				{
+					"id": "edition16",
+					"title": "Paper · Edition 17",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/17" },
+					"group": "Print"
+				},
+				{
+					"id": "edition17",
+					"title": "Press · Edition 18",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/18" },
+					"group": "Process"
+				},
+				{
+					"id": "edition18",
+					"title": "Type · Edition 19",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/19" },
+					"group": "Design"
+				},
+				{
+					"id": "edition19",
+					"title": "Colour · Edition 20",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/20" },
+					"group": "Reference"
+				},
+				{
+					"id": "edition20",
+					"title": "Paper · Edition 21",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/21" },
+					"group": "Print"
+				},
+				{
+					"id": "edition21",
+					"title": "Press · Edition 22",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/22" },
+					"group": "Process"
+				},
+				{
+					"id": "edition22",
+					"title": "Type · Edition 23",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/23" },
+					"group": "Design"
+				},
+				{
+					"id": "edition23",
+					"title": "Colour · Edition 24",
+					"pageLink": { "type": "url", "target": "https://example.com/editions/24" },
+					"group": "Reference"
+				}
+			],
+			"heading": "The print archive"
+		},
+		"variants": { "layout": "compact", "tone": "default" }
+	},
+	"short-list": {
+		"props": {
+			"heading": "Also in the series",
+			"items": [
+				{
+					"id": "kettle",
+					"title": "Kettle & Fold",
+					"group": "Packaging",
+					"description": "A mark a baker can stamp in one pass between batches.",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "Brown leaf mark on bakery bags and a cake box" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/kettle" }
+				},
+				{
+					"id": "marrow",
+					"title": "Marrow Health Co-op",
+					"group": "Wayfinding",
+					"description": "A family of signs that starts at the front door.",
+					"image": { "assetId": "@media:fs-marrow-cover", "alt": "Three-circle mark on a leaflet, card and entrance sign" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/marrow" }
+				},
+				{
+					"id": "lowtide",
+					"title": "Lowtide Cycles",
+					"group": "Wayfinding",
+					"description": "A workshop identity drawn from a half wheel and two waves.",
+					"image": { "assetId": "@media:fs-lowtide-cover", "alt": "Orange wheel mark on a denim apron, tag and sign" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/lowtide" }
+				},
+				{
+					"id": "orchard",
+					"title": "Orchard Row",
+					"group": "Print",
+					"description": "A housing association’s letters, reports and door plates.",
+					"image": { "assetId": "@media:fs-orchard-cover", "alt": "Green three-house mark on a report, newsletter and plate" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/orchard" }
+				}
+			],
+			"showPictures": false,
+			"showDescriptions": true,
+			"showFilters": false
+		},
+		"variants": { "layout": "compact", "tone": "muted" }
+	},
+	"unassigned": {
+		"props": {
+			"heading": "Work in progress",
+			"items": [
+				{ "id": "first", "title": "No destination", "pageLink": { "type": "none", "target": "" } },
+				{ "id": "second", "title": "", "pageLink": { "type": "url", "target": "https://example.com/next" } }
+			]
+		}
+	},
+	"wide-copy": {
+		"props": {
+			"heading": "A year of applications, launch campaigns and letters from the print room",
+			"items": [
+				{
+					"id": "kettle",
+					"title": "Kettle & Fold and the long route to a single mark on a paper bag",
+					"group": "Small-batch releases, limited editions and early tests",
+					"description": "A mark a baker can stamp in one pass between batches.",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "Brown leaf mark on bakery bags and a cake box" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/kettle" }
+				},
+				{
+					"id": "marrow",
+					"title": "MarrowHealthCooperativeCommunityPartnershipProgramme",
+					"group": "Wayfinding",
+					"description": "Opening times, routes to the new clinic, notices for the evening shift and one way of finding your way back to the door.",
+					"image": null,
+					"pageLink": { "type": "url", "target": "https://example.com/work/marrow" }
+				},
+				{
+					"id": "lowtide",
+					"title": "Lowtide Cycles",
+					"group": "Wayfinding",
+					"description": "",
+					"image": { "assetId": "@media:fs-lowtide-cover", "alt": "Orange wheel mark on a denim apron, tag and sign" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/lowtide" }
+				}
+			]
+		}
+	},
+	"bare": {
+		"props": {
+			"items": [ { "id": "one", "title": "A", "pageLink": { "type": "url", "target": "https://example.com/a" } } ],
+			"heading": "",
+			"lead": "",
+			"eyebrow": ""
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "المختارات",
+			"heading": "دليل المشاريع",
+			"items": [
+				{
+					"id": "kettle",
+					"title": "مخبز الحي",
+					"group": "التغليف",
+					"description": "أكياس الخبز وعلب الكعك",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "علامة ورقة على كيس خبز" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/kettle" }
+				},
+				{
+					"id": "marrow",
+					"title": "جمعية الصحة التعاونية",
+					"group": "اللافتات",
+					"description": "هوية بصرية تسهّل زيارة العيادة",
+					"image": { "assetId": "@media:fs-marrow-cover", "alt": "ثلاث دوائر على بطاقة" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/marrow" }
+				},
+				{
+					"id": "lowtide",
+					"title": "ورشة الدراجات",
+					"group": "اللافتات",
+					"description": "أبواب الورشة تفتح ١٠:٠٠–١٨:٠٠",
+					"image": { "assetId": "@media:fs-lowtide-cover", "alt": "شعار برتقالي على مريلة" },
+					"pageLink": { "type": "url", "target": "https://example.com/work/lowtide" }
+				}
+			],
+			"phoneImages": true
+		},
+		"variants": { "tone": "inverse", "layout": "default" }
+	},
+	"no-rows": { "props": { "heading": "", "items": [] } }
+}

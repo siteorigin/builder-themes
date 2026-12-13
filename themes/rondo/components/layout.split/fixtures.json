@@ -3183,5 +3183,233 @@
       "divider": "line",
       "side": "end"
     }
-  }
+  },
+  "standard": {
+    "variants": { "tone": "default", "divider": "none", "sticky": "flow", "side": "start", "single": "fill", "align": "start" },
+    "slots": {
+      "primary": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "Your project",
+            "items": [
+              { "id": "from", "label": "Delivery", "value": "Two weeks", "detail": "From approval of the proofs." },
+              { "id": "first", "label": "Fee", "value": "£1,650", "detail": "Including one round of amends." }
+            ]
+          },
+          "variants": {}
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.callout",
+          "props": {
+            "heading": "Bring a single spread",
+            "eyebrow": "Before the workshop",
+            "text": "Print it at full size. We’ll mark up a copy at the table, then take it to the press.",
+            "actionLabel": "See the paper sizes",
+            "actionLink": { "type": "url", "target": "https://example.com/paper" },
+            "icon": ""
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "full-rule": {
+    "variants": { "tone": "brand", "divider": "rule", "sticky": "pin-primary", "side": "end" },
+    "slots": {
+      "primary": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "Your project",
+            "items": [
+              { "id": "from", "label": "Delivery", "value": "Two weeks", "detail": "From approval of the proofs." },
+              { "id": "first", "label": "Fee", "value": "£1,650", "detail": "Including one round of amends." }
+            ]
+          },
+          "variants": {}
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "pin-first": {
+    "variants": { "tone": "inverse", "divider": "line", "sticky": "pin-primary" },
+    "slots": {
+      "primary": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "Your project",
+            "items": [
+              { "id": "from", "label": "Delivery", "value": "Two weeks", "detail": "From approval of the proofs." },
+              { "id": "first", "label": "Fee", "value": "£1,650", "detail": "Including one round of amends." }
+            ]
+          },
+          "variants": {}
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "bottom": {
+    "variants": { "tone": "muted", "align": "end", "side": "end", "divider": "line" },
+    "slots": {
+      "primary": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.callout",
+          "props": {
+            "heading": "Bring a single spread",
+            "eyebrow": "Before the workshop",
+            "text": "Print it at full size. We’ll mark up a copy at the table, then take it to the press.",
+            "actionLabel": "See the paper sizes",
+            "actionLink": { "type": "url", "target": "https://example.com/paper" },
+            "icon": ""
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "middle": {
+    "variants": { "align": "center", "divider": "rule" },
+    "slots": {
+      "primary": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "Your project",
+            "items": [
+              { "id": "from", "label": "Delivery", "value": "Two weeks", "detail": "From approval of the proofs." },
+              { "id": "first", "label": "Fee", "value": "£1,650", "detail": "Including one round of amends." }
+            ]
+          },
+          "variants": {}
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "reserve": {
+    "variants": { "tone": "inverse", "single": "keep", "side": "end", "divider": "rule" },
+    "slots": {
+      "primary": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "Your project",
+            "items": [
+              { "id": "from", "label": "Delivery", "value": "Two weeks", "detail": "From approval of the proofs." },
+              { "id": "first", "label": "Fee", "value": "£1,650", "detail": "Including one round of amends." }
+            ]
+          },
+          "variants": {}
+        }
+      ],
+      "secondary": []
+    }
+  },
+  "secondary-only": {
+    "variants": { "tone": "muted", "divider": "line" },
+    "slots": {
+      "primary": [],
+      "secondary": [
+        {
+          "component": "block.callout",
+          "props": {
+            "heading": "Bring a single spread",
+            "eyebrow": "Before the workshop",
+            "text": "Print it at full size. We’ll mark up a copy at the table, then take it to the press.",
+            "actionLabel": "See the paper sizes",
+            "actionLink": { "type": "url", "target": "https://example.com/paper" },
+            "icon": ""
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "empty": { "variants": {}, "slots": { "primary": [], "secondary": [] } }
 }

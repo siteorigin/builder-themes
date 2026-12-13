@@ -2,7 +2,7 @@
 	"componentId": "hero.turn",
 	"contractVersion": 1,
 	"name": "Turning picture hero",
-	"description": "The whole first screen in one colour: a large statement beside one great round picture that runs off the page and turns into place as it opens.",
+	"description": "A large round picture turns into place beside a short statement. Use a cut-out on transparent paper or crop an ordinary photograph to a circle. Set the amount of turn in the picture controls.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -123,7 +123,8 @@
 				"assetId": null,
 				"alt": "A large round subject seen from straight above"
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "A square cut-out can run over the edge. For a photograph, choose the circle and adjust its focus."
 		}
 	},
 	"copyFields": [
@@ -346,10 +347,40 @@
 		},
 		"figure": {
 			"nodeId": "figure",
-			"label": "Image container",
+			"label": "Picture and turn",
 			"styleControls": [
 				"minHeight"
-			]
+			],
+			"variables": {
+				"turnAngle": {
+					"css": "--turn-angle",
+					"kind": "number",
+					"label": "Turn on opening",
+					"description": "The angle in degrees. Set zero for a still picture. Visitors who prefer reduced motion always see the still.",
+					"min": 0,
+					"max": 60,
+					"step": 3,
+					"default": 48,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Still"
+						},
+						{
+							"value": 18,
+							"label": "Gentle"
+						},
+						{
+							"value": 48,
+							"label": "Original"
+						},
+						{
+							"value": 60,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",
@@ -389,9 +420,171 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand color"
+					"label": "Brand"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "artwork",
+			"options": {
+				"artwork": {
+					"label": "Cut-out artwork"
+				},
+				"circle": {
+					"label": "Circular crop"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"turn",
+			"so-section",
+			"turn--spacing-none"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.opening"
+				},
+				"color": {
+					"token": "color.on-opening"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.field"
+				},
+				"color": {
+					"token": "color.on-field"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"turn__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"turn__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"turn__statement"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"turn__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow"
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"turn__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.display"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"turn__copy"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"turn__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

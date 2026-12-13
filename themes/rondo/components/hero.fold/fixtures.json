@@ -199,5 +199,126 @@
 			"tone": "brand"
 		},
 		"lang": "ar"
+	},
+	"opaque-art": {
+		"variants": { "tone": "default" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Made in the early hours",
+			"lead": "",
+			"primaryLabel": "Talk",
+			"secondaryLabel": "Our projects",
+			"image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" },
+			"primaryLink": { "type": "none", "target": "" },
+			"secondaryLink": { "type": "url", "target": "https://example.com/work" }
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "See the whole picture",
+			"lead": "",
+			"primaryLabel": "Tell us about your project",
+			"secondaryLabel": "Meet the team",
+			"image": { "assetId": "@media:ar-sheet", "alt": "A large print of cut-paper shapes" },
+			"primaryLink": { "type": "none", "target": "" },
+			"secondaryLink": { "type": "none", "target": "" }
+		}
+	},
+	"lettering": {
+		"lang": "ja",
+		"variants": { "tone": "inverse" },
+		"props": {
+			"eyebrow": "",
+			"heading": "本の表紙からパッケージまで、小さなものにもひとつの物語。",
+			"lead": "手を動かしながら、長く使えるデザインを考えます。",
+			"primaryLabel": "制作実績",
+			"secondaryLabel": "",
+			"image": {
+				"assetId": "@media:fs-kettle-bag",
+				"alt": "A folded kraft paper bag printed with the bakery’s dark brown mark, a violet quarter circle at its corner"
+			},
+			"primaryLink": { "type": "url", "target": "https://example.com/work" }
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "Tell us about your project",
+			"secondaryLabel": "Meet the team",
+			"image": null,
+			"primaryLink": { "type": "none", "target": "" },
+			"secondaryLink": { "type": "none", "target": "" }
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"image": { "assetId": "@media:ar-sheet", "alt": "A large print of cut-paper shapes" }
+		}
+	},
+	"paper-back": {
+		"variants": { "back": "plain", "tone": "muted" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Ink on paper",
+			"lead": "A new series of covers for Saltmarsh Press.",
+			"primaryLabel": "The series",
+			"primaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": {
+				"assetId": "@media:ar-saltmarsh-notes",
+				"alt": "Flat cover artwork: a cropped black letterform on marsh green with a cobalt and a lime block"
+			}
+		},
+		"overrides": { "container": { "base": { "var:foldWidth": 80 } } }
+	},
+	"colour-back": {
+		"variants": { "back": "custom", "tone": "inverse" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Ink on paper",
+			"lead": "A new series of covers for Saltmarsh Press.",
+			"primaryLabel": "The series",
+			"primaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": {
+				"assetId": "@media:ar-saltmarsh-notes",
+				"alt": "Flat cover artwork: a cropped black letterform on marsh green with a cobalt and a lime block"
+			},
+			"backColor": { "token": "color.accent" }
+		},
+		"overrides": { "container": { "base": { "var:foldWidth": 60, "var:copyShare": 6 } } }
+	},
+	"wide-fold": {
+		"variants": { "back": "register", "tone": "brand" },
+		"props": {
+			"eyebrow": "",
+			"heading": "Ink on paper",
+			"lead": "A new series of covers for Saltmarsh Press.",
+			"primaryLabel": "The series",
+			"primaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": null
+		},
+		"overrides": { "container": { "base": { "var:foldWidth": 100, "var:copyShare": 8 } } }
+	},
+	"custom-rtl": {
+		"variants": { "back": "custom" },
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "هوية وتغليف وموقع يبدو كل منها من عائلة واحدة",
+			"lead": "نصمم هوية العلامة الصغيرة كاملة، من أول رسم للشعار إلى آخر صفحة في الموقع.",
+			"primaryLabel": "ابدأ مشروعًا",
+			"primaryLink": { "type": "url", "target": "https://example.com/contact" },
+			"secondaryLabel": "شاهد الأعمال",
+			"secondaryLink": { "type": "url", "target": "https://example.com/work" },
+			"image": { "assetId": "@media:ar-sheet", "alt": "A large print of cut-paper shapes" },
+			"backColor": { "token": "color.inverse" }
+		}
 	}
 }

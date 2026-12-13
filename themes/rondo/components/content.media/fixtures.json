@@ -666,5 +666,190 @@
         }
       }
     }
+  },
+  "proofs": {
+    "variants": { "tone": "default", "layout": "wide" },
+    "props": {
+      "eyebrow": "Paper and ink",
+      "heading": "Before the first run",
+      "body": [
+        {
+          "type": "p",
+          "spans": [ { "text": "We look at the work full size, in daylight. One proof is for the publisher and one stays on the press." } ]
+        }
+      ],
+      "image": { "assetId": "@media:ar-saltmarsh-spread", "alt": "An open book spread with a pull quote shape and generous margins" },
+      "crop": "widescreen",
+      "caption": "Saltmarsh Press. An unbound proof of the first title.",
+      "pointStyle": "number",
+			"points": [
+				{ "id": "paper", "text": "Check the paper and the binding" },
+				{ "id": "spine", "text": "Measure the finished spine" },
+				{ "id": "ink", "text": "Approve the colour in daylight" }
+			],
+      "actionLabel": "Visit the studio",
+      "actionLink": { "type": "url", "target": "https://example.com/studio" }
+    }
+  },
+  "portrait": {
+    "variants": { "layout": "media-end", "tone": "muted" },
+    "props": {
+      "eyebrow": "Studio visit",
+      "heading": "A drawing table by the window",
+      "body": [
+        {
+          "type": "p",
+          "spans": [ { "text": "Most covers start here as a page of pencil drawings. The ones that still read from across the room make the next round." } ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:ar-portrait",
+        "alt": "Portrait of Alex Rowan, a designer with short wavy dark hair, holding up a large print of one vermilion circle"
+      },
+      "crop": "upright",
+      "board": "custom",
+      "boardColor": { "token": "color.accent" },
+      "caption": "Alex Rowan at the studio in May.",
+      "points": []
+    },
+    "overrides": { "frame": { "base": { "var:backing": 150 } } }
+  },
+  "no-step": {
+    "variants": { "tone": "inverse", "layout": "default" },
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning with you and your team, learning what the business does, who it is for and what you would "
+            },
+            { "text": "happily stop saying", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "crop": "square",
+      "pointStyle": "check",
+      "board": "plain",
+      "caption": "First and second proofs on the studio wall.",
+      "actionLabel": "Book a call",
+      "linkLabel": "Our studio"
+    }
+  },
+  "artwork": {
+    "variants": { "layout": "wide", "tone": "default" },
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "body": [],
+      "actionLabel": "",
+      "linkLabel": "",
+      "points": [],
+      "image": { "assetId": "@media:ar-tern-blue", "alt": "The front of a pale blue tea tin: the black tern, the name and a slanted cobalt block" },
+      "crop": "natural",
+      "board": "custom",
+      "boardColor": { "token": "color.inverse" },
+      "caption": "Tern & Co. Artwork for the blue tea tin."
+    },
+    "overrides": { "frame": { "base": { "var:backing": 40 } } }
+  },
+  "credit-rtl": {
+    "lang": "ar",
+    "variants": { "layout": "wide", "tone": "inverse" },
+    "props": {
+      "eyebrow": "أسلوبنا",
+      "heading": "الهويات الجيدة تبدأ بالإصغاء",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "قبل أن نرسم أي شيء نقضي صباحًا مع فريقك، نتعرّف على ما يفعله النشاط ولمن يتوجه وما " },
+            { "text": "يسعدك التوقف عن قوله", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "points": [
+        { "text": "ورشة نصف يوم برسوم ثابتة" },
+        { "text": "موجز من صفحة واحدة تحتفظ به أيًّا كان من تختار" },
+        { "text": "المصمم الذي تلتقيه يتابع المشروع حتى النهاية" }
+      ],
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+      "actionLabel": "احجز ورشة",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "linkLabel": "المزيد عنّا",
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "caption": "عرض للمراحل الأولى من الهوية وتصميم المطبوعات.",
+      "crop": "landscape",
+      "pointStyle": "plain"
+    }
+  },
+  "picture-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "body": [],
+      "actionLabel": "",
+      "linkLabel": "",
+      "points": [],
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+      "board": "field",
+      "crop": "landscape"
+    }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "body": [],
+      "actionLabel": "Ask about a project",
+      "linkLabel": "The team",
+      "points": [],
+      "image": null,
+      "caption": "A caption with no picture",
+      "actionLink": { "type": "none", "target": "" },
+      "link": { "type": "none", "target": "" }
+    }
+  },
+  "points-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "body": [],
+      "actionLabel": "",
+      "linkLabel": "",
+      "points": [ { "id": "a", "text": "First run of 200" }, { "id": "b", "text": "" }, { "id": "c", "text": "Uncoated stock" } ],
+      "image": null,
+      "pointStyle": "both"
+    }
+  },
+  "long-caption": {
+    "variants": { "layout": "media-end" },
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning with you and your team, learning what the business does, who it is for and what you would "
+            },
+            { "text": "happily stop saying", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "caption": "The studio wall, photographed after the last review of the cover designs. SaltmarshPressSeptemberEditionProofsAndEndpapers",
+      "crop": "square",
+      "actionLabel": "Enquiriesaboutapublishercommissionandtheavailabilityofassemblydrawings",
+      "linkLabel": "Readtheproductionnotesforthefirstedition"
+    },
+    "overrides": { "container": { "base": { "var:pictureShare": 8 } } }
   }
 }

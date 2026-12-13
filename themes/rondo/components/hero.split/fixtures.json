@@ -556,5 +556,150 @@
 				}
 			}
 		}
-	}
+	},
+  "title-only": {
+    "variants": { "tone": "default", "layout": "default" },
+    "props": {
+      "eyebrow": "",
+      "heading": "The first run of a new edition",
+      "lead": "",
+      "primaryLabel": "Tell us about your project",
+      "secondaryLabel": "Meet the team",
+      "image": {
+        "assetId": "@media:fs-kettle-bag",
+        "alt": "A folded kraft paper bag printed with the bakery’s dark brown mark, a violet quarter circle at its corner"
+      },
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "title-muted": {
+    "variants": { "tone": "muted", "layout": "media-start" },
+    "props": {
+      "eyebrow": "",
+      "heading": "The first run of a new edition",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:fs-kettle-bag",
+        "alt": "A folded kraft paper bag printed with the bakery’s dark brown mark, a violet quarter circle at its corner"
+      }
+    }
+  },
+  "title-dark": {
+    "variants": { "tone": "inverse", "layout": "default" },
+    "props": {
+      "eyebrow": "",
+      "heading": "The first run of a new edition",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" }
+    }
+  },
+  "cover": {
+    "variants": { "tone": "muted", "layout": "cover" },
+    "props": {
+      "heading": "The film we shot after dark",
+      "lead": "Six hours on the night shift in a working print room.",
+      "image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" },
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "column": {
+    "variants": { "tone": "inverse", "layout": "column" },
+    "props": {
+      "eyebrow": "Packaging",
+      "heading": "An identity for the shop on the corner",
+      "lead": "The brief started with a single bag.",
+      "image": {
+        "assetId": "@media:fs-kettle-bag",
+        "alt": "A folded kraft paper bag printed with the bakery’s dark brown mark, a violet quarter circle at its corner"
+      },
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "flooded-rtl": {
+    "variants": { "tone": "brand", "layout": "column" },
+    "lang": "ar",
+    "props": {
+      "eyebrow": "تصميم",
+      "heading": "هوية جديدة للمخبز",
+      "lead": "الحقيبة والورق واللافتة فوق الباب.",
+      "image": {
+        "assetId": "@media:fs-kettle-bag",
+        "alt": "A folded kraft paper bag printed with the bakery’s dark brown mark, a violet quarter circle at its corner"
+      },
+      "primaryLabel": "تواصل معنا",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "المشاريع",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "picture-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" }
+    }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Tell us about your project",
+      "secondaryLabel": "Meet the team",
+      "image": null,
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "no-picture-cover": {
+    "variants": { "layout": "cover" },
+    "props": {
+      "image": null,
+      "heading": "The street after sunset",
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "advert-empty-colour": {
+    "props": {
+      "eyebrow": "A workshop",
+      "heading": "Marketing your finance team can follow",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "default", "layout": "advert" }
+  },
+  "advert-start-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "Start a project",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "",
+      "secondaryLink": { "type": "url", "target": "https://example.com/about" },
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "inverse", "layout": "advert" }
+  }
 }

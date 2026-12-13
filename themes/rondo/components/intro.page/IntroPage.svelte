@@ -36,6 +36,7 @@
 		so_stagger = undefined,
 		so_px = undefined,
 		so_eager = false,
+		so_editing,
 		class: className = ''
 	} = $props();
 
@@ -49,21 +50,24 @@
 	const uid = $props.id();
 	const nameId = `so-crumbs:${uid}`;
 	// Side, cover and above are built round their picture; without one they fall back to the stepped title.
-	const pictured = $derived(has(image));
+	const words = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead));
+	// If only the upright picture remains, use it at both sizes in the named layout.
+	const uprightOnly = $derived(variant_layout === 'named' && !has(image) && has(phoneImage));
+	const pictured = $derived(has(image) || uprightOnly);
 	/** Named with a sentence instead of a name, the title is set to lie on two lines across the page. */
 	const sentence = $derived(variant_layout === 'named' && [...String(heading ?? '')].length > 24);
 	// A long title, or a word that cannot break, keeps to the first heading's size in the poster-size layout.
 	const long = $derived([...String(heading ?? '')].length > 60 || String(heading ?? '').split(/\s+/).some((part) => [...part].length > 14));
-	const upright = $derived(variant_layout === 'named' && pictured && has(phoneImage));
+	const upright = $derived(variant_layout === 'named' && has(image) && has(phoneImage));
 	const layout = $derived(!pictured && ['side', 'cover', 'above'].includes(variant_layout) ? 'default' : variant_layout);
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', layout === 'named' && pictured && 'intro--spacing-none', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', uprightOnly && 'intro--upright-only', !words && 'intro--picture-only', layout === 'named' && pictured && 'intro--spacing-none', so_o?.root, className]} hidden={!words && !pictured && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
-		<div class={['intro__content', so_o?.content, layout === 'default' && pictured && so_o?.copy, layout === 'side' && so_o?.sideCopy]}>
+		<div class={['intro__content', so_o?.content, layout === 'default' && pictured && so_o?.copy, layout === 'side' && so_o?.sideCopy]} hidden={!words}>
 			{#if steps.length}
 				<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-				<nav class="intro__breadcrumb" aria-labelledby={nameId}>
+				<nav class={['intro__breadcrumb', so_o?.breadcrumb]} aria-labelledby={nameId}>
 					<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
 					<ol class="intro__crumbs">
 						{#each steps as step, i (i)}
@@ -86,8 +90,10 @@
 		</div>
 		{#if pictured}
 			<figure class={['intro__figure', so_o?.figure, layout === 'default' && so_o?.picture, layout === 'side' && so_o?.sidePicture]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['intro__media', upright && 'intro__media--wide', so_o?.media]} />
-				{#if upright}<SoImage image={phoneImage} eager={so_eager} sizes="100vw" class="intro__media intro__media--tall" />{/if}
+				<div class="intro__crop">
+					<SoImage image={has(image) ? image : phoneImage} eager={so_eager} sizes={words && (layout === 'default' || layout === 'side') ? '(min-width: 1024px) 60vw, 100vw' : '100vw'} frame={so_px?.media} class={['intro__media', upright && 'intro__media--wide', so_o?.media]} />
+					{#if upright}<SoImage image={phoneImage} eager={so_eager} sizes="100vw" class={['intro__media', 'intro__media--tall', so_o?.phoneMedia]} />{/if}
+				</div>
 			</figure>
 		{/if}
 	</div>
@@ -103,7 +109,7 @@
 		background-color: var(--intro-ground);
 		color: var(--so-color-text);
 	}
-	.intro:where(:dir(rtl)) {
+	.intro:where(:global([dir='rtl'] *)) {
 		--intro-bleed: 0 100vmax 0 0;
 	}
 	/* A band with a ground of its own ends in a step: its far half, under the lead, runs lower than the near one. The cut
@@ -113,7 +119,7 @@
 		padding-block-end: calc(var(--so-space-2xl) + var(--intro-drop));
 		clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% calc(100% - var(--intro-drop)), 0 calc(100% - var(--intro-drop)));
 	}
-	.intro:where(:dir(rtl)):where(:not(.intro--tone-default).intro--layout-default:not(.intro--pictured)) {
+	.intro:where(:global([dir='rtl'] *)):where(:not(.intro--tone-default).intro--layout-default:not(.intro--pictured)) {
 		clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--intro-drop)), 50% calc(100% - var(--intro-drop)), 50% 100%, 0 100%);
 	}
 	.intro:where(.intro--tone-muted) {
@@ -184,6 +190,9 @@
 		overflow-wrap: anywhere;
 	}
 	.intro__crumb-link {
+		min-width: 44px;
+		min-height: 44px;
+		align-content: center;
 		color: var(--so-color-muted);
 		text-decoration: underline;
 		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
@@ -211,7 +220,7 @@
 	.intro__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -262,6 +271,10 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 	}
+	.intro__crop {
+		overflow: clip;
+	}
+	.intro__crop,
 	:where(.intro__figure) :global(.intro__media) {
 		width: 100%;
 		height: 100%;
@@ -327,12 +340,24 @@
 		border-image: linear-gradient(var(--intro-block) 0 0) fill 0 / 0 / 0 100vmax 0 0;
 		color: var(--so-color-on-inverse);
 	}
-	.intro__lead:where(.intro--layout-block *):where(:dir(rtl)) {
+	.intro__lead:where(.intro--layout-block *):where(:global([dir='rtl'] *)) {
 		border-image-outset: 0 0 0 100vmax;
 	}
 	.intro__lead:where(.intro--layout-block.intro--tone-inverse *) {
 		--intro-block: var(--so-color-field, var(--so-color-brand));
 		color: var(--so-color-on-field, var(--so-color-on-brand));
+	}
+
+	:where(.intro--layout-block:has(.intro__lead)) .intro__figure {
+		margin-block-start: 0;
+	}
+
+	/* Without the standfirst there is no step to cut out of the ground under the title. */
+	.intro:where(.intro--layout-block:not(:has(.intro__lead))) {
+		background-image: none;
+	}
+	.intro:where(.intro--layout-block:not(.intro--pictured):not(:has(.intro__lead))) {
+		padding-block-end: var(--so-space-2xl);
 	}
 
 	/* Named: the title in the middle, sized to its own line, over a picture from edge to edge. */
@@ -375,16 +400,6 @@
 		display: none;
 	}
 
-	/* At phone width, and on any touch screen, a step's link is a fingertip wide and tall however short its name (WCAG
-	   2.5.5's 44 px). */
-	@media (max-width: 767.98px), (any-pointer: coarse) {
-		.intro__crumb-link {
-			min-width: 44px;
-			min-height: 44px;
-			align-content: center;
-		}
-	}
-
 	@media (min-width: 768px) {
 		:where(.intro--layout-named .intro__figure) :global(.intro__media--wide) {
 			display: block;
@@ -394,6 +409,9 @@
 		}
 		.intro__figure:where(.intro--layout-named *) {
 			aspect-ratio: 32 / 15;
+		}
+		:where(.intro--upright-only .intro__figure) :global(.intro__media) {
+			object-position: center 6%;
 		}
 	}
 
@@ -409,7 +427,7 @@
 			--intro-step: calc(round(down, var(--intro-tracks) / 3, 1) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--intro-tracks), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--intro-tracks));
 			row-gap: var(--so-space-xs);
 		}
 		.intro__content:where(.intro--layout-named *) {
@@ -448,7 +466,7 @@
 		:where(.intro--pictured:not(.intro--layout-split, .intro--layout-named)) .intro__inner {
 			display: grid;
 			grid-template-columns: repeat(var(--intro-tracks), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--intro-tracks));
 		}
 		:where(.intro--pictured:not(.intro--layout-split, .intro--layout-named)) .intro__content {
 			grid-template-columns: subgrid;
@@ -466,7 +484,7 @@
 			display: flex;
 			grid-row: 1;
 			grid-column: 1 / var(--intro-half);
-			padding-block: var(--so-space-3xl) var(--so-space-2xl);
+			padding-block: var(--so-space-2xl);
 			/* Keeps the words above the band's foot whatever the padding. */
 			margin-block-end: var(--intro-hang);
 			padding-inline-end: var(--so-space-xl);
@@ -518,7 +536,7 @@
 			margin: 0;
 			aspect-ratio: auto;
 		}
-		:where(:is(.intro--layout-default.intro--pictured, .intro--layout-side, .intro--layout-cover, .intro--layout-above) .intro__figure) :global(.intro__media) {
+		:where(:is(.intro--layout-default.intro--pictured, .intro--layout-side, .intro--layout-cover, .intro--layout-above) .intro__figure) .intro__crop {
 			position: absolute;
 			inset: 0;
 		}
@@ -539,12 +557,16 @@
 			z-index: 1;
 			margin-block-start: calc(-1 * var(--intro-rise));
 		}
+		:where(.intro--layout-cover) .intro__content:where(:not(:has(.intro__heading))) {
+			--intro-rise: 0px;
+		}
 		:where(.intro--layout-cover) .intro__content::before {
 			content: '';
 			grid-row: 1 / span 3;
 			grid-column: 1 / calc(round(down, var(--intro-tracks) * 2 / 3, 1) + 1);
 			align-self: stretch;
 			z-index: -1;
+			min-height: calc(var(--intro-rise) + var(--so-space-lg) + var(--so-space-md));
 			/* Past the picture's foot too, however short the heading. */
 			margin-block: calc(-1 * var(--so-space-lg)) calc(-1 * var(--so-space-md));
 			background: var(--intro-ground);
@@ -558,6 +580,10 @@
 		}
 		:where(.intro--layout-cover) .intro__heading {
 			grid-row: 3;
+		}
+		:where(.intro--layout-cover) .intro__breadcrumb,
+		:where(.intro--layout-cover) .intro__eyebrow,
+		:where(.intro--layout-cover) .intro__heading {
 			grid-column: 1 / calc(round(down, var(--intro-tracks) * 2 / 3, 1) + 1);
 			padding-inline-end: var(--so-space-lg);
 		}
@@ -601,9 +627,17 @@
 		:where(.intro--layout-split) .intro__lead {
 			grid-column: calc(round(down, var(--intro-tracks) * (var(--intro-heading-split) + 1) / 12, 1) + 1) / -1;
 			align-self: end;
-			margin-block: 0 0.35em;
+			margin-block: 0 var(--so-space-xs);
 		}
 
+		/* The picture meets the block at the opposite edge, one step wider than the title. */
+		:where(.intro--layout-block) .intro__figure {
+			grid-column: 1 / -1;
+			width: calc(100% + var(--intro-off));
+			margin-inline: calc(-1 * var(--intro-off)) 0;
+			aspect-ratio: 21 / 9;
+		}
+		:where(.intro--layout-block) .intro__content,
 		.intro__heading:where(.intro--layout-block *) {
 			grid-column: 1 / -1;
 		}
@@ -617,5 +651,28 @@
 			padding-block: var(--so-space-2xl);
 			padding-inline: var(--so-space-2xl) 0;
 		}
+	}
+
+	/* A picture can open a page on its own. Reclaim the empty title columns and the overlap
+	   reserved for the title, including in the cover and side layouts. */
+	.intro:where(.intro--picture-only) {
+		padding-block: 0;
+		background: none;
+	}
+	:where(.intro--picture-only) .intro__inner {
+		display: block;
+		padding-block: 0;
+	}
+	:where(.intro--picture-only) .intro__figure {
+		width: 100vw;
+		max-width: none;
+		min-height: 0;
+		margin-block: 0;
+		margin-inline: calc(50% - 50vw);
+		aspect-ratio: 16 / 9;
+	}
+	.intro:where([hidden]),
+	.intro__content:where([hidden]) {
+		display: none;
 	}
 </style>

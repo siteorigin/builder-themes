@@ -428,5 +428,193 @@
 				"note": "Open until 8 pm on weekdays and on Saturday mornings."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"panel",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"panel",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.opening"
+				},
+				"color": {
+					"token": "color.on-opening"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.field"
+				},
+				"color": {
+					"token": "color.on-field"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"hero__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h1",
+								"classes": [
+									"hero__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__ask"
+								],
+								"part": "panel",
+								"rules": {
+									"tone-brand": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"opacity": 0.8
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.78
+											},
+											"tone-brand": {
+												"opacity": 1
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"hero__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"opacity": 0.8
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.78
+											},
+											"tone-brand": {
+												"opacity": 1
+											}
+										},
+										"text": {
+											"prop": "note"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

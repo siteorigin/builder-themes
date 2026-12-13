@@ -76,5 +76,51 @@
       "actionLabel": "プロジェクトを始める",
       "actionLink": { "type": "url", "target": "https://example.com/contact" }
     }
+  },
+  "brand-wash": {
+    "variants": { "tone": "tint", "action": "text" },
+    "props": {
+      "heading": "Bring a single spread",
+      "eyebrow": "Before the workshop",
+      "text": "Print it at full size. We’ll mark up a copy at the table, then take it to the press.",
+      "actionLabel": "See the paper sizes",
+      "actionLink": { "type": "url", "target": "https://example.com/paper" }
+    }
+  },
+  "outlined": {
+    "variants": { "tone": "inverse", "action": "secondary" },
+    "props": {
+      "heading": "Bring a single spread",
+      "eyebrow": "Before the workshop",
+      "text": "Print it at full size. We’ll mark up a copy at the table, then take it to the press.",
+      "actionLabel": "See the paper sizes",
+      "actionLink": { "type": "url", "target": "https://example.com/paper" },
+      "icon": "printer"
+    }
+  },
+  "quiet": {
+    "variants": { "tone": "default", "action": "primary" },
+    "props": {
+      "heading": "Bring a single spread",
+      "eyebrow": "Before the workshop",
+      "text": "Print it at full size. We’ll mark up a copy at the table, then take it to the press.",
+      "actionLabel": "See the paper sizes",
+      "actionLink": { "type": "url", "target": "https://example.com/paper" },
+      "icon": ""
+    }
+  },
+  "unlinked": {
+    "variants": { "tone": "muted" },
+    "props": {
+      "heading": "Bring a single spread",
+      "eyebrow": "Before the workshop",
+      "text": "Print it at full size. We’ll mark up a copy at the table, then take it to the press.",
+      "actionLabel": "See the paper sizes",
+      "actionLink": { "type": "none", "target": "" }
+    }
+  },
+  "empty": {
+    "variants": { "tone": "inverse" },
+    "props": { "eyebrow": "", "text": "", "heading": "", "actionLabel": "Click", "actionLink": { "type": "none", "target": "" } }
   }
 }

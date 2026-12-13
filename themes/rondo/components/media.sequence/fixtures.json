@@ -127,5 +127,186 @@
 		"variants": {
 			"emphasis": "text"
 		}
+	},
+	"one-shot": {
+		"props": {
+			"heading": "At the rail",
+			"frames": [
+				{
+					"id": "shot1",
+					"time": "00:00",
+					"caption": "Engine idling. Nobody talks.",
+					"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow coat coiling rope on a small ferry in mist" },
+					"title": "The Last Ferry",
+					"link": { "type": "url", "target": "https://example.com/films/1" }
+				}
+			]
+		},
+		"variants": { "tone": "default", "emphasis": "time", "mobile": "paired" }
+	},
+	"running-order": {
+		"props": {
+			"eyebrow": "In the edit",
+			"heading": "Twelve cuts",
+			"frames": [
+				{
+					"id": "shot1",
+					"time": "00:00",
+					"caption": "Engine idling. Nobody talks.",
+					"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow coat coiling rope on a small ferry in mist" },
+					"title": "The Last Ferry",
+					"link": { "type": "url", "target": "https://example.com/films/1" }
+				},
+				{
+					"id": "shot2",
+					"time": "01:30",
+					"caption": "The heater ticks; rain on the glass.",
+					"image": { "assetId": "@media:fc-ferry-still", "alt": "Wet passenger benches and a thermos in early light" },
+					"title": "Engine room",
+					"link": { "type": "url", "target": "https://example.com/films/2" }
+				},
+				{
+					"id": "shot3",
+					"time": "03:00",
+					"caption": "A lane above the harbour, gulls.",
+					"image": { "assetId": "@media:fc-set", "alt": "A cinema camera and a reflector in a lane" },
+					"title": "Waiting at the pier",
+					"link": { "type": "url", "target": "https://example.com/films/3" }
+				},
+				{
+					"id": "shot4",
+					"time": "04:30",
+					"caption": "Engine idling. Nobody talks.",
+					"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow coat coiling rope on a small ferry in mist" },
+					"title": "High water",
+					"link": { "type": "url", "target": "https://example.com/films/4" }
+				},
+				{
+					"id": "shot5",
+					"time": "06:00",
+					"caption": "The heater ticks; rain on the glass.",
+					"image": { "assetId": "@media:fc-ferry-still", "alt": "Wet passenger benches and a thermos in early light" },
+					"title": "Night watch",
+					"link": { "type": "url", "target": "https://example.com/films/5" }
+				},
+				{
+					"id": "shot6",
+					"time": "07:30",
+					"caption": "A lane above the harbour, gulls.",
+					"image": { "assetId": "@media:fc-set", "alt": "A cinema camera and a reflector in a lane" },
+					"title": "The crossing",
+					"link": { "type": "url", "target": "https://example.com/films/6" }
+				},
+				{
+					"id": "shot7",
+					"time": "09:00",
+					"caption": "Engine idling. Nobody talks.",
+					"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow coat coiling rope on a small ferry in mist" },
+					"title": "First trip",
+					"link": { "type": "url", "target": "https://example.com/films/7" }
+				},
+				{
+					"id": "shot8",
+					"time": "10:30",
+					"caption": "The heater ticks; rain on the glass.",
+					"image": { "assetId": "@media:fc-ferry-still", "alt": "Wet passenger benches and a thermos in early light" },
+					"title": "Low tide",
+					"link": { "type": "url", "target": "https://example.com/films/8" }
+				},
+				{
+					"id": "shot9",
+					"time": "12:00",
+					"caption": "A lane above the harbour, gulls.",
+					"image": { "assetId": "@media:fc-set", "alt": "A cinema camera and a reflector in a lane" },
+					"title": "Wheelhouse",
+					"link": { "type": "url", "target": "https://example.com/films/9" }
+				},
+				{
+					"id": "shot10",
+					"time": "13:30",
+					"caption": "Engine idling. Nobody talks.",
+					"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow coat coiling rope on a small ferry in mist" },
+					"title": "Sound check",
+					"link": { "type": "url", "target": "https://example.com/films/10" }
+				},
+				{
+					"id": "shot11",
+					"time": "15:00",
+					"caption": "The heater ticks; rain on the glass.",
+					"image": { "assetId": "@media:fc-ferry-still", "alt": "Wet passenger benches and a thermos in early light" },
+					"title": "In the mist",
+					"link": { "type": "url", "target": "https://example.com/films/11" }
+				},
+				{
+					"id": "shot12",
+					"time": "16:30",
+					"caption": "A lane above the harbour, gulls.",
+					"image": { "assetId": "@media:fc-set", "alt": "A cinema camera and a reflector in a lane" },
+					"title": "Heading home",
+					"link": { "type": "url", "target": "https://example.com/films/12" }
+				}
+			]
+		},
+		"variants": { "tone": "inverse", "emphasis": "time", "mobile": "wide" }
+	},
+	"wide-and-narrow": {
+		"props": {
+			"heading": "Three shots",
+			"frames": [
+				{
+					"id": "shot1",
+					"time": "Wednesday",
+					"caption": "At the rail of the six o’clock boat.",
+					"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow coat coiling rope on a small ferry in mist" },
+					"title": "The Last Ferry",
+					"link": { "type": "url", "target": "https://example.com/films/1" }
+				},
+				{
+					"id": "shot2",
+					"time": "19:00",
+					"caption": "The heater ticks; rain on the glass.",
+					"image": { "assetId": null, "alt": "" },
+					"title": "Engine room",
+					"link": { "type": "url", "target": "https://example.com/films/2" }
+				},
+				{
+					"id": "shot3",
+					"time": "",
+					"caption": "",
+					"image": { "assetId": "@media:fc-set", "alt": "A cinema camera and a reflector in a lane" },
+					"title": "",
+					"link": { "type": "url", "target": "https://example.com/films/3" }
+				},
+				{ "id": "empty", "image": { "assetId": null, "alt": "" }, "title": "", "time": "", "caption": "" }
+			]
+		},
+		"variants": { "tone": "muted", "emphasis": "time", "mobile": "paired" },
+		"overrides": { "frame": { "base": { "var:pictureWidthAdjust": 10 } } }
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"heading": "رحلة الصباح",
+			"frames": [
+				{
+					"id": "shot1",
+					"time": "06:15",
+					"caption": "عند أول ضوء على سطح العبّارة.",
+					"image": { "assetId": "@media:fc-ferry", "alt": "A deckhand in a yellow coat coiling rope on a small ferry in mist" },
+					"title": "العبّارة الأخيرة",
+					"link": { "type": "url", "target": "https://example.com/films/1" }
+				},
+				{
+					"id": "shot2",
+					"time": "01:30",
+					"caption": "المطر على الزجاج.",
+					"image": { "assetId": "@media:fc-ferry-still", "alt": "Wet passenger benches and a thermos in early light" },
+					"title": "غرفة المحرك",
+					"link": { "type": "url", "target": "https://example.com/films/2" }
+				}
+			]
+		},
+		"variants": { "tone": "inverse", "emphasis": "text" },
+		"overrides": { "frame": { "base": { "var:pictureWidthAdjust": -10 } } }
 	}
 }

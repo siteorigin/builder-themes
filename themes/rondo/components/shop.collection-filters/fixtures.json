@@ -1,0 +1,6 @@
+{
+	"collection": { "props": { "showSort": true, "showFilters": true } },
+	"sort-only": { "props": { "showFilters": false } },
+	"filters-only": { "props": { "showSort": false }, "lang": "ar" },
+	"both-off": { "props": { "showSort": false, "showFilters": false } }
+}

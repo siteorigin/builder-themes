@@ -1,0 +1,6 @@
+{
+	"buttons": { "variants": { "presentation": "buttons" } },
+	"square-swatches": { "variants": { "presentation": "swatches" } },
+	"dropdown": { "variants": { "presentation": "dropdowns" } },
+	"arabic-swatches": { "lang": "ar", "variants": { "presentation": "swatches" } }
+}

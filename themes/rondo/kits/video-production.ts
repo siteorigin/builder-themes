@@ -11,7 +11,12 @@
  *   /team/                Team (static)      the three roles, how a project is crewed
  *   /contact/             Contact (static)   production brief opening on one moment, with a route for existing footage
  *
- * Header: Projects, Film stills, Services, Team, and the action "Send a production brief" (Contact). The header and footer
+ *   /treatment/            Director’s treatment and call sheet for Kiln Season
+ *   /kiln-season-transcript/ A descriptive transcript linked from the film, the treatment and Film stills
+ *   /journal/              Crew notes, with a page for each
+ *   /search/, /privacy/    Search and enquiry privacy in the footer
+ *
+ * Header: Projects, Film stills, Treatment, Services, Team, Journal and "Send a production brief". The header and footer
  * give their links explicitly so the archive sits first (the Builder otherwise lists pages, then collections).
  *
  * The site reads in full with video blocked: nothing here depends on a player. The films are shown as frames
@@ -21,6 +26,9 @@
 import type { SiteKit } from '@catalogue/content';
 import { type ContentBuilder, collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { kilnTranscript } from '../work';
+import { journal } from './journal';
+import { footerLinks, notice, utilityPages } from './practical';
 
 const NO_LINK = { type: 'none', target: '' } as const;
 const EMAIL = { type: 'email', target: 'hello@example.com' } as const;
@@ -73,10 +81,10 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
     id: 'video-production',
     name: 'Frame Current',
     description:
-      'For a film or video production company: it leads with a film still and four films by running time, with project pages carrying credits and stills, services with delivery formats and questions answered, a team page and a production brief form.',
+      'A production studio with a stills reel, a director’s treatment, a timecoded transcript, film credits, crew notes and a brief form. The work reads in full without a player.',
     variation: 'mono',
     siteTypes: ['business', 'portfolio'],
-    tags: ['video production', 'film production', 'production company', 'videographer', 'documentary', 'brand film', 'showreel', 'commercials'],
+    tags: ['video production', 'film production', 'production company', 'videographer', 'documentary', 'brand film', 'showreel', 'commercials', 'transcript', 'treatment'],
     sampleSiteName: 'Frame Current',
     siteDescription:
       '{siteName} is a film production studio making commercial, documentary and brand films, from a lit wheelhouse to a bakery at three in the morning.',
@@ -103,7 +111,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
           ),
           // The programme: the newest films cut edge to edge, each beside how long it runs. The rows are the collection's own.
           programme(
-            b.place('media.sequence', { eyebrow: '', heading: 'Four films in 37 minutes', lead: '' }),
+            b.place('media.sequence', { eyebrow: '', heading: 'Four films, from a spot to a short', lead: '' }),
             b
           ),
           b.place('tabs.showcase', {
@@ -169,7 +177,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               { image: sampleImage('fc-ferry'), caption: 'The Last Ferry: a deckhand at first light', action: 'image', link: NO_LINK },
               { image: sampleImage('fc-ferry-still'), caption: 'The Last Ferry: wet benches and one thermos', action: 'image', link: NO_LINK },
               { image: sampleImage('fc-kiln-still'), caption: 'Kiln Season: a shelf waiting for the glaze', action: 'image', link: NO_LINK },
-              { image: sampleImage('fc-braze'), caption: 'Kiln Season: the last of the heat', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-kiln-lid'), caption: 'Kiln Season: the lid lifts', action: 'image', link: NO_LINK },
               { image: sampleImage('fc-tidewater'), caption: 'Tidewater Co-op: the scales, before the stall opens', action: 'image', link: NO_LINK },
               { image: sampleImage('fc-tidewater-still'), caption: 'Tidewater Co-op: the harbour wall', action: 'image', link: NO_LINK },
               { image: sampleImage('fc-nightshift-still'), caption: 'Night Shift: flour, and the second batch', action: 'image', link: NO_LINK }
@@ -179,9 +187,10 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             eyebrow: 'Captions and transcripts',
             heading: 'Every film can be read as well as watched',
             body: [
-              'Every film we deliver ships with captions, and films with speech come with a transcript. On a project page the transcript is a link beside the film, shown when the film has one.',
-              'If you need a film in another form, say so in your brief: an audio description, a shorter cut, a version without music.'
-            ]
+              'We deliver captions with every film. For Kiln Season, the transcript describes the action and the sounds around the one spoken line.',
+              'If you need audio description, a shorter cut or a version without music, tell us in your brief.'
+            ],
+            actionLabel: 'Read the Kiln Season transcript', actionLink: pageLink('transcript')
           }),
           b.place('cta.banner', {
             eyebrow: 'Production brief',
@@ -215,7 +224,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             lead: '',
             items: [
               { icon: 'camera', title: 'Documentaries', description: 'We spend time on location before we film, and agree what we will not show. The people in it see the cut before you do.', linkLabel: '', link: NO_LINK },
-              { icon: 'clapperboard', title: 'Brand films', description: 'A treatment before anything is booked, a fixed price for the shoot days, and one idea held for thirty seconds.', linkLabel: '', link: NO_LINK },
+              { icon: 'clapperboard', title: 'Brand films', description: 'We agree a treatment before anything is booked and a fixed price for the shoot days.', linkLabel: 'Read a sample treatment', link: pageLink('treatment') },
               { icon: 'scissors', title: 'Shorter cuts', description: 'Your existing film reframed shot by shot for phones, feeds and foyers. Send a link to the footage.', linkLabel: '', link: NO_LINK }
             ]
           }, { variant: { layout: 'large' } }),
@@ -370,6 +379,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 { label: '', value: 'Email a link and tell us where to start watching.', link: NO_LINK }
               ],
               actionNote: 'Kofi reads every brief and replies within three working days.',
+              privacyNotice: notice('We use your brief to plan a first conversation about the film.'),
               submitLabel: 'Send the brief',
               successMessage: 'Thank you. Your brief has reached the studio, and Kofi will reply within three working days.',
               errorMessage: 'We could not confirm that the brief arrived. Try again in a moment, or email the same details.'
@@ -377,7 +387,67 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             { variant: { layout: 'brief' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } }
           )
         ]
-      )
+      ),
+      kitPage({
+        key: 'treatment', title: 'Treatment', route: '/treatment/',
+        description: 'Read a sample treatment for Kiln Season, from the opening image to the sound of the last scene.'
+      }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Director’s treatment', heading: 'The wait is the film.',
+          lead: 'Kiln Season, a sample treatment for a short film about a family pottery. Three minutes, one bowl and a long stretch of quiet.',
+          image: sampleImage('fc-kiln-wait')
+        }, { variant: { layout: 'above', tone: 'default' } }),
+        b.place('portfolio.brief', {
+          eyebrow: 'Approach', heading: 'Stay in the room.',
+          lead: 'Cinderhill needs a film that can hold your eye across a busy market.',
+          body: [
+            'We open on a row of bowls. A hand takes one away and leaves a circle in the dust. We will hold that shot until you start to look for the bowl.',
+            'The only cut we need to hurry is the move from the dark workshop to the light of the kiln. Everything else can take the time the potter takes.'
+          ],
+          items: [
+            { label: 'Director', value: 'Ines Duarte' },
+            { label: 'Audience', value: 'Visitors at the stall and on the website' },
+            { label: 'Location', value: 'One room at Cinderhill Pottery' },
+            { label: 'Sound', value: 'The room, the kiln and the cooling glaze' }
+          ]
+        }, { variant: { layout: 'margin', tone: 'muted' } }),
+        b.place('media.frames', {
+          heading: 'Keep the bowl in view.',
+          lead: 'The wide shot holds both hands. The upright and square cuts follow the bowl, just right of centre.',
+          image: sampleImage('fc-kiln'), wideLabel: 'Website / 16:9',
+          frames: [{ ratio: '9:16', label: 'Phone / 9:16' }, { ratio: '1:1', label: 'Feed / 1:1' }]
+        }, { variant: { layout: 'proofs' }, overrides: { shot: { base: { 'var:subject': 61 } }, heading: { base: { textStyle: tok('text.h1') } } } }),
+        b.place('content.schedule', {
+          eyebrow: 'The shoot', heading: 'A day at the pottery',
+          lead: 'The potter sets the pace. Our call sheet follows the firing.',
+          items: [
+            { day: 'Before the shoot', time: 'Recce', title: 'Walk the workshop', speaker: 'Kofi and Lena', details: 'Agree where we can stand with the potter. Check the window light and the size of the stall screen.' },
+            { day: 'On location', time: 'Morning', title: 'Record the room', speaker: 'Ines', details: 'Leave time for the sounds between shots. A radio in the distance, feet on the boards, a bowl lifted from a shelf.' },
+            { day: 'On location', time: 'Firing', title: 'Hold the wide shot', speaker: 'Lena', details: 'Let the potter cross the frame. We need to see the distance between the stool and the kiln.' },
+            { day: 'On location', time: 'Last light', title: 'Stay for the last ping', speaker: 'Ines and Lena', details: 'Keep the camera on the bench after the hands have left the frame. Listen for the glaze.' }
+          ],
+          actionLabel: 'Read the finished transcript', actionLink: pageLink('transcript')
+        }, { variant: { layout: 'programme', tone: 'inverse' } }),
+        b.place('cta.banner', {
+          eyebrow: 'Your film', heading: 'What should we stay for?',
+          lead: 'Tell us about a place, a person and a moment you want on film.',
+          primaryLabel: 'Send a production brief', primaryLink: pageLink('contact'),
+          secondaryLabel: 'Meet the crew', secondaryLink: pageLink('team')
+        }, { variant: { layout: 'line' } })
+      ]),
+      kitPage({
+        key: 'transcript', title: 'Kiln Season transcript', route: '/kiln-season-transcript/', inMenu: false,
+        description: 'A descriptive transcript of Kiln Season, including the action, speech, titles and sounds at each timecode.'
+      }, (b) => [
+        kilnTranscript(b, 'h1'),
+        b.place('cta.banner', {
+          eyebrow: 'Behind the film', heading: 'See how we planned it.',
+          lead: 'Read the director’s first idea and see the different frames for the cut.',
+          primaryLabel: 'Read the treatment', primaryLink: pageLink('treatment'), secondaryLabel: 'All films', secondaryLink: collectionLink('projects')
+        }, { variant: { layout: 'band', tone: 'muted' } })
+      ]),
+      ...utilityPages(EMAIL.target,
+        'We read your outline, dates and intended audience to see who from the crew should join the first conversation. We use your contact details to arrange it. Please leave names and contact details for contributors out of the brief.')
     ],
     collections: [
       {
@@ -472,6 +542,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             featuredImage: sampleRef('fc-kiln'),
             values: {
               client: 'Cinderhill Pottery (fictional)',
+              transcript: pageLink('transcript'),
               year: '2026',
               runtime: '3 min',
               studioRole: 'Direction, camera and edit',
@@ -562,7 +633,42 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             ].join('\n\n')
           }
         ]
-      }
+      },
+      journal('Notes from the crew at {siteName} on recce days, light, sound and the cut.', [
+        {
+          title: 'The sound before the rope',
+          author: 'Ines Duarte', date: '2026-11-19', subject: 'Edit', picture: 'fc-ferry-rope',
+          excerpt: 'At six minutes into The Last Ferry the engine changes pitch. In the first cut I had almost taken that breath out.',
+          body: [
+            'I had a beautiful close shot of the deckhand’s glove, the rope dark with water, the turn around the cleat. I cut straight to it from the wide shot of the quay.',
+            '## Put the headphones on',
+            'Watching the rushes back, I heard the engine drop a note just before the glove came into frame. The deckhand looked up, waited for that sound and only then reached for the rope.',
+            'I let the engine come in under the wide shot and held the empty frame for a beat. Now you get to wait with him. In the captioned version the change in pitch has a line of its own.'
+          ]
+        },
+        {
+          title: 'The last frame at the market',
+          author: 'Lena Voss', date: '2026-09-01', subject: 'Camera', picture: 'fc-kiln-cool',
+          excerpt: 'A quiet shot of a bowl on a bench had to work on a screen the size of a paperback.',
+          body: [
+            'The first time I framed it there was a whole workshop behind the bowl. On the big screen you could pick out the reflection of the window in the glaze. On the stall screen you could just about pick out the bowl.',
+            '## Take the small screen with you',
+            'The potter lent us the screen for the afternoon. We put it beside the camera, turned the sound off and stood back the distance a customer would stand.',
+            'I moved in until the bench filled the frame. We kept the gloves at the edge. They gave the bowl a scale and carried a little of the work of the last shot into this one.'
+          ]
+        },
+        {
+          title: 'A night with the camera packed',
+          author: 'Kofi Mensah', date: '2026-05-14', subject: 'Production', picture: 'fc-nightshift-hands',
+          excerpt: 'There was room for three people and a tray in the bakery. We needed to know where the tray went.',
+          body: [
+            'The baker starts at one end of the bench and works towards the window. The empty trays travel in the opposite direction. In the daytime the space beside the scales looked ideal for a camera.',
+            'By two in the morning that spot was full of flour sacks. Every few minutes someone needed the scales.',
+            '## A plan for the second night',
+            'On a rough drawing of the room I marked the routes in pencil. A narrow strip beside the window stayed clear until the first loaves came out. We agreed a time to move, worked out where the bags could go and went home smelling of bread.'
+          ]
+        }
+      ])
     ]
   },
   {
@@ -572,8 +678,10 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         links: [
           { label: 'Projects', link: collectionLink('projects') },
           { label: 'Film stills', link: pageLink('reel') },
+          { label: 'Treatment', link: pageLink('treatment') },
           { label: 'Services', link: pageLink('services') },
-          { label: 'Team', link: pageLink('team') }
+          { label: 'Team', link: pageLink('team') },
+          { label: 'Journal', link: collectionLink('journal') }
         ],
         ctaLabel: 'Send a production brief',
         ctaLink: pageLink('contact')
@@ -581,6 +689,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
     ],
     footer: (b) => [
       b.place('shell.footer', {
+        legal: footerLinks(),
         siteName: '{siteName}',
         tagline: 'Documentary, brand and commercial films, planned in the open.',
         linksHeading: 'Films',
@@ -588,8 +697,11 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         links: [
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
           { label: 'Film stills', link: pageLink('reel'), column: '1' },
+          { label: 'Treatment', link: pageLink('treatment'), column: '1' },
+          { label: 'Transcript', link: pageLink('transcript'), column: '1' },
           { label: 'Services', link: pageLink('services'), column: '2' },
-          { label: 'Team', link: pageLink('team'), column: '2' }
+          { label: 'Team', link: pageLink('team'), column: '2' },
+          { label: 'Journal', link: collectionLink('journal'), column: '2' }
         ],
         contactHeading: 'Briefs',
         contact: [

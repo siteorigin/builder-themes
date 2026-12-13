@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"description": "A ruled directory of email, phone, hours and studio addresses. Give the first route a large line of its own or keep every row equal. Each linked row is one target.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -157,6 +157,20 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "emphasis",
+						"equals": "compact"
+					},
+					"value": false
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -416,6 +430,32 @@
 				"background"
 			],
 			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Method labels",
+			"list": "items",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Contact details",
+			"list": "items",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -434,6 +474,46 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"emphasis": {
+			"label": "Row emphasis",
+			"prop": "variant_emphasis",
+			"default": "first",
+			"options": {
+				"first": {
+					"label": "First route large"
+				},
+				"even": {
+					"label": "Equal rows"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
 		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"action"
+				]
+			]
+		},
+		"items.label": [
+			{
+				"has": [
+					"items.value"
+				]
+			},
+			{
+				"lacks": [
+					"items.value"
+				]
+			}
+		]
 	}
 }

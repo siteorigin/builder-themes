@@ -1,0 +1,35 @@
+{
+	"open-studio": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "River entrance, South Bank, London",
+			"latitude": "51.5076",
+			"longitude": "-0.0985",
+			"title": "Open studio",
+			"caption": "The entrance faces the river. The lift is inside on the left."
+		},
+		"variants": { "tone": "default" }
+	},
+	"address-only": {
+		"props": { "provider": "google", "address": "South Bank, London", "title": "", "caption": "Meet us by the riverside entrance." },
+		"variants": { "tone": "card" }
+	},
+	"pin-only": {
+		"props": { "provider": "openstreetmap", "address": "", "latitude": "51.5076", "longitude": "-0.0985", "title": "Entrance to the print fair" },
+		"variants": { "tone": "inverse" }
+	},
+	"delivery-entrance": {
+		"props": {
+			"provider": "google",
+			"address": "The print room on the second floor of the old warehouse, past the courtyard and through the tall blue gates, South Bank, London",
+			"title": "Delivery entrance for screens, large prints and other exhibition materials for the autumn session"
+		},
+		"variants": { "tone": "card" }
+	},
+	"no-place": { "props": { "address": "", "latitude": "", "longitude": "", "title": "" }, "variants": { "tone": "inverse" } },
+	"arabic": {
+		"lang": "ar",
+		"props": { "provider": "google", "title": "مدخل الاستوديو", "address": "ضفة النهر الجنوبية، لندن", "caption": "المدخل من جهة النهر." },
+		"variants": { "tone": "inverse" }
+	}
+}

@@ -1,0 +1,333 @@
+{
+	"design": {
+		"props": {
+			"items": [
+				{ "id": "name", "label": "Client", "value": "Kettle", "link": { "type": "none", "target": "" } },
+				{ "id": "place", "label": "Where", "value": "Bristol", "link": { "type": "none", "target": "" } },
+				{ "id": "what", "label": "Work", "value": "Identity, lettering and packaging", "link": { "type": "none", "target": "" } },
+				{ "id": "whaton", "label": "Materials", "value": "Kraft paper, card and a single colour of ink", "link": { "type": "none", "target": "" } }
+			]
+		},
+		"variants": { "tone": "default", "layout": "step", "scale": "section" }
+	},
+	"film": {
+		"props": {
+			"eyebrow": "Short film",
+			"heading": "Kiln Season",
+			"lead": "What happens during the long wait for a kiln to cool?",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The camera stayed in the room after the potters left. We kept the sound running. As the air cooled you could hear the crackle of the glaze through the door."
+						}
+					]
+				}
+			],
+			"items": [
+				{ "id": "format", "label": "Format", "value": "Documentary", "link": { "type": "none", "target": "" } },
+				{ "id": "camera", "label": "Camera", "value": "Kofi", "link": { "type": "none", "target": "" } },
+				{ "id": "sound", "label": "Sound", "value": "Lena", "link": { "type": "none", "target": "" } },
+				{ "id": "cut", "label": "Edit", "value": "Ines", "link": { "type": "none", "target": "" } }
+			],
+			"headingLevel": "h1"
+		},
+		"variants": { "tone": "inverse", "layout": "margin", "scale": "title" }
+	},
+	"colophon": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How it was made",
+			"lead": "",
+			"body": [],
+			"items": [
+				{ "id": "mark", "label": "Artwork", "value": "See the original drawing", "link": { "type": "url", "target": "https://example.com/proof" } },
+				{ "id": "name", "label": "Printer", "value": "Park Street Press", "link": { "type": "url", "target": "https://example.com/press" } },
+				{ "id": "sleeve", "label": "Sleeve", "value": "Uncoated paper", "link": { "type": "none", "target": "" } },
+				{ "id": "agent", "label": "Production", "value": "Ask for the print notes", "link": { "type": "email", "target": "studio@example.com" } }
+			]
+		},
+		"variants": { "tone": "brand", "layout": "strip" }
+	},
+	"print": {
+		"props": {
+			"items": [
+				{ "id": "mark", "label": "Artwork", "value": "See the original drawing", "link": { "type": "url", "target": "https://example.com/proof" } },
+				{ "id": "name", "label": "Printer", "value": "Park Street Press", "link": { "type": "url", "target": "https://example.com/press" } },
+				{ "id": "sleeve", "label": "Sleeve", "value": "Uncoated paper", "link": { "type": "none", "target": "" } },
+				{ "id": "agent", "label": "Production", "value": "Ask for the print notes", "link": { "type": "email", "target": "studio@example.com" } }
+			]
+		},
+		"slots": {
+			"story": [
+				{
+					"component": "block.feature",
+					"props": {
+						"title": "The counter stamp",
+						"badge": "",
+						"description": "The cut edge prints cleanly on the bag.",
+						"image": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+						"linkLabel": "",
+						"link": { "type": "none", "target": "" }
+					}
+				}
+			],
+			"credits": [
+				{
+					"component": "block.callout",
+					"props": {
+						"eyebrow": "",
+						"heading": "Print samples",
+						"icon": "",
+						"text": "Ask to see a stamp and the paper we used.",
+						"actionLabel": "Write to the studio",
+						"actionLink": { "type": "email", "target": "studio@example.com" }
+					},
+					"variants": { "action": "text" }
+				}
+			]
+		},
+		"variants": { "tone": "muted" }
+	},
+	"one": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"body": [],
+			"items": [
+				{ "id": "mark", "label": "Artwork", "value": "See the original drawing", "link": { "type": "url", "target": "https://example.com/proof" } }
+			]
+		}
+	},
+	"no-story": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"body": [],
+			"items": [
+				{ "id": "mark", "label": "Artwork", "value": "See the original drawing", "link": { "type": "url", "target": "https://example.com/proof" } },
+				{ "id": "name", "label": "Printer", "value": "Park Street Press", "link": { "type": "url", "target": "https://example.com/press" } },
+				{ "id": "sleeve", "label": "Sleeve", "value": "Uncoated paper", "link": { "type": "none", "target": "" } },
+				{ "id": "agent", "label": "Production", "value": "Ask for the print notes", "link": { "type": "email", "target": "studio@example.com" } }
+			]
+		}
+	},
+	"no-details": { "props": { "items": [] } },
+	"slots-only": {
+		"props": { "eyebrow": "", "heading": "", "lead": "", "body": [], "items": [] },
+		"slots": {
+			"story": [
+				{
+					"component": "block.feature",
+					"props": {
+						"title": "The counter stamp",
+						"badge": "",
+						"description": "The cut edge prints cleanly on the bag.",
+						"image": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+						"linkLabel": "",
+						"link": { "type": "none", "target": "" }
+					}
+				}
+			],
+			"credits": [
+				{
+					"component": "block.callout",
+					"props": {
+						"eyebrow": "",
+						"heading": "Print samples",
+						"icon": "",
+						"text": "Ask to see a stamp and the paper we used.",
+						"actionLabel": "Write to the studio",
+						"actionLink": { "type": "email", "target": "studio@example.com" }
+					},
+					"variants": { "action": "text" }
+				}
+			]
+		},
+		"variants": { "tone": "brand", "layout": "margin" }
+	},
+	"story-only": {
+		"props": { "eyebrow": "", "heading": "", "lead": "", "body": [], "items": [] },
+		"slots": {
+			"story": [
+				{
+					"component": "block.feature",
+					"props": {
+						"title": "The counter stamp",
+						"badge": "",
+						"description": "The cut edge prints cleanly on the bag.",
+						"image": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+						"linkLabel": "",
+						"link": { "type": "none", "target": "" }
+					}
+				}
+			]
+		}
+	},
+	"after-only": {
+		"props": { "eyebrow": "", "heading": "", "lead": "", "body": [], "items": [] },
+		"slots": {
+			"credits": [
+				{
+					"component": "block.callout",
+					"props": {
+						"eyebrow": "",
+						"heading": "Print samples",
+						"icon": "",
+						"text": "Ask to see a stamp and the paper we used.",
+						"actionLabel": "Write to the studio",
+						"actionLink": { "type": "email", "target": "studio@example.com" }
+					},
+					"variants": { "action": "text" }
+				}
+			]
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{ "id": "mark", "label": "Artwork", "value": "See the original drawing", "link": { "type": "url", "target": "https://example.com/proof" } },
+				{ "id": "name", "label": "Printer", "value": "Park Street Press", "link": { "type": "url", "target": "https://example.com/press" } },
+				{ "id": "sleeve", "label": "Sleeve", "value": "Uncoated paper", "link": { "type": "none", "target": "" } },
+				{ "id": "agent", "label": "Production", "value": "Ask for the print notes", "link": { "type": "email", "target": "studio@example.com" } }
+			],
+			"drop": false
+		},
+		"variants": { "tone": "brand", "layout": "step" }
+	},
+	"tall": {
+		"props": {
+			"items": [
+				{ "id": "mark", "label": "Artwork", "value": "See the original drawing", "link": { "type": "url", "target": "https://example.com/proof" } },
+				{ "id": "name", "label": "Printer", "value": "Park Street Press", "link": { "type": "url", "target": "https://example.com/press" } },
+				{ "id": "sleeve", "label": "Sleeve", "value": "Uncoated paper", "link": { "type": "none", "target": "" } },
+				{ "id": "agent", "label": "Production", "value": "Ask for the print notes", "link": { "type": "email", "target": "studio@example.com" } }
+			]
+		},
+		"overrides": { "container": { "base": { "var:dropSteps": 2, "var:storyShare": 5 } } }
+	},
+	"wide": {
+		"props": {
+			"items": [
+				{ "id": "mark", "label": "Artwork", "value": "See the original drawing", "link": { "type": "url", "target": "https://example.com/proof" } },
+				{ "id": "name", "label": "Printer", "value": "Park Street Press", "link": { "type": "url", "target": "https://example.com/press" } },
+				{ "id": "sleeve", "label": "Sleeve", "value": "Uncoated paper", "link": { "type": "none", "target": "" } },
+				{ "id": "agent", "label": "Production", "value": "Ask for the print notes", "link": { "type": "email", "target": "studio@example.com" } }
+			],
+			"drop": true
+		},
+		"variants": { "layout": "margin" },
+		"overrides": { "container": { "base": { "var:storyShare": 8 } } }
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"body": [],
+			"items": [ { "id": "none", "label": "", "value": "", "link": { "type": "none", "target": "" } } ]
+		}
+	},
+	"partial": {
+		"props": {
+			"heading": "A project with credits to come",
+			"body": [],
+			"items": [
+				{ "id": "1", "label": "Design", "value": "", "link": { "type": "none", "target": "" } },
+				{ "id": "2", "label": "", "value": "Studio", "link": { "type": "none", "target": "" } },
+				{ "id": "3", "label": "", "value": "", "link": { "type": "url", "target": "https://example.com/work" } },
+				{ "id": "4", "label": "Production", "value": "Ink and paper\nBound by hand", "link": { "type": "none", "target": "" } }
+			]
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "A seasonal guide to the harbour for morning swimmers, weekend visitors and the people who work on the water",
+			"lead": "Commissioned by the small group of volunteers who run the sailing school and keep the boathouse open through winter.",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Each of the piers has a different name in spring. We spent a week asking people what they call the place they meet, tie up and look for the tide."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "name",
+					"label": "Association for the care of the harbour and its approaches",
+					"value": "AustralianHarbourProtectionSocietyAndLifeboatAssociation",
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "slug",
+					"label": "GuideToTheHarbourOverSeveralEditions",
+					"value": "Archive of editions and individual pull-out maps",
+					"link": { "type": "none", "target": "" }
+				},
+				{ "id": "mark", "label": "Artwork", "value": "See the original drawing", "link": { "type": "url", "target": "https://example.com/proof" } },
+				{ "id": "name", "label": "Printer", "value": "Park Street Press", "link": { "type": "url", "target": "https://example.com/press" } },
+				{ "id": "sleeve", "label": "Sleeve", "value": "Uncoated paper", "link": { "type": "none", "target": "" } },
+				{ "id": "agent", "label": "Production", "value": "Ask for the print notes", "link": { "type": "email", "target": "studio@example.com" } }
+			]
+		},
+		"variants": { "scale": "title", "layout": "margin" }
+	},
+	"maximum": {
+		"props": {
+			"eyebrow": "Short film",
+			"heading": "Kiln Season",
+			"lead": "What happens during the long wait for a kiln to cool?",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The camera stayed in the room after the potters left. We kept the sound running. As the air cooled you could hear the crackle of the glaze through the door."
+						}
+					]
+				}
+			],
+			"items": [
+				{ "id": "p0", "label": "Scene 01", "value": "Opening the workshop", "link": { "type": "none", "target": "" } },
+				{ "id": "p1", "label": "Scene 02", "value": "First firing", "link": { "type": "none", "target": "" } },
+				{ "id": "p2", "label": "Scene 03", "value": "Breakfast", "link": { "type": "none", "target": "" } },
+				{ "id": "p3", "label": "Scene 04", "value": "Making the clay", "link": { "type": "none", "target": "" } },
+				{ "id": "p4", "label": "Scene 05", "value": "Opening the workshop", "link": { "type": "none", "target": "" } },
+				{ "id": "p5", "label": "Scene 06", "value": "First firing", "link": { "type": "none", "target": "" } },
+				{ "id": "p6", "label": "Scene 07", "value": "Breakfast", "link": { "type": "none", "target": "" } },
+				{ "id": "p7", "label": "Scene 08", "value": "Making the clay", "link": { "type": "none", "target": "" } },
+				{ "id": "p8", "label": "Scene 09", "value": "Opening the workshop", "link": { "type": "none", "target": "" } },
+				{ "id": "p9", "label": "Scene 10", "value": "First firing", "link": { "type": "none", "target": "" } },
+				{ "id": "p10", "label": "Scene 11", "value": "Breakfast", "link": { "type": "none", "target": "" } },
+				{ "id": "p11", "label": "Scene 12", "value": "Making the clay", "link": { "type": "none", "target": "" } },
+				{ "id": "p12", "label": "Scene 13", "value": "Opening the workshop", "link": { "type": "none", "target": "" } },
+				{ "id": "p13", "label": "Scene 14", "value": "First firing", "link": { "type": "none", "target": "" } },
+				{ "id": "p14", "label": "Scene 15", "value": "Breakfast", "link": { "type": "none", "target": "" } },
+				{ "id": "p15", "label": "Scene 16", "value": "Making the clay", "link": { "type": "none", "target": "" } }
+			]
+		},
+		"variants": { "layout": "strip" }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "عن المشروع",
+			"heading": "علامة واحدة للمخبز",
+			"lead": "رسمة بسيطة تصلح لصندوق الكعك وكيس الخبز.",
+			"body": [ { "type": "p", "spans": [ { "text": "اخترنا حبراً بلون واحد للورق الخشن." } ] } ],
+			"items": [
+				{ "id": "client", "label": "العميل", "value": "المخبز", "link": { "type": "none", "target": "" } },
+				{ "id": "work", "label": "العمل", "value": "تصميم وتغليف", "link": { "type": "none", "target": "" } },
+				{ "id": "contact", "label": "الطباعة", "value": "اسأل عن الورق", "link": { "type": "email", "target": "studio@example.com" } }
+			]
+		},
+		"variants": { "tone": "inverse" }
+	}
+}

@@ -261,7 +261,7 @@
 		/* The box's edge, not a hairline: the ink itself, a strong edge on paper (WCAG 1.4.11). */
 		--so-search-edge: var(--so-color-text);
 		--so-search-edge-hover: var(--so-color-brand);
-		padding-block: var(--so-space-3xl);
+		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-search-ink);
@@ -324,9 +324,6 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-		display: inline-flex;
-		align-items: start;
-		gap: 0.75em;
 	}
 	.so-search__heading {
 		font-family: var(--so-text-h2-family);
@@ -357,7 +354,7 @@
 			--search-rail: round(max(1, min(var(--search-columns) - 1, var(--search-columns) * var(--search-split) / 12)), 1);
 			grid-template-columns: repeat(var(--search-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--search-columns));
 		}
 		.so-search__intro {
 			min-width: 0;
@@ -400,7 +397,7 @@
 		min-width: 0;
 		padding: var(--so-space-2xs);
 		padding-inline-start: var(--so-space-md);
-		border: 2px solid var(--so-search-edge);
+		border: var(--so-space-rule, 2px) solid var(--so-search-edge);
 		border-radius: 0;
 		background: var(--so-search-field);
 		cursor: text;
@@ -450,7 +447,7 @@
 		-webkit-appearance: none;
 		appearance: none;
 	}
-	/* A 44px target round a quiet 28px disc, which fills a little and takes the ink under the pointer. */
+	/* A 44px target around a quiet 28px square, which fills a little and takes the ink under the pointer. */
 	.so-search__clear {
 		display: grid;
 		place-items: center;
@@ -505,12 +502,13 @@
 		width: 1.125rem;
 		height: 1.125rem;
 	}
-	.so-search__arrow:where(:dir(rtl)) {
+	.so-search__arrow:where(:global([dir='rtl'] *)) {
 		transform: scaleX(-1);
 	}
 	/* Under 24rem the label gives way to an arrow in a square button, and stays its name for screen readers. */
 	@container so-search (max-width: 23.99rem) {
 		.so-search__button {
+			flex: none;
 			width: 46px;
 			max-width: none;
 			padding: 0;
@@ -559,7 +557,7 @@
 		counter-increment: so-search;
 		content: counter(so-search, decimal-leading-zero);
 		grid-row: 1;
-		padding-block-start: 0.9em;
+		align-self: first baseline;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
@@ -573,7 +571,7 @@
 	}
 	/* A title, not prose: no underline at rest, one under the pointer, where the click lands. */
 	.so-search__link {
-		align-self: start;
+		align-self: first baseline;
 		justify-self: start;
 		/* A tap target of at least 44px tall, however short the title. */
 		display: inline-flex;

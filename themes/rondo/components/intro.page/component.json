@@ -76,13 +76,22 @@
 			"label": "Picture for phones (optional)",
 			"default": null,
 			"group": "Media",
-			"description": "An upright picture for the Name over a wide picture layout. Without one, phones crop the wide picture."
+			"description": "Use a separate upright crop on phones. With just one picture, the same picture fills both frames.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "named"
+					}
+				}
+			]
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Link back to the pages above this one. For example, a project under Work links back to Home and Work. No trail appears on Home."
 		}
 	},
 	"copyFields": [
@@ -321,7 +330,11 @@
 			"styleControls": [
 				"objectFit",
 				"objectPosition",
-				"parallax"
+				"parallax",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"copy": {
@@ -343,6 +356,26 @@
 			"nodeId": "sidePicture",
 			"label": "Tall picture beside the copy",
 			"styleControls": []
+		},
+		"breadcrumb": {
+			"nodeId": "breadcrumb",
+			"label": "Breadcrumb",
+			"styleControls": [
+				"textStyle",
+				"maxWidth"
+			]
+		},
+		"phoneMedia": {
+			"nodeId": "phoneMedia",
+			"label": "Picture for phones",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
 		}
 	},
 	"handles": [
@@ -387,7 +420,7 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand color"
+					"label": "Brand"
 				}
 			}
 		},
@@ -419,5 +452,157 @@
 				}
 			}
 		}
-	}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"intro",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.field"
+				},
+				"color": {
+					"token": "color.on-field"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"intro__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"intro__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"intro__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h1",
+								"classes": [
+									"intro__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h1"
+									},
+									"layout-block": {
+										"textStyle": "text.display"
+									},
+									"layout-named": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"intro__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									},
+									"tone-default": {
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-muted": {
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.78
+									},
+									"layout-block": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 1
+									},
+									"layout-block+tone-inverse": {
+										"background": {
+											"token": "color.field"
+										},
+										"color": {
+											"token": "color.on-field"
+										}
+									},
+									"layout-named": {
+										"color": "currentColor",
+										"opacity": 1
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"clippedPictures": [
+		"media",
+		"phoneMedia"
+	]
 }

@@ -2,7 +2,7 @@
 	"componentId": "block.testimonial",
 	"contractVersion": 1,
 	"name": "Testimonial card",
-	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A client’s words in display type with a square or tall portrait, or initials on a tile. Offer a link to the full story and space for a disclosure.",
 	"category": "social-proof",
 	"tags": [
 		"testimonial",
@@ -18,20 +18,20 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
-			"default": "Illustrative quote: replace it with your client’s own words, about what changed once the work was live.",
+			"default": "We used to bring six files to every print run. Now there’s one sheet taped to the press and we can match the colour by eye.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Sample Client",
+			"default": "Sample client",
 			"sampleDefault": true
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "Role, company",
+			"default": "Print workshop",
 			"sampleDefault": true
 		},
 		"portrait": {
@@ -46,8 +46,9 @@
 			"type": "string",
 			"label": "Initials",
 			"default": "SC",
-			"description": "Shown in a disc in place of the portrait when there is none.",
-			"sampleDefault": true
+			"description": "Up to four initials in a square of accent colour when there’s no portrait.",
+			"sampleDefault": true,
+			"maxLength": 4
 		},
 		"sourceLabel": {
 			"type": "string",
@@ -66,9 +67,15 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample testimonial: replace it with a client’s own words, used with their permission.",
+			"default": "Sample quotation. Use a client’s own words with their permission.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"showMark": {
+			"type": "boolean",
+			"label": "Opening quotation mark",
+			"default": true,
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -185,13 +192,39 @@
 			"label": "Attribution",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"faceSize": {
+					"kind": "number",
+					"css": "--testimonial-face",
+					"label": "Portrait size",
+					"description": "Width of a square portrait or initials tile in pixels. A tall portrait is half as wide again.",
+					"min": 36,
+					"max": 96,
+					"step": 4,
+					"default": 48,
+					"presets": [
+						{
+							"value": 36,
+							"label": "Small"
+						},
+						{
+							"value": 48,
+							"label": "Standard"
+						},
+						{
+							"value": 80,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"portrait": {
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
-				"width",
+				"objectPosition",
 				"radius",
 				"scale",
 				"transition",
@@ -224,13 +257,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Ruled"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"portrait": {
+			"label": "Portrait crop",
+			"prop": "variant_portrait",
+			"default": "square",
+			"options": {
+				"square": {
+					"label": "Square"
+				},
+				"tall": {
+					"label": "Tall"
 				}
 			}
 		}
@@ -246,5 +292,24 @@
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"initials": {
+			"lacks": [
+				"portrait"
+			]
+		},
+		"sourceLabel": {
+			"parts": [
+				[
+					"root",
+					"attribution",
+					"source"
+				]
+			]
+		}
+	},
+	"clippedPictures": [
+		"portrait"
+	]
 }

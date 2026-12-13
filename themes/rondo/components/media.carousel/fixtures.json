@@ -159,5 +159,487 @@
     "variants": {
       "layout": "two-columns"
     }
-  }
+  },
+  "full-size": {
+    "props": {
+      "slides": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "Marrow Health Co-op: signs you can read at a glance",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-3"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "Process boards for a first round",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-4"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-5"
+        }
+      ],
+      "heading": "Open the proofs"
+    },
+    "variants": { "tone": "default", "layout": "default", "shape": "classic" }
+  },
+  "two-up": {
+    "props": {
+      "slides": [
+        {
+          "id": "empty",
+          "image": { "assetId": null, "alt": "" },
+          "caption": "",
+          "link": { "type": "url", "target": "https://example.com/work" },
+          "action": "link"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-0"
+        },
+        {
+          "id": "type",
+          "caption": "How do you put a bakery on a single stamp?",
+          "link": { "type": "url", "target": "https://example.com/questions" },
+          "action": "link"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "Marrow Health Co-op: signs you can read at a glance",
+          "link": { "type": "url", "target": "https://example.com/case" },
+          "action": "link",
+          "id": "shot-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-2"
+        },
+        {
+          "id": "decorative",
+          "image": { "assetId": "@media:gd-celebration", "alt": "" },
+          "action": "link",
+          "link": { "type": "url", "target": "https://example.com/wedding" }
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "link": { "type": "url", "target": "https://example.com/unused" },
+          "action": "none",
+          "id": "shot-3"
+        }
+      ],
+      "heading": "Identities in use"
+    },
+    "variants": { "tone": "muted", "layout": "two-columns", "shape": "square" }
+  },
+  "screen": {
+    "props": {
+      "slides": [
+        {
+          "image": { "assetId": "@media:fc-ferry", "alt": "A small ferry crossing misty water at dawn with a deckhand in a yellow coat coiling rope" },
+          "caption": "The crossing",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-0"
+        },
+        {
+          "image": { "assetId": "@media:fc-kiln", "alt": "A potter’s hands lifting a glowing bowl from a kiln" },
+          "caption": "Fire and clay",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-1"
+        },
+        {
+          "image": { "assetId": "@media:fc-tidewater", "alt": "Crates of fish on ice at a harbour market stall at sunrise, a vendor weighing a fish" },
+          "caption": "Tidewater",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-2"
+        },
+        {
+          "image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" },
+          "caption": "The long shift",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-3"
+        }
+      ],
+      "heading": "After hours"
+    },
+    "variants": { "tone": "inverse", "layout": "one-column", "shape": "wide" }
+  },
+  "two-pictures": {
+    "props": {
+      "slides": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "Marrow Health Co-op: signs you can read at a glance",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-1"
+        }
+      ],
+      "numbered": false,
+      "showActions": false,
+      "stepped": false
+    },
+    "variants": { "shape": "portrait" }
+  },
+  "single": {
+    "props": {
+      "slides": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-0"
+        }
+      ],
+      "heading": "Kettle & Fold"
+    },
+    "variants": { "shape": "wide" }
+  },
+  "maximum": {
+    "props": {
+      "slides": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "1 / Kettle & Fold: a mark for a bakery",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "2 / Marrow Health Co-op: signs you can read at a glance",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "3 / Lowtide Cycles: one stencil, many shutters",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "4 / Orchard Row: the annual report",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-3"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "5 / Process boards for a first round",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-4"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "6 / The studio wall, mid-project",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-5"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "7 / Kettle & Fold: a mark for a bakery",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-6"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "8 / Marrow Health Co-op: signs you can read at a glance",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-7"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "9 / Lowtide Cycles: one stencil, many shutters",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-8"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "10 / Orchard Row: the annual report",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-9"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "11 / Process boards for a first round",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-10"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "12 / The studio wall, mid-project",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-11"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "13 / Kettle & Fold: a mark for a bakery",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-12"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "14 / Marrow Health Co-op: signs you can read at a glance",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-13"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "15 / Lowtide Cycles: one stencil, many shutters",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-14"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "16 / Orchard Row: the annual report",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-15"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "17 / Process boards for a first round",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-16"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "18 / The studio wall, mid-project",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-17"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "19 / Kettle & Fold: a mark for a bakery",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-18"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "20 / Marrow Health Co-op: signs you can read at a glance",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-19"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "21 / Lowtide Cycles: one stencil, many shutters",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-20"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "22 / Orchard Row: the annual report",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-21"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "23 / Process boards for a first round",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-22"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "24 / The studio wall, mid-project",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "work-23"
+        }
+      ],
+      "heading": "The whole collection",
+      "numbered": false,
+      "stepped": false
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "unpictured": {
+    "props": {
+      "slides": [
+        { "id": "start", "caption": "A first sketch" },
+        { "id": "next", "caption": "A word from the designer", "link": { "type": "url", "target": "https://example.com/work" }, "action": "link" },
+        { "id": "blank", "caption": "" }
+      ],
+      "heading": "Notes from the studio"
+    }
+  },
+  "unlinked": {
+    "props": {
+      "slides": [
+        { "id": "empty", "image": { "assetId": null, "alt": "" }, "caption": "", "link": { "type": "none", "target": "" }, "action": "link" },
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "link": { "type": "none", "target": "" },
+          "action": "link",
+          "id": "shot-0"
+        },
+        { "id": "type", "caption": "How do you put a bakery on a single stamp?", "link": { "type": "none", "target": "" }, "action": "link" },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "Marrow Health Co-op: signs you can read at a glance",
+          "link": { "type": "none", "target": "" },
+          "action": "link",
+          "id": "shot-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "link": { "type": "none", "target": "" },
+          "action": "link",
+          "id": "shot-2"
+        },
+        {
+          "id": "decorative",
+          "image": { "assetId": "@media:gd-celebration", "alt": "" },
+          "action": "link",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "link": { "type": "none", "target": "" },
+          "action": "link",
+          "id": "shot-3"
+        }
+      ],
+      "stepped": false
+    },
+    "variants": { "shape": "portrait" }
+  },
+  "long": {
+    "props": {
+      "slides": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "The signatures on the side of the loaves were drawn by the bakers themselves, in the half-hour between the first and second batches.",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "KettleAndFoldSourdoughCooperativeProductionSheet2026",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-3"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "Process boards for a first round",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-4"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "link": { "type": "none", "target": "" },
+          "action": "image",
+          "id": "shot-5"
+        }
+      ]
+    },
+    "variants": { "tone": "muted" }
+  },
+  "arabic": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "في العمل",
+      "heading": "ثلاثة أفلام",
+      "lead": "",
+      "slides": [
+        { "id": "fc-ferry", "action": "image", "image": { "assetId": "@media:fc-ferry", "alt": "سطح العبّارة" }, "caption": "العبور" },
+        { "id": "fc-kiln", "action": "image", "image": { "assetId": "@media:fc-kiln", "alt": "فرن الفخار" }, "caption": "الفخار" },
+        { "id": "fc-tidewater", "action": "image", "image": { "assetId": "@media:fc-tidewater", "alt": "كتلة من الجليد" }, "caption": "المياه" },
+        {
+          "id": "fc-nightshift",
+          "action": "image",
+          "image": { "assetId": "@media:fc-nightshift", "alt": "شارع ليلاً" },
+          "caption": "الوردية الليلية"
+        }
+      ]
+    },
+    "variants": { "tone": "inverse", "shape": "wide" }
+  },
+  "empty": { "props": { "slides": [], "eyebrow": "", "heading": "", "lead": "" } }
 }

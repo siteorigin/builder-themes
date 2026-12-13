@@ -14,8 +14,55 @@
       "heading": "A newsletter form in a tall frame",
       "url": "https://example.com/newsletter",
       "title": "Newsletter form",
-      "size": "custom",
+      "size": "fixed",
       "height": 360
     }
+  },
+  "studio-calendar": {
+    "props": {
+      "heading": "",
+      "url": "https://cal.com/example/intro",
+      "title": "Studio visit calendar",
+      "size": "16:9",
+      "clickToLoad": true,
+      "lead": "Pick an afternoon for a visit to the print room."
+    },
+    "variants": { "tone": "default" }
+  },
+  "compact-player": {
+    "props": {
+      "heading": "",
+      "url": "https://example.com/programme",
+      "title": "Opening night · A reading from the programme and an introduction to this season’s artists and their work in print, film and sound",
+      "size": "fixed",
+      "height": 100,
+      "clickToLoad": true
+    },
+    "variants": { "tone": "muted" }
+  },
+  "square": {
+    "props": { "heading": "", "url": "https://example.com/print", "title": "An interactive edition", "size": "1:1" },
+    "variants": { "tone": "inverse" }
+  },
+  "standard": {
+    "props": { "heading": "", "url": "https://example.com/catalogue", "title": "", "size": "4:3", "clickToLoad": false },
+    "variants": { "tone": "default" }
+  },
+  "long-form": {
+    "props": { "heading": "", "url": "https://example.com/visit", "title": "Reserve a studio visit", "size": "fixed", "height": 1600 },
+    "variants": { "tone": "muted" }
+  },
+  "empty": { "props": { "heading": "", "url": "", "title": "", "lead": "" }, "variants": { "tone": "inverse" } },
+  "arabic": {
+    "lang": "ar",
+    "props": {
+      "heading": "",
+      "url": "https://example.com/calendar",
+      "title": "تقويم الزيارات المفتوحة إلى الاستوديو وورشة الطباعة",
+      "size": "fixed",
+      "height": 152,
+      "lead": "اختر موعداً لزيارة الاستوديو."
+    },
+    "variants": { "tone": "inverse" }
   }
 }

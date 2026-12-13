@@ -2,7 +2,7 @@
 	"componentId": "shop.search",
 	"contractVersion": 1,
 	"name": "Product search",
-	"description": "Visitors search your Shopify store’s products: suggestions as they type, or results as cards.",
+	"description": "Search a Shopify store by product name. Offer a list of suggestions as visitors type, or show results on product cards with optional Quick add.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -68,7 +68,8 @@
 			"type": "string",
 			"label": "Placeholder",
 			"default": "",
-			"group": "Search"
+			"group": "Search",
+			"description": "Leave blank to use the site’s search button wording."
 		},
 		"pageSize": {
 			"type": "number",
@@ -76,33 +77,85 @@
 			"default": 12,
 			"min": 1,
 			"max": 48,
-			"group": "Search"
+			"group": "Search",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					}
+				}
+			]
 		},
 		"showVendor": {
 			"type": "boolean",
 			"label": "Show vendor",
 			"default": false,
-			"group": "Product cards"
+			"group": "Product cards",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					}
+				}
+			]
 		},
 		"showBadge": {
 			"type": "boolean",
 			"label": "Show sold-out and sale badges",
 			"default": true,
-			"group": "Product cards"
+			"group": "Product cards",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					}
+				}
+			]
 		},
 		"quickAdd": {
 			"type": "boolean",
 			"label": "Quick add button",
 			"default": false,
 			"group": "Product cards",
-			"description": "Adds a product that has one variant to the cart; one with options opens its page."
+			"description": "Add a single-option product straight to the cart. When there is a choice of sizes or finishes, open the product page.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					}
+				}
+			]
 		},
 		"quickAddLabel": {
 			"type": "string",
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					}
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -318,6 +371,19 @@
 			"label": "Quick add button",
 			"styleControls": [
 				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Search button",
+			"styleControls": [
 				"color",
 				"background",
 				"border",

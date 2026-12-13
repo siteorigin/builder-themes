@@ -284,5 +284,293 @@
         }
       }
     }
+  },
+  "cover": {
+    "variants": { "tone": "inverse", "frame": "full", "layout": "default" },
+    "props": {
+      "eyebrow": "Film still",
+      "heading": "Night shift",
+      "lead": "The city at work between dusk and dawn.",
+      "image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" },
+      "caption": "Still 05. The first delivery.",
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "long-cover-caption": {
+    "variants": { "frame": "full", "tone": "muted" },
+    "props": {
+      "image": {
+        "assetId": "@media:fs-kettle-bag",
+        "alt": "A folded kraft paper bag printed with the bakery’s dark brown mark, a violet quarter circle at its corner"
+      },
+      "caption": "From the archive. Our first batch of hand-printed bags for Kettle, photographed in the café just before opening time. The team chose a mark that could work at two sizes, on a small paper cup or on the shop window. This was the last test before it went on the front door.",
+      "heading": "A mark for Kettle",
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "window": {
+    "variants": { "frame": "window", "tone": "default" },
+    "props": {
+      "eyebrow": "",
+      "heading": "Three books, one shelf",
+      "lead": "",
+      "primaryLabel": "Tell us about your project",
+      "secondaryLabel": "Meet the team",
+      "image": { "assetId": "@media:ar-saltmarsh-cover", "alt": "Three type-led paperback covers in marsh green, bone and rust fanned on a pale surface" },
+      "frameTitle": "Saltmarsh Press / Autumn series",
+      "caption": "The first three titles in the series.",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "picture-only": {
+    "variants": { "frame": "full" },
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" },
+      "caption": ""
+    }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Tell us about your project",
+      "secondaryLabel": "Meet the team",
+      "image": null,
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "full-credit": {
+    "variants": { "frame": "full", "layout": "centered" },
+    "props": {
+      "image": { "assetId": "@media:fc-reel", "alt": "Film crew in silhouette setting up a camera on a shingle beach at blue hour, a ship far off" },
+      "caption": "Camera tests for the ferry film",
+      "captionBelow": true,
+      "heading": "The light on the water"
+    }
+  },
+  "full-without-title": {
+    "variants": { "frame": "full" },
+    "props": {
+      "image": {
+        "assetId": "@media:ar-book",
+        "alt": "A paperback lying on the print its cover was cut from, the cobalt hand and black leaf running on from one to the other"
+      },
+      "eyebrow": "",
+      "heading": "",
+      "lead": "Our first cover for Saltmarsh Press.",
+      "primaryLabel": "The book",
+      "primaryLink": { "type": "url", "target": "https://example.com/work" },
+      "secondaryLabel": "",
+      "caption": ""
+    }
+  },
+  "title-over-paper": {
+    "props": {
+      "eyebrow": "Film still",
+      "heading": "A first cut in a single room.",
+      "lead": "Bring a roll of film and a notebook.",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    },
+    "variants": { "tone": "default", "frame": "full" }
+  },
+  "caption-muted": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "One project in full: the brief, what we made and what changed. The rest of the work is a click away.",
+      "primaryLabel": "Read the case study",
+      "primaryLink": { "type": "url", "target": "https://example.com/work/bakery" },
+      "secondaryLabel": "All work",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table" },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "The board on opening day"
+    },
+    "variants": { "tone": "muted", "frame": "plain" }
+  },
+  "full-panel": {
+    "props": {
+      "eyebrow": "Film still",
+      "heading": "Night shift",
+      "lead": "The city at work between dusk and dawn.",
+      "image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" },
+      "caption": "Still 05. The first delivery.",
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    },
+    "variants": { "tone": "inverse", "frame": "full", "layout": "default", "panel": "field" }
+  },
+  "split-dark-panel": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "One project in full: the brief, what we made and what changed. The rest of the work is a click away.",
+      "primaryLabel": "Read the case study",
+      "primaryLink": { "type": "url", "target": "https://example.com/work/bakery" },
+      "secondaryLabel": "All work",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table" },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "Sample project: packaging and stationery, photographed in the studio."
+    },
+    "variants": { "frame": "window", "panel": "inverse", "tone": "muted" }
+  },
+  "centered-panel": {
+    "props": {
+      "eyebrow": "Film production",
+      "heading": "Short films about places and the people who keep them going",
+      "lead": "Documentary shorts for councils, museums and community groups, shot by a crew of four and delivered with captions and a transcript.",
+      "primaryLabel": "Watch the showreel",
+      "primaryLink": { "type": "url", "target": "https://example.com/reel" },
+      "secondaryLabel": "Commission a film",
+      "secondaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "image": { "assetId": "@media:fc-reel", "alt": "Film crew in silhouette setting up a camera on a shingle beach at blue hour" },
+      "frameTitle": "",
+      "caption": "Setting up on the shingle beach at blue hour, from the showreel."
+    },
+    "variants": { "frame": "plain", "layout": "centered", "tone": "inverse", "panel": "field" }
+  },
+  "no-panel": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "One project in full: the brief, what we made and what changed. The rest of the work is a click away.",
+      "primaryLabel": "Read the case study",
+      "primaryLink": { "type": "url", "target": "https://example.com/work/bakery" },
+      "secondaryLabel": "All work",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table" },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "Sample project: packaging and stationery, photographed in the studio."
+    },
+    "variants": { "panel": "plain" }
+  },
+  "plain-panel-rtl": {
+    "props": {
+      "eyebrow": "مشروع مختار",
+      "heading": "العمل أولاً، بحجمه الكامل",
+      "lead": "مشروع واحد كاملاً: الموجز، وما صنعناه، وما تغيّر. وبقية الأعمال على بعد نقرة.",
+      "primaryLabel": "اقرأ دراسة الحالة",
+      "primaryLink": { "type": "url", "target": "https://example.com/work/bakery" },
+      "secondaryLabel": "كل الأعمال",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "image": { "assetId": "@media:fs-kettle-cover", "alt": "عبوات مخبز وقرطاسية بشعار هندسي جريء على طاولة بلون الشوفان" },
+      "frameTitle": "هوية مخبز وعبواته ولافتته، 2026",
+      "caption": "مشروع نموذجي: عبوات وقرطاسية مصوّرة في الاستوديو."
+    },
+    "variants": { "panel": "inverse" },
+    "lang": "ar"
+  },
+  "letterbox": {
+    "props": {
+      "image": {
+        "assetId": "@media:ar-book",
+        "alt": "A paperback lying on the print its cover was cut from, the cobalt hand and black leaf running on from one to the other"
+      },
+      "eyebrow": "",
+      "heading": "",
+      "lead": "Our first cover for Saltmarsh Press.",
+      "primaryLabel": "The book",
+      "primaryLink": { "type": "url", "target": "https://example.com/work" },
+      "secondaryLabel": "",
+      "caption": ""
+    },
+    "variants": { "frame": "full", "panel": "field" }
+  },
+  "panel-without-picture": {
+    "props": {
+      "eyebrow": "Film still",
+      "heading": "A first cut in a single room.",
+      "lead": "Bring a roll of film and a notebook.",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    },
+    "variants": { "tone": "default", "frame": "full", "panel": "field" }
+  },
+  "panel-long-caption": {
+    "props": {
+      "image": {
+        "assetId": "@media:fs-kettle-bag",
+        "alt": "A folded kraft paper bag printed with the bakery’s dark brown mark, a violet quarter circle at its corner"
+      },
+      "caption": "From the archive. Our first batch of hand-printed bags for Kettle, photographed in the café just before opening time. The team chose a mark that could work at two sizes, on a small paper cup or on the shop window. This was the last test before it went on the front door.",
+      "heading": "A mark for Kettle",
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    },
+    "variants": { "frame": "full", "tone": "muted", "panel": "inverse" }
+  },
+  "panel-narrow": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "One project in full: the brief, what we made and what changed. The rest of the work is a click away.",
+      "primaryLabel": "Read the case study",
+      "primaryLink": { "type": "url", "target": "https://example.com/work/bakery" },
+      "secondaryLabel": "All work",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table" },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "Sample project: packaging and stationery, photographed in the studio."
+    },
+    "variants": { "frame": "full", "panel": "field", "tone": "muted" },
+    "overrides": { "content": { "base": { "var:headingShare": 8 } } }
+  },
+  "actions-without-lead": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "",
+      "primaryLabel": "Read the case study",
+      "primaryLink": { "type": "url", "target": "https://example.com/work/bakery" },
+      "secondaryLabel": "All work",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table" },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "Sample project: packaging and stationery, photographed in the studio."
+    },
+    "variants": { "frame": "full", "panel": "field" }
+  },
+  "title-without-copy": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "",
+      "primaryLabel": "",
+      "primaryLink": { "type": "url", "target": "https://example.com/work/bakery" },
+      "secondaryLabel": "",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table" },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "Sample project: packaging and stationery, photographed in the studio."
+    },
+    "variants": { "frame": "full", "panel": "plain" }
   }
 }

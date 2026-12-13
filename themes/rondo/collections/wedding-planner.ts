@@ -50,7 +50,7 @@ const celebration = collectionLayout(
         name: 'Facts',
         collapseEmpty: true,
         styles: {
-          base: { layout: 'grid', columns: 4, gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.strong'), borderBlockEnd: tok('border.default'), customCss: 'border-width: 2px 0 1px' },
+          base: { layout: 'grid', columns: 4, gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.strong'), borderBlockEnd: tok('border.default'), customCss: 'border-width: var(--so-space-rule) 0 1px' },
           tablet: { columns: 2 },
           phone: { columns: 1 }
         }

@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A list of steps beside a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"description": "Let visitors open a process one step at a time. Pictures stay in view beside the list on wide screens, then follow each step on a phone.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -130,6 +130,16 @@
 			"max": 8,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"initialStep": {
+			"type": "number",
+			"label": "Open on step",
+			"description": "Choose where the tour starts. A shorter list opens on its final step.",
+			"default": 1,
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -376,9 +386,16 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
+				"objectFit",
+				"objectPosition",
 				"radius",
-				"shadow"
-			]
+				"shadow",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -424,7 +441,26 @@
 					"label": "Picture first"
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"natural": {
+					"label": "Fit whole picture"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"picture"
+	]
 }

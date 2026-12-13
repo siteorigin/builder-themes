@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "Site name or logo, navigation links, an optional action, an optional search link to the site's search page (also opened with Cmd+K or Ctrl+K), an optional notice bar shown on every page with the header (a closure, holiday hours or an announcement) and a working mobile menu.",
+	"description": "A wordmark or logo, navigation with optional submenus and a corner action. Add a notice or a search shortcut. Long menus switch to a numbered list.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -91,7 +91,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Add a destination to show this button. A short label leaves room for the menu."
 		},
 		"ctaLink": {
 			"type": "link",
@@ -163,7 +164,7 @@
 			"options": [
 				{
 					"value": "background",
-					"label": "Page background"
+					"label": "Header color"
 				},
 				{
 					"value": "surface",
@@ -175,7 +176,7 @@
 				},
 				{
 					"value": "inverse",
-					"label": "Dark"
+					"label": "Inverse"
 				}
 			]
 		},

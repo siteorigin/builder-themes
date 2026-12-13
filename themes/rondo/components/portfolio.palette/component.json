@@ -1,0 +1,655 @@
+{
+	"componentId": "portfolio.palette",
+	"contractVersion": 1,
+	"name": "Colour palette",
+	"description": "A row of colour samples for a project, with selectable hex codes, optional RGB values and a note on each finish. Arrange them in steps, in a strip or as a list.",
+	"category": "content",
+	"icon": "palette",
+	"tags": [
+		"brand",
+		"project",
+		"identity",
+		"palette",
+		"colours",
+		"colors",
+		"swatches",
+		"style guide",
+		"print",
+		"hex",
+		"rgb",
+		"materials"
+	],
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Kettle & Fold",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 96
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The paper is one of the colours.",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "Leave a little of the bag showing. It’s the warm brown in the printed mark.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Swatches",
+			"itemLabel": "Swatch",
+			"titleField": "name",
+			"group": "Colours",
+			"min": 0,
+			"max": 12,
+			"description": "The project colours stay the same when you change site styles. Use the note for a material, finish or print reference.",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Colour name",
+					"default": "New colour",
+					"sampleDefault": true
+				},
+				"hex": {
+					"type": "string",
+					"label": "Hex colour",
+					"default": "",
+					"description": "Three or six hex digits, for example #172240. A missing or incomplete code leaves the sample unfilled.",
+					"maxLength": 12
+				},
+				"note": {
+					"type": "string",
+					"label": "Use or finish",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "roast",
+					"name": "Dark roast",
+					"hex": "#2C140A",
+					"note": "The bakery stamp"
+				},
+				{
+					"id": "paper",
+					"name": "Kraft",
+					"hex": "#C8965B",
+					"note": "The paper underneath"
+				},
+				{
+					"id": "flour",
+					"name": "Flour",
+					"hex": "#FBF3E2",
+					"note": "Boxes and labels"
+				},
+				{
+					"id": "plum",
+					"name": "Plum",
+					"hex": "#582443",
+					"note": "One corner of the bag"
+				}
+			],
+			"sampleDefault": true
+		},
+		"showRgb": {
+			"type": "boolean",
+			"label": "Show RGB values",
+			"default": false,
+			"description": "Calculate the red, green and blue channels from each hex code.",
+			"group": "Colours"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.name",
+		"items.note"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Content",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Palette",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"depth": {
+					"css": "--palette-depth",
+					"kind": "number",
+					"label": "Swatch depth",
+					"description": "Height of a full sample in rem, scaled down for a narrow column.",
+					"min": 6,
+					"max": 20,
+					"step": 1,
+					"default": 12,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Short"
+						},
+						{
+							"value": 12,
+							"label": "Standard"
+						},
+						{
+							"value": 20,
+							"label": "Tall"
+						}
+					]
+				}
+			}
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Swatch",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Details",
+			"styleControls": [
+				"paddingInline",
+				"gap"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Colour name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"code": {
+			"nodeId": "code",
+			"label": "Colour values",
+			"styleControls": [
+				"color",
+				"gap"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Use or finish",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "stair",
+			"options": {
+				"stair": {
+					"label": "Rising samples"
+				},
+				"strip": {
+					"label": "Level strip"
+				},
+				"rows": {
+					"label": "Reference list"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Solid field"
+				}
+			}
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-swatches",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "caption",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "name",
+															"tag": "p",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "code",
+															"tag": "p",
+															"text": {
+																"$item": "hex"
+															},
+															"when": {
+																"$item": "hex"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "note",
+															"tag": "p",
+															"text": {
+																"$item": "note"
+															},
+															"when": {
+																"$item": "note"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"palette",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.field"
+				},
+				"color": {
+					"token": "color.on-field"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"palette__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"palette__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"palette__eyebrow"
+								],
+								"part": "eyebrow",
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"palette__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"palette__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"palette__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"palette__item"
+								],
+								"part": "item",
+								"each": "items",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"palette__caption"
+										],
+										"part": "caption",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"palette__name"
+												],
+												"part": "name",
+												"text": {
+													"field": "name"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"palette__code"
+												],
+												"part": "code",
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												},
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"palette__hex"
+														],
+														"text": {
+															"field": "hex"
+														}
+													}
+												]
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"palette__note"
+												],
+												"part": "note",
+												"text": {
+													"field": "note"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "Two colours for a painted sign.",
+			"props": {
+				"eyebrow": "Orchard Row",
+				"heading": "Two colours for the lane",
+				"lead": "We took a leaf and a piece of enamel to the sign painter.",
+				"showRgb": true,
+				"items": [
+					{
+						"id": "leaf",
+						"name": "Leaf",
+						"hex": "#0E4526",
+						"note": "The shop sign"
+					},
+					{
+						"id": "cream",
+						"name": "Cream",
+						"hex": "#F3E5C8",
+						"note": "The lettering"
+					}
+				]
+			},
+			"variants": {
+				"tone": "muted"
+			}
+		}
+	]
+}

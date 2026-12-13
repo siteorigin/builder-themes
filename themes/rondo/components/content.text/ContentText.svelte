@@ -1,11 +1,7 @@
 <script>
-	/**
-	 * Text section: the text in a rail. A heavy ink rule opens it; from desktop the heading hangs in the first columns (a third by
-	 * default, or the share the owner drags) and stays in view while the body runs in a reading column across the rest. The stacked
-	 * layout keeps one reading column with the heading above it. Without a heading the text keeps its column, so it lines up with
-	 * the sections around it.
-	 */
+	/** A ruled reading column. On desktop the heading can stay in either margin as the words go by. */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
@@ -15,6 +11,12 @@
 		body = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_sticky = 'pin',
+		note = '',
+		actionLabel = '',
+		actionLink = null,
+		showRule = true,
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -22,18 +24,25 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(note) || has(actionLabel));
+	const visibleIntro = $derived(has(eyebrow) || has(heading) || has(note) || (has(actionLabel) && has(actionLink)) || so_editing === true);
 </script>
 
 <section
-	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, `text--sticky-${variant_sticky}`, so_o?.root, className]}
+	hidden={!has(body) && !visibleIntro} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['text__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading)}
-			<div class={['text__intro', so_o?.intro]}>
+	<div class={['text__inner', so_o?.container]} data-rule={showRule ? undefined : "none"}>
+		{#if hasIntro}
+			<div class={['text__intro', so_o?.intro]} hidden={!visibleIntro}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['text__note', so_o?.note]}>{note}</p>{/if}
+				{#if has(actionLabel)}
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['text__link', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
@@ -49,6 +58,7 @@
 <style>
 	.text {
 		padding-block: var(--so-space-section);
+		overflow-wrap: anywhere;
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
@@ -78,7 +88,7 @@
 		max-width: var(--so-container-reading);
 	}
 
-	.text__intro {
+	.text__intro:where(:not([hidden])) {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -87,14 +97,13 @@
 	.text__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: inherit;
 	}
 	.text__heading {
 		max-width: 16em;
@@ -105,14 +114,37 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 
+	.text__note {
+		max-width: 30em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.text--tone-inverse) .text__note {
+		color: var(--so-color-on-inverse);
+	}
+	:where(.text__intro) :global(.text__link) {
+		align-self: start;
+		min-height: 44px;
+		max-width: 100%;
+	}
+	.text__inner:where([data-rule='none']) {
+		border-block-start: 0;
+		padding-block-start: 0;
+	}
 	.text__content {
+		--text-measure: 34;
 		min-width: 0;
 	}
 	:where(.text__content) :global(.text__body) {
-		max-width: 34em;
+		max-width: calc(var(--text-measure) * 1em);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -121,37 +153,50 @@
 		text-transform: var(--so-text-body-transform, none);
 	}
 
-	/* From desktop the heading takes its share of twelve (half by default, so the text starts on the half-way column
-	   that Rondo's stepped openings share) and the text the rest, in its own column whether or not the heading is there,
-	   held to a reading measure. The heading keeps clear of the text and stays in view beside a long one. Stacked, the
-	   two stay one above the other. */
+	/* A short statement in the heading face steps off the title. Long prose has its own measure. */
+	:where(.text--layout-statement .text__content) :global(.text__body) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
 	@media (min-width: 1024px) {
-		.text__inner {
+		:where(.text--layout-default, .text--layout-end) .text__inner {
+			--text-heading-width: calc((100% - var(--so-grid-gutter)) * var(--text-split) / 12);
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--text-split) / 12)) minmax(0, 1fr);
+			grid-template-columns: minmax(0, var(--text-heading-width)) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.text--layout-stacked) .text__inner {
-			display: flex;
+		:where(.text--layout-end) .text__inner {
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--text-heading-width));
 		}
-		.text__content {
+		:where(.text--layout-default) .text__content {
 			grid-column: 2;
 		}
-		/* Beside the text the heading fills its share, short of the text by a column's breath. */
-		.text__intro {
-			max-width: none;
-			padding-inline-end: var(--so-space-2xl);
+		:where(.text--layout-end) .text__intro {
+			grid-column: 2;
+			grid-row: 1;
 		}
-		.text__heading {
+		:where(.text--layout-end) .text__content {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		:where(.text--layout-default) .text__intro {
+			padding-inline-end: var(--so-space-lg);
+		}
+		:where(.text--layout-default, .text--layout-end) .text__heading {
 			max-width: none;
 		}
-		.text__intro {
+		:where(.text--sticky-pin.text--layout-default) .text__intro,
+		:where(.text--sticky-pin.text--layout-end) .text__intro {
 			position: sticky;
-			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
-		:where(.text--layout-stacked) .text__intro {
-			position: static;
+		:where(.text--layout-statement) .text__content {
+			margin-inline-start: 25%;
 		}
 	}
 	@media print {

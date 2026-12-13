@@ -368,5 +368,127 @@
         }
       }
     }
-  }
+  },
+  "one": {
+    "variants": { "tone": "default", "layout": "default", "shape": "landscape" },
+    "props": {
+      "eyebrow": "Press check",
+      "heading": "Bring a final proof",
+      "lead": "",
+      "steps": [
+        {
+          "title": "Meet at the press",
+          "description": "We’ll adjust the colour on the first sheet and sign off the rest of the run together.",
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" }
+        }
+      ],
+      "initialStep": 5
+    }
+  },
+  "paper-only": {
+    "props": { "steps": [ { "title": "Call", "description": "" }, { "title": "Brief", "description": "" }, { "title": "First draft", "description": "" } ], "heading": "Before we draw", "lead": "" },
+    "variants": { "tone": "muted", "shape": "natural" }
+  },
+  "unpictured": {
+    "props": {
+      "steps": [
+        {
+          "title": "Plan together",
+          "description": "We sit down with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Identity, type and page layouts take shape through a few focused reviews, so nothing surprises you later.",
+          "image": null
+        },
+        {
+          "title": "Build and launch",
+          "description": "We build and test it while we keep you informed, then walk you through every finished detail.",
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, newsletter and door plate on a pale timber table" }
+        }
+      ],
+      "initialStep": 2
+    },
+    "variants": { "tone": "inverse", "shape": "square" }
+  },
+  "shorter-list": {
+    "props": {
+      "steps": [
+        {
+          "title": "",
+          "description": "We sit down with you, agree priorities and a budget, and set a schedule everyone understands.",
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" }
+        },
+        {
+          "title": "Design the details",
+          "description": "Identity, type and page layouts take shape through a few focused reviews, so nothing surprises you later.",
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" }
+        },
+        { "title": "", "description": "", "image": null },
+        {
+          "title": "Build and launch",
+          "description": "We build and test it while we keep you informed, then walk you through every finished detail.",
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, newsletter and door plate on a pale timber table" }
+        }
+      ],
+      "initialStep": 8
+    },
+    "variants": { "layout": "media-first", "shape": "natural" }
+  },
+  "eight": {
+    "variants": { "tone": "muted", "shape": "square" },
+    "props": {
+      "eyebrow": "Studio notes",
+      "heading": "Follow a project",
+      "lead": "",
+      "steps": [
+        {
+          "id": "phase0",
+          "title": "Call",
+          "description": "Twenty minutes to hear what you need.",
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" }
+        },
+        {
+          "id": "phase1",
+          "title": "Brief",
+          "description": "One page, agreed before anything is drawn.",
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" }
+        },
+        {
+          "id": "phase2",
+          "title": "Sketch",
+          "description": "Three directions on paper.",
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, newsletter and door plate on a pale timber table" }
+        },
+        {
+          "id": "phase3",
+          "title": "Refine",
+          "description": "One direction, in colour.",
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" }
+        },
+        {
+          "id": "phase4",
+          "title": "Set",
+          "description": "Type, layout and the small print.",
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" }
+        },
+        {
+          "id": "phase5",
+          "title": "Proof",
+          "description": "A printed proof on the real stock.",
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, newsletter and door plate on a pale timber table" }
+        },
+        {
+          "id": "phase6",
+          "title": "Deliver",
+          "description": "Files and prints, handed over together.",
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" }
+        },
+        { "id": "followup", "title": "After launch", "description": "We meet again to answer questions and archive the final artwork." }
+      ],
+      "initialStep": 3
+    }
+  },
+  "cleared": { "props": { "eyebrow": "", "heading": "", "lead": "", "steps": [] } }
 }

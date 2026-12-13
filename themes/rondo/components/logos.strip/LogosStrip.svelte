@@ -14,11 +14,14 @@
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
 		heading = 'Sample client names',
 		logos = [],
+		showNumbers = true,
+		logoColour = 'mono',
 		speed = 'standard',
 		direction = 'start',
 		variant_tone = 'default',
@@ -41,7 +44,10 @@
 	/** The motion the ticker may make: on a screen, for a visitor who has not asked for reduced motion. */
 	const MOTION = 'screen and (prefers-reduced-motion: no-preference)';
 
-	const ticker = $derived(variant_layout === 'ticker');
+	const rows = $derived(logos.filter((logo) => has(logo.logo) || has(logo.name) || so_editing === true));
+	const linked = (logo) => has(logo.link) && (has(logo.name) || (has(logo.logo?.alt) && !logo.logo?.decorative));
+	// A moving link would be hard to hit, and keyboard focus could disappear into the mask.
+	const ticker = $derived(variant_layout === 'ticker' && !rows.some(linked));
 	/** The page runs, the browser can measure the row, and the visitor's screen and settings allow the ticker to move. */
 	let motion = $state(false);
 	/** Not in the editor's Edit mode, where the row holds still to be selected and typed into. */
@@ -115,6 +121,9 @@
 		'so-section',
 		`logos--tone-${variant_tone}`,
 		`logos--layout-${variant_layout}`,
+		!showNumbers && 'logos--unnumbered',
+		logoColour === 'original' && 'logos--original',
+		so_editing === true && 'logos--editing',
 		ticker && live && 'logos--live',
 		moving && 'logos--moving',
 		moving && direction === 'end' && 'logos--toward-end',
@@ -123,36 +132,50 @@
 		so_o?.root,
 		className
 	]}
+	hidden={!has(heading) && !rows.length && so_editing !== true}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	style:--logos-duration={moving ? duration : undefined}
 	style:--logos-seam={moving ? `${seam}px` : undefined}
 >
 	<div class={['logos__inner', so_o?.container]}>
 		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
-		{#if has(logos)}
+		{#if rows.length}
 			<div class={['logos__viewport', so_o?.viewport]} bind:this={viewport}>
 				<div class="logos__track">
-					<ul class={['logos__row', so_o?.row]} bind:this={row}>
+					<ul role="list" class={['logos__row', so_o?.row]} bind:this={row}>
 						{#each logos as logo (logo.id)}
-							<li class="logos__item">
-								{#if has(logo.logo)}
-									<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-								{:else}
-									<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-								{/if}
-							</li>
+							{#if rows.includes(logo)}
+								<li class="logos__item">
+									<SoLink
+										link={linked(logo) ? logo.link : null}
+										appearance="plain"
+										aria-label={linked(logo) && has(logo.logo) && has(logo.name) ? logo.name : undefined}
+										class="logos__entry"
+									>
+										{#if has(logo.logo)}
+											<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+										{:else}
+											<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+										{/if}
+									</SoLink>
+								</li>
+							{/if}
 						{/each}
 					</ul>
 					{#if moving}
 						<ul class={['logos__row', 'logos__copy', so_o?.row]} aria-hidden="true" inert>
 							{#each logos as logo (logo.id)}
-								<li class="logos__item">
-									{#if has(logo.logo)}
-										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-									{:else}
-										<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-									{/if}
-								</li>
+								{#if rows.includes(logo)}
+									<li class="logos__item">
+										<span class="logos__entry">
+											{#if has(logo.logo)}
+												<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 120px, (min-width: 768px) 108px, 96px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+											{:else}
+												<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+											{/if}
+										</span>
+									</li>
+								{/if}
 							{/each}
 						</ul>
 					{/if}
@@ -204,7 +227,6 @@
 	.logos__heading {
 		display: flex;
 		align-items: start;
-		gap: 0.75em;
 		max-width: 28em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -215,11 +237,12 @@
 		color: var(--so-color-muted);
 	}
 	:where(.logos--tone-inverse) .logos__heading {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		color: var(--so-color-on-inverse);
 	}
 
 	/* The ruled index: a heavy rule opens it and each name sits over a hairline, in as many columns as fit. */
 	.logos__row {
+		--logos-size: 100;
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 		gap: 0 var(--so-space-lg);
@@ -227,6 +250,8 @@
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.logos__item {
+		position: relative;
+		isolation: isolate;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -250,18 +275,50 @@
 		color: var(--so-color-accent);
 	}
 
-	/* One height and one grey for every logo, whatever its proportions or colours. */
+	.logos:where([hidden]),
+	:where(.logos--unnumbered) .logos__item::before {
+		display: none;
+	}
+	:where(.logos__item) :global(.logos__entry) {
+		display: flex;
+		align-items: center;
+		max-width: 100%;
+		color: inherit;
+	}
+	:where(.logos__item) :global(.logos__entry:where(a)) {
+		min-height: 44px;
+		min-width: min(44px, 100%);
+	}
+	:where(.logos:not(.logos--editing) .logos__item) :global(.logos__entry:where(a))::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	:where(:global(a.logos__entry)) .logos__wordmark {
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+	.logos__item:where(:has(:global(.logos__entry:focus-visible))) {
+		outline: var(--so-space-rule, 2px) solid currentColor;
+		outline-offset: var(--so-space-2xs);
+	}
+
+	/* Keep the light and dark areas distinct even when a mark arrives on an opaque background. */
 	:where(.logos__item) :global(.logos__image) {
 		width: auto;
-		height: 32px;
+		height: calc(2rem * var(--logos-size) / 100);
 		min-height: 0;
 		max-width: 100%;
 		object-fit: contain;
-		object-position: start;
+		object-position: center;
 		filter: grayscale(1) contrast(1.15);
 	}
 	:where(.logos--tone-inverse .logos__item) :global(.logos__image) {
-		filter: brightness(0) invert(1);
+		filter: grayscale(1) invert(1);
+	}
+	:where(.logos--original .logos__item) :global(.logos__image) {
+		filter: none;
 	}
 
 	/* A name in the label face: small, like the theme's labels. */
@@ -277,7 +334,7 @@
 		color: inherit;
 	}
 
-/* The ticker's copy and its button exist only while it moves, and never on paper or for reduced motion. */
+	/* The ticker's copy and its button exist only while it moves, and never on paper or for reduced motion. */
 	.logos__copy,
 	.logos__toggle {
 		display: none;
@@ -294,7 +351,7 @@
 			--logos-span: round(max(1, min(var(--logos-columns) - 1, var(--logos-columns) * var(--logos-split) / 12)), 1);
 			grid-template-columns: repeat(var(--logos-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--logos-columns));
 			row-gap: var(--so-space-lg);
 		}
 		.logos__heading {
@@ -307,11 +364,19 @@
 			min-width: 0;
 			grid-column: calc(var(--logos-span) + 1) / -1;
 		}
+		:where(.logos__inner:not(:has(.logos__heading))) .logos__viewport,
 		.logos__heading:where(:only-child) {
 			grid-column: 1 / -1;
 		}
+		.logos__toggle {
+			grid-column: calc(var(--logos-span) + 1) / -1;
+			justify-self: start;
+		}
+		:where(.logos__inner:not(:has(.logos__heading))) .logos__toggle {
+			grid-column: 1 / -1;
+		}
 		:where(.logos__item) :global(.logos__image) {
-			height: 40px;
+			height: calc(2.5rem * var(--logos-size) / 100);
 		}
 	}
 
@@ -342,6 +407,7 @@
 		}
 		:where(.logos--live) .logos__item {
 			width: auto;
+			max-width: min(80vw, 24rem);
 			padding-inline: 0;
 		}
 		:where(.logos--moving) .logos__viewport {
@@ -354,6 +420,7 @@
 		:where(.logos--moving) .logos__copy {
 			display: flex;
 		}
+		/* design-lint-allow linear-motion: a continuous loop needs a constant reading speed across the seam */
 		:where(.logos--moving) .logos__track {
 			animation: logos-ticker var(--logos-duration, 40s) linear infinite;
 		}
@@ -368,11 +435,13 @@
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			gap: var(--so-space-2xs);
+			gap: var(--so-space-xs);
 			align-self: center;
 			min-height: 44px;
+			max-width: 100%;
+			overflow-wrap: anywhere;
 			padding-block: 0;
-			padding-inline: var(--so-space-sm) var(--so-space-md);
+			padding-inline: var(--so-space-md);
 			border: 1px solid currentColor;
 			border-radius: var(--so-radius-sm);
 			background: transparent;
@@ -412,7 +481,7 @@
 			transform: translateX(var(--logos-shift, -50%));
 		}
 	}
-	.logos__track:where(:dir(rtl)) {
+	.logos__track:where(:global([dir='rtl'] *)) {
 		--logos-shift: 50%;
 	}
 </style>

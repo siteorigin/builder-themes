@@ -2,7 +2,7 @@
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
 	"name": "Testimonials",
-	"description": "Quotes from clients with attribution, where the quote came from, and an optional portrait. One quote can be set large across two columns.",
+	"description": "Run client quotes in stepped pairs or set the signatures in a separate column. Give important quotes a full row and link to the original interview or review.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Illustrative quotes for a sample studio. Each one says where it came from.",
+			"default": "Sample feedback on the brief, the process and the finished work.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -106,7 +106,13 @@
 					"type": "boolean",
 					"label": "Set large",
 					"default": false,
-					"description": "Set this quote large across two columns. Use it on the first quote, and on one quote only; it fills its rows best when the number of quotes plus one is a multiple of three."
+					"description": "Give this quote its own row in larger type. A long quotation scales down for reading."
+				},
+				"sourceLink": {
+					"type": "link",
+					"label": "Source link",
+					"description": "Link the source text to the published quote. Leave it blank for a private email or conversation.",
+					"default": null
 				}
 			},
 			"default": [
@@ -149,7 +155,14 @@
 			],
 			"max": 12,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Use the client’s own words and ask permission before publishing a comment or a photograph."
+		},
+		"showMarks": {
+			"type": "boolean",
+			"label": "Show quotation marks",
+			"default": true,
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -391,7 +404,33 @@
 				"gridTemplate",
 				"gridAutoFlow",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"quoteDrop": {
+					"css": "--quotes-drop",
+					"label": "Second quote step",
+					"kind": "number",
+					"description": "How far to drop the second quote of each pair, as a percentage of the usual step.",
+					"min": 0,
+					"max": 150,
+					"default": 100,
+					"step": 5,
+					"presets": [
+						{
+							"label": "Level",
+							"value": 0
+						},
+						{
+							"label": "Half step",
+							"value": 50
+						},
+						{
+							"label": "Full step",
+							"value": 100
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -463,6 +502,24 @@
 				"aspectRatio"
 			],
 			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -479,6 +536,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"prop": "variant_layout",
+			"label": "Quote layout",
+			"default": "stepped",
+			"options": {
+				"stepped": {
+					"label": "Stepped pairs"
+				},
+				"signed": {
+					"label": "Signatures beside quotes"
 				}
 			}
 		}

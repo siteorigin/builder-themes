@@ -201,5 +201,824 @@
         }
       ]
     }
+  },
+  "contact-sheet": {
+    "props": {
+      "heading": "In the studio",
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-3"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-4"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "action": "image",
+          "id": "plate-5"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-detail", "alt": "Embossed door-number plates in a row on a painted green door" },
+          "caption": "Door plates, embossed",
+          "action": "image",
+          "id": "plate-6"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-detail", "alt": "Close view of a stamped paper bag and price card" },
+          "caption": "A stamped bag and price card",
+          "action": "image",
+          "id": "plate-7"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Leaflet, appointment card and entrance sign for a community health co-operative" },
+          "caption": "Marrow Health Co-op: the leaflet set",
+          "action": "image",
+          "id": "plate-8"
+        }
+      ],
+      "imageEntrance": "settle"
+    },
+    "variants": { "layout": "sheet", "shape": "square", "tone": "muted" }
+  },
+  "notes": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery, with a long line of credit and context that has to wrap onto a second and third line without breaking the rhythm of the run",
+          "action": "image"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "Marrow Health Co-op: signs you can read at a glance, with a long line of credit and context that has to wrap onto a second and third line without breaking the rhythm of the run",
+          "action": "image"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters, with a long line of credit and context that has to wrap onto a second and third line without breaking the rhythm of the run",
+          "action": "image"
+        }
+      ]
+    },
+    "variants": { "layout": "notes", "shape": "natural", "tone": "default" }
+  },
+  "mixed-actions": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "img0"
+        },
+        { "id": "empty", "caption": "Unpublished", "action": "image" },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "Marrow Health Co-op: signs you can read at a glance",
+          "action": "link",
+          "id": "img1",
+          "link": { "type": "url", "target": "https://example.com/work" }
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "none",
+          "id": "img2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "img3"
+        },
+        {
+          "id": "link",
+          "caption": "",
+          "image": { "assetId": "@media:fs-process", "alt": "" },
+          "action": "link",
+          "link": { "type": "url", "target": "https://example.com/process" }
+        },
+        {
+          "id": "unlinked",
+          "caption": "In the studio",
+          "action": "link",
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+          "link": { "type": "none", "target": "" }
+        }
+      ],
+      "imageEntrance": "settle"
+    },
+    "variants": { "tone": "inverse", "layout": "paired", "shape": "mixed" }
+  },
+  "no-captions": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "stepped": false,
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "",
+          "action": "image",
+          "id": "img0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "img1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "",
+          "action": "image",
+          "id": "img2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "",
+          "action": "image",
+          "id": "img3"
+        }
+      ]
+    },
+    "variants": { "tone": "muted", "shape": "natural" }
+  },
+  "maximum": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-3"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-4"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "action": "image",
+          "id": "plate-5"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-detail", "alt": "Embossed door-number plates in a row on a painted green door" },
+          "caption": "Door plates, embossed",
+          "action": "image",
+          "id": "plate-6"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-detail", "alt": "Close view of a stamped paper bag and price card" },
+          "caption": "A stamped bag and price card",
+          "action": "image",
+          "id": "plate-7"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Leaflet, appointment card and entrance sign for a community health co-operative" },
+          "caption": "Marrow Health Co-op: the leaflet set",
+          "action": "image",
+          "id": "plate-8"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-9"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-10"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-11"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-12"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-13"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "action": "image",
+          "id": "plate-14"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-detail", "alt": "Embossed door-number plates in a row on a painted green door" },
+          "caption": "Door plates, embossed",
+          "action": "image",
+          "id": "plate-15"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-detail", "alt": "Close view of a stamped paper bag and price card" },
+          "caption": "A stamped bag and price card",
+          "action": "image",
+          "id": "plate-16"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Leaflet, appointment card and entrance sign for a community health co-operative" },
+          "caption": "Marrow Health Co-op: the leaflet set",
+          "action": "image",
+          "id": "plate-17"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-18"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-19"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-20"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-21"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-22"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "action": "image",
+          "id": "plate-23"
+        }
+      ],
+      "numbered": false
+    },
+    "variants": { "layout": "sheet", "tone": "inverse", "shape": "mixed" }
+  },
+  "maximum-pairs": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-3"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-4"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "action": "image",
+          "id": "plate-5"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-detail", "alt": "Embossed door-number plates in a row on a painted green door" },
+          "caption": "Door plates, embossed",
+          "action": "image",
+          "id": "plate-6"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-detail", "alt": "Close view of a stamped paper bag and price card" },
+          "caption": "A stamped bag and price card",
+          "action": "image",
+          "id": "plate-7"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Leaflet, appointment card and entrance sign for a community health co-operative" },
+          "caption": "Marrow Health Co-op: the leaflet set",
+          "action": "image",
+          "id": "plate-8"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-9"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-10"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-11"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-12"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-13"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "action": "image",
+          "id": "plate-14"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-detail", "alt": "Embossed door-number plates in a row on a painted green door" },
+          "caption": "Door plates, embossed",
+          "action": "image",
+          "id": "plate-15"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-detail", "alt": "Close view of a stamped paper bag and price card" },
+          "caption": "A stamped bag and price card",
+          "action": "image",
+          "id": "plate-16"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Leaflet, appointment card and entrance sign for a community health co-operative" },
+          "caption": "Marrow Health Co-op: the leaflet set",
+          "action": "image",
+          "id": "plate-17"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-18"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-19"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-20"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-21"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-22"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "action": "image",
+          "id": "plate-23"
+        }
+      ]
+    },
+    "variants": { "layout": "paired", "shape": "natural" }
+  },
+  "one-wide": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image"
+        }
+      ],
+      "heading": "An opening shot"
+    },
+    "variants": { "layout": "paired", "shape": "wide", "tone": "inverse" }
+  },
+  "one-sheet": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image"
+        }
+      ],
+      "heading": "The first proof"
+    },
+    "variants": { "layout": "sheet", "shape": "square" }
+  },
+  "two-sheet": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "img0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "Marrow Health Co-op: signs you can read at a glance",
+          "action": "image",
+          "id": "img1"
+        }
+      ]
+    },
+    "variants": { "layout": "sheet", "shape": "natural" }
+  },
+  "five": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-3"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-4"
+        }
+      ],
+      "numbered": false,
+      "stepped": false
+    },
+    "variants": { "layout": "paired", "shape": "wide" }
+  },
+  "arabic": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "من الاستوديو",
+      "heading": "صور من أفلامنا",
+      "lead": "",
+      "images": [
+        {
+          "id": "fc-ferry",
+          "caption": "في ضوء الصباح",
+          "image": { "assetId": "@media:fc-ferry", "alt": "سطح العبّارة" },
+          "action": "image",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "fc-kiln",
+          "caption": "حرارة الفرن",
+          "image": { "assetId": "@media:fc-kiln", "alt": "لهب الفرن" },
+          "action": "image",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "fc-nightshift",
+          "caption": "العمل ليلاً",
+          "image": { "assetId": "@media:fc-nightshift", "alt": "الحي ليلاً" },
+          "action": "link",
+          "link": { "type": "url", "target": "https://example.com/film" }
+        }
+      ]
+    },
+    "variants": { "layout": "notes", "tone": "inverse", "shape": "wide" }
+  },
+  "unfilled": { "props": { "images": [ { "id": "empty", "image": { "assetId": null, "alt": "" }, "caption": "Coming soon" } ] } },
+  "empty": { "props": { "images": [], "heading": "", "eyebrow": "", "lead": "" } },
+  "four-prints": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-3"
+        }
+      ],
+      "columns": "auto"
+    },
+    "variants": { "layout": "sheet", "shape": "square" }
+  },
+  "eight-prints": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-3"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-4"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "action": "image",
+          "id": "plate-5"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-detail", "alt": "Embossed door-number plates in a row on a painted green door" },
+          "caption": "Door plates, embossed",
+          "action": "image",
+          "id": "plate-6"
+        },
+        {
+          "image": { "assetId": "@media:fs-kettle-detail", "alt": "Close view of a stamped paper bag and price card" },
+          "caption": "A stamped bag and price card",
+          "action": "image",
+          "id": "plate-7"
+        }
+      ],
+      "columns": "auto"
+    },
+    "variants": { "layout": "sheet", "shape": "square" }
+  },
+  "two-columns": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-3"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-4"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "action": "image",
+          "id": "plate-5"
+        }
+      ],
+      "columns": "2"
+    },
+    "variants": { "layout": "sheet", "shape": "square" }
+  },
+  "three-columns": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-3"
+        },
+        {
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-4"
+        },
+        {
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens pinned to a studio wall" },
+          "caption": "The studio wall, mid-project",
+          "action": "image",
+          "id": "plate-5"
+        }
+      ],
+      "columns": "3"
+    },
+    "variants": { "layout": "sheet", "shape": "square" }
+  },
+  "four-columns": {
+    "props": {
+      "images": [
+        {
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging and stationery with a bold geometric mark" },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image",
+          "id": "plate-0"
+        },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-1"
+        },
+        {
+          "image": { "assetId": "@media:fs-lowtide-detail", "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel" },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image",
+          "id": "plate-2"
+        },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-3"
+        }
+      ],
+      "columns": "4"
+    },
+    "variants": { "layout": "sheet", "shape": "square" }
+  },
+  "sparse-sheet": {
+    "props": {
+      "images": [
+        { "image": null, "caption": "Kettle & Fold: a mark for a bakery", "action": "image", "id": "plate-0" },
+        {
+          "image": { "assetId": "@media:fs-marrow-detail", "alt": "Pictogram wayfinding signs along a corridor wall" },
+          "caption": "",
+          "action": "image",
+          "id": "plate-1"
+        },
+        { "image": null, "caption": "Lowtide Cycles: one stencil, many shutters", "action": "image", "id": "plate-2" },
+        {
+          "image": { "assetId": "@media:fs-orchard-cover", "alt": "Annual report, door plate and newsletter for a housing association" },
+          "caption": "Orchard Row: the annual report",
+          "action": "image",
+          "id": "plate-3"
+        }
+      ],
+      "columns": "4"
+    },
+    "variants": { "layout": "sheet", "shape": "square" }
   }
 }

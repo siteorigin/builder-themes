@@ -762,5 +762,82 @@
         }
       ]
     }
+  },
+  "full-menu": {
+    "props": {
+      "siteName": "The printing room",
+      "links": [
+        { "id": "nav00", "label": "Projects", "link": { "type": "url", "target": "https://example.com/0/0" }, "sub": false },
+        { "id": "nav01", "label": "Overview", "link": { "type": "url", "target": "https://example.com/0/1" }, "sub": true },
+        { "id": "nav02", "label": "Archive", "link": { "type": "url", "target": "https://example.com/0/2" }, "sub": true },
+        { "id": "nav03", "label": "Enquiries", "link": { "type": "url", "target": "https://example.com/0/3" }, "sub": true },
+        { "id": "nav10", "label": "Services", "link": { "type": "url", "target": "https://example.com/1/0" }, "sub": false },
+        { "id": "nav11", "label": "Overview", "link": { "type": "url", "target": "https://example.com/1/1" }, "sub": true },
+        { "id": "nav12", "label": "Archive", "link": { "type": "url", "target": "https://example.com/1/2" }, "sub": true },
+        { "id": "nav13", "label": "Enquiries", "link": { "type": "url", "target": "https://example.com/1/3" }, "sub": true },
+        { "id": "nav20", "label": "Studio", "link": { "type": "url", "target": "https://example.com/2/0" }, "sub": false },
+        { "id": "nav21", "label": "Overview", "link": { "type": "url", "target": "https://example.com/2/1" }, "sub": true },
+        { "id": "nav22", "label": "Archive", "link": { "type": "url", "target": "https://example.com/2/2" }, "sub": true },
+        { "id": "nav23", "label": "Enquiries", "link": { "type": "url", "target": "https://example.com/2/3" }, "sub": true },
+        { "id": "nav30", "label": "Editions", "link": { "type": "url", "target": "https://example.com/3/0" }, "sub": false },
+        { "id": "nav31", "label": "Overview", "link": { "type": "url", "target": "https://example.com/3/1" }, "sub": true },
+        { "id": "nav32", "label": "Archive", "link": { "type": "url", "target": "https://example.com/3/2" }, "sub": true },
+        { "id": "nav33", "label": "Enquiries", "link": { "type": "url", "target": "https://example.com/3/3" }, "sub": true },
+        { "id": "nav40", "label": "Films", "link": { "type": "url", "target": "https://example.com/4/0" }, "sub": false },
+        { "id": "nav41", "label": "Overview", "link": { "type": "url", "target": "https://example.com/4/1" }, "sub": true },
+        { "id": "nav42", "label": "Archive", "link": { "type": "url", "target": "https://example.com/4/2" }, "sub": true },
+        { "id": "nav43", "label": "Enquiries", "link": { "type": "url", "target": "https://example.com/4/3" }, "sub": true },
+        { "id": "nav50", "label": "People", "link": { "type": "url", "target": "https://example.com/5/0" }, "sub": false },
+        { "id": "nav51", "label": "Overview", "link": { "type": "url", "target": "https://example.com/5/1" }, "sub": true },
+        { "id": "nav52", "label": "Archive", "link": { "type": "url", "target": "https://example.com/5/2" }, "sub": true },
+        { "id": "nav53", "label": "Enquiries", "link": { "type": "url", "target": "https://example.com/5/3" }, "sub": true },
+        { "id": "nav60", "label": "Workshops", "link": { "type": "url", "target": "https://example.com/6/0" }, "sub": false },
+        { "id": "nav61", "label": "Overview", "link": { "type": "url", "target": "https://example.com/6/1" }, "sub": true },
+        { "id": "nav62", "label": "Archive", "link": { "type": "url", "target": "https://example.com/6/2" }, "sub": true },
+        { "id": "nav63", "label": "Enquiries", "link": { "type": "url", "target": "https://example.com/6/3" }, "sub": true },
+        { "id": "nav70", "label": "Journal", "link": { "type": "url", "target": "https://example.com/7/0" }, "sub": false },
+        { "id": "nav71", "label": "Overview", "link": { "type": "url", "target": "https://example.com/7/1" }, "sub": true },
+        { "id": "nav72", "label": "Archive", "link": { "type": "url", "target": "https://example.com/7/2" }, "sub": true },
+        { "id": "nav73", "label": "Enquiries", "link": { "type": "url", "target": "https://example.com/7/3" }, "sub": true },
+        { "id": "nav80", "label": "Visit", "link": { "type": "url", "target": "https://example.com/8/0" }, "sub": false },
+        { "id": "nav81", "label": "Overview", "link": { "type": "url", "target": "https://example.com/8/1" }, "sub": true },
+        { "id": "nav82", "label": "Archive", "link": { "type": "url", "target": "https://example.com/8/2" }, "sub": true },
+        { "id": "nav83", "label": "Enquiries", "link": { "type": "url", "target": "https://example.com/8/3" }, "sub": true },
+        { "id": "nav90", "label": "Contact", "link": { "type": "url", "target": "https://example.com/9/0" }, "sub": false },
+        { "id": "nav91", "label": "Overview", "link": { "type": "url", "target": "https://example.com/9/1" }, "sub": true },
+        { "id": "nav92", "label": "Archive", "link": { "type": "url", "target": "https://example.com/9/2" }, "sub": true },
+        { "id": "nav93", "label": "Enquiries", "link": { "type": "url", "target": "https://example.com/9/3" }, "sub": true }
+      ],
+      "ctaLabel": "Discuss a print run",
+      "ctaLink": { "type": "url", "target": "https://example.com/contact" }
+    }
+  },
+  "one-link": {
+    "props": {
+      "siteName": "Press",
+      "surface": "subtle",
+      "links": [ { "id": "nav00", "label": "Projects", "link": { "type": "url", "target": "https://example.com/0/0" }, "sub": false } ]
+    }
+  },
+  "cleared-name": {
+    "props": {
+      "siteName": " ",
+      "links": [ { "id": "untitled", "label": " ", "link": { "type": "url", "target": "https://example.com/untitled" } } ],
+      "ctaLabel": " ",
+      "ctaLink": { "type": "url", "target": "https://example.com/start" }
+    }
+  },
+  "missing-link": {
+    "props": {
+      "siteName": "Fieldwork",
+      "links": [
+        { "id": "nav00", "label": "Projects", "link": { "type": "url", "target": "https://example.com/0/0" }, "sub": false },
+        { "id": "nav01", "label": "Overview", "link": { "type": "url", "target": "https://example.com/0/1" }, "sub": true }
+      ],
+      "ctaLabel": "Start a project",
+      "notice": "Open for studio visits on Fridays.",
+      "noticeLabel": "Book a visit",
+      "surface": "surface"
+    }
   }
 }

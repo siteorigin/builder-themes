@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A ruled list of hours, fees or project details. Put labels above or beside values, spread them across a grid or set them as film credits. A value may link to a person, map or document.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -83,6 +83,13 @@
 						"target": ""
 					},
 					"description": "Makes the value a link, such as a telephone number or a map."
+				},
+				"detail": {
+					"type": "string",
+					"label": "Note",
+					"default": "",
+					"description": "A second line for a time zone, edition, alternate credit or other detail.",
+					"multiline": true
 				}
 			},
 			"default": [
@@ -126,13 +133,15 @@
 			"max": 16,
 			"titleField": "label",
 			"min": 1,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "One to sixteen facts. Each one needs a label. Leave the value blank to show a dash."
 		}
 	},
 	"copyFields": [
 		"heading",
 		"items.label",
-		"items.value"
+		"items.value",
+		"items.detail"
 	],
 	"outline": {
 		"root": {
@@ -231,6 +240,17 @@
 															}
 														}
 													]
+												},
+												{
+													"kind": "text",
+													"id": "detail",
+													"tag": "p",
+													"text": {
+														"$item": "detail"
+													},
+													"when": {
+														"$item": "detail"
+													}
 												}
 											]
 										}
@@ -263,7 +283,7 @@
 					"css": "--facts-label-split",
 					"kind": "number",
 					"label": "Label width",
-					"description": "How many of twelve columns the labels take beside their values, where the two stand side by side; the values take the rest.",
+					"description": "Move the division between labels and values in the side-by-side and credits layouts. On a narrow screen the label takes less space.",
 					"min": 3,
 					"max": 8,
 					"step": 1,
@@ -329,6 +349,16 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -338,7 +368,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Ruled"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -402,5 +432,19 @@
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"items.value": [
+			{
+				"has": [
+					"items.link"
+				]
+			},
+			{
+				"lacks": [
+					"items.link"
+				]
+			}
+		]
+	}
 }

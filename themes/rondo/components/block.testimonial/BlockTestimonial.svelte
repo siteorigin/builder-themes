@@ -10,16 +10,19 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		quote = 'Illustrative quote: replace it with your client’s own words, about what changed once the work was live.',
-		name = 'Sample Client',
-		role = 'Role, company',
+		quote = 'We used to bring six files to every print run. Now there’s one sheet taped to the press and we can match the colour by eye.',
+		name = 'Sample client',
+		role = 'Print workshop',
 		portrait = null,
 		initials = 'SC',
 		sourceLabel = '',
 		sourceLink = null,
-		disclosure = 'A sample testimonial: replace it with a client’s own words, used with their permission.',
+		disclosure = 'Sample quotation. Use a client’s own words with their permission.',
 		variant_size = 'default',
 		variant_tone = 'default',
+		showMark = true,
+		variant_portrait = 'square',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,31 +32,34 @@
 		class: className = ''
 	} = $props();
 
+	const showSource = $derived(has(sourceLabel) && (so_editing === true || has(sourceLink)));
 	const hasSpeaker = $derived(has(portrait) || has(initials) || has(name) || has(role));
 </script>
 
 <figure
-	class={['testimonial', `testimonial--size-${variant_size}`, `testimonial--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={['testimonial', variant_portrait === 'tall' && 'testimonial--tall', `testimonial--size-${variant_size}`, variant_tone !== 'default' && `testimonial--tone-${variant_tone}`, so_o?.root, className]}
+	hidden={!has(quote) && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<blockquote class="testimonial__body">
-		<SoIcon name="quote" class="testimonial__mark" />
+		{#if showMark}<SoIcon name="quote" class="testimonial__mark" />{/if}
 		<p data-so-text={so_text?.('quote')} class={['testimonial__quote', so_o?.quote]}>{quote}</p>
 	</blockquote>
 	{#if hasSpeaker || has(sourceLabel) || has(disclosure)}
-		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
+		<figcaption hidden={!hasSpeaker && !showSource && !has(disclosure)} class={['testimonial__attribution', so_o?.attribution]}>
 			{#if hasSpeaker || has(sourceLabel)}
-				<div class="testimonial__byline">
+				<div class="testimonial__byline" hidden={!hasSpeaker && !showSource}>
 					{#if hasSpeaker}
 						<div class="testimonial__speaker">
 							{#if has(portrait)}
-								<SoImage
-									image={portrait}
-									eager={so_eager}
-									sizes="48px"
-									fallbackAlt=""
-									class={['testimonial__portrait', so_o?.portrait]}
-								/>
+								<div class="testimonial__frame">
+									<SoImage
+										image={portrait}
+										eager={so_eager}
+										sizes="144px"
+										fallbackAlt=""
+										class={['testimonial__portrait', so_o?.portrait]}
+									/>
+								</div>
 							{:else if has(initials)}
 								<div class="testimonial__disc"><span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span></div>
 							{/if}
@@ -85,8 +91,9 @@
 		padding-block: var(--so-space-md) var(--so-space-lg);
 		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
-		background: none;
-		color: var(--so-color-text);
+		/* A ruled block has no ground of its own. Keep the section's text and link colours. */
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.testimonial:where(.testimonial--size-featured) {
 		gap: var(--so-space-xl);
@@ -104,6 +111,7 @@
 	}
 	.testimonial:where(.testimonial--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.testimonial:where(.testimonial--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -120,7 +128,7 @@
 		width: 24px;
 		height: 24px;
 		rotate: 180deg;
-		color: var(--so-color-brand);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.testimonial--tone-inverse .testimonial__body) :global(.testimonial__mark) {
 		color: var(--so-color-accent);
@@ -152,6 +160,7 @@
 
 	/* Who said it sits at the card's foot, so the attributions in a row of cards line up. */
 	.testimonial__attribution {
+		--testimonial-face: 48;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -164,18 +173,32 @@
 		gap: var(--so-space-md) var(--so-space-lg);
 	}
 	.testimonial__speaker {
+		max-width: 100%;
 		display: flex;
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
-	:where(.testimonial__speaker) :global(.testimonial__portrait) {
+	.testimonial__frame {
 		align-self: start;
 		flex-shrink: 0;
-		width: 48px;
+		width: calc(var(--testimonial-face) * 1px);
+		max-width: 40%;
+		overflow: clip;
+	}
+	:where(.testimonial--tall) .testimonial__frame {
+		width: calc(var(--testimonial-face) * 1.5px);
+	}
+	:where(.testimonial__frame) :global(.testimonial__portrait) {
+		align-self: start;
+		flex-shrink: 0;
+		width: 100%;
 		min-height: 0;
 		aspect-ratio: 1 / 1;
 		object-fit: cover;
 		border-radius: 0;
+	}
+	:where(.testimonial--tall) :global(.testimonial__portrait) {
+		aspect-ratio: 3 / 4;
 	}
 	.testimonial__disc {
 		display: flex;
@@ -183,8 +206,10 @@
 		align-self: start;
 		justify-content: center;
 		flex-shrink: 0;
-		width: 48px;
-		height: 48px;
+		width: calc(var(--testimonial-face) * 1px);
+		max-width: 40%;
+		aspect-ratio: 1;
+		text-align: center;
 		border-radius: 0;
 		background: var(--so-color-accent);
 	}
@@ -213,7 +238,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 	.testimonial__role {
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -233,7 +258,7 @@
 	}
 	.testimonial__disclosure {
 		max-width: 40em;
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -243,6 +268,11 @@
 	}
 	:where(.testimonial--tone-inverse) .testimonial__role,
 	:where(.testimonial--tone-inverse) .testimonial__disclosure {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+	}
+	.testimonial:where([hidden]),
+	.testimonial__attribution:where([hidden]),
+	.testimonial__byline:where([hidden]) {
+		display: none;
 	}
 </style>

@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Footer: the tagline and social links, then up to four titled columns of page links (each link in the column its
-	 * `column` names) and one of contact details, every group hung from a heavy 2px rule, then the site's name set huge
+	 * `column` names) and one of contact details, every group hung from a heavy rule, then the site's name set huge
 	 * across the foot (fitted to the footer's width from the name's own width: one line for a short name, two at most for
 	 * a long one) over a small row for the copyright and legal links. "One row" sets the tagline beside a single row
 	 * of every link instead. "Film credits" sets every group as a credit down one centre line, its title at one side and
@@ -59,7 +59,7 @@
 			{ key: '3', heading: links3Heading, name: 'Links, column 3' },
 			{ key: '4', heading: links4Heading, name: 'Links, column 4' }
 		];
-		const items = Array.isArray(links) ? links : [];
+		const items = Array.isArray(links) ? links.filter((item) => has(item?.label)) : [];
 		if (variant_layout === 'minimal') return items.length ? [{ ...all[0], items }] : [];
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
@@ -69,10 +69,14 @@
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
 	const nameHidden = $derived(logoShown && named && !showSiteName);
+	// A contact detail can be plain text. An icon needs both a name and a destination.
+	const contacts = $derived(variant_layout !== 'minimal' && contact.some((item) => has(item.label)));
+	const policies = $derived(legal.some((item) => has(item.label)));
+	const profiles = $derived(social.some((item) => has(item.label) && has(item.icon) && has(item.link)));
 	/** How many groups of links stand beside the brand: the columns, and the contact details. */
-	const groups = $derived(columns.length + (has(contact) ? 1 : 0));
+	const groups = $derived(columns.length + (contacts ? 1 : 0));
 	/** Whether the first column has anything to hold: a logo, a tagline or social links. */
-	const hasBrand = $derived(logoShown || has(tagline) || has(social) || (variant_layout === 'ribbon' && named));
+	const hasBrand = $derived(logoShown || has(tagline) || profiles || (variant_layout === 'ribbon' && named));
 	/**
 	 * How the name across the foot is fitted. Its width is estimated in ems from its characters (narrow, wide, capitals,
 	 * CJK at a full em each, less a little for the display face's tight tracking), so CSS can size it to the footer's
@@ -122,69 +126,77 @@
 		</div>
 	{/if}
 	<div class={['footer__inner', so_o?.container]}>
-		<div class={['footer__top', so_o?.columns]}>
-			{#if hasBrand}
-				<div class={['footer__brand', so_o?.brandColumn]}>
-					{#if variant_layout === 'ribbon'}{@render signature()}{/if}
-					{#if logoShown}
-						<div class="footer__lockup">
-							<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
-						</div>
-					{/if}
-					{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
-					{#if has(social)}
-						<ul class="footer__social">
-							{#each social as item (item.id)}
-								{#if has(item.link)}
-									<li class="footer__social-item">
-										<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-											<SoIcon name={item.icon} class="footer__social-icon" />
-										</SoLink>
-									</li>
+		{#if hasBrand || groups}
+			<div class={['footer__top', so_o?.columns]}>
+				{#if hasBrand}
+					<div class={['footer__brand', so_o?.brandColumn]}>
+						{#if variant_layout === 'ribbon'}{@render signature()}{/if}
+						{#if logoShown}
+							<div class="footer__lockup">
+								<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
+							</div>
+						{/if}
+						{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
+						{#if profiles}
+							<ul class="footer__social">
+								{#each social as item (item.id)}
+									{#if has(item.label) && has(item.icon) && has(item.link)}
+										<li class="footer__social-item">
+											<SoLink link={item.link} card="span" class="footer__social-link" aria-label={item.label}>
+												<SoIcon name={item.icon} class="footer__social-icon" />
+											</SoLink>
+										</li>
+									{/if}
+								{/each}
+							</ul>
+						{/if}
+					</div>
+				{/if}
+				{#each columns as column (column.key)}
+					<nav class="footer__group footer__explore" aria-label={has(column.heading) ? column.heading : column.name}>
+						{#if has(column.heading)}
+							{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
+							{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
+							{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
+							{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+						{/if}
+						<ul class="footer__list">
+							{#each column.items as item (item.id)}
+								<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							{/each}
+						</ul>
+					</nav>
+				{/each}
+				{#if contacts}
+					<div class="footer__group footer__contact">
+						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+						<ul class="footer__list">
+							{#each contact as item (item.id)}
+								{#if has(item.label)}
+									<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 								{/if}
 							{/each}
 						</ul>
-					{/if}
-				</div>
-			{/if}
-			{#each columns as column (column.key)}
-				<nav class="footer__group footer__explore" aria-label={has(column.heading) ? column.heading : column.name}>
-					{#if has(column.heading)}
-						{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
-						{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
-						{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
-						{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
-					{/if}
-					<ul class="footer__list">
-						{#each column.items as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-						{/each}
-					</ul>
-				</nav>
-			{/each}
-			{#if has(contact)}
-				<div class="footer__group footer__contact">
-					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-					<ul class="footer__list">
-						{#each contact as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-						{/each}
-					</ul>
-				</div>
-			{/if}
-		</div>
+					</div>
+				{/if}
+			</div>
+		{/if}
 		{#if slot_newsletter}<div class="footer__signup">{@render slot_newsletter()}</div>{/if}
 		{#if variant_layout !== 'ribbon'}{@render signature()}{/if}
-		<div class="footer__bottom">
-			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-			{#if has(legal)}
-				<ul class="footer__legal">
-					{#each legal as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
-			{/if}
-		</div>
+		{#if has(copyright) || policies}
+			<div class="footer__bottom">
+				{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
+				{#if policies}
+					<ul class="footer__legal">
+						{#each legal as item (item.id)}
+							{#if has(item.label)}
+								<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							{/if}
+						{/each}
+					</ul>
+				{/if}
+			</div>
+		{/if}
 	</div>
 </footer>
 
@@ -213,7 +225,7 @@
 		color: var(--so-color-text);
 	}
 	.footer:where(.footer--layout-minimal) {
-		padding-block-start: var(--so-space-3xl);
+		padding-block-start: var(--so-space-2xl);
 	}
 
 	/* The Container part. It is a size container, so the name across the foot can be fitted to its width. */
@@ -300,7 +312,7 @@
 	.footer__social {
 		display: flex;
 		flex-wrap: wrap;
-		margin-inline: -12px;
+		margin-inline: calc(-1 * var(--so-space-sm));
 	}
 	.footer__social-item {
 		display: flex;
@@ -339,7 +351,6 @@
 	.footer__heading {
 		display: flex;
 		align-items: start;
-		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -347,8 +358,7 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	/* One row has no room for the contact column or the links' heading (the links keep it as their name). */
-	:where(.footer--layout-minimal) .footer__contact,
+	/* In one row the heading names the navigation without taking up a line. */
 	:where(.footer--layout-minimal) .footer__heading {
 		display: none;
 	}
@@ -419,19 +429,22 @@
 		margin-block-start: var(--so-space-2xl);
 		font-family: var(--so-text-display-family);
 		font-size: clamp(var(--so-text-h3-size), calc(96cqi / var(--footer-name-em)), calc(var(--so-text-display-size) * 3.6));
-		line-height: 0.86;
-		padding-block-end: 0.06em;
+		line-height: 0.92;
 		/* The letters' side bearing, large at this size, is taken back so the name starts on the page's edge line. */
-		margin-inline-start: -0.05em;
+		text-indent: -0.05em;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.footer__name:where(.footer__name--long) {
 		font-size: clamp(var(--so-text-h3-size), calc(170cqi / var(--footer-name-em)), var(--so-text-display-size));
 		line-height: var(--so-text-display-line-height);
+	}
+	.footer__name:where(:global([dir='rtl'] *):not(:global([dir='rtl'] [dir='ltr'] *)), .footer__name--cjk) {
+		line-height: 1.18;
+		text-indent: 0;
 	}
 	.footer__name:where(.footer__name--cjk) {
 		line-break: strict;
@@ -444,9 +457,15 @@
 		margin-block-start: var(--so-space-xl);
 	}
 
+	/* With the groups cleared the name, signup or small print owns the opening space. */
+	.footer__inner > :where(:first-child) {
+		margin-block-start: 0;
+	}
+
 	/* The small print: a small row under a hairline. */
 	.footer__bottom {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: start;
 		justify-content: space-between;
 		gap: var(--so-space-xs) var(--so-space-xl);
@@ -533,7 +552,7 @@
 	}
 	.footer__name:where(.footer--layout-credits *) {
 		max-width: 100%;
-		margin-inline-start: 0;
+		text-indent: 0;
 		font-size: var(--so-text-h2-size);
 		line-height: 1.04;
 	}
@@ -598,7 +617,7 @@
 	}
 	.footer__name:where(.footer--layout-ribbon *) {
 		margin-block-start: 0;
-		margin-inline-start: 0;
+		text-indent: 0;
 		/* Never wider than its column. */
 		font-size: clamp(var(--so-text-h3-size), calc(94cqi / var(--footer-name-em)), var(--so-text-h1-size));
 		line-height: 1;
@@ -655,9 +674,6 @@
 	}
 
 	@media (max-width: 767.98px) {
-		.footer:where(.footer--layout-minimal) {
-			padding-block-start: var(--so-space-2xl);
-		}
 		/* Two to a row, so no link is left on a line by itself. */
 		:where(.footer--layout-minimal) .footer__list {
 			display: grid;
@@ -681,7 +697,7 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.footer__group {
-			gap: var(--so-space-2xs);
+			gap: var(--so-space-xs);
 		}
 		.footer__name {
 			margin-block-start: var(--so-space-xl);
@@ -733,9 +749,6 @@
 		}
 		:where(.footer--groups-4) .footer__top {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-		.footer__bottom {
-			flex-wrap: wrap;
 		}
 	}
 

@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time beside its title, optional details and place, grouped under day headings such as Saturday and Sunday, in the order the author sets. For a conference agenda, a wedding day, a retreat's itinerary or a day of classes; for \"how it works\" steps without times use Process steps.",
+	"description": "Group an event by day and list times, speakers, places and session links. Use a compact running order for a long list or open each day with a large title.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -92,9 +92,8 @@
 					"type": "string",
 					"label": "Time or time range",
 					"default": "09:00",
-					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
-					"sampleDefault": true,
-					"required": true
+					"description": "Show a time, range or label. Clear all times on a day to give its sessions the full row.",
+					"sampleDefault": true
 				},
 				"title": {
 					"type": "string",
@@ -102,6 +101,12 @@
 					"default": "Session title",
 					"required": true,
 					"sampleDefault": true
+				},
+				"speaker": {
+					"type": "string",
+					"label": "Speaker or host",
+					"default": "",
+					"maxLength": 150
 				},
 				"details": {
 					"type": "string",
@@ -114,6 +119,12 @@
 					"label": "Place",
 					"default": "",
 					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+				},
+				"link": {
+					"type": "link",
+					"label": "Session link",
+					"description": "Open a booking page or a longer description from the title.",
+					"default": null
 				}
 			},
 			"default": [
@@ -190,7 +201,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -200,6 +212,22 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"pinDays": {
+			"type": "boolean",
+			"label": "Keep day headings in view",
+			"default": false,
+			"description": "Pin the day beside its sessions on wide screens.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "programme"
+					}
+				}
+			],
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -208,6 +236,7 @@
 		"lead",
 		"items.time",
 		"items.title",
+		"items.speaker",
 		"items.details",
 		"items.place",
 		"actionLabel"
@@ -384,6 +413,22 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"speaker": {
+			"nodeId": "speaker",
+			"label": "Speakers",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Places",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -400,6 +445,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Running order",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Day beside times"
+				},
+				"compact": {
+					"label": "Compact list"
+				},
+				"programme": {
+					"label": "Large day headings"
 				}
 			}
 		}
@@ -486,5 +547,17 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"days",
+					"action"
+				]
+			]
+		}
+	}
 }

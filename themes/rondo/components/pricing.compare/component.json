@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Pricing comparison",
-	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"description": "Line up as many as four services or memberships. Mark inclusions with ticks or words and let visitors narrow the table to the features that differ.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -79,24 +79,28 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Identity sprint",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "$4,000",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "From, fixed fee",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 120
 				},
 				"actionLink": {
 					"type": "link",
@@ -117,7 +121,7 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Enter a name to show the plan. Clearing the name hides this column and preserves its values.",
 			"group": "Plans"
 		},
 		"planTwo": {
@@ -128,24 +132,28 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Brand system",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "$9,500",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "Fixed fee",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 120
 				},
 				"actionLink": {
 					"type": "link",
@@ -166,7 +174,7 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Enter a name to show the plan. Clearing the name hides this column and preserves its values.",
 			"group": "Plans"
 		},
 		"planThree": {
@@ -177,23 +185,27 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Brand and site",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Custom"
+					"default": "Custom",
+					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "Quoted after a call",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 120
 				},
 				"actionLink": {
 					"type": "link",
@@ -214,7 +226,7 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Enter a name to show the plan. Clearing the name hides this column and preserves its values.",
 			"group": "Plans"
 		},
 		"planFour": {
@@ -224,22 +236,26 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": ""
+					"default": "",
+					"maxLength": 120
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": ""
+					"default": "",
+					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": ""
+					"default": "",
+					"maxLength": 120
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 120
 				},
 				"actionLink": {
 					"type": "link",
@@ -260,7 +276,7 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Enter a name to show the plan. Clearing the name hides this column and preserves its values.",
 			"group": "Plans"
 		},
 		"highlightLabel": {
@@ -268,7 +284,17 @@
 			"label": "Recommended label",
 			"default": "Recommended",
 			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"group": "Plans",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "highlight",
+						"equals": "none"
+					}
+				}
+			],
+			"maxLength": 72
 		},
 		"features": {
 			"type": "list",
@@ -496,16 +522,16 @@
 		},
 		"includedLabel": {
 			"type": "string",
-			"label": "Included, for screen readers",
+			"label": "Included label",
 			"default": "Included",
-			"description": "What screen readers say for a check.",
+			"description": "Beside a feature in Words, or read aloud for the tick.",
 			"group": "Labels"
 		},
 		"excludedLabel": {
 			"type": "string",
-			"label": "Not included, for screen readers",
+			"label": "Not included label",
 			"default": "Not included",
-			"description": "What screen readers say for a dash.",
+			"description": "Beside a feature in Words, or read aloud for the dash.",
 			"group": "Labels"
 		},
 		"note": {
@@ -516,6 +542,36 @@
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
 			"sampleDefault": true
+		},
+		"filter": {
+			"type": "boolean",
+			"label": "Let visitors compare differences",
+			"default": true,
+			"group": "Comparison",
+			"description": "Offer a checkbox when some features match across every plan and others differ. The printed table always includes every feature."
+		},
+		"filterLabel": {
+			"type": "string",
+			"label": "Checkbox label",
+			"default": "Show differences only",
+			"maxLength": 96,
+			"group": "Comparison",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "filter",
+						"equals": true
+					}
+				}
+			]
+		},
+		"sticky": {
+			"type": "boolean",
+			"label": "Keep plan names in view",
+			"default": false,
+			"group": "Comparison",
+			"description": "Keep the headings above a long list as visitors scroll on a large screen."
 		}
 	},
 	"copyFields": [
@@ -558,7 +614,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -582,7 +642,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -746,6 +810,23 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Feature detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "features"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Plan values",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -784,6 +865,19 @@
 				},
 				"four": {
 					"label": "Fourth plan"
+				}
+			}
+		},
+		"values": {
+			"label": "Inclusions",
+			"prop": "variant_values",
+			"default": "icons",
+			"options": {
+				"icons": {
+					"label": "Ticks and dashes"
+				},
+				"words": {
+					"label": "Words"
 				}
 			}
 		}

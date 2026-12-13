@@ -66,5 +66,39 @@
       "label": "サンプルの数字：最初のご相談から公開まで",
       "footnote": "例示用です。実際に約束できる期間に置き換えてください。"
     }
-  }
+  },
+  "paper-size": {
+    "variants": { "tone": "default", "layout": "value" },
+    "props": {
+      "value": "12",
+      "unit": "sheets",
+      "label": "Paper for each workshop place",
+      "footnote": "Six for proofing and six for the final run.",
+      "sourceLink": { "type": "url", "target": "https://example.com/materials" },
+      "emphasis": true
+    }
+  },
+  "lead-label": {
+    "variants": { "tone": "inverse", "layout": "label" },
+    "props": {
+      "value": "12",
+      "unit": "sheets",
+      "label": "Paper for each workshop place",
+      "footnote": "Six for proofing and six for the final run.",
+      "sourceLink": { "type": "url", "target": "https://example.com/materials" },
+      "emphasis": true
+    }
+  },
+  "long-value": {
+    "variants": { "tone": "muted" },
+    "props": { "label": "File reference", "value": "2026/LettersAndNumbers/Edition042", "unit": "", "footnote": "Second print run, archive box 4." }
+  },
+  "value-only": { "props": { "value": "01", "label": "", "unit": "", "footnote": "" } },
+  "missing-value": { "props": { "value": "", "label": "Next edition in production", "unit": "books", "footnote": "" } },
+  "empty": { "props": { "value": "", "unit": "hours", "label": "", "footnote": "" } },
+  "small-type": {
+    "props": { "value": "04", "unit": "inks", "label": "Two spot colours on each side", "footnote": "" },
+    "overrides": { "figure": { "base": { "var:scale": 60 } } }
+  },
+  "large-type": { "props": { "unit": "sheets", "value": "12" }, "overrides": { "figure": { "base": { "var:scale": 125 } } } }
 }

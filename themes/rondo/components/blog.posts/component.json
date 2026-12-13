@@ -1,8 +1,8 @@
 {
 	"componentId": "blog.posts",
 	"contractVersion": 1,
-	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"name": "Posts and projects",
+	"description": "Show recent work or journal entries from a collection. Choose a stepped grid, a large first project, alternating spreads, one wide print followed by two small ones, or a numbered index. Entries without covers can still be listed. On an entry page the list leaves out the current piece.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -30,7 +30,10 @@
 		"archive",
 		"masonry",
 		"featured first",
-		"text only"
+		"text only",
+		"portfolio",
+		"projects",
+		"selected work"
 	],
 	"icon": "layout-grid",
 	"properties": {
@@ -86,7 +89,7 @@
 			"type": "string",
 			"label": "Collection",
 			"default": "",
-			"description": "The collection’s ID, such as \"posts\". Empty: the blog, or on an entry’s page, that entry’s collection.",
+			"description": "Choose a collection. Leave it empty for the blog or, on an entry page, that entry’s own collection.",
 			"group": "Entries shown"
 		},
 		"category": {
@@ -131,7 +134,30 @@
 				}
 			],
 			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
-			"group": "Layout options"
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "featured"
+					}
+				}
+			]
 		},
 		"imageShape": {
 			"type": "enum",
@@ -163,8 +189,24 @@
 					"label": "Portrait (3:4)"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
-			"group": "Layout options"
+			"description": "Crop covers to the same shape. The default is 4:3 in a grid or featured list, 16:9 in Standard, and 3:2 beside the words or in a set of prints.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				}
+			]
 		},
 		"showExcerpt": {
 			"type": "boolean",
@@ -194,14 +236,23 @@
 			"type": "boolean",
 			"label": "Read more",
 			"default": false,
-			"description": "The cue’s words beside each entry’s arrow, on the line above its title. The whole card follows its title’s link.",
+			"description": "Put a short label beside the arrow where space allows. The whole entry links to its page.",
 			"group": "Each entry shows"
 		},
 		"readMoreLabel": {
 			"type": "string",
 			"label": "Read more wording",
 			"default": "Read more",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -666,7 +717,7 @@
 					"label": "Alternating"
 				},
 				"prints": {
-					"label": "One wide, two beside"
+					"label": "One wide print, then two"
 				},
 				"grid": {
 					"label": "Grid"
@@ -698,5 +749,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

@@ -31,7 +31,7 @@
 	const empty = $derived(!readMap({ provider, address, latitude, longitude }));
 </script>
 
-<figure class={['so-map-block', `so-map-block--tone-${variant_tone}`, empty && `so-map-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<figure class={['so-map-block', variant_tone !== 'default' && `so-map-block--tone-${variant_tone}`, empty && `so-map-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['so-map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
@@ -69,7 +69,71 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-		opacity: 0.8;
+		overflow-wrap: anywhere;
+	}
+	/* The square frame reserves room for the provider's name as well as the work. */
+	.so-map-block :global(div:where(.so-map__frame)) {
+		border: var(--so-space-rule, 2px) solid currentColor;
+		border-radius: 0;
+	}
+	.so-map-block :global(button:where(.so-map__show)) {
+		align-items: start;
+		justify-content: end;
+		gap: var(--so-space-xs);
+		padding: var(--so-space-md);
+		text-align: start;
+	}
+	.so-map-block :global(button:where(.so-map__show:focus-visible)) {
+		outline: 3px solid currentColor;
+		outline-offset: -6px;
+	}
+	.so-map-block :global(svg:where(.so-map__icon)) {
+		width: 3rem;
+		height: 3rem;
+		padding: var(--so-space-sm);
+		border-radius: 0;
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.so-map-block :global(span:where(.so-map__label, .so-map__note)) {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		max-inline-size: 100%;
+		opacity: 1;
+	}
+	.so-map-block :global(span:where(.so-map__title)) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+	.so-map-block :global(p:where(.so-map__links)) {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+	}
+	.so-map-block :global(a:where(.so-map__directions)) {
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) {
+		.so-map-block :global(button:where(.so-map__show:hover) svg:where(.so-map__icon)) {
+			background: var(--so-color-brand-strong);
+		}
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */

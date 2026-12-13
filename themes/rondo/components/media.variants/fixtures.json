@@ -272,5 +272,107 @@
 				}
 			}
 		}
-	}
+	},
+	"thumbnails": {
+		"props": {
+			"heading": "Tern & Co.",
+			"changes": "Change the colour of the tin.",
+			"stays": "Keep the bird, the band and the type.",
+			"initialItem": 2,
+			"items": [
+				{
+					"id": "blue",
+					"label": "Blue tin",
+					"image": { "assetId": "@media:ar-tern-blue", "alt": "The front of a pale blue tea tin: the black tern, the name and a slanted cobalt block" }
+				},
+				{
+					"id": "cream",
+					"label": "Cream tin",
+					"image": { "assetId": "@media:ar-tern-cream", "alt": "The front of a cream tea tin: the black tern, the name and a slanted red block" }
+				},
+				{
+					"id": "red",
+					"label": "Red tin",
+					"image": { "assetId": "@media:ar-tern-red", "alt": "The front of a red tea tin: the black tern, the name and a slanted dark red block" }
+				}
+			]
+		},
+		"variants": { "layout": "thumbnails", "format": "square", "tone": "brand" }
+	},
+	"wide": {
+		"props": {
+			"heading": "After hours",
+			"changes": "Change the source of light.",
+			"stays": "Hold the horizon on the same line.",
+			"items": [
+				{
+					"id": "fc-ferry",
+					"label": "Crossing",
+					"image": { "assetId": "@media:fc-ferry", "alt": "A small ferry crossing misty water at dawn with a deckhand in a yellow coat coiling rope" }
+				},
+				{
+					"id": "fc-tidewater",
+					"label": "Tidewater",
+					"image": { "assetId": "@media:fc-tidewater", "alt": "Crates of fish on ice at a harbour market stall at sunrise, a vendor weighing a fish" }
+				},
+				{ "id": "fc-kiln", "label": "Kiln", "image": { "assetId": "@media:fc-kiln", "alt": "A potter’s hands lifting a glowing bowl from a kiln" } },
+				{
+					"id": "fc-nightshift",
+					"label": "Night shift",
+					"image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" }
+				}
+			],
+			"initialItem": 6
+		},
+		"variants": { "layout": "names", "format": "wide", "tone": "inverse" }
+	},
+	"lineup": {
+		"props": {
+			"items": [
+				{ "id": "essays", "label": "Essays", "image": { "assetId": "@media:ar-saltmarsh-essays", "alt": "Black letter on bone" } },
+				{ "id": "notes", "label": "Field notes", "image": { "assetId": "@media:ar-saltmarsh-notes", "alt": "Black letter on green" } },
+				{ "id": "memoir", "label": "The memoir", "image": { "assetId": "@media:ar-saltmarsh-memoir", "alt": "Black letter on rust" } },
+				{ "id": "blue", "label": "Blue tin", "image": { "assetId": "@media:ar-tern-blue", "alt": "Black tern on blue" } },
+				{ "id": "cream", "label": "Cream tin", "image": { "assetId": "@media:ar-tern-cream", "alt": "Black tern on cream" } },
+				{ "id": "red", "label": "Red tin", "image": { "assetId": "@media:ar-tern-red", "alt": "Black tern on red" } }
+			]
+		},
+		"variants": { "layout": "lineup", "format": "book", "tone": "default" }
+	},
+	"unnamed": {
+		"props": {
+			"items": [
+				{ "id": "empty", "label": "empty" },
+				{ "id": "essays", "label": "", "image": { "assetId": "@media:ar-saltmarsh-essays", "alt": "Cropped black letter on bone" } },
+				{ "id": "notes", "label": "", "image": { "assetId": "@media:ar-saltmarsh-notes", "alt": "Cropped black letter on marsh green" } },
+				{ "id": "memoir", "label": "", "image": { "assetId": "@media:ar-saltmarsh-memoir", "alt": "Cropped black letter on rust" } }
+			],
+			"heading": "",
+			"changes": "",
+			"stays": ""
+		},
+		"variants": { "layout": "thumbnails" }
+	},
+	"long-tabs": {
+		"props": {
+			"heading": "The books we take down to the water",
+			"items": [
+				{
+					"id": "long0",
+					"label": "Collected essays on the landscape of the western shore",
+					"image": { "assetId": "@media:ar-saltmarsh-essays", "alt": "Black letterform on bone" }
+				},
+				{
+					"id": "long1",
+					"label": "Field notes from a winter at the saltmarsh observatory",
+					"image": { "assetId": "@media:ar-saltmarsh-notes", "alt": "Black letterform on green" }
+				},
+				{ "id": "long2", "label": "The memoir", "image": { "assetId": "@media:ar-saltmarsh-memoir", "alt": "Cropped black letter on rust" } }
+			]
+		},
+		"variants": { "layout": "thumbnails", "tone": "brand" }
+	},
+	"text-alone": { "props": { "items": [], "heading": "Before the first print", "changes": "Set the type at the final size.", "stays": "" } },
+	"no-content": { "props": { "items": [], "heading": "", "stays": "", "changes": "" } },
+	"empty-images": { "props": { "items": [ { "id": "a", "label": "A" }, { "id": "b", "label": "B" } ] } }
 }

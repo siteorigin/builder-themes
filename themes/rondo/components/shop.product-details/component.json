@@ -2,7 +2,7 @@
 	"componentId": "shop.product-details",
 	"contractVersion": 1,
 	"name": "Product details",
-	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns.",
+	"description": "A product on a low colour step, with the selected price, options and stock under a rule. Use the built-in controls or arrange your own blocks in either column.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -72,7 +72,16 @@
 					"label": "Swatches"
 				}
 			],
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"showVendor": {
 			"type": "boolean",
@@ -83,13 +92,133 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
+		"thumbnailPosition": {
+			"type": "enum",
+			"label": "Thumbnail position",
+			"default": "below",
+			"options": [
+				{
+					"value": "below",
+					"label": "Below"
+				},
+				{
+					"value": "beside",
+					"label": "Beside"
+				}
+			],
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showThumbnails",
+						"equals": false
+					}
+				}
+			]
+		},
+		"fitImage": {
+			"type": "boolean",
+			"label": "Keep the whole picture",
+			"default": false,
+			"description": "Fit the entire work inside the frame, with space around it when the shapes differ.",
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
+		"showStep": {
+			"type": "boolean",
+			"label": "Colour step under the picture",
+			"default": true,
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
+		"showCompareAt": {
+			"type": "boolean",
+			"label": "Show the original price on sale",
+			"default": true,
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"showQuantity": {
 			"type": "boolean",
 			"label": "Show quantity",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
+		},
+		"quantityLabel": {
+			"type": "string",
+			"label": "Quantity label",
+			"default": "",
+			"maxLength": 100,
+			"description": "The name read aloud for the quantity field. Leave blank for the site’s own wording.",
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				}
+			]
 		},
 		"showDescription": {
 			"type": "boolean",
@@ -101,7 +230,16 @@
 			"label": "Add to cart label",
 			"default": "",
 			"group": "Built-in arrangement",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -160,7 +298,7 @@
 					"css": "--product-split",
 					"kind": "number",
 					"label": "Gallery width",
-					"description": "How many of twelve columns the gallery takes beside the details in the split layout, from tablet up; the details take the rest.",
+					"description": "The picture’s share of twelve columns when there is room for both columns. The text uses the remaining space.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -322,11 +460,11 @@
 	"slots": {
 		"gallery": {
 			"label": "Gallery column",
-			"description": "Shown with your own gallery or your own blocks."
+			"description": "Choose Your own gallery or Your own blocks to place a Product gallery here. Leave it empty for a text-only product."
 		},
 		"details": {
 			"label": "Details column",
-			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
+			"description": "Add notes before the description. In Your own blocks, place Product price, Variant selector and Add to cart here to make a custom order form."
 		}
 	},
 	"variantAxes": {

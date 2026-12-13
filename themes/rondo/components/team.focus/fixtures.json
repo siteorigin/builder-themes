@@ -135,5 +135,242 @@
 		"variants": {
 			"tone": "inverse"
 		}
-	}
+	},
+	"one": {
+		"props": {
+			"heading": "",
+			"people": [
+				{
+					"id": "ines",
+					"image": { "assetId": "@media:fc-focus-ines", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-ines-tall", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"name": "Ines Duarte",
+					"role": "Director and editor",
+					"bio": "Directs the interviews and cuts most of the films. Leaves the camera running after the answer.",
+					"link": { "type": "email", "target": "studio@example.com" }
+				}
+			]
+		},
+		"variants": { "tone": "default", "layout": "focus" }
+	},
+	"stills": {
+		"props": {
+			"heading": "On set",
+			"people": [
+				{
+					"id": "ines",
+					"image": { "assetId": "@media:fc-focus-ines", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-ines-tall", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"name": "Ines Duarte",
+					"role": "Director and editor",
+					"bio": "Directs the interviews and cuts most of the films. Leaves the camera running after the answer.",
+					"link": { "type": "url", "target": "https://example.com/crew/ines" }
+				},
+				{
+					"id": "kofi",
+					"image": { "assetId": "@media:fc-focus-kofi", "alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-kofi-tall", "alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus" },
+					"name": "Kofi Mensah",
+					"role": "Producer",
+					"bio": "Works out what we can shoot, where, and what it will cost. Replies to your brief.",
+					"link": { "type": "url", "target": "https://example.com/crew/kofi" }
+				},
+				{
+					"id": "lena",
+					"image": { "assetId": "@media:fc-focus-lena", "alt": "Three people filming in a dark boat workshop, Lena Voss in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-lena-tall", "alt": "Three people filming in a dark boat workshop, Lena Voss in focus" },
+					"name": "Lena Voss",
+					"role": "Director of photography",
+					"bio": "Looks at the light in the room before opening the kit.",
+					"link": { "type": "url", "target": "https://example.com/crew/lena" }
+				}
+			]
+		},
+		"variants": { "layout": "still", "tone": "muted" }
+	},
+	"mixed-crops": {
+		"props": {
+			"people": [
+				{
+					"id": "ines",
+					"image": { "assetId": "@media:fc-focus-ines", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-ines-tall", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"name": "Ines Duarte",
+					"role": "Director and editor",
+					"bio": "Directs the interviews and cuts most of the films. Leaves the camera running after the answer.",
+					"link": { "type": "url", "target": "https://example.com/crew/ines" }
+				},
+				{
+					"id": "kofi",
+					"image": null,
+					"phoneImage": { "assetId": "@media:fc-focus-kofi-tall", "alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus" },
+					"name": "Kofi Mensah",
+					"role": "Producer",
+					"bio": "Works out what we can shoot, where, and what it will cost. Replies to your brief.",
+					"link": { "type": "url", "target": "https://example.com/crew/kofi" }
+				},
+				{
+					"id": "lena",
+					"image": { "assetId": "@media:fc-focus-lena", "alt": "Three people filming in a dark boat workshop, Lena Voss in focus" },
+					"phoneImage": null,
+					"name": "Lena Voss",
+					"role": "Director of photography",
+					"bio": "Looks at the light in the room before opening the kit.",
+					"link": { "type": "url", "target": "https://example.com/crew/lena" }
+				}
+			]
+		},
+		"variants": { "tone": "inverse", "layout": "focus" },
+		"overrides": { "container": { "base": { "var:pictureHeight": 70, "var:nameShare": 4 } } }
+	},
+	"missing": {
+		"props": {
+			"heading": "Behind the camera",
+			"people": [
+				{
+					"id": "ines",
+					"image": { "assetId": "@media:fc-focus-ines", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-ines-tall", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"name": "Ines Duarte",
+					"role": "Director and editor",
+					"bio": "Directs the interviews and cuts most of the films. Leaves the camera running after the answer."
+				},
+				{
+					"id": "kofi",
+					"image": null,
+					"phoneImage": null,
+					"name": "Kofi Mensah",
+					"role": "Producer",
+					"bio": "Works out what we can shoot, where, and what it will cost. Replies to your brief."
+				},
+				{
+					"id": "lena",
+					"image": { "assetId": "@media:fc-focus-lena", "alt": "Three people filming in a dark boat workshop, Lena Voss in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-lena-tall", "alt": "Three people filming in a dark boat workshop, Lena Voss in focus" },
+					"name": "Lena Voss",
+					"role": "Director of photography",
+					"bio": "Looks at the light in the room before opening the kit."
+				}
+			]
+		}
+	},
+	"tall-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "ines",
+					"image": null,
+					"phoneImage": { "assetId": "@media:fc-focus-ines-tall", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"name": "Ines Duarte",
+					"role": "Director and editor",
+					"bio": "Directs the interviews and cuts most of the films. Leaves the camera running after the answer."
+				},
+				{
+					"id": "kofi",
+					"image": null,
+					"phoneImage": { "assetId": "@media:fc-focus-kofi-tall", "alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus" },
+					"name": "Kofi Mensah",
+					"role": "Producer",
+					"bio": "Works out what we can shoot, where, and what it will cost. Replies to your brief."
+				}
+			]
+		},
+		"overrides": { "container": { "base": { "var:pictureHeight": 45, "var:nameShare": 8 } } }
+	},
+	"partial": {
+		"props": {
+			"people": [
+				{ "id": "none", "name": "", "role": "", "bio": "" },
+				{ "id": "copy", "name": "", "role": "Sound editor", "bio": "Joined the crew on our first short." },
+				{
+					"id": "kofi",
+					"image": { "assetId": "@media:fc-focus-kofi", "alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-kofi-tall", "alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus" },
+					"name": "Kofi Mensah",
+					"role": "Producer",
+					"bio": "Works out what we can shoot, where, and what it will cost. Replies to your brief."
+				},
+				{
+					"id": "pic",
+					"name": "",
+					"role": "",
+					"bio": "",
+					"image": { "assetId": "@media:fc-focus-lena", "alt": "Three people filming in a dark boat workshop, Lena Voss in focus" }
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": { "tone": "muted" },
+		"props": {
+			"heading": "فريق العمل",
+			"people": [
+				{
+					"id": "ines",
+					"image": { "assetId": "@media:fc-focus-ines", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-ines-tall", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"name": "إينيس",
+					"role": "مخرجة",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/crew/0" }
+				},
+				{
+					"id": "kofi",
+					"image": { "assetId": "@media:fc-focus-kofi", "alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-kofi-tall", "alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus" },
+					"name": "كوفي",
+					"role": "منتج",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/crew/1" }
+				},
+				{
+					"id": "lena",
+					"image": { "assetId": "@media:fc-focus-lena", "alt": "Three people filming in a dark boat workshop, Lena Voss in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-lena-tall", "alt": "Three people filming in a dark boat workshop, Lena Voss in focus" },
+					"name": "لينا",
+					"role": "مديرة التصوير",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/crew/2" }
+				}
+			]
+		}
+	},
+	"six": {
+		"props": {
+			"heading": "A bigger crew",
+			"people": [
+				{
+					"id": "ines",
+					"image": { "assetId": "@media:fc-focus-ines", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-ines-tall", "alt": "Three people filming in a dark boat workshop, Ines Duarte in focus" },
+					"name": "Ines Duarte",
+					"role": "Director and editor",
+					"bio": "Directs the interviews and cuts most of the films. Leaves the camera running after the answer."
+				},
+				{
+					"id": "kofi",
+					"image": { "assetId": "@media:fc-focus-kofi", "alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-kofi-tall", "alt": "Three people filming in a dark boat workshop, Kofi Mensah in focus" },
+					"name": "Kofi Mensah",
+					"role": "Producer",
+					"bio": "Works out what we can shoot, where, and what it will cost. Replies to your brief."
+				},
+				{
+					"id": "lena",
+					"image": { "assetId": "@media:fc-focus-lena", "alt": "Three people filming in a dark boat workshop, Lena Voss in focus" },
+					"phoneImage": { "assetId": "@media:fc-focus-lena-tall", "alt": "Three people filming in a dark boat workshop, Lena Voss in focus" },
+					"name": "Lena Voss",
+					"role": "Director of photography",
+					"bio": "Looks at the light in the room before opening the kit."
+				},
+				{ "id": "extra0", "name": "Rosa", "role": "Sound", "bio": "", "link": { "type": "email", "target": "studio@example.com" } },
+				{ "id": "extra1", "name": "Noah", "role": "Light", "bio": "", "link": { "type": "email", "target": "studio@example.com" } },
+				{ "id": "extra2", "name": "Mira", "role": "Wardrobe", "bio": "", "link": { "type": "email", "target": "studio@example.com" } }
+			]
+		}
+	},
+	"cleared": { "props": { "heading": "", "people": [] } }
 }

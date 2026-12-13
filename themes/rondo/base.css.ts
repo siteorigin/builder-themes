@@ -1,6 +1,6 @@
 /* Rondo's base stylesheet: the shared primitives, drawn square, in ink and one violet, with a lime selection. */
 /** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
-const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'h4', 'lead', 'body', 'small', 'eyebrow', 'stat'];
+const TEXT_STYLES = ['display', 'poster', 'h1', 'h2', 'h3', 'h4', 'subhead', 'lead', 'body', 'small', 'eyebrow', 'stat', 'button'];
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
 const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '])`;
 
@@ -126,14 +126,17 @@ p { text-wrap: pretty; }
    only, so printing shows each panel; an id no element has (#so-print) outweighs a placement's own styles. */
 @media not print { .so-js .so-state-off:not(#so-print) { display: none !important; } }
 .so-js .so-choice-off:not(#so-print) { display: none !important; }
-/* Arabic, Hebrew and other right-to-left scripts join their letters: tracking pulls them apart and capitals mean
-   nothing, so every text style drops both. Chinese, Japanese and Korean take no Latin tracking either, and their
-   eyebrows step up a size, since those glyphs are small at 12px. Set on the text tokens, so every component follows. */
-:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) {
+/* The tight Latin display settings crowd connected and full-width scripts. Keep the chosen sizes, including
+   the full-size eyebrow, and give tall glyphs and diacritics room on the next line. */
+/* Exported selectors can infer :dir() from the language. Use the explicit direction for geometry,
+   including a header or footer that stays in its own language above a translated page. */
+:root:is([dir='rtl'], :dir(rtl), :lang(zh), :lang(ja), :lang(ko)) {
   ${TEXT_STYLES.map((t) => `--so-text-${t}-tracking: 0;`).join(' ')}
+  --so-text-display-line-height: 1.2; --so-text-poster-line-height: 1.2; --so-text-stat-line-height: 1.2;
+  --so-text-h1-line-height: 1.25; --so-text-h2-line-height: 1.25; --so-text-subhead-line-height: 1.25;
+  --so-text-h3-line-height: 1.3; --so-text-h4-line-height: 1.35; --so-text-button-line-height: 1.4;
 }
-:root:dir(rtl) { ${TEXT_STYLES.map((t) => `--so-text-${t}-transform: none;`).join(' ')} }
-:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) { --so-text-eyebrow-size: 0.8125rem; }
+:root:is([dir='rtl'], :dir(rtl)) { ${TEXT_STYLES.map((t) => `--so-text-${t}-transform: none;`).join(' ')} }
 /* Headings in Chinese, Japanese and Korean break only where a line may; Korean keeps its words whole. */
 :is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, h5, h6) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, h4, h5, h6, p) { word-break: keep-all; }
@@ -160,20 +163,20 @@ address, cite { font-style: normal; }
 :where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
-:focus-visible { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; border-radius: 0; }
+:focus-visible { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
 /* A light button only ever sits on a solid field, so its ring is drawn in the field's own text colour, even on a
    panel that set its ground directly rather than through a section tone. */
-.so-btn--light:focus-visible { outline-color: var(--so-surface-ink, var(--so-color-on-brand)); }
+.so-btn--light:where(:focus-visible) { outline-color: var(--so-surface-ink, var(--so-color-on-brand)); }
 ::selection { background: var(--so-color-accent); color: var(--so-color-inverse); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
-.so-skip-link { position: absolute; inset-inline-start: 12px; top: 12px; transform: translateY(calc(-100% - 24px)); z-index: 100; padding: 10px 16px; border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); text-decoration: none; }
+.so-skip-link { position: absolute; inset-inline-start: var(--so-space-sm); top: var(--so-space-sm); transform: translateY(calc(-100% - 2 * var(--so-space-sm))); z-index: 100; padding: var(--so-space-sm) var(--so-space-md); border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); text-decoration: none; }
 .so-skip-link:focus { transform: none; }
 
 .so-rich > * + * { margin-top: 1em; }
 /* Inline links take the surrounding text colour, so they stay readable on every section tone. */
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
-.so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
+@media (hover: hover) { .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 /* An entry's own text: the Builder sets its subheads at the h2 size with two classes; Rondo's subhead scale and
    spacing hold there too (the id-free :not() lifts it past the Builder's rule wherever its stylesheet lands). */
 .so-rich.so-article-body h2:not(#so-print) { margin-top: 1.6em; font-family: var(--so-text-h3-family); font-size: calc(var(--so-text-h3-size) * 1.3); line-height: 1.1; font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h2-tracking); }
@@ -192,10 +195,10 @@ ${SURFACES}
 
 .so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1.5px, 0.08em); text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
-:is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
+@media (hover: hover) { :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
-.so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { :where(a[href], button:enabled).so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
 :where(button.so-plain-link) { color: inherit; }
@@ -213,7 +216,7 @@ ${SURFACES}
   background: rgb(15 15 18 / 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
   pointer-events: none; transition: background-color 160ms ease;
 }
-.so-action--image:hover::after { background-color: rgb(15 15 18 / 0.82); }
+@media (hover: hover) { .so-action--image:hover::after { background-color: rgb(15 15 18 / 0.82); } }
 
 /* A component's dialog or drawer (where each one sits is the generated components stylesheet's): the page's own
    colours and type on a raised surface over a dimmed page, whatever section it sits in (see SURFACES). A drawer runs to
@@ -243,7 +246,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   background: rgb(255 255 255 / 0.12); color: inherit; cursor: pointer;
 }
 .so-viewer__close { justify-self: end; }
-.so-viewer__close:hover, .so-viewer__step:hover { background: rgb(255 255 255 / 0.24); }
+@media (hover: hover) { .so-viewer__close:hover, .so-viewer__step:hover { background: rgb(255 255 255 / 0.24); } }
 .so-viewer svg { width: min(1.4rem, 28px); height: min(1.4rem, 28px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .so-viewer :focus-visible { outline-color: #fff; }
 /* The caption takes at most half the figure and scrolls within it, so a long caption never squeezes the photo away. */
@@ -257,40 +260,48 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: var(--so-viewer-nav-gap); }
 .so-viewer__step { flex: none; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
-.so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
+[dir='rtl'] .so-viewer__step svg { transform: scaleX(-1); }
 .so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 @media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
 
 /* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
-  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: var(--so-radius-sm);
-  border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: none; color: var(--so-surface-ink, currentColor);
+  display: grid; place-items: center; width: max(44px, 2.75rem); height: max(44px, 2.75rem); padding: 0; border-radius: var(--so-radius-sm);
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent); background: none; color: var(--so-surface-ink, currentColor);
   transition: border-color 160ms ease, background-color 160ms ease;
 }
-.so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
+@media (hover: hover) { .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); } }
 
-/* A list's category filter: a row of pills above its items, the one chosen filled in. Disabled until the page's script
-   runs, they look the same, so nothing moves when they start working. */
-/* A collection's search and filters (drawn by the Builder): labels, square controls with a clear edge, and a
-   checked box filled with a square of the action colour, Rondo's marker. The :not() lifts each rule past the
-   Builder's own scoped styles. */
+/* The Builder draws the collection controls. Keep its label and input together and the 20 px square aligned with
+   the legend. The input reaches a finger's width around it, taking at most the space between options. */
 .so-browse__label:not(#so-print) { font-family: var(--so-text-eyebrow-family); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform, none); }
 .so-browse__option:not(#so-print) { gap: var(--so-space-sm); cursor: pointer; }
-/* A fingertip tall on a phone or any touch screen (44 px), like the other controls. */
-@media (max-width: 767.98px), (any-pointer: coarse) { .so-browse__option:not(#so-print) { display: inline-flex; align-items: center; min-height: 44px; } }
 .so-browse__option input[type='checkbox']:not(#so-print) {
-  appearance: none; flex: none; width: 1.25rem; height: 1.25rem; margin: 0; border: 1px solid var(--so-color-text);
-  border-radius: 0; background: var(--so-color-background); cursor: pointer;
+  display: grid; place-items: center; appearance: none; flex: none;
+  width: max(44px, 2.75rem); height: max(44px, 2.75rem);
+  margin: 0; margin-inline: max(-0.75rem, calc(-1 * var(--so-space-sm)));
+  padding: 0; border: none; border-radius: 0; background: transparent; cursor: pointer;
 }
-.so-browse__option input[type='checkbox']:not(#so-print):checked { border-color: var(--so-color-brand); background: var(--so-color-brand); box-shadow: inset 0 0 0 3px var(--so-color-background); }
-.so-browse__option input[type='checkbox']:not(#so-print):focus-visible { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
-@media (forced-colors: active) { .so-browse__option input[type='checkbox']:not(#so-print) { appearance: auto; } }
+.so-browse__option input[type='checkbox']::before {
+  content: ''; width: 1.25rem; height: 1.25rem;
+  border: 1px solid var(--so-color-text); background: var(--so-color-background);
+}
+.so-browse__option input[type='checkbox']:checked::before {
+  border-color: var(--so-color-brand); background: var(--so-color-brand);
+  box-shadow: inset 0 0 0 3px var(--so-color-background);
+}
+.so-browse__option input[type='checkbox']:focus-visible { outline-offset: -6px; }
+@media (forced-colors: active) {
+  .so-browse__option input[type='checkbox']:not(#so-print) { appearance: auto; width: 1.25rem; height: 1.25rem; margin: 0; outline-offset: 3px; }
+  .so-browse__option input[type='checkbox']::before { content: none; }
+}
 .so-browse__input:not(#so-print), .so-browse__button:not(#so-print) { border: 1px solid var(--so-color-text); border-radius: var(--so-radius-sm); }
 .so-browse__button:not(#so-print):disabled { border-color: var(--so-color-border); }
 /* Clearing nothing does nothing: the reset shows once a filter is set, rather than floating greyed beside the options. */
 .so-browse__button:not(#so-print, .so-browse__more):disabled { display: none; }
-.so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
+/* Category filters keep their size as the page becomes interactive. */
+.so-filter { display: flex; flex-wrap: wrap; gap: var(--so-space-xs); margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
   display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-sm);
   border: 1px solid color-mix(in srgb, currentColor 55%, transparent); background: none; color: inherit; font: inherit;
@@ -300,7 +311,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-filter__pill:disabled { cursor: default; }
 /* At phone width, and wherever there is a touch screen, each pill is a fingertip tall (WCAG 2.5.5's 44 px). */
 @media (max-width: 767.98px), (any-pointer: coarse) { .so-filter__pill { min-width: 44px; min-height: max(44px, 2.5rem); } }
-.so-filter__pill:not([aria-pressed='true']):not(:disabled):hover { border-color: currentColor; }
+@media (hover: hover) { .so-filter__pill:not([aria-pressed='true']):not(:disabled):hover { border-color: currentColor; } }
 .so-filter__pill[aria-pressed='true'] {
   border-color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand));
 }
@@ -309,7 +320,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   /* None of a secondary button's heavier edge to give, unless it is one: never inherited from a button around it. */
   --so-btn-edge-give: 0px;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
-  min-height: 52px; padding: 0.78em 1.5em;
+  min-height: 52px; max-width: 100%; padding: 0.78em 1.5em;
   border: 1px solid transparent; border-radius: var(--so-radius-button);
   /* Site styles > Buttons: the label's type, and with its size the padding, which is in em. */
   font-family: var(--so-text-button-family); font-size: var(--so-text-button-size); font-weight: var(--so-text-button-weight);
@@ -326,15 +337,16 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :where(.so-btn:not(.so-header__cta)) { width: fit-content; }
 /* Colours come from --so-btn-bg / --so-btn-fg, which the generator sets wherever a button's colours are styled
    (resetting --so-btn-bg-hover), so the hover state follows the colour actually shown. */
-:is(a, button).so-btn:active { transform: scale(0.98); transition-duration: 80ms; }
+:is(a, button).so-btn:where(:not(:disabled, [aria-disabled='true'])):active { transform: scale(0.98); transition-duration: 80ms; }
+.so-btn:disabled, .so-btn[aria-disabled='true'] { cursor: default; }
 /* Pressing still answers with its colour, without the movement. */
-@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:where(:not(:disabled, [aria-disabled='true'])):active { transform: none; } }
 .so-btn--primary {
   /* A solid field and the header may each have an action colour of their own (--so-surface-action). */
   --so-btn-bg: var(--so-surface-action, var(--so-surface-ink, var(--so-color-brand))); --so-btn-fg: var(--so-surface-action-text, var(--so-surface-ink-text, var(--so-color-on-brand)));
   --so-btn-bg-hover: var(--so-surface-action-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong)));
 }
-:is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
+@media (hover: hover) { :is(a, button).so-btn--primary:where(:not(:disabled, [aria-disabled='true'])):hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); } }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
    its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
    colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
@@ -350,7 +362,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   padding: max(0px, calc(0.78em - var(--so-btn-edge-give))) max(0px, calc(1.5em - var(--so-btn-edge-give)));
 }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
-:is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
+@media (hover: hover) { :is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
@@ -358,12 +370,12 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* The nudge is movement, so it stays still for a visitor who asks for reduced motion; the colour change still shows. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:where(:not(:disabled, [aria-disabled='true'])):hover::after { inset-inline-start: 3px; } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
-.so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
+[dir='rtl'] .so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *))::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-surface-action, var(--so-surface-ink, var(--so-color-field-action))); --so-btn-fg: var(--so-surface-action-text, var(--so-surface-ink-text, var(--so-color-on-field-action))); --so-btn-bg-hover: var(--so-surface-action-hover, var(--so-surface-ink-hover, color-mix(in srgb, var(--so-color-field-action) 88%, var(--so-color-field)))); }
-:is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); }
+@media (hover: hover) { :is(a, button).so-btn--light:where(:not(:disabled, [aria-disabled='true'])):hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); } }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled
    button, a heavier underline on a text button or link. After the buttons' own rules, which they
    would otherwise lose to; a component's own styles for it still win. */
@@ -511,4 +523,74 @@ ${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + sectio
 
 /** Rondo's base stylesheet: reset, document defaults and shared primitive styles. */
 export const RONDO_BASE_CSS = `/* Rondo theme base styles */
-${SHARED_BASE_CSS}`;
+${SHARED_BASE_CSS}
+
+/* The Builder supplies the recovery copy, Home link, optional search and suggested pages.
+   Set them on the same edge as the header. The status code sits on the last step. */
+.so-not-found {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.so-not-found .so-not-found__inner.so-container {
+  max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+  gap: var(--so-space-lg);
+}
+section.so-not-found .so-not-found__heading {
+  max-inline-size: 10em;
+  font-size: var(--so-text-display-size);
+  line-height: var(--so-text-display-line-height);
+  letter-spacing: var(--so-text-display-tracking);
+  font-weight: var(--so-text-display-weight);
+  font-family: var(--so-text-display-family);
+  font-feature-settings: var(--so-text-display-features, normal);
+  font-variation-settings: var(--so-text-display-variations, normal);
+  text-transform: var(--so-text-display-transform);
+}
+.so-not-found .so-not-found__message { max-inline-size: 28em; }
+.so-not-found .so-not-found__search { max-inline-size: 32em; }
+.so-not-found .so-not-found__search-input { min-block-size: 44px; }
+section.so-not-found .so-not-found__links { border-block-start: var(--so-space-rule) solid currentColor; padding-block-start: var(--so-space-xs); }
+.so-not-found__links a {
+  display: inline-flex; align-items: center;
+  min-block-size: 44px; min-inline-size: 44px;
+  color: var(--so-color-brand); text-underline-offset: 0.2em;
+}
+@media screen {
+  :root section.so-not-found { padding-block-end: 0; }
+  .so-not-found::after {
+    --rise: min(var(--so-space-step), 8vw);
+    content: '';
+    content: '404' / '';
+    justify-self: end; align-self: end;
+    inline-size: 78%;
+    padding-block: calc(2 * var(--rise) + var(--so-space-md)) var(--so-space-lg);
+    margin-block-start: var(--so-space-xl);
+    background: var(--so-color-field); color: var(--so-color-on-field);
+    clip-path: polygon(0 calc(2 * var(--rise)), 33.33% calc(2 * var(--rise)), 33.33% var(--rise), 66.67% var(--rise), 66.67% 0, 100% 0, 100% 100%, 0 100%);
+    font-family: var(--so-text-display-family);
+    font-weight: var(--so-text-display-weight);
+    font-size: min(32vw, calc(3 * var(--so-text-display-size)));
+    letter-spacing: var(--so-text-display-tracking);
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+  }
+  [dir='rtl'] .so-not-found::after {
+    clip-path: polygon(0 0, 33.33% 0, 33.33% var(--rise), 66.67% var(--rise), 66.67% calc(2 * var(--rise)), 100% calc(2 * var(--rise)), 100% 100%, 0 100%);
+  }
+}
+@media screen and (min-width: 768px) {
+  .so-not-found .so-not-found__inner.so-container {
+    grid-area: 1 / 1;
+    padding-inline-end: calc(min(42%, var(--so-container-content) / 2) + var(--so-container-gutter));
+    padding-block-end: var(--so-space-section);
+  }
+  .so-not-found::after {
+    grid-area: 1 / 1;
+    inline-size: 42%;
+    margin-block-start: 0;
+    font-size: min(18vw, calc(3 * var(--so-text-display-size)));
+  }
+}
+`;

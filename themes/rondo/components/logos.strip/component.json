@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "A ruled, numbered index of client, partner or stockist names in the label face (or their logos in one grey at one optical size) under a short label, optionally a slow ticker. Logos without an image show the name.",
+	"description": "A ruled index of clients or stockists. Fit each mark at one height or use a name. The optional ticker stays still for linked lists and visitors who prefer less motion.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -32,7 +32,8 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Company",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Shown without a picture and used as the label for a linked mark."
 				},
 				"logo": {
 					"type": "image",
@@ -41,6 +42,12 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"link": {
+					"type": "link",
+					"label": "Website or case study",
+					"description": "Adding a link keeps the whole strip still, even when Ticker is selected. Give the mark a name for screen readers.",
+					"default": null
 				}
 			},
 			"default": [
@@ -102,6 +109,15 @@
 					"value": "standard",
 					"label": "Standard"
 				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
+				}
 			]
 		},
 		"direction": {
@@ -116,6 +132,37 @@
 				{
 					"value": "end",
 					"label": "Toward the end"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
+				}
+			]
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the marks",
+			"group": "Layout",
+			"default": true
+		},
+		"logoColour": {
+			"type": "enum",
+			"label": "Logo colour",
+			"default": "mono",
+			"group": "Layout",
+			"options": [
+				{
+					"value": "mono",
+					"label": "Monochrome"
+				},
+				{
+					"value": "original",
+					"label": "Original colours"
 				}
 			]
 		}
@@ -243,7 +290,33 @@
 			"styleControls": [
 				"gap",
 				"justify"
-			]
+			],
+			"variables": {
+				"logoSize": {
+					"css": "--logos-size",
+					"kind": "number",
+					"label": "Logo height",
+					"description": "Scale the whole set as a percentage of the standard height.",
+					"min": 75,
+					"max": 200,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Standard",
+							"value": 100
+						},
+						{
+							"label": "Larger",
+							"value": 150
+						},
+						{
+							"label": "Double",
+							"value": 200
+						}
+					]
+				}
+			}
 		},
 		"logo": {
 			"nodeId": "logo",
@@ -308,6 +381,13 @@
 					"label": "Ticker"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"logos.name": {
+			"lacks": [
+				"logos.logo"
+			]
 		}
 	}
 }

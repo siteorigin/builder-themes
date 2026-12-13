@@ -2,7 +2,7 @@
 	"componentId": "media.video",
 	"contractVersion": 1,
 	"name": "Video",
-	"description": "One video in a widescreen frame that fits every screen, under an optional heading: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a studio tour, a product demo or a talk.",
+	"description": "A widescreen film on a low colour step. Use YouTube, Vimeo, MP4 or WebM, then add a credit and an optional transcript.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -111,12 +111,49 @@
 				}
 			],
 			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption or credit",
+			"default": "",
+			"maxLength": 360,
+			"multiline": true
+		},
+		"showStep": {
+			"type": "boolean",
+			"label": "Colour step under the film",
+			"default": true,
+			"group": "Layout"
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Write the spoken words and describe important sounds and images for people who cannot watch or hear the film.",
+			"group": "Transcript"
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60,
+			"group": "Transcript"
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Open transcript on load",
+			"default": false,
+			"group": "Transcript",
+			"description": "Let visitors read along from the start. They can still collapse the transcript."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"caption",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -177,6 +214,32 @@
 			"label": "Player",
 			"styleControls": [
 				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},

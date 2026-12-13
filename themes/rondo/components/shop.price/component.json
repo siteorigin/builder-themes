@@ -2,7 +2,7 @@
 	"componentId": "shop.price",
 	"contractVersion": 1,
 	"name": "Product price",
-	"description": "The price of the options chosen in the Product details section around it, with the regular price struck through on sale.",
+	"description": "The selected price in body or display type, with optional sale pricing. Use inside Product details.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -36,6 +36,21 @@
 				"textStyle",
 				"color"
 			]
+		}
+	},
+	"variantAxes": {
+		"size": {
+			"label": "Price size",
+			"prop": "variant_size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Body"
+				},
+				"display": {
+					"label": "Display"
+				}
+			}
 		}
 	}
 }

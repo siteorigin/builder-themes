@@ -20,6 +20,7 @@
 		note = 'Replies within two working days.',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -29,7 +30,13 @@
 		class: className = ''
 	} = $props();
 
+	// SoLink keeps an unfinished button available in Edit. Elsewhere it leaves it out, and the step
+	// for it must go too. Keep both labels marked so the editor can still flag a missing destination.
+	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const showActions = $derived((so_editing === true && hasActions) || (has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
+	const showCopy = $derived(has(lead) || showActions || has(note));
+	const showContent = $derived(has(eyebrow) || has(heading) || showCopy);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
 	/**
 	 * A heading past about ninety characters, or with a run of more than sixteen it cannot break (an address, a long
@@ -41,12 +48,12 @@
 
 <section
 	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	hidden={so_editing !== true && !showContent && !so_px?.root} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 	<div class={['hero__inner', so_o?.container]}>
 		{#if hasContent}
-			<div class={['hero__content', so_o?.content]}>
+			<div class={['hero__content', so_o?.content]} hidden={!showContent}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -58,15 +65,15 @@
 				{/if}
 				{#if has(lead) || hasActions || has(note)}
 					<!-- The ask, on a step of its own. -->
-					<div class={['hero__ask', so_o?.panel]}>
+					<div class={['hero__ask', so_o?.panel]} hidden={!showCopy}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
-							<div class={['hero__actions', so_o?.actions]}>
+							<div class={['hero__actions', so_o?.actions]} hidden={!showActions}>
 								{#if has(primaryLabel)}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
 								{#if has(secondaryLabel)}
-									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 								{/if}
 							</div>
 						{/if}
@@ -140,7 +147,7 @@
 	.hero__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-sm);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -215,7 +222,7 @@
 		align-items: stretch;
 		gap: var(--so-space-sm);
 		width: 100%;
-		margin-block-start: var(--so-space-md);
+		margin-block-start: var(--so-space-sm);
 	}
 	:where(.hero__actions) :global(.hero__primary),
 	:where(.hero__actions) :global(.hero__secondary) {
@@ -269,7 +276,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--hero-tracks), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--hero-tracks));
 			row-gap: var(--so-space-sm);
 		}
 		.hero__eyebrow,
@@ -303,7 +310,7 @@
 			padding-inline-start: var(--so-space-xl);
 			border-image-outset: 0 100vmax 0 0;
 		}
-		.hero__ask:where(:dir(rtl)):where(.hero--tone-brand *) {
+		.hero__ask:where(:global([dir='rtl'] *)):where(.hero--tone-brand *) {
 			border-image-outset: 0 0 0 100vmax;
 		}
 	}
@@ -320,5 +327,11 @@
 		:where(.hero--layout-start) .hero__ask {
 			grid-column: 1 / calc(var(--hero-half) + 1);
 		}
+	}
+
+	/* A deleted destination must leave neither an empty action row nor a coloured panel. */
+	.hero:where([hidden]),
+	.hero :where([hidden]) {
+		display: none;
 	}
 </style>

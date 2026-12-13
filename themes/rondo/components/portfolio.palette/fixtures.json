@@ -1,0 +1,195 @@
+{
+	"bag": {
+		"props": {
+			"items": [
+				{ "id": "roast", "name": "Dark roast", "hex": "#2C140A", "note": "The bakery stamp" },
+				{ "id": "paper", "name": "Kraft", "hex": "#C8965B", "note": "The paper underneath" },
+				{ "id": "flour", "name": "Flour", "hex": "#FBF3E2", "note": "Boxes and labels" },
+				{ "id": "plum", "name": "Plum", "hex": "#582443", "note": "One corner of the bag" }
+			]
+		},
+		"variants": { "layout": "stair", "tone": "default" }
+	},
+	"shop": {
+		"props": {
+			"eyebrow": "Orchard Row",
+			"heading": "Two colours for the lane",
+			"lead": "We took a leaf and a piece of enamel to the sign painter.",
+			"showRgb": true,
+			"items": [
+				{ "id": "leaf", "name": "Leaf", "hex": "#0E4526", "note": "The shop sign" },
+				{ "id": "cream", "name": "Cream", "hex": "#F3E5C8", "note": "The lettering" }
+			]
+		},
+		"variants": { "tone": "muted" }
+	},
+	"references": { "props": { "showRgb": true }, "variants": { "layout": "rows", "tone": "inverse" } },
+	"strip": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{ "id": "ink0", "name": "Ink 01", "hex": "#182239", "note": "Cloth" },
+				{ "id": "ink1", "name": "Ink 02", "hex": "#303640", "note": "Paint" },
+				{ "id": "ink2", "name": "Ink 03", "hex": "#464938", "note": "Paper" },
+				{ "id": "ink3", "name": "Ink 04", "hex": "#65613E", "note": "Cloth" },
+				{ "id": "ink4", "name": "Ink 05", "hex": "#998348", "note": "Paint" }
+			]
+		},
+		"variants": { "layout": "strip", "tone": "brand" }
+	},
+	"maximum": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{ "id": "ink0", "name": "Ink 01", "hex": "#182239", "note": "Cloth" },
+				{ "id": "ink1", "name": "Ink 02", "hex": "#303640", "note": "Paint" },
+				{ "id": "ink2", "name": "Ink 03", "hex": "#464938", "note": "Paper" },
+				{ "id": "ink3", "name": "Ink 04", "hex": "#65613E", "note": "Cloth" },
+				{ "id": "ink4", "name": "Ink 05", "hex": "#998348", "note": "Paint" },
+				{ "id": "ink5", "name": "Ink 06", "hex": "#B27235", "note": "Paper" },
+				{ "id": "ink6", "name": "Ink 07", "hex": "#D56530", "note": "Cloth" },
+				{ "id": "ink7", "name": "Ink 08", "hex": "#CB4534", "note": "Paint" },
+				{ "id": "ink8", "name": "Ink 09", "hex": "#973C43", "note": "Paper" },
+				{ "id": "ink9", "name": "Ink 10", "hex": "#792643", "note": "Cloth" },
+				{ "id": "ink10", "name": "Ink 11", "hex": "#561734", "note": "Paint" },
+				{ "id": "ink11", "name": "Ink 12", "hex": "#1E1231", "note": "Paper" }
+			],
+			"showRgb": true
+		},
+		"overrides": { "list": { "base": { "var:depth": 6 } } }
+	},
+	"single": {
+		"props": { "eyebrow": "", "heading": "", "lead": "", "items": [ { "id": "one", "name": "White", "hex": "#fff", "note": "Unprinted stock." } ] },
+		"overrides": { "list": { "base": { "var:depth": 20 } } }
+	},
+	"paper": {
+		"props": {
+			"items": [
+				{ "id": "paper", "name": "Paper", "hex": "#f6f2e9", "note": "" },
+				{ "id": "ink", "name": "White", "hex": "#FFF", "note": "" },
+				{ "id": "dark", "name": "Black", "hex": "#000000", "note": "" }
+			]
+		},
+		"variants": { "layout": "strip" }
+	},
+	"dark": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [ { "id": "a", "name": "Black", "hex": "#000", "note": "" }, { "id": "b", "name": "Charcoal", "hex": "#242424", "note": "" } ]
+		},
+		"variants": { "tone": "inverse", "layout": "rows" }
+	},
+	"empty": { "props": { "eyebrow": "", "heading": "", "lead": "", "items": [] } },
+	"incomplete": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{ "id": "skip", "name": "", "hex": "", "note": "" },
+				{ "id": "a", "name": "Mix on site", "hex": "", "note": "Choose the shade at noon." },
+				{ "id": "b", "name": "", "hex": "c36", "note": "" },
+				{ "id": "c", "name": "Working proof", "hex": "#C896", "note": "" },
+				{ "id": "d", "name": "", "hex": "", "note": "Match the sample on the left." }
+			]
+		},
+		"variants": { "layout": "rows" }
+	},
+	"codes": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"showRgb": true,
+			"items": [
+				{ "id": "sample0", "name": "Swatch 1", "hex": "#0f9", "note": "" },
+				{ "id": "sample1", "name": "Swatch 2", "hex": "304A7C", "note": "" },
+				{ "id": "sample2", "name": "Swatch 3", "hex": " #F4D3a1 ", "note": "" },
+				{ "id": "sample3", "name": "Swatch 4", "hex": "#1234", "note": "" },
+				{ "id": "sample4", "name": "Swatch 5", "hex": " #xxz ", "note": "" },
+				{ "id": "sample5", "name": "Swatch 6", "hex": "", "note": "" },
+				{ "id": "sample6", "name": "Swatch 7", "hex": "red", "note": "" },
+				{ "id": "sample7", "name": "Swatch 8", "hex": "##FED", "note": "" },
+				{ "id": "sample8", "name": "Swatch 9", "hex": "#02eaea", "note": "" }
+			]
+		}
+	},
+	"swatches": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{ "id": "roast", "name": "", "hex": "#2C140A", "note": "" },
+				{ "id": "paper", "name": "", "hex": "#C8965B", "note": "" },
+				{ "id": "flour", "name": "", "hex": "#FBF3E2", "note": "" },
+				{ "id": "plum", "name": "", "hex": "#582443", "note": "" }
+			]
+		}
+	},
+	"unbroken": {
+		"props": {
+			"eyebrow": "AverylongcolournamewithoutabreakAverylongcolournamewithoutabreakAverylongcolournamewithoutabrea",
+			"heading": "AverylongcolournamewithoutabreakAverylongcolournamewithoutabreakAverylongcolournamewithoutabreakAverylongcolournamewithoutabreak",
+			"lead": "AverylongcolournamewithoutabreakAverylongcolournamewithoutabreakAverylongcolournamewithoutabreakAverylongcolournamewithoutabreak",
+			"items": [
+				{
+					"id": "test",
+					"name": "AverylongcolournamewithoutabreakAverylongcolournamewithoutabreakAverylongcolournamewithoutabreakAverylongcolournamewithoutabreak",
+					"hex": "#fffff0",
+					"note": "AverylongcolournamewithoutabreakAverylongcolournamewithoutabreakAverylongcolournamewithoutabreakAverylongcolournamewithoutabreak"
+				},
+				{ "id": "roast", "name": "Dark roast", "hex": "#2C140A", "note": "The bakery stamp" },
+				{ "id": "paper", "name": "Kraft", "hex": "#C8965B", "note": "The paper underneath" },
+				{ "id": "flour", "name": "Flour", "hex": "#FBF3E2", "note": "Boxes and labels" },
+				{ "id": "plum", "name": "Plum", "hex": "#582443", "note": "One corner of the bag" }
+			]
+		},
+		"variants": { "tone": "brand" }
+	},
+	"long": {
+		"props": {
+			"eyebrow": "Early proofs",
+			"heading": "We started with the colour of the paper in the window at four in the afternoon.",
+			"lead": "In the first run the ink soaked right through the bag. With the next mix we could leave the mark to dry on the counter, fold the bag and hold it up to the light.",
+			"items": [
+				{
+					"id": "yellow",
+					"name": "The colour of a bread bag before the first coat of ink",
+					"hex": "#CB9859",
+					"note": "Hold it up to a north window with a piece of plain white paper behind it."
+				},
+				{ "id": "ink0", "name": "Ink 01", "hex": "#182239", "note": "Cloth" },
+				{ "id": "ink1", "name": "Ink 02", "hex": "#303640", "note": "Paint" },
+				{ "id": "ink2", "name": "Ink 03", "hex": "#464938", "note": "Paper" },
+				{ "id": "ink3", "name": "Ink 04", "hex": "#65613E", "note": "Cloth" },
+				{ "id": "ink4", "name": "Ink 05", "hex": "#998348", "note": "Paint" },
+				{ "id": "ink5", "name": "Ink 06", "hex": "#B27235", "note": "Paper" }
+			],
+			"showRgb": true
+		},
+		"variants": { "layout": "rows", "tone": "muted" }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الألوان",
+			"heading": "من الورق إلى اللافتة",
+			"lead": "أربعة ألوان من المخبز.",
+			"items": [
+				{ "id": "roast", "name": "بني داكن", "hex": "#2C140A", "note": "لختم المخبز" },
+				{ "id": "paper", "name": "ورق", "hex": "#C8965B", "note": "" },
+				{ "id": "flour", "name": "أبيض", "hex": "#FBF3E2", "note": "" },
+				{ "id": "plum", "name": "برقوق", "hex": "#582443", "note": "" }
+			],
+			"showRgb": true
+		},
+		"variants": { "tone": "inverse" }
+	}
+}

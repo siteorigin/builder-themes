@@ -21,6 +21,8 @@
 		people = [],
 		variant_tone = 'default',
 		variant_opening = 'stepped',
+		variant_layout = 'portraits',
+		portraitShape = 'auto',
 		so_text,
 		so_editing,
 		so_oi,
@@ -31,11 +33,13 @@
 		class: className = ''
 	} = $props();
 
+	const named = (person) => has(person.name) || has(person.role) || has(person.bio);
+	const rows = $derived(people.filter((person) => named(person) || (variant_layout !== 'credits' && has(person.portrait)) || so_editing === true));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Two people get a wider pair of their own rather than two thirds of a row of three. */
-	const pair = $derived(people?.length === 2);
+	const pair = $derived(variant_layout === 'portraits' && rows.length === 2);
 	/** No portrait at all yet: the initials shrink to a small square over each name instead of portrait-sized tiles. */
-	const unpictured = $derived(has(people) && people.every((person) => !has(person.portrait)));
+	const unpictured = $derived(has(rows) && rows.every((person) => !has(person.portrait)));
 	/**
 	 * Each person's name sits one level below the section's heading (Heading 6 at most); with no heading shown, they
 	 * take the level it would have had, so the page's outline skips none.
@@ -43,13 +47,14 @@
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
 	/** The monogram: the first letter of the first and last words of a name (one letter of one word), in whatever script it is written. */
 	const initials = (name) => {
-		const words = String(name ?? '').match(/[\p{L}\p{N}]+/gu) ?? [];
-		const first = (word) => Array.from(word)[0] ?? '';
-		return (words.length > 1 ? first(words[0]) + first(words[words.length - 1]) : first(words[0] ?? '')).toLocaleUpperCase();
+		const words = String(name ?? '').normalize().match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu) ?? [];
+		const first = (word) => word.match(/^.\p{M}*/u)?.[0] ?? '';
+		return (words.length > 1 ? first(words[0]) + first(words[words.length - 1]) : first(words[0] ?? '')).toUpperCase();
 	};
 </script>
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--opening-${variant_opening}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--opening-${variant_opening}`, `team--layout-${variant_layout}`, `team--shape-${portraitShape}`, so_editing === true && 'team--editing', so_o?.root, className]}
+	hidden={!hasIntro && !rows.length && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['team__intro', so_o?.intro]}>
@@ -60,33 +65,38 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['team__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(people)}
-			<ul class={['team__grid', pair && 'team__grid--pair', unpictured && 'team__grid--bare', so_o?.grid]}>
+		{#if rows.length}
+			<ul role="list" class={['team__grid', pair && 'team__grid--pair', unpictured && 'team__grid--bare', so_o?.grid]}>
 				{#each people as person (person.id)}
-					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
-						{#if has(person.portrait)}
-							<SoImage
-								image={person.portrait}
-								sizes={pair ? '(min-width: 1280px) 280px, (min-width: 1024px) 22vw, (min-width: 768px) 42vw, 112px' : '(min-width: 1280px) 400px, (min-width: 768px) 33vw, 112px'}
-								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
-							/>
-						{:else if has(initials(person.name)) || !unpictured}
-							<!-- With no name to take initials from, a pictured roster still keeps the tile, marker only, so the row stays in step. -->
-							<div class={['team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
-						{/if}
-						<!-- No name, no heading: an empty one would sit in the page's outline. Edit keeps it to type into. -->
-						{#if has(person.name) || so_editing === true}
-							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-								{#if has(person.link)}
-									<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
+					{#if rows.includes(person)}
+						<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
+							{#if variant_layout !== 'credits'}
+								{#if has(person.portrait)}
+									<div class={['team__frame', so_o?.frame, so_oi?.[person.id]?.frame]}>
+										<SoImage
+											image={person.portrait}
+											sizes={variant_layout === 'directory' ? '112px' : pair ? '(min-width: 1280px) 280px, (min-width: 1024px) 22vw, (min-width: 768px) 42vw, 112px' : '(min-width: 1280px) 400px, (min-width: 768px) 33vw, 112px'}
+											class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
+										/>
+									</div>
 								{:else}
-									<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+									<div class={['team__monogram', so_o?.monogram, so_oi?.[person.id]?.monogram]} aria-hidden="true">{initials(person.name)}</div>
 								{/if}
-							</svelte:element>
-						{/if}
-						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
-					</li>
+							{/if}
+							<!-- No name, no heading: an empty one would sit in the page's outline. Edit keeps it to type into. -->
+							{#if has(person.name) || so_editing === true}
+								<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+									{#if has(person.link)}
+										<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
+									{:else}
+										<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+									{/if}
+								</svelte:element>
+							{/if}
+							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
+							{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -127,7 +137,6 @@
 	.team__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -158,11 +167,11 @@
 	}
 	:where(.team--tone-inverse) .team__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.8;
 	}
 
 	/* Three across from tablets, every second person stepped down, so the row never sits level. */
 	.team__grid {
+		--team-drop: 100;
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		column-gap: var(--so-grid-gutter);
@@ -170,6 +179,8 @@
 		align-items: start;
 	}
 	.team__member {
+		position: relative;
+		isolation: isolate;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -186,13 +197,22 @@
 	.team__member:where(.team__grid--pair > :last-child) {
 		grid-column: 8 / span 5;
 	}
-	:where(.team__member) :global(.team__portrait),
+	:where(.team__member) .team__frame,
 	.team__monogram {
 		width: 100%;
 		aspect-ratio: 4 / 5;
 		margin-block-end: var(--so-space-sm);
+		border-radius: 0;
+	}
+	.team__frame {
+		min-width: 0;
+		overflow: clip;
+		align-self: start;
+	}
+	:where(.team__frame) :global(.team__portrait) {
+		width: 100%;
+		height: 100%;
 		object-fit: cover;
-		/* Any tighter crop keeps the upper part of the portrait, where the face is. */
 		object-position: 50% 20%;
 		border-radius: 0;
 	}
@@ -243,20 +263,36 @@
 		text-wrap: balance;
 	}
 	:where(.team__name) :global(.team__link) {
-		display: inline;
-		min-height: 0;
+		display: inline-flex;
+		align-items: center;
+		max-width: 100%;
+		min-width: min(44px, 100%);
+		min-height: 44px;
 		padding: 0;
 		color: inherit;
 		font: inherit;
 		letter-spacing: inherit;
-		text-decoration: none;
+		text-decoration: inherit;
+	}
+	/* Make the single profile link discoverable before hover and extend it over the person’s whole row. */
+	.team__name:where(:has(:global(a.team__link))) {
+		text-decoration: underline;
+		text-decoration-thickness: 0.055em;
+		text-underline-offset: 0.12em;
+	}
+	:where(.team:not(.team--editing) .team__name) :global(.team__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	.team__member:where(:has(:global(.team__link:focus-visible))) {
+		outline: var(--so-space-rule, 2px) solid currentColor;
+		outline-offset: var(--so-space-2xs);
 	}
 	@media (hover: hover) {
-		/* design-lint-allow selector-weight: a class and :hover, as heavy as the theme's own hover of a plain link (.so-plain-link:hover), which it follows, so the name keeps its closer underline */
-		:where(.team__name) :global(.team__link:hover) {
-			text-decoration: underline;
-			text-decoration-thickness: 2px;
-			text-underline-offset: 0.12em;
+		:where(.team__member:hover) .team__name:where(:has(:global(a.team__link))) {
+			text-decoration-thickness: 0.1em;
 		}
 	}
 	/* The role is a small label line. */
@@ -283,7 +319,6 @@
 	}
 	:where(.team--tone-inverse) .team__bio {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	/* On a phone each person is a ruled row under the list's heavy rule: a square portrait at the start, their name,
@@ -306,7 +341,7 @@
 			padding-block: var(--so-space-md);
 			border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 		}
-		:where(.team__member) :global(.team__portrait),
+		:where(.team__member) .team__frame,
 		.team__monogram {
 			grid-column: 1;
 			grid-row: 1 / -1;
@@ -324,24 +359,13 @@
 		}
 	}
 
-	/* At phone width, and on any touch screen, a linked name is a fingertip wide and tall however short it is (WCAG
-	   2.5.5's 44 px). */
-	@media (max-width: 767.98px), (any-pointer: coarse) {
-		:where(.team__name) :global(a.team__link) {
-			display: inline-block;
-			min-width: 44px;
-			min-height: 44px;
-			align-content: center;
-		}
-	}
-
 	/* On a tablet two across, the second stepped down a shorter way; three from desktop. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.team__grid:where(:not(.team__grid--pair)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.team__member:where(:nth-child(even)) {
-			margin-block-start: var(--so-space-xl);
+			margin-block-start: calc(var(--so-space-xl) * var(--team-drop) / 100);
 		}
 		/* An odd last person takes the whole row: the portrait on its half, their words at its foot beside it. */
 		.team__member:where(:last-child:nth-child(odd):not(:first-child)) {
@@ -352,7 +376,7 @@
 			/* The grid's own gutter. */
 			column-gap: normal;
 		}
-		:where(.team__member:last-child:nth-child(odd):not(:first-child)) :global(.team__portrait),
+		:where(.team__member:last-child:nth-child(odd):not(:first-child)) .team__frame,
 		.team__monogram:where(.team__member:last-child:nth-child(odd):not(:first-child) *) {
 			grid-column: 1;
 			grid-row: 1 / -1;
@@ -369,7 +393,7 @@
 	}
 	@media (min-width: 1024px) {
 		.team__member:where(:nth-child(even)) {
-			margin-block-start: var(--so-space-3xl);
+			margin-block-start: calc(var(--so-space-3xl) * var(--team-drop) / 100);
 		}
 	}
 	/* A roster of small initial squares sits level: stepped, tiles that size read as scattered rather than composed. */
@@ -385,7 +409,7 @@
 		}
 
 		/* Three or more across: square portraits, so a row of people never outweighs the work pictures around it. */
-		:where(.team__grid:not(.team__grid--pair) .team__member) :global(.team__portrait),
+		:where(.team__grid:not(.team__grid--pair) .team__member) .team__frame,
 		.team__monogram:where(.team__grid:not(.team__grid--pair) *) {
 			aspect-ratio: 1;
 		}
@@ -408,7 +432,7 @@
 		.team__member:where(.team__grid--pair > :last-child) {
 			grid-column: 7 / span 6;
 		}
-		:where(.team__grid--pair) :global(.team__portrait),
+		:where(.team__grid--pair) .team__frame,
 		.team__monogram:where(.team__grid--pair *) {
 			grid-column: 1 / span 3;
 			grid-row: 1 / -1;
@@ -442,7 +466,7 @@
 			display: grid;
 			grid-template-columns: repeat(var(--team-tracks), minmax(0, 1fr));
 			align-items: end;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--team-tracks));
 			row-gap: var(--so-space-xs);
 			max-width: none;
 		}
@@ -490,6 +514,95 @@
 			inset-inline-start: var(--so-space-xs);
 			inline-size: var(--so-space-xs);
 			block-size: var(--so-space-xs);
+		}
+	}
+
+	.team:where([hidden]) {
+		display: none;
+	}
+	@media (min-width: 768px) {
+		:where(.team--shape-square) .team__frame,
+		:where(.team--shape-square .team__grid:not(.team__grid--bare)) .team__monogram {
+			aspect-ratio: 1;
+		}
+		:where(.team--shape-portrait) .team__frame,
+		:where(.team--shape-portrait .team__grid:not(.team__grid--bare)) .team__monogram {
+			aspect-ratio: 4 / 5;
+		}
+		/* A sole portrait keeps the measure of one person and a full line for the biography. */
+		:where(.team--layout-portraits) .team__member:where(:only-child) {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.team--layout-portraits .team__member:only-child) .team__frame,
+		:where(.team--layout-portraits .team__member:only-child) .team__monogram {
+			grid-row: 1 / -1;
+			grid-column: 1;
+			margin-block-end: 0;
+		}
+		:where(.team--layout-portraits .team__member:only-child) .team__name {
+			border-block-start: var(--so-space-rule, 2px) solid currentColor;
+			padding-block-start: var(--so-space-sm);
+			font-size: var(--so-text-h2-size);
+		}
+	}
+	/* Directory rows share the phone grid at all sizes. Credits lead with the name alone. */
+	:where(.team:not(.team--layout-portraits)) .team__grid {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
+	}
+	:where(.team:not(.team--layout-portraits)) .team__member {
+		display: grid;
+		grid-template-columns: min(7rem, 30%) minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+		gap: var(--so-space-xs) var(--so-space-md);
+		padding-block: var(--so-space-md);
+		margin-block-start: 0;
+		border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+	}
+	:where(.team--layout-directory) .team__frame,
+	:where(.team--layout-directory) .team__monogram {
+		grid-column: 1;
+		grid-row: 1 / -1;
+		width: 100%;
+		aspect-ratio: 1;
+		margin-block-end: 0;
+		font-size: var(--so-text-h2-size);
+		padding: 0;
+	}
+	:where(.team--layout-directory) .team__monogram {
+		padding: var(--so-space-xs);
+	}
+	:where(.team--layout-credits) .team__member {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.team--layout-credits) .team__name,
+	:where(.team--layout-credits) .team__role,
+	:where(.team--layout-credits) .team__bio {
+		grid-column: 1;
+	}
+	@media (min-width: 768px) {
+		:where(.team:not(.team--layout-portraits)) .team__member {
+			grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.team--layout-credits) .team__member {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+		:where(.team:not(.team--layout-portraits)) .team__name,
+		:where(.team:not(.team--layout-portraits)) .team__role {
+			grid-column: -3;
+			align-self: start;
+		}
+		:where(.team:not(.team--layout-portraits)) .team__bio {
+			grid-column: -2;
+			grid-row: 1 / -1;
 		}
 	}
 </style>

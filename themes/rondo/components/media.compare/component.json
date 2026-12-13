@@ -1,0 +1,552 @@
+{
+	"componentId": "media.compare",
+	"contractVersion": 1,
+	"name": "Picture comparison",
+	"description": "Slide between two aligned pictures, or lay them side by side. Compare artwork with the final print, a first cut with a colour grade, or two editions of one design. In print, while editing and without scripts both pictures are visible.",
+	"category": "media",
+	"tags": [
+		"compare",
+		"before and after",
+		"slider",
+		"reveal",
+		"project",
+		"proof",
+		"case study",
+		"photography",
+		"editions"
+	],
+	"icon": "columns-2",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "The print test",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 96
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "From drawing to paper",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A mark at the same size on screen and on the bag. Look at the edge of the ink where it crosses the fold.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"firstImage": {
+			"type": "image",
+			"label": "First picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "First picture",
+			"description": "For a sliding comparison, use two views from the same position. Set the crop for both pictures in Shape."
+		},
+		"firstLabel": {
+			"type": "string",
+			"label": "First label",
+			"default": "Drawing",
+			"group": "First picture",
+			"sampleDefault": true,
+			"maxLength": 80
+		},
+		"firstNote": {
+			"type": "string",
+			"label": "First note",
+			"default": "One solid colour, with no outline.",
+			"group": "First picture",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"secondImage": {
+			"type": "image",
+			"label": "Second picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Second picture"
+		},
+		"secondLabel": {
+			"type": "string",
+			"label": "Second label",
+			"default": "Printed bag",
+			"group": "Second picture",
+			"sampleDefault": true,
+			"maxLength": 80
+		},
+		"secondNote": {
+			"type": "string",
+			"label": "Second note",
+			"default": "The grain of the paper comes through.",
+			"group": "Second picture",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"start": {
+			"type": "number",
+			"label": "First picture visible (%)",
+			"description": "The starting position of the cut. Enter 50 to show half of each picture.",
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"default": 50,
+			"group": "Comparison",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "pair"
+					}
+				}
+			]
+		},
+		"controlLabel": {
+			"type": "string",
+			"label": "Slider name",
+			"default": "Compare the pictures",
+			"group": "Comparison",
+			"description": "How a screen reader announces the comparison control.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "pair"
+					}
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"firstImage",
+		"firstLabel",
+		"firstNote",
+		"secondImage",
+		"secondLabel",
+		"secondNote"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "work",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "element",
+									"id": "notes",
+									"tag": "figcaption",
+									"children": [
+										{
+											"kind": "element",
+											"id": "firstKey",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "firstLabel",
+													"tag": "p",
+													"text": {
+														"$prop": "firstLabel"
+													},
+													"when": {
+														"$prop": "firstLabel"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "firstNote",
+													"tag": "p",
+													"text": {
+														"$prop": "firstNote"
+													},
+													"when": {
+														"$prop": "firstNote"
+													}
+												}
+											],
+											"when": {
+												"$prop": "firstImage"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "secondKey",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "secondLabel",
+													"tag": "p",
+													"text": {
+														"$prop": "secondLabel"
+													},
+													"when": {
+														"$prop": "secondLabel"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "secondNote",
+													"tag": "p",
+													"text": {
+														"$prop": "secondNote"
+													},
+													"when": {
+														"$prop": "secondNote"
+													}
+												}
+											],
+											"when": {
+												"$prop": "secondImage"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--proof-split",
+					"kind": "number",
+					"label": "Text width",
+					"description": "Columns out of twelve for the introduction in Split, on desktop. The comparison takes the rest.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide picture"
+						},
+						{
+							"value": 5,
+							"label": "Balanced"
+						},
+						{
+							"value": 7,
+							"label": "Wide text"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"border"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"work": {
+			"nodeId": "work",
+			"label": "Comparison",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"board": {
+			"nodeId": "board",
+			"label": "Pictures",
+			"styleControls": [
+				"gap",
+				"background"
+			]
+		},
+		"first": {
+			"nodeId": "first",
+			"label": "First picture",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"second": {
+			"nodeId": "second",
+			"label": "Second picture",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Captions",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"firstLabel": {
+			"nodeId": "firstLabel",
+			"label": "First label",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"firstNote": {
+			"nodeId": "firstNote",
+			"label": "First note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"secondLabel": {
+			"nodeId": "secondLabel",
+			"label": "Second label",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"secondNote": {
+			"nodeId": "secondNote",
+			"label": "Second note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Words and pictures",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"intro",
+				"work"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"clippedPictures": [
+		"first",
+		"second"
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Split"
+				},
+				"wide": {
+					"label": "Wide comparison"
+				},
+				"pair": {
+					"label": "Side by side"
+				}
+			}
+		},
+		"shape": {
+			"label": "Shape",
+			"prop": "variant_shape",
+			"default": "square",
+			"options": {
+				"square": {
+					"label": "Square"
+				},
+				"print": {
+					"label": "Print (2:3)"
+				},
+				"landscape": {
+					"label": "Landscape (4:3)"
+				},
+				"wide": {
+					"label": "Wide (16:9)"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Solid field"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Compare the drawing with a letterpress proof at the same scale.",
+			"props": {
+				"eyebrow": "Print test",
+				"heading": "How the type holds up",
+				"lead": "Watch the loops of the small letters on the uncoated sheet.",
+				"firstLabel": "Original file",
+				"firstNote": "Straight from the type specimen.",
+				"secondLabel": "First proof",
+				"secondNote": "Ink fills the smallest spaces."
+			}
+		}
+	]
+}

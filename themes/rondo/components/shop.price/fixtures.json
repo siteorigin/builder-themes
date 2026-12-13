@@ -1,0 +1,5 @@
+{
+	"sale": { "props": { "showCompareAt": true }, "variants": { "size": "default" } },
+	"one-price": { "props": { "showCompareAt": false }, "variants": { "size": "display" } },
+	"right-to-left": { "lang": "ar", "props": { "showCompareAt": true }, "variants": { "size": "display" } }
+}

@@ -37,44 +37,49 @@
 	const pictured = $derived(so_editing === true || has(image));
 	/** A long heading, or one with a long word, takes a smaller size so that it holds its column. */
 	const long = $derived(String(heading ?? '').length > 44 || /\S{12,}/.test(String(heading ?? '')));
-	const strip = $derived(has(note) || has(actionLabel));
+	const action = $derived(has(actionLabel));
+	const strip = $derived(has(note) || (action && (so_editing === true || has(actionLink))));
+	const words = $derived(has(heading) || shown.length > 0 || (strip && variant_layout === 'standing'));
+	const linkName = (mark) => has(mark.label) ? mark.label : mark.image?.decorative ? '' : mark.image?.alt;
 </script>
 
 {#snippet closing()}
 	<div class={['marks__strip', so_o?.strip]}>
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['marks__note', so_o?.note]}>{note}</p>{/if}
-		{#if has(actionLabel)}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="plain" class={['marks__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
+		{#if action}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['marks__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
 	</div>
 {/snippet}
 
 <section class={['marks', 'so-section', `marks--tone-${variant_tone}`, `marks--layout-${variant_layout}`, 'marks--spacing-none', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['marks__container', pictured && 'marks__container--pictured', so_o?.container]}>
-		<div class={['marks__words', so_o?.words]}>
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['marks__heading', long && 'marks__heading--long', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if strip && variant_layout === 'standing'}{@render closing()}{/if}
-			{#if shown.length}
-				<ul class={['marks__stair', so_o?.stair]} role="list">
-					{#each marks as mark (mark.id)}
-						{#if so_editing === true || has(mark.image)}
-							<li class="marks__step">
-								{#if has(mark.link)}
-									<SoLink link={mark.link} appearance="plain" class="marks__link" aria-label={mark.label}>
-										<SoImage image={mark.image} eager={so_eager} sizes="(min-width: 768px) 20vw, 45vw" class={['marks__mark', so_o?.mark, so_oi?.[mark.id]?.mark]} />
-									</SoLink>
-								{:else}
-									<SoImage image={mark.image} eager={so_eager} sizes="(min-width: 768px) 20vw, 45vw" class={['marks__mark', so_o?.mark, so_oi?.[mark.id]?.mark]} />
-								{/if}
-							</li>
-						{/if}
-					{/each}
-				</ul>
-			{/if}
-		</div>
+	<div class={['marks__container', pictured && words && 'marks__container--pictured', pictured && shown.length > 0 && 'marks__container--stair', so_o?.container]} style:--marks-count={shown.length || 1}>
+		{#if words}
+			<div class={['marks__words', so_o?.words]}>
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['marks__heading', long && 'marks__heading--long', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if strip && variant_layout === 'standing'}{@render closing()}{/if}
+				{#if shown.length}
+					<ul class={['marks__stair', so_o?.stair]} role="list">
+						{#each marks as mark (mark.id)}
+							{#if so_editing === true || has(mark.image)}
+								<li class="marks__step">
+									{#if has(mark.link) && has(linkName(mark))}
+										<SoLink link={mark.link} appearance="plain" class="marks__link" aria-label={linkName(mark)}>
+											<SoImage image={mark.image} eager={so_eager} sizes={shown.length === 1 ? '60vw' : '(min-width: 768px) 30vw, 50vw'} class={['marks__mark', so_o?.mark, so_oi?.[mark.id]?.mark]} />
+										</SoLink>
+									{:else}
+										<SoImage image={mark.image} eager={so_eager} sizes={shown.length === 1 ? '60vw' : '(min-width: 768px) 30vw, 50vw'} class={['marks__mark', so_o?.mark, so_oi?.[mark.id]?.mark]} />
+									{/if}
+								</li>
+							{/if}
+						{/each}
+					</ul>
+				{/if}
+			</div>
+		{/if}
 		{#if pictured}
 			<div class={['marks__figure', so_o?.figure]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 67vw, 100vw" class={['marks__picture', so_o?.picture]} />
+				<SoImage {image} eager={so_eager} sizes={words ? '(min-width: 768px) 67vw, 100vw' : '100vw'} class={['marks__picture', so_o?.picture]} />
 			</div>
 		{/if}
 	</div>
@@ -111,6 +116,13 @@
 		min-inline-size: 0;
 		padding-block-start: var(--so-space-xl);
 	}
+	.marks__words:where(:not(:has(.marks__stair))) {
+		padding-block-end: var(--so-space-xl);
+	}
+	.marks__words:where(:not(:has(.marks__heading, .marks__strip))) {
+		padding-block-start: 0;
+		justify-content: flex-end;
+	}
 	.marks__heading {
 		padding-inline: var(--so-container-gutter);
 		font-family: var(--so-text-display-family);
@@ -127,6 +139,7 @@
 	.marks__stair {
 		display: flex;
 		align-items: flex-end;
+		flex-wrap: wrap;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -134,6 +147,16 @@
 	.marks__step {
 		flex: 1 1 0;
 		min-inline-size: 0;
+	}
+	/* When links are present, share the first 44px of each step before dividing the rest. Ease that
+	   allowance back to zero as the stair widens, returning to the original proportions. */
+	:where(.marks__stair:has(:global(.marks__link))) .marks__step {
+		flex-basis: max(0px, 88px - 100% / var(--marks-count));
+		min-inline-size: min(44px, 100% / var(--marks-count));
+	}
+	.marks__step:where(:only-child) {
+		max-inline-size: min(60cqi, 28rem);
+		margin-inline-start: auto;
 	}
 	.marks__step:where(:nth-last-child(1)) {
 		flex-grow: 5;
@@ -159,6 +182,15 @@
 	:where(.marks__step) :global(.marks__link:where(:focus-visible)) {
 		position: relative;
 		z-index: 1;
+		outline-offset: -3px;
+	}
+	/* Against any artwork, one of these two rings stays visible, including at the page edge. */
+	:where(.marks__step) :global(.marks__link:where(:focus-visible))::after {
+		content: '';
+		position: absolute;
+		inset: 3px;
+		border: 3px solid var(--so-color-background);
+		outline: 3px solid var(--so-color-text);
 	}
 
 	.marks__figure {
@@ -183,6 +215,17 @@
 		object-fit: contain;
 		object-position: 0 100%;
 	}
+	:where(:global([dir='rtl']) .marks--layout-standing .marks__figure) :global(.marks__picture) {
+		object-position: 100% 100%;
+	}
+	:where(.marks--layout-standing .marks__container:not(.marks__container--stair)) :global(.marks__picture) {
+		object-position: 50% 100%;
+	}
+	:where(.marks:not(.marks--layout-standing)) .marks__strip {
+		--so-surface-ink: var(--so-color-on-brand);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
+	}
 	.marks__strip {
 		display: flex;
 		flex-wrap: wrap;
@@ -196,11 +239,14 @@
 	}
 	.marks__strip:where(.marks--layout-standing *) {
 		row-gap: 0;
-		margin-block: calc(-1 * var(--so-space-lg)) auto;
+		margin-block: 0 auto;
 		padding-block: 0;
 		padding-inline: var(--so-container-gutter);
 		background: none;
 		color: inherit;
+	}
+	:where(.marks--layout-standing .marks__heading) + .marks__strip {
+		margin-block-start: calc(-1 * var(--so-space-lg));
 	}
 	.marks__note {
 		font-family: var(--so-text-body-family);
@@ -209,8 +255,14 @@
 	}
 	:where(.marks__strip) :global(.marks__action) {
 		display: inline-flex;
+		padding: 0;
+		border: 0;
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
 		align-items: center;
 		min-block-size: 44px;
+		min-inline-size: 44px;
+		max-inline-size: 100%;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-lead-size);
 		line-height: 1.2;
@@ -220,6 +272,9 @@
 		text-decoration-thickness: 0.08em;
 		text-underline-offset: 0.25em;
 	}
+	:where(.marks__strip) :global(.marks__action)::after {
+		display: none;
+	}
 	@media (hover: hover) {
 		:where(.marks__strip) :global(.marks__action:where(:hover)) {
 			text-decoration-thickness: 0.16em;
@@ -228,27 +283,34 @@
 
 	/* A phone keeps the whole climb on one line: the squares, then the cut-out. */
 	@media (max-width: 767.98px) {
-		.marks__container:where(.marks--layout-standing .marks__container--pictured) {
-			grid-template-columns: minmax(0, 1fr) 41%;
+		.marks__container:where(.marks--layout-standing .marks__container--stair) {
+			grid-template-columns: var(--marks-stair-share, 59%) minmax(0, 1fr);
 			padding-block-start: var(--so-space-lg);
 		}
-		.marks__words:where(.marks--layout-standing .marks__container--pictured *) {
+		.marks__container:where(.marks--layout-standing .marks__container--stair:has(:global(.marks__link))) {
+			/* Leave enough room for five separate targets and a rise to the last square. */
+			--marks-stair-share: clamp(59%, var(--marks-count) * 44px + var(--so-space-xl), 78%);
+		}
+		.marks__words:where(.marks--layout-standing .marks__container--stair *) {
 			display: contents;
 		}
 		.marks__heading:where(.marks--layout-standing *),
 		.marks__strip:where(.marks--layout-standing *) {
 			grid-column: 1 / -1;
 		}
-		.marks__strip:where(.marks--layout-standing *) {
+		:where(.marks--layout-standing .marks__container--stair .marks__heading) + .marks__strip {
 			margin-block: calc(-1 * var(--so-space-md)) 0;
 		}
 		.marks__stair:where(.marks--layout-standing *) {
 			grid-column: 1;
 			align-self: end;
 		}
-		.marks__figure:where(.marks--layout-standing *) {
+		.marks__figure:where(.marks--layout-standing .marks__container--stair *) {
 			grid-column: 2;
-			min-block-size: 56cqi;
+			align-self: end;
+			inline-size: 100%;
+			min-block-size: 0;
+			aspect-ratio: 0.73;
 		}
 	}
 
@@ -259,7 +321,7 @@
 		.marks__container:where(.marks__container--pictured) {
 			grid-template-columns: minmax(0, 1fr) calc(100% * var(--marks-picture-split) / 12);
 		}
-		.marks__words {
+		.marks__words:where(:has(.marks__heading, .marks__strip)) {
 			padding-block-start: var(--so-space-2xl);
 		}
 		.marks__heading {
@@ -282,7 +344,7 @@
 			transform: scale(var(--marks-scale, 1));
 			transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
 		}
-		.marks__step:where(:hover) {
+		.marks__step:where(:has(:global(.marks__link:hover))) {
 			--marks-scale: 1.06;
 		}
 	}

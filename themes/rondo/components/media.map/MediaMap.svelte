@@ -9,6 +9,7 @@
 	 * Settings that name no place show no map.
 	 */
 	import { has } from '../runtime/util.js';
+	import { readMap } from '../runtime/map.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 
 	let {
@@ -31,9 +32,10 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const empty = $derived(!hasIntro && !readMap({ provider, address, latitude, longitude }));
 </script>
 
-<section class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, empty && 'map-section--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['map-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['map-section__intro', so_o?.intro]}>
@@ -121,7 +123,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.map-section__lead {
 		max-width: 34rem;
@@ -138,23 +140,23 @@
 		opacity: 0.8;
 	}
 
-	/* The runtime's frame, drawn square with a heavy edge, its show control set at the foot in the label face with a
-	   square mark. These rules outweigh the runtime's own scoped ones. */
-	/* design-lint-allow selector-weight: the runtime frame styles itself with a scoped class; Rondo draws it over them */
-	.map-section__inner :global(.so-map__frame) {
-		border: 2px solid currentColor;
+	/* The square frame reserves room for the provider's name as well as the work. */
+	.map-section__inner :global(div:where(.so-map__frame)) {
+		border: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime's button */
-	.map-section__inner :global(.so-map__show) {
+	.map-section__inner :global(button:where(.so-map__show)) {
 		align-items: start;
 		justify-content: end;
 		gap: var(--so-space-xs);
 		padding: var(--so-space-lg);
 		text-align: start;
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime's round mark */
-	.map-section__inner :global(.so-map__icon) {
+	.map-section__inner :global(button:where(.so-map__show:focus-visible)) {
+		outline: 3px solid currentColor;
+		outline-offset: -6px;
+	}
+	.map-section__inner :global(svg:where(.so-map__icon)) {
 		width: 4rem;
 		height: 4rem;
 		padding: var(--so-space-sm);
@@ -162,37 +164,45 @@
 		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime's label */
-	.map-section__inner :global(.so-map__label),
-	.map-section__inner :global(.so-map__note) {
+	.map-section__inner :global(span:where(.so-map__label, .so-map__note)) {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
+		max-inline-size: 100%;
+		opacity: 1;
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime's title */
-	.map-section__inner :global(.so-map__title) {
+	.map-section__inner :global(span:where(.so-map__title)) {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 		text-wrap: balance;
 	}
-
-	/* The address line under the frame: a hairline above it, the label face for the place and the link. */
-	/* design-lint-allow selector-weight: outweighs the runtime's address line */
-	.map-section__inner :global(.so-map__links) {
-		padding-block-start: var(--so-space-xs);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+	.map-section__inner :global(p:where(.so-map__links)) {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+	}
+	.map-section__inner :global(a:where(.so-map__directions)) {
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) {
+		.map-section__inner :global(button:where(.so-map__show:hover) svg:where(.so-map__icon)) {
+			background: var(--so-color-brand-strong);
+		}
 	}
 
 	/* From desktop the heading stands in a rail at the start and the map takes the wider share beside it. */
@@ -203,7 +213,7 @@
 			--map-section-rail: round(max(1, min(var(--map-section-columns) - 1, var(--map-section-columns) * var(--map-section-split) / 12)), 1);
 			grid-template-columns: repeat(var(--map-section-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 85% / var(--map-section-columns));
 		}
 		.map-section__intro {
 			grid-column: 1 / span var(--map-section-rail);
@@ -214,5 +224,8 @@
 		.map-section__main:where(:only-child) {
 			grid-column: calc(round(var(--map-section-columns) / 6, 1) + 1) / -1;
 		}
+	}
+	:global(:where(html:not([data-so-editing]))) .map-section--empty {
+		display: none !important;
 	}
 </style>

@@ -2,7 +2,7 @@
 	"componentId": "block.video",
 	"contractVersion": 1,
 	"name": "Compact video",
-	"description": "One video that fills the width it is given, with an optional caption: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A film sized to its column. Use YouTube, Vimeo, MP4 or WebM, then add a credit and an optional transcript.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -66,10 +66,33 @@
 			"label": "Caption",
 			"default": "",
 			"maxLength": 300
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Write the spoken words and describe important sounds and images for people who cannot watch or hear the film.",
+			"group": "Transcript"
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60,
+			"group": "Transcript"
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Open transcript on load",
+			"default": false,
+			"group": "Transcript",
+			"description": "Let visitors read along from the start. They can still collapse the transcript."
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -98,7 +121,25 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"color",
 				"maxWidth"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},

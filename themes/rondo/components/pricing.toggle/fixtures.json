@@ -384,5 +384,653 @@
         }
       ]
     }
-  }
+  },
+  "partial": {
+    "props": {
+      "plans": [
+        {
+          "id": "bare",
+          "name": "Bespoke",
+          "badge": "",
+          "description": "",
+          "features": [],
+          "actionLabel": "Try it",
+          "actionLink": { "type": "none", "target": "" },
+          "annualPrice": "",
+          "monthlyPrice": "",
+          "annualNote": "",
+          "monthlyNote": ""
+        },
+        {
+          "id": "empty",
+          "name": "",
+          "badge": "",
+          "description": "",
+          "features": [],
+          "actionLabel": "Try it",
+          "actionLink": { "type": "none", "target": "" },
+          "annualPrice": "",
+          "monthlyPrice": "",
+          "annualNote": "",
+          "monthlyNote": ""
+        },
+        {
+          "id": "item-2",
+          "name": "",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "Recommended",
+          "monthlyPrice": "$1,200",
+          "monthlyNote": "per month",
+          "annualPrice": "$13,200",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Eight hours of design time" } ],
+                [ { "text": "New pages and layouts" } ],
+                [ { "text": "A monthly planning call" } ],
+                [ { "text": "Reply within one working day" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": { "type": "none", "target": "" }
+        }
+      ]
+    },
+    "variants": { "highlight": "accent" }
+  },
+  "blank": {
+    "props": {
+      "plans": [
+        {
+          "id": "empty",
+          "name": "",
+          "badge": "",
+          "description": "",
+          "features": [],
+          "actionLabel": "Try it",
+          "actionLink": { "type": "none", "target": "" },
+          "annualPrice": "",
+          "monthlyPrice": "",
+          "annualNote": "",
+          "monthlyNote": ""
+        }
+      ],
+      "heading": "",
+      "eyebrow": "",
+      "lead": ""
+    }
+  },
+  "badge-only": {
+    "props": {
+      "plans": [
+        {
+          "id": "item-1",
+          "name": "Check-in",
+          "description": "A small retainer for a site and brand that are already working.",
+          "badge": "Start here",
+          "monthlyPrice": "$400",
+          "monthlyNote": "per month",
+          "annualPrice": "$4,400",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Two hours of design time" } ],
+                [ { "text": "Small edits to your site" } ],
+                [ { "text": "Reply within two working days" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Start a check-in",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-2",
+          "name": "Studio hours",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "Most popular",
+          "monthlyPrice": "$1,200",
+          "monthlyNote": "per month",
+          "annualPrice": "$13,200",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Eight hours of design time" } ],
+                [ { "text": "New pages and layouts" } ],
+                [ { "text": "A monthly planning call" } ],
+                [ { "text": "Reply within one working day" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-3",
+          "name": "Design partner",
+          "description": "The studio as part of your team, with room for bigger pieces.",
+          "badge": "All in",
+          "monthlyPrice": "$2,800",
+          "monthlyNote": "per month",
+          "annualPrice": "$30,800",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Everything in Studio hours" } ],
+                [ { "text": "Twenty hours of design time" } ],
+                [ { "text": "First call on launch dates" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        }
+      ],
+      "numbered": false
+    },
+    "variants": { "highlight": "badge", "tone": "inverse" }
+  },
+  "long-rate": {
+    "props": {
+      "plans": [
+        {
+          "id": "item-1",
+          "name": "Check-in",
+          "description": "A small retainer for a site and brand that are already working.",
+          "badge": "",
+          "monthlyPrice": "R9 895",
+          "monthlyNote": "per month",
+          "annualPrice": "R1,025,998.95",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Two hours of design time" } ],
+                [ { "text": "Small edits to your site" } ],
+                [ { "text": "Reply within two working days" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Start a check-in",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-2",
+          "name": "Studio hours",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "Recommended",
+          "monthlyPrice": "R125,999.95",
+          "monthlyNote": "per month",
+          "annualPrice": "R1,025,998.95",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Eight hours of design time" } ],
+                [ { "text": "New pages and layouts" } ],
+                [ { "text": "A monthly planning call" } ],
+                [ { "text": "Reply within one working day" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-3",
+          "name": "Design partner",
+          "description": "The studio as part of your team, with room for bigger pieces.",
+          "badge": "",
+          "monthlyPrice": "By arrangement",
+          "monthlyNote": "per month",
+          "annualPrice": "R1,025,998.95",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Everything in Studio hours" } ],
+                [ { "text": "Twenty hours of design time" } ],
+                [ { "text": "First call on launch dates" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        }
+      ]
+    },
+    "variants": { "tone": "muted", "highlight": "accent" }
+  },
+  "compare": {
+    "props": {
+      "plans": [
+        {
+          "id": "item-1",
+          "name": "Check-in",
+          "description": "A small retainer for a site and brand that are already working.",
+          "badge": "",
+          "monthlyPrice": "$400",
+          "monthlyNote": "per month",
+          "annualPrice": "$4,400",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Two hours of design time" } ],
+                [ { "text": "Small edits to your site" } ],
+                [ { "text": "Reply within two working days" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Start a check-in",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-2",
+          "name": "Studio hours",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "Recommended",
+          "monthlyPrice": "$1,200",
+          "monthlyNote": "per month",
+          "annualPrice": "$13,200",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Eight hours of design time" } ],
+                [ { "text": "New pages and layouts" } ],
+                [ { "text": "A monthly planning call" } ],
+                [ { "text": "Reply within one working day" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-3",
+          "name": "Design partner",
+          "description": "The studio as part of your team, with room for bigger pieces.",
+          "badge": "",
+          "monthlyPrice": "$2,800",
+          "monthlyNote": "per month",
+          "annualPrice": "$30,800",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Everything in Studio hours" } ],
+                [ { "text": "Twenty hours of design time" } ],
+                [ { "text": "First call on launch dates" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "campaign",
+          "name": "A campaign",
+          "description": "A small retainer for a site and brand that are already working.",
+          "badge": "",
+          "monthlyPrice": "$5,000",
+          "monthlyNote": "per month",
+          "annualPrice": "$54,000",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Two hours of design time" } ],
+                [ { "text": "Small edits to your site" } ],
+                [ { "text": "Reply within two working days" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Plan a campaign",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        }
+      ]
+    },
+    "variants": { "display": "both", "highlight": "accent" }
+  },
+  "annual": {
+    "props": { "initialPeriod": "annual", "monthlyLabel": "Pay as the work is done", "annualLabel": "Settle for a year in advance" },
+    "variants": { "tone": "inverse" }
+  },
+  "annual-only": {
+    "props": {
+      "plans": [
+        {
+          "id": "item-2",
+          "name": "Studio hours",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "Recommended",
+          "monthlyPrice": "",
+          "monthlyNote": "",
+          "annualPrice": "$13,200",
+          "annualNote": "",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Eight hours of design time" } ],
+                [ { "text": "New pages and layouts" } ],
+                [ { "text": "A monthly planning call" } ],
+                [ { "text": "Reply within one working day" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        }
+      ]
+    }
+  },
+  "no-prices": {
+    "props": {
+      "plans": [
+        {
+          "id": "item-1",
+          "name": "Check-in",
+          "description": "A small retainer for a site and brand that are already working.",
+          "badge": "",
+          "monthlyPrice": "",
+          "monthlyNote": "",
+          "annualPrice": "",
+          "annualNote": "",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Two hours of design time" } ],
+                [ { "text": "Small edits to your site" } ],
+                [ { "text": "Reply within two working days" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Start a check-in",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-2",
+          "name": "Studio hours",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "Recommended",
+          "monthlyPrice": "",
+          "monthlyNote": "",
+          "annualPrice": "",
+          "annualNote": "",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Eight hours of design time" } ],
+                [ { "text": "New pages and layouts" } ],
+                [ { "text": "A monthly planning call" } ],
+                [ { "text": "Reply within one working day" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-3",
+          "name": "Design partner",
+          "description": "The studio as part of your team, with room for bigger pieces.",
+          "badge": "",
+          "monthlyPrice": "",
+          "monthlyNote": "",
+          "annualPrice": "",
+          "annualNote": "",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Everything in Studio hours" } ],
+                [ { "text": "Twenty hours of design time" } ],
+                [ { "text": "First call on launch dates" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        }
+      ]
+    }
+  },
+  "six": {
+    "props": {
+      "plans": [
+        {
+          "id": "item-1",
+          "name": "Check-in",
+          "description": "A small retainer for a site and brand that are already working.",
+          "badge": "",
+          "monthlyPrice": "$400",
+          "monthlyNote": "per month",
+          "annualPrice": "$4,400",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Two hours of design time" } ],
+                [ { "text": "Small edits to your site" } ],
+                [ { "text": "Reply within two working days" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Start a check-in",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-2",
+          "name": "Studio hours",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "Recommended",
+          "monthlyPrice": "$1,200",
+          "monthlyNote": "per month",
+          "annualPrice": "$13,200",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Eight hours of design time" } ],
+                [ { "text": "New pages and layouts" } ],
+                [ { "text": "A monthly planning call" } ],
+                [ { "text": "Reply within one working day" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-3",
+          "name": "Design partner",
+          "description": "The studio as part of your team, with room for bigger pieces.",
+          "badge": "",
+          "monthlyPrice": "$2,800",
+          "monthlyNote": "per month",
+          "annualPrice": "$30,800",
+          "annualNote": "per year, billed once",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Everything in Studio hours" } ],
+                [ { "text": "Twenty hours of design time" } ],
+                [ { "text": "First call on launch dates" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "team0",
+          "name": "Check-in for teams",
+          "description": "A small retainer for a site and brand that are already working.",
+          "badge": "",
+          "monthlyPrice": "",
+          "monthlyNote": "",
+          "annualPrice": "$5,500",
+          "annualNote": "",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Two hours of design time" } ],
+                [ { "text": "Small edits to your site" } ],
+                [ { "text": "Reply within two working days" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Start a check-in",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "team1",
+          "name": "Studio hours for teams",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "",
+          "monthlyPrice": "$500",
+          "monthlyNote": "",
+          "annualPrice": "",
+          "annualNote": "",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Eight hours of design time" } ],
+                [ { "text": "New pages and layouts" } ],
+                [ { "text": "A monthly planning call" } ],
+                [ { "text": "Reply within one working day" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "team2",
+          "name": "Design partner for teams",
+          "description": "The studio as part of your team, with room for bigger pieces.",
+          "badge": "",
+          "monthlyPrice": "$500",
+          "monthlyNote": "",
+          "annualPrice": "",
+          "annualNote": "",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Everything in Studio hours" } ],
+                [ { "text": "Twenty hours of design time" } ],
+                [ { "text": "First call on launch dates" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        }
+      ]
+    },
+    "variants": { "tone": "muted" }
+  },
+  "rates-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "plans": [
+        {
+          "id": "item-1",
+          "name": "Check-in",
+          "description": "A small retainer for a site and brand that are already working.",
+          "badge": "",
+          "monthlyPrice": "$400",
+          "monthlyNote": "",
+          "annualPrice": "$4,400",
+          "annualNote": "",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Two hours of design time" } ],
+                [ { "text": "Small edits to your site" } ],
+                [ { "text": "Reply within two working days" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Start a check-in",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-2",
+          "name": "Studio hours",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "Recommended",
+          "monthlyPrice": "$1,200",
+          "monthlyNote": "",
+          "annualPrice": "$13,200",
+          "annualNote": "",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Eight hours of design time" } ],
+                [ { "text": "New pages and layouts" } ],
+                [ { "text": "A monthly planning call" } ],
+                [ { "text": "Reply within one working day" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        },
+        {
+          "id": "item-3",
+          "name": "Design partner",
+          "description": "The studio as part of your team, with room for bigger pieces.",
+          "badge": "",
+          "monthlyPrice": "$2,800",
+          "monthlyNote": "",
+          "annualPrice": "$30,800",
+          "annualNote": "",
+          "features": [
+            {
+              "type": "check",
+              "items": [
+                [ { "text": "Everything in Studio hours" } ],
+                [ { "text": "Twenty hours of design time" } ],
+                [ { "text": "First call on launch dates" } ]
+              ]
+            }
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": { "type": "email", "target": "hello@example.com" }
+        }
+      ]
+    },
+    "variants": { "tone": "default", "highlight": "solid", "display": "switch" }
+  },
+  "empty": { "props": { "plans": [] } }
 }

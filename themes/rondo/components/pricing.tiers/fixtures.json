@@ -376,5 +376,428 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"open": {
+		"variants": { "display": "first", "finish": "piped", "tone": "default" },
+		"props": {
+			"tiers": [
+				{
+					"id": "item-1",
+					"name": "Identity sprint",
+					"pricePrefix": "From",
+					"price": "$4,000",
+					"description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Half-day brand workshop" } ],
+								[ { "text": "Three logo routes" } ],
+								[ { "text": "Colour and type palette" } ],
+								[ { "text": "One-page usage notes" } ]
+							]
+						}
+					],
+					"actionLabel": "Book a call",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "field"
+				},
+				{
+					"id": "item-2",
+					"name": "Brand system",
+					"pricePrefix": "",
+					"price": "$9,500",
+					"description": "The whole identity, written down so a printer or a new hire can use it.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Everything in Identity sprint" } ],
+								[ { "text": "Guidelines for print and screen" } ],
+								[ { "text": "Templates for documents and social" } ],
+								[ { "text": "Two review rounds" } ]
+							]
+						}
+					],
+					"actionLabel": "Start a project",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "accent"
+				},
+				{
+					"id": "item-3",
+					"name": "Brand and site",
+					"pricePrefix": "",
+					"price": "By quote",
+					"description": "The identity, then a website built on it, through to launch.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Everything in Brand system" } ],
+								[ { "text": "Design for up to ten pages" } ],
+								[ { "text": "Built in SiteOrigin Builder" } ],
+								[ { "text": "Handover and a walkthrough" } ]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "ink"
+				}
+			]
+		},
+		"overrides": { "cake": { "base": { "var:icingSize": 150, "var:topShare": 50 } } }
+	},
+	"stack": {
+		"variants": { "display": "list", "finish": "straight", "tone": "muted" },
+		"props": {
+			"tiers": [
+				{
+					"id": "item-1",
+					"name": "Identity sprint",
+					"pricePrefix": "From",
+					"price": "$4,000",
+					"description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Half-day brand workshop" } ],
+								[ { "text": "Three logo routes" } ],
+								[ { "text": "Colour and type palette" } ],
+								[ { "text": "One-page usage notes" } ]
+							]
+						}
+					],
+					"actionLabel": "Book a call",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "field"
+				},
+				{
+					"id": "item-2",
+					"name": "Brand system",
+					"pricePrefix": "",
+					"price": "$9,500",
+					"description": "The whole identity, written down so a printer or a new hire can use it.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Everything in Identity sprint" } ],
+								[ { "text": "Guidelines for print and screen" } ],
+								[ { "text": "Templates for documents and social" } ],
+								[ { "text": "Two review rounds" } ]
+							]
+						}
+					],
+					"actionLabel": "Start a project",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "accent"
+				},
+				{
+					"id": "item-3",
+					"name": "Brand and site",
+					"pricePrefix": "",
+					"price": "By quote",
+					"description": "The identity, then a website built on it, through to launch.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Everything in Brand system" } ],
+								[ { "text": "Design for up to ten pages" } ],
+								[ { "text": "Built in SiteOrigin Builder" } ],
+								[ { "text": "Handover and a walkthrough" } ]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "ink"
+				}
+			],
+			"showStand": false
+		}
+	},
+	"six": {
+		"variants": { "display": "all", "finish": "piped" },
+		"props": {
+			"tiers": [
+				{
+					"id": "item-1",
+					"name": "Identity sprint",
+					"pricePrefix": "From",
+					"price": "$4,000",
+					"description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Half-day brand workshop" } ],
+								[ { "text": "Three logo routes" } ],
+								[ { "text": "Colour and type palette" } ],
+								[ { "text": "One-page usage notes" } ]
+							]
+						}
+					],
+					"actionLabel": "Book a call",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "field"
+				},
+				{
+					"id": "item-2",
+					"name": "Brand system",
+					"pricePrefix": "",
+					"price": "$9,500",
+					"description": "The whole identity, written down so a printer or a new hire can use it.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Everything in Identity sprint" } ],
+								[ { "text": "Guidelines for print and screen" } ],
+								[ { "text": "Templates for documents and social" } ],
+								[ { "text": "Two review rounds" } ]
+							]
+						}
+					],
+					"actionLabel": "Start a project",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "accent"
+				},
+				{
+					"id": "item-3",
+					"name": "Brand and site",
+					"pricePrefix": "",
+					"price": "By quote",
+					"description": "The identity, then a website built on it, through to launch.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Everything in Brand system" } ],
+								[ { "text": "Design for up to ten pages" } ],
+								[ { "text": "Built in SiteOrigin Builder" } ],
+								[ { "text": "Handover and a walkthrough" } ]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "ink"
+				},
+				{
+					"id": "extra0",
+					"name": "Signs",
+					"pricePrefix": "From",
+					"price": "$4,000",
+					"description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Half-day brand workshop" } ],
+								[ { "text": "Three logo routes" } ],
+								[ { "text": "Colour and type palette" } ],
+								[ { "text": "One-page usage notes" } ]
+							]
+						}
+					],
+					"actionLabel": "Book a call",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "field"
+				},
+				{
+					"id": "extra1",
+					"name": "Stationery",
+					"pricePrefix": "",
+					"price": "$9,500",
+					"description": "The whole identity, written down so a printer or a new hire can use it.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Everything in Identity sprint" } ],
+								[ { "text": "Guidelines for print and screen" } ],
+								[ { "text": "Templates for documents and social" } ],
+								[ { "text": "Two review rounds" } ]
+							]
+						}
+					],
+					"actionLabel": "Start a project",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "accent"
+				},
+				{
+					"id": "extra2",
+					"name": "Print production",
+					"pricePrefix": "",
+					"price": "By quote",
+					"description": "The identity, then a website built on it, through to launch.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Everything in Brand system" } ],
+								[ { "text": "Design for up to ten pages" } ],
+								[ { "text": "Built in SiteOrigin Builder" } ],
+								[ { "text": "Handover and a walkthrough" } ]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "ink"
+				}
+			]
+		},
+		"overrides": { "cake": { "base": { "var:icingSize": 65, "var:topShare": 90 } } }
+	},
+	"no-details": {
+		"variants": { "display": "closed" },
+		"props": {
+			"tiers": [
+				{
+					"id": "item-1",
+					"name": "Identity sprint",
+					"pricePrefix": "From",
+					"price": "$4,000",
+					"description": "",
+					"features": [],
+					"actionLabel": "Book a call",
+					"actionLink": { "type": "none", "target": "" },
+					"colour": "field"
+				},
+				{
+					"id": "item-2",
+					"name": "Brand system",
+					"pricePrefix": "",
+					"price": "$9,500",
+					"description": "",
+					"features": [],
+					"actionLabel": "Start a project",
+					"actionLink": { "type": "none", "target": "" },
+					"colour": "accent"
+				},
+				{
+					"id": "item-3",
+					"name": "Brand and site",
+					"pricePrefix": "",
+					"price": "By quote",
+					"description": "",
+					"features": [],
+					"actionLabel": "Talk to us",
+					"actionLink": { "type": "none", "target": "" },
+					"colour": "ink"
+				}
+			],
+			"note": ""
+		}
+	},
+	"partial": {
+		"props": {
+			"heading": "A celebration for two",
+			"lead": "",
+			"tiers": [
+				{ "name": "", "price": "", "description": "", "features": [] },
+				{
+					"name": "Day planning",
+					"pricePrefix": "From",
+					"price": "",
+					"description": "Ask for a written quote.",
+					"features": [],
+					"actionLabel": "Email us",
+					"actionLink": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "name": "", "price": "£600", "features": [], "description": "An afternoon at the studio." }
+			],
+			"note": ""
+		},
+		"variants": { "display": "first" }
+	},
+	"cleared": { "props": { "heading": "", "lead": "", "tiers": [], "note": "" } },
+	"long": {
+		"props": {
+			"heading": "A proposal for a celebration shared between two countries",
+			"tiers": [
+				{
+					"id": "item-1",
+					"name": "First conversation with everyone involved in the day",
+					"pricePrefix": "A starting fee of",
+					"price": "Averylongandunbrokenquotationnumberforreview",
+					"description": "",
+					"features": [ { "type": "p", "spans": [ { "text": "Thisisthelongestwordtheprinterscansetwithoutabreakintheline." } ] } ],
+					"actionLabel": "Tell us which dates you are considering for your celebration",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "field"
+				},
+				{
+					"id": "item-2",
+					"name": "Brand system",
+					"pricePrefix": "",
+					"price": "$9,500",
+					"description": "The whole identity, written down so a printer or a new hire can use it.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[ { "text": "Everything in Identity sprint" } ],
+								[ { "text": "Guidelines for print and screen" } ],
+								[ { "text": "Templates for documents and social" } ],
+								[ { "text": "Two review rounds" } ]
+							]
+						}
+					],
+					"actionLabel": "Start a project",
+					"actionLink": { "type": "email", "target": "hello@example.com" },
+					"colour": "accent"
+				}
+			],
+			"lead": "Each price covers the work shown in one tier."
+		},
+		"variants": { "display": "all" }
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": { "display": "first", "tone": "muted" },
+		"props": {
+			"heading": "كيف نعمل معكم؟",
+			"note": "",
+			"tiers": [
+				{
+					"id": "ar0",
+					"name": "التخطيط",
+					"pricePrefix": "من",
+					"price": "١٢٠٠",
+					"description": "نتفق على تفاصيل الحفل ونراجع الترتيبات مع الفريق.",
+					"features": [ { "type": "p", "spans": [ { "text": "جلسة للتخطيط ومراجعة التفاصيل." } ] } ],
+					"actionLabel": "تواصل معنا",
+					"actionLink": { "type": "email", "target": "studio@example.com" },
+					"colour": "field"
+				},
+				{
+					"id": "ar1",
+					"name": "التصميم",
+					"pricePrefix": "من",
+					"price": "٢٤٠٠",
+					"description": "نتفق على تفاصيل الحفل ونراجع الترتيبات مع الفريق.",
+					"features": [ { "type": "p", "spans": [ { "text": "جلسة للتخطيط ومراجعة التفاصيل." } ] } ],
+					"actionLabel": "تواصل معنا",
+					"actionLink": { "type": "email", "target": "studio@example.com" },
+					"colour": "accent"
+				},
+				{
+					"id": "ar2",
+					"name": "التنفيذ",
+					"pricePrefix": "من",
+					"price": "٤٨٠٠",
+					"description": "نتفق على تفاصيل الحفل ونراجع الترتيبات مع الفريق.",
+					"features": [ { "type": "p", "spans": [ { "text": "جلسة للتخطيط ومراجعة التفاصيل." } ] } ],
+					"actionLabel": "تواصل معنا",
+					"actionLink": { "type": "email", "target": "studio@example.com" },
+					"colour": "ink"
+				}
+			]
+		}
 	}
 }

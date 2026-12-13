@@ -12,8 +12,11 @@
  *   /about/         About (static page: full biography, profile facts, working style)
  *   /contact/       Contact (static page: the designer's stationery, then the enquiry as a job ticket)
  *
- * Navigation (header and footer are filled by the Builder): the pages in order, Home, Services, About, Contact, then
- * the collections marked `inMenu`, so Selected work comes last. Home has the header's wordmark as well.
+ *   /print/         Print bench: compare two tea tins, make a blank book and prepare a print enquiry
+ *   /journal/       Notes behind the work, with a page for each
+ *   /search/, /privacy/ Search and enquiry privacy in the footer
+ *
+ * Navigation: Home, Services, About, Print bench, Selected work, Journal.
  * Header action: "Discuss a project", to /contact/.
  *
  * Services are a static page rather than a collection: three services do not need entries of their own, and the page
@@ -22,6 +25,9 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { tins } from '../work';
+import { journal } from './journal';
+import { footerLinks, notice, utilityPages } from './practical';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
 const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
@@ -39,10 +45,10 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
     id: 'freelance-designer',
     name: 'Alex Rowan',
     description:
-      'For a freelance graphic designer’s portfolio: it leads with a short statement beside a printed book, with three projects told as case studies, a services page with questions answered, a biography with a portrait and an enquiry form set out as a job ticket.',
+      'A designer’s portfolio with a book-cover opening, three detailed projects, a print bench with interactive proofs, services, an introduction, a journal and a short job ticket.',
     variation: 'proof',
     siteTypes: ['portfolio', 'personal', 'business'],
-    tags: ['freelance', 'graphic designer', 'designer portfolio', 'portfolio', 'identity', 'editorial design', 'packaging', 'case studies'],
+    tags: ['freelance', 'graphic designer', 'designer portfolio', 'portfolio', 'identity', 'editorial design', 'packaging', 'case studies', 'print design', 'journal'],
     sampleSiteName: 'Alex Rowan',
     siteDescription: '{siteName} is an independent designer working on identity, editorial and product design for independent publishers, food and drink brands and community projects.',
     pages: [
@@ -51,7 +57,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         b.place('hero.fold', {
           eyebrow: '',
           heading: 'Books, brands and screens, by one designer.',
-          lead: 'I do the drawing, the setting and the files your printer or developer needs.',
+          lead: 'I draw, set type and prepare artwork for independent publishers, food businesses and community groups.',
           primaryLabel: 'Discuss a project',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See selected work',
@@ -124,7 +130,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           heading: 'My diary, and yours',
           body: [
             'Say when you need the work and roughly how big it is, and I will tell you when I can start. I reply to every enquiry within three working days.',
-            'If I cannot meet your date, I will tell you the same day, and point you to someone who can.'
+            'If I cannot meet your date, I will say so in that first reply and point you to someone who can.'
           ]
         }, { overrides: SECONDARY_HEAD }),
         b.place(
@@ -147,6 +153,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           lead: 'Three trades that share one bench. Each has a fixed fee, quoted after we have talked.'
         }, { variant: { tone: 'default', layout: 'split' } }),
         b.place('features.alternating', {
+          joinPrevious: true,
           eyebrow: '',
           heading: '',
           lead: '',
@@ -157,8 +164,8 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               text: 'For publishers, authors bringing out their own work, and journals that have to hold up as a series. You receive the cover, an interior template and print-ready files; the fee follows the page count, the number of titles and how much is illustrated.',
               image: sampleImage('ar-saltmarsh-spread'),
               side: 'end',
-              linkLabel: 'Ask about a book',
-              link: pageLink('contact')
+              linkLabel: 'See how I proof a book',
+              link: pageLink('print')
             },
             {
               eyebrow: 'Identity and packaging',
@@ -226,7 +233,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           ],
           points: [],
           image: sampleImage('ar-saltmarsh-spread'),
-          actionLabel: ''
+          actionLabel: 'Visit the print bench', actionLink: pageLink('print')
         }, { variant: { layout: 'media-end' } }),
         b.place('content.steps', {
           eyebrow: 'Working together',
@@ -234,8 +241,8 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           lead: '',
           steps: [
             { icon: 'message-square', title: 'We talk', description: 'You talk to the person doing the work. I write the brief back to you, so we agree what we are solving.' },
-            { icon: 'pencil', title: 'I sketch', description: 'Rough routes, early. Changing direction costs minutes at this point, not weeks.' },
-            { icon: 'layers', title: 'I make it', description: 'One route built properly, a review half way through and a round of changes after it.' },
+            { icon: 'pencil', title: 'I sketch', description: 'I send rough sketches early, while we can still try a different direction in a few minutes.' },
+            { icon: 'layers', title: 'I make it', description: 'One route built properly, a review halfway through and a round of changes after it.' },
             { icon: 'package', title: 'You have the files', description: 'Final artwork and a short guide for whoever looks after it next.' }
           ],
           actionLabel: '',
@@ -299,6 +306,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           directHeading: '',
           details: [],
           actionNote: 'I read every ticket myself, and reply within three working days.',
+          privacyNotice: notice('I use this ticket to check my diary and write back.'),
           submitLabel: 'Send the ticket',
           successMessage: 'Thank you. Your ticket is on my desk, and I will reply within three working days.',
           errorMessage: 'I could not confirm that your ticket arrived. Please try again, or email me.'
@@ -317,7 +325,59 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             secondaryLabel: '',
             secondaryLink: NO_LINK
           }, { variant: { layout: 'letter' } })
-      ])
+      ]),
+      kitPage({
+        key: 'print', title: 'Print bench', route: '/print/',
+        description: 'Before sending work to the printer, {siteName} checks the size, ink and finish. Two sample jobs and a checklist for a quote.'
+      }, (b) => {
+        const spread = b.place('block.feature', {
+          headingLevel: 'h3', title: 'Open it flat', badge: '', icon: 'book-open',
+          image: sampleImage('ar-saltmarsh-spread'),
+          description: 'A generous inside margin keeps the last word of every line clear of the binding.',
+          linkLabel: 'More from the bench', link: collectionLink('journal')
+        });
+        return [
+          b.place('intro.page', {
+            eyebrow: 'Print bench', heading: 'Before the ink goes on',
+            lead: 'A screen lets me zoom in as far as I like. A reader gets one size. I make a paper copy at that size before I sign off a job.',
+            image: sampleImage('ar-sheet')
+          }, { variant: { layout: 'side', tone: 'default' } }),
+          tins(b),
+          b.place('portfolio.brief', {
+            eyebrow: 'Saltmarsh Press', heading: 'Make a blank book.',
+            lead: 'A stack of loose sheets won’t tell you how a book opens.',
+            body: [
+              'I ask the printer to bind a blank copy in the paper we have chosen. I wrap the first cover around it, draw the folds in pencil and mark the width of the spine.',
+              'Then I paste in a chapter opening and the most crowded spread. The editor takes it home for a night. There is always a note in the margin by morning.'
+            ],
+            items: [
+              { label: 'On the cover', value: 'One cropped letter' },
+              { label: 'On the spine', value: 'An embossed title' },
+              { label: 'Inside', value: 'Essays, field notes and a memoir' }
+            ]
+          }, { variant: { layout: 'step' }, slots: { credits: [spread] } }),
+          b.place('content.media', {
+            eyebrow: 'Getting a quote', heading: 'What the printer needs',
+            body: ['Tell me what you already know. I can ask for prices on two papers or two quantities if that will help you choose.'],
+            image: sampleImage('ar-tern-flatlay'), crop: 'landscape', pointStyle: 'number',
+            points: [
+              { text: 'The size of the finished piece, folded or closed' },
+              { text: 'A rough page count, or the number of labels in the set' },
+              { text: 'How many copies should go to each address' },
+              { text: 'A date for the first copy and a date for the whole run' }
+            ],
+            actionLabel: '', linkLabel: 'See design services', link: pageLink('services')
+          }, { variant: { layout: 'media-end', tone: 'inverse' } }),
+          b.place('cta.banner', {
+            eyebrow: 'Print enquiries', heading: 'Send the rough sizes.',
+            lead: 'A note in millimetres is enough to start.',
+            primaryLabel: EMAIL.target, primaryLink: EMAIL,
+            secondaryLabel: 'Open a job ticket', secondaryLink: pageLink('contact')
+          }, { variant: { layout: 'letter' }, overrides: { root: { base: { paddingBlock: '0' } } } })
+        ];
+      }),
+      ...utilityPages(EMAIL.target,
+        'I use the job description, deadline and your contact details to check I can take on the work and send you a quote. Titles and rough sizes are plenty. You can keep the manuscript until we agree a schedule.', true)
     ],
     collections: [
       {
@@ -377,7 +437,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-10',
             draft: false,
             authors: [{ credit: 'Alex Rowan' }],
-            excerpt: 'A cover and interior system for a coastal press that publishes short books about the coast, built so each new title slots in without a new brief.',
+            excerpt: 'A cover and interior system for a series of short books about the coast, built so each new title slots in without a new brief.',
             featuredImage: sampleRef('ar-saltmarsh-cover'),
             values: {
               variants: [
@@ -491,13 +551,49 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             ].join('\n\n')
           }
         ]
-      }
+      },
+      journal('Notes by {siteName} from the print bench, the bookshop and the gardens.', [
+        {
+          title: 'A shelf full of spines',
+          author: 'Alex Rowan', date: '2026-11-12', subject: 'Books', picture: 'ar-saltmarsh-detail',
+          excerpt: 'A narrow book gets very little wall space in a shop. I borrow an entire shelf to proof it.',
+          body: [
+            'My shelf is a biscuit tin on its side. I wrap old paperbacks in the new covers and wedge them in, between whatever I happen to be reading. Then I leave the room.',
+            '## The first thing you see',
+            'With the Saltmarsh proofs I came back to three handsome black stripes. I could find the press easily. To find a particular book I had to take all three down.',
+            'The editor and I moved the titles to the same height, left a clear patch of colour above each one and asked a friend to pick out the memoir. This time she put a finger straight on it. That little shelf made the trip to the printer.'
+          ]
+        },
+        {
+          title: 'Drawing a bird in shadow',
+          author: 'Alex Rowan', date: '2026-06-02', subject: 'Packaging', picture: 'ar-tern-detail',
+          excerpt: 'The first drawing of the Tern bird needed ink. A tin lid only gave it light.',
+          body: [
+            'In a black drawing the thinnest cut in the tail was easy to see. Pressed into a sheet of pale metal, it came and went as I turned the sample in my hand.',
+            '## Try it where the tea will sit',
+            'At the market the canopy throws soft light across the counter. I took the next two samples there, put them on the bottom shelf and crouched down to have a look.',
+            'The broader cut left a small triangle of shade under the tail. I drew that shape back into the paper version too. If you stand the brewing card against the tin now, the same little triangle is there.'
+          ]
+        },
+        {
+          title: 'The screen on the shed door',
+          author: 'Alex Rowan', date: '2026-03-19', subject: 'Screens', picture: 'ar-commonground-flow',
+          excerpt: 'I pinned a paper version of the garden rota where the old one used to hang.',
+          body: [
+            'A row on my first map said “Mill Lane”. Another said “Chapel Field”. The first person to try it already knew which garden she was in. She wanted to know who had the key.',
+            '## A route in pencil',
+            'I handed her a pencil and asked her to circle the first thing she would touch. She circled the day of the week. A second gardener did the same.',
+            'We folded the map out of sight and put the next shift at the top of the page. The map kept a place of its own for people visiting another plot. A folded corner on the paper became a link on the screen.'
+          ]
+        }
+      ])
     ]
   },
   {
     header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Discuss a project', ctaLink: pageLink('contact') })],
     footer: (b) => [
       b.place('shell.footer', {
+        legal: footerLinks(),
         siteName: '{siteName}',
         tagline: 'Books, brands and screens, designed and finished at one desk.',
         contact: [{ label: 'Discuss a project', link: pageLink('contact') }, { label: 'hello@example.com', link: EMAIL }],

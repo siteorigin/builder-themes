@@ -315,5 +315,92 @@
         }
       ]
     }
+  },
+  "equal-rows": {
+    "variants": { "emphasis": "even", "tone": "default" },
+    "props": {
+      "heading": "Two studios",
+      "actionLabel": "Call",
+      "actionLink": { "type": "none", "target": "" },
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "mail",
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": { "type": "email", "target": "hello@example.com" }
+        },
+        { "id": "item-2", "icon": "phone", "label": "Phone", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "label": "Book an appointment", "value": "", "icon": "calendar", "link": { "type": "url", "target": "https://example.com/appointment/" } },
+        { "label": "", "value": "Open by appointment on Fridays", "icon": "clock" }
+      ]
+    }
+  },
+  "phone-book": {
+    "variants": { "emphasis": "compact", "tone": "inverse" },
+    "props": {
+      "showIcons": false,
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "mail",
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": { "type": "email", "target": "hello@example.com" }
+        },
+        { "id": "item-2", "icon": "phone", "label": "Phone", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        {
+          "id": "item-3",
+          "icon": "map-pin",
+          "label": "Studio",
+          "value": "14 Mill Lane, Unit 3, Millbrook",
+          "link": { "type": "none", "target": "" }
+        },
+        { "id": "item-4", "icon": "clock", "label": "Hours", "value": "Monday to Friday, 9am – 5pm", "link": { "type": "none", "target": "" } }
+      ]
+    }
+  },
+  "empty-rows": {
+    "props": {
+      "eyebrow": "",
+      "heading": "  ",
+      "lead": "",
+      "actionLabel": "Call",
+      "actionLink": { "type": "none", "target": "" },
+      "items": [
+        { "label": "  ", "value": " ", "icon": "mail" },
+        { "label": "", "value": "", "icon": "mail" },
+        { "id": "item-2", "icon": "phone", "label": "Phone", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } }
+      ]
+    }
+  },
+  "unbroken": {
+    "variants": { "emphasis": "first", "tone": "muted" },
+    "props": {
+      "heading": "",
+      "eyebrow": "",
+      "lead": "",
+      "items": [
+        {
+          "label": "Bookings",
+          "value": "boxoffice+theatre-bookings-for-the-autumn-season@stage.example.org",
+          "link": { "type": "email", "target": "boxoffice+theatre-bookings-for-the-autumn-season@stage.example.org" }
+        },
+        { "label": "", "value": "TheStageDoorOnTheOtherSideOfTheSquarePastThePrintRoom" }
+      ]
+    }
+  },
+  "only-button": {
+    "props": {
+      "heading": "",
+      "eyebrow": "",
+      "lead": "",
+      "items": [],
+      "actionLabel": "Call the workshop",
+      "actionLink": { "type": "tel", "target": "+442079460322" }
+    }
+  },
+  "empty": {
+    "props": { "heading": "", "eyebrow": "", "lead": "", "items": [], "actionLabel": "Send a note", "actionLink": { "type": "none", "target": "" } }
   }
 }

@@ -297,5 +297,164 @@
         }
       }
     }
+  },
+  "block": {
+    "variants": { "layout": "block", "tone": "muted" },
+    "props": {
+      "eyebrow": "New work",
+      "heading": "See what we made together",
+      "lead": "",
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "band": {
+    "variants": { "layout": "band", "tone": "inverse" },
+    "props": {
+      "eyebrow": "",
+      "heading": "Book a screening",
+      "lead": "Tell us where, when and how many seats.",
+      "primaryLabel": "Write to the studio",
+      "primaryLink": { "type": "email", "target": "studio@example.com" },
+      "secondaryLabel": "Watch the reel",
+      "secondaryLink": { "type": "url", "target": "https://example.com/reel" }
+    }
+  },
+  "line": {
+    "variants": { "layout": "line", "tone": "default" },
+    "props": {
+      "eyebrow": "",
+      "heading": "Get a project estimate",
+      "lead": "",
+      "primaryLabel": "Talk",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Our projects",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "no-links": {
+    "variants": { "layout": "default" },
+    "props": {
+      "eyebrow": "",
+      "heading": "We’re in the studio on Fridays",
+      "lead": "Open from ten until four.",
+      "primaryLabel": "Tell us about your project",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Meet the team",
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Tell us about your project",
+      "secondaryLabel": "Meet the team",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" },
+      "image": null
+    }
+  },
+  "only-link": {
+    "variants": { "layout": "strip" },
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Talk",
+      "secondaryLabel": "Our projects",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "image-alone": {
+    "variants": { "layout": "picture" },
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Tell us about your project",
+      "secondaryLabel": "Meet the team",
+      "image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" },
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "blank-letter": {
+    "variants": { "layout": "letter" },
+    "props": {
+      "eyebrow": "",
+      "heading": "Ask the studio",
+      "lead": "",
+      "primaryLabel": "Talk",
+      "secondaryLabel": "Our projects",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "rtl-still": {
+    "lang": "ar",
+    "variants": { "layout": "still", "tone": "inverse" },
+    "props": {
+      "eyebrow": "",
+      "heading": "هل نعمل معًا؟",
+      "lead": "أرسل لنا فكرة عن مشروعك وسنرد عليك خلال يومين.",
+      "image": { "assetId": "@media:fc-nightshift", "alt": "A glowing bakery window at 3am with a baker in silhouette" },
+      "primaryLabel": "تواصل معنا",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "المشاريع",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "letter-dark": {
+    "props": {
+      "eyebrow": "Start a project",
+      "heading": "Tell us what needs designing",
+      "lead": "A short email is enough. We reply within two working days with questions, a rough fee and whether we are the right studio.",
+      "primaryLabel": "Send a note",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See our work",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    },
+    "variants": { "tone": "inverse", "layout": "letter" }
+  },
+  "letter-soft": {
+    "props": {
+      "eyebrow": "Start a project",
+      "heading": "Tell us what needs designing",
+      "lead": "A short email is enough. We reply within two working days with questions, a rough fee and whether we are the right studio.",
+      "primaryLabel": "Share a project",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    },
+    "variants": { "tone": "muted", "layout": "letter" }
+  },
+  "strip-dark": {
+    "props": {
+      "eyebrow": "Start a project",
+      "heading": "Tell us what needs designing",
+      "lead": "A short email is enough. We reply within two working days with questions, a rough fee and whether we are the right studio.",
+      "primaryLabel": "Start a project",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See our work",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    },
+    "variants": { "tone": "inverse", "layout": "strip" }
+  },
+  "strip-soft": {
+    "props": {
+      "eyebrow": "Start a project",
+      "heading": "Tell us what needs designing",
+      "lead": "A short email is enough. We reply within two working days with questions, a rough fee and whether we are the right studio.",
+      "primaryLabel": "Start a project",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See our work",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    },
+    "variants": { "tone": "muted", "layout": "strip" }
   }
 }

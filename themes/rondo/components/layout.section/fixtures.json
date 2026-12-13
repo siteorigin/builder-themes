@@ -1377,5 +1377,310 @@
         }
       ]
     }
+  },
+  "ink-on-dark": {
+    "variants": { "tone": "inverse", "width": "reading" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": { "linkLabel": "What the workshop covers", "link": { "type": "url", "target": "https://example.com/workshop" } }
+        },
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "Studio hours",
+            "items": [
+              { "label": "Monday to Thursday", "value": "9am – 6pm", "link": { "type": "none", "target": "" } },
+              { "label": "Friday", "value": "9am – 1pm", "link": { "type": "none", "target": "" } },
+              { "label": "Saturday and Sunday", "value": "Closed", "link": { "type": "none", "target": "" } },
+              { "label": "Email", "value": "hello@example.com", "link": { "type": "email", "target": "hello@example.com" } },
+              { "label": "Phone", "value": "+1 555 0177", "link": { "type": "tel", "target": "+15550177" } }
+            ]
+          }
+        },
+        {
+          "component": "block.download",
+          "props": {
+            "files": [
+              {
+                "title": "Fees and stages, 2026",
+                "format": "PDF",
+                "size": "180 KB",
+                "description": "What each stage costs, what it includes and when it is invoiced.",
+                "file": { "type": "url", "target": "https://example.com/fees-2026.pdf" }
+              },
+              {
+                "title": "Project brief template",
+                "format": "DOCX",
+                "size": "64 KB",
+                "description": "Fill it in before the call, or bring it with you.",
+                "file": { "type": "url", "target": "https://example.com/brief.docx" }
+              },
+              {
+                "title": "Sample brand guidelines",
+                "format": "PDF",
+                "size": "2.4 MB",
+                "description": "",
+                "file": { "type": "url", "target": "https://example.com/guidelines.pdf" }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "ink-on-colour": {
+    "variants": { "tone": "brand", "width": "reading" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.stat",
+          "props": {
+            "value": "3",
+            "unit": "weeks",
+            "label": "Sample figure: logo and type, brief to files",
+            "footnote": "Illustrative only. State the time you quote clients."
+          }
+        },
+        {
+          "component": "block.callout",
+          "props": { "actionLabel": "Start a project", "actionLink": { "type": "url", "target": "https://example.com/contact" } }
+        },
+        {
+          "component": "block.testimonial",
+          "props": {
+            "quote": "Illustrative quote: the weekly note told us what was done, what was next and what we needed to decide.",
+            "name": "Sample Client",
+            "role": "Website project",
+            "initials": "SC",
+            "disclosure": "Illustrative: if a client received a discount for feedback, say so here."
+          }
+        },
+        { "component": "block.signup", "variants": { "layout": "compact" } }
+      ]
+    }
+  },
+  "two-blocks": {
+    "variants": { "tone": "default", "arrangement": "pair", "height": "default", "position": "start", "spacing": "default", "width": "default" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "steps": {
+    "variants": { "tone": "brand", "arrangement": "steps" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "three-blocks": {
+    "variants": { "tone": "muted", "arrangement": "three" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Pull a proof",
+            "badge": "03",
+            "description": "Read the first impression together and mark up a copy for the printer.",
+            "image": { "assetId": "@media:fs-person-1", "alt": "Portrait of Maya Lindqvist, creative director" }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "inset": {
+    "variants": { "tone": "inverse", "width": "inset", "arrangement": "stack" },
+    "slots": { "content": [ { "component": "block.testimonial", "props": { "showMark": false }, "variants": { "size": "featured" } } ] }
+  },
+  "stepped-rtl": {
+    "variants": { "tone": "default", "arrangement": "steps" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "ورشة هوية لمدة ساعتين",
+            "badge": "رسوم ثابتة",
+            "description": "نتحدث عمّا تصنعه ولمن تبيعه وما الذي لا تقوله هويتك الحالية، ثم نرسل إليك موجزًا مكتوبًا خلال الأسبوع.",
+            "linkLabel": "ما الذي تشمله الورشة",
+            "link": { "type": "url", "target": "https://example.com/workshop" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.callout",
+          "props": {
+            "heading": "المكالمة الأولى مجانية",
+            "text": "أخبرنا ماذا تصنع ومتى يجب أن يصدر، وسنقول لك إن كنا الاستوديو المناسب.",
+            "actionLabel": "ابدأ مشروعًا",
+            "actionLink": { "type": "url", "target": "https://example.com/contact" }
+          },
+          "variants": {}
+        }
+      ]
+    },
+    "lang": "ar",
+    "overrides": { "container": { "base": { "var:rise": 200 } } }
+  },
+  "one-in-three": {
+    "variants": { "width": "reading", "arrangement": "three" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "level": {
+    "variants": { "arrangement": "steps", "width": "inset" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Pull a proof",
+            "badge": "03",
+            "description": "Read the first impression together and mark up a copy for the printer.",
+            "image": { "assetId": "@media:fs-person-1", "alt": "Portrait of Maya Lindqvist, creative director" }
+          },
+          "variants": {}
+        }
+      ]
+    },
+    "overrides": { "container": { "base": { "var:rise": 0 } } }
+  },
+  "narrow-steps": {
+    "variants": { "arrangement": "steps", "width": "inset" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        }
+      ]
+    }
   }
 }

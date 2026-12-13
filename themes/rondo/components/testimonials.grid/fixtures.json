@@ -405,5 +405,214 @@
         }
       ]
     }
+  },
+  "signed": {
+    "variants": { "tone": "muted", "layout": "signed" },
+    "props": {
+      "items": [
+        {
+          "quote": "Illustrative quote: we had three agencies pitch the same brief, and this was the only one that started by asking what we would stop doing. That question was worth the fee on its own.",
+          "name": "Sample client A",
+          "role": "Founder, a bakery (sample)",
+          "source": "Sample interview · May",
+          "portrait": { "assetId": "@media:fs-person-1", "alt": "" },
+          "featured": true,
+          "sourceLink": { "type": "url", "target": "https://example.com/interview/0" }
+        },
+        {
+          "quote": "Illustrative quote: the fee we agreed at the first call was the fee on the final invoice.",
+          "name": "Sample client B",
+          "role": "Owner, a cycle workshop (sample)",
+          "source": "Sample interview · May",
+          "portrait": { "assetId": "@media:fs-person-2", "alt": "" },
+          "sourceLink": { "type": "url", "target": "https://example.com/interview/1" }
+        },
+        {
+          "quote": "Illustrative quote: eight weeks from kickoff to launch, which is what we were told at the start.",
+          "name": "Sample client C",
+          "role": "Director, a health co-op (sample)",
+          "source": "Sample interview · May",
+          "portrait": { "assetId": "@media:gm-person-1", "alt": "" },
+          "sourceLink": { "type": "url", "target": "https://example.com/interview/2" }
+        },
+        {
+          "quote": "Illustrative quote: they asked how we actually answer the phone before drawing a single page of the site.",
+          "name": "Sample client D",
+          "role": "Manager, a garden centre (sample)",
+          "source": "Sample interview · May",
+          "sourceLink": { "type": "url", "target": "https://example.com/interview/3" }
+        },
+        {
+          "quote": "Illustrative quote: calm, organised and honest about what our budget could and could not do.",
+          "name": "Sample client E",
+          "role": "Trustee, a community press (sample)",
+          "source": "Sample interview · May",
+          "sourceLink": { "type": "url", "target": "https://example.com/interview/4" }
+        }
+      ],
+      "lead": "Sample comments and links."
+    }
+  },
+  "features-between": {
+    "variants": { "tone": "default", "layout": "stepped" },
+    "props": {
+      "items": [
+        {
+          "quote": "Illustrative quote: line 1 about the work, kept short so the pairs stay level.",
+          "name": "Sample client A",
+          "role": "Role 1 (sample)",
+          "source": "",
+          "id": "review0",
+          "featured": false
+        },
+        {
+          "quote": "Illustrative quote: line 2 about the work, kept short so the pairs stay level.",
+          "name": "Sample client B",
+          "role": "Role 2 (sample)",
+          "source": "",
+          "id": "review1",
+          "featured": true
+        },
+        {
+          "quote": "Illustrative quote: line 3 about the work, kept short so the pairs stay level.",
+          "name": "Sample client C",
+          "role": "Role 3 (sample)",
+          "source": "",
+          "id": "review2",
+          "featured": false
+        },
+        {
+          "quote": "Illustrative quote: line 4 about the work, kept short so the pairs stay level.",
+          "name": "Sample client D",
+          "role": "Role 4 (sample)",
+          "source": "",
+          "id": "review3",
+          "featured": false
+        },
+        {
+          "quote": "Illustrative quote: line 5 about the work, kept short so the pairs stay level.",
+          "name": "Sample client E",
+          "role": "Role 5 (sample)",
+          "source": "",
+          "id": "review4",
+          "featured": true
+        },
+        {
+          "quote": "Illustrative quote: line 6 about the work, kept short so the pairs stay level.",
+          "name": "Sample client F",
+          "role": "Role 6 (sample)",
+          "source": "",
+          "id": "review5",
+          "featured": false
+        }
+      ],
+      "showMarks": false
+    },
+    "overrides": { "grid": { "base": { "var:quoteDrop": 150 } } }
+  },
+  "level": {
+    "variants": { "tone": "inverse" },
+    "props": {
+      "items": [
+        {
+          "quote": "Illustrative quote: line 1 about the work, kept short so the pairs stay level.",
+          "name": "Sample client A",
+          "role": "Role 1 (sample)",
+          "source": "",
+          "id": "review0",
+          "featured": false
+        },
+        {
+          "quote": "Illustrative quote: line 2 about the work, kept short so the pairs stay level.",
+          "name": "Sample client B",
+          "role": "Role 2 (sample)",
+          "source": "",
+          "id": "review1",
+          "featured": false
+        },
+        {
+          "quote": "Illustrative quote: line 3 about the work, kept short so the pairs stay level.",
+          "name": "Sample client C",
+          "role": "Role 3 (sample)",
+          "source": "",
+          "id": "review2",
+          "featured": false
+        },
+        {
+          "quote": "Illustrative quote: line 4 about the work, kept short so the pairs stay level.",
+          "name": "Sample client D",
+          "role": "Role 4 (sample)",
+          "source": "",
+          "id": "review3",
+          "featured": false
+        },
+        {
+          "quote": "Illustrative quote: line 5 about the work, kept short so the pairs stay level.",
+          "name": "Sample client E",
+          "role": "Role 5 (sample)",
+          "source": "",
+          "id": "review4",
+          "featured": false
+        },
+        {
+          "quote": "Illustrative quote: line 6 about the work, kept short so the pairs stay level.",
+          "name": "Sample client F",
+          "role": "Role 6 (sample)",
+          "source": "",
+          "id": "review5",
+          "featured": false
+        }
+      ]
+    },
+    "overrides": { "grid": { "base": { "var:quoteDrop": 0 } } }
+  },
+  "no-attribution": {
+    "props": {
+      "heading": "Selected comments",
+      "eyebrow": "",
+      "lead": "Sample quotations.",
+      "items": [
+        { "quote": "An example of an anonymous response.", "name": "", "role": "", "source": "", "featured": false },
+        { "name": "", "quote": "", "role": "", "source": "", "featured": false },
+        {
+          "quote": "A longer comment, with the context given by the name of the publication.",
+          "name": "",
+          "role": "",
+          "source": "SampleSourceNameWithNoSpacesOrPunctuationInTheTitleAtAll",
+          "sourceLink": { "type": "url", "target": "https://example.com/review" },
+          "featured": false
+        }
+      ]
+    }
+  },
+  "empty": { "props": { "heading": "", "eyebrow": "", "lead": "", "items": [] } },
+  "arabic-signed": {
+    "props": {
+      "eyebrow": "آراء العملاء",
+      "heading": "ما يقوله العملاء بعد انتهاء العمل",
+      "lead": "اقتباسات توضيحية لاستوديو افتراضي. استبدلها بكلمات عملائك، واذكر مصدر كل منها.",
+      "items": [
+        {
+          "quote": "اقتباس توضيحي: طلبنا من ثلاث وكالات التقدّم بالموجز نفسه، وكانت هذه الوحيدة التي بدأت بسؤالنا عمّا يمكن أن نتوقف عن فعله.",
+          "name": "عميل افتراضي أ",
+          "role": "مؤسِّسة مخبز (مثال)",
+          "source": null,
+          "featured": true
+        },
+        {
+          "quote": "اقتباس توضيحي: الأتعاب التي اتفقنا عليها في المكالمة الأولى هي نفسها في الفاتورة النهائية.",
+          "name": "عميل افتراضي ب",
+          "role": "صاحب ورشة (مثال)",
+          "source": ""
+        },
+        {
+          "quote": "اقتباس توضيحي: ثمانية أسابيع من البداية إلى الإطلاق، كما قيل لنا.",
+          "name": "عميل افتراضي ج",
+          "role": "مديرة (مثال)",
+          "source": ""
+        }
+      ]
+    },
+    "variants": { "tone": "inverse", "layout": "signed" }
   }
 }
