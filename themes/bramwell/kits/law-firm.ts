@@ -22,6 +22,7 @@
  * practice area, says that sending it creates no lawyer-client relationship and asks the visitor not to send
  * confidential detail.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit, PackNode } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
@@ -334,7 +335,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           accessKey: '',
           submitLabel: 'Send to the firm',
           whatNext: 'We reply by email.',
-          privacyNotice: ['The firm uses what you send only to reply to you. Nothing on this site is legal advice.']
+          privacyNotice: privacyNotice('We use your details to reply and check whether we can act for you. Nothing on this site is legal advice.')
         }, { overrides: { root: { desktop: { paddingBlock: tok('space.2xl') } } } }),
         ...theDoor(b)
       ]),
@@ -350,17 +351,9 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           ]
         })
       ]),
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Your enquiry',
-          body: [
-            'When you send an enquiry through this website, we receive the details you enter in the form. We use them to reply to you and to check whether we can act for you.',
-            'Please keep confidential detail for the conversation that follows: the form is for a short description of the matter only.',
-            'To ask what we hold about you, or to have it removed, email us at the address at the foot of every page.'
-          ]
-        })
+      privacyPage('hello@alderpractice.example', 'How we handle a first enquiry and what to keep for a private conversation.', [
+        { title: 'Your first message', body: ['The form asks for your name, contact details, the practice area and a short account of the matter. We use these details to reply and check whether we can act for you.'] },
+        { title: 'Confidential details', body: ['Leave out documents and the names of other people involved. We will tell you how to share further information if we need it.'] }
       ])
     ],
     collections: [

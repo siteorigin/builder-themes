@@ -22,6 +22,7 @@
  * No accreditations, outcomes or prices are stated: pricing is agreed with each client, so the kit has no pricing page.
  * The enquiry form never asks for passwords, identity numbers or financial records.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
@@ -388,20 +389,12 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           whatNext: 'We reply by email.',
           successMessage: 'Thank you. We have your request and will reply by email to arrange a conversation.',
           errorMessage: 'Your request did not send. Please try again, or email us directly.',
-          privacyNotice: ['We use these details only to reply to your request. Our privacy notice, linked in the footer, says more.']
+          privacyNotice: privacyNotice('We use your answers to arrange a consultation. Please leave financial records out of the form.')
         }, { variant: { layout: 'guided' } })
       ]),
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Your request',
-          body: [
-            'When you send a request through this website, we receive the details you enter in the form. We use them to reply to you and to decide whether and how we can help.',
-            'The form does not ask for passwords, identity numbers or financial records, and you should not send them. Once you are a client, we agree a secure way to share records.',
-            'To ask what we hold about you, or to have it removed, email us at the address on the contact page.'
-          ]
-        })
+      privacyPage('hello@clearbrook.example', 'What we ask when you request a consultation and how to keep your records separate.', [
+        { title: 'Your consultation request', body: ['We ask for contact details, the services you are interested in and a little about the business, including its size. We use this to prepare for a first conversation. We reply by email and use your preference to arrange a time.'] },
+        { title: 'Your records', body: ['Keep passwords, identity numbers, statements and tax records out of the form. If you become a client, we agree a secure way to share records with you.'] }
       ])
     ],
     collections: [

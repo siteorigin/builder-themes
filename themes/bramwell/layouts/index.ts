@@ -56,6 +56,22 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
 
+  // The headings double as a linked index. A short notice needs only the document.
+  pageLayout(
+    { id: 'legal', name: 'Policy or terms', description: 'A document with linked contents beside the text. Adapt the example sections to your own practices before publishing.', category: 'legal', tags: ['legal', 'privacy', 'notice', 'terms', 'policy', 'contents'] },
+    (b) => [
+      intro(b, { eyebrow: 'Website enquiries', lead: 'How we use the information you send us and who to contact with questions.' }),
+      b.place('content.guide', {
+        indexLabel: 'In this notice',
+        sections: [
+          { title: 'Your enquiry', body: ['We use your contact details and message to reply to your enquiry and arrange a first conversation.'] },
+          { title: 'What to leave out', body: ['A short description is enough for a first enquiry. Keep passwords, personal records and confidential documents out of the form.'] },
+          { title: 'Questions and corrections', body: ['Write to us if you want to know what we hold about you or to request a correction or removal. Include the date of your enquiry so we can find it.'] }
+        ]
+      })
+    ]
+  ),
+
   // A home page: proposition and expertise panel, services, approach, people, questions, enquiry.
   pageLayout(
     { id: 'home', name: 'Home', description: 'A split hero with an expertise panel, the services as a numbered index, the approach in steps, the people, the questions clients ask and an enquiry banner.', category: 'home', tags: ['home', 'professional services', 'firm', 'consultancy'] },
@@ -158,7 +174,7 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
       b.place('content.steps', {}),
       b.place('faq.list', {}, muted),
       // Not connected to any form service until the author connects it.
-      b.place('contact.form', { eyebrow: 'Enquire', heading: 'Tell us what you need', endpoint: '', accessKey: '' }, { anchor: 'enquire' })
+      b.place('contact.form', { eyebrow: 'Enquire', heading: 'Tell us what you need', privacyNotice: ['We use your details to reply to this enquiry. Please leave out confidential information.'], endpoint: '', accessKey: '' }, { anchor: 'enquire' })
     ]
   )
 ];

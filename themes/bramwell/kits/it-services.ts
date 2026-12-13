@@ -25,6 +25,7 @@
  *
  * Spelling is US-neutral.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
@@ -418,7 +419,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           accessKey: '',
           submitLabel: 'Send your request',
           successMessage: 'Thank you. We will read your request and reply by email.',
-          privacyNotice: ['Please do not send passwords or confidential details through this form.'],
+          privacyNotice: privacyNotice('We use your details to reply and prepare a proposal. Please leave out passwords and confidential information.'),
           whatNext: 'We reply by email.',
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true },
@@ -430,17 +431,9 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'cable' } })
       ]),
 
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its form.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'What happens to the details you send', lead: 'A short, plain account of what the form on this site collects and why.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Details sent through the form',
-          body: [
-            'The quote form collects your name, work email, company, the service you are interested in and what is happening in your business. We use these details to reply to you and to prepare a proposal.',
-            'The form does not ask for passwords, network details or client records, and you should not send them. Please leave those out until we have spoken.',
-            'To ask what we hold about you, or to have it corrected or removed, email us at the address on the contact page.'
-          ]
-        })
+      privacyPage(EMAIL, 'How we handle a request for a proposal and what to leave out of the form.', [
+        { title: 'Your quote request', body: ['We ask for your name, work email, company, the service you are interested in and a description of what is happening. We use this information to reply and prepare a proposal.'] },
+        { title: 'System details', body: ['A short description of the issue is enough. Keep passwords, network details and client records out of your message.'] }
       ])
     ],
     collections: [

@@ -19,6 +19,7 @@
  * Sample entries are illustrative: a fictional practice, services described by scope, case studies described by the
  * situation and the work, with no figures, clients or endorsements.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -381,20 +382,12 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           whatNext: 'We reply by email.',
           successMessage: 'Thank you. We have your enquiry and will reply by email.',
           errorMessage: 'Your enquiry did not send. Please try again, or email us directly.',
-          privacyNotice: ['We use these details only to reply to your enquiry. Our privacy notice, linked in the footer, says more.']
+          privacyNotice: privacyNotice('We use your details to respond to this enquiry. Please leave out confidential information.')
         }, { variant: { layout: 'through' } })
       ]),
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Your enquiry',
-          body: [
-            'When you send an enquiry through this website, we receive the details you enter in the form. We use them to reply to you and to decide whether and how we can help.',
-            'The form does not ask for passwords, identity numbers or financial records, and you should not send them. Please also leave out confidential detail until we have spoken.',
-            'To ask what we hold about you, or to have it removed, email us at the address on the contact page.'
-          ]
-        })
+      privacyPage('hello@northline.example', 'How we use the details you send when you ask about working with us.', [
+        { title: 'Your enquiry', body: ['The form asks who you are, how to reach you and what you want to change. It also has space for your organisation, a phone number and an idea of timing. We use your answers to decide who should reply and what to discuss with you.'] },
+        { title: 'Before we speak', body: ['An outline is enough. Leave out passwords, identity numbers, financial records and the names of clients or colleagues.'] }
       ])
     ],
     collections: [

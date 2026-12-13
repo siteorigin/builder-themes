@@ -28,6 +28,7 @@
  * Capability records have an optional "accreditation" field, left empty: nothing about accreditation shows until the
  * owner fills it in. No figures, tolerances, customers or certifications are stated anywhere.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
@@ -611,7 +612,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional.' }
             ],
-            privacyNotice: ['Drawings and specifications you send us are treated as confidential and used only to prepare your quotation. If you need an agreement signed first, say so in the notes.'],
+            privacyNotice: privacyNotice('We use these details to prepare your quotation. Say in the notes if you need an agreement signed before you send drawings.'),
             whatNext: 'We reply by email.'
           },
           { variant: { layout: 'sheet' }, anchor: 'quotation' }),
@@ -626,6 +627,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             contactsHeading: 'Or ask by email',
             contacts: [{ icon: 'mail', label: 'Documents', value: 'quotes@stonebridge.example', link: { type: 'email', target: 'quotes@stonebridge.example' } }],
             formName: 'document-request',
+            privacyNotice: privacyNotice('We use these details to identify the document and email you the current revision.'),
             endpoint: '',
             accessKey: '',
             submitLabel: 'Request the document',
@@ -642,17 +644,10 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           { anchor: 'documents', variant: { tone: 'muted' } }
         )
       ]),
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its quote form.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Your quote request',
-          body: [
-            'When you request a quote through this website, we receive the details you enter in the form. We use them to price the work, to reply to you and to ask what else we need to know.',
-            'The form does not take files. Drawings you send by email afterwards stay with the people preparing your quote, and you can ask us to sign an agreement before you send them.',
-            'To ask what we hold about you, or to have it removed, email us at the address at the foot of every page.'
-          ]
-        })
+      privacyPage('quotes@stonebridge.example', 'What we receive when you ask for a quotation or a technical document.', [
+        { title: 'Requesting a quotation', body: ['We use your contact and company details, the description of the part, material, quantity and timing to price the job and ask any follow-up questions.'] },
+        { title: 'Drawings and specifications', body: ['The form does not take files. Drawings sent in reply to our email stay with the people preparing your quotation. Tell us in the notes if you need an agreement signed before sending a drawing.'] },
+        { title: 'Requesting a document', body: ['We use your name, email, the document title and any company name you give to identify the right document and send you the current revision.'] }
       ])
     ],
     collections: [

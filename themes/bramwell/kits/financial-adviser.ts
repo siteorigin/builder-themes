@@ -23,6 +23,7 @@
  * generic and live in the footer's owner-editable notice on every page, and on the Disclosures page. Nothing on the pages
  * depends on pricing or metrics, so the site is complete without them.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
@@ -325,7 +326,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             accessKey: '',
             submitLabel: 'Send message',
             whatNext: 'We reply by email.',
-            privacyNotice: ['We use what you send only to reply to you, by email. This form is not for advice, and nothing on this site is personal advice.']
+            privacyNotice: privacyNotice('We use these details to arrange an introduction by email. Nothing on this site is personal advice.')
           }, { variant: { layout: 'letter' } })
         ])
       ]),
@@ -341,17 +342,9 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           ]
         })
       ]),
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Your request for an introduction',
-          body: [
-            'When you ask for an introduction through this website, we receive the details you enter in the form. We use them to reply to you and to arrange the conversation.',
-            'The form does not ask for account numbers, passwords or identity documents, and you should not send them through it.',
-            'To ask what we hold about you, or to have it removed, email us at the address at the foot of every page.'
-          ]
-        })
+      privacyPage('hello@westmereplanning.example', 'What we use to arrange an introduction and what to leave until we meet.', [
+        { title: 'Arranging a conversation', body: ['We ask for your name, email and the service you are interested in so a planner can reply. You can also share a phone number, say how you would like to meet and send a short message.'] },
+        { title: 'Personal records', body: ['There is no need to send account numbers, passwords or identity documents to arrange a conversation. Please leave them out of the form.'] }
       ])
     ],
     collections: [
