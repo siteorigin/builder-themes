@@ -2,7 +2,7 @@
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 import { toRichText } from '@shared/richtext';
-import { campaign, covers, crew, dance, ferryFrames, ferrySequence, foldedPrint, markStair, planning, register, signupNotice, tins } from '../work';
+import { campaign, covers, crew, dance, ferryFrames, ferrySequence, foldedPrint, kilnTranscript, markStair, planning, register, signupNotice, tins } from '../work';
 
 export const OPENINGS: Pattern[] = [
   pattern({
@@ -78,6 +78,12 @@ export const WORK_PATTERNS: Pattern[] = [
     description: 'Three edge-to-edge rows of stills with timecodes, shot titles and sound notes. Use the frames to tell a short story in order.',
     category: 'media', tags: ['film', 'sequence', 'timecode', 'storyboard', 'photography']
   }, (b) => [ferrySequence(b)]),
+  pattern({
+    id: 'film-transcript',
+    name: 'Film transcript',
+    description: 'A short descriptive transcript with the time, action, speech and sounds of each scene. Place it below a video or on its own page.',
+    category: 'content', tags: ['accessibility', 'transcript', 'film', 'video', 'timecode', 'audio', 'captions']
+  }, (b) => [kilnTranscript(b)]),
   pattern({
     id: 'cover-series',
     name: 'Editions of a cover',

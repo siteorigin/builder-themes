@@ -117,6 +117,24 @@ export function ferrySequence(b: ContentBuilder) {
   }, { variant: { tone: 'inverse', mobile: 'wide' } });
 }
 
+/** Spoken words and significant sounds set against the timecodes on the film's project page. */
+export function kilnTranscript(b: ContentBuilder, headingLevel = 'h2') {
+  return b.place('content.schedule', {
+    eyebrow: 'Descriptive transcript', heading: 'Kiln Season', headingLevel,
+    lead: 'Three minutes at Cinderhill Pottery. A sample film with one line of speech, no narration and no music.',
+    items: [
+      { time: '0:00', title: 'Title card', details: 'White lettering on black reads “Kiln Season”. A low hum rises under the title.' },
+      { time: '0:08', title: 'The shelf', details: 'Rows of pale bowls in a dim workshop. A murmur of voices comes from a radio two rooms away. A hand lifts one bowl, leaving an empty circle in the dust.' },
+      { time: '0:32', title: 'The bowl', details: 'The potter turns the bowl in both hands. A fingernail catches on the foot. Cut to the closed kiln.' },
+      { time: '0:52', title: 'Waiting', details: 'Across the room, the potter sits on a low stool. A breath in, then out. The kiln hums. The light moves slowly across the floor.' },
+      { time: '1:47', title: 'The lid', details: 'Metal grates. A bright line of orange opens in the dark. The potter says, “There she is.”' },
+      { time: '2:05', title: 'In the light', details: 'The orange fills the frame. The bowl rises between two gloved hands. The hum falls away.' },
+      { time: '2:41', title: 'Cooling', details: 'The bowl sits beside the gloves on a wooden bench. The glaze makes a series of sharp pings, further and further apart.' },
+      { time: '2:56', title: 'End card', details: '“Cinderhill Pottery. A film by {siteName}.” One last ping. The screen goes black at 3:00.' }
+    ]
+  }, { variant: { layout: 'compact' } });
+}
+
 export function crew(b: ContentBuilder) {
   return b.place('team.focus', {
     heading: 'Behind the camera',
