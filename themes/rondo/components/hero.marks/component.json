@@ -70,7 +70,7 @@
 					"type": "string",
 					"label": "Name",
 					"default": "New mark",
-					"description": "Read out as the name of the link.",
+					"description": "This names the link. If left blank, the artwork’s alternative text names it. With neither, the artwork stays unlinked.",
 					"sampleDefault": true
 				},
 				"image": {
@@ -154,7 +154,7 @@
 		},
 		"note": {
 			"type": "string",
-			"label": "Line in the strip",
+			"label": "Short description",
 			"default": "Brand strategy and identity",
 			"group": "Strip",
 			"sampleDefault": true
@@ -163,7 +163,8 @@
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"group": "Strip"
+			"group": "Strip",
+			"description": "Appears with a destination, beside the description or under the heading when the picture stands on the last step."
 		},
 		"actionLink": {
 			"type": "link",
