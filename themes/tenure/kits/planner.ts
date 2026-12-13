@@ -663,6 +663,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         phone: PHONE,
         email: EMAIL,
         office: OFFICE,
+        layout: 'door',
         legal: [{ label: 'Disclosures', link: pageLink('disclosures') }]
       })
   }

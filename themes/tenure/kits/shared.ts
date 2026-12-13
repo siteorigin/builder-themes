@@ -250,7 +250,7 @@ export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; 
 /** The footer: the disclosure as a standfirst, the links in columns, the contact details and the small print. */
 export function footer(
   b: ContentBuilder,
-  o: { tagline: string; disclosure: string; columns: [string, Link[]][]; phone: string; email: string; office: string; legal: Link[] }
+  o: { tagline: string; disclosure: string; columns: [string, Link[]][]; phone: string; email: string; office: string; legal: Link[]; layout: string }
 ) {
   const headings = Object.fromEntries(o.columns.map(([heading], i) => [i === 0 ? 'linksHeading' : `links${i + 1}Heading`, heading]));
   return [
@@ -269,7 +269,7 @@ export function footer(
       copyright: '© {year} {siteName}.',
       registration: '',
       legal: o.legal
-    })
+    }, { variant: { layout: o.layout } })
   ];
 }
 

@@ -791,6 +791,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         phone: PHONE,
         email: EMAIL,
         office: OFFICE,
+        layout: 'letterhead',
         legal: [{ label: 'Disclosures', link: pageLink('disclosures') }]
       })
   }

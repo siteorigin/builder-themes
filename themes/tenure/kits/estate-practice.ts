@@ -736,6 +736,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         phone: PHONE,
         email: EMAIL,
         office: OFFICE,
+        layout: 'spread',
         legal: [{ label: 'Disclosures', link: pageLink('disclosures') }]
       })
   }

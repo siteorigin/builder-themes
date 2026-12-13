@@ -683,6 +683,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         phone: PHONE,
         email: EMAIL,
         office: OFFICE,
+        layout: 'blocks',
         legal: [{ label: 'Disclosures', link: pageLink('disclosures') }]
       })
   }

@@ -452,6 +452,18 @@
 				},
 				"minimal": {
 					"label": "One row"
+				},
+				"door": {
+					"label": "Front door: the name and address in an arch"
+				},
+				"letterhead": {
+					"label": "Letterhead, centred"
+				},
+				"spread": {
+					"label": "Open book: two pages of links"
+				},
+				"blocks": {
+					"label": "Blocks: a block to each page"
 				}
 			}
 		}
