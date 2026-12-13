@@ -21,6 +21,7 @@
 		addition = 'yet',
 		headingLevel = 'h1',
 		lead = 'One-to-one and small-group lessons, online or in person.',
+		showWork = true,
 		question = '1/2 + 1/4 =',
 		attempt = '2/6',
 		answer = '3/4',
@@ -45,7 +46,9 @@
 	const hasSecondary = $derived(has(secondaryLabel) && has(secondaryLink));
 	const hasActions = $derived(hasPrimary || hasSecondary);
 	const hasSum = $derived(has(question) || has(attempt) || has(answer));
-	const hasWork = $derived(hasSum || has(remark));
+	const hasWork = $derived(showWork && (hasSum || has(remark)));
+	// A numeric example reads left to right. A spelling lesson follows the script of its words.
+	const direction = $derived(/\p{L}/u.test(`${question} ${attempt} ${answer}`) ? 'auto' : 'ltr');
 	/** A sentence, or a word, too long for the largest size is set a step smaller. */
 	const long = $derived(`${heading} ${addition}`.length > 28 || /\S{12,}/.test(`${heading} ${addition}`));
 	/** A line too long for one row at its largest is set a step smaller; a fraction takes the room of one figure. */
@@ -53,7 +56,7 @@
 	/** Text in pieces, so that 3/4 is set as a fraction and the figures beside it are left alone. */
 	const pieces = (text) => String(text).split(/(\d+\/\d+)/).filter(Boolean);
 	/** Cleared of everything, a published page leaves the section out; the editor still shows it, to be filled. */
-	const shown = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || hasWork || !!so_editing);
+	const shown = $derived(hasBack || has(eyebrow) || has(heading) || has(addition) || has(lead) || hasActions || hasWork || !!so_editing);
 </script>
 
 {#snippet figures(text)}
@@ -71,11 +74,11 @@
 		{#if has(heading) || has(addition)}
 			<div class="marked__title">
 				<svelte:element this={headingLevel} class={['marked__heading', long && 'marked__heading--long', so_o?.heading]}>
-					<span data-so-text={so_text?.('heading')}>{heading}</span>
+					{#if has(heading)}<span data-so-text={so_text?.('heading')}>{heading}</span>{/if}
 					{#if has(addition)}
-						<span class={['marked__addition', so_o?.addition]}>
-							<svg class="marked__caret" viewBox="0 0 40 60" aria-hidden="true"><path d="M4 56C10 40 16 22 21 5c4 17 9 34 15 50" /></svg>
-							<span data-so-text={so_text?.('addition')} class="marked__word">{addition}</span>
+						<span class={['marked__addition', (!has(heading) || addition.length > 11) && 'marked__addition--wide']}>
+							{#if has(heading)}<svg class="marked__caret" viewBox="0 0 40 60" aria-hidden="true"><path d="M4 56C10 40 16 22 21 5c4 17 9 34 15 50" /></svg>{/if}
+							<span data-so-text={so_text?.('addition')} class={['marked__word', so_o?.addition]}>{addition}</span>
 						</span>
 					{/if}
 				</svelte:element>
@@ -103,10 +106,10 @@
 				{#if hasWork}
 					<div class={['marked__work', so_o?.work]}>
 						{#if hasSum}
-							<p class={['marked__sum', longSum && 'marked__sum--long', so_o?.sum]}>
+							<p dir={direction} class={['marked__sum', longSum && 'marked__sum--long', so_o?.sum]}>
 								{#if has(question)}<span data-so-text={so_text?.('question')}>{@render figures(question)}</span>{/if}
 								{#if has(attempt)}
-									<del class={['marked__attempt', so_o?.attempt]}><span data-so-text={so_text?.('attempt')}>{@render figures(attempt)}</span><svg class="marked__strike" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 31C28 26 62 15 98 7" /></svg></del>
+									<del class={['marked__attempt', attempt.length > 12 && 'marked__attempt--long', so_o?.attempt]}><span data-so-text={so_text?.('attempt')}>{@render figures(attempt)}</span><svg class="marked__strike" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 31C28 26 62 15 98 7" /></svg></del>
 								{/if}
 								{#if has(answer)}<span data-so-text={so_text?.('answer')} class={['marked__answer', so_o?.answer]}>{@render figures(answer)}</span>{/if}
 							</p>
@@ -134,6 +137,7 @@
 		--marked-edge: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
 		position: relative;
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--marked-paper);
@@ -175,12 +179,13 @@
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
+		min-width: min(100%, 44px);
 		min-height: 44px;
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	:where(.marked__page) :global(.marked__back)::before {
-		margin-inline-end: 0.5em;
+		margin-inline-end: var(--so-space-xs);
 		content: '←';
 		content: '←' / '';
 	}
@@ -201,7 +206,7 @@
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		color: var(--marked-pen);
 	}
@@ -215,7 +220,7 @@
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		/* The highlighter goes on under the writing, where the two meet. */
 		isolation: isolate;
 	}
@@ -225,20 +230,22 @@
 	}
 	/* The added word: the caret points into the line, and the word stands over it on one stroke of the highlighter. */
 	.marked__addition {
-		display: inline-block;
+		display: inline-flex;
+		align-items: baseline;
 		position: relative;
 		z-index: -1;
-		max-width: 96%;
+		max-width: calc(100% - 0.3em);
 		margin-inline-start: -0.14em;
 		white-space: nowrap;
 		rotate: -4deg;
 		translate: 0 -0.12em;
 	}
 	.marked__addition:where(:dir(rtl)) {
-		rotate: 4deg;
+		rotate: 3deg;
+		translate: none;
 	}
 	.marked__word {
-		display: inline-block;
+		min-width: 0;
 		max-width: 100%;
 		padding: 0.02em 0.16em 0.12em;
 		border-radius: 0.12em 0.3em 0.14em 0.26em / 0.24em 0.12em 0.3em 0.14em;
@@ -246,20 +253,36 @@
 		color: var(--marked-mark-ink);
 		white-space: normal;
 	}
+	/* A long addition sits level so one highlighted line cannot cross the line above it. */
+	.marked__addition--wide {
+		align-items: flex-end;
+		margin-inline-start: 0;
+		max-width: 100%;
+		white-space: normal;
+		rotate: none;
+		translate: none;
+	}
+	.marked__addition--wide:where(:dir(rtl)) {
+		rotate: none;
+	}
 	.marked__caret {
+		flex: none;
 		position: relative;
 		z-index: 1;
 		display: inline-block;
 		width: 0.3em;
 		height: 0.45em;
-		margin-inline-end: -0.05em;
-		vertical-align: -0.36em;
+		margin-inline-end: 0.1em;
+		translate: 0 0.36em;
 		overflow: visible;
 		fill: none;
 		stroke: var(--marked-pen);
 		stroke-width: 8;
 		stroke-linecap: round;
 		stroke-linejoin: round;
+	}
+	.marked__caret:where(.marked__addition--wide *) {
+		translate: none;
 	}
 
 	/* The text and the worked line under the heading, the page's gap between them. */
@@ -302,8 +325,9 @@
 	}
 	:where(.marked__actions) :global(.marked__route) {
 		align-self: start;
+		min-width: min(100%, 44px);
 		min-height: 44px;
-		padding-block: 0.75em;
+		padding-block: var(--so-space-sm);
 		color: var(--marked-pen);
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
@@ -313,7 +337,7 @@
 	}
 	:where(.marked__actions) :global(.marked__route)::after {
 		display: inline-block;
-		margin-inline-start: 0.4em;
+		margin-inline-start: var(--so-space-xs);
 		content: '→';
 		content: '→' / '';
 	}
@@ -343,18 +367,36 @@
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: 1.15;
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-display-weight);
 		font-variant-numeric: lining-nums;
 		letter-spacing: 0;
 	}
+	:where(.marked__sum) > :is(span, del) {
+		min-width: 0;
+		max-width: 100%;
+	}
+	/* Keep the operands in their typed order even between two Arabic-Indic numerals. */
+	:where(.marked__sum[dir="ltr"]) > :is(span, del),
+	:where(.marked__sum[dir="ltr"]) .marked__fraction {
+		unicode-bidi: isolate-override;
+	}
 	.marked__fraction {
+		display: inline-block;
+		max-width: 100%;
 		font-variant-numeric: diagonal-fractions;
-		white-space: nowrap;
+		overflow-wrap: anywhere;
 	}
 	.marked__attempt {
 		position: relative;
 		color: var(--marked-quiet);
 		text-decoration: none;
+	}
+	.marked__attempt--long {
+		text-decoration: line-through;
+		text-decoration-color: var(--marked-pen);
+	}
+	:where(.marked__attempt--long) .marked__strike {
+		display: none;
 	}
 	.marked__strike {
 		position: absolute;
@@ -446,6 +488,9 @@
 		.marked__sum:where(.marked__sum--long) {
 			font-size: calc(1.15 * var(--so-text-display-size));
 		}
+	}
+	.marked__heading:where(:dir(rtl)) {
+		line-height: 1.32;
 	}
 	@media (forced-colors: active) {
 		.marked__word,

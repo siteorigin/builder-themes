@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every lesson moves the same way: from what is secure to a question the learner can do alone.",
+			"default": "We start with a familiar idea, draw it together, then try a new question with different numbers.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -86,13 +86,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step title",
+					"default": "Explain the next step",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A sentence on what happens at this step.",
+					"default": "Ask the learner to describe what changed and why.",
 					"multiline": true,
 					"sampleDefault": true
 				}
@@ -101,26 +101,26 @@
 				{
 					"id": "item-1",
 					"working": "3/4 of 20",
-					"title": "Start with what is secure",
-					"description": "What does the 4 tell you? Four equal parts. The learner has that already, so the lesson begins there."
+					"title": "What does the 4 mean?",
+					"description": "The bottom number tells us to make four equal groups."
 				},
 				{
 					"id": "item-2",
 					"working": "[5] [5] [5] [5]",
-					"title": "Draw it before working it out",
-					"description": "Twenty shared into four boxes. Now the question can be seen, not only read."
+					"title": "Draw four boxes",
+					"description": "Share twenty between the boxes. Five go in each one."
 				},
 				{
 					"id": "item-3",
 					"working": "*[5] [5] [5]* [5]",
-					"title": "Say it back",
-					"description": "The learner shades three of the boxes and says why, in their own words."
+					"title": "Shade three boxes",
+					"description": "Three lots of five make fifteen. That is three quarters of twenty."
 				},
 				{
 					"id": "item-4",
 					"working": "2/3 of 18 = [ ]",
-					"title": "Try one alone",
-					"description": "The same idea with new numbers and no help."
+					"title": "Try a new question",
+					"description": "This time, draw three boxes and shade two. What is the total in the shaded boxes?"
 				}
 			],
 			"max": 8,
@@ -134,11 +134,20 @@
 			"default": true,
 			"description": "Turn this off when the lines are examples rather than steps to follow in order."
 		},
+		"slipLabel": {
+			"type": "string",
+			"label": "Spoken correction",
+			"default": "Incorrect",
+			"description": "Screen readers say this after each circled mistake. Leave blank for “Incorrect” in English.",
+			"group": "Accessibility",
+			"maxLength": 80
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Give the button a label and destination to show it."
 		},
 		"actionLink": {
 			"type": "link",
@@ -159,6 +168,20 @@
 		"steps.description",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"opening",
+					"aside",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -545,5 +568,27 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "A short correction followed by a check",
+			"props": {
+				"heading": "Checking a division",
+				"lead": "Try multiplication to check your answer.",
+				"steps": [
+					{
+						"id": "a",
+						"working": "36 ÷ 4 = ~8~",
+						"title": "Check the first answer",
+						"description": "Four lots of eight make 32. We need one more group of four."
+					},
+					{
+						"id": "b",
+						"working": "36 ÷ 4 = *9*",
+						"title": "Try nine",
+						"description": "Four lots of nine make 36. The answer checks out."
+					}
+				]
+			}
+		}
+	]
 }

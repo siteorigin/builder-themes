@@ -55,7 +55,7 @@
 			"default": "yet",
 			"group": "Text",
 			"sampleDefault": true,
-			"description": "The word the teacher adds at the end of the heading, highlighted. Leave it empty for none."
+			"description": "A word or short phrase to highlight at the end of the heading. Leave it blank for a plain heading."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -98,13 +98,29 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"showWork": {
+			"type": "boolean",
+			"label": "Show marked work",
+			"default": true,
+			"description": "Keep the example for later while showing only the headline, introduction and links.",
+			"group": "Marked work"
+		},
 		"question": {
 			"type": "string",
 			"label": "Worked line",
 			"default": "1/2 + 1/4 =",
 			"group": "Marked work",
 			"sampleDefault": true,
-			"description": "The question as the learner wrote it. A fraction typed as 1/2 is set as one."
+			"description": "The question as the learner wrote it. A fraction typed as 1/2 is set as one.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showWork",
+						"equals": true
+					}
+				}
+			]
 		},
 		"attempt": {
 			"type": "string",
@@ -112,7 +128,16 @@
 			"default": "2/6",
 			"group": "Marked work",
 			"sampleDefault": true,
-			"description": "Shown crossed out."
+			"description": "Shown crossed out.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showWork",
+						"equals": true
+					}
+				}
+			]
 		},
 		"answer": {
 			"type": "string",
@@ -120,7 +145,16 @@
 			"default": "3/4",
 			"group": "Marked work",
 			"sampleDefault": true,
-			"description": "Shown beside it, highlighted."
+			"description": "Shown beside it, highlighted.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showWork",
+						"equals": true
+					}
+				}
+			]
 		},
 		"remark": {
 			"type": "string",
@@ -128,13 +162,23 @@
 			"default": "A half is two quarters. Now add one more.",
 			"multiline": true,
 			"group": "Marked work",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showWork",
+						"equals": true
+					}
+				}
+			]
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add both a label and a destination to show the button."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -149,7 +193,8 @@
 			"type": "string",
 			"label": "Secondary route label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add both a label and a destination to show this text link."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -174,6 +219,107 @@
 		"primaryLabel",
 		"secondaryLabel"
 	],
+	"shownWhen": {
+		"backLabel": {
+			"has": [
+				"backLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"back"
+				]
+			]
+		},
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"foot",
+					"copyColumn",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"foot",
+					"copyColumn",
+					"content",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		},
+		"question": {
+			"has": [
+				"showWork"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"foot",
+					"work",
+					"sum"
+				]
+			]
+		},
+		"attempt": {
+			"has": [
+				"showWork"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"foot",
+					"work",
+					"sum",
+					"attempt"
+				]
+			]
+		},
+		"answer": {
+			"has": [
+				"showWork"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"foot",
+					"work",
+					"sum",
+					"answer"
+				]
+			]
+		},
+		"remark": {
+			"has": [
+				"showWork"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"foot",
+					"work",
+					"remark"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -196,7 +342,7 @@
 							},
 							"appearance": "plain",
 							"when": {
-								"$prop": "backLabel"
+								"$prop": "backLink"
 							}
 						},
 						{
@@ -276,7 +422,7 @@
 															},
 															"appearance": "primary",
 															"when": {
-																"$prop": "primaryLabel"
+																"$prop": "primaryLink"
 															}
 														},
 														{
@@ -290,7 +436,7 @@
 															},
 															"appearance": "plain",
 															"when": {
-																"$prop": "secondaryLabel"
+																"$prop": "secondaryLink"
 															}
 														}
 													]
@@ -355,7 +501,10 @@
 												"$prop": "remark"
 											}
 										}
-									]
+									],
+									"when": {
+										"$prop": "showWork"
+									}
 								}
 							]
 						}
@@ -585,5 +734,28 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "A correction on a page of squared paper",
+			"props": {
+				"heading": "I can’t do fractions",
+				"addition": "yet",
+				"primaryLabel": "Ask about maths lessons",
+				"primaryLink": {
+					"type": "email",
+					"target": "lessons@example.org"
+				}
+			}
+		},
+		{
+			"description": "A reading lesson with the emphasis on the title",
+			"props": {
+				"eyebrow": "Reading group",
+				"heading": "I can read a chapter",
+				"addition": "on my own",
+				"showWork": false,
+				"lead": "A small group, a shared book and a few pages to take home."
+			}
+		}
+	]
 }

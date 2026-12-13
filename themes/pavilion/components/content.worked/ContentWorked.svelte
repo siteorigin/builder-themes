@@ -6,8 +6,8 @@
 	 *
 	 * The working is words typed by the author. A fraction typed 3/4 is set as one, [5] is drawn as a box with 5 in it
 	 * ([ ] an empty one, for the learner to fill), and *15* is on a stroke of the highlighter, boxes included. ~8~ is a slip: the
-	 * teacher's pen has gone round it. Boxes next
-	 * to each other join into one bar. A star with a space inside it stays a star, so 3 * 4 is a sum. A phone stacks each line over its explanation.
+	 * teacher’s pen has gone round it. Boxes next to each other join into one bar.
+	 * A star with a space inside it stays a star, so 3 * 4 is a sum. A phone stacks each line over its explanation.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -16,9 +16,10 @@
 		eyebrow = 'How a lesson goes',
 		heading = 'One question, worked through together',
 		headingLevel = 'h2',
-		lead = 'Every lesson moves the same way: from what is secure to a question the learner can do alone.',
+		lead = 'We start with a familiar idea, draw it together, then try a new question with different numbers.',
 		steps,
 		numbered = true,
+		slipLabel = 'Incorrect',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -74,10 +75,12 @@
 			<div class="worked__head">
 				<div class={['worked__intro', so_o?.intro]}>
 					<div class={['worked__opening', so_o?.opening]}>
-						<div class={['worked__headline', so_o?.headline]}>
-							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['worked__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-							{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['worked__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-						</div>
+						{#if has(eyebrow) || has(heading)}
+							<div class={['worked__headline', so_o?.headline]}>
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['worked__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+								{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['worked__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+							</div>
+						{/if}
 						{#if has(lead) || hasAction}
 							<div class={['worked__aside', so_o?.aside]}>
 								{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['worked__lead', so_o?.lead]}>{lead}</p>{/if}
@@ -92,16 +95,42 @@
 			<svelte:element this={numbered ? 'ol' : 'ul'} role="list" class="worked__steps">
 				{#each steps as step (step.id)}
 					{#if lines.includes(step)}
-					<li class={['worked__step', so_o?.step, so_oi?.[step.id]?.step]}>
-						{#if has(step.working)}
-							<p dir={direction(step.working)} class={['worked__working', long(step.working) && 'worked__working--long', so_o?.working, so_oi?.[step.id]?.working]} data-so-text={so_text?.('steps.working', step.id)}>{#if so_editing}{step.working}{:else}{#each pieces(step.working) as piece}{#if piece.boxes}<span class="worked__bar">{#each piece.boxes as box}<svelte:element this={box.marked ? 'mark' : 'span'} class={['worked__box', box.marked && 'worked__box--marked']}>{#if box.text}{box.text}{' '}{:else}<span class="so-visually-hidden">?</span>{/if}</svelte:element>{/each}</span>{:else if piece.slip}<span class="worked__slip">{piece.text}<svg class="worked__ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 7C34-3 4 18 4 50c0 30 20 47 48 46 29-1 45-22 44-49C95 20 73 3 44 6 34 7 25 11 18 17" /></svg><span class="so-visually-hidden">(not right)</span></span>{:else}<svelte:element this={piece.marked ? 'mark' : 'span'} class={[piece.fraction && 'worked__fraction', piece.marked && 'worked__mark']}>{piece.text}</svelte:element>{/if}{' '}{/each}{/if}</p>
-						{/if}
-						<div class={['worked__words', numbered && 'worked__words--numbered']}>
-							{#if numbered}<span class="worked__number" aria-hidden="true">{lines.indexOf(step) + 1}</span>{/if}
-							{#if has(step.title)}<svelte:element this={stepHeading} data-so-text={so_text?.('steps.title', step.id)} class={['worked__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>{/if}
-							{#if has(step.description)}<div class="worked__about"><p data-so-text={so_text?.('steps.description', step.id)} class={['worked__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p></div>{/if}
-						</div>
-					</li>
+						<li class={['worked__step', so_o?.step, so_oi?.[step.id]?.step]}>
+							{#if has(step.working)}
+								<p dir={direction(step.working)} class={['worked__working', long(step.working) && 'worked__working--long', so_o?.working, so_oi?.[step.id]?.working]} data-so-text={so_text?.('steps.working', step.id)}>
+									{#if so_editing}
+										{step.working}
+									{:else}
+										{#each pieces(step.working) as piece}
+											{#if piece.boxes}
+												<span class="worked__bar">
+													{#each piece.boxes as box}
+														<svelte:element this={box.marked ? 'mark' : 'span'} class={['worked__box', box.marked && 'worked__box--marked']}>
+															{#if box.text}{box.text}{' '}{:else}<span class="so-visually-hidden">?</span>{/if}
+														</svelte:element>
+													{/each}
+												</span>
+											{:else if piece.slip}
+												<span class="worked__slip">
+													{piece.text}
+													<svg class="worked__ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 7C34-3 4 18 4 50c0 30 20 47 48 46 29-1 45-22 44-49C95 20 73 3 44 6 34 7 25 11 18 17" /></svg>
+													<span class="so-visually-hidden" lang={!has(slipLabel) || slipLabel === 'Incorrect' ? 'en' : undefined}> ({has(slipLabel) ? slipLabel : 'Incorrect'})</span>
+												</span>
+											{:else}
+												<svelte:element this={piece.marked ? 'mark' : 'span'} class={[piece.fraction && 'worked__fraction', piece.marked && 'worked__mark']}>{piece.text}</svelte:element>
+											{/if}{' '}
+										{/each}
+									{/if}
+								</p>
+							{/if}
+							{#if has(step.title) || has(step.description) || so_editing}
+								<div class={['worked__words', numbered && 'worked__words--numbered']}>
+									{#if numbered}<span class="worked__number" aria-hidden="true">{lines.indexOf(step) + 1}</span>{/if}
+									{#if has(step.title)}<svelte:element this={stepHeading} data-so-text={so_text?.('steps.title', step.id)} class={['worked__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>{/if}
+									{#if has(step.description)}<div class="worked__about"><p data-so-text={so_text?.('steps.description', step.id)} class={['worked__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p></div>{/if}
+								</div>
+							{/if}
+						</li>
 					{/if}
 				{/each}
 			</svelte:element>
@@ -121,6 +150,7 @@
 		--worked-edge: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
 		position: relative;
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--worked-paper);
@@ -146,6 +176,7 @@
 	.worked__page {
 		--worked-working-share: 60;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -190,7 +221,7 @@
 		text-wrap: balance;
 	}
 	.worked__lead {
-		max-width: 28em;
+		max-width: min(100%, 28em);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -200,12 +231,14 @@
 
 	.worked__steps {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	.worked__step {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
 		padding-block: var(--so-space-xl);
 		border-block-start: 2px solid var(--worked-ink);
@@ -230,9 +263,15 @@
 	.worked__working:where(.worked__working--long) {
 		font-size: var(--so-text-display-size);
 	}
+	/* Keep the operands in their typed order even between two Arabic-Indic numerals. */
+	:where(.worked__working[dir="ltr"]) > :is(span, mark),
+	:where(.worked__working[dir="ltr"]) .worked__box {
+		unicode-bidi: isolate-override;
+	}
 	.worked__fraction {
 		font-variant-numeric: diagonal-fractions;
-		white-space: nowrap;
+		max-width: 100%;
+		overflow-wrap: anywhere;
 	}
 	.worked__mark {
 		padding-inline: 0.16em;
@@ -244,6 +283,7 @@
 	.worked__slip {
 		position: relative;
 		display: inline-block;
+		max-width: calc(100% - 0.6em);
 		margin-inline: 0.24em;
 	}
 	.worked__ring {
@@ -257,7 +297,7 @@
 		stroke: var(--so-color-brand);
 		stroke-width: 0.07em;
 		stroke-linecap: round;
-		rotate: -7deg;
+		transform: skewY(-6deg);
 	}
 	.worked__ring path {
 		vector-effect: non-scaling-stroke;
@@ -265,8 +305,10 @@
 	.worked__bar {
 		display: inline-flex;
 		flex-wrap: wrap;
+		flex: none;
 		min-width: 0;
-		/* Room for the first box of each row to overlap the one before it, so a bar's rules are never doubled. */
+		max-width: 100%;
+		/* Room for the first box of each row to overhang the bar, so a bar's rules are never doubled. */
 		padding-inline-start: 3px;
 	}
 	.worked__box {
@@ -274,7 +316,8 @@
 		place-items: center;
 		box-sizing: border-box;
 		min-width: 1.42em;
-		height: 1.42em;
+		max-width: 100%;
+		min-height: 1.42em;
 		padding-inline: 0.12em;
 		border: 3px solid var(--worked-ink);
 		margin-inline-start: -3px;
@@ -286,6 +329,7 @@
 		background: var(--so-color-accent);
 		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
 	}
+
 	.worked__words {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -300,7 +344,7 @@
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h1-weight);
 		font-variant-numeric: tabular-nums;
 		color: var(--worked-pen);
 	}
@@ -311,7 +355,7 @@
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.worked__text {
@@ -337,6 +381,7 @@
 			column-gap: var(--so-space-2xl);
 			align-items: center;
 		}
+		.worked__working:where(:only-child),
 		.worked__words:where(:only-child) {
 			grid-column: 1 / -1;
 		}

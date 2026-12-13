@@ -181,5 +181,176 @@
 				}
 			]
 		}
+	},
+	"two-lines": {
+		"props": {
+			"heading": "Checking a division",
+			"lead": "Try multiplication to check your answer.",
+			"steps": [
+				{
+					"id": "a",
+					"working": "36 ÷ 4 = ~8~",
+					"title": "Check the first answer",
+					"description": "Four lots of eight make 32. We need one more group of four."
+				},
+				{
+					"id": "b",
+					"working": "36 ÷ 4 = *9*",
+					"title": "Try nine",
+					"description": "Four lots of nine make 36. The answer checks out."
+				}
+			]
+		}
+	},
+	"single-working": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"steps": [
+				{
+					"id": "step-0",
+					"working": "[4] [4] [4] = *12*",
+					"title": "",
+					"description": ""
+				}
+			]
+		}
+	},
+	"long-boxes": {
+		"props": {
+			"heading": "What changes in the past tense?",
+			"lead": "Look for the word at the end of each sentence.",
+			"numbered": false,
+			"steps": [
+				{
+					"id": "step-0",
+					"working": "[I go] [to the park]",
+					"title": "Today",
+					"description": "I go to the park."
+				},
+				{
+					"id": "step-1",
+					"working": "*[I went]* [to the park]",
+					"title": "Yesterday",
+					"description": "I went to the park."
+				},
+				{
+					"id": "step-2",
+					"working": "[I was walking through the park]",
+					"title": "While something else happened",
+					"description": "I was walking through the park when it started raining."
+				}
+			]
+		}
+	},
+	"rtl-working": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "كيف نراجع الإجابة؟",
+			"eyebrow": "في الدرس",
+			"lead": "نستخدم الضرب للتحقق من القسمة.",
+			"slipLabel": "إجابة غير صحيحة",
+			"steps": [
+				{
+					"id": "step-0",
+					"working": "٣٦ ÷ ٤ = ~٨~",
+					"title": "لنجرب أولاً",
+					"description": "أربعة في ثمانية يساوي اثنين وثلاثين."
+				},
+				{
+					"id": "step-1",
+					"working": "٣٦ ÷ ٤ = *٩*",
+					"title": "الجواب الصحيح",
+					"description": "أربعة في تسعة يساوي ستة وثلاثين."
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "Four ways to make twenty",
+			"lead": "Start with groups of the same size and compare your drawings.",
+			"steps": [
+				{
+					"id": "step-0",
+					"working": "20",
+					"title": "Start with twenty",
+					"description": "Draw twenty dots."
+				},
+				{
+					"id": "step-1",
+					"working": "[10] [10]",
+					"title": "Two groups of ten",
+					"description": ""
+				},
+				{
+					"id": "step-2",
+					"working": "[5] [5] [5] [5]",
+					"title": "Four groups of five",
+					"description": ""
+				},
+				{
+					"id": "step-3",
+					"working": "[4][4][4][4][4]",
+					"title": "Five groups of four",
+					"description": ""
+				},
+				{
+					"id": "step-4",
+					"working": "2 × 10 = 20",
+					"title": "Count in tens",
+					"description": ""
+				},
+				{
+					"id": "step-5",
+					"working": "4 × 5 = 20",
+					"title": "Count in fives",
+					"description": ""
+				},
+				{
+					"id": "step-6",
+					"working": "5 × 4 = 20",
+					"title": "Count in fours",
+					"description": ""
+				},
+				{
+					"id": "step-7",
+					"working": "1 × 20 = *20*",
+					"title": "One group of twenty",
+					"description": "Each drawing has the same total."
+				}
+			]
+		}
+	},
+	"long-fraction": {
+		"props": {
+			"heading": "A large fraction",
+			"lead": "",
+			"steps": [
+				{
+					"id": "step-0",
+					"working": "123456789/246913578 = *1/2*",
+					"title": "Reduce the fraction",
+					"description": "The bottom number is twice the top number."
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"steps": [],
+			"actionLabel": "Enquire",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

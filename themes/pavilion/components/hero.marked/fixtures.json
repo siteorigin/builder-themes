@@ -183,5 +183,106 @@
 				}
 			}
 		}
+	},
+	"reading": {
+		"props": {
+			"eyebrow": "Reading group",
+			"heading": "I can read a chapter",
+			"addition": "on my own",
+			"showWork": false,
+			"lead": "A small group, a shared book and a few pages to take home."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"work-hidden": {
+		"props": {
+			"heading": "I can’t do fractions",
+			"addition": "yet",
+			"primaryLabel": "Ask about maths lessons",
+			"primaryLink": {
+				"type": "email",
+				"target": "lessons@example.org"
+			},
+			"showWork": false
+		}
+	},
+	"addition-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"addition": "Yet",
+			"lead": "",
+			"showWork": false
+		}
+	},
+	"unbroken-addition": {
+		"props": {
+			"heading": "I can spell",
+			"addition": "antidisestablishmentarianism",
+			"question": "Try spelling",
+			"attempt": "antidisestablishmentarienism",
+			"answer": "antidisestablishmentarianism",
+			"remark": "Find the smaller words first, then add the endings.",
+			"lead": ""
+		}
+	},
+	"long-addition": {
+		"props": {
+			"heading": "We can explain the answer",
+			"addition": "in more than one way",
+			"showWork": false,
+			"lead": "Bring a question from your workbook and we will try it together."
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"wide-fraction": {
+		"props": {
+			"heading": "I can simplify fractions",
+			"question": "123456789/246913578 =",
+			"answer": "1/2",
+			"attempt": "",
+			"remark": "Divide the top and bottom by the same number."
+		}
+	},
+	"rtl-sum": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دروس الحساب",
+			"heading": "أستطيع جمع الكسور",
+			"addition": "الآن",
+			"lead": "نبدأ بالنصف ثم نضيف ربعاً.",
+			"question": "١/٢ + ١/٤ =",
+			"attempt": "٢/٦",
+			"answer": "٣/٤",
+			"remark": "النصف يساوي ربعين.",
+			"primaryLabel": "اسأل عن الدروس",
+			"primaryLink": {
+				"type": "email",
+				"target": "lessons@example.org"
+			},
+			"secondaryLabel": "اقرأ التفاصيل",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/lessons"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"addition": "",
+			"lead": "",
+			"showWork": false,
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }
