@@ -39,7 +39,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
     id: 'freelance-designer',
     name: 'Alex Rowan',
     description:
-      'For a freelance graphic designer’s portfolio: it leads with a text-first introduction beside a finished piece of work, with three projects told as case studies, a services page with questions answered, a biography with a portrait and a short enquiry form.',
+      'For a freelance graphic designer’s portfolio: it leads with a short statement beside a printed book, with three projects told as case studies, a services page with questions answered, a biography with a portrait and an enquiry form set out as a job ticket.',
     variation: 'proof',
     siteTypes: ['portfolio', 'personal', 'business'],
     tags: ['freelance', 'graphic designer', 'designer portfolio', 'portfolio', 'identity', 'editorial design', 'packaging', 'case studies'],

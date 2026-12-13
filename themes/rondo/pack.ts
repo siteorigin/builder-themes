@@ -12,7 +12,7 @@ export const RONDO = createPack({
   name: "Rondo",
   version: '0.1.0',
   license: "MIT-0",
-  description: "Bold and graphic: huge headlines over a stair of solid colour that runs off the page, square corners, wide project spreads and ruled lists. Six looks, from bone and violet to lime, black, white and rose. For creative businesses that sell judgement and craft: branding and marketing agencies, freelance designers, film studios and wedding planners.",
+  description: "Bold and graphic: huge headlines beside one very large picture of the work, solid colour that runs off the page, square corners and ruled lists. Six looks, from bone and violet to lime, black, white and rose. For creative businesses that sell judgement and craft: branding and marketing agencies, freelance designers, film studios and wedding planners.",
   tokens: RONDO_TOKENS,
   contrastPairs: RONDO_CONTRAST_PAIRS,
   baseCss: RONDO_BASE_CSS,

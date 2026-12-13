@@ -73,7 +73,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
     id: 'video-production',
     name: 'Frame Current',
     description:
-      'For a film or video production company: it leads with a film still and selected films, with project pages carrying credits and stills, services with delivery formats, the production process, a team page and a production brief form.',
+      'For a film or video production company: it leads with a film still and four films by running time, with project pages carrying credits and stills, services with delivery formats and questions answered, a team page and a production brief form.',
     variation: 'mono',
     siteTypes: ['business', 'portfolio'],
     tags: ['video production', 'film production', 'production company', 'videographer', 'documentary', 'brand film', 'showreel', 'commercials'],

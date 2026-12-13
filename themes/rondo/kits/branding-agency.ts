@@ -71,7 +71,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
     id: 'branding-agency',
     name: 'Form & Signal',
     description:
-      'For a branding or identity design studio: it leads with a large-type statement and selected work, with a case-study page for each project, a services index, a studio page and a project brief form.',
+      'For a branding or identity design studio: it leads with clients’ marks climbing to a printed paper bag, then selected work, with a case-study page for each project, a services index, a studio page and a project brief form.',
     siteTypes: ['business', 'portfolio'],
     tags: ['branding', 'brand identity', 'logo design', 'brand strategy', 'design studio', 'creative agency', 'case studies', 'portfolio'],
     siteDescription: '{siteName} is a brand strategy and identity studio. See the work, the thinking behind it, and how to start a project.',

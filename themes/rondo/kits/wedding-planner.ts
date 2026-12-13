@@ -171,7 +171,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
     id: 'wedding-planner',
     name: 'Gathered Days',
     description:
-      'For a wedding or event planner: it leads with a short statement and example celebrations, with three packages and how pricing works, the planning process, an about page and an enquiry form that works before the date is known. Made for the Warm style.',
+      'For a wedding or event planner: it leads with a first dance seen from overhead, then example celebrations, with three packages and how pricing works, the planning process, an about page and an enquiry form that works before the date is known. Made for the Warm style.',
     siteTypes: ['business', 'personal'],
     tags: ['wedding', 'wedding planner', 'event planner', 'events', 'elopement', 'celebrations', 'packages', 'wedding packages'],
     variation: 'warm',

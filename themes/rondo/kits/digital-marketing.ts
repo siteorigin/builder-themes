@@ -37,7 +37,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     id: 'digital-marketing',
     name: 'Good Measure',
     description:
-      'For a digital marketing agency (SEO, paid ads, email and analytics): it leads with the services and the process, with case studies that describe the work before any figures, an industries index, an about page and a discovery-call form.',
+      'For a digital marketing agency (SEO, paid ads, email and analytics): it leads with one campaign on a phone, poster and bus, then the services, with case studies of what was stopped and kept, an industries index, an about page and a discovery-call form.',
     variation: 'volt',
     siteTypes: ['business'],
     tags: ['digital marketing', 'marketing agency', 'seo', 'ppc', 'paid ads', 'email marketing', 'analytics', 'case studies'],
