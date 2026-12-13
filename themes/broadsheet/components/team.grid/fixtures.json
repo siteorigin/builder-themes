@@ -19,6 +19,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -31,6 +36,11 @@
 					"role": "Editor",
 					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -47,6 +57,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -59,6 +74,11 @@
 					"role": "Managing editor",
 					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -75,6 +95,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -87,6 +112,11 @@
 					"role": "Research editor",
 					"bio": "Checks each essay against the record before it goes to print, one footnote at a time.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -103,6 +133,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -115,6 +150,11 @@
 					"role": "Copy editor and proofreader",
 					"bio": "Reads every issue twice in proof, once forwards and once backwards.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -135,6 +175,11 @@
 					"role": "Editor",
 					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -158,6 +203,11 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/joan-halloran"
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -172,6 +222,11 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/samuel-petrakis"
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -184,6 +239,11 @@
 					"role": "Managing editor",
 					"bio": "Keeps the schedule, the fees and the printer’s deadlines.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -215,6 +275,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -227,6 +292,11 @@
 					"role": "Vet",
 					"bio": "Handles surgery on Tuesdays and Thursdays, and house calls for nervous dogs.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -243,6 +313,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -257,6 +332,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -269,6 +349,11 @@
 					"role": "Front desk",
 					"bio": "Books appointments and remembers every patient’s name.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -291,6 +376,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -303,6 +393,11 @@
 					"role": "Deputy editor",
 					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -319,6 +414,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -331,6 +431,11 @@
 					"role": "Art director",
 					"bio": "Designs every issue and commissions its maps, plates and the occasional drawing.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -410,6 +515,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -422,6 +532,11 @@
 					"role": "Editor",
 					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -438,6 +553,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -450,6 +570,11 @@
 					"role": "Managing editor",
 					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -466,6 +591,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -478,6 +608,11 @@
 					"role": "Research editor",
 					"bio": "Checks each essay against the record before it goes to print, one footnote at a time.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -494,6 +629,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -506,6 +646,11 @@
 					"role": "Copy editor and proofreader",
 					"bio": "Reads every issue twice in proof, once forwards and once backwards.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -558,6 +703,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -570,6 +720,11 @@
 					"role": "Editor",
 					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -586,6 +741,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -598,6 +758,11 @@
 					"role": "Managing editor",
 					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -614,6 +779,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -626,6 +796,11 @@
 					"role": "Research editor",
 					"bio": "Checks each essay against the record before it goes to print, one footnote at a time.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -642,6 +817,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -654,6 +834,11 @@
 					"role": "Copy editor and proofreader",
 					"bio": "Reads every issue twice in proof, once forwards and once backwards.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -680,6 +865,11 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/joan-halloran"
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -694,6 +884,11 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/samuel-petrakis"
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -706,6 +901,11 @@
 					"role": "Managing editor",
 					"bio": "Keeps the schedule, the fees and the printer’s deadlines.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -738,6 +938,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -750,6 +955,11 @@
 					"role": "Data",
 					"bio": "counts.",
 					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
 						"type": "none",
 						"target": ""
 					}
@@ -766,6 +976,11 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -780,11 +995,2759 @@
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
 		},
 		"variants": {
+			"layout": "sentences"
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "María Batista",
+					"role": "Books",
+					"bio": "Reads the books that arrive at the office on a Monday.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Jianyun Chen",
+					"role": "Food",
+					"bio": "Edits our column on the market.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Nina Bell",
+					"role": "City desk",
+					"bio": "Reports on city hall.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Omar Aziz",
+					"role": "Cartographer",
+					"bio": "Walks the routes he draws for the magazine.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-4",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Naomi Singh",
+					"role": "Illustrator",
+					"bio": "Draws the people in our essays.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-5",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Alba Torres",
+					"role": "Illustrator",
+					"bio": "Paints the covers.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-6",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "C. Moreno",
+					"role": "Photo editor",
+					"bio": "Looks after the picture archive.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-7",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Ade Okafor",
+					"role": "Radio",
+					"bio": "Records the readings.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-8",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Yuki Abe",
+					"role": "Transport",
+					"bio": "Follows the last bus home.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-9",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Antoine Roy",
+					"role": "Publisher",
+					"bio": "Takes each issue to press.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-10",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Sam Strand",
+					"role": "Subscriptions",
+					"bio": "Sends the magazine out to subscribers.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-11",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Ida Wong",
+					"role": "Letters",
+					"bio": "Edits the letters and chases our replies.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-12",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Helen Walsh",
+					"role": "Reviews",
+					"bio": "Commissions the reviews.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-13",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Bailey Gunn",
+					"role": "Books",
+					"bio": "Asks writers what they are reading.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-14",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Owen Richards",
+					"role": "Proofreader",
+					"bio": "Checks the last proof.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-15",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Nancy Graham",
+					"role": "Editorial assistant",
+					"bio": "Keeps the schedules and reads every pitch.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-16",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"maximum-directory": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "María Batista",
+					"role": "Books",
+					"bio": "Reads the books that arrive at the office on a Monday.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Jianyun Chen",
+					"role": "Food",
+					"bio": "Edits our column on the market.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Nina Bell",
+					"role": "City desk",
+					"bio": "Reports on city hall.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Omar Aziz",
+					"role": "Cartographer",
+					"bio": "Walks the routes he draws for the magazine.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-4",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Naomi Singh",
+					"role": "Illustrator",
+					"bio": "Draws the people in our essays.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-5",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Alba Torres",
+					"role": "Illustrator",
+					"bio": "Paints the covers.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-6",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "C. Moreno",
+					"role": "Photo editor",
+					"bio": "Looks after the picture archive.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-7",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Ade Okafor",
+					"role": "Radio",
+					"bio": "Records the readings.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-8",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Yuki Abe",
+					"role": "Transport",
+					"bio": "Follows the last bus home.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-9",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Antoine Roy",
+					"role": "Publisher",
+					"bio": "Takes each issue to press.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-10",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Sam Strand",
+					"role": "Subscriptions",
+					"bio": "Sends the magazine out to subscribers.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-11",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Ida Wong",
+					"role": "Letters",
+					"bio": "Edits the letters and chases our replies.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-12",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Helen Walsh",
+					"role": "Reviews",
+					"bio": "Commissions the reviews.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-13",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Bailey Gunn",
+					"role": "Books",
+					"bio": "Asks writers what they are reading.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-14",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Owen Richards",
+					"role": "Proofreader",
+					"bio": "Checks the last proof.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-15",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Nancy Graham",
+					"role": "Editorial assistant",
+					"bio": "Keeps the schedules and reads every pitch.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-16",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "directory"
+		}
+	},
+	"two": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "person-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the magazine after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"solo-portrait": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "J.",
+					"role": "Letters",
+					"bio": "Writes back to readers.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/j"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"solo-directory": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "person-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the magazine after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"empty-entries": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "",
+					"role": "",
+					"bio": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "  ",
+					"role": "",
+					"bio": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the magazine after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"no-copy": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "",
+					"role": "",
+					"bio": "",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "",
+					"role": "",
+					"bio": "",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"no-name": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "",
+					"role": "Letters",
+					"bio": "Write to us about the last issue.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "",
+					"role": "",
+					"bio": "Edits the magazine.",
+					"portrait": {
+						"assetId": "@media:hook-hard-hat",
+						"alt": "A hard hat"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"no-role": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "Nora Wing",
+					"role": "",
+					"bio": "Makes the plates and cuts the covers.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Li",
+					"role": "",
+					"bio": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"stop-marks": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "J.",
+					"role": "Letters",
+					"bio": "Writes back to readers.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/j"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Li",
+					"role": "Staff writer",
+					"bio": "Covers the docks.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Vera I.",
+					"role": "Books",
+					"bio": "Edits the reviews.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "sentences"
+		}
+	},
+	"facing": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "María Batista",
+					"role": "Books",
+					"bio": "Reads the books that arrive at the office on a Monday.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Jianyun Chen",
+					"role": "Food",
+					"bio": "Edits our column on the market.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Nina Bell",
+					"role": "City desk",
+					"bio": "Reports on city hall.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Omar Aziz",
+					"role": "Cartographer",
+					"bio": "Walks the routes he draws for the magazine.",
+					"portrait": {
+						"assetId": "@media:hook-calculator",
+						"alt": "A calculator"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-4",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Naomi Singh",
+					"role": "Illustrator",
+					"bio": "Draws the people in our essays.",
+					"portrait": {
+						"assetId": "@media:hook-hard-hat",
+						"alt": "A hard hat"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-5",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"strip": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "María Batista",
+					"role": "Books",
+					"bio": "Reads the books that arrive at the office on a Monday.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Jianyun Chen",
+					"role": "Food",
+					"bio": "Edits our column on the market.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Nina Bell",
+					"role": "City desk",
+					"bio": "Reports on city hall.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Omar Aziz",
+					"role": "Cartographer",
+					"bio": "Walks the routes he draws for the magazine.",
+					"portrait": {
+						"assetId": "@media:hook-calculator",
+						"alt": "A calculator"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-4",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Naomi Singh",
+					"role": "Illustrator",
+					"bio": "Draws the people in our essays.",
+					"portrait": {
+						"assetId": "@media:hook-hard-hat",
+						"alt": "A hard hat"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-5",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "sentences"
+		}
+	},
+	"japanese": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "林 美香",
+					"role": "編集者",
+					"bio": "街の暮らしを取材しています。",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "渡辺 純",
+					"role": "カメラマン",
+					"bio": "川沿いの日常を記録しています。",
+					"portrait": {
+						"assetId": "@media:hook-hard-hat",
+						"alt": "A hard hat"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		},
+		"lang": "ja"
+	},
+	"mixed-default": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "Maya Okafor",
+					"role": "Cities editor",
+					"bio": "writes about the river and its bridges.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maya"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Alec B.",
+					"role": "Printmaker",
+					"bio": "draws the skyline for our winter cover.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Ruth O’Shea",
+					"role": "Researcher",
+					"bio": "checks each chart before it goes to press.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "email",
+						"target": "ruth@example.com"
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"unbroken-default": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "ContributorQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+					"role": "DepartmentHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+					"bio": "Biographykkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+					"portrait": {
+						"assetId": "@media:hook-hard-hat",
+						"alt": "A hard hat"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "J.",
+					"role": "Letters",
+					"bio": "Writes back to readers.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/j"
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Li",
+					"role": "Staff writer",
+					"bio": "Covers the docks.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Vera I.",
+					"role": "Books",
+					"bio": "Edits the reviews.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-4",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitScale": 125
+				}
+			}
+		}
+	},
+	"rtl-default": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "ليلى الحسن",
+					"role": "رئيسة التحرير",
+					"bio": "تكتب عن شؤون المدينة ومكتباتها.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "email",
+						"target": "laila@example.com"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "عمر ناصر",
+					"role": "رسام",
+					"bio": "يرسم خرائط الأنهار.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "شيماء علي",
+					"role": "كاتبة",
+					"bio": "تكتب عن الضفة الشرقية.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"mixed-directory": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "Maya Okafor",
+					"role": "Cities editor",
+					"bio": "writes about the river and its bridges.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maya"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Alec B.",
+					"role": "Printmaker",
+					"bio": "draws the skyline for our winter cover.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Ruth O’Shea",
+					"role": "Researcher",
+					"bio": "checks each chart before it goes to press.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "email",
+						"target": "ruth@example.com"
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "directory"
+		}
+	},
+	"unbroken-directory": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "ContributorQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+					"role": "DepartmentHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+					"bio": "Biographykkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+					"portrait": {
+						"assetId": "@media:hook-hard-hat",
+						"alt": "A hard hat"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "J.",
+					"role": "Letters",
+					"bio": "Writes back to readers.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/j"
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Li",
+					"role": "Staff writer",
+					"bio": "Covers the docks.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Vera I.",
+					"role": "Books",
+					"bio": "Edits the reviews.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-4",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "directory"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitScale": 125
+				}
+			}
+		}
+	},
+	"rtl-directory": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "ليلى الحسن",
+					"role": "رئيسة التحرير",
+					"bio": "تكتب عن شؤون المدينة ومكتباتها.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "email",
+						"target": "laila@example.com"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "عمر ناصر",
+					"role": "رسام",
+					"bio": "يرسم خرائط الأنهار.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "شيماء علي",
+					"role": "كاتبة",
+					"bio": "تكتب عن الضفة الشرقية.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "directory"
+		},
+		"lang": "ar"
+	},
+	"mixed-sentences": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "Maya Okafor",
+					"role": "Cities editor",
+					"bio": "writes about the river and its bridges.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maya"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Alec B.",
+					"role": "Printmaker",
+					"bio": "draws the skyline for our winter cover.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Ruth O’Shea",
+					"role": "Researcher",
+					"bio": "checks each chart before it goes to press.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "email",
+						"target": "ruth@example.com"
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "sentences"
+		}
+	},
+	"unbroken-sentences": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "ContributorQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+					"role": "DepartmentHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+					"bio": "Biographykkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+					"portrait": {
+						"assetId": "@media:hook-hard-hat",
+						"alt": "A hard hat"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "J.",
+					"role": "Letters",
+					"bio": "Writes back to readers.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/j"
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Li",
+					"role": "Staff writer",
+					"bio": "Covers the docks.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Vera I.",
+					"role": "Books",
+					"bio": "Edits the reviews.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-4",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "sentences"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitScale": 125
+				}
+			}
+		}
+	},
+	"rtl-sentences": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "ليلى الحسن",
+					"role": "رئيسة التحرير",
+					"bio": "تكتب عن شؤون المدينة ومكتباتها.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "email",
+						"target": "laila@example.com"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "عمر ناصر",
+					"role": "رسام",
+					"bio": "يرسم خرائط الأنهار.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "شيماء علي",
+					"role": "كاتبة",
+					"bio": "تكتب عن الضفة الشرقية.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "sentences"
+		},
+		"lang": "ar"
+	},
+	"contacts-default": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "person-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the magazine after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "Meet Joan on Mondays",
+					"contactLink": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "person-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "editor@example.com",
+					"contactLink": {
+						"type": "email",
+						"target": "editor@example.com"
+					}
+				},
+				{
+					"id": "person-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "Wednesdays, 10 am to noon",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"contacts-directory": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "person-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the magazine after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "Meet Joan on Mondays",
+					"contactLink": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "person-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "editor@example.com",
+					"contactLink": {
+						"type": "email",
+						"target": "editor@example.com"
+					}
+				},
+				{
+					"id": "person-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "Wednesdays, 10 am to noon",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "directory"
+		}
+	},
+	"contacts-sentences": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "person-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the magazine after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "Meet Joan on Mondays",
+					"contactLink": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "person-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "editor@example.com",
+					"contactLink": {
+						"type": "email",
+						"target": "editor@example.com"
+					}
+				},
+				{
+					"id": "person-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "Wednesdays, 10 am to noon",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "sentences"
+		}
+	},
+	"text-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "María Batista",
+					"role": "Books",
+					"bio": "Reads the books that arrive at the office on a Monday.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Jianyun Chen",
+					"role": "Food",
+					"bio": "Edits our column on the market.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Nina Bell",
+					"role": "City desk",
+					"bio": "Reports on city hall.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Omar Aziz",
+					"role": "Cartographer",
+					"bio": "Walks the routes he draws for the magazine.",
+					"portrait": {
+						"assetId": "@media:hook-calculator",
+						"alt": "A calculator"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-4",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Naomi Singh",
+					"role": "Illustrator",
+					"bio": "Draws the people in our essays.",
+					"portrait": {
+						"assetId": "@media:hook-hard-hat",
+						"alt": "A hard hat"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-5",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showPortraits": false
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "sentences"
+		}
+	},
+	"unpublished": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "",
+					"role": "",
+					"bio": "",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "sentences"
+		}
+	},
+	"single-portrait": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "J.",
+					"role": "Letters",
+					"bio": "Writes back to readers.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/j"
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "sentences"
+		}
+	},
+	"portrait-zoom": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "person-1",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the magazine after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "Meet Joan on Mondays",
+					"contactLink": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "person-2",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "editor@example.com",
+					"contactLink": {
+						"type": "email",
+						"target": "editor@example.com"
+					}
+				},
+				{
+					"id": "person-3",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "Wednesdays, 10 am to noon",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"objectPosition": "28% 10%",
+					"scale": 1.15
+				}
+			},
+			"frame": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"very-long-hours": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "person-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the magazine after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "officeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA@example.com",
+					"contactLink": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "person-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "editor@example.com",
+					"contactLink": {
+						"type": "email",
+						"target": "editor@example.com"
+					}
+				},
+				{
+					"id": "person-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contact": "Wednesdays, 10 am to noon",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "directory"
+		}
+	},
+	"separate-portraits": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "María Batista",
+					"role": "Books",
+					"bio": "Reads the books that arrive at the office on a Monday.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Jianyun Chen",
+					"role": "Food",
+					"bio": "Edits our column on the market.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Nina Bell",
+					"role": "City desk",
+					"bio": "Reports on city hall.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Omar Aziz",
+					"role": "Cartographer",
+					"bio": "Walks the routes he draws for the magazine.",
+					"portrait": {
+						"assetId": "@media:hook-calculator",
+						"alt": "A calculator"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-4",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Naomi Singh",
+					"role": "Illustrator",
+					"bio": "Draws the people in our essays.",
+					"portrait": {
+						"assetId": "@media:hook-hard-hat",
+						"alt": "A hard hat"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-5",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"joinPortraits": false
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "sentences"
+		}
+	},
+	"complete-strip": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "María Batista",
+					"role": "Books",
+					"bio": "Reads the books that arrive at the office on a Monday.",
+					"portrait": {
+						"assetId": "@media:hook-pencil",
+						"alt": "A pencil over a wavy line"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-1",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Jianyun Chen",
+					"role": "Food",
+					"bio": "Edits our column on the market.",
+					"portrait": {
+						"assetId": "@media:hook-keys",
+						"alt": "A set of keys"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-2",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Nina Bell",
+					"role": "City desk",
+					"bio": "Reports on city hall.",
+					"portrait": {
+						"assetId": "@media:hook-flask",
+						"alt": "A flask marked N9"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-3",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Omar Aziz",
+					"role": "Cartographer",
+					"bio": "Walks the routes he draws for the magazine.",
+					"portrait": {
+						"assetId": "@media:hook-calculator",
+						"alt": "A calculator"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-4",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "Naomi Singh",
+					"role": "Illustrator",
+					"bio": "Draws the people in our essays.",
+					"portrait": {
+						"assetId": "@media:hook-hard-hat",
+						"alt": "A hard hat"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "person-5",
+					"contact": "",
+					"contactLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"joinPortraits": true
+		},
+		"variants": {
+			"tone": "inverse",
 			"layout": "sentences"
 		}
 	}
