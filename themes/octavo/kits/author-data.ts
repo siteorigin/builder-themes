@@ -41,7 +41,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'A quiet novel about a family that keeps the tide tables for a forgotten harbour, and the winter one of them stops.',
         featuredImage: sampleRef('book-salt-ledger'),
-        values: { format: 'Novel', binding: 'Hardback', pages: '288 pages', imprint: 'Quay Row Press', buyLabel: 'Ask Mara for a signed copy', buyLink: pageLink('contact') },
+        values: { format: 'Novel', binding: 'Hardback', pages: '288 pages', imprint: 'Quay Row Press', scene: sampleImage('ledger-pen', 'A fountain pen with its cap on, laid down in the column left blank'), buyLabel: 'Ask Mara for a signed copy', buyLink: pageLink('contact') },
         body: md(
           // The ledger itself, with the column Ines did not fill in, then the story and one printed page of the first chapter.
           '| October | High water | Low water |\n| --- | --- | --- |\n| 14 | 6.12 | |\n| 15 | 6.58 | |\n| 16 | 7.46 | |\n| 17 | 8.35 | |\n| 18 | 9.26 | |',

@@ -497,6 +497,17 @@ body article:has(> section > div > .so-article-body) > header:has(+ :is(img, pic
 body article:has(> section > div > .so-article-body) > header:has(+ :is(img, picture)) > div { flex-wrap: nowrap; align-items: flex-start; column-gap: var(--so-space-lg); padding-block-end: var(--so-space-lg); }
 body article:has(> section > div > .so-article-body) > header:has(+ :is(img, picture)) > div > div { padding-block-end: 0; }
 /*
+ * A table with a place left blank is a page of the ledger itself: the theme's paper from edge to edge under the cover ink,
+ * ruled across in a thin line and down in a double one. A picture between the band and that page lies on it, over the
+ * last column, as something put down there.
+ */
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table td:empty) { padding-block-start: var(--so-space-md); background-color: var(--so-color-surface); color: var(--so-color-text); }
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table td:empty) :is(td, td:empty) { border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table td:empty) th { border-block-end: 2px solid var(--so-color-brand); }
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table td:empty) tr > * + * { border-inline-start: 4px double var(--so-color-brand); }
+body article:has(> section > div > .so-article-body > div:first-child td:empty) > header + :is(img, picture) { position: relative; z-index: 1; display: block; inline-size: min(100% - 2 * var(--so-container-gutter), var(--so-container-content)); block-size: 0; margin-inline: auto; }
+body article:has(> section > div > .so-article-body > div:first-child td:empty) > header + picture img { position: absolute; inset-block-start: clamp(4rem, 7vw, 6.5rem); inset-inline-end: 4%; inline-size: auto; block-size: clamp(13rem, 4rem + 26vw, 27rem); max-inline-size: none; }
+/*
  * Quotations in a row are one printed page: paper, a shade where it runs into the spine, a book's margins and measure,
  * paragraphs that run on with an indent, and the opening words of the chapter standing alone at its head.
  */

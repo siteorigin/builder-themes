@@ -186,7 +186,7 @@ export const BOOK_LAYOUT = collectionLayout(
   {
     id: 'book',
     name: 'Book',
-    description: 'A book on its own page: the cover standing on a field of cover ink beside the title, deck and facts, then its text and the buy link. A table that opens the text is set across the cover ink at the size of a headline, a picture field named Scene runs from edge to edge above it, and quotations that follow one another are set as a printed page of the book. The buy link shows only while the book has one.',
+    description: 'A book on its own page: the cover standing on a field of cover ink beside the title, deck and facts, then its text and the buy link. A table that opens the text is set across the cover ink at the size of a headline, a picture field named Scene runs from edge to edge above it or lies on a table that has a place left blank, and quotations that follow one another are set as a printed page of the book. The buy link shows only while the book has one.',
     tags: ['book', 'author', 'novel', 'publication'],
     target: 'entry',
     kind: 'structured'
