@@ -14,6 +14,15 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 11%' } } } }),
     b.place('shop.product-grid', { heading: '', lead: '', linkLabel: '', source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'shelf' } })
   ]),
+  pattern({ id: 'between-pictures', name: 'Collection between two pictures', description: 'Show two ways to wear one piece, with a heading between them and four products underneath.', category: 'hero', tags: ['hero', 'collection', 'shirts', 'pictures', 'shelf'] }, (b) => [
+    b.place('hero.centered', {
+      eyebrow: 'The field shirt', heading: 'Buttoned up or worn open', lead: '', first: sampleImage('alder-buttoned'), last: sampleImage('alder-open'),
+      primaryLabel: 'Shop shirts', primaryLink: pageLink('shop')
+    }, {
+      variant: { tone: 'muted', height: 'band' },
+      slots: { products: [b.place('shop.product-grid', { heading: '', lead: '', linkLabel: '', source: 'manual', pageSize: 4, showBadge: true }, { variant: { layout: 'shelf' } })] }
+    })
+  ]),
   pattern({ id: 'opening-with-new-in', name: 'Opening with new products', description: 'A split opening, then the newest products in a four-column grid.', category: 'hero', tags: ['hero', 'products', 'new in'] }, (b) => [
     b.place('hero.split', { eyebrow: 'For the home', heading: 'Oak furniture and stoneware for everyday rooms', lead: 'A coffee table, a floor lamp and the pieces that go with them, each listed with its size, finish and care.', primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('form-room') }, { variant: { tone: 'muted', layout: 'media-start' } }),
     b.place('shop.product-grid', { heading: 'From the shop', linkLabel: 'Shop all', link: pageLink('shop'), pageSize: 4, fullRows: true })

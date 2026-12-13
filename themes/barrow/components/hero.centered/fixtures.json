@@ -20,7 +20,258 @@
 		"props": {
 			"eyebrow": "",
 			"lead": "",
+			"note": "",
+			"heading": ""
+		}
+	},
+	"two-pictures": {
+		"variants": {
+			"tone": "muted",
+			"height": "default",
+			"layout": "default"
+		},
+		"props": {
+			"eyebrow": "The field shirt",
+			"heading": "One shirt, two fits",
+			"lead": "Wear it buttoned up or leave room for a layer.",
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"first": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"last": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			}
+		}
+	},
+	"with-shelf": {
+		"variants": {
+			"tone": "brand",
+			"height": "band"
+		},
+		"props": {
+			"first": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"last": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"eyebrow": "New in",
+			"heading": "Outer layers",
+			"lead": "",
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			}
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"heading": "",
+						"lead": "",
+						"pageSize": 4,
+						"showBadge": true,
+						"linkLabel": ""
+					},
+					"variants": {
+						"layout": "shelf"
+					}
+				}
+			]
+		}
+	},
+	"one-end": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "start",
+			"height": "screen"
+		},
+		"props": {
+			"last": {
+				"assetId": "@media:alder-line",
+				"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+			},
+			"eyebrow": "Care guide",
+			"heading": "Air between wears",
+			"lead": "Hang the overshirt in the shade, with the cuffs undone and the pockets empty.",
+			"primaryLabel": "",
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"var:share": 30
+				}
+			}
+		}
+	},
+	"one-start": {
+		"variants": {
+			"tone": "default",
+			"layout": "start",
+			"height": "band"
+		},
+		"props": {
+			"eyebrow": "The field shirt",
+			"heading": "One shirt, two fits",
+			"lead": "Wear it buttoned up or leave room for a layer.",
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "Fit and care",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"first": {
+				"assetId": "@media:alder-fabric",
+				"alt": "Close view of olive herringbone cotton twill beside oat merino knit"
+			},
+			"note": "Measurements are taken with the shirt lying flat."
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"var:share": 14
+				}
+			}
+		}
+	},
+	"unpaired": {
+		"props": {
+			"eyebrow": "The field shirt",
+			"heading": "One shirt, two fits",
+			"lead": "Wear it buttoned up or leave room for a layer.",
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": " ",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			}
+		}
+	},
+	"word": {
+		"props": {
+			"first": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"last": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"heading": "Flachsfaserverarbeitungsverfahren",
+			"primaryLabel": "See the new arrivals for cooler days outdoors and evenings by the fire",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/collection"
+			},
+			"secondaryLabel": "Ask the team for help choosing the right size and fit for a gift",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"var:share": 30
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "start"
+		},
+		"props": {
+			"first": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"last": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"eyebrow": "من المتجر",
+			"heading": "طبقات للمساء",
+			"lead": "قميص من القطن يناسب الأيام الباردة والليالي الطويلة.",
+			"primaryLabel": "تسوّق المجموعة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "دليل المقاسات",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"note": "المقاسات بالسنتيمتر."
+		}
+	},
+	"pictures-only": {
+		"props": {
+			"first": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"last": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
 			"note": ""
+		}
+	},
+	"note-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "Look for the open courtyard gate."
+		}
+	},
+	"title-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"heading": "The new collection",
+			"headingLevel": "h2",
+			"headingEntrance": "words"
 		}
 	}
 }
