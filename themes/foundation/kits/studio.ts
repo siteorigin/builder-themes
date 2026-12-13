@@ -155,14 +155,14 @@ export const STUDIO_KIT: SiteKit = siteKit(
     id: 'studio',
     name: 'Studio',
     description:
-      'A portfolio for a design or architecture practice: Home opens on one project across the whole page over a wall of others, then a Work page that tells one house through a day, a step-by-step Process page, About on how the practice works, and Contact with a consultation enquiry form.',
+      'A portfolio for a design or architecture practice: Home opens on one corner of a room by day and by night, a Work page tells one house through a day, growing darker as it goes, a Process page takes one room through four hours, About sets the team round a table under a lamp, and Contact has a consultation enquiry form.',
     siteTypes: ['portfolio', 'business'],
     tags: ['portfolio', 'design studio', 'interior design', 'architect', 'architecture', 'photography', 'creative agency', 'project gallery', 'case studies', 'consultation'],
     siteDescription: '{siteName} is a design studio. See the work, how we go about it, and how to start a project.',
     // The blue outside the window as the lamps come on: between the kit's day and its night.
     variation: 'dusk',
     pages: [
-      // The work opens the site: one project across the whole page, then the wall of others, before a word about method.
+      // The hour opens the site: one corner at two hours, then three questions about the visitor's own day.
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         // One corner of one room twice, from the same spot: breakfast and after dark, meeting in the middle of the window.
         b.el('opening', 'section', { name: 'Opening', styles: { base: { layout: 'stack', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockStart: tok('space.md') } } }, [

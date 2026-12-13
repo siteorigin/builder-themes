@@ -1,6 +1,6 @@
 /**
  * The Journal kit: a site built around a blog. Home opens on the newest post, the journal itself is a collection
- * with four sample posts on Foundation's article layout, and About and Contact round it off.
+ * with four sample posts on Foundation's notebook page, and About and Contact round it off.
  */
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
@@ -174,7 +174,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
     id: 'journal',
     name: 'Journal',
     description:
-      'A blog-led site for a writer, studio or small publication: Home opens on the newest post in a frame, beside an index of the rest, then a newsletter signup, the journal is a collection of articles with categories and tags, About says why and who writes, and Contact takes letters and corrections.',
+      'A blog-led site for a writer, studio or small publication: Home is an open notebook, the newest post’s drawing facing its title with earlier posts below, then a newsletter signup, the journal is a collection of articles with categories and tags, About says who writes and how, and Contact takes corrections.',
     siteTypes: ['publication', 'personal'],
     tags: ['blog', 'journal', 'newsletter', 'articles', 'writer', 'personal blog', 'magazine', 'editorial', 'news'],
     siteDescription: '{siteName}: notes on making calm, practical homes, from the people who design them.',

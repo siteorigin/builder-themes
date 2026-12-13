@@ -95,7 +95,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
     id: 'business',
     name: 'Business',
     description:
-      'For a small service business, written as an interior design studio: Home opens on a finished room, shows the card model it began as, then recent rooms and a price list, About tells how the studio works and introduces the team, and Contact gives the address, what to bring and an FAQ.',
+      'For a small service business, written as an interior design studio: Home opens on a card model of a room across the whole page, follows one corner of it from card to the finished kitchen and gives a price list, About shows the team at work round the model, and Contact gives the address, what to bring and an FAQ.',
     siteTypes: ['business'],
     tags: ['small business', 'services', 'interior design', 'architect', 'home renovation', 'decorator', 'consultancy', 'local business', 'agency', 'team'],
     siteDescription: DESCRIPTION,

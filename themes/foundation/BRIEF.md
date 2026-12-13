@@ -7,14 +7,14 @@ publications. It is MIT-0 and self-contained, and its development fixture adopts
 
 - **Audience:** a small business owner, a design practice or a writer who wants a finished, warm, credible site from
   their own photographs and a few plain sentences.
-- **Mood:** calm, sunlit, well made. Interiors photographed in real daylight, set like framed prints.
-- **Signature: the picture is its side of the page.** Where a page opens with words beside a picture, the picture runs
-  from the header to the section's foot and out to the window's edge. Nothing frames it, and the halves are never equal.
-- **Two views crossing.** Business lifts a second picture of the same room over the edge of the first: the finished
-  kitchen and the card model it began as. It is the one overlap in the theme, belongs to that opening alone, and is
-  gone when either picture is.
+- **Mood:** calm, warm, well made. Rooms photographed in real light, and things shown while they are being worked out.
+- **Signature: one idea carried through a whole site.** Business works in card, Studio by the hour of the day, Journal in
+  a notebook. Each kit's openings, forms and footer are made from its idea.
+- **Pictures to the window's edge.** An opening picture runs out to the window with its words above or below it, or
+  takes its whole side of the page beside them. Nothing frames it, and no kit lays anything over it.
 - **The surround.** The other looks may hold a section's main picture in a surround with nested corners: a botanical edge
-  in Night, white card in Harbour, warm paper in Terracotta, concrete in Mono. Foundation's own look has none.
+  in Night, lamplit blue in Dusk, white card in Harbour, warm paper in Terracotta, concrete in Mono.
+  Foundation's own look has none.
 - **Second move: ledgers.** Facts are ruled lists on the section's own ground (steps, the post index, contact methods,
   questions), never rows of boxed cards.
 - **Faces:** Fraunces at its display cut for headings and Inter for text. Harbour sets headings in Lora, Mono in Inter.
@@ -52,28 +52,30 @@ Three sites that no one should take for the same one.
 
 | Kit | Look | Dominant colour | First screen | Type and edges | For |
 |---|---|---|---|---|---|
-| Business (default) | Foundation's own | Ivory, sand and deep green | The card model as wide as the window, with the headline on one line under it | Fraunces 530, pill buttons, square openings | A homeowner choosing a studio |
-| Studio | `dusk` | Dusk blue and lamplight | Title over one panoramic room at dusk | Larger, lighter Fraunces, fine lamplight edge, tight corners | A client judging the work |
-| Journal | `harbour` | Pale blue and navy | Navy bar, a ruled notebook page with a tilted photograph, a loose list of notes beside it | Lora, italic dates, squared buttons | A reader |
+| Business (default) | Foundation's own | Ivory, sand and deep green | A hand setting a stool into the card model, as wide as the window, with the headline on one line under it | Fraunces 530, pill buttons, square openings | A homeowner choosing a studio |
+| Studio | `dusk` | Dusk blue and lamplight | One corner of a room at breakfast and after dark, side by side, under one line of title | Larger, lighter Fraunces, fine lamplight edge, tight corners | A client judging the work |
+| Journal | `harbour` | Pale blue and navy | Navy bar, an open notebook with a drawing and a crossed-out thought facing the title, earlier notes along the foot | Lora, italic dates, squared buttons | A reader |
 
 Each kit carries its opening through its own pages:
 
 - **Business, try it small first:** the Home opens on the card model as wide as the window, standing in the kitchen it
   became, then follows one corner of it: in the way, cut round with scissors, and built at full size. Its prices are a
-  large ruled list. About is the table: where it began, what it taught them, and the three at work round the model. Contact turns
-  the opening to sand with the shopfront, the hours and the phone number first, then what to bring and the first questions.
+  large ruled list. About is the table: the three at work round the model, a strip of card cut too short and pieced out,
+  one room tried two ways, and where it began. Contact is the shopfront with its door open between the title and the phone
+  number, then a worktop drawn from above with its corner cut off, what to bring, and the first questions.
 - **Studio, a dark stage and the hour:** Home opens on one corner twice, at breakfast and after dark, edge to edge, then
   asks three large questions about the visitor's own day. Work is one house through a day, and the page goes dark as it
   does: pale at seven, black under the last lamp, each picture narrower than the one before. Process is one
   room at four hours with a stage under each, then the plan unrolled on that room's floor for the visitor to draw on, then
   the last evening as one passage of things to try in the dark.
-  About is a statement on full mint, then the practice at its table. Contact is the site's question with the phone and
-  email under it and the lit door, beside the form.
+  About is one lamp: its light falls down the page on the statement and on the table the practice sits round. Contact is
+  the site's question over four windows at four hours, each an answer, with the form, the phone and the email under them.
 - **Journal, a notebook kept in public:** Home is the notebook lying open: the newest note's drawing and its first thought crossed
   out on one page, what came of it on the other, and earlier notes along the foot; then the table it was written at, with
-  each thing on it named in the margin. About is a letter beside its writers, Contact a letter to write beside the
-  addresses. The journal's index is ruled rows of date, words and picture, each row one link, and an article opens as the
-  lead story does. Its footer gives the editors' addresses.
+  each thing on it named in the margin. About is one drawing of a kitchen with each writer's question under the part of it
+  they ask about, then a drawer of crossed-out first thoughts. Contact is a note already marked up, with the margin asking
+  for the next correction. The journal's index is the open notebook, two notes to a spread, and an article is one page of
+  it with a working margin. Its footer gives the editors' addresses.
 
 The page layouts are drawn for any site, and stand on type and colour, since they arrive with no photographs. Home has a
 front page in columns, a visitor's own troubles to choose from, and an order sheet with a tear-off stub. Landing keeps
@@ -92,12 +94,13 @@ looks and are no kit's default.
 
 ## Pictures
 
-Original photographs in the public domain (`media/NOTICE.md`). Each kit leads with one nobody else leads with: the card
-model, the breakfast corner at two hours, the cobalt chair. The inner pages have their own: the shopfront for
-Business, the card corner before and after, the finished green kitchen and the team round the model; the midday bench,
-the round table, the window seat at four hours, the breakfast corner by day and by night, the plan on the floor and the
-lamp left on for Studio; the desk for Journal. Business and Studio share no
-picture, and a picture does not repeat within a page.
+Original photographs and drawings in the public domain (`media/NOTICE.md`). Each kit leads with one nobody else leads
+with: the hand at the card model, the breakfast corner at two hours, the drawn blue chair. The inner pages have their
+own: the shopfront, the card corner before and after, the finished green kitchen, the team round the model, one room
+with its table two ways and the things to bring for Business; one house from the stair at seven to the lamp after dark,
+the long table and the windows at four hours, the plan on the floor and the round table for Studio; the desk, the
+kitchen drawing and a drawing for each note for Journal. Business and Studio share no picture, and a picture does not
+repeat within a page.
 
 ## Rules
 

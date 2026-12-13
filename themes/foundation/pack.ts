@@ -13,7 +13,7 @@ export const FOUNDATION = createPack({
   version: '0.3.0',
   license: 'MIT-0',
   description:
-    'Calm, restrained design on warm paper and near-black ink: Fraunces serif headings over Inter body text, hairline rules, generous whitespace, a deep green brand colour and a sparing amber accent. Suits interior designers, architects and other small service businesses, design studio portfolios and blogs.',
+    'Calm, warm design on ivory paper and near-black ink: Fraunces serif headings over Inter body text, hairline rules, pictures out to the window’s edge, a deep green brand colour, and sand and amber grounds. Suits interior designers, architects and other small service businesses, design studio portfolios and blogs.',
   tokens: FOUNDATION_TOKENS,
   contrastPairs: FOUNDATION_CONTRAST_PAIRS,
   baseCss: FOUNDATION_BASE_CSS,
