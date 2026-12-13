@@ -33,7 +33,7 @@ import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { investmentTable, table } from '../defaults';
+import { investmentTable } from '../defaults';
 import { clientDocument } from '../layouts/index';
 import { personId,
   personLink,
@@ -388,22 +388,22 @@ export const PLANNER_KIT: SiteKit = siteKit(
           noteLabel: 'Not included in our fees',
           note: 'Platform and fund charges are paid to those providers, not to us. We show them as amounts, not only percentages, in your plan and in every review.'
         }, muted),
-        b.place('data.table', {
-          eyebrow: '',
+        b.place('pricing.statement', {
+          eyebrow: 'A worked example',
           heading: 'What one couple might pay',
-          lead: 'They ask for a plan, take up two of its recommendations and stay with us.',
-          caption: '',
-          levelColumn: '',
-          rowHeaders: true,
-          totals: true,
-          table: table([{ label: 'What they ask for' }, { label: 'Fee', align: 'end' }], [
-            ['Their financial plan', '£1,800'],
-            ['Two recommendations put in place', '£800'],
-            ['A year of advice', '£1,200'],
-            ['The first year', '£3,800']
-          ]),
-          note: 'Each year after, they pay £1,200 for advice alone. An example: platform and fund charges are on top of these, paid to those providers, and shown as amounts before you agree to anything.'
-        }, { variant: { tone: 'inverse', measure: 'reading' }, name: 'A worked example' }),
+          lead: 'They ask for a plan, take up two recommendations and stay with us for a year.',
+          linkLabel: 'Start with a conversation',
+          link: pageLink('first-meeting'),
+          reference: 'Planning and advice',
+          items: [
+            { label: 'Their financial plan', amount: '£1,800', detail: 'A fixed price for the work agreed at the first meeting.' },
+            { label: 'Two recommendations put in place', amount: '£800', detail: 'Two fees of £400.' },
+            { label: 'A year of advice', amount: '£1,200', detail: 'Includes a review with their planner.' }
+          ],
+          totalLabel: 'The first year',
+          total: '£3,800',
+          note: 'Each year after, they pay £1,200 for advice alone. Platform and fund charges are separate. We show you the amounts before you agree to anything.'
+        }, { variant: { tone: 'inverse' }, name: 'A worked example' }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',

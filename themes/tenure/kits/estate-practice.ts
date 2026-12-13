@@ -38,7 +38,6 @@ import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, PRIVACY_LINE } from './shared';
-import { table } from '../defaults';
 import { clientDocument } from '../layouts/index';
 
 const PHONE = '+44 20 7946 0735';
@@ -498,30 +497,24 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           noteLabel: 'What the estate pays to others',
           note: 'The estate pays at cost for the probate application, copies of the grant, searches and a surveyor’s valuation of the home if needed. We list each charge in your engagement letter.'
         }, { ...muted, anchor: ESTATE_FEES.anchor }),
-        b.place('data.table', {
-          eyebrow: '',
-          heading: 'A worked example for the grant alone',
-          lead: 'The estate has a home and a few bank accounts. There is no inheritance tax to pay. The executors want us to obtain the grant so they can finish the work themselves.',
-          caption: '',
-          table: table(
-            [{ label: 'Charge' }, { label: 'Amount', align: 'end' }],
-            [
-              { group: 'To our practice' },
-              ['Our fixed fee before tax', grantFee],
-              ['Tax on our fee at 20%, which we pass on to the tax office', '£440'],
-              { group: 'To the court' },
-              ['Probate application fee', '£300'],
-              ['Six copies of the grant at £10 each', '£60'],
-              { group: 'To the surveyor' },
-              ['Valuation of the home at cost, including any tax the surveyor charges', '£350'],
-              { group: 'In all' },
-              ['The estate pays', '£3,350']
-            ]
-          ),
-          levelColumn: '',
-          totals: true,
-          note: 'The estate pays every charge shown here. The executors pay nothing themselves. Court fees are paid as they fall due and listed in your engagement letter.'
-        }, { variant: { narrow: 'rows', measure: 'reading' } }),
+        b.place('pricing.statement', {
+          eyebrow: 'A worked example',
+          heading: 'The grant alone',
+          lead: 'The estate has a home and a few bank accounts. In this example there is no inheritance tax to pay. The executors ask us to obtain the grant so they can finish the work themselves.',
+          linkLabel: 'Help for executors',
+          link: pageLink('executors'),
+          reference: 'Illustrative charges',
+          items: [
+            { group: 'To our practice', label: 'Our fixed fee before tax', amount: grantFee },
+            { label: 'Tax on our fee', amount: '£440', detail: 'At 20% in this example, passed on to the tax office.' },
+            { group: 'To the court', label: 'Probate application fee', amount: '£300' },
+            { label: 'Six copies of the grant', amount: '£60', detail: 'Six copies at £10 each.' },
+            { group: 'To the surveyor', label: 'Valuation of the home', amount: '£350', detail: 'At cost, including any tax the surveyor charges.' }
+          ],
+          totalLabel: 'The estate pays',
+          total: '£3,350',
+          note: 'In this example the estate pays every charge. The executors pay nothing themselves. We list the court fees in the engagement letter.'
+        }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',
