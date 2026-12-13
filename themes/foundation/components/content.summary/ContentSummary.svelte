@@ -43,7 +43,7 @@
 			</div>
 		{/if}
 		{#if has(points)}
-			<ol class={['points__list', so_o?.list]}>
+			<ol class={['points__list', so_o?.list]} data-measure-role="section-copy">
 				{#each points as item (item.id)}
 					{#if has(item.title) || has(item.text) || (has(item.linkLabel) && has(item.link)) || so_editing}
 						<li class={['points__item', so_o?.point, so_oi?.[item.id]?.point]}>

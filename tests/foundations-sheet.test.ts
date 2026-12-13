@@ -60,4 +60,22 @@ describe('the foundations sheet', () => {
     expect(failing).toContain('<p class="fs-note">&quot;quoted&quot;</p>');
     expect(failing).toContain('<h2 class="fs-band__title">F &lt;&amp;&gt; on the page</h2>');
   });
+
+  it('prints the body face’s width and the prose and lead measures it gives, once measured', () => {
+    const theme = THEMES[0];
+    expect(foundationsSheet(theme).body).toContain('are measured from <code class="fs-code">text.body</code> when <code class="fs-code">npm run foundations</code> draws this sheet');
+    const narrow = foundationsSheet(theme, { emPerChar: 0.4, fontSize: 20, family: '"Newsreader Variable", Georgia, serif', viewport: 1280 }).body;
+    expect(narrow).toContain('<strong class="fs-measure__value">0.400 em</strong> a character: Newsreader Variable at 20.0 px, read at 1280 px');
+    // 76 characters × 0.40 ÷ 0.95, and 60 the same way.
+    expect(narrow).toContain('<strong class="fs-measure__value">32.0em</strong> for 76 characters on the median line');
+    expect(narrow).toContain('<strong class="fs-measure__value">25.3em</strong> for 60 characters');
+    const wide = foundationsSheet(theme, { emPerChar: 0.4712, fontSize: 17, family: '"Inter, Display" , system-ui', viewport: 1440 }).body;
+    expect(wide).toContain('<strong class="fs-measure__value">0.471 em</strong> a character: Inter, Display at 17.0 px, read at 1440 px');
+    expect(wide).toContain('<strong class="fs-measure__value">37.7em</strong> for 76 characters on the median line');
+    expect(wide).toContain('<strong class="fs-measure__value">29.8em</strong> for 60 characters');
+    expect(wide).not.toContain('did not load');
+    expect(foundationsSheet(theme, { emPerChar: 0.47, fontSize: 17, family: 'Inter', viewport: 1280, loaded: false }).body).toContain('(the face did not load: a fallback may have drawn it)');
+    // What the browser reports is escaped like everything else the sheet prints.
+    expect(foundationsSheet(theme, { emPerChar: 0.4, fontSize: 16, family: '"A<b>&"', viewport: 1280 }).body).toContain('a character: A&lt;b&gt;&amp; at 16.0 px');
+  });
 });

@@ -14,6 +14,7 @@ import type { TokenDef } from '@shared/types';
 import { evaluatePairs, formatRatio, type ContrastPair } from '@shared/contrast';
 import { tokenVar } from '@shared/styles';
 import { CORE_TOKEN_IDS } from './core-contract';
+import { LEAD_TARGET_CHARS, PROSE_TARGET_CHARS, measureEm } from './text-measurement';
 
 /** What the sheet needs from a theme: an authored pack has all of it. */
 export interface SheetTheme {
@@ -47,8 +48,21 @@ function shown(value: unknown): string {
   return String(value);
 }
 
+/**
+ * The body face's average character width, measured in the browser from the theme's own `text.body` style
+ * (scripts/foundations.ts), with the font size and family it was measured at and the viewport width it was read at.
+ */
+export interface FaceMetrics {
+  emPerChar: number;
+  fontSize: number;
+  family: string;
+  viewport: number;
+  /** False when the stack's faces did not all load, so a fallback may have drawn the sample. */
+  loaded?: boolean;
+}
+
 /** The text-style declarations for a `text.*` token, through its custom properties. */
-const textStyle = (id: string) => {
+export const textStyle = (id: string) => {
   const p = (field: string) => `var(${tokenVar(id)}-${field})`;
   return `font-family:${p('family')};font-size:${p('size')};line-height:${p('line-height')};font-weight:${p('weight')};letter-spacing:${p('tracking')};text-transform:${p('transform')}`;
 };
@@ -94,7 +108,17 @@ function contrastSection(theme: SheetTheme): string {
   return `<section class="fs-part"><h2 class="fs-heading">Contrast</h2><p class="fs-note">${results.length} pairs from contrast.ts, ${failing ? `<strong>${failing} failing</strong>` : 'none failing'}.</p><div class="fs-scroll"><table class="fs-table"><thead><tr><th>Use</th><th>Sample</th><th>Ratio / needed</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
 
-function typeSection(tokens: TokenDef[]): string {
+/** The body face's width and the prose and lead measures it gives (DESIGN.md §3.1), or where they come from. */
+function measureBlock(face?: FaceMetrics): string {
+  if (!face) return `<div class="fs-measure"><p class="fs-note">The body face's average character width, and the prose and lead measures it gives, are measured from <code class="fs-code">text.body</code> when <code class="fs-code">npm run foundations</code> draws this sheet.</p></div>`;
+  const w = face.emPerChar.toFixed(3);
+  // The first family of the computed stack, quoted or not: a quoted name may hold a comma.
+  const first = /^\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^,]*))/.exec(face.family);
+  const family = (first?.[1] ?? first?.[2] ?? first?.[3] ?? face.family).trim();
+  return `<div class="fs-measure"><span class="fs-swatch__name">Measure</span><dl class="fs-measure__list"><div><dt>Body face</dt><dd><strong class="fs-measure__value">${w} em</strong> a character: ${esc(family)} at ${esc(face.fontSize.toFixed(1))} px, read at ${face.viewport} px${face.loaded === false ? ` <strong class="fs-fail">(the face did not load: a fallback may have drawn it)</strong>` : ''}</dd></div><div><dt>Prose</dt><dd><strong class="fs-measure__value">${measureEm(PROSE_TARGET_CHARS, face.emPerChar).toFixed(1)}em</strong> for ${PROSE_TARGET_CHARS} characters on the median line</dd></div><div><dt>Lead</dt><dd><strong class="fs-measure__value">${measureEm(LEAD_TARGET_CHARS, face.emPerChar).toFixed(1)}em</strong> for ${LEAD_TARGET_CHARS} characters</dd></div></dl><p class="fs-note">Characters × width ÷ 0.95, the share of the box a median line fills.</p></div>`;
+}
+
+function typeSection(tokens: TokenDef[], face?: FaceMetrics): string {
   const rows = group(tokens, 'text')
     .map(
       (t) =>
@@ -104,7 +128,7 @@ function typeSection(tokens: TokenDef[]): string {
   const fonts = group(tokens, 'font')
     .map((t) => `<li><span class="fs-swatch__name" style="font-family:${v(t.id)}">${esc(t.label)}: Aa Bb Gg 0123</span> <code class="fs-code">${esc(t.id)}</code> <code class="fs-code">${esc(shown(t.value))}</code></li>`)
     .join('');
-  return `<section class="fs-part"><h2 class="fs-heading">Type</h2><ul class="fs-fonts">${fonts}</ul>${rows}</section>`;
+  return `<section class="fs-part"><h2 class="fs-heading">Type</h2><ul class="fs-fonts">${fonts}</ul>${measureBlock(face)}${rows}</section>`;
 }
 
 function scaleSection(tokens: TokenDef[]): string {
@@ -160,6 +184,13 @@ const SHEET_CSS = `
 .fs-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fs-pair { display: inline-block; padding: 0 ${v('space.xs')}; border-radius: ${v('radius.sm')}; font-weight: 600; }
 .fs-fonts { list-style: none; padding: 0; margin: 0 0 ${v('space.lg')}; display: grid; gap: ${v('space.xs')}; }
+.fs-measure { display: grid; gap: ${v('space.xs')}; padding-block: ${v('space.md')}; border-block-start: ${v('border.default')}; }
+.fs-measure__list { margin: 0; display: grid; gap: ${v('space.2xs')}; ${textStyle('text.small')}; }
+.fs-measure__list div { display: flex; flex-wrap: wrap; gap: ${v('space.sm')}; }
+.fs-measure__list dt { min-inline-size: 6rem; font-weight: 600; }
+.fs-measure__list dd { margin: 0; }
+.fs-measure__value { font-variant-numeric: tabular-nums; }
+.fs-measure .fs-note { margin: 0; }
 .fs-type { display: grid; gap: ${v('space.xs')}; padding-block: ${v('space.md')}; border-block-start: ${v('border.default')}; }
 .fs-type__meta { display: flex; flex-wrap: wrap; gap: ${v('space.sm')}; align-items: baseline; }
 .fs-type__sample { margin: 0; max-inline-size: 38em; }
@@ -184,14 +215,14 @@ const SHEET_CSS = `
 .fs-card__text { ${textStyle('text.body')}; margin: 0; }
 `;
 
-/** The sheet: its own stylesheet (to follow the theme's) and its body. */
-export function foundationsSheet(theme: SheetTheme): { css: string; body: string } {
+/** The sheet: its own stylesheet (to follow the theme's) and its body, with the body face's width once it is measured. */
+export function foundationsSheet(theme: SheetTheme, face?: FaceMetrics): { css: string; body: string } {
   const missing = CORE_TOKEN_IDS.filter((id) => !theme.tokens.some((t) => t.id === id));
   const warning = missing.length ? `<p class="fs-note fs-fail">Missing core tokens (the theme contract): ${missing.map(esc).join(', ')}</p>` : '';
   const body = `<main id="main"><header class="fs-head"><p class="fs-eyebrow">Foundations</p><h1 class="fs-title">${esc(theme.name)}</h1>${theme.description ? `<p class="fs-note">${esc(theme.description)}</p>` : ''}${warning}</header>
 ${colourSection(theme.tokens)}
 ${contrastSection(theme)}
-${typeSection(theme.tokens)}
+${typeSection(theme.tokens, face)}
 ${scaleSection(theme.tokens)}
 <div class="fs-bands">${SHEET_GROUNDS.map((g) => groundBand(theme, g)).join('\n')}</div></main>`;
   return { css: SHEET_CSS, body };

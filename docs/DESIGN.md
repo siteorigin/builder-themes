@@ -244,6 +244,24 @@ text, sized in em so it stays a step above whatever text it sits in.
   "0", so `65ch` holds about 84 average Inter characters and `68ch` about 88.
   Bound paragraphs in `em` (about `30em` for body, `34em` for a lead) and count rendered lines,
   not the value. A paragraph across a 1200 px container fails.
+- **Measure roles [Component].** Line length is judged by what a paragraph is for: prose (rich
+  text read at length), a lead, section copy, or card text. `npm run capture` decides each
+  paragraph's role in this order, first match wins, and records how in `measurements.json`
+  (`roleFrom`):
+  1. `data-measure-role="prose|lead|section-copy|card-text"` on the paragraph or an ancestor:
+     the component's own word, for text the rules below would read wrongly (Foundation's FAQ
+     answers and alternating rows are section copy).
+  2. Prose: inside `.so-rich`, wherever that sits.
+  3. Card text: inside a repeated item of the component's own markup, an element with a sibling
+     of the same tag and first class (`li.features__card` beside `li.features__card`). Layout
+     does not count, so cards stacked at 390 px, or in one column, are still cards; a single
+     item, a table's rows and a layout's columns are not.
+  4. A lead: set by a rule whose `font-size` reads `--so-text-lead-size`, at that size.
+  5. Section copy: everything else.
+
+  A theme's measure starts from its body face: the foundations sheet (`npm run foundations`)
+  prints the face's average character width in em, measured from `text.body` in the browser,
+  and the prose and lead measures it gives (target characters × width ÷ 0.95).
 - **Wrap [Theme].** The theme's stylesheet balances headings, sets paragraphs `text-wrap: pretty`
   and lets long words break (`overflow-wrap: anywhere`). Keep it.
 - **Numbers [Component].** Prices, statistics, times and counts that sit in a column or are
@@ -712,7 +730,9 @@ or a height change from a screenshot.
   than three, or adjacent weights paired, is a finding.
 - **Literal scan.** Any hex colour, literal font size or literal `letter-spacing` in the
   component's styles is a finding (§6.21).
-- **Measure.** Measure the longest paragraph line at 1280 px in characters. Over 70 fails.
+- **Measure.** Read each paragraph's longest line at 1280 px in `measurements.json`
+  (`paragraphs`: every paragraph of three lines or more, with its role, `lineChars`,
+  `medianFullLine`, `longestLine` and width) rather than counting by eye. Over 70 fails.
 - **Radius nesting.** For every element inside a rounded container, inner ≤ outer − padding.
 - **Shadow audit.** Every shadow is a shadow token, or a literal with two or more layers whose
   offsets all point down.

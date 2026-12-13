@@ -70,7 +70,7 @@
 							so_o?.row, so_oi?.[item.id]?.row
 						]}>
 							{#if has(item.title) || has(item.eyebrow) || has(item.text) || (has(item.linkLabel) && (has(item.link) || so_editing))}
-								<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+								<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]} data-measure-role="section-copy">
 									{#if has(item.eyebrow)}
 										<p data-so-text={so_text?.('items.eyebrow', item.id)} class={['alternating__row-eyebrow', so_o?.rowEyebrow, so_oi?.[item.id]?.rowEyebrow]}>{item.eyebrow}</p>
 									{/if}

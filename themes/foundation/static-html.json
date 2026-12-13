@@ -51,8 +51,8 @@
 	},
 	"features.alternating": {
 		"check": "static",
-		"shipped": "9de24ed76c8a6ae1453daec91cf6d5a546cc20b445d02de5b25c42490ca04ebf",
-		"unmarked": "91d0deeef8e4ed9cf02761b565c6b8a493be8371c9f48e946bacdae6789b79bc"
+		"shipped": "f264ab55a61b5cf29243da3e1d7dd8748c026d54e7521b0babd4899640f4ac00",
+		"unmarked": "3a7f6bbdc9363ffd492ecc3ed74e1e6c41b5b3222a2ce5dbd0dcb50c75807bc0"
 	},
 	"stats.row": {
 		"check": "static",
@@ -101,8 +101,8 @@
 	},
 	"faq.list": {
 		"check": "static",
-		"shipped": "931bec6735c0e06017756491dfa0674c052fe0076bb4061d036f3755230ad48a",
-		"unmarked": "450587f3bb4b820722feaf4f7d8d10e82337ee78e57ca73298396d24ddfaa93c"
+		"shipped": "c8c63d456ee0d03b91260ae1945044bdd1b921a90e9a6ffa760bf67e7ab11e89",
+		"unmarked": "3cbf97bd50384c2ce7f1cbdb6adc9f5315add835e69cd3fa25d9b4b6d2a36f60"
 	},
 	"blog.featured": {
 		"check": "static",
