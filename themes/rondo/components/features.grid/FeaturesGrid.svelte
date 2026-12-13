@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Services index: each card is a ruled row, an index, a display title, its description and an icon across the
-	 * page, the list opened by a heavy rule. Options give two, three or four columns, or the heading pinned beside a
+	 * page, the list opened by a heavy rule. Options give two or four columns, stepped blocks, large titles or an opening pinned beside a
 	 * single column of rows as they scroll past. A card's own picture (a logo, an app icon or a thumbnail) takes the
 	 * icon's place in its own colours. A row with a link is that link: it stretches over the row, which moves on hover and
 	 * takes the keyboard's ring; a row without one is still.
@@ -17,10 +17,13 @@
 		headingLevel = 'h2',
 		lead = 'Take one service on its own or the whole project from first workshop to launch. Every stage has a fixed fee, agreed before work begins.',
 		items = [],
+		showNumbers = true,
+		markStyle = 'auto',
 		variant_tone = 'default',
 		variant_opening = 'split',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -43,14 +46,17 @@
 	 * Any other stands as a mark of one height in every card: a square app icon or logo, a portrait, a wordmark or
 	 * banner far wider than tall, or one whose size is unknown.
 	 */
-	const wide = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
+	const wide = (image) => markStyle === 'photo' || (markStyle === 'auto' && Number(image?.height) > 0 && image.width >= image.height * 1.3 && image.width <= image.height * 2.5);
+	const marks = $derived(variant_layout !== 'large' && markStyle !== 'none');
+	const present = (item) => so_editing === true || has(item.title) || has(item.description) || (marks && has(item.image)) || (has(item.linkLabel) && has(item.link));
+	const count = $derived(items.filter(present).length);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--opening-${variant_opening}`, `features--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--opening-${variant_opening}`, `features--layout-${variant_layout}`, !showNumbers && 'features--unnumbered', !marks && 'features--plain', so_o?.root, className]}
+	hidden={!hasIntro && !count && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
@@ -63,22 +69,24 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['features__grid', so_o?.grid]}>
+			<ul data-count={count} hidden={!count} class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
-						<div class="features__mark">
-							{#if has(item.image)}
-								{#if wide(item.image)}
-									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+					<li hidden={!present(item)} class={['features__card', has(item.linkLabel) && has(item.link) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
+						{#if marks && (has(item.image) || has(item.icon))}
+							<div class="features__mark">
+								{#if has(item.image)}
+									{#if wide(item.image)}
+										<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', markStyle === 'photo' && 'features__image--crop', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									{:else}
+										<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									{/if}
 								{:else}
-									<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 								{/if}
-							{:else}
-								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
-							{/if}
-						</div>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
+							</div>
+						{/if}
+						{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>{/if}
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['features__link', so_o?.cardAction, so_oi?.[item.id]?.cardAction]}>{item.linkLabel}</SoLink>
 						{/if}
@@ -127,7 +135,7 @@
 	.features__eyebrow {
 		display: inline-flex;
 		align-items: start;
-		gap: 0.75em;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -198,6 +206,7 @@
 	.features__card::before {
 		grid-area: idx;
 		counter-increment: features;
+		white-space: nowrap;
 		content: counter(features, decimal-leading-zero);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -213,6 +222,7 @@
 	}
 	.features__mark {
 		grid-area: mark;
+		min-width: 0;
 		display: flex;
 		align-items: center;
 		justify-content: end;
@@ -236,17 +246,25 @@
 		height: auto;
 		border-radius: 0;
 	}
+	:where(.features__mark) :global(.features__image--crop) {
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
 	.features__title {
 		grid-area: title;
-		font-family: var(--so-text-h2-family);
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
 	.features__text {
 		grid-area: text;
+		min-width: 0;
+		overflow-wrap: anywhere;
 		max-width: 34em;
 		color: var(--so-color-muted);
 	}
@@ -258,6 +276,8 @@
 		grid-column: 1 / -1;
 		justify-content: start;
 		width: fit-content;
+		min-width: min(44px, 100%);
+		max-width: 100%;
 		min-height: 44px;
 		text-align: start;
 	}
@@ -300,14 +320,14 @@
 		}
 		.features__card::before {
 			line-height: inherit;
-			padding-block-start: 0.6em;
+			padding-block-start: var(--so-space-xs);
 		}
 		.features__title {
 			line-height: var(--so-text-h2-line-height);
 			font-size: calc(var(--so-text-h2-size) * 0.72);
 		}
 		.features__text {
-			margin-block-start: 0.4em;
+			margin-block-start: var(--so-space-xs);
 		}
 		/* The row is already the link's target, so its label sits close under the description: it keeps a fingertip's
 		   height (44 px), but pulled up into the row gap by the room that height leaves above its line, so the gap reads
@@ -321,8 +341,11 @@
 				transition: translate 200ms cubic-bezier(0.2, 0, 0, 1);
 			}
 			/* Only a row that is a link moves under the pointer. */
-			:where(.features__card--linked:hover) .features__title {
+			:where(.features__card--linked:hover:has(:global(a.features__link))) .features__title {
 				translate: var(--so-space-xs) 0;
+			}
+			:where(.features__card--linked:hover:has(:global(a.features__link))) .features__title:where(:dir(rtl)) {
+				translate: calc(-1 * var(--so-space-xs)) 0;
 			}
 			:where(.features--layout-two-columns .features__card:hover) .features__title,
 			:where(.features--layout-stair .features__card:hover) .features__title,
@@ -347,7 +370,7 @@
 				'link link';
 			border-block-start: var(--so-space-rule, 2px) solid currentColor;
 			border-block-end: 0;
-			padding-block: var(--so-space-md) var(--so-space-xl);
+			padding-block: var(--so-space-sm) var(--so-space-xl);
 		}
 		/* Stacked, a wide picture leads the card above its index. */
 		:where(.features--layout-two-columns, .features--layout-four-columns) .features__card:where(:has(:global(.features__image--wide))) {
@@ -375,7 +398,7 @@
 		:where(.features--layout-sticky-split) .features__intro {
 			max-width: none;
 			position: sticky;
-			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			align-self: start;
 			grid-column: 1 / var(--features-line);
 		}
@@ -422,7 +445,7 @@
 
 	@media (min-width: 1024px) {
 		.features__lead {
-			margin-block-start: var(--so-space-md);
+			margin-block-start: var(--so-space-sm);
 		}
 		:where(.features--layout-four-columns) .features__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -493,7 +516,7 @@
 			grid-column: var(--features-half) / -1;
 			align-self: start;
 			margin-block-start: 0;
-			padding-block-start: 0.35em;
+			padding-block-start: var(--so-space-xs);
 		}
 		/* With no eyebrow the pair takes the first row. */
 		.features__heading:where(.features--opening-split .features__intro:where(.features:not(.features--layout-sticky-split) *):has(> .features__heading + .features__lead):not(:has(> .features__eyebrow)) > *),
@@ -544,20 +567,20 @@
 		background: var(--features-ground);
 		color: var(--features-ink);
 	}
-	.features__card:where(.features--layout-stair *):where(:nth-child(3n + 2)) {
+	.features__card:where(.features--layout-stair *):where(:nth-child(3n + 2 of :not([hidden]))) {
 		--features-ground: var(--so-color-surface-alt);
 		--features-ink: var(--so-color-text);
 		--features-mark: var(--so-color-brand);
 	}
-	.features__card:where(.features--layout-stair.features--tone-muted *):where(:nth-child(3n + 2)) {
+	.features__card:where(.features--layout-stair.features--tone-muted *):where(:nth-child(3n + 2 of :not([hidden]))) {
 		--features-ground: var(--so-color-surface);
 	}
-	.features__card:where(.features--layout-stair *):where(:nth-child(3n)) {
+	.features__card:where(.features--layout-stair *):where(:nth-child(3n of :not([hidden]))) {
 		--features-ground: var(--so-color-inverse);
 		--features-ink: var(--so-color-on-inverse);
 		--features-mark: var(--so-color-accent);
 	}
-	.features__card:where(.features--layout-stair.features--tone-inverse *):where(:nth-child(3n)) {
+	.features__card:where(.features--layout-stair.features--tone-inverse *):where(:nth-child(3n of :not([hidden]))) {
 		--features-ground: var(--so-color-background);
 		--features-ink: var(--so-color-text);
 		--features-mark: var(--so-color-brand);
@@ -581,43 +604,77 @@
 		--so-btn-fg: currentColor;
 	}
 	:where(.features--layout-stair .features__card) :global(a.features__link:where(:focus-visible))::before {
+		outline-color: var(--features-ink);
 		outline-offset: calc(-1 * var(--so-space-xs));
 	}
-	@media (min-width: 768px) {
-		.features__grid:where(.features--layout-stair *) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	:where(.features--layout-stair) .features__inner {
+		container: service-stair / inline-size;
+	}
+	/* Keep a photo beside the whole number, including a two-digit index on a narrow card. */
+	:where(.features--layout-stair) .features__card:where(:has(:global(.features__image--wide))) {
+		grid-template-columns: 2.25ch minmax(0, 1fr);
+	}
+	:where(.features--layout-stair) .features__grid {
+		--features-fall: calc(var(--so-space-2xl) * var(--features-stair) / 100);
+		grid-template-columns: repeat(var(--features-count, 1), minmax(0, 1fr));
+		padding-block-end: calc(var(--features-fall) * (var(--features-count, 1) - 1));
+	}
+	/* On a phone the edge takes the step. A run of three starts again on the paper's edge. */
+	@container service-stair (width < 36rem) {
+		:where(.features--layout-stair) .features__card:where(:nth-child(3n + 2 of :not([hidden]))) {
+			margin-inline-start: calc(var(--so-space-xs) * var(--features-stair) / 100);
 		}
-		.features__card:where(.features--layout-stair *) {
-			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-xl);
-		}
-		.features__card:where(.features--layout-stair *):where(:nth-child(even)) {
-			translate: 0 calc(var(--so-space-xl) * var(--features-stair) / 100);
-		}
-		.features__grid:where(.features--layout-stair *) {
-			padding-block-end: calc(var(--so-space-xl) * var(--features-stair) / 100);
+		:where(.features--layout-stair) .features__card:where(:nth-child(3n of :not([hidden]))) {
+			margin-inline-start: calc(var(--so-space-xs) * 2 * var(--features-stair) / 100);
 		}
 	}
-	@media (min-width: 1024px) {
-		.features__grid:where(.features--layout-stair *) {
+	/* The number of columns and the repeat of the drop must always agree. If an extra column
+	   fits, or one is lost, guessing with auto-fit can put two services on top of one another. */
+	@container service-stair (min-width: 36rem) {
+		:where(.features--layout-stair) .features__grid:where(:not([data-count='1'])) {
+			--features-count: 2;
+			--features-fall: calc(var(--so-space-xl) * var(--features-stair) / 100);
+		}
+		:where(.features--layout-stair) .features__card {
+			padding-block-end: var(--so-space-xl);
+			translate: 0 calc(var(--features-offset, 0) * var(--features-fall));
+		}
+		:where(.features--layout-stair) .features__card:where(:nth-child(even of :not([hidden]))) {
+			--features-offset: 1;
+		}
+	}
+	@container service-stair (min-width: 46rem) {
+		:where(.features--layout-stair) .features__grid:where([data-count='3']) {
+			--features-count: 3;
+		}
+		:where(.features--layout-stair) .features__card:where([data-count='3'] > :nth-child(3 of :not([hidden]))) {
+			--features-offset: 2;
+		}
+		:where(.features--layout-stair) .features__card:where([data-count='1'] > *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-areas:
+				'idx mark'
+				'title text'
+				'title link';
+			grid-template-rows: auto 1fr auto;
+			column-gap: var(--so-grid-gutter);
+			padding: var(--so-space-xl);
+		}
+		:where(.features--layout-stair [data-count='1'] > .features__card) .features__text {
+			align-self: end;
+		}
+	}
+	@container service-stair (min-width: 60rem) {
+		:where(.features--layout-stair) .features__grid:where(:has(> :nth-child(4 of :not([hidden])))) {
+			--features-count: 4;
 			--features-fall: calc(var(--so-space-2xl) * var(--features-stair) / 100);
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 			grid-auto-rows: minmax(22rem, auto);
-			padding-block-end: calc(var(--features-fall) * 3);
 		}
-		.features__grid:where(.features--layout-stair *):where(:not(:has(> :nth-child(4)))) {
-			padding-block-end: calc(var(--features-fall) * 2);
+		:where(.features--layout-stair) .features__card:where(:nth-child(4n + 3 of :not([hidden]))) {
+			--features-offset: 2;
 		}
-		.features__card:where(.features--layout-stair *):where(:nth-child(4n + 1)) {
-			translate: none;
-		}
-		.features__card:where(.features--layout-stair *):where(:nth-child(4n + 2)) {
-			translate: 0 var(--features-fall);
-		}
-		.features__card:where(.features--layout-stair *):where(:nth-child(4n + 3)) {
-			translate: 0 calc(var(--features-fall) * 2);
-		}
-		.features__card:where(.features--layout-stair *):where(:nth-child(4n + 4)) {
-			translate: 0 calc(var(--features-fall) * 3);
+		:where(.features--layout-stair) .features__card:where(:nth-child(4n + 4 of :not([hidden]))) {
+			--features-offset: 3;
 		}
 	}
 
@@ -666,8 +723,38 @@
 		}
 	}
 	@media (hover: hover) {
-		:where(.features--layout-large:not(.features--tone-inverse) .features__card--linked:hover) .features__title {
+		:where(.features--layout-large:not(.features--tone-inverse) .features__card--linked:hover:has(:global(a.features__link))) .features__title {
 			color: var(--so-color-brand);
 		}
+	}
+
+	:where(.features--layout-stair.features--unnumbered) .features__mark:where(:has(:global(.features__image--wide))) {
+		grid-column: 1 / -1;
+	}
+	.features__card:where(.features--unnumbered *)::before {
+		display: none;
+	}
+	:where(.features--unnumbered) .features__title {
+		grid-column-start: 1;
+	}
+	:where(.features--unnumbered.features--layout-sticky-split) .features__text,
+	:where(.features--unnumbered.features--layout-sticky-split .features__card) :global(.features__link) {
+		grid-column-start: 1;
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.features--layout-default.features--unnumbered) .features__text,
+		:where(.features--layout-default.features--unnumbered .features__card) :global(.features__link) {
+			grid-column-start: 1;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.features--layout-default.features--plain) .features__card {
+			grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 5fr) 0;
+		}
+	}
+	.features:where([hidden]),
+	.features__grid:where([hidden]),
+	.features__card:where([hidden]) {
+		display: none;
 	}
 </style>

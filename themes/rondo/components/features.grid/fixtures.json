@@ -699,5 +699,606 @@
     "variants": {
       "layout": "sticky-split"
     }
+  },
+  "stair-full": {
+    "variants": { "layout": "stair", "opening": "stepped", "tone": "default" },
+    "props": {
+      "heading": "The whole service list",
+      "lead": "We can join at any point, from the first rough to the final print check.",
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Brand strategy",
+          "description": "A half-day workshop and a one-page brief: who it is for, what it says and what you stop saying.",
+          "linkLabel": "Book a workshop",
+          "link": { "type": "url", "target": "https://example.com/services/1" }
+        },
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Identity design",
+          "description": "Logo, type, colour and a small set of rules, drawn on paper first and delivered as files you can use.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/services/2" }
+        },
+        {
+          "id": "item-3",
+          "icon": "palette",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Print and packaging",
+          "description": "Cards, stationery, labels and boxes, designed to the millimetre and proofed before anything is printed.",
+          "linkLabel": "Browse the print shelf",
+          "link": { "type": "url", "target": "https://example.com/services/3" }
+        },
+        {
+          "id": "item-4",
+          "icon": "app-window",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Websites",
+          "description": "Pages designed in the browser and built so you can edit the words and swap the pictures yourself.",
+          "linkLabel": "See the sites",
+          "link": { "type": "url", "target": "https://example.com/services/4" }
+        },
+        {
+          "id": "item-5",
+          "icon": "layout-grid",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Design systems",
+          "description": "Type, colour and components set out once, so every new page and poster still looks like yours.",
+          "linkLabel": "Read the guide",
+          "link": { "type": "url", "target": "https://example.com/services/5" }
+        },
+        {
+          "id": "item-6",
+          "icon": "wrench",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Care and updates",
+          "description": "Small changes and new pages after launch, booked by the hour or as a monthly plan.",
+          "linkLabel": "Ask about support",
+          "link": { "type": "url", "target": "https://example.com/services/6" }
+        },
+        {
+          "id": "list-7",
+          "title": "Art direction",
+          "description": "The concept for a shoot, a shot list and a hand on set.",
+          "icon": "camera",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "list-8",
+          "title": "Lettering",
+          "description": "A few words drawn for an entrance, a book jacket or a full alphabet.",
+          "icon": "type",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "list-9",
+          "title": "Editorial",
+          "description": "Magazines and catalogues, from the first flatplan to a print-ready file.",
+          "icon": "book-open",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "list-10",
+          "title": "Wayfinding",
+          "description": "A route through the building, tested with first-time visitors.",
+          "icon": "map",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "list-11",
+          "title": "Campaigns",
+          "description": "A set of posters and social pieces built around one line.",
+          "icon": "megaphone",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "list-12",
+          "title": "Illustration",
+          "description": "Hand-drawn people and places, in ink and block colour.",
+          "icon": "pencil",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    },
+    "overrides": { "grid": { "base": { "var:stairDrop": 150 } } }
+  },
+  "three-blocks": {
+    "variants": { "layout": "stair", "opening": "split", "tone": "muted" },
+    "props": {
+      "heading": "A first edition",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens on a studio wall" },
+          "title": "First workshop",
+          "description": "Half a day with a strategist, and a written brief.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper on a desk" },
+          "title": "Identity",
+          "description": "Marks, type and colour drawn to the millimetre.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/kitchens" }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Websites",
+          "description": "Layouts, type and a clean build, chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    }
+  },
+  "stair-portrait": {
+    "variants": { "layout": "stair", "opening": "inset", "tone": "inverse" },
+    "props": {
+      "heading": "A campaign on paper",
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": {
+            "assetId": "@media:ar-saltmarsh-essays",
+            "alt": "Flat cover artwork: a cropped black letterform on bone with a cobalt and a lime block"
+          },
+          "title": "Brand strategy",
+          "description": "A half-day workshop and a one-page brief: who it is for, what it says and what you stop saying.",
+          "linkLabel": "Book a workshop",
+          "link": { "type": "url", "target": "https://example.com/services/1" }
+        },
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": {
+            "assetId": "@media:ar-desk",
+            "alt": "A book with a vermilion cover on a cutting mat with a steel ruler, a scalpel and cobalt and vermilion prints"
+          },
+          "title": "Identity design",
+          "description": "Logo, type, colour and a small set of rules, drawn on paper first and delivered as files you can use.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/services/2" }
+        },
+        {
+          "id": "item-3",
+          "icon": "palette",
+          "image": {
+            "assetId": "@media:fs-kettle-detail",
+            "alt": "Kraft paper bakery bag closed with a double fold and printed with the same brown K mark and a violet quarter circle"
+          },
+          "title": "Print and packaging",
+          "description": "Cards, stationery, labels and boxes, designed to the millimetre and proofed before anything is printed.",
+          "linkLabel": "Browse the print shelf",
+          "link": { "type": "url", "target": "https://example.com/services/3" }
+        },
+        {
+          "id": "item-4",
+          "icon": "app-window",
+          "image": {
+            "assetId": "@media:ar-portrait",
+            "alt": "Portrait of Alex Rowan, a designer with short wavy dark hair, holding up a large print of one vermilion circle"
+          },
+          "title": "Websites",
+          "description": "Pages designed in the browser and built so you can edit the words and swap the pictures yourself.",
+          "linkLabel": "See the sites",
+          "link": { "type": "url", "target": "https://example.com/services/4" }
+        }
+      ]
+    },
+    "overrides": { "grid": { "base": { "var:stairDrop": 50 } } }
+  },
+  "one-step": {
+    "variants": { "layout": "stair", "opening": "stepped", "tone": "muted" },
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "items": [
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Identity design",
+          "description": "Logo, type, colour and a small set of rules, drawn on paper first and delivered as files you can use.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/services/2" }
+        }
+      ]
+    }
+  },
+  "flat-pair": {
+    "variants": { "layout": "stair", "opening": "inset", "tone": "inverse" },
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Brand strategy",
+          "description": "A half-day workshop and a one-page brief: who it is for, what it says and what you stop saying.",
+          "linkLabel": "Book a workshop",
+          "link": { "type": "url", "target": "https://example.com/services/1" }
+        },
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Identity design",
+          "description": "Logo, type, colour and a small set of rules, drawn on paper first and delivered as files you can use.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/services/2" }
+        }
+      ]
+    },
+    "overrides": { "grid": { "base": { "var:stairDrop": 0 } } }
+  },
+  "large-with-links": {
+    "variants": { "layout": "large", "opening": "inset", "tone": "muted" },
+    "props": {
+      "heading": "What we make",
+      "lead": "",
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Brand strategy",
+          "description": "A half-day workshop and a one-page brief: who it is for, what it says and what you stop saying.",
+          "linkLabel": "Book a workshop",
+          "link": { "type": "url", "target": "https://example.com/services/1" }
+        },
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Identity design",
+          "description": "Logo, type, colour and a small set of rules, drawn on paper first and delivered as files you can use.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/services/2" }
+        },
+        {
+          "id": "item-3",
+          "icon": "palette",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Print and packaging",
+          "description": "Cards, stationery, labels and boxes, designed to the millimetre and proofed before anything is printed.",
+          "linkLabel": "Browse the print shelf",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    }
+  },
+  "missing-links": {
+    "variants": { "layout": "default", "opening": "split", "tone": "default" },
+    "props": {
+      "heading": "A short list",
+      "items": [
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Identity design",
+          "description": "Logo, type, colour and a small set of rules, drawn on paper first and delivered as files you can use.",
+          "linkLabel": "See identities",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "",
+          "description": "",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-4",
+          "icon": "app-window",
+          "image": { "assetId": null, "alt": "" },
+          "title": "",
+          "description": "Pages designed in the browser and built so you can edit the words and swap the pictures yourself.",
+          "linkLabel": "See the sites",
+          "link": { "type": "url", "target": "https://example.com/services/4" }
+        },
+        {
+          "id": "item-3",
+          "icon": "palette",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Print and packaging",
+          "description": "",
+          "linkLabel": "Serviceinformationandourcurrentwaitinglist",
+          "link": { "type": "url", "target": "https://example.com/services/3" }
+        }
+      ]
+    }
+  },
+  "stair-rtl": {
+    "variants": { "layout": "stair", "opening": "inset", "tone": "inverse" },
+    "props": {
+      "eyebrow": "ما نقوم به",
+      "heading": "نعمل معكم من أول رسم إلى آخر طباعة",
+      "lead": "تستطيعون اختيار خدمة واحدة أو طلب المجموعة كلها.",
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "تصميم الهوية",
+          "description": "نبدأ بلقاء قصير ونحدد موعد التسليم قبل العمل.",
+          "linkLabel": "تفاصيل الخدمة",
+          "link": { "type": "url", "target": "https://example.com/services/1" }
+        },
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": { "assetId": null, "alt": "" },
+          "title": "المطبوعات",
+          "description": "نبدأ بلقاء قصير ونحدد موعد التسليم قبل العمل.",
+          "linkLabel": "تفاصيل الخدمة",
+          "link": { "type": "url", "target": "https://example.com/services/2" }
+        },
+        {
+          "id": "item-3",
+          "icon": "palette",
+          "image": { "assetId": null, "alt": "" },
+          "title": "المواقع",
+          "description": "نبدأ بلقاء قصير ونحدد موعد التسليم قبل العمل.",
+          "linkLabel": "تفاصيل الخدمة",
+          "link": { "type": "url", "target": "https://example.com/services/3" }
+        },
+        {
+          "id": "item-4",
+          "icon": "app-window",
+          "image": { "assetId": null, "alt": "" },
+          "title": "الحملات",
+          "description": "نبدأ بلقاء قصير ونحدد موعد التسليم قبل العمل.",
+          "linkLabel": "تفاصيل الخدمة",
+          "link": { "type": "url", "target": "https://example.com/services/4" }
+        },
+        {
+          "id": "item-5",
+          "icon": "layout-grid",
+          "image": { "assetId": null, "alt": "" },
+          "title": "التصوير",
+          "description": "نبدأ بلقاء قصير ونحدد موعد التسليم قبل العمل.",
+          "linkLabel": "تفاصيل الخدمة",
+          "link": { "type": "url", "target": "https://example.com/services/5" }
+        }
+      ]
+    },
+    "lang": "ar"
+  },
+  "empty": { "variants": { "layout": "default", "opening": "split", "tone": "default" }, "props": { "eyebrow": "", "heading": "", "lead": "", "items": [] } },
+  "index-only": {
+    "variants": { "layout": "default", "opening": "stepped", "tone": "default" },
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Brand strategy",
+          "description": "",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": { "assetId": null, "alt": "" },
+          "title": "Identity design",
+          "description": "",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        }
+      ]
+    }
+  },
+  "picture-set": {
+    "variants": { "layout": "four-columns", "opening": "inset" },
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": {
+            "assetId": "@media:ar-saltmarsh-essays",
+            "alt": "Flat cover artwork: a cropped black letterform on bone with a cobalt and a lime block"
+          },
+          "title": "Brand strategy",
+          "description": "A half-day workshop and a one-page brief: who it is for, what it says and what you stop saying.",
+          "linkLabel": "Book a workshop",
+          "link": { "type": "url", "target": "https://example.com/services/1" }
+        },
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": {
+            "assetId": "@media:ar-desk",
+            "alt": "A book with a vermilion cover on a cutting mat with a steel ruler, a scalpel and cobalt and vermilion prints"
+          },
+          "title": "Identity design",
+          "description": "Logo, type, colour and a small set of rules, drawn on paper first and delivered as files you can use.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/services/2" }
+        },
+        {
+          "id": "item-3",
+          "icon": "palette",
+          "image": {
+            "assetId": "@media:fs-kettle-detail",
+            "alt": "Kraft paper bakery bag closed with a double fold and printed with the same brown K mark and a violet quarter circle"
+          },
+          "title": "Print and packaging",
+          "description": "Cards, stationery, labels and boxes, designed to the millimetre and proofed before anything is printed.",
+          "linkLabel": "Browse the print shelf",
+          "link": { "type": "url", "target": "https://example.com/services/3" }
+        },
+        {
+          "id": "item-4",
+          "icon": "app-window",
+          "image": {
+            "assetId": "@media:ar-portrait",
+            "alt": "Portrait of Alex Rowan, a designer with short wavy dark hair, holding up a large print of one vermilion circle"
+          },
+          "title": "Websites",
+          "description": "Pages designed in the browser and built so you can edit the words and swap the pictures yourself.",
+          "linkLabel": "See the sites",
+          "link": { "type": "url", "target": "https://example.com/services/4" }
+        }
+      ],
+      "markStyle": "photo",
+      "showNumbers": false
+    }
+  },
+  "marks-only": {
+    "variants": { "layout": "two-columns", "opening": "split" },
+    "props": {
+      "eyebrow": "Our work",
+      "heading": "Pictures in place of icons",
+      "lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and type specimens on a studio wall" },
+          "title": "First workshop",
+          "description": "Half a day with a strategist, and a written brief.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper on a desk" },
+          "title": "Identity",
+          "description": "Marks, type and colour drawn to the millimetre.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/kitchens" }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Websites",
+          "description": "Layouts, type and a clean build, chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": { "type": "none", "target": "" }
+        }
+      ],
+      "markStyle": "mark",
+      "showNumbers": false
+    }
+  },
+  "simple-rows": {
+    "variants": { "layout": "default", "opening": "split", "tone": "inverse" },
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": {
+            "assetId": "@media:ar-saltmarsh-essays",
+            "alt": "Flat cover artwork: a cropped black letterform on bone with a cobalt and a lime block"
+          },
+          "title": "Brand strategy",
+          "description": "A half-day workshop and a one-page brief: who it is for, what it says and what you stop saying.",
+          "linkLabel": "Book a workshop",
+          "link": { "type": "url", "target": "https://example.com/services/1" }
+        },
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": {
+            "assetId": "@media:ar-desk",
+            "alt": "A book with a vermilion cover on a cutting mat with a steel ruler, a scalpel and cobalt and vermilion prints"
+          },
+          "title": "Identity design",
+          "description": "Logo, type, colour and a small set of rules, drawn on paper first and delivered as files you can use.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/services/2" }
+        }
+      ],
+      "markStyle": "none",
+      "showNumbers": false
+    }
+  },
+  "without-numbers": {
+    "variants": { "layout": "stair", "opening": "stepped", "tone": "default" },
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "icon": "compass",
+          "image": {
+            "assetId": "@media:ar-saltmarsh-essays",
+            "alt": "Flat cover artwork: a cropped black letterform on bone with a cobalt and a lime block"
+          },
+          "title": "Brand strategy",
+          "description": "A half-day workshop and a one-page brief: who it is for, what it says and what you stop saying.",
+          "linkLabel": "Book a workshop",
+          "link": { "type": "url", "target": "https://example.com/services/1" }
+        },
+        {
+          "id": "item-2",
+          "icon": "type",
+          "image": {
+            "assetId": "@media:ar-desk",
+            "alt": "A book with a vermilion cover on a cutting mat with a steel ruler, a scalpel and cobalt and vermilion prints"
+          },
+          "title": "Identity design",
+          "description": "Logo, type, colour and a small set of rules, drawn on paper first and delivered as files you can use.",
+          "linkLabel": "See identities",
+          "link": { "type": "url", "target": "https://example.com/services/2" }
+        },
+        {
+          "id": "item-3",
+          "icon": "palette",
+          "image": {
+            "assetId": "@media:fs-kettle-detail",
+            "alt": "Kraft paper bakery bag closed with a double fold and printed with the same brown K mark and a violet quarter circle"
+          },
+          "title": "Print and packaging",
+          "description": "Cards, stationery, labels and boxes, designed to the millimetre and proofed before anything is printed.",
+          "linkLabel": "Browse the print shelf",
+          "link": { "type": "url", "target": "https://example.com/services/3" }
+        },
+        {
+          "id": "item-4",
+          "icon": "app-window",
+          "image": {
+            "assetId": "@media:ar-portrait",
+            "alt": "Portrait of Alex Rowan, a designer with short wavy dark hair, holding up a large print of one vermilion circle"
+          },
+          "title": "Websites",
+          "description": "Pages designed in the browser and built so you can edit the words and swap the pictures yourself.",
+          "linkLabel": "See the sites",
+          "link": { "type": "url", "target": "https://example.com/services/4" }
+        }
+      ],
+      "markStyle": "auto",
+      "showNumbers": false
+    }
   }
 }

@@ -1,8 +1,8 @@
 {
 	"componentId": "features.grid",
 	"contractVersion": 1,
-	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"name": "Services index",
+	"description": "List services as ruled rows, large titles, a grid or a flight of coloured steps. Keep the opening beside a long list or step it across the page. Each service can carry its own link, thumbnail or mark.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -82,7 +82,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+					"description": "Choose a photo, thumbnail, logo or app icon. Use Small marks for a set of logos, or Photo crops for pictures of different shapes."
 				},
 				"title": {
 					"type": "string",
@@ -93,14 +93,15 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what this service includes and who it is for.",
+					"default": "A working session and a short brief to take away.",
 					"multiline": true,
 					"sampleDefault": true
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -206,6 +207,55 @@
 			"max": 12,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the services",
+			"default": true,
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "large"
+					}
+				}
+			]
+		},
+		"markStyle": {
+			"type": "enum",
+			"label": "Marks and pictures",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Fit each picture"
+				},
+				{
+					"value": "mark",
+					"label": "Small marks"
+				},
+				{
+					"value": "photo",
+					"label": "Photo crops"
+				},
+				{
+					"value": "none",
+					"label": "Text only"
+				}
+			],
+			"description": "Fit each picture keeps wide thumbnails and treats other shapes as logos. Photo crops gives every picture the same frame. An icon fills in where a picture is missing.",
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "large"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -406,7 +456,7 @@
 					"css": "--features-stair",
 					"kind": "number",
 					"label": "Step height",
-					"description": "How far each card drops below the one before it in the Stair layout, in hundredths of the stair’s own drop, from tablet up.",
+					"description": "How far each step drops on wide screens or moves in on a phone, as a percentage of Rondo’s usual step.",
 					"min": 0,
 					"max": 150,
 					"step": 5,
@@ -536,7 +586,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three columns"
+					"label": "Ruled rows"
 				},
 				"two-columns": {
 					"label": "Two columns"
@@ -545,19 +595,19 @@
 					"label": "Four columns"
 				},
 				"sticky-split": {
-					"label": "Heading pinned beside cards",
+					"label": "Pinned opening",
 					"fullListingOnly": true
 				},
 				"stair": {
-					"label": "Stepped color blocks"
+					"label": "Stepped colour blocks"
 				},
 				"large": {
-					"label": "Large titles, no icons or pictures"
+					"label": "Large titles"
 				}
 			}
 		},
 		"opening": {
-			"label": "Opening, with the heading above the cards",
+			"label": "Opening above the list",
 			"prop": "variant_opening",
 			"default": "split",
 			"options": {
@@ -620,7 +670,7 @@
 						"rules": {
 							"layout-sticky-split@tablet": {
 								"position": "sticky",
-								"top": "calc(var(--so-header-offset, 4.5rem) + 1.5rem)"
+								"top": "calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg))"
 							}
 						},
 						"children": [
@@ -631,15 +681,7 @@
 								],
 								"rules": {
 									"base": {
-										"textStyle": "text.eyebrow",
-										"color": {
-											"token": "color.brand"
-										}
-									},
-									"tone-inverse": {
-										"color": {
-											"token": "color.accent"
-										}
+										"textStyle": "text.eyebrow"
 									}
 								},
 								"text": {
@@ -694,29 +736,14 @@
 							"features__grid"
 						],
 						"part": "grid",
-						"rules": {
-							"base": {
-								"background": {
-									"token": "color.surface"
-								}
-							}
-						},
 						"children": [
 							{
 								"tag": "li",
 								"classes": [
-									"features__card",
-									"so-surface"
+									"features__card"
 								],
 								"part": "card",
 								"each": "items",
-								"rules": {
-									"base": {
-										"color": {
-											"token": "color.text"
-										}
-									}
-								},
 								"children": [
 									{
 										"tag": "h3",
@@ -727,6 +754,9 @@
 										"rules": {
 											"base": {
 												"textStyle": "text.h3"
+											},
+											"layout-large": {
+												"textStyle": "text.h1"
 											}
 										},
 										"text": {
@@ -745,13 +775,27 @@
 												"color": {
 													"token": "color.muted"
 												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.8
+											},
+											"layout-stair": {
+												"opacity": 1
 											}
 										},
 										"text": {
 											"field": "description"
 										}
 									}
-								]
+								],
+								"rules": {
+									"base": {
+										"position": "relative"
+									}
+								}
 							}
 						]
 					}
