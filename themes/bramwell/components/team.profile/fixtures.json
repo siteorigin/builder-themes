@@ -1,0 +1,661 @@
+{
+	"full-profile": {
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"size": "default"
+		},
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "Nadia Okafor"
+			},
+			"actionLabel": "Arrange a call with Nadia",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"profile-end": {
+		"variants": {
+			"tone": "muted",
+			"layout": "end"
+		},
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "Nadia Okafor"
+			},
+			"crop": "portrait",
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "Work",
+					"value": "Operating model reviews and growth planning",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "Background",
+					"value": "Operations in manufacturing and distribution",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "Meetings",
+					"value": "At your premises or by video",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "ref-0",
+					"label": "Read",
+					"value": "What to give your first operations manager",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/notes"
+					}
+				},
+				{
+					"id": "ref-1",
+					"label": "Email",
+					"value": "nadia@example.com",
+					"link": {
+						"type": "email",
+						"target": "nadia@example.com"
+					}
+				}
+			],
+			"actionLabel": "Arrange a call with Nadia",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:railShare": 6
+				}
+			}
+		}
+	},
+	"principal": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "Nadia Okafor"
+			},
+			"headingLevel": "h1",
+			"bio": "A full order book can hide a lot of waiting. The figures in the accounts do not tell us whether a job sat on the estimating desk for a fortnight or went to the wrong part of the factory.\n\nI start on the shop floor. We take one order that ran late, trace it all the way back to the first enquiry, and mark every place it stopped. The people doing the job decide which change to try first.",
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "Work",
+					"value": "Operating model reviews and growth planning",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "Background",
+					"value": "Operations in manufacturing and distribution",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "Meetings",
+					"value": "At your premises or by video",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "ref-0",
+					"label": "Read",
+					"value": "What to give your first operations manager",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/notes"
+					}
+				},
+				{
+					"id": "ref-1",
+					"label": "Email",
+					"value": "nadia@example.com",
+					"link": {
+						"type": "email",
+						"target": "nadia@example.com"
+					}
+				},
+				{
+					"id": "ref-2",
+					"label": "Based in",
+					"value": "Leeds and York",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "ref-3",
+					"label": "Languages",
+					"value": "English and French",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "ref-4",
+					"label": "Direct line",
+					"value": "0113 496 0142",
+					"link": {
+						"type": "tel",
+						"target": "+441134960142"
+					}
+				}
+			],
+			"actionLabel": "Arrange a call with Nadia",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"compact-contact": {
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"size": "compact"
+		},
+		"props": {
+			"name": "Tom Ashby",
+			"role": "Senior adviser",
+			"eyebrow": "Process and systems",
+			"bio": "Show me the last order that ran late. I’ll follow it from the customer’s first call to the despatch note and find out where it waited.",
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "First meeting",
+					"value": "On site, with the people who take the orders",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"portrait": {
+				"assetId": "@media:p-tom-ashby",
+				"alt": "Tom Ashby"
+			},
+			"actionLabel": "Talk to Tom",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"crop": "square"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:railShare": 3
+				}
+			}
+		}
+	},
+	"practice-contact": {
+		"variants": {
+			"tone": "default",
+			"layout": "end",
+			"size": "compact"
+		},
+		"props": {
+			"name": "Tom Ashby",
+			"role": "Senior adviser",
+			"eyebrow": "Process and systems",
+			"bio": "Show me the last order that ran late. I’ll follow it from the customer’s first call to the despatch note and find out where it waited.",
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "First meeting",
+					"value": "On site, with the people who take the orders",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Talk to Tom",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"showMark": false
+		}
+	},
+	"without-portrait": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "end"
+		},
+		"props": {
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "Work",
+					"value": "Operating model reviews and growth planning",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "Background",
+					"value": "Operations in manufacturing and distribution",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "Meetings",
+					"value": "At your premises or by video",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "ref-0",
+					"label": "Read",
+					"value": "What to give your first operations manager",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/notes"
+					}
+				},
+				{
+					"id": "ref-1",
+					"label": "Email",
+					"value": "nadia@example.com",
+					"link": {
+						"type": "email",
+						"target": "nadia@example.com"
+					}
+				},
+				{
+					"id": "ref-2",
+					"label": "Based in",
+					"value": "Leeds and York",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "ref-3",
+					"label": "Languages",
+					"value": "English and French",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "ref-4",
+					"label": "Direct line",
+					"value": "0113 496 0142",
+					"link": {
+						"type": "tel",
+						"target": "+441134960142"
+					}
+				}
+			],
+			"markColor": {
+				"token": "color.on-inverse"
+			}
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"tone": "default",
+			"size": "default"
+		},
+		"props": {
+			"name": "Professor Isabella Montgomery-Singh",
+			"role": "Head of manufacturing, engineering and operations research for the North of England",
+			"eyebrow": "Design for manufacture and the movement of work through a factory",
+			"bio": "A full order book can hide a lot of waiting. The figures in the accounts do not tell us whether a job sat on the estimating desk for a fortnight or went to the wrong part of the factory.\n\nI start on the shop floor. We take one order that ran late, trace it all the way back to the first enquiry, and mark every place it stopped. The people doing the job decide which change to try first.",
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "Consulting rooms and telephone appointments",
+					"value": "Thursday mornings by arrangement, at our Liverpool and Manchester offices",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "Further reading",
+					"value": "The day the despatch schedule finally caught up with the order book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "Direct line",
+					"value": "process-and-manufacturing-questions@example.com",
+					"link": {
+						"type": "email",
+						"target": "process-and-manufacturing-questions@example.com"
+					}
+				}
+			],
+			"actionLabel": "Ask about a review at our manufacturing site",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:railShare": 3
+				}
+			}
+		}
+	},
+	"name-alone": {
+		"props": {
+			"name": "Nadia Okafor",
+			"role": "",
+			"eyebrow": "",
+			"bio": "",
+			"details": []
+		}
+	},
+	"no-details": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "Nadia Okafor"
+			},
+			"details": [],
+			"actionLabel": "Contact Nadia",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"missing-fields": {
+		"props": {
+			"name": "",
+			"role": "",
+			"eyebrow": "",
+			"bio": "",
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "Reading",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "",
+					"value": "A guide to choosing your first manager",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"photo-alone": {
+		"props": {
+			"name": "",
+			"role": "",
+			"eyebrow": "",
+			"bio": "",
+			"details": [],
+			"portrait": {
+				"assetId": "@media:p-tom-ashby",
+				"alt": "Tom Ashby"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"name": "",
+			"role": "",
+			"eyebrow": "",
+			"bio": "",
+			"details": [],
+			"actionLabel": "Enquire",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "end",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "العمليات والتخطيط",
+			"name": "نادية الخوري",
+			"role": "مستشارة أعمال",
+			"bio": "أبدأ بالأعمال التي تعود إلى مكتب المالك. نراجع إحداها معًا لنحدد القرارات التي يمكن لشخص آخر اتخاذها.",
+			"portrait": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "نادية الخوري"
+			},
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "العمل",
+					"value": "التخطيط للنمو",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "البريد الإلكتروني",
+					"value": "nadia@example.com",
+					"link": {
+						"type": "email",
+						"target": "nadia@example.com"
+					}
+				}
+			],
+			"actionLabel": "رتب مكالمة مع نادية",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"variants": {
+			"tone": "muted",
+			"size": "compact"
+		},
+		"props": {
+			"eyebrow": "業務改善",
+			"name": "森田 明子",
+			"role": "業務アドバイザー",
+			"bio": "見積りから納品までの流れを一緒にたどり、どこで作業が止まるかを確認します。",
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "初回の面談",
+					"value": "現場またはオンライン",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "担当業務",
+					"value": "業務の見直し",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"compact-long": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "end",
+			"size": "compact"
+		},
+		"props": {
+			"name": "Professor Isabella Montgomery-Singh",
+			"role": "Head of manufacturing, engineering and operations research for the North of England",
+			"eyebrow": "Design for manufacture and the movement of work through a factory",
+			"bio": "A full order book can hide a lot of waiting. The figures in the accounts do not tell us whether a job sat on the estimating desk for a fortnight or went to the wrong part of the factory.\n\nI start on the shop floor. We take one order that ran late, trace it all the way back to the first enquiry, and mark every place it stopped. The people doing the job decide which change to try first.",
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "Consulting rooms and telephone appointments",
+					"value": "Thursday mornings by arrangement, at our Liverpool and Manchester offices",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "Further reading",
+					"value": "The day the despatch schedule finally caught up with the order book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "Direct line",
+					"value": "process-and-manufacturing-questions@example.com",
+					"link": {
+						"type": "email",
+						"target": "process-and-manufacturing-questions@example.com"
+					}
+				}
+			],
+			"actionLabel": "Ask about a review at our manufacturing site",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"portrait": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "Nadia Okafor"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:railShare": 3
+				}
+			}
+		}
+	},
+	"compact-rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted",
+			"layout": "end",
+			"size": "compact"
+		},
+		"props": {
+			"eyebrow": "العمليات والتخطيط",
+			"name": "نادية الخوري",
+			"role": "مستشارة أعمال",
+			"bio": "أبدأ بالأعمال التي تعود إلى مكتب المالك. نراجع إحداها معًا لنحدد القرارات التي يمكن لشخص آخر اتخاذها.",
+			"portrait": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "نادية الخوري"
+			},
+			"details": [
+				{
+					"id": "detail-1",
+					"label": "العمل",
+					"value": "التخطيط للنمو",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "البريد الإلكتروني",
+					"value": "nadia@example.com",
+					"link": {
+						"type": "email",
+						"target": "nadia@example.com"
+					}
+				}
+			],
+			"actionLabel": "رتب مكالمة مع نادية",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	}
+}
