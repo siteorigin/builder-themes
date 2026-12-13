@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "A ruled strip of the suppliers, makers or places the kitchen works with, under a short label between two dotted hairlines. Names without a picture are set as wordmarks; with none at all the strip is not drawn.",
+	"description": "A still, ruled list of suppliers, partners or press mentions. Use names, logos or both and link each one to its own page.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -25,8 +25,8 @@
 		},
 		"logos": {
 			"type": "list",
-			"label": "Names",
-			"itemLabel": "Name",
+			"label": "Suppliers or partners",
+			"itemLabel": "Supplier",
 			"fields": {
 				"name": {
 					"type": "string",
@@ -41,7 +41,16 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "An optional logo picture. Without one the name is set as a wordmark."
+					"description": "An optional picture. A supplier’s name also labels their picture for screen readers."
+				},
+				"link": {
+					"type": "link",
+					"label": "Supplier link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Give the link a name or describe the logo so guests know where it goes."
 				}
 			},
 			"default": [
@@ -51,14 +60,22 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "North Fork Dairy",
+					"name": "North Dairy",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -67,28 +84,55 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-4",
-					"name": "Marlow Orchard",
+					"name": "Marlow Fruit",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-5",
-					"name": "Quay Street Fish",
+					"name": "Quay Fish",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
 			"max": 12,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"showNames": {
+			"type": "boolean",
+			"label": "Show names with pictures",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					},
+					"value": true
+				}
+			],
+			"description": "Keep the supplier’s name below their logo. Entries without pictures always show their names."
 		}
 	},
 	"copyFields": [
@@ -102,37 +146,54 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": "p",
-					"text": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "row",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-logos",
-							"list": "logos",
+							"kind": "element",
+							"id": "labelColumn",
+							"tag": "div",
+							"when": {
+								"$prop": "heading"
+							},
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-logo",
-									"tag": "li",
+									"kind": "text",
+									"id": "heading",
+									"tag": "p",
+									"text": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "row",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-logos",
+									"list": "logos",
 									"children": [
 										{
-											"kind": "text",
-											"id": "wordmark",
-											"tag": "span",
-											"text": {
-												"$item": "name"
-											},
-											"unless": {
-												"$item": "logo"
+											"kind": "element",
+											"id": "md-logo",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "wordmark",
+													"tag": "span",
+													"text": {
+														"$item": "name"
+													}
+												}
+											],
+											"link": {
+												"$item": "link"
 											}
 										}
 									]
@@ -166,7 +227,7 @@
 					"css": "--logos-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the label takes beside the names, from tablet up; the names take the rest.",
+					"description": "How many of twelve columns the heading takes when it sits beside the names.",
 					"min": 2,
 					"max": 5,
 					"step": 1,
@@ -209,11 +270,37 @@
 		},
 		"row": {
 			"nodeId": "row",
-			"label": "Names",
+			"label": "Names and logos",
 			"styleControls": [
 				"justify",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"nameSpacing": {
+					"css": "--logos-gap",
+					"kind": "number",
+					"label": "Space between names",
+					"description": "Horizontal space between names, in quarter rem steps.",
+					"min": 6,
+					"max": 16,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Close"
+						},
+						{
+							"value": 9,
+							"label": "Original"
+						},
+						{
+							"value": 14,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"logo": {
 			"nodeId": "logo",
@@ -250,6 +337,22 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "wrap",
+			"options": {
+				"wrap": {
+					"label": "Heading beside names"
+				},
+				"centered": {
+					"label": "Centered"
+				},
+				"grid": {
+					"label": "Directory"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -259,7 +362,7 @@
 					"label": "Default"
 				},
 				"muted": {
-					"label": "Tan background"
+					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
