@@ -8,8 +8,8 @@
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
 					},
 					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"action": "image",
@@ -21,8 +21,8 @@
 				{
 					"id": "item-2",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
 					},
 					"caption": "A caption for the second picture",
 					"action": "link",
@@ -34,8 +34,8 @@
 				{
 					"id": "item-3",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
 					},
 					"caption": "A caption for the third picture",
 					"action": "none",
@@ -47,8 +47,8 @@
 				{
 					"id": "item-4",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
 					},
 					"caption": "",
 					"action": "image",
@@ -60,8 +60,8 @@
 				{
 					"id": "item-5",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
 					},
 					"caption": "A caption for the fifth picture",
 					"action": "image",
@@ -73,8 +73,8 @@
 				{
 					"id": "item-6",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-team",
+						"alt": "A work van on a quiet street"
 					},
 					"caption": "A caption for the sixth picture",
 					"action": "image",
@@ -86,8 +86,8 @@
 				{
 					"id": "item-7",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
 					},
 					"caption": "",
 					"action": "image",
@@ -99,8 +99,8 @@
 				{
 					"id": "item-8",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
 					},
 					"caption": "A caption for the eighth picture",
 					"action": "image",
@@ -120,8 +120,8 @@
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
 					},
 					"caption": "A caption for the first picture",
 					"action": "image",
@@ -133,8 +133,8 @@
 				{
 					"id": "item-2",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
 					},
 					"caption": "A caption for the second picture",
 					"action": "image",
@@ -146,8 +146,8 @@
 				{
 					"id": "item-3",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
 					},
 					"caption": "A caption for the third picture",
 					"action": "image",
@@ -159,8 +159,8 @@
 				{
 					"id": "item-4",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
 					},
 					"caption": "A caption for the fourth picture",
 					"action": "image",
@@ -172,8 +172,8 @@
 				{
 					"id": "item-5",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
 					},
 					"caption": "A caption for the fifth picture",
 					"action": "image",
@@ -185,8 +185,8 @@
 				{
 					"id": "item-6",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-team",
+						"alt": "A work van on a quiet street"
 					},
 					"caption": "A caption for the sixth picture",
 					"action": "image",
@@ -200,16 +200,16 @@
 	},
 	"one-item": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
+			"heading": "A kitchen repair",
+			"lead": "Checking the new trap under the sink.",
 			"images": [
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
 					},
-					"caption": "A caption for the first picture",
+					"caption": "Replacing the waste trap",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -236,7 +236,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:harbour-hero",
-						"alt": "Tools beside a copper pipe joint"
+						"alt": "A plumber fitting the trap below a kitchen sink"
 					},
 					"caption": "Under-sink repair",
 					"action": "image",
@@ -326,7 +326,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:harbour-hero",
-						"alt": "Tools beside a copper pipe joint"
+						"alt": "A plumber fitting the trap below a kitchen sink"
 					},
 					"caption": "Under-sink repair",
 					"action": "image",
@@ -401,6 +401,836 @@
 					}
 				}
 			]
+		}
+	},
+	"five": {
+		"props": {
+			"images": [
+				{
+					"id": "photo-0",
+					"image": {
+						"assetId": "@media:oakline-team-1",
+						"alt": "Carpenter at the timber frame"
+					},
+					"caption": "Framing",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-1",
+					"image": {
+						"assetId": "@media:oakline-plan-kitchen",
+						"alt": "Kitchen highlighted on the section drawing"
+					},
+					"caption": "Kitchen plan",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-2",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-3",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"caption": "New water heater",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-4",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
+					},
+					"caption": "Kitchen mixer tap",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "In the workshop",
+			"numbered": true,
+			"showWhole": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "lead",
+			"shape": "square"
+		}
+	},
+	"four": {
+		"props": {
+			"images": [
+				{
+					"id": "photo-0",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
+					},
+					"caption": "Repair under the kitchen sink",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-1",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "Pipework on the utility wall",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-2",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-3",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"caption": "New water heater",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"numbered": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "lead",
+			"shape": "wide"
+		}
+	},
+	"three": {
+		"props": {
+			"images": [
+				{
+					"id": "photo-0",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
+					},
+					"caption": "Repair under the kitchen sink",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-1",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "Pipework on the utility wall",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-2",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Three stages"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "lead"
+		}
+	},
+	"pair": {
+		"props": {
+			"images": [
+				{
+					"id": "photo-0",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
+					},
+					"caption": "Repair under the kitchen sink",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-1",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "Pipework on the utility wall",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "The work in detail"
+		},
+		"variants": {
+			"tone": "muted",
+			"shape": "portrait"
+		}
+	},
+	"large-set": {
+		"props": {
+			"images": [
+				{
+					"id": "photo-0",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
+					},
+					"caption": "Repair under the kitchen sink",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-1",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "Pipework on the utility wall",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-2",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-3",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"caption": "New water heater",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-4",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
+					},
+					"caption": "Kitchen mixer tap",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-5",
+					"image": {
+						"assetId": "@media:harbour-team",
+						"alt": "A work van on a quiet street"
+					},
+					"caption": "Checking the day’s work",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-6",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
+					},
+					"caption": "Repair under the kitchen sink",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-7",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "Pipework on the utility wall",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-8",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-9",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"caption": "New water heater",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-10",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
+					},
+					"caption": "Kitchen mixer tap",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-11",
+					"image": {
+						"assetId": "@media:harbour-team",
+						"alt": "A work van on a quiet street"
+					},
+					"caption": "Checking the day’s work",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-12",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
+					},
+					"caption": "Repair under the kitchen sink",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-13",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "Pipework on the utility wall",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-14",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-15",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"caption": "New water heater",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-16",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
+					},
+					"caption": "Kitchen mixer tap",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-17",
+					"image": {
+						"assetId": "@media:harbour-team",
+						"alt": "A work van on a quiet street"
+					},
+					"caption": "Checking the day’s work",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-18",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
+					},
+					"caption": "Repair under the kitchen sink",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-19",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "Pipework on the utility wall",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-20",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-21",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"caption": "New water heater",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-22",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
+					},
+					"caption": "Kitchen mixer tap",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-23",
+					"image": {
+						"assetId": "@media:harbour-team",
+						"alt": "A work van on a quiet street"
+					},
+					"caption": "Checking the day’s work",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "All the work",
+			"numbered": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "compact"
+		}
+	},
+	"some-missing": {
+		"props": {
+			"images": [
+				{
+					"id": "photo-0",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
+					},
+					"caption": "Repair under the kitchen sink",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-1",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "Pipework on the utility wall",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "blank",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the first picture",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-2",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"numbered": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "lead"
+		}
+	},
+	"all-missing": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the first picture",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "No pictures supplied"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"actions": {
+		"props": {
+			"images": [
+				{
+					"id": "photo-0",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "A plumber fitting the trap below a kitchen sink"
+					},
+					"caption": "See how we fit a replacement trap in a kitchen cupboard when there is a waste disposal unit to work around",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/0"
+					}
+				},
+				{
+					"id": "photo-1",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "photo-2",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "link",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-3",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"caption": "New water heater",
+					"action": "none",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				},
+				{
+					"id": "photo-4",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
+					},
+					"caption": "Kitchen mixer tap",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/4"
+					}
+				}
+			],
+			"numbered": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"without-description": {
+		"props": {
+			"images": [
+				{
+					"id": "photo-0",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs"
+					}
+				},
+				{
+					"id": "photo-1",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "See the finished work",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "من أعمالنا",
+			"numbered": true,
+			"images": [
+				{
+					"id": "photo-0",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": ""
+					},
+					"caption": "إصلاح أسفل الحوض",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-1",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": ""
+					},
+					"caption": "تركيب الأنابيب",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-2",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": ""
+					},
+					"caption": "حمام جديد",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-3",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": ""
+					},
+					"caption": "سخان المياه",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-4",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": ""
+					},
+					"caption": "استبدال الصنبور",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "lead"
 		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "A responsive grid of images with optional captions. Each image can do nothing when clicked, open full size, or link to a page such as a case study, and the images can settle in as they scroll into view.",
+	"description": "A wall of work photos, even, compact or with a larger opening image. Add captions and choose whether each picture opens full size, follows a link or stays still.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -17,12 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,7 +62,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"images": {
 			"type": "list",
@@ -78,7 +81,8 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"maxLength": 400
 				},
 				"action": {
 					"type": "enum",
@@ -127,12 +131,28 @@
 				}
 			],
 			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
+		},
+		"showWhole": {
+			"type": "boolean",
+			"label": "Fit whole pictures",
+			"default": false,
+			"group": "Pictures",
+			"description": "Keep the whole photo, including tall or unusually wide images, inside the chosen shape."
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number the pictures",
+			"default": false,
+			"group": "Pictures",
+			"description": "Show a two-digit number beside each caption. Missing pictures do not interrupt the count."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"images.image",
+		"images.caption"
 	],
 	"outline": {
 		"root": {
@@ -307,6 +327,15 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "images"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"color",
+				"textStyle"
 			]
 		}
 	},
@@ -337,8 +366,33 @@
 				},
 				"lead": {
 					"label": "Large first picture"
+				},
+				"compact": {
+					"label": "Four across"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape (3 to 2)"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait (4 to 5)"
+				},
+				"wide": {
+					"label": "Wide (16 to 9)"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }
