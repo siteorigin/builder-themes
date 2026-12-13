@@ -1,10 +1,11 @@
 # Octavo
 
 Octavo is a publishing theme for discovery and sustained reading: independent magazines and blogs, newsletter writers,
-authors and podcasters. Its signature is **the illustrated lead and the live reading rail**: the first screen is a
-printed cover, one illustration run off the page's edge against a flat field of ink with a heavy headline on it, and
-beside it a rail that already shows what else there is to read. After the cover the page is organised before it is
-decorated: what it is, who made it, when, under which topic.
+authors and podcasters. Its signature is **an opening made like a printed thing**. The theme's own is the illustrated
+lead and the live reading rail: one illustration run off the page's edge over a flat field of ink with a heavy headline
+on it, and beside it a rail that already shows what else there is to read. The other kits open on an airmail envelope, a
+book's cover and a recording table. After the opening the page is organised before it is decorated: what it is, who made
+it, when, under which topic.
 
 Licence: MIT-0.
 
@@ -28,19 +29,20 @@ shadowed cards, clickbait density.
 ## Materials
 
 - **Faces:** Source Sans 3 for the masthead, headlines, navigation, kickers and metadata; Source Serif 4 for decks and
-  everything meant to be read. Headlines weigh 800 with tight tracking (about 58 to 66 px on a cover, 2.4 rem for a
-  section); reading text is 19 px at 1.65. Libre Franklin and Sora are the headline faces of two variations. A book's
-  title is set in the reading serif, very large.
+  everything meant to be read. Headlines weigh 800 with tight tracking (about 60 to 66 px at full width, larger on an
+  opening, 2.4 rem for a section); reading text is 19 px at 1.65. Libre Franklin and Sora are the headline faces of two
+  variations. A book's title is set in the reading serif, very large.
 - **Colour:** ivory `#fff9eb`, charcoal ink, vermilion `#b5361b` for links and actions. Three **cover inks**
   (`color.cover`, `-2`, `-3`, each with its `on-` ink) are the printed fields: vermilion, petrol and marigold in the
-  theme's own look. They are grounds for openings, the recommended plan and one closing call to action, never for
-  reading text. Components read them with the core colours as a fallback, so they hold on another theme's site.
-- **Surfaces:** square corners and no resting shadows. Separation is space, then a 1 px rule, then a ground. The
-  masthead's rule (`border.masthead`, 4 px in the theme's own look) is the strongest horizontal line on any page.
+  theme's own look. They are grounds for openings, the recommended plan, a spread or a closing call to action, never for
+  long reading text. Components read them with the core colours as a fallback, so they hold on another theme's site.
+- **Surfaces:** square corners and no resting shadows but a book's own. Separation is space, then a 1 px rule, then a
+  ground. The masthead's rule (`border.masthead`, 4 px in the theme's own look) is the strongest horizontal line on any
+  page.
 - **Motion:** a 120 to 180 ms tone change on controls and links, and nothing else.
-- **Imagery:** grainy cut-paper illustration in the cover inks and cream, and two-ink portraits. 3:2 stories, square
-  episode art, 2:3 covers, square portraits. Every layout is complete with no picture. The sample pictures are original,
-  fictional and CC0 (`media/NOTICE.md`).
+- **Imagery:** grainy cut-paper illustration in the cover inks and cream, objects cut out on the page's own ground, and
+  two-ink portraits. 3:2 stories, square episode art, 2:3 covers, square or 2:3 portraits. Every layout is complete with
+  no picture. The sample pictures are original, fictional and CC0 (`media/NOTICE.md`).
 - **Voice:** plain and specific. Headline: "What the bus shelter taught the town". Button: "Get the Friday email".
 
 ## Kits: four publications
@@ -50,35 +52,43 @@ Each kit ships in a colour scheme of its own, and its first screen is led by a d
 | Kit | Variation | Dominant | First screen |
 | --- | --- | --- | --- |
 | `niche-publication` "Field Notes Quarterly" | the theme's own | vermilion and marigold on ivory | an illustrated cover over a vermilion headline field, a dense rail beside it |
-| `newsletter-creator` "Useful on Fridays" | `modern` | cream letter paper, cobalt ink | the promise in very large cobalt Sora, an airmail envelope as large as the page with useful things spilling from it, a sample edition beside it |
-| `author` "Mara Linden" | `paper` | salmon and burgundy | the book standing on a burgundy field, its title in a very large light serif |
-| `podcast` "The Open Notebook" | `evening` | aubergine and apricot | the latest episode's square art at poster size off the end edge, the earlier episodes under its headline |
+| `newsletter-creator` "Useful on Fridays" | `modern` | cream letter paper, cobalt ink | the promise in very large cobalt Sora over an open airmail envelope of useful things, a past edition beside it |
+| `author` "Mara Linden" | `paper` | salmon and burgundy | the new novel's cover spread across the page, its title very large in the sky |
+| `podcast` "The Open Notebook" | `evening` | aubergine and apricot | the newest episode's numeral, waveform and title beside two microphones at a table, the earlier episodes in a row under them |
 
-Further down they keep apart too: the magazine alternates large stories and a full-width panorama; the newsletter is a
-dated ledger; the author has a typeset excerpt and two covers side by side; the podcast an index of headlines. Inner
-pages open on the kit's own cover ink. All four kits read in every variation, so an owner can change the scheme.
+Further down they keep apart too: the magazine alternates large stories and a full-width panorama, and its signup is a
+coupon; the newsletter lines up past editions as objects; the author has a typeset excerpt, two covers side by side and
+one date across the page; the podcast has a shelf of notebooks, its guests' portraits and an index card to sign up on.
+
+Each kit's About has an idea of its own: one bus shelter as drawn and as used, six tools and the one let go, the back of
+an old form, three guests' answers to one question. All four kits read in every variation, so an owner can change the
+scheme.
 
 ## Moves by family
 
-- `shell`: one line: the name, its strapline, the routes and one action, closed by the masthead's rule. On a phone it
-  stays one line. It can stand on the first cover ink. `nav.topics` attaches under it. The footer is a compact directory.
-- `hero`: a statement beside a picture on a shared rule. On a cover ink, `hero.split` drops its gaps and the picture runs
-  off the edge, as a lead story does.
+- `shell`: the name, its strapline, the routes and one action, closed by the masthead's rule. A longer name has the
+  strapline under it; on a phone it keeps the first line and the strapline and action share the second. It can stand on
+  the first cover ink. `nav.topics` attaches under it. The footer is a compact directory.
+- `hero`: a statement beside a picture on a shared rule. On a cover ink, `hero.split` drops its gaps and the picture
+  runs off the edge, as a lead story does; Scene runs the picture across the page with the words above it.
 - `intro`: kicker, title and deck on the page; on a cover ink, a section opener with its title set larger.
 - `blog`: the signature. `blog.posts` Lead is the cover with supporting stories and a rail; Feature is one large story
-  and a rail, at the start, the end or across the whole width, with an optional label ("Latest episode"); Rows, Ledger,
-  Grid (upright covers stand beside their words) and Headlines only. `blog.featured` is one story set large.
-- `content`: `content.text` is the long-form component, with a Passage layout for a large typeset extract;
-  `content.media` has a Poster layout, its picture off the edge and as tall as the section.
+  and a rail, at the start, the end or across the whole width, with an optional label ("New episode"); Chequerboard,
+  Rows, Ledger, Grid and Headlines only. `blog.featured` is one story set large.
+- `content`: `content.text` is the long-form component, with layouts for a typeset passage, a letter, a conversation and
+  lines run together; `content.media` has a Poster layout, its picture off the edge and as tall as the section, and one
+  set on the back of a printed form. `content.schedule` can set one date across the page.
 - `features`: ruled columns, numbered rows and a ruled mosaic whose large picture fills its cell, never icon cards.
 - `pricing`: ruled columns of plans, the recommended one printed on cover ink; names and prices stay level across plans.
 - `cta`: a ruled band on the section grid; on a cover ink, the ask at the first heading's size.
 - `tabs`, `stats`, `testimonials`, `team`, `data`, `faq`, `contact`, `logos`, `block`: sans labels, hairline rows, large
-  figures, quotes with their source named, square portraits, plain labelled fields.
+  figures, quotes with their source named, portraits, labelled fields. Beyond the plain layouts, `team.grid` gives each
+  person a line, `contact.form` is a letter or a question, and `block.signup` a coupon or an index card.
 - `media`: galleries and carousels on one ratio with captions; audio is a labelled player that needs a source.
 - `shop`: plain ruled lists and cards on one ratio; no kit here sells.
-- Collection archives and entry pages are the same item system (`base.css.ts`, `collections/`): the heading in a ruled
-  rail, one thumbnail track per list, one reading measure from headline to last link.
+- Collection archives and entry pages share one item system (`base.css.ts`, `collections/`), and each kind opens its own
+  way: a magazine topic on a plate of ink, an edition as a sheet on ink, an episode with its waveform run into its
+  artwork, an appearance on its date. Long text keeps one reading measure.
 
 ## Its own components
 
@@ -87,13 +97,14 @@ pages open on the kit's own cover ink. All four kits read in every variation, so
 - `book.feature`: a 2:3 cover, title, deck, description, a facts list (format, pages, imprint, date) and a retailer link
   group that is hidden when there are none; `content.media` has no facts or retailer group.
 - `edition.preview`: a sample edition (issue number, date, title, deck, excerpt) with a link to the full edition, the
-  newsletter's "show before ask" block: open on the page by default, its folio in the start rail, or framed as a sheet.
+  newsletter's "show before ask" block: open on the page by default, its folio in the start rail, framed as a sheet, or
+  as a page's opening beside the promise.
 
 ## Content rules
 
 - Nothing is claimed: no subscriber counts, reviews, awards or listening apps. Samples say that they are samples.
-- A newsletter shows a whole edition before it asks for an address, with one field and an honest button.
-- The Listen page says plainly that the feed lists episode pages and carries no audio.
+- A newsletter shows a past edition before its signup form, with one field and an honest button.
+- The podcast's notes page says plainly that the show is in no listening app, and its feed link that it has no audio.
 - Topics, contributors, guests and books are real collections, and every link to one goes to its archive or page.
 
 ## How it differs
