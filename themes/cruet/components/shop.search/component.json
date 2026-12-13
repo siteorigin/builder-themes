@@ -82,6 +82,22 @@
 			"group": "Search",
 			"maxLength": 100
 		},
+		"buttonLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
+			"group": "Search",
+			"maxLength": 50
+		},
+		"clearLabel": {
+			"type": "string",
+			"label": "Clear button name",
+			"default": "",
+			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
+			"group": "Search",
+			"maxLength": 64
+		},
 		"pageSize": {
 			"type": "number",
 			"label": "Most results",
@@ -343,9 +359,39 @@
 				"rowGap"
 			]
 		},
+		"label": {
+			"nodeId": "label",
+			"label": "Search box label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"field": {
 			"nodeId": "field",
 			"label": "Search box",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"minHeight"
+			]
+		},
+		"query": {
+			"nodeId": "query",
+			"label": "Search text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Search button",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -355,6 +401,14 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Search status",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"results": {

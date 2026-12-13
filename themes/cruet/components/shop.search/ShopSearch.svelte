@@ -14,7 +14,7 @@
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { rememberSearch } from '../runtime/search-history.js';
 	import { collectionHref, productHref, productSearch, shopOn } from '../runtime/shop.svelte.js';
-	import { fill, visitorText } from '../runtime/visitor-text.js';
+	import { fill, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
 		eyebrow = '',
@@ -23,6 +23,8 @@
 		lead = '',
 		label = '',
 		placeholder = '',
+		buttonLabel = '',
+		clearLabel = '',
 		pageSize = 12,
 		showVendor = false,
 		showBadge = true,
@@ -46,7 +48,10 @@
 
 	const uid = $props.id();
 	const text = visitorText();
+	const textLang = visitorTextLang();
 	let input;
+	let live = $state(false);
+	let empty = $state(false);
 	const suggest = $derived(variant_layout === 'suggestions');
 	const search = productSearch(() => ({ suggest, count: pageSize }));
 	const found = $derived(suggest ? search.suggestions : search.results);
@@ -56,17 +61,31 @@
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
 	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 
-	onMount(() => input ? rememberSearch(input, search.history) : undefined);
+	// Keep an empty, persistent status line so a change can be announced without moving focus.
+	const hint = $derived(empty && !has(search.typed) ? 'searchEmpty' : search.query.length === 1 ? 'searchShort' : '');
+	const countLabel = $derived(found.status === 'ready' && total ? total === 1 ? 'browseOne' : 'browseMany' : '');
+
+	onMount(() => {
+		live = true;
+		if (input) return rememberSearch(input, search.history);
+	});
 
 	function submit(event) {
 		event.preventDefault();
+		empty = !has(search.typed);
 		search.submit();
+		if (empty || search.query.length < 2) input.focus();
+	}
+	function clear() {
+		empty = false;
+		search.clear();
+		input.focus();
 	}
 	function keydown(event) {
 		// Escape while an input method is composing belongs to the input method.
-		if (event.isComposing || event.key !== 'Escape' || !search.typed) return;
+		if (event.isComposing || event.key !== 'Escape' || (!search.typed && !empty)) return;
 		event.preventDefault();
-		search.clear();
+		clear();
 	}
 </script>
 
@@ -78,25 +97,60 @@
 		<div class={['shop-search__inner', so_o?.container]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['shop-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
+				<svelte:element this={headingLevel} id={uid + '-heading'} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
 			{#if shopOn}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
-				<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
-					<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
-					<input
-						class={['shop-search__field', so_o?.field]}
-						id="{uid}-q"
-						type="search"
-						autocomplete="off"
-						{placeholder}
-						bind:this={input}
-						bind:value={search.typed}
-						onkeydown={keydown}
-						aria-controls="{uid}-found"
-					/>
+				{#if !live}
+					<p class={['shop-search__notice', 'so-state-off']} lang={textLang('searchUnavailable')} data-search-ignore>{text().searchUnavailable}</p>
+				{/if}
+				<form
+					class={['shop-search__form', so_o?.form]}
+					role="search"
+					aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+					aria-label={has(heading) ? undefined : text().storeShop || text().shopProduct}
+					data-search-ignore
+					onsubmit={submit}
+				>
+					<label lang={has(label) ? undefined : textLang('searchLabel')} class={['shop-search__label', so_o?.label]} for={uid + '-q'}>{has(label) ? label : text().searchLabel}</label>
+					<div class={['shop-search__field', so_o?.field]}>
+						<div class="shop-search__entry">
+							<input
+								bind:this={input}
+								id={uid + '-q'}
+								class={['shop-search__input', so_o?.query]}
+								type="search"
+								name="q"
+								autocomplete="off"
+								dir="auto"
+								enterkeyhint="search"
+								spellcheck="false"
+								placeholder={has(placeholder) ? placeholder : undefined}
+								maxlength="200"
+								aria-controls={uid + '-found'}
+								aria-describedby={uid + '-status'}
+								bind:value={search.typed}
+								onkeydown={keydown}
+								oninput={() => empty = false}
+							/>
+							<!-- Only while there is something to clear. Escape does the same from the keyboard. -->
+							{#if search.typed}
+								<button class="shop-search__clear" type="button" onclick={clear} lang={has(clearLabel) ? undefined : textLang('searchClear')} aria-label={has(clearLabel) ? clearLabel : text().searchClear}>
+									<span aria-hidden="true">×</span>
+								</button>
+							{/if}
+						</div>
+						<button class={['so-btn', 'so-btn--primary', 'shop-search__button', so_o?.submit]} type="submit" lang={has(buttonLabel) ? undefined : textLang('searchButton')}>{has(buttonLabel) ? buttonLabel : text().searchButton}</button>
+					</div>
 				</form>
-				<div class={['shop-search__found', so_o?.results]} id="{uid}-found">
+				<p
+					class={['shop-search__status', so_o?.status]}
+					id={uid + '-status'}
+					role="status"
+					lang={hint || countLabel ? textLang(hint || countLabel) : undefined}
+					data-search-ignore
+				>{#if hint}{text()[hint]}{:else if countLabel}{fill(text()[countLabel], { count: total })}{/if}</p>
+				<div class={['shop-search__found', so_o?.results]} id={uid + '-found'} data-search-ignore>
 					{#if search.query.length >= 2}
 						<ShopNote
 							status={found.status}
@@ -110,8 +164,22 @@
 						/>
 						{#if suggest && total}
 							<ul class={['shop-search__suggestions', so_o?.suggestions]}>
-								{#each products as item (item.id)}<li><a href={productHref(item.handle)}>{item.title}</a></li>{/each}
-								{#each links as item (item.id)}<li><a href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
+								{#each products as item (item.id)}
+									<li>
+										<a href={productHref(item.handle)}>
+											<bdi>{item.title}</bdi>
+											<span class="shop-search__kind" lang={textLang('shopProduct')}>{text().shopProduct}</span>
+										</a>
+									</li>
+								{/each}
+								{#each links as item (item.id)}
+									<li>
+										<a href={collectionHref(item.handle)}>
+											<bdi>{item.title}</bdi>
+											<span class="shop-search__kind" lang={textLang('shopCollection')}>{text().shopCollection}</span>
+										</a>
+									</li>
+								{/each}
 							</ul>
 						{:else if products.length}
 							<ul class={['shop-search__grid', so_o?.grid]}>
@@ -137,7 +205,6 @@
 								{/each}
 							</ul>
 						{/if}
-						<p class="so-visually-hidden" role="status">{found.status === 'ready' && total ? fill(total === 1 ? text().browseOne : text().browseMany, { count: total }) : ''}</p>
 					{/if}
 				</div>
 			{:else}
@@ -234,6 +301,7 @@
 		gap: var(--so-space-xs);
 		margin: 0;
 	}
+	.shop-search__kind,
 	.shop-search__label {
 		color: var(--shop-search-quiet);
 		font-family: var(--so-text-eyebrow-family);
@@ -243,25 +311,102 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
+	/* The field and both buttons share one edge. */
 	.shop-search__field {
-		box-sizing: border-box;
-		inline-size: 100%;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
 		min-block-size: 3.25rem;
-		padding: var(--so-space-xs) var(--so-space-md);
 		border: 1px solid var(--shop-search-field);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--shop-search-ground);
+	}
+	.shop-search__field:where(:focus-within) {
+		border-color: var(--shop-search-ink);
+	}
+	.shop-search__entry {
+		display: flex;
+		min-inline-size: 0;
+		min-block-size: 3rem;
+		/* A translated button can take a whole line. Let the box have any spare room. */
+		flex: 100 1 12rem;
+	}
+	.shop-search__input {
+		flex: 1 1 0;
+		min-inline-size: 0;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border: 0;
+		background: transparent;
 		color: var(--shop-search-ink);
 		font: inherit;
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 	}
-	.shop-search__field::placeholder {
+	.shop-search__input:where(:focus-visible),
+	.shop-search__clear:where(:focus-visible) {
+		outline: 2px solid currentColor;
+		outline-offset: -4px;
+	}
+	.shop-search__input::-webkit-search-cancel-button {
+		appearance: none;
+	}
+	.shop-search__input::placeholder {
 		color: var(--shop-search-quiet);
 		opacity: 1;
 	}
-	.shop-search__field:where(:focus) {
-		border-color: var(--shop-search-ink);
+	.shop-search__clear {
+		flex: none;
+		min-inline-size: 2.75rem;
+		min-block-size: 2.75rem;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--shop-search-quiet);
+		font: inherit;
+		font-size: var(--so-text-h3-size);
+		line-height: 1;
+		cursor: pointer;
+	}
+	@media (hover: hover) {
+		.shop-search__clear:where(:hover) {
+			color: var(--shop-search-ink);
+		}
+	}
+	/* The search button follows the corners of the field. */
+	.shop-search__button {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		min-block-size: 3rem;
+		overflow-wrap: anywhere;
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+		border-start-end-radius: calc(var(--so-radius-sm) - 1px);
+		border-end-end-radius: calc(var(--so-radius-sm) - 1px);
+		box-shadow: none;
+	}
+	.shop-search__status {
+		margin: 0;
+		min-block-size: 1.5em;
+		color: var(--shop-search-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.shop-search__status:where(:empty) {
+		position: absolute;
+		min-block-size: 0;
+	}
+	.shop-search__found:where(:not(:has(*))) {
+		display: none;
+	}
+	.shop-search__notice {
+		margin: 0;
+	}
+	@media (scripting: none), print {
+		.shop-search__form {
+			display: none;
+		}
 	}
 	.shop-search__found {
 		display: flex;
@@ -282,12 +427,17 @@
 	}
 	:where(.shop-search__suggestions) a {
 		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-2xs) var(--so-space-md);
+		justify-content: space-between;
 		align-items: center;
 		min-block-size: 2.75rem;
 		color: inherit;
 		font-family: var(--so-text-menu-item-family, var(--so-text-body-family));
 		font-size: var(--so-text-menu-item-size, var(--so-text-body-size));
-		font-weight: var(--so-text-menu-item-weight, 600);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-body-line-height));
+		padding-block: var(--so-space-xs);
 		text-decoration: none;
 	}
 	@media (hover: hover) {

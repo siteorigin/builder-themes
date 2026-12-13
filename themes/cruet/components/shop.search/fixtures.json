@@ -7,8 +7,10 @@
 	},
 	"own-labels": {
 		"props": {
-			"label": "A search box label",
-			"placeholder": "A placeholder"
+			"label": "Find bread and pastries",
+			"placeholder": "Try “sourdough”",
+			"buttonLabel": "Look it up",
+			"clearLabel": "Clear the order search"
 		}
 	},
 	"cards-in-full": {
@@ -22,10 +24,10 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Checking the counter…",
+			"emptyMessage": "Nothing on the counter by that name. Try “bread” or “buns”.",
+			"errorMessage": "We couldn’t reach the shop.",
+			"retryLabel": "Check again"
 		}
 	},
 	"no-heading": {
@@ -158,6 +160,39 @@
 		},
 		"variants": {
 			"tone": "muted"
+		}
+	},
+	"suggested-orders": {
+		"props": {
+			"heading": "Find a favourite",
+			"placeholder": "Start with two letters",
+			"buttonLabel": "Search for a loaf or a class at the bakery"
+		},
+		"variants": {
+			"layout": "suggestions",
+			"tone": "muted"
+		}
+	},
+	"suggested-rtl": {
+		"props": {
+			"heading": "ابحث في المخبز",
+			"label": "اسم الخبز",
+			"buttonLabel": "بحث",
+			"clearLabel": "مسح البحث",
+			"placeholder": "مثلاً، خبز التنور"
+		},
+		"variants": {
+			"layout": "suggestions",
+			"tone": "inverse"
+		}
+	},
+	"blank-labels": {
+		"props": {
+			"heading": " ",
+			"placeholder": " ",
+			"label": " ",
+			"buttonLabel": " ",
+			"clearLabel": " "
 		}
 	}
 }

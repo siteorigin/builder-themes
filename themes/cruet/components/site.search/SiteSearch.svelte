@@ -387,6 +387,11 @@
 		gap: var(--so-space-xs);
 		margin: 0;
 	}
+	@media (scripting: none), print {
+		.site-search__form {
+			display: none;
+		}
+	}
 	.site-search__label {
 		color: var(--site-search-quiet);
 		font-family: var(--so-text-eyebrow-family);
