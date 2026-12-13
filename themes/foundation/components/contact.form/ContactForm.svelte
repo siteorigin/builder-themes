@@ -552,7 +552,7 @@
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 							<div class={['so-form__options', pictured && 'so-form__options--pictured']}>
 								{#if pictured}
-									<SoImage image={field.choiceImage} eager={so_eager} sizes="100vw" class="so-form__panorama" />
+									<SoImage image={field.choiceImage} eager={so_eager} sizes="100vw" class={['so-form__panorama', so_o?.panorama]} />
 								{/if}
 								{#each choices as choice, j (choice.key)}
 									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words. -->
@@ -1050,30 +1050,40 @@
 	/* One continuous photograph. Each label covers its share of the picture and its caption.
 	   Keep the whole width of the picture as it crops, so its divisions stay over their answers. */
 	.so-form__options:where(.so-form__options--pictured) {
+		--answers: 2;
 		container-type: inline-size;
-		position: relative;
-		flex-flow: row wrap;
+		display: grid;
+		grid-template-columns: repeat(var(--answers), minmax(0, 1fr));
 		margin-block: var(--so-space-lg);
 	}
-	:where(.so-form__options--pictured) .so-form__option,
-	:where(.so-form__options--pictured) :global(.so-form__panorama) {
-		--picture-height: 38cqi;
+	.so-form__options:where(.so-form__options--pictured):where(:has(> :nth-of-type(3):is(label))) {
+		--answers: 3;
 	}
+	.so-form__options:where(.so-form__options--pictured):where(:has(> :nth-of-type(4):is(label))) {
+		--answers: 4;
+	}
+	/* The picture is the first row, as tall as its shape makes it, and every answer stands over that row and its caption's. */
 	:where(.so-form__options--pictured) :global(.so-form__panorama) {
-		position: absolute;
-		inset-block-start: 0;
+		grid-area: 1 / 1 / 2 / -1;
 		width: 100%;
-		height: var(--picture-height);
+		height: auto;
+		aspect-ratio: 100 / 38;
 		object-fit: cover;
 	}
 	:where(.so-form__options--pictured) .so-form__option {
-		flex: 1 1 0;
 		--shade: transparent;
 		--caption: var(--so-form-field);
-		background: linear-gradient(var(--shade) var(--picture-height), var(--caption) var(--picture-height));
+		--ring: none;
+		isolation: isolate;
+		grid-area: 1 / 1 / span 2;
+		display: grid;
+		grid-template-rows: subgrid;
+		grid-template-columns: auto minmax(0, auto);
+		row-gap: 0;
+		background: var(--shade);
 		min-width: 0;
 		justify-content: center;
-		padding-block: calc(var(--picture-height) + var(--so-space-md)) var(--so-space-md);
+		padding-block: 0 var(--so-space-md);
 		padding-inline: var(--so-space-xs);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -1082,8 +1092,40 @@
 		text-align: center;
 		overflow-wrap: anywhere;
 	}
+	:where(.so-form__options--pictured) .so-form__option:where(:nth-of-type(2)) {
+		grid-column-start: 2;
+	}
+	:where(.so-form__options--pictured) .so-form__option:where(:nth-of-type(3)) {
+		grid-column-start: 3;
+	}
+	:where(.so-form__options--pictured) .so-form__option:where(:nth-of-type(4)) {
+		grid-column-start: 4;
+	}
+	/* The caption's ground, from the picture's lower edge down, and the ring round picture and caption together. */
+	:where(.so-form__options--pictured) .so-form__option::before,
+	:where(.so-form__options--pictured) .so-form__option::after {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+	}
+	:where(.so-form__options--pictured) .so-form__option::before {
+		grid-row-start: 2;
+		background: var(--caption);
+	}
+	:where(.so-form__options--pictured) .so-form__option::after {
+		box-shadow: var(--ring);
+	}
+	:where(.so-form__options--pictured .so-form__option) > .so-form__box {
+		grid-area: 2 / 1;
+		--box-drop: var(--so-space-md);
+	}
+	:where(.so-form__options--pictured .so-form__option) > .so-form__option-text {
+		grid-area: 2 / 2;
+		margin-block-start: var(--so-space-md);
+	}
 	:where(.so-form__options--pictured) .so-form__hint {
-		flex-basis: 100%;
+		grid-column: 1 / -1;
 		margin-block-start: var(--so-space-md);
 		padding-inline: var(--so-space-lg);
 		text-align: center;
@@ -1091,19 +1133,24 @@
 		font-size: var(--so-text-body-size);
 	}
 	@container (max-width: 720px) {
-		:where(.so-form__options--pictured) .so-form__option,
 		:where(.so-form__options--pictured) :global(.so-form__panorama) {
-			--picture-height: 50cqi;
+			aspect-ratio: 2 / 1;
 		}
+		/* The circle stands over its words, each on a row of its own. */
 		:where(.so-form__options--pictured) .so-form__option {
-			flex-direction: column;
-			align-items: center;
-			justify-content: start;
-			gap: var(--so-space-xs);
-			padding-block-start: calc(var(--picture-height) + var(--so-space-sm));
+			grid-row-end: span 3;
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: center;
 			padding-inline: var(--so-space-2xs);
 			font-size: var(--so-text-body-size);
 			text-wrap: balance;
+		}
+		:where(.so-form__options--pictured .so-form__option) > .so-form__box {
+			--box-drop: var(--so-space-sm);
+		}
+		:where(.so-form__options--pictured .so-form__option) > .so-form__option-text {
+			grid-area: 3 / 1;
+			margin-block-start: var(--so-space-xs);
 		}
 	}
 	@container (max-width: 380px) {
@@ -1113,14 +1160,14 @@
 	}
 	@media (hover: hover) {
 		:where(.so-form__options--pictured) .so-form__option:where(:hover:has(:enabled)) {
-			box-shadow: inset 0 0 0 2px var(--so-form-ink);
+			--ring: inset 0 0 0 2px var(--so-form-ink);
 		}
 	}
 	:where(.so-form__options--pictured:has(:checked)) .so-form__option:where(:not(:has(:checked))) {
 		--shade: color-mix(in srgb, var(--so-color-inverse) 40%, transparent);
 	}
 	:where(.so-form__options--pictured) .so-form__option:where(:has(:checked)) {
-		box-shadow: inset 0 0 0 var(--so-space-2xs) var(--so-form-tick);
+		--ring: inset 0 0 0 var(--so-space-2xs) var(--so-form-tick);
 		--caption: var(--so-form-tick);
 		color: var(--so-form-on-tick);
 	}
@@ -1137,7 +1184,7 @@
 		flex: none;
 		width: 1.125rem;
 		height: 1.125rem;
-		margin-block-start: calc((1lh - 1.125rem) / 2);
+		margin-block-start: calc(var(--box-drop, 0px) + (1lh - 1.125rem) / 2);
 		border: 1px solid var(--so-form-edge);
 		border-radius: min(var(--so-radius-sm), 4px);
 		background: var(--so-form-field);

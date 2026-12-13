@@ -492,7 +492,7 @@
 						     group is required: a required checkbox would have to be ticked itself. -->
 						<fieldset class={['so-form__field', 'so-form__choices', so_o?.fieldRow, pictured && so_o?.pictureGroup]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
-							{#if pictured}<SoImage image={field.choiceImage} sizes="100vw" />{/if}
+							{#if pictured}<SoImage image={field.choiceImage} sizes="100vw" class={so_o?.panorama} />{/if}
 							{#each choices as choice, j (choice.key)}
 								<label class="so-form__option">
 									<input

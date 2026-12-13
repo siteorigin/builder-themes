@@ -167,9 +167,13 @@
 	}
 	@media (min-width: 1024px) {
 		.product-grid__body:where(.product-grid__body--filtered) {
-			grid-template-columns: auto minmax(0, 1fr);
+			display: flex;
+		}
+		.product-grid__main:where(.product-grid__body--filtered *) {
+			flex: 1 1 0;
 		}
 		.product-grid__filters {
+			flex: none;
 			width: 15rem;
 			min-width: 0;
 		}

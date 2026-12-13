@@ -445,6 +445,13 @@
 				"marginInline"
 			]
 		},
+		"panorama": {
+			"nodeId": "panorama",
+			"label": "Choice picture",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
 		"fieldRow": {
 			"nodeId": "fieldRow",
 			"label": "Field row",

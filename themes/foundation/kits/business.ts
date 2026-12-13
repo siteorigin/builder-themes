@@ -21,7 +21,7 @@ const MODEL_FIRST = {
   // The card edge shows above and below the room, so it can't be taken for a real one. A phone holds the whole model, wall to wall, and the fingers in it.
   media: { base: { objectPosition: '50% 64%' }, tablet: { objectPosition: '50% 80%' }, phone: { objectPosition: '24% 50%' } },
   content: {
-    base: { width: 'fill', paddingBlockStart: tok('space.sm'), paddingBlockEnd: '0px', paddingInline: '0px', customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-2xl); row-gap: var(--so-space-sm); align-items: center' },
+    base: { width: 'fill', paddingBlockStart: tok('space.sm'), paddingBlockEnd: '0px', paddingInline: '0px', columnGap: tok('space.2xl'), rowGap: tok('space.sm'), customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center' },
     tablet: { customCss: 'display: flex' },
     phone: { paddingBlockStart: tok('space.lg'), customCss: 'display: flex' }
   },

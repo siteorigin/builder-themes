@@ -201,7 +201,9 @@
 		"ledger": {
 			"nodeId": "ledger",
 			"label": "Introduction and prices",
-			"styleControls": [],
+			"styleControls": [
+				"rowGap"
+			],
 			"variables": {
 				"headingShare": {
 					"css": "--menu-split",

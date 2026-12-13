@@ -67,15 +67,14 @@ export const NOTEBOOK_LAYOUT = collectionLayout(
     // Pasted across the line, a little askew, as the note that opens Home is.
     const picture = b.el('pasted', 'div', { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 3fr) minmax(0, 9fr)' }, tablet: { layout: 'grid', gridTemplate: 'minmax(0, 1fr)', marginInlineStart: tok('space.md') }, phone: { layout: 'grid', gridTemplate: 'minmax(0, 1fr)', marginInlineStart: tok('space.sm') } } }, [
       b.el('pasted-line', 'div', { name: 'Margin line', styles: { base: { borderInlineStart: RULE, customCss: 'grid-column: 2; grid-row: 1' }, tablet: { customCss: 'grid-column: 1; grid-row: 1' }, phone: { customCss: 'grid-column: 1; grid-row: 1' } } }, []),
-      b.image('image', { $entry: 'featuredImage' }, {
-        name: 'Featured image',
-        when: { $entry: 'featuredImage' },
-        styles: {
-          base: { aspectRatio: '2/1', objectFit: 'cover', radius: tok('radius.picture'), width: 'auto', customCss: 'grid-column: 1 / -1; grid-row: 1; width: calc(100% - 14%); margin-inline-start: 9%; rotate: -0.9deg' },
-          tablet: { aspectRatio: '3/2', customCss: 'grid-column: 1; grid-row: 1; width: calc(100% - 1rem); margin-inline-start: -0.5rem; rotate: -0.9deg' },
-          phone: { aspectRatio: '5/4', customCss: 'grid-column: 1; grid-row: 1; width: calc(100% - 0.5rem); margin-inline-start: -0.375rem; rotate: -0.9deg' }
-        }
-      })
+      // Its size is this box's, which stands straight; only the picture in it is askew.
+      b.el('pasted-size', 'div', { name: 'Picture size', styles: {
+        base: { aspectRatio: '2/1', width: 'calc(100% - 14%)', marginInlineStart: '9%', customCss: 'grid-column: 1 / -1; grid-row: 1' },
+        tablet: { aspectRatio: '3/2', width: 'calc(100% - 1rem)', marginInlineStart: '-0.5rem', customCss: 'grid-column: 1; grid-row: 1' },
+        phone: { aspectRatio: '5/4', width: 'calc(100% - 0.5rem)', marginInlineStart: '-0.375rem', customCss: 'grid-column: 1; grid-row: 1' }
+      } }, [
+        b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', when: { $entry: 'featuredImage' }, styles: { base: { width: '100%', height: '100%', objectFit: 'cover', radius: tok('radius.picture'), customCss: 'rotate: -0.9deg' } } })
+      ])
     ]);
 
     const writing = row(b, 'writing', 'Note', [

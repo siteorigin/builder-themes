@@ -125,13 +125,15 @@
 	 */
 	:where(.menu__ledger) {
 		--menu-split: 5;
+		display: flex;
+		flex-direction: column;
 	}
 	:where(.menu__groups) {
 		--menu-category-split: 4;
 	}
 	@media (min-width: 768px) {
 		:where(.menu--layout-default .menu__ledger:not(:has(.menu__category, .menu__note))) {
-			display: flex;
+			flex-direction: row;
 		}
 		:where(.menu--layout-default .menu__ledger:not(:has(.menu__category, .menu__note)) > .menu__side) {
 			flex: var(--menu-split) 1 0;
