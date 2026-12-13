@@ -13,6 +13,10 @@
 				"type": "url",
 				"target": "https://example.com"
 			}
+		},
+		"variants": {
+			"tone": "opening",
+			"mix": "default"
 		}
 	},
 	"all-second": {
@@ -51,7 +55,7 @@
 	},
 	"twenty": {
 		"props": {
-			"heading": "Ten classes, your own mix",
+			"heading": "Twenty credits, your own mix",
 			"lead": "A mat class uses one. A reformer class uses two.",
 			"firstOne": "mat class",
 			"firstMany": "mat classes",
@@ -70,8 +74,8 @@
 	},
 	"six-cost-three": {
 		"props": {
-			"heading": "Ten classes, your own mix",
-			"lead": "A mat class uses one. A reformer class uses two.",
+			"heading": "Six credits, your own mix",
+			"lead": "A mat class uses one credit. A reformer class uses three.",
 			"firstOne": "mat class",
 			"firstMany": "mat classes",
 			"secondOne": "reformer class",
@@ -175,5 +179,168 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"firstOne": "",
+			"firstMany": "",
+			"secondOne": "",
+			"secondMany": "",
+			"question": "",
+			"price": "",
+			"terms": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"one": {
+		"props": {
+			"total": 1,
+			"heading": "A single class",
+			"price": "£12",
+			"lead": "",
+			"terms": ""
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"marks": {
+				"base": {
+					"var:markSize": 16
+				}
+			}
+		}
+	},
+	"fixed": {
+		"props": {
+			"heading": "Ten classes, your own mix",
+			"lead": "A mat class uses one. A reformer class uses two.",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "How many on the reformer?",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"mix": "fixed"
+		}
+	},
+	"largest-choice": {
+		"props": {
+			"heading": "Choose any twenty",
+			"lead": "Each class uses one credit.",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"total": 20,
+			"secondCost": 1,
+			"secondCount": 18
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"link-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"firstOne": "",
+			"firstMany": "",
+			"secondOne": "",
+			"secondMany": "",
+			"question": "",
+			"price": "",
+			"terms": "",
+			"actionLabel": "Choose a class",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/classes"
+			}
+		}
+	},
+	"unavailable": {
+		"props": {
+			"heading": "One credit left",
+			"lead": "",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"total": 1
+		}
+	},
+	"narrow-marks": {
+		"props": {
+			"heading": "Ten classes, your own mix",
+			"lead": "A mat class uses one. A reformer class uses two.",
+			"firstOne": "mat class",
+			"firstMany": "mat classes",
+			"secondOne": "reformer class",
+			"secondMany": "reformer classes",
+			"question": "How many on the reformer?",
+			"actionLabel": "Ask about the pass",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"marks": {
+				"base": {
+					"maxWidth": "20rem",
+					"var:markSize": 6
+				}
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "عشر حصص باختيارك",
+			"lead": "حصة على البساط بنقطة واحدة وحصة على الجهاز بنقطتين.",
+			"firstOne": "حصة على البساط",
+			"firstMany": "حصص على البساط",
+			"secondOne": "حصة على الجهاز",
+			"secondMany": "حصص على الجهاز",
+			"question": "كم حصة على الجهاز؟",
+			"terms": "للبطاقة",
+			"price": "١١٠ ج.م.",
+			"actionLabel": "احجز حصة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"lang": "ar"
 	}
 }
