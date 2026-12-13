@@ -2,7 +2,7 @@
 	"componentId": "media.audio",
 	"contractVersion": 1,
 	"name": "Audio player",
-	"description": "One recording in the browser’s own audio player under an optional heading, with its title, an artist or subtitle, an optional transcript visitors can open and an optional download link. Choose an MP3, M4A, Ogg, Opus or WAV recording from Assets, or paste the address of one. Use for a podcast episode, a song preview, a sermon or a pronunciation sample.",
+	"description": "Present a talk, a reading or a sound clip with optional cover art, speaker, transcript and download. Put the introduction above or beside the player. A transcript can also stand alone.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -73,6 +73,15 @@
 			"default": "",
 			"multiline": true
 		},
+		"cover": {
+			"type": "image",
+			"label": "Cover art",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Optional square artwork beside the title or speaker."
+		},
 		"title": {
 			"type": "string",
 			"label": "Title",
@@ -100,13 +109,14 @@
 			"label": "Transcript",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "What is said in the recording, for visitors who can’t listen or would rather read. It opens under the player."
+			"description": "Add the words of the recording or a description of its sounds. A transcript can stand on its own without an audio file."
 		},
 		"transcriptLabel": {
 			"type": "string",
 			"label": "Transcript button",
 			"default": "Transcript",
-			"maxLength": 60
+			"maxLength": 60,
+			"description": "Clear the label to show the full transcript without a button."
 		},
 		"showDownload": {
 			"type": "boolean",
@@ -118,16 +128,346 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			],
+			"description": "Use a short invitation, such as Download the talk. A blank label hides the link."
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with transcript open",
+			"default": false,
+			"description": "Visitors can still close it."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"cover",
 		"artist",
 		"transcript"
 	],
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"eyebrow"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"lead"
+				]
+			]
+		},
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
+		},
+		"artist": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"card",
+					"artist"
+				]
+			]
+		},
+		"transcript": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"card",
+					"transcript"
+				]
+			]
+		},
+		"downloadLabel": {
+			"has": [
+				"showDownload",
+				"audio"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"card",
+					"download"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"audio",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"audio__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"audio__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"audio__eyebrow"
+								],
+								"part": "eyebrow",
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"audio__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"audio__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"audio__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "figure",
+								"classes": [
+									"audio__recording",
+									"so-surface"
+								],
+								"part": "card",
+								"children": [
+									{
+										"tag": "figcaption",
+										"classes": [
+											"audio__caption"
+										],
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"audio__byline"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"audio__title"
+														],
+														"part": "title",
+														"text": {
+															"prop": "title"
+														},
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"audio__artist"
+														],
+														"part": "artist",
+														"text": {
+															"prop": "artist"
+														},
+														"rules": {
+															"base": {
+																"fontSize": "var(--so-text-small-size)",
+																"color": {
+																	"token": "color.muted"
+																}
+															}
+														}
+													}
+												]
+											}
+										]
+									},
+									{
+										"tag": "details",
+										"classes": [
+											"audio__transcript"
+										],
+										"children": [
+											{
+												"tag": "summary",
+												"classes": [
+													"audio__summary"
+												],
+												"part": "transcriptLabel",
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"audio__label"
+														],
+														"text": {
+															"prop": "transcriptLabel"
+														}
+													}
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.button"
+													}
+												}
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"audio__transcript-text"
+												],
+												"part": "transcript",
+												"text": {
+													"prop": "transcript",
+													"rich": true
+												},
+												"rules": {
+													"base": {
+														"fontSize": "var(--so-text-small-size)"
+													}
+												}
+											}
+										]
+									}
+								],
+								"rules": {
+									"base": {
+										"background": {
+											"token": "color.surface"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -145,14 +485,39 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--audio-share",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many of the twelve columns the introduction takes when it sits beside the content.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 5,
+							"label": "Balanced"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -182,6 +547,11 @@
 				"maxWidth"
 			]
 		},
+		"content": {
+			"nodeId": "content",
+			"label": "Recording column",
+			"styleControls": []
+		},
 		"card": {
 			"nodeId": "card",
 			"label": "Card",
@@ -189,7 +559,30 @@
 				"paddingBlock",
 				"paddingInline",
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"art": {
+			"nodeId": "art",
+			"label": "Cover frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"border"
+			]
+		},
+		"cover": {
+			"nodeId": "cover",
+			"label": "Cover art",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"title": {
@@ -258,7 +651,40 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Introduction",
+			"prop": "variant_layout",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Above"
+				},
+				"beside": {
+					"label": "Beside"
+				},
+				"centered": {
+					"label": "Centred"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"cover"
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and content",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"content"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

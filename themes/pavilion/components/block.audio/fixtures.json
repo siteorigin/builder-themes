@@ -1,8 +1,28 @@
 {
+	"garden-note": {
+		"props": {
+			"title": "What to bring on Saturday",
+			"artist": "Mara Ellison · Open Hands Initiative",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring a pair of gloves if you have them. We’ll be at the raised beds beside the hall from ten. There are more gloves and a box of tools by the back door."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
 	"plain": {
 		"props": {
-			"title": "Welcome to the autumn programme",
-			"artist": "Recorded in the hall, October",
+			"title": "A dinosaur in the room",
+			"artist": "Listening game · Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -11,15 +31,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Welcome, everyone. This is the sound of our first morning together, with the coordinators describing the week ahead."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "The full text is here so that nobody has to listen to follow it."
+							"text": "A low growl rises into a roar, then fades away."
 						}
 					]
 				}
@@ -31,8 +43,8 @@
 			"tone": "card"
 		},
 		"props": {
-			"title": "Welcome to the autumn programme",
-			"artist": "Recorded in the hall, October",
+			"title": "A dinosaur in the room",
+			"artist": "Listening game · Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -41,15 +53,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Welcome, everyone. This is the sound of our first morning together, with the coordinators describing the week ahead."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "The full text is here so that nobody has to listen to follow it."
+							"text": "A low growl rises into a roar, then fades away."
 						}
 					]
 				}
@@ -64,8 +68,8 @@
 			"tone": "inverse"
 		},
 		"props": {
-			"title": "Welcome to the autumn programme",
-			"artist": "Recorded in the hall, October",
+			"title": "A dinosaur in the room",
+			"artist": "Listening game · Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -74,15 +78,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Welcome, everyone. This is the sound of our first morning together, with the coordinators describing the week ahead."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "The full text is here so that nobody has to listen to follow it."
+							"text": "A low growl rises into a roar, then fades away."
 						}
 					]
 				}
@@ -136,8 +132,8 @@
 			"tone": "card"
 		},
 		"props": {
-			"title": "Welcome to the autumn programme",
-			"artist": "Recorded in the hall, October",
+			"title": "A dinosaur in the room",
+			"artist": "Listening game · Little Oaks",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -146,15 +142,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Welcome, everyone. This is the sound of our first morning together, with the coordinators describing the week ahead."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "The full text is here so that nobody has to listen to follow it."
+							"text": "A low growl rises into a roar, then fades away."
 						}
 					]
 				}
@@ -178,6 +166,84 @@
 					"minHeight": "96px"
 				}
 			}
+		}
+	},
+	"without-title": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A low growl rises into a roar, then fades away."
+						}
+					]
+				}
+			],
+			"transcriptLabel": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"blank-transcript": {
+		"props": {
+			"title": "Recording coming soon",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "  "
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-download": {
+		"props": {
+			"title": "A dinosaur in the room",
+			"artist": "Listening game · Little Oaks",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A low growl rises into a roar, then fades away."
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"downloadLabel": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "ماذا نحضر يوم السبت؟",
+			"artist": "فريق الحديقة",
+			"transcriptLabel": "اقرأ النص",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "أحضر قفازات إن كانت لديك. نلتقي في الحديقة صباح السبت."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }
