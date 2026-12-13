@@ -7,6 +7,9 @@
 	 *
 	 * `when` is one line ("Every Sunday, 10:30 am to 11:45 am"): what stands before its first comma is the day. A door with no
 	 * picture is the doorway itself, its words standing at the foot of one solid arch. One door alone has its step beside it.
+	 *
+	 * Morning and evening stands two doors on a ground each, the light one first and the dark one after it, under a moon:
+	 * side by side from a tablet's width, one under the other on a phone.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -46,7 +49,7 @@
 
 {#if shown}
 <section
-	class={['doors', 'so-section', `doors--tone-${variant_tone}`, so_o?.root, className]}
+	class={['doors', 'so-section', `doors--tone-${variant_tone}`, variant_tone === 'hours' && doors === 2 && 'doors--pair', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['doors__inner', so_o?.container]}>
@@ -63,6 +66,7 @@
 			<ul role="list" class={['doors__list', doors > 2 && 'doors__list--many', so_o?.list]}>
 				{#each items as item (item.id)}
 					{#if stands(item)}<li class={['doors__door', so_o?.door, so_oi?.[item.id]?.door]}>
+						{#if variant_tone === 'hours' && doors === 2}<svg class="doors__moon" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M50 6A35 35 0 1 0 74 54 29 29 0 0 1 50 6Z" /></svg>{/if}
 						{#if item.image?.src}<div class={['doors__arch', so_o?.arch, so_oi?.[item.id]?.arch]}>
 							<SoImage image={item.image} sizes="(min-width: 768px) 50vw, 100vw" fallbackAlt="" class={['doors__picture', so_o?.picture, so_oi?.[item.id]?.picture]} />
 						</div>{/if}
@@ -305,6 +309,86 @@
 	@media (min-width: 1024px) {
 		.doors__day:where(.doors__list--many *) {
 			font-size: calc(1.05 * var(--so-text-h2-size));
+		}
+	}
+
+	/*
+	 * Morning and evening: the first door on the highlight, the second on the dark ground, which runs to the edge of the
+	 * page on its own side. The steps take the colours their grounds do not have.
+	 */
+	.doors:where(.doors--tone-hours) {
+		--doors-panel: color-mix(in srgb, var(--so-color-brand) 30%, var(--so-color-accent));
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
+		background: var(--so-color-accent);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+	}
+	.doors__door:where(.doors--tone-hours *) {
+		--doors-ground: var(--so-color-surface);
+		--doors-ink: var(--so-color-text);
+	}
+	.doors__door:where(.doors--tone-hours :nth-child(even)) {
+		--doors-ground: var(--so-color-brand);
+		--doors-ink: var(--so-color-on-brand);
+	}
+	/* A day's name keeps its last letter: its size follows the step it stands on. */
+	.doors__step:where(.doors--pair *) {
+		container-type: inline-size;
+	}
+	.doors__day:where(.doors--pair *) {
+		font-size: min(17cqi, calc(1.3 * var(--so-text-display-size)));
+	}
+	.doors__moon {
+		display: none;
+	}
+	.doors__moon:where(.doors--pair .doors__door:nth-child(2) > *) {
+		position: absolute;
+		display: block;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		width: 3.25rem;
+		height: auto;
+		fill: var(--so-color-accent);
+	}
+	@media (max-width: 767.98px) {
+		.doors__door:where(.doors--pair :nth-child(2))::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset-block: calc(-1 * var(--so-space-lg)) -100vh;
+			inset-inline: -100vw;
+			background: var(--so-color-inverse);
+		}
+		.doors__list:where(.doors--pair *) {
+			gap: calc(2 * var(--so-space-lg));
+		}
+	}
+	@media (min-width: 768px) {
+		.doors:where(.doors--pair)::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset-block: 0;
+			inset-inline: 50% 0;
+			background: var(--so-color-inverse);
+		}
+		/* The words keep to the morning's side, and the doors to the middle of their own. */
+		.doors__head:where(.doors--pair *) {
+			max-width: calc(50% - var(--so-space-lg));
+		}
+		.doors__moon:where(.doors--pair .doors__door:nth-child(2) > *) {
+			inset-block-start: calc(-1 * var(--so-space-3xl));
+			width: clamp(4.5rem, 9vw, 7.5rem);
+		}
+	}
+	@media (min-width: 1024px) {
+		.doors__moon:where(.doors--pair .doors__door:nth-child(2) > *) {
+			inset-block-start: calc(-1 * var(--so-space-3xl) - 8rem);
+			inset-inline-end: 8%;
+		}
+		.doors__list:where(.doors--pair *) {
+			gap: calc(2 * var(--so-space-2xl));
 		}
 	}
 </style>

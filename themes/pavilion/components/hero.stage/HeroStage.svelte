@@ -336,11 +336,34 @@
 		line-height: var(--so-text-body-line-height);
 	}
 
+	/* On a phone two dates share the stage side by side, so both are in the first screen; a third begins another. */
 	@media (max-width: 767.98px) {
+		.stage {
+			padding-block-start: var(--so-space-lg);
+		}
 		.stage__inner {
 			gap: 0;
 		}
-		.stage__front:where(.stage__day:last-child > *) {
+		.stage__days {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-sm);
+		}
+		.stage__day {
+			display: grid;
+			grid-row: span 2;
+			grid-template-rows: subgrid;
+		}
+		.stage__day:where(:only-child, :last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+		.stage__set {
+			--stage-size: min(34cqi, 47cqi / (var(--stage-own) * 0.6 + 0.4));
+		}
+		.stage__set:where(:only-child > *, .stage__day:last-child:nth-child(odd) > *) {
+			--stage-size: min(60cqi, 84cqi / (var(--stage-own) * 0.6 + 0.4));
+		}
+		.stage__front {
+			flex-direction: column;
 			padding-block-end: var(--so-space-lg);
 		}
 	}
@@ -375,6 +398,11 @@
 		}
 	}
 	@media (forced-colors: active) {
+		/* The backplate drawn behind text is as tall as the font, so the date takes that much room. */
+		.stage__date {
+			line-height: 1.4;
+			text-box: normal;
+		}
 		.stage__crew {
 			display: none;
 		}

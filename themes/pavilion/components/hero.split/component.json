@@ -748,6 +748,9 @@
 				},
 				"arch": {
 					"label": "Arched picture"
+				},
+				"band": {
+					"label": "Picture over one band"
 				}
 			}
 		},

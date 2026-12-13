@@ -251,12 +251,12 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'team', title: 'Team', route: '/team/', description: 'The team at {siteName}.' }, (b) => {
         const team = b.place('team.grid', {
-          eyebrow: 'Team',
+          eyebrow: '',
           heading: 'The people who care for your child',
           headingLevel: 'h1',
           lead: 'Every child has a key adult, who gets to know them and talks with you about how they are getting on.',
           people: []
-        }, { variant: { tone: 'opening' } });
+        }, { variant: { tone: 'opening', layout: 'shelf' } });
         connect(b, team, 'people', ORDERED('staff', 'order'), TEAM_FIELDS);
         const note = b.place(
           'content.text',

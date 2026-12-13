@@ -537,10 +537,10 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a weekly gathering, small groups and events. Everyone is welcome.' }, (b) => [
-        // The opening is Sunday: when, where and that nothing needs booking, laid over everyone singing round the piano.
+        // The opening is Sunday: when, where and that nothing needs booking, under everyone singing round the piano.
         // The header holds the one filled action (Plan your visit); the hero's link goes to what happens on arrival.
         b.place('hero.split', {
-          eyebrow: 'Everyone welcome',
+          eyebrow: '',
           heading: 'Come and meet your neighbours',
           lead: 'Songs, a short talk, then tea. Come on your own or bring someone along. Nobody expects you to know anyone.',
           primaryLabel: '',
@@ -556,7 +556,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           ],
           note: '',
           image: sampleImage('community-faith-singing')
-        }, { variant: { layout: 'arch', tone: 'brand' } }),
+        }, { variant: { layout: 'band', tone: 'brand' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
         // Newcomer information that the opening does not already give: arriving, access, children and who to ask.
         b.place(
           'info.panel',
@@ -694,7 +694,8 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
                 { when: 'Every Sunday, 10:30 am to 11:45 am', title: 'Weekly gathering', description: 'A few songs and a short talk, led by a volunteer, then tea and coffee.', image: sampleImage('community-faith-tea'), link: entryLink(ID.weekly) },
                 { when: 'Every Wednesday, 6:30 pm to 8:00 pm', title: 'Midweek shared meal', description: 'A meal served at long tables, with plenty of time to talk.', image: sampleImage('community-faith-lunch'), link: entryLink(ID.meal) }
               ]
-            }
+            },
+            { variant: { tone: 'hours' } }
           )
         ),
         b.place(
@@ -734,28 +735,20 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'get-involved', title: 'Get involved', route: '/get-involved/', description: 'Ways to take part in {siteName}: come along, join a group or lend a hand.' }, (b) => [
         b.place(
-          'hero.split',
+          'routes.audience',
           {
-            eyebrow: 'Get involved',
+            eyebrow: '',
             heading: 'Come along, join in or lend a hand',
+            headingLevel: 'h1',
             lead: 'Start wherever feels comfortable. There is nothing to sign.',
-            primaryLabel: '',
-            primaryLink: NO_LINK,
-            secondaryLabel: '',
-            secondaryLink: NO_LINK,
-            dateLabel: '',
-            dateDay: '',
-            dateTime: '',
-            facts: [
-            { label: 'Come along', value: 'Visit a gathering', link: pageLink('gatherings') },
-            { label: 'Meet people', value: 'Join a group', link: collectionLink('groups') },
-            { label: 'Help out', value: 'Lend a hand', link: pageLink('contact') },
-            { label: 'Suggest', value: 'Share an idea', link: pageLink('contact') }
-            ],
-            note: '',
-            image: null
+            items: [
+              { audience: '', title: 'Visit a gathering', description: 'Sunday mornings and Wednesday evenings.', drawing: 'cup', link: pageLink('gatherings') },
+              { audience: '', title: 'Join a group', description: 'Meet the same few people through the week.', drawing: 'chair', link: collectionLink('groups') },
+              { audience: '', title: 'Lend a hand', description: 'For an hour once, or a few hours each month.', drawing: 'towel', link: pageLink('contact') },
+              { audience: '', title: 'Share an idea', description: 'Tell us what the hall could do next.', drawing: 'pencil', link: pageLink('contact') }
+            ]
           },
-          { variant: { layout: 'ledger', size: 'page', tone: 'brand' } }
+          { variant: { tone: 'opening', layout: 'things' } }
         ),
         b.place(
           'content.media',

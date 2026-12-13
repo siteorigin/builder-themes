@@ -467,6 +467,9 @@
 				},
 				"panel": {
 					"label": "Behind a table, with name cards"
+				},
+				"shelf": {
+					"label": "On the toy shelf"
 				}
 			}
 		}

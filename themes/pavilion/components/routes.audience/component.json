@@ -122,6 +122,30 @@
 					},
 					"description": "Shown by the Pictures layout, over the route's words."
 				},
+				"drawing": {
+					"type": "enum",
+					"label": "Drawing",
+					"default": "cup",
+					"options": [
+						{
+							"value": "cup",
+							"label": "Cup of tea"
+						},
+						{
+							"value": "chair",
+							"label": "Chair"
+						},
+						{
+							"value": "towel",
+							"label": "Tea towel"
+						},
+						{
+							"value": "pencil",
+							"label": "Pencil and paper"
+						}
+					],
+					"description": "Shown by the Things to pick up layout, over the route's words."
+				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
@@ -148,7 +172,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"drawing": "cup"
 				},
 				{
 					"id": "item-2",
@@ -159,7 +184,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"drawing": "chair"
 				},
 				{
 					"id": "item-3",
@@ -170,7 +196,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"drawing": "towel"
 				}
 			]
 		}
@@ -580,6 +607,9 @@
 				},
 				"pictures": {
 					"label": "Pictures"
+				},
+				"things": {
+					"label": "Things to pick up"
 				}
 			}
 		}

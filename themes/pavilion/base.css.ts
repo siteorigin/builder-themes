@@ -63,7 +63,7 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .join(',\n');
 const AFTER_INTRO = `${SECTION_ROOT}:where(.intro)${ends('--tone-muted')} + ${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING})`;
 
-const OPENED = `${SECTION_ROOT}${ends('--tone-opening')} + ${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING})`;
+const OPENED = `${SECTION_ROOT}${ends('--tone-opening')}:not([class*='--layout-things']) + ${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING})`;
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside

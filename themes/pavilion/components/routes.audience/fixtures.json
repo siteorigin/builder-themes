@@ -1387,5 +1387,379 @@
 				}
 			}
 		}
+	},
+	"things-four": {
+		"props": {
+			"heading": "Four ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "chair"
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "towel"
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "pencil"
+				}
+			]
+		},
+		"variants": {
+			"layout": "things",
+			"tone": "opening"
+		}
+	},
+	"things-dark": {
+		"props": {
+			"heading": "Four ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "chair"
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "towel"
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "pencil"
+				}
+			]
+		},
+		"variants": {
+			"layout": "things",
+			"tone": "inverse"
+		}
+	},
+	"things-soft": {
+		"props": {
+			"eyebrow": "Open Hands",
+			"heading": "Where would you like to start?",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "chair"
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "towel"
+				}
+			]
+		},
+		"variants": {
+			"layout": "things",
+			"tone": "muted"
+		}
+	},
+	"things-long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For people who are new to the area and looking for somewhere to start",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Second route",
+					"description": "One short sentence.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "chair"
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Third route",
+					"description": "One short sentence.",
+					"linkLabel": "A very long action label that wraps on a phone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "towel"
+				}
+			]
+		},
+		"variants": {
+			"layout": "things",
+			"tone": "default"
+		}
+	},
+	"things-five": {
+		"props": {
+			"heading": "Five ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "chair"
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "towel"
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "pencil"
+				},
+				{
+					"id": "item-5",
+					"audience": "For anyone not sure yet",
+					"title": "Ask us first",
+					"description": "Tell us what you are looking for and we will point you to the right place.",
+					"linkLabel": "Send us a question before you choose",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "cup"
+				}
+			]
+		},
+		"variants": {
+			"layout": "things",
+			"tone": "default"
+		}
+	},
+	"every-control-things": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Dig, cook or mend",
+			"headingLevel": "h1",
+			"lead": "Pick a day and turn up.",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "b",
+					"audience": "",
+					"title": "Cook",
+					"day": "Wednesday",
+					"schedule": "12:00 to 14:00",
+					"description": "Make lunch and serve it.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": "Four people sorting vegetables"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					},
+					"drawing": "chair"
+				},
+				{
+					"id": "c",
+					"audience": "",
+					"title": "Mend",
+					"day": "Thursday",
+					"schedule": "18:00 to 20:30",
+					"description": "Fix what people bring in.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands repairing a toaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					},
+					"drawing": "towel"
+				}
+			]
+		},
+		"variants": {
+			"layout": "things",
+			"tone": "opening"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "380px",
+					"paddingBlock": "72px",
+					"paddingInline": "56px"
+				}
+			},
+			"route": {
+				"base": {
+					"minHeight": "320px"
+				}
+			},
+			"routeText": {
+				"base": {
+					"maxWidth": "150px"
+				}
+			},
+			"routeFrame": {
+				"base": {
+					"minHeight": "300px"
+				}
+			}
+		}
 	}
 }

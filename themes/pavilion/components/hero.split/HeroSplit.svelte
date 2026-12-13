@@ -62,11 +62,13 @@
 	const LONG_WORD = /\S{22,}/;
 	const pictured = $derived(!!image?.src);
 	/* Every layout's picture runs the full width up to a small desktop, and the wide ones at every width. */
-	const pictureSizes = $derived(['stage', 'wide', 'bleed'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 60vw, 100vw');
+	const pictureSizes = $derived(['stage', 'wide', 'bleed', 'band'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 60vw, 100vw');
 	/* The two columns the split shares the board between: the title and the picture, the title and its details where the
 	   picture has a row or the whole ground to itself, and in Ledger the details and the picture. */
 	const ruled = $derived(variant_layout === 'ledger');
-	const beside = $derived(['stage', 'wide', 'bleed'].includes(variant_layout));
+	/** One band: its title and its day keep their two columns with or without the picture over them. */
+	const banded = $derived(variant_layout === 'band' && hasCopy && detailed);
+	const beside = $derived(['stage', 'wide', 'bleed', 'band'].includes(variant_layout));
 	/** A hero with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasCopy || detailed || pictured || !!so_editing);
 </script>
@@ -88,7 +90,7 @@
 >
 	<div class={['hero__board', so_o?.container]}>
 		{#if hasCopy}
-			<div class={['hero__content', pictured && !ruled && so_o?.firstColumn, so_o?.content]}>
+			<div class={['hero__content', (pictured || banded) && !ruled && so_o?.firstColumn, so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -118,13 +120,13 @@
 			</figure>
 		{/if}
 		{#if detailed}
-			<dl class={['hero__details', pictured && ruled && so_o?.firstColumn, pictured && beside && so_o?.secondColumn, so_o?.facts]}>
+			<dl class={['hero__details', pictured && ruled && so_o?.firstColumn, (pictured || banded) && beside && so_o?.secondColumn, so_o?.facts]}>
 				{#if dated}
 					<div class={['hero__date', so_o?.date]}>
 						<dt data-so-text={so_text?.('dateLabel')} class={['hero__date-label', so_o?.dateLabel]}>{dateLabel}</dt>
 						<dd class="hero__date-value">
 							<span data-so-text={so_text?.('dateDay')} class={['hero__day', so_o?.dateDay]}>{dateDay}</span>
-							{#if has(dateTime)}<span data-so-text={so_text?.('dateTime')} class={['hero__time', so_o?.dateTime]}>{dateTime}</span>{/if}
+							{#if has(dateTime)}<span data-so-text={so_text?.('dateTime')} dir="auto" class={['hero__time', so_o?.dateTime]}>{dateTime}</span>{/if}
 						</dd>
 					</div>
 				{/if}
@@ -1517,6 +1519,125 @@
 	@media (min-width: 1024px) {
 		.hero__heading:where(.hero--tone-paper.hero--size-page *) {
 			font-size: calc(1.5 * var(--so-text-h1-size));
+		}
+	}
+
+	/*
+	 * Picture over one band: the picture runs from edge to edge with nothing over it, and everything that is said stands
+	 * under it on one ground: the title, and beside it the day, as large as its column, with its details in a row.
+	 */
+	.hero:where(.hero--layout-band) {
+		--hero-title: transparent;
+		--hero-title-ink: currentColor;
+		--hero-title-muted: currentColor;
+		--hero-link: currentColor;
+		--hero-cell: transparent;
+		--hero-cell-ink: currentColor;
+		--hero-cell-muted: currentColor;
+		--hero-rule: color-mix(in srgb, currentColor 34%, transparent);
+		--hero-day-ink: var(--so-color-board-link, var(--so-color-brand));
+		--hero-focus: var(--so-color-on-opening, var(--so-color-text));
+		overflow: clip;
+		padding-block: 0;
+	}
+	.hero:where(.hero--layout-band.hero--tone-brand) {
+		--hero-day-ink: var(--so-color-accent);
+		--hero-focus: var(--so-color-on-brand);
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.hero:where(.hero--layout-band.hero--tone-inverse) {
+		--hero-day-ink: var(--so-color-accent);
+		--hero-focus: var(--so-color-on-inverse);
+	}
+	.hero:where(.hero--layout-band:is(.hero--tone-muted, .hero--tone-paper)) {
+		--hero-day-ink: var(--so-color-brand);
+		--hero-focus: var(--so-color-text);
+		--hero-action: var(--so-color-brand);
+		--hero-action-ink: var(--so-color-on-brand);
+		--hero-action-hover: var(--so-color-brand-strong);
+	}
+	:where(.hero--layout-band .hero__actions) :global(.hero__action:where(:focus-visible)) {
+		outline-color: var(--hero-focus);
+	}
+	.hero__board:where(.hero--layout-band *) {
+		overflow: visible;
+		border-radius: 0;
+	}
+	/* A group stands across the middle of a picture, so the slice of it that shows is taken a little above. */
+	.hero__figure:where(.hero--layout-band *) {
+		aspect-ratio: 5 / 4;
+		width: 100vw;
+		min-height: 0;
+		margin-inline: calc(50% - 50vw);
+		object-position: 50% 38%;
+	}
+	.hero__content:where(.hero--layout-band *) {
+		justify-content: flex-start;
+		padding: var(--so-space-lg) 0 0;
+	}
+	.hero__details:where(.hero--layout-band *) {
+		container-type: inline-size;
+		display: flex;
+		flex-flow: row wrap;
+		order: 2;
+		padding-block: var(--so-space-xl);
+	}
+	.hero__date:where(.hero--layout-band *) {
+		flex: 1 0 100%;
+		padding: 0 0 var(--so-space-md);
+		background: none;
+		color: inherit;
+	}
+	.hero__date-value:where(.hero--layout-band *) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-2xs) var(--so-space-md);
+	}
+	.hero__day:where(.hero--layout-band *) {
+		font-size: 18cqi;
+		line-height: 0.95;
+		overflow-wrap: anywhere;
+		color: var(--hero-day-ink);
+	}
+	.hero__time:where(.hero--layout-band *) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+	}
+	.hero__fact:where(.hero--layout-band *) {
+		display: block;
+		flex: 1 1 8rem;
+		padding-block: var(--so-space-sm) 0;
+		padding-inline: 0 var(--so-space-md);
+		border-block-start: 1px solid var(--hero-rule);
+		border-inline-start: 0;
+	}
+	@media (min-width: 768px) {
+		.hero__board:where(.hero--layout-band *),
+		.hero__board:where(.hero--layout-band.hero--pictured *) {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--hero-split) / 12)) minmax(0, 1fr);
+			grid-template-rows: auto auto;
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+			min-height: 0;
+		}
+		.hero__figure:where(.hero--layout-band *) {
+			grid-area: 1 / 1 / auto / -1;
+			aspect-ratio: 2.35;
+		}
+		.hero__content:where(.hero--layout-band *) {
+			grid-area: 2 / 1;
+			padding-block: var(--so-space-xl) var(--so-space-2xl);
+		}
+		.hero__details:where(.hero--layout-band.hero--layout-band *) {
+			grid-area: 2 / 2;
+			padding-block: var(--so-space-lg) var(--so-space-2xl);
+		}
+		.hero__content:where(.hero--layout-band *):where(:last-child) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

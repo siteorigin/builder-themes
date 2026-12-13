@@ -13,6 +13,9 @@
 	 * The Pictures layout is for a few things to do: each route is a tall photograph over a foot of its own colour, with
 	 * the title as large as the page's heading, the routes joined edge to edge. On a phone each is a row, its picture
 	 * beside its words.
+	 *
+	 * Things to pick up draws each route as what a visitor would take hold of (a cup, a chair, a tea towel, a pencil), large
+	 * and straight on the section's ground with no panel round it: two across on a phone, four on a desktop.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -51,9 +54,36 @@
 	const week = $derived(variant_layout === 'week');
 	/** The picture belongs to the Pictures layout; the others are words alone. */
 	const pictures = $derived(variant_layout === 'pictures');
+	const things = $derived(variant_layout === 'things');
 	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasIntro || has(items) || !!so_editing);
 </script>
+
+{#snippet thing(drawing)}
+	<svg class="routes__thing" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+		{#if drawing === 'chair'}
+			<path class="routes__stroke routes__stroke--thick" d="M62 78v34M138 78v34M50 128l-12 66M150 128l12 66M78 130l-6 46M122 130l6 46" />
+			<rect class="routes__fill--brand routes__stroke" x="44" y="12" width="112" height="72" rx="18" />
+			<path class="routes__fill--brand routes__stroke" d="M52 104h96l16 26H36Z" />
+		{:else if drawing === 'towel'}
+			<path class="routes__fill--paper routes__stroke" d="M46 36h108v150H46Z" />
+			<path class="routes__fill--brand" d="M49 138h102v12H49ZM49 158h102v12H49Z" />
+			<path class="routes__fill--paper routes__stroke" d="M34 36h96v96H34Z" />
+			<path class="routes__fill--brand" d="M37 90h90v12H37ZM37 110h90v8H37Z" />
+			<path class="routes__stroke routes__stroke--thick" d="M10 34h180M10 18v32M190 18v32" />
+		{:else if drawing === 'pencil'}
+			<path class="routes__fill--paper routes__stroke" d="M24 34l112-18 24 150-112 18Z" />
+			<path class="routes__stroke" d="M50 62l68-11M55 90l68-11M60 118l40-6" />
+			<path class="routes__fill--brand routes__stroke" d="M176 46l18 18-78 78-28 10 10-28Z" />
+			<path class="routes__stroke" d="M98 124l18 18M162 60l18 18" />
+		{:else}
+			<path class="routes__stroke" d="M70 48c-12-14 12-22 0-38M98 48c-12-14 12-22 0-38M126 48c-12-14 12-22 0-38" />
+			<path class="routes__stroke routes__stroke--handle" d="M148 88h14a24 24 0 0 1 0 60h-18" />
+			<path class="routes__fill--paper routes__stroke" d="M40 66h116v84a36 36 0 0 1-36 36H76a36 36 0 0 1-36-36Z" />
+			<path class="routes__fill--brand" d="M43 104h110v28H43Z" />
+		{/if}
+	</svg>
+{/snippet}
 
 {#if shown}
 <section
@@ -79,6 +109,9 @@
 						<SoLink card="div" link={item.link} class={['routes__route', so_o?.route, so_oi?.[item.id]?.route]}>
 							{#if pictures && item.image?.src}
 								<div class={['routes__figure', so_o?.routeFrame, so_oi?.[item.id]?.routeFrame]}><SoImage image={item.image} sizes="(min-width: 768px) 34vw, 110vw" fallbackAlt="" class={['routes__image', so_o?.routeImage, so_oi?.[item.id]?.routeImage]} /></div>
+							{/if}
+							{#if things}
+								<div class={['routes__object', so_o?.routeFrame, so_oi?.[item.id]?.routeFrame]}>{@render thing(item.drawing)}</div>
 							{/if}
 							<div class="routes__text">
 								{#if has(item.audience)}<p data-so-text={so_text?.('items.audience', item.id)} class={['routes__audience', so_o?.routeAudience, so_oi?.[item.id]?.routeAudience]}>{item.audience}</p>{/if}
@@ -908,6 +941,134 @@
 		}
 		.routes__title:where(.routes--layout-pictures *) {
 			font-size: var(--so-text-display-size);
+		}
+	}
+
+	/*
+	 * Things to pick up: no panel and no rules, each drawing standing on the section's own ground with its words under it.
+	 */
+	.routes:where(.routes--layout-things:is(.routes--tone-default, .routes--tone-opening)) {
+		--so-surface-ink: currentColor;
+		--so-surface-ink-text: var(--so-color-accent);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+		background: var(--so-color-accent);
+		color: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+	}
+	.routes__heading:where(.routes--layout-things *) {
+		max-width: 14em;
+		text-wrap: balance;
+	}
+	.routes__eyebrow:where(.routes--layout-things *),
+	.routes__lead:where(.routes--layout-things *),
+	.routes__audience:where(.routes--layout-things *),
+	.routes__sentence:where(.routes--layout-things *),
+	.routes__joining:where(.routes--layout-things *) {
+		color: inherit;
+	}
+	.routes__list:where(.routes--layout-things *) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-md);
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	.routes__list:where(.routes--layout-things .routes__list--count-1) {
+		grid-template-columns: minmax(0, 24rem);
+	}
+	.routes__item:where(.routes--layout-things *) {
+		background: none;
+	}
+	:where(.routes--layout-things .routes__item) :global(.routes__route) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto 1fr auto;
+		align-items: start;
+		row-gap: var(--so-space-sm);
+		padding: 0;
+		background: none;
+	}
+	:where(.routes--layout-things .routes__item) :global(.routes__route:where(:focus-visible)) {
+		outline-offset: 4px;
+	}
+	.routes__object {
+		display: flex;
+		align-items: flex-end;
+	}
+	.routes__thing {
+		display: block;
+		width: min(100%, 15rem);
+		height: auto;
+		overflow: visible;
+		transform-origin: 50% 100%;
+		transition: rotate 200ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	.routes__stroke {
+		stroke: currentColor;
+		stroke-width: 5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		fill: none;
+	}
+	.routes__stroke--thick {
+		stroke-width: 9;
+	}
+	.routes__stroke--handle {
+		stroke-width: 12;
+	}
+	.routes__fill--brand {
+		fill: var(--so-color-brand);
+	}
+	.routes__fill--paper {
+		fill: var(--so-color-surface);
+	}
+	/* On the dark ground the paper is dark too, so its light lines show. */
+	.routes__fill--paper:where(.routes--tone-inverse *) {
+		fill: var(--so-color-inverse);
+	}
+	.routes__title:where(.routes--layout-things *) {
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-decoration-thickness: max(2px, 0.08em);
+		text-underline-offset: 0.18em;
+		text-wrap: balance;
+	}
+	.routes__go:where(.routes--layout-things *) {
+		grid-column: 1;
+		justify-content: flex-start;
+		margin: 0;
+		color: inherit;
+	}
+	.routes__arrow:where(.routes--layout-things *) {
+		display: inline-block;
+		margin-inline-start: 0;
+	}
+	@media (hover: hover) {
+		.routes__title:where(.routes--layout-things .routes__item--linked:hover *) {
+			text-decoration-color: currentColor;
+		}
+		.routes__thing:where(.routes__item--linked:hover *) {
+			rotate: -4deg;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.routes__thing {
+			transition: none;
+		}
+	}
+	@media (max-width: 767.98px) {
+		.routes__sentence:where(.routes--layout-things *) {
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+		}
+	}
+	@media (min-width: 900px) {
+		.routes__list:where(.routes--layout-things :not(.routes__list--count-1, .routes__list--count-2)) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+		.routes__list:where(.routes--layout-things .routes__list--count-3, .routes--layout-things .routes__list--threes, .routes--layout-things .routes__list--five) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 </style>

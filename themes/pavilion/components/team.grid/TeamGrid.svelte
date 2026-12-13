@@ -12,6 +12,9 @@
 	 * Behind the table seats them as a panel at an event: each row of people behind one long table that runs past both
 	 * sides of the page, a microphone in front of each and their name on a folded card standing on the table's edge. The
 	 * role and bio are on the cloth.
+	 *
+	 * On the toy shelf stands the portraits along one long shelf among the children's things (blocks, a bear, a pot of
+	 * brushes, stacking rings), each framed in its own way, with the names under the shelf.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -44,8 +47,11 @@
 	const shown = $derived(hasIntro || has(people) || !!so_editing);
 
 	const panel = $derived(variant_layout === 'panel');
+	const shelf = $derived(variant_layout === 'shelf');
+	/** Everyone stands along one line that runs across the page: a table's edge or a shelf. */
+	const seated = $derived(panel || shelf);
 	/** No one pictured: the people are listed as a directory of rows, not a grid of empty panels. */
-	const directory = $derived(!panel && has(people) && !people.some((person) => has(person.portrait)));
+	const directory = $derived(!seated && has(people) && !people.some((person) => has(person.portrait)));
 	/** One person under a heading: the two share a row on a desktop. */
 	const profile = $derived(hasIntro && has(people) && people.length === 1);
 	/** Counts that rows of four would leave short at the end (five as four and one, six as four and two) go in threes. */
@@ -61,8 +67,40 @@
 	};
 </script>
 
+{#snippet toy(kind)}
+	<svg class="team__toy" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
+		{#if kind === 0}
+			<rect class="team__paint team__paint--a" x="4" y="96" width="52" height="52" rx="5" />
+			<rect class="team__paint team__paint--b" x="62" y="96" width="52" height="52" rx="5" />
+			<rect class="team__paint team__paint--c" x="30" y="42" width="52" height="52" rx="5" transform="rotate(-5 56 68)" />
+			<path class="team__paint team__paint--b" d="M30 40 54 4l28 31Z" />
+			<circle class="team__mark" cx="30" cy="122" r="11" /><path class="team__mark" d="m88 110 13 24H75Z" />
+		{:else if kind === 1}
+			<circle class="team__paint team__paint--b" cx="33" cy="22" r="14" /><circle class="team__paint team__paint--b" cx="87" cy="22" r="14" />
+			<ellipse class="team__paint team__paint--b" cx="60" cy="105" rx="37" ry="41" />
+			<circle class="team__paint team__paint--b" cx="60" cy="44" r="34" />
+			<ellipse class="team__paint team__paint--c" cx="60" cy="55" rx="15" ry="12" />
+			<path class="team__paint team__paint--a" d="m60 80 22-9v20l-22-9-22 9V71Z" />
+			<ellipse class="team__paint team__paint--b" cx="24" cy="133" rx="20" ry="15" /><ellipse class="team__paint team__paint--b" cx="96" cy="133" rx="20" ry="15" />
+			<g class="team__dots"><circle cx="46" cy="38" r="4" /><circle cx="74" cy="38" r="4" /><ellipse cx="60" cy="50" rx="6" ry="4" /></g>
+		{:else if kind === 2}
+			<path class="team__stick" d="M44 88 28 28M62 88V22M78 88l17-50" />
+			<path class="team__paint team__paint--b" d="M20 30C14 16 18 8 22 2c8 4 14 12 14 24Z" />
+			<path class="team__paint team__paint--a" d="M53 24c-2-10 3-18 9-22 6 4 11 12 9 22Z" />
+			<path class="team__paint team__paint--c" d="M87 38c2-10 8-17 17-19 2 8 1 17-7 24Z" />
+			<path class="team__paint team__paint--c" d="M22 78h76l-8 70H30Z" /><path class="team__paint team__paint--a" d="m25 102 70 0-3 22H28Z" />
+		{:else}
+			<path class="team__stick" d="M60 110V20" /><circle class="team__paint team__paint--c" cx="60" cy="18" r="13" />
+			<rect class="team__paint team__paint--a" x="34" y="38" width="52" height="26" rx="13" />
+			<rect class="team__paint team__paint--b" x="26" y="66" width="68" height="26" rx="13" />
+			<rect class="team__paint team__paint--c" x="17" y="94" width="86" height="26" rx="13" />
+			<rect class="team__paint team__paint--a" x="8" y="122" width="104" height="26" rx="13" />
+		{/if}
+	</svg>
+{/snippet}
+
 {#if shown}
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, panel && 'team--layout-panel', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, panel && 'team--layout-panel', shelf && 'team--layout-shelf', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		<div class={['team__row', profile && 'team__row--profile', profile && so_o?.profile]}>
 			{#if hasIntro}
@@ -78,8 +116,8 @@
 			{/if}
 			{#if has(people)}
 				<div class={['team__side', 'team__side--people', profile && so_o?.profileColumn]}>
-					<ul class={['team__grid', directory && 'team__grid--directory', threes && 'team__grid--three', people.length === 4 && 'team__grid--four', !directory && !panel && people.length <= 2 && 'team__grid--pair', panel && 'team__grid--seated', panel && people.length === 2 && 'team__grid--two', people.length === 1 && 'team__grid--one', so_o?.grid]}>
-						{#each people as person (person.id)}
+					<ul class={['team__grid', directory && 'team__grid--directory', threes && 'team__grid--three', people.length === 4 && 'team__grid--four', !directory && !seated && people.length <= 2 && 'team__grid--pair', seated && 'team__grid--seated', seated && people.length === 2 && 'team__grid--two', people.length === 1 && 'team__grid--one', so_o?.grid]}>
+						{#each people as person, index (person.id)}
 							<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 								<div class="team__figure">
 									{#if has(person.portrait)}
@@ -90,6 +128,7 @@
 									{#if panel}
 										<svg class="team__microphone" viewBox="0 0 60 120" aria-hidden="true" focusable="false"><path class="team__neck" d="M20 120V76C20 52 26 42 36 32" /><rect class="team__windshield" x="35" y="4" width="22" height="34" rx="11" transform="rotate(38 46 21)" /></svg>
 									{/if}
+									{#if shelf}{@render toy(index % 4)}{/if}
 								</div>
 								<div class="team__place">
 									<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
@@ -708,6 +747,155 @@
 		}
 		.team__name:where(.team__grid--seated *) {
 			border: 1px solid CanvasText;
+		}
+	}
+
+	/*
+	 * On the toy shelf: the line everyone stands on is a shelf rather than a table, with the wall above and below it,
+	 * so the names are written straight on the wall under it.
+	 */
+	.team:where(.team--layout-shelf) {
+		--team-ink: var(--so-color-inverse);
+		--team-shelf: color-mix(in srgb, var(--so-color-brand) 78%, var(--so-color-surface));
+		isolation: isolate;
+		overflow: clip;
+	}
+	.team:where(.team--layout-shelf.team--tone-inverse) {
+		--team-ink: var(--so-color-on-inverse);
+		--team-shelf: color-mix(in srgb, var(--so-color-inverse) 55%, var(--so-color-on-inverse));
+	}
+	.team__member:where(.team--layout-shelf *)::before {
+		border-block-start: var(--so-space-sm) solid var(--team-shelf);
+		background: none;
+	}
+	.team__figure:where(.team--layout-shelf *) {
+		justify-content: center;
+		gap: 5%;
+		aspect-ratio: 1.16;
+	}
+	.team__figure:where(.team--layout-shelf .team__member:nth-child(even) *) {
+		flex-direction: row-reverse;
+	}
+	/* Three frames, one after another: a tall one with a round top, a round one, and a photograph leaning on the wall. */
+	:where(.team--layout-shelf .team__figure) :global(.team__portrait),
+	.team__monogram:where(.team--layout-shelf *) {
+		flex: none;
+		width: 62%;
+		aspect-ratio: 4 / 5;
+		border: var(--so-space-xs) solid var(--so-color-surface);
+		border-radius: 50vw 50vw 0 0;
+		background-color: var(--so-color-surface);
+	}
+	:where(.team--layout-shelf .team__member:nth-child(3n + 2) .team__figure) :global(.team__portrait),
+	.team__monogram:where(.team--layout-shelf .team__member:nth-child(3n + 2) *) {
+		width: 60%;
+		aspect-ratio: 1;
+		border-color: var(--team-shelf);
+		border-radius: 50%;
+	}
+	:where(.team--layout-shelf .team__member:nth-child(3n) .team__figure) :global(.team__portrait),
+	.team__monogram:where(.team--layout-shelf .team__member:nth-child(3n) *) {
+		width: 58%;
+		aspect-ratio: 5 / 6;
+		border-block-end-width: var(--so-space-lg);
+		border-radius: var(--so-radius-sm);
+		rotate: -4deg;
+		transform-origin: 0 100%;
+	}
+	.team__monogram:where(.team--layout-shelf *) span {
+		color: var(--so-color-brand);
+	}
+	.team__bio:where(.team--layout-shelf *) {
+		margin-inline: auto;
+	}
+	.team__toy {
+		flex: 0 1 30%;
+		min-width: 0;
+		height: auto;
+		overflow: visible;
+		stroke: var(--team-ink);
+		stroke-width: 3.5;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+	.team__paint--a {
+		fill: var(--so-color-brand);
+	}
+	.team__paint--b {
+		fill: color-mix(in srgb, var(--so-color-error) 72%, var(--so-color-accent));
+	}
+	.team__paint--c {
+		fill: var(--so-color-surface);
+	}
+	.team__mark {
+		fill: var(--so-color-surface);
+		stroke: none;
+	}
+	.team__dots {
+		fill: var(--team-ink);
+		stroke: none;
+	}
+	.team__stick {
+		fill: none;
+		stroke-width: 6;
+	}
+	.team__place:where(.team--layout-shelf *) {
+		--so-surface-ink: var(--so-color-brand);
+		--so-surface-ink-text: var(--so-color-on-brand);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+		padding-block: calc(var(--so-space-sm) + var(--so-space-md)) 0;
+		color: inherit;
+		text-align: center;
+	}
+	.team__name:where(.team--layout-shelf *) {
+		display: block;
+		width: auto;
+		min-height: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font-size: var(--so-text-h3-size);
+	}
+	.team__name:where(.team--layout-shelf *):where(:has(:global(a:focus-visible))) {
+		outline: 2px solid currentColor;
+		outline-offset: 4px;
+	}
+	@container team (max-width: 559.98px) {
+		.team__grid:where(.team--layout-shelf *) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--so-space-xl);
+		}
+		.team__figure:where(.team--layout-shelf *) {
+			aspect-ratio: 1.7;
+		}
+		:where(.team--layout-shelf .team__figure) :global(.team__portrait),
+		.team__monogram:where(.team--layout-shelf *) {
+			width: 45%;
+		}
+		:where(.team--layout-shelf .team__member:nth-child(3n + 2) .team__figure) :global(.team__portrait),
+		.team__monogram:where(.team--layout-shelf .team__member:nth-child(3n + 2) *) {
+			width: 50%;
+		}
+		:where(.team--layout-shelf .team__member:nth-child(3n) .team__figure) :global(.team__portrait),
+		.team__monogram:where(.team--layout-shelf .team__member:nth-child(3n) *) {
+			width: 43%;
+		}
+	}
+	@container team (min-width: 600px) {
+		.team__grid:where(.team--layout-shelf .team__grid--three) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-md);
+		}
+	}
+	@media (forced-colors: active) {
+		.team__toy {
+			display: none;
+		}
+		.team__name:where(.team--layout-shelf *) {
+			border: 0;
 		}
 	}
 </style>
