@@ -2,7 +2,7 @@
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
 	"name": "Set menus with a price switch",
-	"description": "Set menus or catering packages with a switch between two ways of reading the price, such as per guest or for a whole party, that changes every package's price and note; the recommended one on a paper panel. There is no checkout.",
+	"description": "Compare set menus by the guest or by the table. Guests can switch between two prices or see both at once. Add a badge to feature a menu.",
 	"category": "conversion",
 	"tags": [
 		"annual",
@@ -71,36 +71,87 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose how you would like to see the price: for each guest, or for a party of twenty. Larger parties are quoted by the guest.",
+			"default": "See the price per person or for a table of twenty. If your guest count changes, we can adjust the quote.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"showBoth": {
+			"type": "boolean",
+			"label": "Show both prices together",
+			"description": "List both prices on every package and leave out the switch.",
+			"default": false,
+			"group": "Price choices"
+		},
+		"initialPrice": {
+			"type": "enum",
+			"label": "Price to show first",
+			"options": [
+				{
+					"value": "monthly",
+					"label": "First price"
+				},
+				{
+					"value": "annual",
+					"label": "Second price"
+				}
+			],
+			"default": "monthly",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showBoth",
+						"equals": false
+					}
+				}
+			],
+			"group": "Price choices"
+		},
 		"monthlyLabel": {
 			"type": "string",
-			"label": "Monthly button",
+			"label": "First price label",
 			"default": "Per guest",
-			"group": "Billing switch",
-			"sampleDefault": true
+			"group": "Price choices",
+			"sampleDefault": true,
+			"description": "Use the unit or group size, such as “Per guest”. This is also the note if a package has none."
 		},
 		"annualLabel": {
 			"type": "string",
-			"label": "Annual button",
+			"label": "Second price label",
 			"default": "For 20 guests",
-			"group": "Billing switch",
-			"sampleDefault": true
+			"group": "Price choices",
+			"sampleDefault": true,
+			"description": "Use the unit or group size, such as “Per guest”. This is also the note if a package has none."
 		},
 		"switchLabel": {
 			"type": "string",
 			"label": "Switch name",
 			"default": "Show prices",
 			"description": "What screen readers call the pair of buttons.",
-			"group": "Billing switch"
+			"group": "Price choices",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showBoth",
+						"equals": false
+					}
+				}
+			]
+		},
+		"missingPrice": {
+			"type": "string",
+			"label": "Unavailable price",
+			"default": "On request",
+			"maxLength": 80,
+			"description": "Used when this package offers one price and the other packages offer both. Clear to leave a gap.",
+			"group": "Price choices"
 		},
 		"plans": {
 			"type": "list",
-			"label": "Plans",
-			"itemLabel": "Plan",
+			"label": "Packages",
+			"itemLabel": "Package",
 			"fields": {
 				"name": {
 					"type": "string",
@@ -118,38 +169,40 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short recommendation such as “For larger parties”. Also gives this package the primary button."
 				},
 				"monthlyPrice": {
 					"type": "string",
-					"label": "Monthly price",
+					"label": "First price",
 					"default": ""
 				},
 				"monthlyNote": {
 					"type": "string",
-					"label": "Monthly billing note",
-					"default": "per guest"
+					"label": "First price note",
+					"default": "",
+					"description": "What the price covers. Only shown with an amount."
 				},
 				"annualPrice": {
 					"type": "string",
-					"label": "Annual price",
+					"label": "Second price",
 					"default": ""
 				},
 				"annualNote": {
 					"type": "string",
-					"label": "Annual billing note",
-					"default": "for 20 guests"
+					"label": "Second price note",
+					"default": "",
+					"description": "What the price covers. Only shown with an amount."
 				},
 				"features": {
 					"type": "richtext",
-					"label": "Features",
+					"label": "What’s included",
 					"default": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "A feature"
+										"text": "Bread for the table"
 									}
 								]
 							]
@@ -161,16 +214,17 @@
 				},
 				"actionLabel": {
 					"type": "string",
-					"label": "Action label",
+					"label": "Button label",
 					"default": ""
 				},
 				"actionLink": {
 					"type": "link",
-					"label": "Action link",
+					"label": "Button link",
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "The button needs both a label and a destination."
 				}
 			},
 			"default": [
@@ -288,7 +342,25 @@
 			],
 			"max": 6,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Packages",
+			"description": "A package shows once it has a name or a price. Give one a badge to highlight it on a paper panel."
+		},
+		"wideButtons": {
+			"type": "boolean",
+			"label": "Full-width buttons",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "pairs"
+					},
+					"value": true
+				}
+			],
+			"group": "Packages",
+			"description": "Stretch the buttons to fill their columns. They always fill the space on small screens."
 		}
 	},
 	"copyFields": [
@@ -476,6 +548,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -496,7 +576,7 @@
 		},
 		"switch": {
 			"nodeId": "switch",
-			"label": "Billing switch",
+			"label": "Price switch",
 			"styleControls": [
 				"gap",
 				"paddingBlock",
@@ -516,7 +596,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "Packages",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
@@ -527,7 +607,7 @@
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan card",
+			"label": "Package",
 			"styleControls": [
 				"background",
 				"border",
@@ -545,9 +625,63 @@
 			],
 			"list": "plans"
 		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Package name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"features": {
+			"nodeId": "features",
+			"label": "What’s included",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
 		"action": {
 			"nodeId": "action",
-			"label": "Plan button",
+			"label": "Package button",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -557,6 +691,22 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Columns"
+				},
+				"pairs": {
+					"label": "Pairs"
+				},
+				"rows": {
+					"label": "Rows"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -574,5 +724,28 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"plans.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan",
+					"action"
+				]
+			]
+		},
+		"plans.monthlyNote": {
+			"has": [
+				"plans.monthlyPrice"
+			]
+		},
+		"plans.annualNote": {
+			"has": [
+				"plans.annualPrice"
+			]
+		}
+	}
 }
