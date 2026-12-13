@@ -58,10 +58,9 @@
 		align-content: start;
 		gap: var(--so-space-xs);
 		min-width: 0;
-		padding-block: var(--so-space-md);
+		padding: var(--so-space-md);
 		border-block-start: 1px solid var(--stat-rule, var(--so-color-border));
 	}
-	.stat:where(.stat--tone-muted, .stat--tone-inverse) { padding-inline: var(--so-space-md); }
 	.stat:where(.stat--tone-inverse) { --stat-rule: color-mix(in srgb, currentColor 24%, transparent); --stat-tab: var(--so-color-accent); }
 	.stat__mark {
 		position: absolute;

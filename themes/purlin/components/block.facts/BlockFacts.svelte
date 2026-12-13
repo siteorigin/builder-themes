@@ -79,12 +79,12 @@
 		border-radius: 0;
 		border-inline: 0;
 	}
-	.facts:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)) {
+	.facts:where(:global(.split__primary > *, .split__secondary > *, .section__container > *, .docket__work > *, .docket__details > *)) {
 		padding: var(--so-space-lg);
 		border-radius: var(--so-radius-md);
 		border-inline: 1px solid var(--so-color-border);
 	}
-	.facts--tone-muted:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)), .facts--tone-inverse:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)) { border-inline-color: transparent; }
+	.facts--tone-muted:where(:global(.split__primary > *, .split__secondary > *, .section__container > *, .docket__work > *, .docket__details > *)), .facts--tone-inverse:where(:global(.split__primary > *, .split__secondary > *, .section__container > *, .docket__work > *, .docket__details > *)) { border-inline-color: transparent; }
 	.facts--tone-inverse { --facts-rule: color-mix(in srgb, currentColor 24%, transparent); }
 	/* The heading is set as Purlin's eyebrow (an amber square, then small capitals), the one marker grammar the
 	 * theme uses for a label over content, so a facts strip under a hero does not read as a second kind of heading. */
@@ -145,7 +145,7 @@
 	@media (max-width: 479.98px) {
 		/* A strip keeps the page's gutter; a boxed list tightens its own padding. */
 		.facts { padding-block: var(--so-space-lg); }
-		.facts:where(:global(.split__primary > *, .split__secondary > *, .section__container > *)) { padding: var(--so-space-md); }
+		.facts:where(:global(.split__primary > *, .split__secondary > *, .section__container > *, .docket__work > *, .docket__details > *)) { padding: var(--so-space-md); }
 	}
 	@container fact-list (max-width: 25rem) {
 		.facts__row { grid-template-columns: minmax(0, 1fr); }

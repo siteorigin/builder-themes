@@ -1,0 +1,512 @@
+{
+	"componentId": "layout.job-sheet",
+	"contractVersion": 1,
+	"name": "Job sheet",
+	"description": "Put your own text and blocks on a work sheet. Use the second space for the job facts or the next step. The two spaces stack on phones.",
+	"category": "layout",
+	"tags": [
+		"job sheet",
+		"work order",
+		"worksheet",
+		"clipboard",
+		"ticket",
+		"handover",
+		"quote",
+		"service record",
+		"two columns",
+		"facts"
+	],
+	"icon": "clipboard-list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Site visit",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 82
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What happens on the day",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "First we look at the job with you. Then we agree on the work and the next step.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"reference": {
+			"type": "string",
+			"label": "Reference",
+			"default": "",
+			"group": "Text",
+			"maxLength": 86,
+			"description": "A short label printed at the end of the heading line, such as a service name or job number."
+		},
+		"note": {
+			"type": "string",
+			"label": "Note at the foot",
+			"default": "",
+			"group": "Text",
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"reference",
+		"note"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"paper": {
+			"nodeId": "paper",
+			"label": "Sheet",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"radius",
+				"gap"
+			]
+		},
+		"reference": {
+			"nodeId": "reference",
+			"label": "Reference",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"radius"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Work and details",
+			"styleControls": [
+				"rowGap",
+				"align"
+			],
+			"variables": {
+				"workShare": {
+					"css": "--docket-share",
+					"kind": "number",
+					"label": "Work width",
+					"description": "Twelfths of the row given to the main work when the spaces fit side by side.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Short note"
+						},
+						{
+							"value": 5,
+							"label": "Larger details"
+						},
+						{
+							"value": 6,
+							"label": "Halves"
+						},
+						{
+							"value": 7,
+							"label": "More work"
+						},
+						{
+							"value": 8,
+							"label": "Narrow details"
+						}
+					]
+				}
+			}
+		},
+		"work": {
+			"nodeId": "work",
+			"label": "Work",
+			"styleControls": [
+				"gap",
+				"background",
+				"color",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details",
+			"styleControls": [
+				"gap",
+				"background",
+				"color",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"slots": {
+		"work": {
+			"label": "Work",
+			"description": "The main text, pictures and blocks on this job sheet."
+		},
+		"details": {
+			"label": "Details",
+			"description": "Facts, a checklist or a way to get in touch. Comes after the work on narrow screens."
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Work and details",
+			"part": "columns",
+			"variable": "workShare",
+			"between": [
+				"work",
+				"details"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
+				}
+			}
+		},
+		"binding": {
+			"label": "Binding",
+			"prop": "variant_binding",
+			"default": "clip",
+			"options": {
+				"clip": {
+					"label": "Clipboard"
+				},
+				"tear": {
+					"label": "Tear-off edge"
+				},
+				"rule": {
+					"label": "Plain rule"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "columns",
+			"options": {
+				"columns": {
+					"label": "Side by side"
+				},
+				"stack": {
+					"label": "One below the other"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"docket",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.brand"
+				},
+				"color": {
+					"token": "color.on-brand"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"docket__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"docket__paper"
+						],
+						"part": "paper",
+						"rules": {
+							"base": {
+								"position": "relative"
+							}
+						},
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"docket__head"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"docket__intro"
+										],
+										"part": "intro",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"docket__eyebrow"
+												],
+												"part": "eyebrow",
+												"text": {
+													"prop": "eyebrow"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow"
+													}
+												}
+											},
+											{
+												"tag": "h2",
+												"classes": [
+													"docket__heading"
+												],
+												"part": "heading",
+												"text": {
+													"prop": "heading",
+													"tagProp": "headingLevel"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.h2"
+													}
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"docket__lead"
+												],
+												"part": "lead",
+												"text": {
+													"prop": "lead"
+												},
+												"rules": {
+													"base": {
+														"fontSize": "var(--so-text-lead-size)"
+													}
+												}
+											}
+										]
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"docket__reference"
+										],
+										"part": "reference",
+										"text": {
+											"prop": "reference"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow"
+											}
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"docket__columns"
+								],
+								"part": "columns",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"docket__work"
+										],
+										"part": "work",
+										"slot": "work"
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"docket__details"
+										],
+										"part": "details",
+										"slot": "details"
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"docket__note"
+								],
+								"part": "note",
+								"text": {
+									"prop": "note"
+								},
+								"rules": {
+									"base": {
+										"fontSize": "var(--so-text-small-size)"
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

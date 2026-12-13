@@ -1,0 +1,792 @@
+{
+	"visit": {
+		"props": {
+			"reference": "Leaking taps",
+			"note": "We will check the time and address with you before the visit."
+		},
+		"slots": {
+			"work": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Show us the leak",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Tell us where you first saw water and whether the tap drips when it is off. We look under the basin and check the fittings.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We explain what we find and put the repair in writing. You decide whether to go ahead.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "Before we arrive",
+						"items": [
+							{
+								"label": "Access",
+								"value": "Leave space around the sink."
+							},
+							{
+								"label": "Parking",
+								"value": "Tell us if a permit is needed."
+							},
+							{
+								"label": "Changes",
+								"value": "Call (555) 010-0142",
+								"link": {
+									"type": "tel",
+									"target": "+15550100142"
+								}
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"work-only": {
+		"props": {
+			"heading": "Scope of the visit",
+			"lead": "",
+			"eyebrow": ""
+		},
+		"slots": {
+			"work": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Show us the leak",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Tell us where you first saw water and whether the tap drips when it is off. We look under the basin and check the fittings.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We explain what we find and put the repair in writing. You decide whether to go ahead.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"binding": "tear"
+		}
+	},
+	"details-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"reference": "First visit"
+		},
+		"slots": {
+			"details": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "Before we arrive",
+						"items": [
+							{
+								"label": "Access",
+								"value": "Leave space around the sink."
+							},
+							{
+								"label": "Parking",
+								"value": "Tell us if a permit is needed."
+							},
+							{
+								"label": "Changes",
+								"value": "Call (555) 010-0142",
+								"link": {
+									"type": "tel",
+									"target": "+15550100142"
+								}
+							}
+						]
+					}
+				}
+			]
+		},
+		"variants": {
+			"binding": "rule"
+		}
+	},
+	"minimal": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": ""
+		},
+		"slots": {
+			"work": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Please leave space at the front for the van.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"narrow-work": {
+		"props": {
+			"reference": "Leaking taps",
+			"note": "We will check the time and address with you before the visit."
+		},
+		"variants": {
+			"binding": "tear",
+			"tone": "brand"
+		},
+		"slots": {
+			"work": [
+				{
+					"component": "block.stat",
+					"props": {
+						"value": "7:30",
+						"unit": "am",
+						"label": "Office opens",
+						"footnote": "Monday to Friday"
+					}
+				}
+			],
+			"details": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Show us the leak",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Tell us where you first saw water and whether the tap drips when it is off. We look under the basin and check the fittings.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We explain what we find and put the repair in writing. You decide whether to go ahead.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:workShare": 4
+				}
+			}
+		}
+	},
+	"photograph": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Under the kitchen sink",
+			"lead": "A look at the connections and the space we work in."
+		},
+		"slots": {
+			"work": [
+				{
+					"component": "block.feature",
+					"props": {
+						"title": "The waste trap",
+						"description": "The bend just under the sink.",
+						"image": {
+							"assetId": "@media:harbour-hero",
+							"alt": "Trap and waste pipe below a sink"
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "block.callout",
+					"props": {}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:workShare": 8
+				}
+			}
+		}
+	},
+	"nested": {
+		"props": {
+			"reference": "Leaking taps",
+			"note": "We will check the time and address with you before the visit.",
+			"lead": ""
+		},
+		"slots": {
+			"work": [
+				{
+					"component": "content.checklist",
+					"props": {
+						"heading": "Before the visit",
+						"headingLevel": "h3",
+						"lead": ""
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "block.facts",
+					"props": {}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:workShare": 7
+				}
+			}
+		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "stack",
+			"binding": "rule",
+			"tone": "muted"
+		},
+		"props": {
+			"reference": "Leaking taps",
+			"note": "We will check the time and address with you before the visit."
+		},
+		"slots": {
+			"work": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Show us the leak",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Tell us where you first saw water and whether the tap drips when it is off. We look under the basin and check the fittings.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We explain what we find and put the repair in writing. You decide whether to go ahead.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "Before we arrive",
+						"items": [
+							{
+								"label": "Access",
+								"value": "Leave space around the sink."
+							},
+							{
+								"label": "Parking",
+								"value": "Tell us if a permit is needed."
+							},
+							{
+								"label": "Changes",
+								"value": "Call (555) 010-0142",
+								"link": {
+									"type": "tel",
+									"target": "+15550100142"
+								}
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الزيارة الأولى",
+			"heading": "ماذا يحدث في يوم الزيارة؟",
+			"lead": "ننظر إلى المشكلة معك ونتفق على الخطوة التالية.",
+			"reference": "إصلاح الصنابير",
+			"note": "نؤكد الوقت والعنوان قبل الزيارة."
+		},
+		"slots": {
+			"work": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "أرنا مكان التسرب",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "أخبرنا أين لاحظت الماء لأول مرة. نفحص الصنبور والوصلات أسفل الحوض.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "تغيير الموعد",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "اتصل بالمكتب لتغيير الموعد.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Preparing the ground floor of the building for the first site visit",
+			"eyebrow": "Work to the ground floor kitchen and the two upstairs bathrooms",
+			"lead": "We will walk through each room with the building manager, check the water points and record the work needed on a floor plan.",
+			"reference": "NorthQuayBusinessParkGreaterHarbourBayBuildingFourGroundFloorKitchenAndToilets",
+			"note": "Tell us about other work due to happen at the same time. We may need to change the date so that the kitchen stays in use between visits."
+		},
+		"slots": {
+			"work": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Show us the leak",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Tell us where you first saw water and whether the tap drips when it is off. We look under the basin and check the fittings.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We explain what we find and put the repair in writing. You decide whether to go ahead.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Show us the leak",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Tell us where you first saw water and whether the tap drips when it is off. We look under the basin and check the fittings.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We explain what we find and put the repair in writing. You decide whether to go ahead.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "HouseAndBuildingManagementContactDetailsForLongCopy",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Let the person who opens the building know when we are due.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"binding": "tear"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:workShare": 8
+				}
+			}
+		}
+	},
+	"overrides": {
+		"props": {
+			"reference": "Leaking taps",
+			"note": "We will check the time and address with you before the visit."
+		},
+		"slots": {
+			"work": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Show us the leak",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Tell us where you first saw water and whether the tap drips when it is off. We look under the basin and check the fittings.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We explain what we find and put the repair in writing. You decide whether to go ahead.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "Before we arrive",
+						"items": [
+							{
+								"label": "Access",
+								"value": "Leave space around the sink."
+							},
+							{
+								"label": "Parking",
+								"value": "Tell us if a permit is needed."
+							},
+							{
+								"label": "Changes",
+								"value": "Call (555) 010-0142",
+								"link": {
+									"type": "tel",
+									"target": "+15550100142"
+								}
+							}
+						]
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:workShare": 6
+				}
+			},
+			"paper": {
+				"base": {
+					"background": {
+						"token": "color.surface-alt"
+					},
+					"color": {
+						"token": "color.text"
+					}
+				}
+			},
+			"reference": {
+				"base": {
+					"background": {
+						"token": "color.brand"
+					},
+					"color": {
+						"token": "color.on-brand"
+					}
+				}
+			}
+		}
+	},
+	"page-title": {
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Request a visit",
+			"heading": "Talk us through the repair",
+			"reference": "Office hours",
+			"lead": ""
+		},
+		"slots": {
+			"work": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Show us the leak",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Tell us where you first saw water and whether the tap drips when it is off. We look under the basin and check the fittings.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We explain what we find and put the repair in writing. You decide whether to go ahead.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "block.callout",
+					"props": {
+						"headingLevel": "h2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"binding": "rule"
+		}
+	},
+	"slot-stress": {
+		"props": {
+			"heading": "Use the job sheet",
+			"eyebrow": "",
+			"lead": ""
+		},
+		"slots": {
+			"work": [
+				{
+					"component": "block.feature"
+				},
+				{
+					"component": "block.stat"
+				},
+				{
+					"component": "block.callout"
+				}
+			],
+			"details": [
+				{
+					"component": "block.facts"
+				},
+				{
+					"component": "block.download"
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:workShare": 8
+				}
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}
