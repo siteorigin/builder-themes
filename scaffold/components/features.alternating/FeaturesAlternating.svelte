@@ -56,7 +56,7 @@
 					{@const pictureFirst = item.side === 'start'}
 					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
 						{#if pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							<figure class={['alternating__frame', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}><SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></figure>
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
@@ -67,7 +67,7 @@
 							{/if}
 						</div>
 						{#if !pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							<figure class={['alternating__frame', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}><SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></figure>
 						{/if}
 					</li>
 				{/each}
@@ -110,7 +110,7 @@
 			flex: var(--alternating-split) 1 0;
 			min-width: 0;
 		}
-		:where(.alternating__row) :global(:where(.alternating__picture)) {
+		:where(.alternating__row > .alternating__frame) {
 			flex: calc(12 - var(--alternating-split)) 1 0;
 			min-width: 0;
 		}

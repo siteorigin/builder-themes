@@ -257,7 +257,9 @@ describe("Foundation's splits on the site grid", () => {
     };
     for (const [id, [part, key, variable, value, sizing]] of Object.entries(defaults)) {
       expect(cssVariable(component(id), part, variable), id).toMatchObject({ id: key, default: value });
-      expect((component(id).handles ?? []).map((h) => [h.variable, (h as { sizing?: string }).sizing]), id).toEqual(sizing ? [[key, sizing]] : []);
+      // Features grid has a second one: the heading beside its supporting text, in the layouts that set them over the cards.
+      const also = id === 'features.grid' ? [['introHeadingShare', 'space']] : [];
+      expect((component(id).handles ?? []).map((h) => [h.variable, (h as { sizing?: string }).sizing]), id).toEqual(sizing ? [[key, sizing], ...also] : []);
       for (const axis of ['proportions', 'ratio']) expect(Object.keys(component(id).variantAxes ?? {}), `${id} ${axis}`).not.toContain(axis);
       expect(style(id), id).toMatch(new RegExp(`\\{ ${variable}: ${value};`));
     }

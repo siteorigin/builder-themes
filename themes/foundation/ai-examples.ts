@@ -9,16 +9,16 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'hero-centered-trade',
     componentId: 'hero.centered',
     keywords: ['home', 'homepage', 'hero', 'landing', 'banner', 'headline', 'site', 'website'],
-    description: 'Home page opening for a local trade business',
-    props: { eyebrow: 'Family-run since 1998', heading: 'Plumbing you can set your watch by', lead: 'Same-day repairs and honest quotes across the Harbor district.', primaryLabel: 'Book a visit', primaryLink: '/contact/', secondaryLabel: 'See services', secondaryLink: '/services/', note: 'Call-outs from 7 am, six days a week. The quote is the price.' }
+    description: 'Home page opening for a local trade business: one question, and one way to answer it',
+    props: { eyebrow: '', heading: 'What is dripping?', lead: 'Tell us which room, and whether it keeps you awake. We mend taps, pipes and boilers.', primaryLabel: 'Tell us about it', primaryLink: '/contact/', note: '' }
   },
   {
     id: 'hero-split-studio',
     componentId: 'hero.split',
     keywords: ['hero', 'image', 'photo', 'studio', 'portfolio', 'landing'],
-    description: 'Opening section with an image beside the headline',
-    variant: 'muted',
-    props: { eyebrow: 'Interior design', heading: 'Rooms that work as well as they look', lead: 'We plan, source and install calm, durable interiors.', primaryLabel: 'Start a project', primaryLink: '/contact/', image: NO_IMAGE }
+    description: 'Opening section with one telling picture first and the headline on a dark ground beside it',
+    variants: { layout: 'media-start', tone: 'inverse' },
+    props: { eyebrow: '', heading: 'Open the drawer before you buy it', lead: 'We make kitchen cupboards. One drawer comes to your house first, to fill and slam.', primaryLabel: 'Ask for a drawer', primaryLink: '/contact/', image: NO_IMAGE }
   },
   {
     id: 'hero-screenshot-booking',

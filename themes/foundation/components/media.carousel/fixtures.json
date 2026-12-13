@@ -1,0 +1,93 @@
+{
+	"every-handle": {
+		"props": {
+			"eyebrow": "Pictures",
+			"heading": "A week in the workshop",
+			"lead": "",
+			"slides": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:studio",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "The drawing table by the north window, where every project starts"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:kitchen",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "A kitchen on its first morning"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:reading",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "Reading corner"
+				},
+				{
+					"id": "d",
+					"image": {
+						"assetId": "@media:dining",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "Lunch, set for six"
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "4rem",
+					"minHeight": "34rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "62rem",
+					"gap": "1.75rem"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "40rem",
+					"gap": "1.75rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "36rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"slide": {
+				"base": {
+					"paddingBlock": "1.25rem",
+					"paddingInline": "1.25rem"
+				}
+			},
+			"figure": {
+				"base": {
+					"rowGap": "1.75rem"
+				}
+			},
+			"image": {
+				"base": {
+					"aspectRatio": "4/3"
+				}
+			}
+		}
+	}
+}

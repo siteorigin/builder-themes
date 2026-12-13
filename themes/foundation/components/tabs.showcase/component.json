@@ -287,75 +287,82 @@
 							]
 						},
 						{
-							"kind": "repeat",
-							"id": "md-tabs",
-							"list": "tabs",
+							"kind": "element",
+							"id": "showcase",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "list",
-									"tag": "div",
+									"kind": "repeat",
+									"id": "md-tabs",
+									"list": "tabs",
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-tab",
-											"tag": "dt",
+											"id": "list",
+											"tag": "div",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
+													"kind": "element",
+													"id": "md-tab",
+													"tag": "dt",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-label",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															}
+														}
+													]
 												}
 											]
-										}
-									]
-								},
-								{
-									"kind": "element",
-									"id": "panels",
-									"tag": "div",
-									"children": [
+										},
 										{
 											"kind": "element",
-											"id": "md-panel",
+											"id": "panels",
 											"tag": "div",
-											"shownWhenChosen": true,
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-heading",
-													"tag": "h3",
-													"text": {
-														"$item": "heading"
-													},
-													"when": {
-														"$item": "heading"
-													},
-													"itemHeading": true
-												},
-												{
-													"kind": "rich",
-													"id": "md-copy",
-													"text": {
-														"$item": "copy"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "md-action",
-													"link": {
-														"$item": "actionLink"
-													},
-													"label": {
-														"$item": "actionLabel"
-													},
-													"appearance": "text",
-													"when": {
-														"$item": "actionLabel"
-													}
+													"kind": "element",
+													"id": "panel",
+													"tag": "div",
+													"shownWhenChosen": true,
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-heading",
+															"tag": "h3",
+															"text": {
+																"$item": "heading"
+															},
+															"when": {
+																"$item": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "rich",
+															"id": "panelCopy",
+															"text": {
+																"$item": "copy"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-action",
+															"link": {
+																"$item": "actionLink"
+															},
+															"label": {
+																"$item": "actionLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "actionLabel"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -412,12 +419,28 @@
 				"maxWidth"
 			]
 		},
+		"showcase": {
+			"nodeId": "showcase",
+			"label": "Tabs and panels",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"list": {
 			"nodeId": "list",
 			"label": "Tab list",
 			"styleControls": [
 				"gap",
 				"justify"
+			]
+		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Tab",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"panels": {
@@ -459,6 +482,21 @@
 					]
 				}
 			}
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Panel",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"panelCopy": {
+			"nodeId": "panelCopy",
+			"label": "Panel text",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",

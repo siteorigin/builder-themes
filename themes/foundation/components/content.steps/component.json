@@ -162,43 +162,50 @@
 					"children": [
 						{
 							"kind": "element",
-							"id": "intro",
+							"id": "introSide",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
 								}
 							]
 						},
 						{
 							"kind": "element",
-							"id": "md-steps",
+							"id": "list",
 							"tag": "ol",
 							"children": [
 								{
@@ -208,7 +215,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-step-item",
+											"id": "step",
 											"tag": "li",
 											"children": [
 												{
@@ -268,7 +275,34 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of ten columns the heading takes beside the steps in the Split layout, from desktop up; the steps take the rest.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide steps"
+						},
+						{
+							"value": 5,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"introSide": {
+			"nodeId": "introSide",
+			"label": "Heading side",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -296,6 +330,19 @@
 				"maxWidth"
 			]
 		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": []
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "steps"
+		},
 		"marker": {
 			"nodeId": "marker",
 			"label": "Marker",
@@ -320,7 +367,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -344,6 +392,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"introSide",
+				"list"
+			],
+			"of": 10,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

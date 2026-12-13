@@ -167,12 +167,15 @@ describe('a release entered in the index', () => {
     expect(s.release.compatibility.app).toEqual({ min: '0.1.0' });
     expect(s.release.offers.siteKits.map((k) => k.id)).toEqual(['business', 'studio', 'journal']);
     const pages = s.release.offers.siteKits.reduce((n, k) => n + k.pages.length, 0);
-    // A desktop and a phone cover of every page, in the kit's own style (no variation) and in each other style.
+    // A desktop and a phone cover of every page, in the kit's own style (no variation) and in each other style: never
+    // again in the style the kit is made in.
     const styles = [undefined, ...s.release.offers.styleVariations.map((v) => v.id)];
-    expect(styles).toEqual([undefined, 'night', 'terracotta', 'mono', 'harbour']);
-    expect(s.release.offers.covers).toHaveLength(pages * 2 * styles.length);
+    expect(styles).toEqual([undefined, 'night', 'dusk', 'terracotta', 'mono', 'harbour']);
+    expect(s.release.offers.siteKits.map((k) => k.variation)).toEqual([undefined, 'dusk', 'harbour']);
+    const drawnIn = (kit: { variation?: string }) => styles.filter((v) => v === undefined || v !== kit.variation);
+    expect(s.release.offers.covers).toHaveLength(s.release.offers.siteKits.reduce((n, k) => n + k.pages.length * 2 * drawnIn(k).length, 0));
     for (const kit of s.release.offers.siteKits)
-      for (const variation of styles)
+      for (const variation of drawnIn(kit))
         for (const page of kit.pages)
           for (const viewport of ['desktop', 'phone'])
             expect(
@@ -218,8 +221,8 @@ describe('a release entered in the index', () => {
     await expect(stage(run.dir)).rejects.toThrow(/has no desktop cover of its Home page \(home\): build it/);
     write({ ...list, covers: list.covers.filter((c: KitCover) => !(c.variation === 'mono' && c.page === 'about')) });
     await expect(stage(run.dir)).rejects.toThrow(/no desktop or phone cover of its About page \(about\) in the Monochrome style \(mono\)/);
-    write({ ...list, covers: [{ ...list.covers[0], variation: 'dusk' }, ...list.covers.slice(1)] });
-    await expect(stage(run.dir)).rejects.toThrow(/in the style "dusk", which is not one of the theme's other style variations/);
+    write({ ...list, covers: [{ ...list.covers[0], variation: 'fog' }, ...list.covers.slice(1)] });
+    await expect(stage(run.dir)).rejects.toThrow(/in the style "fog", which is not one of the theme's other style variations/);
     write({ ...list, covers: [...list.covers, list.covers[0]] });
     await expect(stage(run.dir)).rejects.toThrow(/lists two desktop covers of business\/home/);
     write({ ...list, covers: [{ ...list.covers[0], height: list.covers[0].height + 1 }, ...list.covers.slice(1)] });
@@ -343,7 +346,7 @@ describe('the index', () => {
     // Every cover as the app reads it back, its style with it: the kit's own (none) and each other style variation.
     const covers = read.index.themes[0].releases[0].offers.covers;
     expect(covers).toEqual(s.release.offers.covers);
-    expect([...new Set(covers.map((c) => c.variation))]).toEqual([undefined, 'night', 'terracotta', 'mono', 'harbour']);
+    expect([...new Set(covers.map((c) => c.variation))]).toEqual([undefined, 'night', 'dusk', 'terracotta', 'mono', 'harbour']);
   });
 
   /** A version above the theme's own, for a later release. */

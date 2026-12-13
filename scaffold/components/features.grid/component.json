@@ -224,33 +224,54 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "introSplit",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "introHeading",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "introCopy",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						}
+					]
 				},
 				{
 					"kind": "element",
@@ -329,7 +350,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the cards in the sticky-split layout, from tablet up; the cards take the rest.",
+					"description": "How many of twelve columns the pinned heading takes beside the cards in the Heading pinned beside cards layout, from tablet up; the cards take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -358,6 +379,49 @@
 				"gap"
 			]
 		},
+		"introSplit": {
+			"nodeId": "introSplit",
+			"label": "Heading and supporting text",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"introHeadingShare": {
+					"css": "--features-intro-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the supporting text above the cards, from desktop up; the text takes the rest. The sticky split keeps them stacked.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"introHeading": {
+			"nodeId": "introHeading",
+			"label": "Heading side",
+			"styleControls": []
+		},
+		"introCopy": {
+			"nodeId": "introCopy",
+			"label": "Supporting text side",
+			"styleControls": []
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -384,7 +448,8 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns"
+				"gridAutoColumns",
+				"columnGap"
 			]
 		},
 		"card": {
@@ -455,6 +520,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and supporting text",
+			"part": "introSplit",
+			"variable": "introHeadingShare",
+			"between": [
+				"introHeading",
+				"introCopy"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

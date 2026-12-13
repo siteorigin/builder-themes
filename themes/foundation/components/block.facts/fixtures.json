@@ -297,5 +297,78 @@
         }
       ]
     }
+  },
+  "every-handle": {
+    "props": {
+      "heading": "Opening hours",
+      "items": [
+        {
+          "label": "Monday to Thursday",
+          "value": "8am – 8pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Friday",
+          "value": "8am – 5pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Saturday",
+          "value": "9am – 1pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Sunday",
+          "value": "Closed",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Emergencies",
+          "value": "+1 555 0177",
+          "link": {
+            "type": "tel",
+            "target": "+15550177"
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "paddingInline": "2rem",
+          "gap": "1.75rem",
+          "maxWidth": "26rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "list": {
+        "base": {
+          "columnGap": "2.5rem"
+        }
+      },
+      "row": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "gap": "1.75rem"
+        }
+      }
+    }
   }
 }

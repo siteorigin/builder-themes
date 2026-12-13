@@ -41,6 +41,13 @@ export const FOUNDATION_CONTRAST_PAIRS: ContrastPair[] = [
   // A field's edge is its text at 55% (the contact form's and the shop search's), its only boundary at rest: 3:1.
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `field-edge-${bg.slice(6)}`, use: `Edges of fields on ${label}`, fg: 'color.text', bg, opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
+  // Text on the picture surround: a featured post's card, and a hero on a soft background, which takes its color.
+  { id: 'mat-text', use: 'Text on the picture surround', fg: 'color.text', bg: 'color.mat', state: 'rest', group: 'text' },
+  { id: 'mat-muted', use: 'Quiet text on the picture surround', fg: 'color.text', bg: 'color.mat', opacity: 0.82, state: 'rest', group: 'text', fixable: false },
+  // A form on it: a form block's Picture surround tone.
+  { id: 'mat-field-edge', use: 'Edges of fields on the picture surround', fg: 'color.text', bg: 'color.mat', opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 },
+  { id: 'mat-brand', use: 'Brand-colored labels on the picture surround', fg: 'color.brand', bg: 'color.mat', state: 'rest', group: 'brand-text', fixable: false },
+  { id: 'mat-focus', use: 'Keyboard focus outline on the picture surround', fg: 'color.focus', bg: 'color.mat', state: 'rest', group: 'focus', fixable: false, min: 3 },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },

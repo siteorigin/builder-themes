@@ -43,10 +43,44 @@
 	} = $props();
 
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	// The featured layout sets the newest entry apart, beside the others.
+	const apart = $derived(variant_layout === 'featured' && entries.length > 1);
 	const pictured = $derived(variant_layout !== 'text');
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 </script>
+
+{#snippet card(item)}
+	<article class={['posts__card', so_o?.card]}>
+		{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
+		<div class={['posts__body', so_o?.cardBody]}>
+			{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+			<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+			{#if dated(item) || authored(item)}
+				<p class={['posts__meta', so_o?.cardMeta]}>
+					{#if dated(item)}
+						{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+					{/if}
+					{#if authored(item)}<span>{item.byline}</span>{/if}
+				</p>
+			{/if}
+			{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+			{#if showReadMore && has(readMoreLabel)}
+				<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
+			{/if}
+		</div>
+	</article>
+{/snippet}
+
+{#snippet list(shown)}
+	<ul class={['posts__list', so_o?.list]}>
+		{#each shown as item (item.id)}
+			<li class="posts__item">
+				{@render card(item)}
+			</li>
+		{/each}
+	</ul>
+{/snippet}
 
 <section
 	class={[
@@ -68,31 +102,14 @@
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
 		{#if entries.length > 0}
-			<ul class={['posts__list', so_o?.list]}>
-				{#each entries as item (item.id)}
-					<li class="posts__item">
-						<article class={['posts__card', so_o?.card]}>
-							{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
-							<div class={['posts__body', so_o?.cardBody]}>
-								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
-								{#if dated(item) || authored(item)}
-									<p class={['posts__meta', so_o?.cardMeta]}>
-										{#if dated(item)}
-											{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
-										{/if}
-										{#if authored(item)}<span>{item.byline}</span>{/if}
-									</p>
-								{/if}
-								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-								{#if showReadMore && has(readMoreLabel)}
-									<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
-								{/if}
-							</div>
-						</article>
-					</li>
-				{/each}
-			</ul>
+			{#if apart}
+				<div class={['posts__spread', so_o?.spread]}>
+					<div class={['posts__lead-story', so_o?.leadStory]}>{@render card(entries[0])}</div>
+					<div class={['posts__index-side', so_o?.indexSide]}>{@render list(entries.slice(1))}</div>
+				</div>
+			{:else}
+				{@render list(entries)}
+			{/if}
 		{/if}
 	</div>
 </section>
@@ -101,8 +118,8 @@
 	/*
 	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
 	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * section, so the block paints that ground under them. Besides the splits the
+	 * contract declares (below), the only styles a plain template has: everything else is the theme's to design.
 	 */
 	:where(.posts--tone-default) {
 		background-color: var(--so-color-background);
@@ -115,5 +132,43 @@
 	:where(.posts--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/*
+	 * The spread's split: how many of twelve columns the featured entry takes beside the others. And the card's: how
+	 * many of ten its picture takes beside its text, in the layouts that set them side by side.
+	 */
+	:where(.posts__spread) {
+		--posts-split: 8;
+	}
+	:where(.posts__card) {
+		--posts-card-split: 4;
+	}
+	@media (min-width: 768px) {
+		:where(.posts__spread) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.posts__spread > .posts__lead-story) {
+			grid-column: span var(--posts-split);
+			min-width: 0;
+		}
+		:where(.posts__spread > .posts__index-side) {
+			grid-column: span calc(12 - var(--posts-split));
+			min-width: 0;
+		}
+		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) :where(.posts__card) {
+			display: flex;
+		}
+		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) :where(.posts__card) :global(:where(.posts__image)) {
+			flex: 0 0 calc(100% * var(--posts-card-split) / 10);
+			min-width: 0;
+		}
+		:where(.posts--layout-image-right) :global(:where(.posts__image)) {
+			order: 1;
+		}
+		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) :where(.posts__card > .posts__body) {
+			flex: 1 1 0;
+			min-width: 0;
+		}
 	}
 </style>

@@ -635,5 +635,161 @@
         }
       ]
     }
+  },
+  "every-handle": {
+    "props": {
+      "featured": {
+        "title": "One designer, start to finish",
+        "description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
+        "image": {
+          "assetId": "@media:studio",
+          "alt": "A designer's desk with fabric and tile samples"
+        },
+        "linkLabel": "Meet the designers",
+        "link": {
+          "type": "url",
+          "target": "https://example.com/about"
+        }
+      },
+      "items": [
+        {
+          "title": "Fixed fees",
+          "description": "Each stage is priced before it starts, so the figure you agree is the figure you pay.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Drawings any builder can price",
+          "description": "Measured plans and elevations that are yours to keep, whether or not we manage the build.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Kitchens",
+          "description": "Joinery and worktops drawn to the millimetre.",
+          "image": {
+            "assetId": "@media:kitchen",
+            "alt": "A finished oak kitchen"
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Bedrooms",
+          "description": "Wardrobes built into the awkward corners.",
+          "image": {
+            "assetId": "@media:bedroom",
+            "alt": "A calm bedroom with built-in wardrobes"
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Reading rooms",
+          "description": "Shelving and lighting for the room you read in.",
+          "image": {
+            "assetId": "@media:reading",
+            "alt": "A reading corner with shelves and a lamp"
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "gap": "1.75rem"
+        }
+      },
+      "intro": {
+        "base": {
+          "maxWidth": "40rem",
+          "gap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "grid": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "featured": {
+        "base": {
+          "minHeight": "26rem"
+        }
+      },
+      "featuredBody": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "featuredText": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "featuredImage": {
+        "base": {
+          "minHeight": "16rem"
+        }
+      },
+      "cardBody": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "cardText": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "cardImage": {
+        "base": {
+          "aspectRatio": "4/3"
+        }
+      }
+    }
   }
 }

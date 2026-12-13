@@ -820,5 +820,160 @@
         }
       }
     }
+  },
+  "every-handle": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price."
+                }
+              ]
+            }
+          ],
+          "actionLabel": "See recent projects",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/projects"
+          },
+          "image": {
+            "assetId": "@media:studio",
+            "alt": "Material samples and drawings spread across a studio table"
+          }
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach."
+                }
+              ]
+            }
+          ],
+          "actionLabel": "",
+          "actionLink": {
+            "type": "none",
+            "target": ""
+          },
+          "image": {
+            "assetId": "@media:kitchen",
+            "alt": "A calm kitchen with timber cabinets and a stone worktop"
+          }
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+                }
+              ]
+            }
+          ],
+          "actionLabel": "",
+          "actionLink": {
+            "type": "none",
+            "target": ""
+          },
+          "image": {
+            "assetId": "@media:reading",
+            "alt": "A reading corner with an armchair and shelves of books"
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "gap": "1.75rem"
+        }
+      },
+      "intro": {
+        "base": {
+          "maxWidth": "40rem",
+          "gap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "showcase": {
+        "base": {
+          "rowGap": "1.75rem"
+        }
+      },
+      "list": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "tab": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "panels": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "panel": {
+        "base": {
+          "rowGap": "1.75rem"
+        }
+      },
+      "panelCopy": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "frame": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "image": {
+        "base": {
+          "aspectRatio": "4/3"
+        }
+      }
+    }
   }
 }

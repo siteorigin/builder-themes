@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Services grid: cards in one bordered panel, ruled off from each other by hairlines, their icon, title, text and
-	 * link lined up row by row across the panel. Options give two, three or four columns, or the heading pinned beside a
+	 * Services grid: open columns on the section's own ground, each hung from one hairline, their icon, title, text and
+	 * link lined up row by row across the grid. Options give two, three or four columns, or the heading pinned beside a
 	 * single column of cards as they scroll past. A card's own picture (a logo, an app icon or a thumbnail) takes the
 	 * icon's place in its own colours.
 	 */
@@ -38,7 +38,12 @@
 	 * Any other stands as a mark of one height in every card: a square app icon or logo, a portrait, a wordmark or
 	 * banner far wider than tall, or one whose size is unknown.
 	 */
-	const wide = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
+	const landscape = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
+	/** Among photographs an upright one is a photograph too, not a mark: it is cropped to the shape its neighbours have. */
+	const upright = (image) => Number(image?.width) >= 320 && Number(image?.height) >= Number(image?.width) * 1.15 && Number(image?.height) <= Number(image?.width) * 2;
+	const photographs = $derived(items.some((item) => landscape(item.image)));
+	const cropped = (image) => photographs && upright(image);
+	const wide = (image) => landscape(image) || cropped(image);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -50,21 +55,31 @@
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['features__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
+				<div class={['features__intro-split', so_o?.introSplit]}>
+					{#if has(eyebrow) || has(heading)}
+						<div class={['features__intro-title', so_o?.introHeading]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+							{/if}
+						</div>
+					{/if}
+					{#if has(lead)}
+						<div class={['features__intro-copy', so_o?.introCopy]}>
+							<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>
+						</div>
+					{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(items)}
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', 'so-surface', so_o?.card, so_oi?.[item.id]?.card]}>
-						<div class="features__mark">
+					<li class={['features__card', !has(item.image) && 'features__card--icon', so_o?.card, so_oi?.[item.id]?.card]}>
+						<div class={['features__mark', has(item.image) && wide(item.image) && 'features__mark--wide']}>
 							{#if has(item.image)}
 								{#if wide(item.image)}
-									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', cropped(item.image) && 'features__image--cropped', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								{:else}
 									<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								{/if}
@@ -118,6 +133,23 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
+	/* The heading and the supporting text, stacked as the intro spaces them. Above a row of cards on a desktop they sit
+	   side by side: the split is how many of twelve columns the heading takes. */
+	.features__intro-split {
+		--features-intro-split: 7;
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+	}
+	.features__intro-title {
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+		min-width: 0;
+	}
+	.features__intro-copy {
+		min-width: 0;
+	}
 	.features__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -155,15 +187,11 @@
 		opacity: 0.78;
 	}
 
-	/* One light panel; each card draws the hairlines on its far sides and pulls the next one over them, so the panel's
-	   own border is the only edge on the outside. */
+	/* No panel and no fill: the services read as the columns of one printed page. */
 	.features__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		overflow: hidden;
-		border: var(--so-border-default);
-		border-radius: var(--so-radius-lg);
-		background: var(--so-color-surface);
+		gap: var(--so-space-xl) var(--so-space-2xl);
 	}
 	/* The card's four rows line up with its neighbours' across the panel. */
 	.features__card {
@@ -172,12 +200,21 @@
 		grid-template-rows: subgrid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		margin-block-end: -1px;
-		margin-inline-end: -1px;
-		padding: var(--so-space-lg);
-		border-block-end: var(--so-border-default);
-		border-inline-end: var(--so-border-default);
-		color: var(--so-color-text);
+		row-gap: 0;
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	}
+	/* In one column there is no neighbour to line up with, so each card is as tall as its words. */
+	@media (max-width: 767.98px) {
+		.features__card {
+			grid-row: auto;
+			grid-template-rows: none;
+		}
+	}
+	/* A wide picture is edge enough: no line over it. */
+	.features__card:where(:not(.features__card--icon):has(.features__mark--wide)) {
+		padding-block-start: 0;
+		border-block-start: 0;
 	}
 	.features__mark {
 		display: flex;
@@ -185,6 +222,9 @@
 		margin-block-end: var(--so-space-md);
 		font-size: var(--so-text-h3-size);
 		color: var(--so-color-brand);
+	}
+	:where(.features--tone-inverse) .features__mark {
+		color: var(--so-color-accent);
 	}
 	/* A card's own picture keeps its colours, untouched by the icon's tint, and never stretches: a mark stands 3rem tall
 	   at its own width, and a wide picture runs the card's width at its own height. */
@@ -197,7 +237,18 @@
 	:where(.features__mark) :global(.features__image--wide) {
 		width: 100%;
 		height: auto;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	:where(.features__mark) :global(.features__image--cropped) {
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+	/* Side by side, photographs of different shapes are cut to one, so the titles under them start on one line. */
+	@media (min-width: 768px) {
+		:where(.features__mark) :global(.features__image--wide) {
+			aspect-ratio: 4 / 3;
+			object-fit: cover;
+		}
 	}
 	.features__title {
 		font-family: var(--so-text-h3-family);
@@ -212,6 +263,10 @@
 		max-width: 30em;
 		color: var(--so-color-muted);
 	}
+	:where(.features--tone-inverse) .features__text {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
 	:where(.features__card) :global(.features__link) {
 		justify-content: start;
 		width: fit-content;
@@ -220,12 +275,31 @@
 		text-align: start;
 	}
 
+	/* On a phone an icon stands beside its title and the description runs under both. */
+	@media (max-width: 767.98px) {
+		.features__inner {
+			gap: var(--so-space-xl);
+		}
+		.features__grid {
+			row-gap: var(--so-space-lg);
+		}
+		.features__card:where(.features__card--icon) {
+			grid-template-columns: auto minmax(0, 1fr);
+			column-gap: var(--so-space-sm);
+		}
+		:where(.features__card--icon) .features__text,
+		:where(.features__card--icon) > :global(.features__link) {
+			grid-column: 1 / -1;
+		}
+		:where(.features__card--icon) .features__mark {
+			height: calc(1em * var(--so-text-h3-line-height));
+			margin-block-end: 0;
+		}
+	}
+
 	@media (min-width: 768px) {
 		.features__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.features__card {
-			padding: var(--so-space-xl);
 		}
 
 		/* Pinned: the heading stays in view beside one column of cards while they scroll past. They lie on the site's
@@ -262,7 +336,25 @@
 		.features__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		.features__lead {
+		/* The title and its lead share one line of the page, the title at the start and the lead over the last columns,
+		   resting on the title's foot. */
+		:where(.features:not(.features--layout-sticky-split)) .features__intro-split {
+			display: grid;
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--features-intro-split) / 12) minmax(0, 1fr);
+			align-items: end;
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.features:not(.features--layout-sticky-split)) .features__intro-copy {
+			grid-column: 2;
+		}
+		/* Alone, the heading keeps a little more room over the cards. */
+		:where(.features:not(.features--layout-sticky-split)) .features__intro-title:where(:only-child:has(> :only-child)) {
+			padding-block-end: var(--so-space-xs);
+		}
+		:where(.features:not(.features--layout-sticky-split)) .features__lead {
+			margin-block: 0 0.4em;
+		}
+		:where(.features--layout-sticky-split) .features__lead {
 			margin-block-start: var(--so-space-md);
 		}
 		:where(.features--layout-two-columns) .features__grid {
@@ -271,8 +363,8 @@
 		:where(.features--layout-four-columns) .features__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		:where(.features--layout-four-columns) .features__card {
-			padding-inline: var(--so-space-lg);
+		:where(.features--layout-four-columns) .features__grid {
+			column-gap: var(--so-space-xl);
 		}
 		:where(.features--layout-sticky-split) .features__grid {
 			grid-template-columns: minmax(0, 1fr);
@@ -281,9 +373,16 @@
 			grid-column: 1 / -1;
 		}
 	}
-	/* In two columns an odd last card takes the whole row, so the panel never shows an empty cell beside it. */
+	/* On a tablet three cards keep to one row of three; any other odd last card takes the whole row of two. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.features__card:where(:last-child:nth-child(odd)) {
+		.features__grid:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		:where(.features--layout-sticky-split) .features__grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.features__card:where(:last-child:nth-child(odd):not(:nth-child(3))) {
 			grid-column: 1 / -1;
 		}
 	}

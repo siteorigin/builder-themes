@@ -32,10 +32,14 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
+	const pictured = $derived(Boolean(image?.src || so_text));
+	const worded = $derived(has(heading) && (has(body) || has(points) || has(actionLabel) || has(linkLabel)));
 </script>
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !pictured && 'media--words', !pictured && worded && 'media--split', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
@@ -66,9 +70,11 @@
 				</div>
 			{/if}
 		</div>
-		<figure class={['media__frame', so_o?.frame]}>
-			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw" class={['media__image', so_o?.media]} />
-		</figure>
+		{#if pictured}
+			<figure class={['media__frame', so_o?.frame]}>
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw" class={['media__image', so_o?.media]} />
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -82,6 +88,7 @@
 		color: var(--so-color-text);
 	}
 	.media:where(.media--tone-muted) {
+		--media-mat: var(--so-color-mat-soft, var(--so-color-mat, var(--so-color-surface-alt)));
 		background: var(--so-color-surface-alt);
 	}
 	.media:where(.media--tone-inverse) {
@@ -198,19 +205,19 @@
 		text-align: start;
 	}
 
-	/* A faint frame of the text colour round the picture, its corners nested inside the frame's. */
+	/* The theme's coloured surround, the picture inset in it as a framer mats a print. */
 	.media__frame {
 		min-width: 0;
-		padding: var(--so-space-xs);
-		border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-		border-radius: var(--so-radius-lg);
-		background: color-mix(in srgb, currentColor 4%, transparent);
-		box-shadow: var(--so-shadow-md);
+		padding: var(--so-space-mat, var(--so-space-lg));
+		border: var(--so-border-mat, 0 solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: var(--media-mat, var(--so-color-mat, var(--so-color-surface-alt)));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 	}
 	:where(.media__frame) :global(.media__image) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 
 	/* From tablet the copy and the picture sit on the site's grid, a grid gutter between its columns, each across all of
@@ -248,6 +255,15 @@
 	   layout puts it last, and the copy the rest, a grid gutter apart, so both edges fall on the page's grid lines. The
 	   picture's share is rounded once to whole columns, never all of them, and the copy starts on the line after it (or
 	   ends on the line before it), so on any column count the two fill one row (a one-column site splits in halves). */
+	/* Stacked, the side the picture takes is its place in the reading too: first, unless the layout puts it last. */
+	@media (max-width: 1023.98px) {
+		:where(.media:not(.media--layout-media-end)) .media__frame {
+			grid-row: 1;
+		}
+		:where(.media:not(.media--layout-media-end)) .media__content {
+			grid-row: 2;
+		}
+	}
 	@media (min-width: 1024px) {
 		.media__inner {
 			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
@@ -269,6 +285,46 @@
 		}
 		:where(.media--layout-media-end) .media__content {
 			grid-column: 1 / var(--media-line);
+		}
+		/* The surround is heavy: the words stand a step further off it than a grid gutter. */
+		.media__content {
+			padding-inline-start: var(--so-space-xl);
+		}
+		:where(.media--layout-media-end) .media__content {
+			padding-inline: 0 var(--so-space-xl);
+		}
+	}
+
+	/* With no picture the copy has the whole row: from desktop its heading to the start, the rest beside it. */
+	@media (min-width: 1024px) {
+		.media__inner:where(.media--words *) {
+			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
+		}
+		.media__content:where(.media--words *) {
+			grid-column: 1 / -1;
+			padding-inline: 0;
+		}
+		.media__content:where(.media--split *) {
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-template-rows: auto auto auto 1fr;
+		}
+		:where(.media--split) .media__eyebrow {
+			grid-area: 1 / 1 / 2 / -1;
+		}
+		:where(.media--split) .media__heading {
+			grid-area: 2 / 1 / 5 / var(--media-line);
+			padding-inline-end: var(--so-space-lg);
+		}
+		:where(.media--split .media__content) :global(.media__body) {
+			grid-area: 2 / var(--media-line) / 3 / -1;
+			margin-block-start: 0;
+		}
+		:where(.media--split) .media__points {
+			grid-area: 3 / var(--media-line) / 4 / -1;
+		}
+		:where(.media--split) .media__actions {
+			grid-area: 4 / var(--media-line) / 5 / -1;
 		}
 	}
 </style>

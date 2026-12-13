@@ -10,11 +10,11 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		quote = 'We had a narrow terrace and no idea what to do with the back room. After the site visit we had a plan and a fixed fee, and ten weeks later a kitchen we actually cook in.',
-		name = 'Amelia Hart',
-		role = 'Kitchen and dining room, Ashford',
+		quote = 'Put one client’s words here: what they asked for, what changed, and what they would tell a friend.',
+		name = 'Client name',
+		role = 'Project or role',
 		portrait = null,
-		initials = 'AH',
+		initials = '',
 		sourceLabel = '',
 		sourceLink = null,
 		disclosure = 'A sample testimonial: replace it with a client’s own words, used with their permission.',

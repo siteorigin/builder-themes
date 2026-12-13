@@ -697,5 +697,96 @@
         }
       ]
     }
+  },
+  "every-handle": {
+    "props": {
+      "eyebrow": "Programme",
+      "heading": "Agenda",
+      "lead": "All talks are in the main hall and are recorded.",
+      "items": [
+        {
+          "time": "8:30",
+          "title": "Registration and coffee",
+          "place": "Foyer"
+        },
+        {
+          "time": "9:15–9:30",
+          "title": "Welcome",
+          "details": "Housekeeping and the day ahead."
+        },
+        {
+          "time": "9:30–10:15",
+          "title": "Opening talk: what a small museum learned from its visitors"
+        },
+        {
+          "time": "10:30–12:00",
+          "title": "Workshops",
+          "details": "Choose one when you register.",
+          "place": "Rooms 1 to 3"
+        },
+        {
+          "time": "12:00–13:00",
+          "title": "Lunch",
+          "place": "Courtyard"
+        },
+        {
+          "time": "13:00–14:30",
+          "title": "Panel: running events on a small budget"
+        },
+        {
+          "time": "15:00",
+          "title": "Close"
+        }
+      ],
+      "actionLabel": "Register"
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "gap": "1.75rem"
+        }
+      },
+      "intro": {
+        "base": {
+          "maxWidth": "40rem",
+          "gap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "body": {
+        "base": {
+          "maxWidth": "52rem",
+          "rowGap": "1.75rem"
+        }
+      },
+      "item": {
+        "base": {
+          "paddingBlock": "1.25rem"
+        }
+      },
+      "action": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      }
+    }
   }
 }

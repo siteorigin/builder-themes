@@ -66,15 +66,17 @@
 				{#if src}
 					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 				{/if}
-				{#if has(transcript)}
-					<details class="audio__transcript">
-						<summary data-so-text={so_text?.('transcriptLabel')} class={['audio__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
-						<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
-					</details>
-				{/if}
-				{#if download}
-					<SoLink link={download} class={['audio__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
-				{/if}
+				{#if has(transcript) || download}<div class={['audio__extras', so_o?.extras]}>
+					{#if has(transcript)}
+						<details class="audio__transcript">
+							<summary data-so-text={so_text?.('transcriptLabel')} class={['audio__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
+							<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
+						</details>
+					{/if}
+					{#if download}
+						<SoLink link={download} class={['audio__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+					{/if}
+				</div>{/if}
 			</figure>
 		{/if}
 	</div>

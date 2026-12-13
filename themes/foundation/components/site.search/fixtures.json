@@ -74,5 +74,69 @@
       "buttonLabel": "検索",
       "clearLabel": "検索語を消去"
     }
+  },
+  "every-handle": {
+    "props": {
+      "eyebrow": "Journal and projects",
+      "heading": "Find a room, a material or a project",
+      "lead": "Every project write-up and journal note we have published, searchable by the words in it.",
+      "label": "Search for",
+      "placeholder": "Try “oak flooring”",
+      "buttonLabel": "Search"
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "gap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "field": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "gap": "1.75rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "submit": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "results": {
+        "base": {
+          "rowGap": "1.75rem"
+        }
+      },
+      "result": {
+        "base": {
+          "paddingBlockEnd": "1.5rem"
+        }
+      },
+      "excerpt": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      }
+    }
   }
 }

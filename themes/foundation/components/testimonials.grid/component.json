@@ -112,9 +112,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"quote": "We had three builders price the drawings, and their figures came back within two percent of each other. That is what the design fee paid for.",
-					"name": "Amelia Hart",
-					"role": "Homeowner, Ashford",
+					"quote": "Put your strongest quote here: one client, in their own words, on what changed for them once the work was done.",
+					"name": "Client name",
+					"role": "Who they are, and where",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -124,9 +124,9 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "The fee we agreed at the first meeting was the fee on the final invoice.",
-					"name": "Daniel Okafor",
-					"role": "Owner, Copperline Café",
+					"quote": "A second quote, about what you are like to work with.",
+					"name": "Client name",
+					"role": "Who they are, and where",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -136,9 +136,9 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "Eight weeks from the first site visit to final drawings, which is what they told us at the start.",
-					"name": "Priya Raman",
-					"role": "Founder, Fernhill Yoga",
+					"quote": "A third, about a worry the client had at the start and how it turned out.",
+					"name": "Client name",
+					"role": "Who they are, and where",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -148,9 +148,9 @@
 				},
 				{
 					"id": "item-4",
-					"quote": "They asked how we actually cook before drawing a single cupboard. The kitchen works because of it.",
-					"name": "Ruth Avery",
-					"role": "Homeowner, Millbrook",
+					"quote": "A fourth, about one detail they still notice every day.",
+					"name": "Client name",
+					"role": "Who they are, and where",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -160,9 +160,9 @@
 				},
 				{
 					"id": "item-5",
-					"quote": "Calm, organized and honest about what our budget could and could not do.",
-					"name": "Sofia Brennan",
-					"role": "Practice manager, Old Mill Physio",
+					"quote": "A fifth, from a different kind of client to the other four.",
+					"name": "Client name",
+					"role": "Who they are, and where",
 					"source": "",
 					"portrait": {
 						"assetId": null,

@@ -55,11 +55,13 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['product-grid__inner', so_o?.container]}>
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if slot_filters && grid.canSort}{@render slot_filters()}{/if}
+		<div class={['product-grid__intro', so_o?.intro]}>
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+		</div>
+		{#if slot_filters && grid.canSort}<div class={['product-grid__filters', so_o?.filters]}>{@render slot_filters()}</div>{/if}
 		<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if grid.products.length}
 			<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>

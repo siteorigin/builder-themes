@@ -227,16 +227,16 @@
 			</form>
 			<p class="so-search__status" id={uid + '-status'} role="status">{#if status === 'empty'}{emptyMessage || text().searchEmpty}{:else if status === 'searching'}{text().searchSearching}{:else if status === 'failed'}{text().searchFailed}{:else if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{noResultsMessage || text().searchAdvice}{/if}{/if}</p>
 			{#if status === 'done' && found && shown}
-				<ol class="so-search__results" aria-label={fill(text().searchResults, { query: found.words })}>
+				<ol class={['so-search__results', so_o?.results]} aria-label={fill(text().searchResults, { query: found.words })}>
 					{#each found.results as result (result.route)}
-						<li class="so-search__result">
+						<li class={['so-search__result', so_o?.result]}>
 							<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
 							<a class="so-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 								<!-- One span, so the title's words and its marks flow as one line of text inside the link. -->
 								<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
 							</a>
 							{#if result.excerpt.length}
-								<p class="so-search__excerpt" lang={result.lang} dir={result.dir}>
+								<p class={['so-search__excerpt', so_o?.excerpt]} lang={result.lang} dir={result.dir}>
 									{#each result.excerpt as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}
 								</p>
 							{/if}
@@ -250,13 +250,13 @@
 
 <style>
 	/*
-	 * The colours the search box draws in, each from the theme's tokens, so the dark tone (or another theme) retones
-	 * the box by setting these on .so-search.
+	 * One ink does the finding: the box is filled with it, and every word it finds is marked in it. The colours the
+	 * section draws in come from the theme's tokens, so the dark tone (or another theme) retones it by setting these.
 	 */
 	.so-search {
 		--so-search-ink: var(--so-color-text);
 		--so-search-muted: var(--so-color-muted);
-		--so-search-field: var(--so-color-surface);
+		--so-search-field: color-mix(in srgb, var(--so-color-accent) 36%, var(--so-color-surface));
 		/* The box's edge, not a hairline: 3:1 against the field and the section (WCAG 1.4.11). */
 		--so-search-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
 		--so-search-edge-hover: color-mix(in srgb, var(--so-color-text) 80%, transparent);
@@ -292,7 +292,7 @@
 	.so-search:where(.so-search--tone-inverse) {
 		--so-search-ink: var(--so-color-on-inverse);
 		--so-search-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
-		--so-search-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+		--so-search-field: color-mix(in srgb, var(--so-color-accent) 30%, var(--so-color-inverse));
 		--so-search-edge: color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
 		--so-search-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 75%, transparent);
 		background: var(--so-color-inverse);
@@ -302,7 +302,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
-		max-width: var(--so-container-reading);
+		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 	/* The eyebrow sits on the heading; the lead takes a step of its own, larger from desktop. */
@@ -324,12 +324,12 @@
 		color: var(--so-color-accent);
 	}
 	.so-search__heading {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		line-height: var(--so-text-h2-line-height);
-		text-transform: var(--so-text-h2-transform, none);
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		line-height: var(--so-text-h1-line-height);
+		text-transform: var(--so-text-h1-transform, none);
 	}
 	.so-search__lead {
 		max-width: 34em;
@@ -342,7 +342,7 @@
 	}
 	@media (min-width: 1024px) {
 		.so-search__lead {
-			margin-block-start: var(--so-space-md);
+			margin-block-start: var(--so-space-sm);
 		}
 	}
 	/* Measured by its own width, so the submit can give way to an arrow in a narrow column as well as on a phone. */
@@ -368,10 +368,11 @@
 		align-items: center;
 		gap: var(--so-space-2xs);
 		min-width: 0;
-		padding: var(--so-space-2xs);
+		padding: var(--so-space-xs);
 		padding-inline-start: var(--so-space-md);
-		border: 1px solid var(--so-search-edge);
-		border-radius: var(--so-radius-button);
+		border: 0 solid var(--so-search-edge);
+		border-block-end-width: 2px;
+		border-radius: 0;
 		background: var(--so-search-field);
 		cursor: text;
 	}
@@ -388,30 +389,33 @@
 	}
 	.so-search__glass {
 		flex: none;
-		width: 1.125rem;
-		height: 1.125rem;
+		width: clamp(1.125rem, 3cqi, 2rem);
+		height: clamp(1.125rem, 3cqi, 2rem);
 		margin-inline-end: var(--so-space-2xs);
-		color: var(--so-search-muted);
+		color: var(--so-search-ink);
 	}
 	.so-search__input {
 		flex: 1 1 auto;
 		min-width: 0;
-		min-height: 46px;
+		min-height: clamp(3.25rem, 8cqi, 5.5rem);
 		margin: 0;
 		padding-block: 0;
 		padding-inline: var(--so-space-2xs);
 		border: 0;
 		background: transparent;
 		color: var(--so-search-ink);
-		font: inherit;
-		/* design-lint-allow literal-font-size: at least 16px, so phones do not zoom in when the box is tapped */
-		font-size: max(var(--so-text-body-size), 16px);
+		font-family: var(--so-text-h2-family);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		line-height: 1.2;
+		/* design-lint-allow literal-font-size: sized by the box, and never under 20px, so phones do not zoom in when it is tapped */
+		font-size: clamp(1.25rem, 4cqi, 2.5rem);
 	}
 	.so-search__input:where(:focus-visible) {
 		outline: none;
 	}
 	.so-search__input::placeholder {
-		color: var(--so-search-muted);
+		color: color-mix(in srgb, var(--so-search-ink) 84%, var(--so-search-field));
 		opacity: 1;
 	}
 	/* The browsers' own clear cross on a search field: the box has its own, which it can name and ring. */
@@ -431,7 +435,7 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		color: var(--so-search-muted);
+		color: var(--so-search-ink);
 		cursor: pointer;
 	}
 	.so-search__clear-mark {
@@ -464,7 +468,6 @@
 		flex: 0 1 auto;
 		max-width: 40%;
 		min-height: 46px;
-		border-radius: max(0px, calc(var(--so-radius-button) - var(--so-space-2xs) - 1px));
 		box-shadow: none;
 	}
 	.so-search__button:where(:focus-visible) {
@@ -481,6 +484,7 @@
 	/* Under 24rem the label gives way to an arrow in a round button, and stays its name for screen readers. */
 	@container so-search (max-width: 23.99rem) {
 		.so-search__button {
+			flex: none;
 			width: 46px;
 			max-width: none;
 			padding: 0;
@@ -505,27 +509,30 @@
 	}
 	.so-search__status {
 		margin: 0;
+		max-width: 30em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.so-search__status bdi {
+		padding-inline: 0.15em;
+		background: var(--so-search-field);
 	}
 	.so-search__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-md);
 	}
 	.so-search__results {
-		margin-block-start: var(--so-space-md);
+		margin-block-start: var(--so-space-2xl);
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-md);
+		gap: var(--so-space-xl);
 	}
 	.so-search__result {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xs);
-		padding-block-end: var(--so-space-md);
-		border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
-	}
-	/* The last result ends the list: no rule under it to separate it from nothing. */
-	.so-search__result:where(:last-child) {
-		padding-block-end: 0;
-		border-block-end: 0;
 	}
 	/* A title, not prose: no underline at rest, one under the pointer, where the click lands. */
 	.so-search__link {
@@ -534,11 +541,11 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
-		line-height: var(--so-text-h3-line-height);
-		letter-spacing: var(--so-text-h3-tracking);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-thickness: max(1px, 0.0625em);
@@ -561,9 +568,11 @@
 		overflow-wrap: anywhere;
 	}
 	.so-search__mark {
-		background: color-mix(in srgb, var(--so-color-accent) 20%, transparent);
-		color: inherit;
-		border-radius: calc(var(--so-radius-sm) / 3);
+		padding-inline: 0.1em;
+		margin-inline: -0.1em;
+		background: var(--so-search-field);
+		color: var(--so-search-ink);
+		box-decoration-break: clone;
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.so-search__row {

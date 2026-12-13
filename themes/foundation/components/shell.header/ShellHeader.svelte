@@ -106,14 +106,19 @@
 	 * long name starts compact, so it never shows wrapped. The script measures the row once it starts and again
 	 * whenever its width or contents change (see measureFit).
 	 */
-	const crowded = $derived.by(() => {
+	const estimate = $derived.by(() => {
 		const words = (value) => (typeof value === 'string' ? value.trim().length : 0);
 		let width = (nameShown ? words(name) * 12.5 : 0) + (logo?.src ? LOGO_BOXES[logoBox][1] + 10 : 0);
 		if (groups.length) width += 24 + groups.reduce((sum, { item, children }) => sum + words(item?.label) * 8.5 + (children.length ? 30 : 0), 0) + (groups.length - 1) * 24;
 		if (ctaLabel && ctaLink?.href) width += 24 + 32 + words(ctaLabel) * 8.8 + 37;
 		if (searchRoute) width += 32 + 44;
-		return width > 1200;
+		return width;
 	});
+	const crowded = $derived(estimate > 1200);
+	// Wider than a small tablet's row, which is known only there: styles show the menu button first (see the styles).
+	const tight = $derived(estimate > 700);
+	// Longer than a large tablet's row holds, which the styles allow for in the same way.
+	const long = $derived(estimate > 940);
 	// What the row measured as, once the script has measured it: null until then.
 	let fits = $state(null);
 	const compact = $derived(fits === null ? crowded : !fits);
@@ -541,10 +546,10 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} onfocusout={onFocusout} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', fits === null && !compact && 'so-header--unmeasured', fits === null && !compact && tight && 'so-header--tight', fits === null && !compact && long && 'so-header--long', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
-			<div class="so-header__notice-inner">
+			<div class={['so-header__notice-inner', so_o?.noticeInner]}>
 				<p class={['so-header__notice-text', noticeLong && 'so-header__notice-text--long']}>
 					<span>{noticeWords.head}<span class={noticeWords.keep ? 'so-header__notice-last' : undefined}
 							>{noticeWords.last}{#if noticeLinkText}<span class="so-header__notice-dot" aria-hidden="true">·</span>{/if}</span
@@ -571,10 +576,10 @@
 		<!-- The logo and the name are one lockup, the mark level with the name's first line. -->
 		<a class={['so-header__brand', 'so-action', `so-header__brand--${logoBox}`, logo?.src && nameShown && 'so-header__brand--lockup']} href={resolve(home())} aria-label={nameShown || logoAlt ? undefined : name || text().home} lang={nameShown || logoAlt || name ? undefined : textLang('home')}>
 			{#if logo?.src}
-				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={`so-header__logo so-header__logo--${logoBox}`} sizes={logoSizes} eager />
+				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={['so-header__logo', `so-header__logo--${logoBox}`, so_o?.logo]} sizes={logoSizes} eager />
 			{/if}
 			{#if nameShown}
-				<span class={['so-header__name', so_o?.brand]}>{name}</span>
+				<span class={['so-header__name', String(name).trim().length <= 14 && 'so-header__name--short', so_o?.brand]}>{name}</span>
 			{/if}
 		</a>
 
@@ -608,7 +613,7 @@
 		<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 		<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 			<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
-			<ul class="so-header__list">
+			<ul class={['so-header__list', so_o?.navList]}>
 				{#each groups as { item, children } (item.id)}
 					{#if children.length}
 						<li class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
@@ -674,6 +679,8 @@
 
 <style>
 	.so-header {
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 		/* The submenu button: small beside a link under a mouse, a whole 44 px target under a finger. */
 		--so-header-sub-toggle: 28px;
 		/* A bar link's inline padding: the room each pill takes beside its words, narrower on a tablet's shorter row. */
@@ -686,7 +693,7 @@
 		--so-surface-ink-secondary-edge: initial;
 		position: relative;
 		z-index: 50;
-		border-block-end: 1px solid color-mix(in srgb, var(--so-color-border) 70%, transparent);
+		/* The bar is the page's own paper: the first section's picture or ground is what marks its edge. */
 		background: var(--so-color-background);
 		/* Everything inside takes its colour from here, so one colour change reaches the whole header. */
 		color: var(--so-color-text);
@@ -821,7 +828,7 @@
 		justify-content: space-between;
 		gap: var(--so-space-lg);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		min-height: 72px;
+		min-height: 76px;
 		margin-inline: auto;
 		/* Air above and below a brand that wraps past the row's height; a one-line row is the 72 px it was. */
 		padding-block: var(--so-space-sm);
@@ -841,9 +848,9 @@
 		color: inherit;
 		font-family: var(--so-font-display);
 		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
-		font-size: 1.35rem;
+		font-size: clamp(1.625rem, 1.5rem + 0.5vw, 1.875rem);
 		font-weight: var(--so-text-h2-weight);
-		line-height: 1.2;
+		line-height: 1.1;
 		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
 		letter-spacing: var(--so-text-h2-tracking);
 		text-decoration: none;
@@ -869,8 +876,13 @@
 	.so-header__name {
 		flex-shrink: 1000;
 	}
+	/* A short name never gives way to the menu: it would break inside its one word. */
+	.so-header__name:where(.so-header__name--short) {
+		flex-shrink: 0;
+		white-space: nowrap;
+	}
 	:where(.so-header__brand--lockup) > .so-header__name {
-		padding-block: max(0px, calc((var(--so-header-mark) - 1.2em) / 2));
+		padding-block: max(0px, calc((var(--so-header-mark) - 1.1em) / 2));
 	}
 	/* A name in Chinese, Japanese or Korean breaks between phrases, never inside a word. */
 	.so-header__name:where(:lang(zh), :lang(ja), :lang(ko)) {
@@ -1172,10 +1184,10 @@
 
 	.so-header__cta {
 		align-self: center;
-		min-height: 40px;
+		min-height: 46px;
 		/* A secondary button's heavier edge comes out of the padding (--so-btn-edge-give, base stylesheet). */
-		padding-block: max(0px, calc(0.55em - var(--so-btn-edge-give, 0px)));
-		padding-inline: max(0px, calc(1.15em - var(--so-btn-edge-give, 0px)));
+		padding-block: max(0px, calc(0.7em - var(--so-btn-edge-give, 0px)));
+		padding-inline: max(0px, calc(1.5em - var(--so-btn-edge-give, 0px)));
 		font-size: var(--so-text-button-size);
 	}
 	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
@@ -1193,10 +1205,71 @@
 		}
 	}
 
+	/* Where a long menu may not fit, the row keeps to one line until the script has measured it, rather than wrapping
+	   for a moment. Where no script runs it wraps, so every link stays in reach. */
+	@media (min-width: 768px) and (max-width: 1199.98px) and (scripting: enabled) {
+		:where(.so-header--unmeasured:not(.so-header--measure)) .so-header__nav {
+			min-width: 0;
+			overflow: clip;
+		}
+		:where(.so-header--unmeasured:not(.so-header--measure)) .so-header__list {
+			flex-wrap: nowrap;
+			white-space: nowrap;
+		}
+	}
+
+	/* On a small tablet a row known to be too long starts as the menu button it is about to become. Opened before the
+	   script has measured it, the links show in the row below, so they are in reach whatever the script does. */
+	@media (min-width: 768px) and (max-width: 899.98px) and (scripting: enabled) {
+		:where(.so-header--tight:not(.so-header--measure)) .so-header__menu {
+			display: block;
+		}
+		:where(.so-header--tight:not(.so-header--measure)) .so-header__nav {
+			display: none;
+		}
+		:where(.so-header--tight:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
+			display: flex;
+			flex-basis: 100%;
+		}
+		:where(.so-header--tight:not(.so-header--measure)) .so-header__inner {
+			flex-wrap: wrap;
+		}
+		/* The row wraps for the opened links alone: a long name gives way inside its own room, beside the button. */
+		:where(.so-header--tight:not(.so-header--measure)) .so-header__brand {
+			flex: 1 1 0;
+		}
+		:where(.so-header--tight:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
+			flex-wrap: wrap;
+		}
+	}
+
+	/* A longer row still (a long name beside a long action) does the same up to the width that would hold it. */
+	@media (min-width: 900px) and (max-width: 1199.98px) and (scripting: enabled) {
+		:where(.so-header--long:not(.so-header--measure)) .so-header__menu {
+			display: block;
+		}
+		:where(.so-header--long:not(.so-header--measure)) .so-header__nav {
+			display: none;
+		}
+		:where(.so-header--long:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
+			display: flex;
+			flex-basis: 100%;
+		}
+		:where(.so-header--long:not(.so-header--measure)) .so-header__inner {
+			flex-wrap: wrap;
+		}
+		:where(.so-header--long:not(.so-header--measure)) .so-header__brand {
+			flex: 1 1 0;
+		}
+		:where(.so-header--long:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
+			flex-wrap: wrap;
+		}
+	}
+
 	/* For a moment, while the script measures it (measureFit): the row as wide as everything in it needs, on one line. */
 	:where(.so-header--measure) > .so-header__inner {
 		width: max-content;
-		max-width: none;
+		max-width: none !important;
 	}
 	:where(.so-header--measure) .so-header__brand,
 	:where(.so-header--measure) .so-header__name {
@@ -1512,16 +1585,31 @@
 			text-decoration: underline;
 		}
 	}
-	/* The current page is marked one way in every menu: the hover's fill a step deeper, kept under the pointer and over
-	   a submenu's muted links (so after both). In the row, where a submenu folds away, its section is filled too. */
+	/* The current page is marked one way in every menu: the ink, the button weight and a short rule under its first
+	   letters in the brand colour, as a page is marked in a printed contents list (after the pointer's rules, so it
+	   holds under them). In the row, where a submenu folds away, its section is marked too. */
 	.so-header__link:where([aria-current='page']) {
-		background: color-mix(in srgb, currentColor 8%, transparent);
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
 	}
+	:where(.so-header__link[aria-current='page']) > .so-header__label::after {
+		content: '';
+		grid-area: 2 / 1;
+		width: 1.25em;
+		height: 2px;
+		margin-block: 3px -5px;
+		border-radius: 1px;
+		background: var(--so-surface-ink, var(--so-color-brand));
+	}
 	@media (min-width: 768px) {
-		:where(.so-header:not(.so-header--compact) .so-header__group--current) > .so-header__link {
-			background: color-mix(in srgb, currentColor 8%, transparent);
+		:where(.so-header:not(.so-header--compact) .so-header__group--current > .so-header__link) > .so-header__label::after {
+			content: '';
+			grid-area: 2 / 1;
+			width: 1.25em;
+			height: 2px;
+			margin-block: 3px -5px;
+			border-radius: 1px;
+			background: var(--so-surface-ink, var(--so-color-brand));
 		}
 	}
 	/* Forced colours drop the fill: a border over the current link's box marks it, taking no room. */

@@ -1,0 +1,162 @@
+{
+	"categories": {
+		"props": {
+			"eyebrow": "Guides",
+			"heading": "Before you build",
+			"lead": "Short reads, each one a question we are asked most weeks.",
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					},
+					"title": "What a survey tells you",
+					"description": "And the three things it never does.",
+					"image": {
+						"assetId": "@media:studio",
+						"alt": "",
+						"decorative": true
+					},
+					"group": "Planning"
+				},
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					},
+					"title": "Living through the work",
+					"description": "Where to cook when the kitchen has gone.",
+					"image": {
+						"assetId": "@media:kitchen",
+						"alt": "",
+						"decorative": true
+					},
+					"group": "Building"
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					},
+					"title": "Choosing a floor",
+					"description": "Wood, stone and what each is like at six in the morning.",
+					"image": {
+						"assetId": "@media:reading",
+						"alt": "",
+						"decorative": true
+					},
+					"group": "Finishing"
+				}
+			]
+		}
+	},
+	"every-handle": {
+		"props": {
+			"eyebrow": "Guides",
+			"heading": "Before you build",
+			"lead": "Short reads, each one a question we are asked most weeks.",
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					},
+					"title": "What a survey tells you",
+					"description": "And the three things it never does.",
+					"image": {
+						"assetId": "@media:studio",
+						"alt": "",
+						"decorative": true
+					},
+					"group": "Planning"
+				},
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					},
+					"title": "Living through the work",
+					"description": "Where to cook when the kitchen has gone.",
+					"image": {
+						"assetId": "@media:kitchen",
+						"alt": "",
+						"decorative": true
+					},
+					"group": "Building"
+				},
+				{
+					"id": "c",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					},
+					"title": "Choosing a floor",
+					"description": "Wood, stone and what each is like at six in the morning.",
+					"image": {
+						"assetId": "@media:reading",
+						"alt": "",
+						"decorative": true
+					},
+					"group": "Finishing"
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "4rem",
+					"minHeight": "34rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "62rem",
+					"gap": "1.75rem"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "40rem",
+					"gap": "1.75rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "36rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"filters": {
+				"base": {
+					"gap": "1.75rem"
+				}
+			},
+			"grid": {
+				"base": {
+					"gap": "1.75rem"
+				}
+			},
+			"card": {
+				"base": {
+					"paddingBlock": "1.25rem",
+					"paddingInline": "1.25rem",
+					"gap": "1.75rem"
+				}
+			},
+			"cardImage": {
+				"base": {
+					"aspectRatio": "4/3"
+				}
+			}
+		}
+	}
+}

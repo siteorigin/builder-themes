@@ -46,6 +46,7 @@
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -67,6 +68,7 @@
 		redirect = null,
 		variant_tone = 'default',
 		so_text,
+		so_eager = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -541,15 +543,20 @@
 				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
 				{#each fields as field, i (field.id)}
 					{#if field.type === 'choice' || field.type === 'checkboxes'}
+						{@const choices = choicesOf(field)}
+						{@const pictured = field.choiceImage?.src && choices.length >= 2 && choices.length <= 4}
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
-						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+						<fieldset class={['so-form__field', 'so-form__choices', so_o?.fieldRow, pictured && so_o?.pictureGroup]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
-							<div class="so-form__options">
-								{#each choicesOf(field) as choice, j (choice.key)}
+							<div class={['so-form__options', pictured && 'so-form__options--pictured']}>
+								{#if pictured}
+									<SoImage image={field.choiceImage} eager={so_eager} sizes="100vw" class={['so-form__panorama', so_o?.panorama]} />
+								{/if}
+								{#each choices as choice, j (choice.key)}
 									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words. -->
-									<label class="so-form__option">
+									<label class={['so-form__option', so_o?.label]}>
 										<!-- A required checkbox would have to be ticked itself, so only a radio button says the group is required. -->
 										<input
 											class="so-form__toggle"
@@ -570,7 +577,7 @@
 												><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 											>
 										{/if}
-										<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
+										<span class="so-form__option-text">{choice.label}</span>
 									</label>
 								{/each}
 								{@render hint(field, i)}
@@ -581,8 +588,8 @@
 						<!-- Never shown, so it has no row: its value, else the page it is sent from, as the router has it now. -->
 						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 					{:else if field.type === 'checkbox'}
-						<div class="so-form__field">
-							<label class="so-form__option so-form__check">
+						<div class={['so-form__field', so_o?.fieldRow]}>
+							<label class={['so-form__option', 'so-form__check', so_o?.label]}>
 								<input
 									class="so-form__toggle"
 									id={uid + '-' + i}
@@ -600,13 +607,13 @@
 								<span class="so-form__box" aria-hidden="true"
 									><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 								>
-								<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
+								<span class="so-form__option-text">{field.label}{@render required(field)}</span>
 							</label>
 							{@render hint(field, i)}
 							{@render fieldError(i)}
 						</div>
 					{:else}
-						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
+						<div class={['so-form__field', so_o?.fieldRow, paired[i] && 'so-form__field--paired']}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 							<!-- A hint shares the control's row of the field, as a file's shares its chooser's. -->
 							{#if field.type !== 'file' && hintOf(field)}<div class="so-form__hinted">{@render control(field, i)}{@render hint(field, i)}</div>{:else}{@render control(field, i)}{/if}
@@ -787,8 +794,16 @@
 		margin-inline-start: 0.2em;
 		font-weight: var(--so-text-body-weight);
 		color: var(--so-form-muted);
+		/* A mark, not a word: in a label set large it keeps to the size of a note. */
+		font-size: min(1em, var(--so-text-h3-size));
 	}
 
+	/* Moved to as the first answer to put right, a field or a choice stops far enough under the site header to keep its
+	   label in view. */
+	.so-form__control,
+	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+	}
 	.so-form__control {
 		display: block;
 		width: 100%;
@@ -809,7 +824,9 @@
 	}
 	/* Opens five lines tall and is never dragged shorter than that (the lines, the padding and the edge); longer text
 	   scrolls under a scrollbar in the muted tone rather than the browser's grey. */
+	/* Its height is set as well as its floor, so it still opens at five lines where the fields are given a height of their own. */
 	.so-form__control:where(textarea) {
+		height: calc(5lh + 2 * var(--so-space-xs) + 2px);
 		min-height: calc(5lh + 2 * var(--so-space-xs) + 2px);
 		resize: vertical;
 		scrollbar-color: color-mix(in srgb, var(--so-form-muted) 70%, transparent) transparent;
@@ -881,6 +898,17 @@
 	.so-form__control:where(:autofill) {
 		-webkit-text-fill-color: var(--so-form-ink);
 		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-field));
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: its own icons follow the page's colour
+	   scheme, not the field's, so they all but vanish on a dark look's field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	/* Email addresses and phone numbers are typed left to right, whichever way the page runs, and start at the side
 	   the page's text does. */
@@ -1010,6 +1038,144 @@
 		cursor: default;
 	}
 
+	/* With a picture, the question leads into the scene and its hint follows the captions. */
+	:where(.so-form__choices:has(.so-form__options--pictured)) > .so-form__label {
+		padding-inline: var(--so-space-lg);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		color: var(--so-form-muted);
+		text-align: center;
+		text-wrap: balance;
+	}
+	/* One continuous photograph. Each label covers its share of the picture and its caption.
+	   Keep the whole width of the picture as it crops, so its divisions stay over their answers. */
+	.so-form__options:where(.so-form__options--pictured) {
+		--answers: 2;
+		container-type: inline-size;
+		display: grid;
+		grid-template-columns: repeat(var(--answers), minmax(0, 1fr));
+		margin-block: var(--so-space-lg);
+	}
+	.so-form__options:where(.so-form__options--pictured):where(:has(> :nth-of-type(3):is(label))) {
+		--answers: 3;
+	}
+	.so-form__options:where(.so-form__options--pictured):where(:has(> :nth-of-type(4):is(label))) {
+		--answers: 4;
+	}
+	/* The picture is the first row, as tall as its shape makes it, and every answer stands over that row and its caption's. */
+	:where(.so-form__options--pictured) :global(.so-form__panorama) {
+		grid-area: 1 / 1 / 2 / -1;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 100 / 38;
+		object-fit: cover;
+	}
+	:where(.so-form__options--pictured) .so-form__option {
+		--shade: transparent;
+		--caption: var(--so-form-field);
+		--ring: none;
+		isolation: isolate;
+		grid-area: 1 / 1 / span 2;
+		display: grid;
+		grid-template-rows: subgrid;
+		grid-template-columns: auto minmax(0, auto);
+		row-gap: 0;
+		background: var(--shade);
+		min-width: 0;
+		justify-content: center;
+		padding-block: 0 var(--so-space-md);
+		padding-inline: var(--so-space-xs);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		text-align: center;
+		overflow-wrap: anywhere;
+	}
+	:where(.so-form__options--pictured) .so-form__option:where(:nth-of-type(2)) {
+		grid-column-start: 2;
+	}
+	:where(.so-form__options--pictured) .so-form__option:where(:nth-of-type(3)) {
+		grid-column-start: 3;
+	}
+	:where(.so-form__options--pictured) .so-form__option:where(:nth-of-type(4)) {
+		grid-column-start: 4;
+	}
+	/* The caption's ground, from the picture's lower edge down, and the ring round picture and caption together. */
+	:where(.so-form__options--pictured) .so-form__option::before,
+	:where(.so-form__options--pictured) .so-form__option::after {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+	}
+	:where(.so-form__options--pictured) .so-form__option::before {
+		grid-row-start: 2;
+		background: var(--caption);
+	}
+	:where(.so-form__options--pictured) .so-form__option::after {
+		box-shadow: var(--ring);
+	}
+	:where(.so-form__options--pictured .so-form__option) > .so-form__box {
+		grid-area: 2 / 1;
+		--box-drop: var(--so-space-md);
+	}
+	:where(.so-form__options--pictured .so-form__option) > .so-form__option-text {
+		grid-area: 2 / 2;
+		margin-block-start: var(--so-space-md);
+	}
+	:where(.so-form__options--pictured) .so-form__hint {
+		grid-column: 1 / -1;
+		margin-block-start: var(--so-space-md);
+		padding-inline: var(--so-space-lg);
+		text-align: center;
+		text-wrap: balance;
+		font-size: var(--so-text-body-size);
+	}
+	@container (max-width: 720px) {
+		:where(.so-form__options--pictured) :global(.so-form__panorama) {
+			aspect-ratio: 2 / 1;
+		}
+		/* The circle stands over its words, each on a row of its own. */
+		:where(.so-form__options--pictured) .so-form__option {
+			grid-row-end: span 3;
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: center;
+			padding-inline: var(--so-space-2xs);
+			font-size: var(--so-text-body-size);
+			text-wrap: balance;
+		}
+		:where(.so-form__options--pictured .so-form__option) > .so-form__box {
+			--box-drop: var(--so-space-sm);
+		}
+		:where(.so-form__options--pictured .so-form__option) > .so-form__option-text {
+			grid-area: 3 / 1;
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+	@container (max-width: 380px) {
+		:where(.so-form__options--pictured) .so-form__option {
+			font-size: var(--so-text-small-size);
+		}
+	}
+	@media (hover: hover) {
+		:where(.so-form__options--pictured) .so-form__option:where(:hover:has(:enabled)) {
+			--ring: inset 0 0 0 2px var(--so-form-ink);
+		}
+	}
+	:where(.so-form__options--pictured:has(:checked)) .so-form__option:where(:not(:has(:checked))) {
+		--shade: color-mix(in srgb, var(--so-color-inverse) 40%, transparent);
+	}
+	:where(.so-form__options--pictured) .so-form__option:where(:has(:checked)) {
+		--ring: inset 0 0 0 var(--so-space-2xs) var(--so-form-tick);
+		--caption: var(--so-form-tick);
+		color: var(--so-form-on-tick);
+	}
+	:where(.so-form__options--pictured) .so-form__option:where(:has(:focus-visible)) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: -2px;
+	}
+
 	/* The box drawn for a checkbox or radio button. Its states, in the order they give way to one another. */
 	.so-form__box {
 		position: relative;
@@ -1018,7 +1184,7 @@
 		flex: none;
 		width: 1.125rem;
 		height: 1.125rem;
-		margin-block-start: calc((1lh - 1.125rem) / 2);
+		margin-block-start: calc(var(--box-drop, 0px) + (1lh - 1.125rem) / 2);
 		border: 1px solid var(--so-form-edge);
 		border-radius: min(var(--so-radius-sm), 4px);
 		background: var(--so-form-field);
@@ -1071,6 +1237,18 @@
 	@media (forced-colors: none) {
 		:where(.so-form__option:active .so-form__toggle:not(:checked, :disabled, [aria-invalid='true'], .so-form__choices[aria-invalid='true'] *)) + .so-form__box:where(.so-form__box--radio) {
 			border-color: var(--so-form-tick);
+		}
+	}
+	/* Over a selected caption the usual focus colour might disappear. Use the caption’s ink. */
+	@media (forced-colors: none) {
+		:where(.so-form__options--pictured .so-form__toggle:checked) + .so-form__box {
+			border-color: var(--so-form-on-tick);
+			background: var(--so-form-on-tick);
+			color: var(--so-form-tick);
+			outline-color: var(--so-form-on-tick);
+		}
+		:where(.so-form__options--pictured .so-form__toggle:checked) + .so-form__box:where(.so-form__box--radio) {
+			box-shadow: inset 0 0 0 0.25rem var(--so-form-tick);
 		}
 	}
 	.so-form__tick {
@@ -1190,8 +1368,14 @@
 	.so-form__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-md);
 	}
-	/* Why it cannot send yet, and that it is sending: small and quiet. That it sent, or did not: the visitor's next step. */
-	.so-form__status:where(.so-form__status--setup, .so-form__status--sending) {
+	/* Why it cannot send yet: the state of the form, said in one quiet line by its button. */
+	.so-form__status:where(.so-form__status--setup) {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
+	}
+	/* That it is sending: small and quiet. That it sent, or did not: the visitor's next step. */
+	.so-form__status:where(.so-form__status--sending) {
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);

@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "Site name, tagline and social links, up to four titled columns of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print. Each link’s Column says which column shows it. Its Newsletter sign-up slot holds one Signup form, shown across the footer above the small print on every page that shows the footer: a newsletter sign-up for the whole site goes there, not in a section above the footer.",
+	"description": "Site name, tagline and social links, up to four titled columns of page links and one of contact details, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print. Each link’s Column says which column shows it. Its Newsletter sign-up slot holds one Signup form, shown across the footer above the small print on every page that shows the footer: a newsletter sign-up for the whole site goes there, not in a section above the footer.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -254,7 +254,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -267,6 +268,13 @@
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"brandStack": {
+			"nodeId": "brandStack",
+			"label": "Site name and description",
 			"styleControls": [
 				"gap"
 			]
@@ -287,12 +295,35 @@
 				"color"
 			]
 		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Description",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"linkGroup": {
+			"nodeId": "linkGroup",
+			"label": "Link group",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
+		},
 		"copyright": {
 			"nodeId": "copyright",
 			"label": "Copyright",
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"legal": {
+			"nodeId": "legal",
+			"label": "Legal links",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"link": {
@@ -321,7 +352,9 @@
 		"newsletter": {
 			"label": "Newsletter sign-up",
 			"description": "One Signup form, above the footer's small print.",
-			"componentIds": ["block.signup"],
+			"componentIds": [
+				"block.signup"
+			],
 			"max": 1
 		}
 	},

@@ -18,20 +18,20 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
-			"default": "We had a narrow terrace and no idea what to do with the back room. After the site visit we had a plan and a fixed fee, and ten weeks later a kitchen we actually cook in.",
+			"default": "Put one client’s words here: what they asked for, what changed, and what they would tell a friend.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Amelia Hart",
+			"default": "Client name",
 			"sampleDefault": true
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "Kitchen and dining room, Ashford",
+			"default": "Project or role",
 			"sampleDefault": true
 		},
 		"portrait": {
@@ -45,9 +45,8 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "AH",
-			"description": "Shown in a disc in place of the portrait when there is none.",
-			"sampleDefault": true
+			"default": "",
+			"description": "Shown in a disc in place of the portrait when there is none."
 		},
 		"sourceLabel": {
 			"type": "string",
@@ -168,7 +167,8 @@
 				"transitionDuration",
 				"transitionEasing",
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"minHeight"
 			]
 		},
 		"quote": {
@@ -196,7 +196,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"aspectRatio"
 			]
 		},
 		"source": {

@@ -62,7 +62,7 @@
 <section class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['shop-search__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
-			<div class="shop-search__intro">
+			<div class={['shop-search__intro', so_o?.intro]}>
 				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>

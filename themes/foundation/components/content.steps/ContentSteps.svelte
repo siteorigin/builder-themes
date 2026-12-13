@@ -2,7 +2,7 @@
 	/**
 	 * Process steps: numbered steps, each a ringed icon over its title and description. From desktop they run in a row,
 	 * a hairline joining each marker to the next, with titles and descriptions lined up across the row; the split
-	 * layout keeps them in a column beside the heading.
+	 * layout keeps them in a column beside the heading, each a ruled row with its number set large and its icon at the end.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -43,18 +43,20 @@
 >
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['steps__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class={['steps__side', so_o?.introSide]}>
+				<div class={['steps__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(steps)}
-			<ol class="steps__list">
+			<ol class={['steps__list', so_o?.list]}>
 				{#each steps as step (step.id)}
-					<li class="steps__step">
+					<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
 						<div class="steps__track">
 							<div class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></div>
 						</div>
@@ -91,7 +93,9 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part. Its split is how many of ten columns the heading takes beside the steps in the split layout. */
 	.steps__inner {
+		--steps-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -127,6 +131,7 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.steps__lead {
+		text-wrap: pretty;
 		margin-block-start: var(--so-space-xs);
 		max-width: 620px;
 		font-family: var(--so-text-lead-family);
@@ -201,6 +206,69 @@
 		opacity: 0.78;
 	}
 
+	/* Down a phone or a tablet the hairline runs from each marker to the next. */
+	@media (max-width: 1023.98px) {
+		:where(.steps--layout-default) .steps__track {
+			position: relative;
+			align-self: stretch;
+			align-items: start;
+		}
+		:where(.steps--layout-default .steps__step:not(:last-child)) .steps__track::before {
+			content: '';
+			position: absolute;
+			inset-block: calc(40px + var(--so-space-xs)) calc(var(--so-space-xs) - var(--so-space-xl));
+			inset-inline-start: 20px;
+			width: 1px;
+			background: color-mix(in srgb, currentColor 16%, transparent);
+		}
+	}
+
+	/* The split layout's ledger: a rule over each step, its number large in the display face, its icon at the line's end. */
+	:where(.steps--layout-split) .steps__list {
+		gap: 0;
+		counter-reset: step;
+	}
+	:where(.steps--layout-split) .steps__step {
+		display: grid;
+		grid-template-columns: minmax(1.75rem, auto) minmax(0, 1fr) auto;
+		padding-block: var(--so-space-md) var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		counter-increment: step;
+	}
+	:where(.steps--layout-split) .steps__step::before {
+		content: counter(step);
+		content: counter(step) / '';
+		font-family: var(--so-text-h2-family);
+		font-size: calc(var(--so-text-h2-size) * 0.72);
+		line-height: 40px;
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		color: var(--so-color-brand);
+	}
+	:where(.steps--layout-split.steps--tone-inverse) .steps__step::before {
+		color: var(--so-color-accent);
+	}
+	:where(.steps--layout-split) .steps__track {
+		grid-column: 3;
+		grid-row: 1;
+	}
+	/* The number marks the step here, so its icon stands bare. */
+	:where(.steps--layout-split) .steps__marker {
+		width: 24px;
+		border-color: transparent;
+		border-radius: 0;
+	}
+	/* On a phone the description runs the row's whole width under the title and the icon. */
+	@media (max-width: 767.98px) {
+		:where(.steps--layout-split) .steps__body {
+			display: contents;
+		}
+		:where(.steps--layout-split) .steps__text {
+			grid-column: 2 / -1;
+			margin-block-start: calc(var(--so-space-sm) * -1);
+		}
+	}
+
 	/* The button sits a smaller step below the steps than the steps below the heading. */
 	:where(.steps__inner) :global(.steps__action) {
 		width: fit-content;
@@ -255,7 +323,7 @@
 		/* Split: the heading takes two fifths, the steps run down the rest, the button under the heading. */
 		:where(.steps--layout-split) .steps__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--steps-split) / 10) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			align-items: start;
 			column-gap: var(--so-space-3xl);

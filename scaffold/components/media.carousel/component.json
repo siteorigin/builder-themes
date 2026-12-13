@@ -163,12 +163,19 @@
 											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "caption",
-													"tag": "figcaption",
-													"text": {
-														"$item": "caption"
-													}
+													"kind": "element",
+													"id": "figure",
+													"tag": "figure",
+													"children": [
+														{
+															"kind": "text",
+															"id": "caption",
+															"tag": "figcaption",
+															"text": {
+																"$item": "caption"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -241,6 +248,13 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"image": {

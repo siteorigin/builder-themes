@@ -149,7 +149,21 @@
 		aspect-ratio: 4 / 5;
 		margin-block-end: var(--so-space-sm);
 		object-fit: cover;
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-picture, var(--so-radius-lg));
+	}
+	/* On a phone each person is a row, the portrait beside the words, rather than a screen each. */
+	@media (max-width: 479.98px) {
+		.team__member:where(:has(:global(.team__portrait))) {
+			display: grid;
+			grid-template-columns: 7rem minmax(0, 1fr);
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--so-space-md);
+		}
+		:where(.team__member) :global(.team__portrait) {
+			grid-row: 1 / span 3;
+			align-self: start;
+			margin-block-end: 0;
+		}
 	}
 	.team__name {
 		font-family: var(--so-text-h3-family);

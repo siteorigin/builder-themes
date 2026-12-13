@@ -250,6 +250,28 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"results": {
+			"nodeId": "results",
+			"label": "Results",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"result": {
+			"nodeId": "result",
+			"label": "Result",
+			"styleControls": [
+				"paddingBlockEnd"
+			]
+		},
+		"excerpt": {
+			"nodeId": "excerpt",
+			"label": "Result excerpt",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {

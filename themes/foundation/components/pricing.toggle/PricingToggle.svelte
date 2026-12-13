@@ -10,7 +10,7 @@
 
 	let {
 		eyebrow = 'Memberships',
-		heading = 'Train on your schedule',
+		heading = 'Use the studio when you need it',
 		headingLevel = 'h2',
 		lead = 'Pay month to month, or pay for the year and get two months free.',
 		monthlyLabel = 'Monthly',

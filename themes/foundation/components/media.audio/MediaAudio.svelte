@@ -37,54 +37,58 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
+	/** Until the recording or its words are set the section shows in the editor only: a heading over nothing is no use to a visitor. */
+	const shown = $derived(Boolean(src || has(transcript) || so_text));
 	// Only a library recording has a file name to save it under; the link downloads it rather than opening it.
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
 </script>
 
-<section class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['audio__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['audio__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['audio__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h2>
+{#if shown}
+	<section class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		<div class={['audio__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['audio__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['audio__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
+						{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h1>
+						{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h3>
+						{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h4>
+						{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h5>
+						{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h6>
+						{:else}<h2 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h2>
+						{/if}
 					{/if}
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['audio__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		<figure class={['audio__card', so_o?.card]}>
-			{#if has(title) || has(artist)}
-				<figcaption class="audio__caption">
-					{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
-					{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
-				</figcaption>
-			{/if}
-			{#if src}
-				<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
-			{/if}
-			{#if has(transcript) || download}
-				<div class="audio__extras">
-					{#if has(transcript)}
-						<details class="audio__transcript">
-							<summary class={['audio__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
-							<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
-						</details>
-					{/if}
-					{#if download}
-						<SoLink link={download} class={['audio__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
-					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['audio__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
-		</figure>
-	</div>
-</section>
+			<figure class={['audio__card', so_o?.card]}>
+				{#if has(title) || has(artist)}
+					<figcaption class="audio__caption">
+						{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
+						{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
+					</figcaption>
+				{/if}
+				{#if src}
+					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+				{/if}
+				{#if has(transcript) || download}
+					<div class={['audio__extras', so_o?.extras]}>
+						{#if has(transcript)}
+							<details class="audio__transcript">
+								<summary class={['audio__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
+								<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
+							</details>
+						{/if}
+						{#if download}
+							<SoLink link={download} class={['audio__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+						{/if}
+					</div>
+				{/if}
+			</figure>
+		</div>
+	</section>
+{/if}
 
 <style>
 	.audio {

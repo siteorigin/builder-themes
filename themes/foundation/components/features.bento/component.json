@@ -326,7 +326,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-featured-description",
+													"id": "featuredText",
 													"tag": "p",
 													"text": {
 														"$prop": "featured",
@@ -380,7 +380,7 @@
 														},
 														{
 															"kind": "text",
-															"id": "md-description",
+															"id": "cardText",
 															"tag": "p",
 															"text": {
 																"$item": "description"
@@ -479,7 +479,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"minHeight"
 			]
 		},
 		"featuredBody": {
@@ -490,6 +491,14 @@
 				"paddingInline"
 			]
 		},
+		"featuredText": {
+			"nodeId": "featuredText",
+			"label": "Featured text",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
 			"label": "Featured picture",
@@ -498,7 +507,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"minHeight"
 			]
 		},
 		"card": {
@@ -534,6 +544,15 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card text",
+			"styleControls": [
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},

@@ -86,5 +86,46 @@
         "target": "https://example.com/contact"
       }
     }
+  },
+  "every-handle": {
+    "props": {
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "paddingInline": "2rem",
+          "gap": "1.75rem",
+          "maxWidth": "26rem",
+          "minHeight": "34rem"
+        }
+      },
+      "content": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "text": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "action": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      }
+    }
   }
 }

@@ -383,7 +383,8 @@
 			"nodeId": "row",
 			"label": "Row",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock"
 			],
 			"list": "items"
 		},
@@ -391,7 +392,8 @@
 			"nodeId": "rowCopy",
 			"label": "Row copy",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"paddingInline"
 			],
 			"list": "items"
 		},
@@ -412,6 +414,15 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			],
+			"list": "items"
+		},
+		"rowFrame": {
+			"nodeId": "rowFrame",
+			"label": "Picture mount",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "items"
 		},

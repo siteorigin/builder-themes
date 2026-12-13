@@ -666,5 +666,98 @@
         }
       }
     }
+  },
+  "every-handle": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            {
+              "text": "happily leave behind",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "rowGap": "1.75rem"
+        }
+      },
+      "content": {
+        "base": {
+          "paddingInline": "1.25rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "body": {
+        "base": {
+          "maxWidth": "52rem",
+          "marginBlockStart": "0.75rem"
+        }
+      },
+      "points": {
+        "base": {
+          "gap": "1.75rem",
+          "maxWidth": "26rem",
+          "marginBlockStart": "0.75rem"
+        }
+      },
+      "actions": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "frame": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "media": {
+        "base": {
+          "aspectRatio": "4/3"
+        }
+      },
+      "action": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      }
+    }
   }
 }

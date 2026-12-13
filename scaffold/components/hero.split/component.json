@@ -277,7 +277,11 @@
 			"label": "Copy",
 			"styleControls": [
 				"gap",
-				"align"
+				"rowGap",
+				"columnGap",
+				"align",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -357,7 +361,8 @@
 			"nodeId": "figure",
 			"label": "Image container",
 			"styleControls": [
-				"aspectRatio"
+				"aspectRatio",
+				"marginBlockStart"
 			]
 		},
 		"media": {

@@ -59,7 +59,7 @@ function brokenTheme(): AuthoredPack {
       // Readable alone: it fails only beside the unreadable one.
       styleVariation({ id: 'warm', name: 'Warm', description: 'Another accent.', tokens: { 'color.accent': '#e5a060' } }),
       // Text the colour of the page, in a font the theme does not ship.
-      styleVariation({ id: 'unreadable', name: 'Unreadable', description: 'Text on its own colour.', tokens: { 'color.text': '#fbfaf7', 'font.body': "'Unshipped Sans', sans-serif" } })
+      styleVariation({ id: 'unreadable', name: 'Unreadable', description: 'Text on its own colour.', tokens: { 'color.text': '#f8f3ea', 'font.body': "'Unshipped Sans', sans-serif" } })
     ],
     siteKits: [
       siteKit(
@@ -105,7 +105,7 @@ describe('a broken theme', () => {
       variationProblems(loaded, loaded.styleVariations!),
       `${BROKEN}: the unreadable variation: `,
       'sets font.body to a font the theme does not ship',
-      `${BROKEN}: the unreadable variation over warm: Text on the page (#fbfaf7 on #fbfaf7) reads 1.00, needs 4.5`
+      `${BROKEN}: the unreadable variation over warm: Text on the page (#f8f3ea on #f8f3ea) reads 1.00, needs 4.5`
     );
     expect(variationProblems(loaded, loaded.styleVariations!).filter((p) => p.includes('warm variation'))).toEqual([]);
   });

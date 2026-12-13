@@ -27,6 +27,9 @@
 	} = $props();
 
 	const uid = $props.id();
+	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
+	const pictured = (step) => Boolean(step.image?.src || so_text);
+	const staged = $derived((steps ?? []).some(pictured));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 
 	/** The step the visitor chose; until then (or once it is removed) the first is open. */
@@ -89,29 +92,35 @@
 							onclick={(event) => choose(step.id, event.currentTarget)}
 							aria-expanded={open === step.id}
 							aria-disabled={open === step.id ? 'true' : undefined}
-							aria-controls={`${detailsId(step)} ${pictureId(step)}`}
+							aria-controls={pictured(step) ? `${detailsId(step)} ${pictureId(step)}` : detailsId(step)}
 							><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{#if has(step.title)}{step.title}{:else}Step {i + 1}{/if}</span><span
 								class="tour__mark"
 								aria-hidden="true"><SoIcon name="chevron-down" class="tour__chevron" /></span
 							></SoLink
 						>
-						<div class={['tour__details', open !== step.id && 'so-state-off']} id={detailsId(step)}>
+						<div class={['tour__details', so_o?.stepDetails, open !== step.id && 'so-state-off']} id={detailsId(step)}>
 							<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 							<!-- On a phone and in print the step's picture follows its own words; from tablet up it is the stage's. -->
-							<figure class="tour__inline">
-								<SoImage image={step.image} sizes="100vw" class={['tour__picture', so_o?.picture]} />
-							</figure>
+							{#if pictured(step)}
+								<figure class={['tour__inline', so_o?.inlinePicture]}>
+									<SoImage image={step.image} sizes="100vw" class={['tour__picture', so_o?.picture]} />
+								</figure>
+							{/if}
 						</div>
 					</li>
 				{/each}
 			</ol>
-			<div class={['tour__stage', so_o?.stage]}>
-				{#each steps as step (step.id)}
-					<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
-						<SoImage image={step.image} sizes={SIZES} class={['tour__picture', so_o?.picture]} />
-					</figure>
-				{/each}
-			</div>
+			{#if staged}
+				<div class={['tour__stage', so_o?.stage]}>
+					{#each steps as step (step.id)}
+						{#if pictured(step)}
+							<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
+								<SoImage image={step.image} sizes={SIZES} class={['tour__picture', so_o?.picture]} />
+							</figure>
+						{/if}
+					{/each}
+				</div>
+			{/if}
 		</div>
 	</div>
 </section>
@@ -207,7 +216,10 @@
 		color: var(--so-color-text);
 	}
 	.tour__step:where(.tour__step--open) {
-		padding-block-end: var(--so-space-lg);
+		padding-block-end: var(--so-space-md);
+		/* Its edge is an outline, apart from the shadow: a theme whose shadow is "none" would void a list of both. */
+		outline: 1px solid color-mix(in srgb, var(--so-color-brand) 30%, transparent);
+		outline-offset: -1px;
 		box-shadow: var(--so-shadow-sm);
 	}
 	/* The whole title row is the button, at least 44px tall however small the theme's h3 runs: the title, then its mark. */
@@ -287,7 +299,7 @@
 	:where(.tour__figure, .tour__inline) :global(.tour__picture) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-picture, var(--so-radius-lg));
 	}
 	/* Inside the card, the picture's corners follow the card's, less the inset between them. */
 	:where(.tour__inline) :global(.tour__picture) {

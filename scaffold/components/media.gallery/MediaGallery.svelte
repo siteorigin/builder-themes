@@ -54,13 +54,15 @@
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-								<SoImage
-									image={item.action === 'image' ? thumbnail(item.image) : item.image}
-									sizes="auto, 100vw"
-									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-									data-appear={settle ? 'settle' : undefined}
-									data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-								/>
+								<div class={['gallery__frame', so_o?.frame]}>
+									<SoImage
+										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										sizes="auto, 100vw"
+										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+										data-appear={settle ? 'settle' : undefined}
+										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+									/>
+								</div>
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
 						</SoAction>
@@ -89,5 +91,22 @@
 	:where(.gallery--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/* The grid's split: how many of twelve columns the first picture of a pair takes beside the other. */
+	:where(.gallery__grid) {
+		--gallery-split: 7;
+	}
+	@media (min-width: 768px) {
+		:where(.gallery__grid:has(> :nth-child(2):last-child)) {
+			display: flex;
+		}
+		:where(.gallery__grid > .gallery__item:first-child:nth-last-child(2)) {
+			flex: var(--gallery-split) 1 0;
+			min-width: 0;
+		}
+		:where(.gallery__grid > .gallery__item:nth-child(2):last-child) {
+			flex: calc(12 - var(--gallery-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

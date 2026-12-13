@@ -57,6 +57,7 @@
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		gap: var(--so-space-xs) var(--so-space-sm);
+		align-content: start;
 		container-type: inline-size;
 		width: 100%;
 		padding: var(--so-space-lg);

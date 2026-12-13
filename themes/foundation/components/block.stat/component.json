@@ -129,7 +129,8 @@
 				"transitionDuration",
 				"transitionEasing",
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"minHeight"
 			]
 		},
 		"figure": {

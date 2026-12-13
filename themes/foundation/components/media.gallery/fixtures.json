@@ -1,0 +1,364 @@
+{
+	"pair-least": {
+		"props": {
+			"eyebrow": "Gallery",
+			"heading": "Rooms we have finished",
+			"lead": "Photographed the week each one was handed over.",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:studio",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "The drawing table by the north window, where every project starts",
+					"action": "image"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:kitchen",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "A kitchen on its first morning",
+					"action": "image"
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:featuredShare": 6
+				}
+			}
+		}
+	},
+	"pair-most": {
+		"props": {
+			"eyebrow": "Gallery",
+			"heading": "Rooms we have finished",
+			"lead": "Photographed the week each one was handed over.",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:studio",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "The drawing table by the north window, where every project starts",
+					"action": "image"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:kitchen",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "A kitchen on its first morning",
+					"action": "image"
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:featuredShare": 8
+				}
+			}
+		}
+	},
+	"trio-least": {
+		"props": {
+			"eyebrow": "Gallery",
+			"heading": "Rooms we have finished",
+			"lead": "Photographed the week each one was handed over.",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:studio",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "The drawing table by the north window, where every project starts",
+					"action": "image"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:kitchen",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "A kitchen on its first morning",
+					"action": "image"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:reading",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "Reading corner",
+					"action": "image"
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:featuredShare": 6
+				}
+			}
+		}
+	},
+	"trio-most": {
+		"props": {
+			"eyebrow": "Gallery",
+			"heading": "Rooms we have finished",
+			"lead": "Photographed the week each one was handed over.",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:studio",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "The drawing table by the north window, where every project starts",
+					"action": "image"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:kitchen",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "A kitchen on its first morning",
+					"action": "image"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:reading",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "Reading corner",
+					"action": "image"
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:featuredShare": 8
+				}
+			}
+		}
+	},
+	"four-most": {
+		"props": {
+			"eyebrow": "Gallery",
+			"heading": "Rooms we have finished",
+			"lead": "Photographed the week each one was handed over.",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:studio",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "The drawing table by the north window, where every project starts",
+					"action": "image"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:kitchen",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "A kitchen on its first morning",
+					"action": "image"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:reading",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "Reading corner",
+					"action": "image"
+				},
+				{
+					"id": "d",
+					"image": {
+						"assetId": "@media:dining",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "Lunch, set for six",
+					"action": "image"
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:featuredShare": 8
+				}
+			}
+		}
+	},
+	"pictures-reshaped": {
+		"props": {
+			"eyebrow": "Gallery",
+			"heading": "Rooms we have finished",
+			"lead": "Photographed the week each one was handed over.",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:studio",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "The drawing table by the north window, where every project starts",
+					"action": "image"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:kitchen",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "A kitchen on its first morning",
+					"action": "image"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:reading",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "Reading corner",
+					"action": "image"
+				}
+			]
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
+	},
+	"every-handle": {
+		"props": {
+			"eyebrow": "Gallery",
+			"heading": "Rooms we have finished",
+			"lead": "Photographed the week each one was handed over.",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:studio",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "The drawing table by the north window, where every project starts",
+					"action": "image"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:kitchen",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "A kitchen on its first morning",
+					"action": "image"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:reading",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "Reading corner",
+					"action": "image"
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "4rem",
+					"minHeight": "34rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "62rem",
+					"gap": "1.75rem"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "40rem",
+					"gap": "1.75rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "36rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"grid": {
+				"base": {
+					"gap": "1.75rem"
+				}
+			},
+			"item": {
+				"base": {
+					"gap": "1.75rem"
+				}
+			},
+			"frame": {
+				"base": {
+					"paddingBlock": "1.25rem",
+					"paddingInline": "1.25rem",
+					"minHeight": "20rem"
+				}
+			},
+			"image": {
+				"base": {
+					"aspectRatio": "4/3"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			}
+		}
+	}
+}

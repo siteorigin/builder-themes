@@ -1,0 +1,76 @@
+{
+	"every-handle": {
+		"props": {
+			"heading": "Listen to the first chapter",
+			"title": "Chapter one",
+			"artist": "Read by the author",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The house had been empty since the spring, and the door had swollen in its frame."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "4rem",
+					"minHeight": "34rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "62rem",
+					"gap": "1.75rem"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "40rem",
+					"gap": "1.75rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "36rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"card": {
+				"base": {
+					"paddingBlock": "1.25rem",
+					"paddingInline": "1.25rem",
+					"gap": "1.75rem"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"player": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"extras": {
+				"base": {
+					"gap": "1.75rem"
+				}
+			},
+			"transcript": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			}
+		}
+	}
+}

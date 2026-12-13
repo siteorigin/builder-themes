@@ -268,7 +268,29 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"gap"
-			]
+			],
+			"variables": {
+				"featuredShare": {
+					"css": "--gallery-split",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "How many of twelve columns the large picture takes beside the smaller ones in a set of two, three or four, on a wide screen; the smaller ones take the rest.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Widest picture"
+						}
+					]
+				}
+			}
 		},
 		"item": {
 			"nodeId": "item",
@@ -288,6 +310,15 @@
 			],
 			"list": "images"
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
@@ -306,7 +337,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

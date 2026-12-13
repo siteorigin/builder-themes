@@ -320,7 +320,9 @@
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
-			"styleControls": []
+			"styleControls": [
+				"paddingInline"
+			]
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -337,7 +339,8 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"maxWidth"
+				"maxWidth",
+				"marginBlockStart"
 			]
 		},
 		"points": {
@@ -347,7 +350,8 @@
 				"gap",
 				"textStyle",
 				"color",
-				"maxWidth"
+				"maxWidth",
+				"marginBlockStart"
 			]
 		},
 		"mark": {

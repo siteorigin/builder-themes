@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Train on your schedule",
+			"default": "Use the studio when you need it",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -170,8 +170,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "Off-peak",
-					"description": "Weekday daytime access for flexible schedules.",
+					"name": "Mornings",
+					"description": "A desk and the samples on weekday mornings.",
 					"badge": "",
 					"monthlyPrice": "$29",
 					"monthlyNote": "per month",
@@ -183,23 +183,23 @@
 							"items": [
 								[
 									{
-										"text": "Gym floor 9am – 4pm"
+										"text": "The workroom, 9am to 1pm"
 									}
 								],
 								[
 									{
-										"text": "Two classes a week"
+										"text": "One workshop a month"
 									}
 								],
 								[
 									{
-										"text": "Locker and towel"
+										"text": "A shelf of your own"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Join off-peak",
+					"actionLabel": "Join mornings",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -207,8 +207,8 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Anytime",
-					"description": "Every class and every hour we are open.",
+					"name": "All week",
+					"description": "Every workshop and every hour we are open.",
 					"badge": "Recommended",
 					"monthlyPrice": "$49",
 					"monthlyNote": "per month",
@@ -220,28 +220,28 @@
 							"items": [
 								[
 									{
-										"text": "Open 5am – 11pm"
+										"text": "Open 8am to 8pm"
 									}
 								],
 								[
 									{
-										"text": "Unlimited classes"
+										"text": "Every workshop included"
 									}
 								],
 								[
 									{
-										"text": "One guest pass a month"
+										"text": "Bring one guest a month"
 									}
 								],
 								[
 									{
-										"text": "Locker and towel"
+										"text": "A shelf of your own"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Join anytime",
+					"actionLabel": "Join all week",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -249,8 +249,8 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Coached",
-					"description": "Anytime access with a coach in your corner.",
+					"name": "With a designer",
+					"description": "All week, with a designer to ask.",
 					"badge": "",
 					"monthlyPrice": "$119",
 					"monthlyNote": "per month",
@@ -262,23 +262,23 @@
 							"items": [
 								[
 									{
-										"text": "Everything in Anytime"
+										"text": "Everything in All week"
 									}
 								],
 								[
 									{
-										"text": "Two personal sessions a month"
+										"text": "Two hours with a designer a month"
 									}
 								],
 								[
 									{
-										"text": "A training plan reviewed monthly"
+										"text": "Your plan reviewed every month"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Meet a coach",
+					"actionLabel": "Meet a designer",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

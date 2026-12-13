@@ -51,14 +51,14 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tabs__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="tabs__showcase">
+		<div class={['tabs__showcase', so_o?.showcase]}>
 			<div class="tabs__rail">
 				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
 					{#each tabs as tab, i (tab.id)}
 						<SoLink
 							appearance="plain"
 							so_control
-							class="tabs__tab"
+							class={['tabs__tab', so_o?.tab]}
 							role="tab"
 							id={tabId(tab)}
 							aria-selected={open === tab.id}
@@ -75,7 +75,7 @@
 			<div class={['tabs__panels', so_o?.panels]}>
 				{#each tabs as tab, i (tab.id)}
 					<div
-						class={['tabs__panel', !has(tab.image) && 'tabs__panel--text', open !== tab.id && 'so-state-off']}
+						class={['tabs__panel', so_o?.panel, !has(tab.image) && 'tabs__panel--text', open !== tab.id && 'so-state-off']}
 						id={panelId(tab)}
 						role="tabpanel"
 						aria-labelledby={tabId(tab)}
@@ -84,7 +84,7 @@
 					>
 						<div class="tabs__content">
 							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.panelCopy]} />{/if}
 							{#if has(tab.actionLabel)}
 								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
 							{/if}
@@ -111,6 +111,7 @@
 		color: var(--so-color-text);
 	}
 	.tabs:where(.tabs--tone-muted) {
+		--tabs-mat: var(--so-color-mat-soft, var(--so-color-mat, var(--so-color-surface-alt)));
 		background: var(--so-color-surface-alt);
 	}
 	.tabs:where(.tabs--tone-inverse) {
@@ -255,19 +256,19 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* A faint frame of the text colour round the picture, its corners nested inside the frame's. */
+	/* The picture sits in the theme's wide coloured surround. */
 	.tabs__frame {
 		min-width: 0;
-		padding: var(--so-space-xs);
-		border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-		border-radius: var(--so-radius-lg);
-		background: color-mix(in srgb, currentColor 4%, transparent);
-		box-shadow: var(--so-shadow-md);
+		padding: var(--so-space-mat, var(--so-space-lg));
+		border: var(--so-border-mat, 0 solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: var(--tabs-mat, var(--so-color-mat, var(--so-color-surface-alt)));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 	}
 	:where(.tabs__frame) :global(.tabs__image) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 
 	/* From tablet a panel lies on the site's grid: the copy takes its share of twelve of its columns (five by default)
@@ -291,7 +292,7 @@
 		}
 		.tabs__content {
 			grid-column: 1 / var(--tabs-line);
-			padding-block-start: var(--so-space-xs);
+			align-self: center;
 		}
 		:where(.tabs__panel--text) > .tabs__content {
 			grid-column: 1 / -1;
