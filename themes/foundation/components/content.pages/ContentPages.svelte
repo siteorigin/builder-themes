@@ -280,12 +280,12 @@
 	}
 	.page-list__copy:where(:only-child) {
 		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-		padding-block-start: var(--so-space-sm);
+		padding-block-start: var(--so-space-xs);
 	}
 	:where(.page-list__card) :global(.page-list__title) {
 		display: flex;
 		align-items: center;
-		column-gap: 0.45em;
+		column-gap: var(--so-space-xs);
 		min-height: 44px;
 		max-width: 100%;
 		padding-block: var(--so-space-xs);
@@ -319,9 +319,9 @@
 		flex: none;
 		font-size: 0.9em;
 		font-family: var(--so-text-body-family);
-		font-weight: 400;
+		font-weight: var(--so-text-body-weight);
 	}
-	:where(.page-list__card) :global(.page-list__title:dir(rtl))::before {
+	:where(.page-list__card) :global(.page-list__title:where(:dir(rtl)))::before {
 		content: '←' / '';
 	}
 

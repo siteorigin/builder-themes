@@ -236,9 +236,11 @@
 	:where(.faq--marker-chevron) .faq__mark::before {
 		width: 0.46em;
 		height: 0.46em;
-		border-top: 0;
-		border-bottom: 2px solid;
-		border-right: 2px solid;
+		/* The corner points down in both reading directions. */
+		direction: ltr;
+		border-block-start: 0;
+		border-block-end: 2px solid;
+		border-inline-end: 2px solid;
 		transform: translateY(-25%) rotate(45deg);
 	}
 	:where(.faq--marker-chevron .faq__item[open]) .faq__mark::before {
@@ -279,7 +281,7 @@
 	:where(.faq--layout-headlines) .faq__question {
 		max-width: 20em;
 		font-family: var(--so-text-display-family);
-		font-size: min(var(--so-text-display-size), max(1.75rem, 6.6cqi));
+		font-size: min(var(--so-text-display-size), max(var(--so-text-h2-size), 6.6cqi));
 		line-height: var(--so-text-display-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);

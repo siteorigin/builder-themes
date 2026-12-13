@@ -96,13 +96,13 @@
 	},
 	"data.table": {
 		"check": "static",
-		"shipped": "f58c2957b672e3946336352db8f40b2f8ab668b67d0b47dc80ac8ffb41892d74",
-		"unmarked": "246d2982d2cfeb8bf244e8ad018ae5d759a42b011f3c77b9d991e36785f6f9e4"
+		"shipped": "91c9a93327f6cabe69af038075236c8bb9ace86bff7df6a8d7e1c112772d38ca",
+		"unmarked": "caea3a86d66299acbc6ad5de910674546a6bafebc44b745026dbf2fb99f1e35c"
 	},
 	"faq.list": {
 		"check": "static",
-		"shipped": "53446c25604603e8b93337ea487ddb0ed0b8015ac139a1aa0c4b47ef53e69373",
-		"unmarked": "6fa3e6a6e8e748bd6780dc23460622358879d76298e649d87dc9a4d19934bdab"
+		"shipped": "931bec6735c0e06017756491dfa0674c052fe0076bb4061d036f3755230ad48a",
+		"unmarked": "450587f3bb4b820722feaf4f7d8d10e82337ee78e57ca73298396d24ddfaa93c"
 	},
 	"blog.featured": {
 		"check": "static",
@@ -156,8 +156,8 @@
 	},
 	"block.table": {
 		"check": "static",
-		"shipped": "af82ea5976d4acc19df25eda87d0d30c013a33b29d578c27e117875a73af7d09",
-		"unmarked": "af82ea5976d4acc19df25eda87d0d30c013a33b29d578c27e117875a73af7d09"
+		"shipped": "3e5f857d114b5874170519d3e6b3a15a2f032c759dda0ec02c66e291ab181205",
+		"unmarked": "3e5f857d114b5874170519d3e6b3a15a2f032c759dda0ec02c66e291ab181205"
 	},
 	"media.audio": {
 		"check": "static",

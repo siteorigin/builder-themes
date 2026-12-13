@@ -99,7 +99,7 @@
 		/* On narrow paper let even a twelve-column row fit its largest letters.
 		   Preserve the reader’s type size on wider sheets. */
 		.table-block :global(:where(table:has(thead th:nth-child(9)))) {
-			font-size: min(1em, max(10pt, 4.5vw));
+			font-size: min(1em, max(0.5em, 5cqi));
 		}
 		.table-block :global(:is(th, td)) {
 			padding-inline: min(0.5em, 0.75vw);
