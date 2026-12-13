@@ -188,7 +188,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
   {
     id: 'newsletter',
     name: 'Newsletter',
-    description: 'For one writer’s weekly email newsletter: Home leads with the sign-up form and the latest letters, then an archive of numbered issues, About, sponsorship rates, reader questions and search. The sample letters are about gardening and the weather.',
+    description: 'For one writer’s weekly email newsletter: Home opens on the sign-up form beside a print of fennel, with a job from each recent letter, then an archive of numbered issues, About, sponsorship rates, reader questions and search. The sample letters are about gardening and the weather.',
     tags: ['newsletter', 'email newsletter', 'weekly', 'writer', 'blog', 'personal blog', 'sponsorship', 'gardening'],
     variation: 'newsprint',
     siteTypes: ['publication', 'personal'],

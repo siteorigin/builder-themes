@@ -177,7 +177,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
   {
     id: 'review',
     name: 'Review',
-    description: 'For a literary magazine or quarterly of long essays: Home is the current issue’s front page, its cover beside its contents, then essays filed by department and issue, back issues, the masthead, subscription rates, a letters form and search. Comes with a sample shop of back issues, print subscriptions and a tote.',
+    description: 'For a literary magazine or quarterly of long essays: Home opens on the lead essay over a drawing of a bridge, with the current issue below, then essays filed by department and issue, back issues, the masthead, subscription rates, a letters form and search. Comes with a sample shop of back issues, print subscriptions and a tote.',
     tags: ['magazine', 'literary magazine', 'quarterly', 'essays', 'long-form', 'journal', 'subscriptions', 'back issues', 'literary', 'review'],
     siteTypes: ['publication'],
     siteDescription: '{siteName} is a quarterly of long essays about cities: the people who run them, mend them and keep them open late.',

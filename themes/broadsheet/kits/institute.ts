@@ -257,7 +257,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
   {
     id: 'institute',
     name: 'Institute',
-    description: 'For a small research group, think tank or policy institute: Home leads with a statement, one chart of figures and the newest reports, then reports with their tables, the staff, a data page with sources and method, contact and search, with an email sign-up for new reports.',
+    description: 'For a small research group, think tank or policy institute: Home opens on a city’s rents drawn as rings and the question behind each report, then reports with their tables, the staff, a data page with sources and method, contact and search, with an email sign-up for new reports.',
     tags: ['research', 'think tank', 'policy', 'institute', 'research lab', 'reports', 'data', 'nonprofit', 'academic'],
     variation: 'late-edition',
     siteTypes: ['publication', 'other'],

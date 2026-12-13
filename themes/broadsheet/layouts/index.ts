@@ -93,7 +93,7 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'blog', name: 'Index', description: 'The latest entries as an index under the page’s title: datelines, headlines, standfirsts and bylines.', category: 'blog', tags: ['blog', 'news', 'journal', 'essays', 'archive', 'index'] }, (b) => [
     b.place('blog.posts', { ...title, lead: '', count: 10 }, { variant: { layout: 'standard' } })
   ]),
-  pageLayout({ id: 'issues', name: 'Back issues', description: 'Every issue under the page’s title, its number as large as a headline over its date and contents, and a subscription notice.', category: 'blog', tags: ['issues', 'archive', 'back issues', 'magazine', 'contents'] }, (b) => [
+  pageLayout({ id: 'issues', name: 'Back issues', description: 'Every issue under the page’s title, its number larger than any headline, with its date and contents, and a subscription notice.', category: 'blog', tags: ['issues', 'archive', 'back issues', 'magazine', 'contents'] }, (b) => [
     b.place('blog.issues', title, { variant: { layout: 'numerals' } }),
     b.place('cta.banner', subscribe, muted)
   ]),
@@ -149,7 +149,7 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
     b.place('faq.list'),
     b.place('cta.banner', { heading: 'Start with the winter issue', lead: 'Read Crossings online today, with all thirteen earlier issues in the archive.', primaryLabel: 'See the rates', primaryLink: { type: 'anchor', target: 'rates' } }, muted)
   ]),
-  pageLayout({ id: 'portfolio', name: 'Photo essay', description: 'The essay beside the page’s title, and the numbered plates that go with it, each with its caption.', category: 'portfolio', tags: ['photo essay', 'gallery', 'pictures', 'portfolio', 'plates'] }, (b) => [
+  pageLayout({ id: 'portfolio', name: 'Photo essay', description: 'The essay beside the page’s title, and the plates that go with it, each with its caption.', category: 'portfolio', tags: ['photo essay', 'gallery', 'pictures', 'portfolio', 'plates'] }, (b) => [
     // The essay opens on its words, so the page stands up before its pictures are in.
     b.place('content.text', {
       ...title,
