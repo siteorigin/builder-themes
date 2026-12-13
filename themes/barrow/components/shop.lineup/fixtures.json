@@ -1,0 +1,894 @@
+{
+	"the-whole-room": {
+		"props": {
+			"items": [
+				{
+					"name": "Oak coffee table",
+					"width": 120,
+					"size": "32 cm high",
+					"image": {
+						"assetId": "@media:form-piece-table",
+						"alt": "Oak coffee table from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/table"
+					}
+				},
+				{
+					"name": "Tall shelving",
+					"width": 40,
+					"size": "190 cm high",
+					"image": {
+						"assetId": "@media:form-piece-shelf",
+						"alt": "Tall shelving unit from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shelf"
+					}
+				},
+				{
+					"name": "Oak stool",
+					"width": 35,
+					"size": "46 cm high",
+					"image": {
+						"assetId": "@media:form-piece-stool",
+						"alt": "Oak stool from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				},
+				{
+					"name": "Floor lamp",
+					"width": 38,
+					"size": "155 cm high",
+					"image": {
+						"assetId": "@media:form-piece-lamp",
+						"alt": "Floor lamp from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lamp"
+					}
+				},
+				{
+					"name": "Linen cushion",
+					"width": 50,
+					"size": "50 cm square",
+					"image": {
+						"assetId": "@media:form-piece-cushion",
+						"alt": "Linen cushion from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cushion"
+					}
+				},
+				{
+					"name": "Stoneware vase",
+					"width": 16,
+					"size": "34 cm high",
+					"image": {
+						"assetId": "@media:form-piece-vase",
+						"alt": "Stoneware vase from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vase"
+					}
+				},
+				{
+					"name": "Round mirror",
+					"width": 60,
+					"size": "60 cm across",
+					"image": {
+						"assetId": "@media:form-piece-mirror",
+						"alt": "Round mirror from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mirror"
+					}
+				},
+				{
+					"name": "Serving bowl",
+					"width": 32,
+					"size": "32 cm across",
+					"image": {
+						"assetId": "@media:form-piece-bowl",
+						"alt": "Serving bowl from the side"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bowl"
+					}
+				},
+				{
+					"name": "Wool throw",
+					"width": 45,
+					"size": "45 cm folded",
+					"image": {
+						"assetId": "@media:form-piece-throw",
+						"alt": "Wool throw, folded"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/throw"
+					}
+				},
+				{
+					"name": "Oak tray",
+					"width": 45,
+					"size": "45 cm across",
+					"image": {
+						"assetId": "@media:form-piece-tray",
+						"alt": "Oak tray from the side"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tray"
+					}
+				}
+			],
+			"eyebrow": "The range",
+			"heading": "All ten at one scale",
+			"lead": "From the floor lamp to the low table.",
+			"linkLabel": "Materials and care",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/care"
+			}
+		},
+		"variants": {
+			"key": "drawer",
+			"tone": "muted",
+			"layout": "floor"
+		}
+	},
+	"one": {
+		"props": {
+			"items": [
+				{
+					"name": "Tall shelving",
+					"width": 40,
+					"size": "190 cm high",
+					"image": {
+						"assetId": "@media:form-piece-shelf",
+						"alt": "Tall shelving unit from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shelf"
+					}
+				}
+			],
+			"heading": "The tallest piece"
+		},
+		"variants": {
+			"key": "shown",
+			"tone": "inverse",
+			"layout": "clear"
+		}
+	},
+	"selected": {
+		"props": {
+			"items": [
+				{
+					"name": "Oak coffee table",
+					"width": 120,
+					"size": "32 cm high",
+					"image": {
+						"assetId": "@media:form-piece-table",
+						"alt": "Oak coffee table from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/table"
+					},
+					"highlight": false
+				},
+				{
+					"name": "Tall shelving",
+					"width": 40,
+					"size": "190 cm high",
+					"image": {
+						"assetId": "@media:form-piece-shelf",
+						"alt": "Tall shelving unit from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shelf"
+					},
+					"highlight": true
+				},
+				{
+					"name": "Oak stool",
+					"width": 35,
+					"size": "46 cm high",
+					"image": {
+						"assetId": "@media:form-piece-stool",
+						"alt": "Oak stool from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					},
+					"highlight": true
+				},
+				{
+					"name": "Floor lamp",
+					"width": 38,
+					"size": "155 cm high",
+					"image": {
+						"assetId": "@media:form-piece-lamp",
+						"alt": "Floor lamp from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lamp"
+					},
+					"highlight": false
+				},
+				{
+					"name": "Linen cushion",
+					"width": 50,
+					"size": "50 cm square",
+					"image": {
+						"assetId": "@media:form-piece-cushion",
+						"alt": "Linen cushion from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cushion"
+					},
+					"highlight": false
+				},
+				{
+					"name": "Stoneware vase",
+					"width": 16,
+					"size": "34 cm high",
+					"image": {
+						"assetId": "@media:form-piece-vase",
+						"alt": "Stoneware vase from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vase"
+					},
+					"highlight": false
+				},
+				{
+					"name": "Round mirror",
+					"width": 60,
+					"size": "60 cm across",
+					"image": {
+						"assetId": "@media:form-piece-mirror",
+						"alt": "Round mirror from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mirror"
+					},
+					"highlight": false
+				},
+				{
+					"name": "Serving bowl",
+					"width": 32,
+					"size": "32 cm across",
+					"image": {
+						"assetId": "@media:form-piece-bowl",
+						"alt": "Serving bowl from the side"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bowl"
+					},
+					"highlight": false
+				},
+				{
+					"name": "Wool throw",
+					"width": 45,
+					"size": "45 cm folded",
+					"image": {
+						"assetId": "@media:form-piece-throw",
+						"alt": "Wool throw, folded"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/throw"
+					},
+					"highlight": false
+				},
+				{
+					"name": "Oak tray",
+					"width": 45,
+					"size": "45 cm across",
+					"image": {
+						"assetId": "@media:form-piece-tray",
+						"alt": "Oak tray from the side"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tray"
+					},
+					"highlight": false
+				}
+			],
+			"heading": "Stool and shelves"
+		},
+		"variants": {
+			"key": "shown",
+			"tone": "default",
+			"layout": "floor"
+		}
+	},
+	"without-key": {
+		"props": {
+			"items": [
+				{
+					"name": "Serving bowl",
+					"width": 32,
+					"size": "32 cm across",
+					"image": {
+						"assetId": "@media:form-piece-bowl",
+						"alt": "Serving bowl from the side"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bowl"
+					}
+				},
+				{
+					"name": "Wool throw",
+					"width": 45,
+					"size": "45 cm folded",
+					"image": {
+						"assetId": "@media:form-piece-throw",
+						"alt": "Wool throw, folded"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/throw"
+					}
+				},
+				{
+					"name": "Oak tray",
+					"width": 45,
+					"size": "45 cm across",
+					"image": {
+						"assetId": "@media:form-piece-tray",
+						"alt": "Oak tray from the side"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tray"
+					}
+				}
+			],
+			"heading": "Low pieces",
+			"lead": "Compare the heights of three pieces on a shelf."
+		},
+		"variants": {
+			"key": "none",
+			"tone": "default",
+			"layout": "clear"
+		}
+	},
+	"three": {
+		"props": {
+			"items": [
+				{
+					"name": "Oak coffee table",
+					"width": 120,
+					"size": "32 cm high",
+					"image": {
+						"assetId": "@media:form-piece-table",
+						"alt": "Oak coffee table from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/table"
+					}
+				},
+				{
+					"name": "Tall shelving",
+					"width": 40,
+					"size": "190 cm high",
+					"image": {
+						"assetId": "@media:form-piece-shelf",
+						"alt": "Tall shelving unit from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shelf"
+					}
+				},
+				{
+					"name": "Oak stool",
+					"width": 35,
+					"size": "46 cm high",
+					"image": {
+						"assetId": "@media:form-piece-stool",
+						"alt": "Oak stool from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				}
+			]
+		},
+		"variants": {
+			"key": "shown",
+			"tone": "muted",
+			"layout": "floor"
+		}
+	},
+	"blank-photo": {
+		"props": {
+			"items": [
+				{
+					"name": "Oak coffee table",
+					"width": 120,
+					"size": "32 cm high",
+					"image": {
+						"assetId": "@media:form-piece-table",
+						"alt": "Oak coffee table from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/table"
+					}
+				},
+				{
+					"name": "Tall shelving",
+					"width": 40,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shelf"
+					}
+				},
+				{
+					"name": "Floor lamp",
+					"width": 38,
+					"size": "155 cm high",
+					"image": {
+						"assetId": "@media:form-piece-lamp",
+						"alt": "Floor lamp from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lamp"
+					}
+				}
+			]
+		},
+		"variants": {
+			"key": "none",
+			"tone": "inverse",
+			"layout": "floor"
+		}
+	},
+	"tray-and-lamp": {
+		"props": {
+			"items": [
+				{
+					"name": "Oak tray",
+					"width": 45,
+					"size": "45 cm across",
+					"image": {
+						"assetId": "@media:form-piece-tray",
+						"alt": "Oak tray from the side"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tray"
+					}
+				},
+				{
+					"name": "Floor lamp",
+					"width": 38,
+					"size": "155 cm high",
+					"image": {
+						"assetId": "@media:form-piece-lamp",
+						"alt": "Floor lamp from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lamp"
+					}
+				}
+			],
+			"listLabel": ""
+		},
+		"variants": {
+			"key": "shown",
+			"tone": "inverse",
+			"layout": "floor"
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"var:height": 12,
+					"var:fill": 60
+				}
+			}
+		}
+	},
+	"twelve": {
+		"props": {
+			"items": [
+				{
+					"name": "Oak coffee table",
+					"width": 120,
+					"size": "32 cm high",
+					"image": {
+						"assetId": "@media:form-piece-table",
+						"alt": "Oak coffee table from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/table"
+					}
+				},
+				{
+					"name": "Tall shelving",
+					"width": 40,
+					"size": "190 cm high",
+					"image": {
+						"assetId": "@media:form-piece-shelf",
+						"alt": "Tall shelving unit from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shelf"
+					}
+				},
+				{
+					"name": "Oak stool",
+					"width": 35,
+					"size": "46 cm high",
+					"image": {
+						"assetId": "@media:form-piece-stool",
+						"alt": "Oak stool from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				},
+				{
+					"name": "Floor lamp",
+					"width": 38,
+					"size": "155 cm high",
+					"image": {
+						"assetId": "@media:form-piece-lamp",
+						"alt": "Floor lamp from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lamp"
+					}
+				},
+				{
+					"name": "Linen cushion",
+					"width": 50,
+					"size": "50 cm square",
+					"image": {
+						"assetId": "@media:form-piece-cushion",
+						"alt": "Linen cushion from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cushion"
+					}
+				},
+				{
+					"name": "Stoneware vase",
+					"width": 16,
+					"size": "34 cm high",
+					"image": {
+						"assetId": "@media:form-piece-vase",
+						"alt": "Stoneware vase from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vase"
+					}
+				},
+				{
+					"name": "Round mirror",
+					"width": 60,
+					"size": "60 cm across",
+					"image": {
+						"assetId": "@media:form-piece-mirror",
+						"alt": "Round mirror from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mirror"
+					}
+				},
+				{
+					"name": "Serving bowl",
+					"width": 32,
+					"size": "32 cm across",
+					"image": {
+						"assetId": "@media:form-piece-bowl",
+						"alt": "Serving bowl from the side"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bowl"
+					}
+				},
+				{
+					"name": "Wool throw",
+					"width": 45,
+					"size": "45 cm folded",
+					"image": {
+						"assetId": "@media:form-piece-throw",
+						"alt": "Wool throw, folded"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/throw"
+					}
+				},
+				{
+					"name": "Oak tray",
+					"width": 45,
+					"size": "45 cm across",
+					"image": {
+						"assetId": "@media:form-piece-tray",
+						"alt": "Oak tray from the side"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tray"
+					}
+				},
+				{
+					"name": "Table in smoked oak",
+					"width": 120,
+					"size": "32 cm high",
+					"image": {
+						"assetId": "@media:form-piece-table",
+						"alt": "Oak coffee table from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/table"
+					}
+				},
+				{
+					"name": "Sage linen cushion",
+					"width": 50,
+					"size": "50 cm square",
+					"image": {
+						"assetId": "@media:form-piece-cushion",
+						"alt": "Linen cushion from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cushion"
+					}
+				}
+			],
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Ask about a different finish or a table made to your measurements"
+		},
+		"variants": {
+			"key": "shown",
+			"tone": "muted",
+			"layout": "floor"
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"var:height": 44,
+					"var:fill": 96
+				}
+			}
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"items": [
+				{
+					"name": "طاولة القهوة",
+					"width": 120,
+					"size": "",
+					"image": {
+						"assetId": "@media:form-piece-table",
+						"alt": "Oak coffee table from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/table"
+					}
+				},
+				{
+					"name": "رفوف طويلة",
+					"width": 40,
+					"size": "",
+					"image": {
+						"assetId": "@media:form-piece-shelf",
+						"alt": "Tall shelving unit from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shelf"
+					}
+				},
+				{
+					"name": "مقعد",
+					"width": 35,
+					"size": "",
+					"image": {
+						"assetId": "@media:form-piece-stool",
+						"alt": "Oak stool from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				},
+				{
+					"name": "مصباح أرضي",
+					"width": 38,
+					"size": "",
+					"image": {
+						"assetId": "@media:form-piece-lamp",
+						"alt": "Floor lamp from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lamp"
+					}
+				}
+			],
+			"heading": "الأحجام جنباً إلى جنب",
+			"listLabel": "كل المقاسات",
+			"unit": "سم"
+		},
+		"variants": {
+			"key": "drawer",
+			"tone": "default",
+			"layout": "floor"
+		},
+		"lang": "ar"
+	},
+	"long-words": {
+		"props": {
+			"items": [
+				{
+					"name": "FreestandingSolidOakShelvingWithAdjustableFeet",
+					"width": 120,
+					"size": "42 cm wide, 189 cm high to the top edge, 30 cm deep including the frame.",
+					"image": {
+						"assetId": "@media:form-piece-table",
+						"alt": "Oak coffee table from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/table"
+					}
+				},
+				{
+					"name": "FreestandingSolidOakShelvingWithAdjustableFeet",
+					"width": 40,
+					"size": "42 cm wide, 189 cm high to the top edge, 30 cm deep including the frame.",
+					"image": {
+						"assetId": "@media:form-piece-shelf",
+						"alt": "Tall shelving unit from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shelf"
+					}
+				},
+				{
+					"name": "FreestandingSolidOakShelvingWithAdjustableFeet",
+					"width": 35,
+					"size": "42 cm wide, 189 cm high to the top edge, 30 cm deep including the frame.",
+					"image": {
+						"assetId": "@media:form-piece-stool",
+						"alt": "Oak stool from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				},
+				{
+					"name": "FreestandingSolidOakShelvingWithAdjustableFeet",
+					"width": 38,
+					"size": "42 cm wide, 189 cm high to the top edge, 30 cm deep including the frame.",
+					"image": {
+						"assetId": "@media:form-piece-lamp",
+						"alt": "Floor lamp from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lamp"
+					}
+				}
+			],
+			"heading": "Furniture for the stairs and the upstairs landing",
+			"linkLabel": "Missing link"
+		},
+		"variants": {
+			"key": "shown",
+			"tone": "default",
+			"layout": "floor"
+		}
+	},
+	"tiny": {
+		"props": {
+			"items": [
+				{
+					"name": "Tall shelving",
+					"width": 10000,
+					"size": "190 cm high",
+					"image": {
+						"assetId": "@media:form-piece-shelf",
+						"alt": "Tall shelving unit from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shelf"
+					}
+				},
+				{
+					"name": "Oak stool",
+					"width": 0.01,
+					"size": "46 cm high",
+					"image": {
+						"assetId": "@media:form-piece-stool",
+						"alt": "Oak stool from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				},
+				{
+					"name": "Linen cushion",
+					"width": 0.5,
+					"size": "50 cm square",
+					"image": {
+						"assetId": "@media:form-piece-cushion",
+						"alt": "Linen cushion from the front"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cushion"
+					}
+				}
+			]
+		},
+		"variants": {
+			"key": "shown",
+			"tone": "inverse",
+			"layout": "floor"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"heading": " "
+		},
+		"variants": {
+			"key": "drawer",
+			"tone": "default",
+			"layout": "floor"
+		}
+	}
+}
