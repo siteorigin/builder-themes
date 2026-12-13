@@ -11,12 +11,13 @@
 		eyebrow = 'Process',
 		heading = 'How a project runs',
 		headingLevel = 'h2',
-		lead = 'Four stages, each with something you can see and approve before the next begins.',
+		lead = 'At the end of each stage you see the work and decide how to go on.',
 		steps,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
-		variant_layout = 'default',
+		variant_layout = 'split',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -26,8 +27,10 @@
 		class: className = ''
 	} = $props();
 
-	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const filled = (step) => has(step.title) || has(step.description);
+
+	/** Each step's title sits one level below the section's heading (Heading 6 at most). */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -37,14 +40,14 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
+	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_editing && 'steps--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['steps__intro-rail', so_o?.introRail]}>
 				<div class={['steps__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['steps__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
@@ -52,16 +55,20 @@
 				</div>
 			</div>
 		{/if}
-		{#if has(steps)}
-			<ol class={['steps__list', so_o?.list]}>
+		{#if steps?.some(filled)}
+			<ol role="list" class={['steps__list', so_o?.list]}>
 				{#each steps as step (step.id)}
-					<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
-						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true"></span>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{#if has(step.description)}
-							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-						{/if}
-					</li>
+					{#if filled(step)}
+						<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
+							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true"></span>
+							{#if has(step.title)}
+								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+							{/if}
+							{#if has(step.description)}
+								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ol>
 		{/if}
@@ -94,7 +101,10 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/* The Heading width: in the split, how many twelfths the heading takes beside the steps. */
+	.steps:where(:not(.steps--editing):not(:has(.steps__intro, .steps__step, :global(.steps__action)))) {
+		display: none;
+	}
+	/* In the split the heading takes this many twelfths beside the steps. */
 	.steps__inner {
 		--steps-split: 4;
 		display: flex;
@@ -125,6 +135,7 @@
 		color: var(--steps-quiet);
 	}
 	.steps__heading {
+		text-wrap: balance;
 		max-width: 16em;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -144,6 +155,7 @@
 		color: var(--steps-quiet);
 	}
 	.steps__list {
+		min-width: 0;
 		counter-reset: step;
 		display: flex;
 		flex-direction: column;
@@ -196,6 +208,7 @@
 	}
 	:where(.steps) :global(.steps__action) {
 		align-self: flex-start;
+		max-width: 100%;
 	}
 	/* Split, the action stands with the heading: under it in the rail, and straight after it on a phone. */
 	:where(.steps--layout-split) .steps__list {
@@ -221,8 +234,11 @@
 			grid-column: 3;
 			grid-row: 1;
 		}
-		/* The split: the heading and lead in a rail at the start, the rows beside them. */
-		:where(.steps--layout-split) .steps__inner {
+		:where(.steps__step:not(:has(.steps__title))) .steps__text {
+			grid-column: 2 / -1;
+		}
+		/* A cleared heading rail gives its space back to the steps. */
+		:where(.steps--layout-split) .steps__inner:where(:has(.steps__intro-rail):has(.steps__list)) {
 			display: grid;
 			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--steps-split) / 12) minmax(0, 1fr);
 			grid-template-areas: 'intro list' 'action list';
