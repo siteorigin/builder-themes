@@ -8,11 +8,11 @@ The local trade sign. The first screen says what the business does, where it wor
 
 Signature moves (the things that make a Purlin site recognisable):
 
-1. **A service sign above a job sheet.** `hero.split` is a full-width board of color (the sign) with a heavy headline that names the service and the place, joined to a photograph of the work, and closed by one continuous row of services to choose from (the job sheet). The whole of it fits a laptop's first screen. It has nine arrangements: photo at the end, photo first, wide photo under or over the copy, the sign fixed on the photo, services beside the copy, a framed photo, services in pictures, and a centered title over one photo. On a phone each keeps its own order. Harbour, whose customers have a problem now, makes the call the filled action.
+1. **One object from the trade is the sign.** Each Home opens on one large picture or drawing of its own trade, and the services hang on it, join it or stand under it: a pipe running to each service (Harbour, `pipes`), hands fitting a socket with the cables coming down the page (Circuit, `wall`), a thermostat dial rising from the foot (Northwind, `rise`), a house going from drawing to brick (Oakline, `stacked`), one garden in four seasons (Fieldline, `columns`), a stroke wiped across a soapy window (Clear Day, `swept`), a car from underneath (Westside, `under`) and a dog half groomed (Paw & Comb, `portrait`). All are layouts of `hero.split`. The headline is short and heavy; it or the line under it names the service and the place. The headline and the object start on a laptop's first screen. On a phone the idea stays, redrawn for the width. Harbour, whose customers have a problem now, makes the call the filled action.
 2. **The number is part of the sign.** `shell.header` has six arrangements, and each puts the phone number somewhere a trade would: on a tab of the line above (Harbour) or below the bar (Northwind, Westside), as a block at the end of one bar (Circuit, Clear Day), beside the name on a plate (Oakline), under the name (Fieldline), or beside a centered name (Paw & Comb). On a phone each keeps its own form: a bar across the screen, a line under the bar, a block or a button with the handset, or the number in words. The footer puts the number first again.
-3. **One line of the job sheet, everywhere.** A square marker or a squared icon key at the start, a strong name, a line of detail, the action at the end edge, a hairline between rows: the services row, `features.grid` as a list, `blog.posts`, steps, questions, contact lines and prices.
+3. **One line of the job sheet, wherever a list is not drawn as an object.** A square marker or a squared icon key at the start, a strong name, a line of detail, the action at the end edge, a hairline between rows: the services row, `features.grid` as a list, `blog.posts`, steps, questions, contact lines and prices.
 4. **The quotation board.** `cta.banner` is a full-width board of the brand color (or the highlight) that stands on the footer, with the action and the phone number at the end.
-5. **Inner pages open the way their Home does.** `intro.page` has the same arrangements, shorter, and some pages open with no title band at all: the area board, the stages, the people, the packages or the projects carry the page title themselves, on the sign's ground, the highlight or the dark ground. No two kits arrange their request page alike (`kits/request-page.ts`): a plumber's is the phone number across the page, a builder's is the brief, a garage's is the address and the key drop.
+5. **Inner pages carry the trade on.** Where a page has a strong idea it opens on an object of its own, and the object does the page's job: the plumber's van doors (`intro.page`, `van`), lit ceiling panels (`panels`), wet-floor signs (`signs`), a garden cut through the ground (`ground`), a fruit tree for the year's work (`content.steps`, `espalier`), an extension built as the page scrolls (`content.steps-media`, `built`). Service areas are a harbour chart, fields from the air, strokes through soap or a wiring map (`contact.areas`). Service pages open on a roller door, a pipe joint or spreading heat (`content.scope`). Every request page has a form drawn for its trade (`contact.form`, `frame`; `kits/request-page.ts`). Quieter pages open on a plain title, or on the people, packages or projects themselves. One strong idea to a page, and no object shared by two kits.
 
 ## Type
 
@@ -25,23 +25,23 @@ Own tokens beside the core: `color.sign`, `color.on-sign`, `color.sign-action`, 
 | Look | Sign / contrast | Lettering | Kit |
 |---|---|---|---|
 | Purlin's own | evergreen `#174e40` / amber | condensed, 800 | Harbour Plumbing |
-| Workshop | ink `#15182a` / solid amber sheet | more condensed, 820 | Circuit Electrical |
+| Workshop | ink `#15182a` / solid amber sheet | more condensed, 820 | Circuit & Co |
 | Blue Service | blue `#124a86` / navy sheet | near normal width, 740 | Northwind Heating & Cooling |
 | Site Board | concrete `#dcddd7` / orange | condensed capitals, very large | Oakline Build |
 | Hedgerow | leaf `#c6dc82` / forest | normal width, 640 | Fieldline Gardens |
 | Daylight | lemon `#ffe81f` / deep blue | wide, 760 | Clear Day Cleaning |
 | Forecourt | red `#b8241a` / black | extra-condensed capitals, 860 | Westside Workshop |
-| Neighbourhood | sandstone `#f3d8ba` / brick | Libre Franklin, 750 | Paw & Comb |
+| Neighbourhood | sandstone `#f3d8ba` / brick (the Home's sign is brick) | Libre Franklin, 750 | Paw & Comb |
 
 No two kits share a look or an opening arrangement, so a row of them reads as eight businesses.
 
 ## Shape and rhythm
 
-Corners 0 to 4px (6px in Neighbourhood, up to 14px in Daylight), 1px rules, no shadows on sections, no gradients. Sections about 80px apart, rows compact and legible. Never two dark sections together except where the whole look is dark.
+Corners 0 to 4px (6px in Neighbourhood, up to 14px in Daylight), 1px rules, no shadows on sections, no gradients as decoration: shading only draws an object, such as a pipe or a door. Sections about 80px apart, rows compact and legible. Never two dark sections together except where the whole look is dark.
 
 ## Pictures
 
-The job being done: hands, tools, materials, a person at work, or the finished result. Original, fictional, CC0 (`media/NOTICE.md`). Every page works without them: an opening keeps its full padding when its picture is gone, a section's words take the half the picture left, and a list of jobs becomes ruled rows.
+The job being done, or the thing it is done to: hands, tools, parts, materials, a person at work, or the finished result, as photographs or large cut-outs. Original, fictional, CC0 (`media/NOTICE.md`). Every page works without them: an opening's words take the full width when its picture is gone, a section's words take the half the picture left, and a list of jobs becomes ruled rows.
 
 ## Keeping clear of its neighbours
 
