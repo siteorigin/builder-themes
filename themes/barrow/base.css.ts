@@ -484,8 +484,8 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
  * the whole card (the picture is never a second link), flat, with no shadow and a hairline-quiet picture ground.
  */
 const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
-.shop-card.shop-card.shop-card { position: relative; gap: var(--so-space-xs); }
-.shop-card__body.shop-card__body.shop-card__body { flex: 1 1 auto; gap: var(--so-space-2xs); padding-inline: var(--so-space-product-inset, 0px); padding-block-end: var(--so-space-product-inset, 0px); }
+.shop-card.shop-card.shop-card { position: relative; gap: var(--feature-gap, var(--so-space-xs)); }
+.shop-card__body.shop-card__body.shop-card__body { flex: 1 1 auto; gap: var(--feature-copy-gap, var(--so-space-2xs)); padding-inline: var(--so-space-product-inset, 0px); padding-block-end: var(--so-space-product-inset, 0px); }
 .shop-card.shop-card.shop-card { background: var(--so-color-product-card, transparent); }
 /* In a row of cards the prices share a line: a card fills its grid cell and its title takes the room a longer
    neighbour's needs, so a name that wraps never pushes its price below the others. */
@@ -493,7 +493,7 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card__title.shop-card__title.shop-card__title { margin-block-end: auto; }
 /* On a shelf that scrolls sideways a price keeps to its own name: the neighbour that wraps may be out of sight. */
 @media (max-width: 1023.98px) { .shop-card__title.shop-card__title.shop-card__title:where(.product-grid--layout-shelf ul:not(:has(> li:nth-child(3):last-child)) *) { margin-block-end: 0; } }
-.shop-card__image.shop-card__image.shop-card__image { border-radius: var(--so-radius-picture, 0px); background: var(--so-color-picture-mat, var(--so-color-surface-alt)); }
+.shop-card__image.shop-card__image.shop-card__image { border-radius: var(--so-radius-picture, 0px); background: var(--feature-mat, var(--so-color-picture-mat, var(--so-color-surface-alt))); object-fit: var(--feature-fit, cover); }
 .shop-card__link.shop-card__link.shop-card__link::after { content: ''; position: absolute; inset: 0; }
 .shop-card__link.shop-card__link.shop-card__link {
   --hit-space: max(0px, (44px - 1lh) / 2);

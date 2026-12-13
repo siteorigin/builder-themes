@@ -2,7 +2,7 @@
 	"componentId": "shop.product-card",
 	"contractVersion": 1,
 	"name": "Product card",
-	"description": "One product from your Shopify store with its picture, price and availability, linked to its page: as a card, or large as a featured product.",
+	"description": "One Shopify product with its live price and a link to its page. Set it on a narrow shelf, beside a short entry or across the page as a feature.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -20,7 +20,7 @@
 			"label": "Product",
 			"bindingKind": "product",
 			"default": null,
-			"description": "Empty: the product the page’s address names."
+			"description": "Leave empty to use the product named by the page address."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -54,6 +54,32 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"group": "Picture",
+			"default": false,
+			"description": "Fit the object inside the frame without cropping the top or sides."
+		},
+		"mat": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Picture ground",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"description": "The space around a picture that fits inside the frame.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "wholePicture",
+						"equals": true
+					}
+				}
+			],
+			"group": "Picture"
+		},
 		"showVendor": {
 			"type": "boolean",
 			"label": "Show vendor",
@@ -71,14 +97,24 @@
 			"label": "Quick add button",
 			"default": false,
 			"group": "Product cards",
-			"description": "Adds a product that has one variant to the cart; one with options opens its page."
+			"description": "Adds a single-variant product to the cart. For a product with options, the shopper chooses on the product page."
 		},
 		"quickAddLabel": {
 			"type": "string",
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 140
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -106,7 +142,8 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 140
 		}
 	},
 	"parts": {
@@ -124,7 +161,33 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--feature-share",
+					"kind": "number",
+					"label": "Featured picture width",
+					"min": 35,
+					"max": 65,
+					"step": 5,
+					"default": 50,
+					"presets": [
+						{
+							"value": 35,
+							"label": "Narrow"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 65,
+							"label": "Wide"
+						}
+					],
+					"description": "Percentage of the row given to the picture in either featured layout, when both parts fit beside one another."
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -225,6 +288,12 @@
 				},
 				"featured": {
 					"label": "Featured, large"
+				},
+				"featured-end": {
+					"label": "Featured, picture after"
+				},
+				"row": {
+					"label": "Compact row"
 				}
 			}
 		}
